@@ -12377,3 +12377,6 @@ select:not([multiple]) {
 .museum-missing-board__photos>div {display:flex;flex-wrap:wrap;gap:var(--space-2);align-items:flex-start}
 .museum-missing-board__photos small {flex-basis:100%;color:var(--color-muted)}
 .museum-missing-board__photos img {width:var(--width-instagram-preview);height:var(--width-instagram-preview);object-fit:contain;border-radius:var(--radius-md)}
+
+.admin-password-control {display:grid;grid-template-columns:minmax(0,1fr) auto;gap:var(--space-2);align-items:stretch}
+.admin-password-control input {min-width:0}

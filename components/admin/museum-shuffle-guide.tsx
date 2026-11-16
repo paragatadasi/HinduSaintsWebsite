@@ -1,13 +1,19 @@
 "use client";
 import React,{useState} from "react";
+import {AdminViewTabs} from "./admin-view-tabs";
+import {MuseumRoomPlan} from "./museum-room-plan";
+import {spnMuseumLayout} from "@/lib/spn-museum-layout";
+import {spnDisplayLabel} from "@/lib/spn-display-regions";
 import {MuseumDetailDialog} from "./museum-detail-dialog";
 import {MuseumShuffleMissingBoard} from "./museum-shuffle-missing-board";
 import type {ShufflePhysicalPreview} from "./use-museum-shuffle";
 import {shuffleSections,shuffleGuideIntro,shuffleProgress} from "@/lib/spn-shuffle-guide";
 import {useMuseumShuffle} from "./use-museum-shuffle";
 
-export function MuseumShuffleGuide({canEdit}:{canEdit:boolean}){
+export function MuseumShuffleGuide({canEdit,tones={}}:{canEdit:boolean;tones?:Record<string,string>}){
  const work=useMuseumShuffle();
+ const [view,setView]=useState<"checklist"|"missing">("checklist");
+ const [selected,setSelected]=useState<string[]>([]);
  const [confirm,setConfirm]=useState<{id:string;preview:ShufflePhysicalPreview|null;error:string}|null>(null);
  const [confirming,setConfirming]=useState(false);
  async function confirmMove(id:string){
@@ -25,7 +31,11 @@ export function MuseumShuffleGuide({canEdit}:{canEdit:boolean}){
  }
  const completed=new Set(Object.values(work.states).filter(action=>action.completed).map(action=>action.actionId));
  const progress=shuffleProgress(completed);
- return <section className="museum-shuffle" aria-label="Shuffle Guide">
+ return <div className="museum-companion__layout"><div className="museum-companion__main">
+  <section className="museum-admin-panel museum-companion__task"><h2>Room layout</h2><MuseumRoomPlan layout={spnMuseumLayout} mode="browse" selected={selected} tones={tones} regionLabels={Object.fromEntries(Object.keys(tones).map(code=>[code,spnDisplayLabel(code)]))} onSelect={code=>setSelected([code])}/></section>
+  <section className="museum-companion__guide museum-shuffle" aria-label="Shuffle Guide">
+  <AdminViewTabs label="Shuffle views" value={view} onChange={setView} options={[{value:"checklist",label:"Checklist"},{value:"missing",label:"Missing board"}]}/>
+  {view==="missing"?<MuseumShuffleMissingBoard/>:<>
   <header className="museum-admin-panel">
    <div className="section-heading"><h2>Shuffle Guide</h2><button type="button" className="museum-admin-button museum-admin-button--secondary" onClick={()=>void work.reload()}>Refresh</button></div>
    <p>{shuffleGuideIntro}</p>
@@ -34,7 +44,6 @@ export function MuseumShuffleGuide({canEdit}:{canEdit:boolean}){
    {work.error?<p role="alert">{work.error} <button type="button" className="museum-admin-button museum-admin-button--secondary" onClick={()=>void work.reload()}>Retry</button></p>:null}
    <nav className="review-actions" aria-label="Shuffle steps">{shuffleSections.map((section,index)=><a key={section.id} href={"#shuffle-"+section.id}>Step {index+1}</a>)}</nav>
   </header>
-  <MuseumShuffleMissingBoard/>
   {shuffleSections.map(section=><section key={section.id} id={"shuffle-"+section.id} className="museum-admin-panel museum-shuffle__section">
    <h2>{section.title}</h2>
    {section.groups.map(group=><section key={group.id} className="museum-shuffle__group" aria-labelledby={"shuffle-"+group.id}>
@@ -52,6 +61,7 @@ export function MuseumShuffleGuide({canEdit}:{canEdit:boolean}){
     })}</ul>
    </section>)}
   </section>)}
+ </>}
  {confirm?<MuseumDetailDialog titleId="shuffle-confirm-title" kicker="Record move" closeLabel="Close move confirmation" onClose={()=>{if(!confirming)setConfirm(null);}}>
    <h2 id="shuffle-confirm-title">{confirm.preview?.alreadyAtTarget?"Confirm this step is complete":"Confirm these relics are in place"}</h2>
    {confirm.error?<p role="alert">{confirm.error} <button type="button" onClick={()=>void confirmMove(confirm.id)}>Retry</button></p>:!confirm.preview?<p role="status">Loading current locations…</p>:<>
@@ -60,5 +70,5 @@ export function MuseumShuffleGuide({canEdit}:{canEdit:boolean}){
     {work.errors[confirm.id]?<p role="alert">{work.errors[confirm.id]} {work.pending[confirm.id]?<button type="button" disabled={confirming||work.saving.has(confirm.id)} onClick={()=>void saveMove()}>Retry save</button>:<button type="button" onClick={()=>void confirmMove(confirm.id)}>Refresh locations</button>}</p>:null}
    </>}
   </MuseumDetailDialog>:null}
- </section>;
+ </section></div></div>;
 }

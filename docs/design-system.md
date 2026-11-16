@@ -860,3 +860,9 @@ Final-review room-map fill counts checked or openly flagged records once each. F
 Empty final-review vitrines use saturated completion color only with no assigned saints, no current or unlinked occupants, and recorded clearing or new-vitrine status. Future and unknown contents remain unsaturated; empty cases add no records to progress totals.
 
 Move and Final review progress share `companionRows` group labels/order and guide-owner membership. Maharashtra belongs to West; journey labels are Central and North. Final review retains Other vitrines and No destination for records outside loaded guide groups.
+
+### Password visibility
+
+Use `.admin-password-control` to keep a password input and its Show/Hide button together. Passwords start hidden; the non-submit button names its action and controls the input. Keep password-manager autocomplete and disable spellchecking/capitalization. Hide the password again when submitting.
+
+Shuffle guidance uses the same persistent room-map and guide columns as Active move. Checklist and Missing board use shared horizontal view tabs within the guide column. Map selection is orientation-only: it must not change the active phase or save a placement.
