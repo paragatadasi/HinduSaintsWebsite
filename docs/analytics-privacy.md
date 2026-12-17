@@ -1,11 +1,11 @@
-# Anonymous analytics and diagnostic privacy
+# Public analytics and diagnostic privacy
 
 The public site uses first-party, aggregate telemetry to understand page usage,
 performance, navigation reliability, and technical failures. This supports the
 privacy policy purposes of improving services and diagnosing and resolving
 technical issues without identifying visitors.
 
-## Stored data
+## Data stored by first-party telemetry
 
 - Allowlisted event names.
 - Normalized public route paths without queries or fragments.
@@ -25,10 +25,25 @@ technical issues without identifying visitors.
 
 ## Cookies and browser storage
 
-The public site does not use analytics, advertising, or cross-site tracking
-cookies. It stores the current cookie-notice version in `localStorage` after a
-visitor dismisses the notice so the notice does not appear on every page view.
-This value remains in the browser and is not sent with application telemetry.
+The first-party aggregate counts and diagnostics above remain cookie-free.
+The separate BhaktiHub collector is optional. The footer’s Cookie settings
+control opens the same choice as the initial notice. A dismissal saved by the
+old notice is never consent.
+
+On `https://hindusaints.org`, opting in stores a random visitor ID in
+`hindu-saints.bhaktihub.v1` in localStorage. Each public page view sends that
+ID, the public path and its canonical URL to `https://bhaktihub.io/t/collect`.
+The collector can derive country from the request. This history can reveal
+religious interests. It is pseudonymous, separate from the aggregate data,
+and the aggregate retention periods below do not apply to it.
+
+The integration uses the collector directly to avoid the global history hooks
+and full URLs sent by `px.js`. It uses the public telemetry allowlist and omits
+credentials, referrers, queries, fragments, form data and account identity.
+No CMS or preview routes qualify. Declining replaces the ID with a refusal,
+including across tabs. The preference lasts until changed or cleared.
+Withdrawal stops future collection and does not erase existing CRM history.
+If storage is unavailable, the site sends no BhaktiHub events.
 
 For authorised editors, Auth.js uses essential authentication cookies to keep
 the admin session secure. The protected CMS also uses `localStorage` to preserve
@@ -36,7 +51,7 @@ work in progress and `sessionStorage` to remember review-interface state. These
 admin-only values are functional and are not used for advertising or visitor
 tracking.
 
-## Controls and retention
+## First-party controls and retention
 
 - Confirmed first-party errors, opaque signals, resource failures, and
   suppression notices are separated in the admin dashboard.
