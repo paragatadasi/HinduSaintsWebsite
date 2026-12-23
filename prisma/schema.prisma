@@ -469,6 +469,7 @@ model VerificationToken {
 }
 
 model Saint {
+  carouselExtractions CarouselExtraction[]
   visitPlaceProposals VisitPlaceProposal[]
   visitPlaces SaintVisitPlace[]
 
@@ -1112,6 +1113,7 @@ model TraditionGalleryImage {
 }
 
 model InstagramItem {
+  carouselExtractions CarouselExtraction[]
   id                  String                  @id @default(cuid())
   instagramUrl        String                  @unique
   instagramShortcode  String?
@@ -1987,4 +1989,45 @@ model MuseumShuffleGuideActionRevision {
   createdAt       DateTime @default(now())
 
   @@id([guideId, actionId, version])
+}
+
+// Immutable source extraction. Reviews and later editorial merges have separate lifecycles.
+model CarouselExtraction {
+  id                String @id @default(cuid())
+  instagramItemId   String
+  instagramItem     InstagramItem @relation(fields: [instagramItemId], references: [id], onDelete: Restrict)
+  saintId           String
+  saint             Saint @relation(fields: [saintId], references: [id], onDelete: Restrict)
+  clientRequestId   String @unique
+  inputFingerprint  String
+  sourceFingerprint String
+  sourceSnapshot    Json
+  extractor         Json
+  rawOutput         Json
+  document          Json
+  createdById       String
+  createdAt         DateTime @default(now())
+  reviews           CarouselExtractionReview[]
+
+  @@index([saintId, createdAt, id])
+  @@index([instagramItemId, createdAt, id])
+}
+
+// Append-only decisions retain earlier edits and retries independently for each component.
+model CarouselExtractionReview {
+  id                String @id @default(cuid())
+  extractionId      String
+  extraction        CarouselExtraction @relation(fields: [extractionId], references: [id], onDelete: Restrict)
+  componentKey      String
+  version           Int
+  decision          String
+  editedValue       Json?
+  note              String?
+  clientRequestId   String @unique
+  inputFingerprint  String
+  reviewer          Json
+  reviewedById      String
+  createdAt         DateTime @default(now())
+
+  @@unique([extractionId, componentKey, version])
 }
