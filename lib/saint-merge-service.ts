@@ -120,6 +120,9 @@ export async function mergeSaintRecords(tx: Transaction, execution: SaintMergeEx
   const hasInstagramContent = await tx.instagramItemSaint.count({ where: { saintId: target.id } });
   if (hasInstagramContent > 0) await tx.saint.update({ where: { id: target.id }, data: { hasInstagramContent: true } });
 
+  count("carouselExtractions", (await tx.carouselExtraction.updateMany({
+    where: { saintId: source.id }, data: { saintId: target.id }
+  })).count);
   await tx.saint.delete({ where: { id: source.id } });
   await tx.auditEvent.create({
     data: {
