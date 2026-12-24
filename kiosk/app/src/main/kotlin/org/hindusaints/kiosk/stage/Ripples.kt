@@ -49,6 +49,15 @@ class Ripples(view: View) {
         }
     }
 
+    /** What was touched above [y] has gone, and its ripples with it. */
+    fun clear(y: Float) {
+        for (ripple in pool) if (ripple.bounds.top < y) {
+            ripple.state = FREE
+            ripple.jumpToCurrentState()
+            ripple.setBounds(0, 0, 0, 0)
+        }
+    }
+
     fun draw(canvas: Canvas) {
         for (ripple in pool) if (!ripple.bounds.isEmpty) ripple.draw(canvas)
     }

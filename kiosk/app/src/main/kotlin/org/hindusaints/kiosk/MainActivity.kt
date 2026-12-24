@@ -17,6 +17,7 @@ import org.hindusaints.kiosk.core.Screen
 import org.hindusaints.kiosk.staff.StaffActivity
 import org.hindusaints.kiosk.stage.Stage
 import org.hindusaints.kiosk.stage.Stop
+import org.hindusaints.kiosk.system.BackGesture
 import org.hindusaints.kiosk.system.Kiosk
 import org.hindusaints.kiosk.system.Settings
 import org.hindusaints.kiosk.system.Speed
@@ -48,6 +49,7 @@ class MainActivity : Activity() {
         measure()
         stage = Stage(this, app.images, app.art)
         setContentView(stage)
+        BackGesture.listen(this, stage)
         stage.onVisitor = { here ->
             app.sync.visitor = here
             if (!here && fresh) refresh()
@@ -143,7 +145,7 @@ class MainActivity : Activity() {
         if (focused) window.fillScreen()
     }
 
-    /** Android's own Back goes one step back in the trail and never leaves the app. The manifest keeps this call alive on Android 16. */
+    /** Back before Android 13. Later versions tell [BackGesture]. */
     @SuppressLint("GestureBackNavigation")
     @Deprecated("Deprecated in Java")
     override fun onBackPressed() = stage.back()

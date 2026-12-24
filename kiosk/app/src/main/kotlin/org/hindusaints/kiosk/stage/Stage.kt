@@ -136,11 +136,13 @@ class Stage(context: Context, val images: Images, val art: Art) : AndroidView(co
             clear()
             return
         }
+        ripples.clear(Screen.dockTop)
         scenes.add(scene(stop, from).also { it.appear() })
     }
 
     fun back() {
         val stop = trail.back() ?: return
+        ripples.clear(Screen.dockTop)
         dock.follow()
         val leaving = front
         if (stop is Stop.Gallery) {
@@ -266,7 +268,11 @@ class Stage(context: Context, val images: Images, val art: Art) : AndroidView(co
     fun pullDown(): Grip? = front?.let { pull.down(it) }
 
     /** Android's own Back gesture, from the start to the end of the swipe. */
-    fun backStarted(left: Boolean) = front?.let { pull.start(it, if (left) 1f else -1f) }
+    fun backStarted(left: Boolean) {
+        val front = front
+        if (front != null && !resting) pull.start(front, if (left) 1f else -1f)
+    }
+
     fun backMoved(progress: Float) = pull.follow(progress)
     fun backCancelled() = pull.letGo()
 
