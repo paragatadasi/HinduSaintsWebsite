@@ -57,7 +57,8 @@ Security:
 
 Verification:
 - Use `npm run dev:check` for the normal development loop after TypeScript, component, route, or data-contract edits.
-- `npm run dev:check` generates the Prisma client and runs TypeScript without doing a production Next.js build.
+- `npm run dev:check` generates the Prisma client and JSON declarations when they are stale, then runs the native TypeScript compiler, without doing a production Next.js build.
+- Development uses Turbopack; production builds use webpack. Keep the exact JSON loader in `next.config.ts`: Turbopack's own parser changes some decimals, which breaks the locked museum guide digests.
 - `npm run build` is the web build only. Do not add database migrations, seeds, or other database access to the web build path.
 - Keep database imports build-safe: modules may import `@/lib/db`, but Prisma must not connect or require `DATABASE_URL` at module import time. Initialize the client lazily when query code actually uses `db`.
 - Prisma client generation is code generation, not database access. Keep it explicit in `dev:check`, `db:generate`, Docker build setup, and `codex:verify`.

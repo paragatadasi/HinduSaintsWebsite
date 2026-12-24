@@ -70,6 +70,7 @@ export default async function AdminInstagramPage({ searchParams }: AdminInstagra
         <div>
           <div className="eyebrow">Instagram reconciliation</div>
           <h1>Instagram queue</h1>
+          <Link className="admin-form-button admin-form-button--secondary" href="/admin/instagram/extractions">Carousel extractions</Link>
           <p className="lede">Resolve imported posts by matching them to saint records. Saints are the publishable content layer.</p>
         </div>
       </div>

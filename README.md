@@ -36,10 +36,12 @@ npm run dev
 
 Then open <http://localhost:3000>.
 
-Local `npm run dev` starts the Docker Postgres service, runs
-`prisma migrate deploy`, and runs `prisma generate` before starting Next. This
-keeps the development database online and aligned when new checked-in
-migrations are pulled or created by another agent. Use `npm run db:migrate`
+Local `npm run dev` runs `scripts/prepare-dev.mjs` and then starts Next with
+Turbopack. The script starts the Docker Postgres service only if the database
+is not already listening, applies migrations only if the database is missing
+some, and regenerates the Prisma client only if the schema changed. This keeps
+the database aligned when new checked-in migrations are pulled or created by
+another agent, without a slow start every time. Use `npm run db:migrate`
 only when intentionally creating a new migration from a Prisma schema change.
 
 This project uses Prisma ORM 7. Prisma configuration lives in
@@ -182,6 +184,16 @@ Use the lightweight checker during ordinary frontend and TypeScript work:
 ```powershell
 npm run dev:check
 ```
+
+It type checks with the native TypeScript compiler (`typescript-native`), which
+`npm run build` also runs before building. `typescript` 5.9 stays installed for
+Next itself and for editors.
+
+Large JSON files in `data/` get a generated, gitignored `<name>.d.json.ts` that
+describes their shape. Without it TypeScript infers types from tens of megabytes
+of JSON and runs out of memory on small machines. `npm run dev`, `dev:check`,
+`typecheck` and `build` keep these files current; after editing data by hand,
+run any of them.
 
 When a database migration already exists and needs to be applied without
 creating a new migration, run:
