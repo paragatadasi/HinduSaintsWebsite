@@ -90,13 +90,17 @@ function keyOf(src: string) {
   return createHash("sha1").update(src).digest("hex").slice(0, 16);
 }
 
-/** Where the round face sits inside the portrait, so one can grow into the other without a jump. */
+/**
+ * Where the round face sits inside the portrait, so one can grow into the other without a jump.
+ * The focal point comes last: when an editor moves it, the tablet cuts the picture again.
+ */
 async function locateFace({ src, focus }: KioskImage) {
   const { width, height } = await dimensions(await sourceFile(src));
   const face = mainFace(faces[src.slice(1)]?.faces, width, height, focus);
   const inner = faceBox(face, width, height, focus);
   const outer = heroBox(face, width, height, focus);
-  return [(inner.left - outer.left) / outer.width, (inner.top - outer.top) / outer.height, inner.width / outer.width, inner.height / outer.height].map((value) => Math.round(value * 1e4) / 1e4);
+  return [(inner.left - outer.left) / outer.width, (inner.top - outer.top) / outer.height, inner.width / outer.width, inner.height / outer.height].map((value) => Math.round(value * 1e4) / 1e4)
+    .concat(focus?.x ?? 50, focus?.y ?? 30);
 }
 
 async function derive(role: Role, file: string, focus: KioskImage["focus"], found: Face[] | undefined) {
@@ -183,8 +187,18 @@ async function dimensions(file: string) {
   return orientation >= 5 ? { width: height, height: width } : { width, height };
 }
 
-/** Uses the face detector built into macOS. Elsewhere the editors' focal points are used. */
+/** Finds every face, then lets the corrections a person made have the last word. */
 async function findFaces(srcs: string[]): Promise<FaceReport> {
+  const found = await detectFaces(srcs);
+  const corrections = JSON.parse(await readFile(path.join(here, "face-corrections.json"), "utf8")) as Record<string, { face: number[] }>;
+  for (const [src, { face }] of Object.entries(corrections)) {
+    found[src.slice(1)] = { w: 0, h: 0, faces: [[face[0], face[1], face[2], face[3], 1]] };
+  }
+  return found;
+}
+
+/** Uses the face detector built into macOS. Elsewhere the editors' focal points are used. */
+async function detectFaces(srcs: string[]): Promise<FaceReport> {
   if (process.platform !== "darwin") return {};
   const tool = path.join(options.cache, "faces");
   const report = path.join(options.cache, "faces.json");
