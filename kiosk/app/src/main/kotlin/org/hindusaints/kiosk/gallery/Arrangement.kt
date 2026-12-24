@@ -51,6 +51,9 @@ abstract class Arrangement(protected val gallery: Gallery) {
     open fun begin() {}
     open fun step() {}
 
+    /** The language has changed. Whatever is `spoken` changes by itself. */
+    open fun speak() {}
+
     /** Below the stamps, and above them. */
     open fun under(canvas: Canvas) {}
     open fun over(canvas: Canvas) {}

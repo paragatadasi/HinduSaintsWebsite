@@ -8,6 +8,7 @@ import org.hindusaints.kiosk.content.Library
 import org.hindusaints.kiosk.content.Sync
 import org.hindusaints.kiosk.core.Frame
 import org.hindusaints.kiosk.core.Type
+import org.hindusaints.kiosk.core.Words
 import org.hindusaints.kiosk.image.Art
 import org.hindusaints.kiosk.image.Atlas
 import org.hindusaints.kiosk.image.Covers
@@ -40,6 +41,7 @@ class KioskApp : Application() {
         super.onCreate()
         Type.load(assets)
         settings = Settings(this)
+        Words.load(this, settings.language)
         library = Library(this)
         if (!BuildConfig.DEBUG) Thread.setDefaultUncaughtExceptionHandler(Rescue(this, library))
         images = Images(library)

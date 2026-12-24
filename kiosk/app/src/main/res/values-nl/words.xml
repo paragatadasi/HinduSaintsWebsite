@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <bool name="roman_centuries">false</bool>
+    <string name="title">"Hindoe-|heiligen"</string>
+    <string name="encounter">"Ontmoet|een heilige"</string>
+    <string name="time">"Tijd"</string>
+    <string name="places">"Plaatsen"</string>
+    <string name="traditions">"Tradities"</string>
+    <string name="museum">"Museum"</string>
+    <string name="find">"Zoeken"</string>
+    <string name="find_title">"Zoek|een heilige"</string>
+    <string name="find_hint">"Typ een naam of een plaats"</string>
+    <string name="find_none">"Nog niemand met die naam. Probeer minder letters."</string>
+    <string name="clear">"Wissen"</string>
+    <string name="space">"Spatie"</string>
+    <string name="delete">"Verwijder"</string>
+    <string name="vitrine">"Vitrine %s"</string>
+    <string name="time_title">"Door|de eeuwen"</string>
+    <string name="time_hint">"Veeg met een vinger over de gezichten"</string>
+    <string name="places_title">"Door heel|India"</string>
+    <string name="places_hint">"Veeg met een vinger over de kaart"</string>
+    <string name="museum_title">"Het|museum"</string>
+    <string name="museum_hint">"Veeg met een vinger door de zalen"</string>
+    <string name="also_here">"Ook in deze vitrine"</string>
+    <string name="only_here">"In deze vitrine"</string>
+    <string name="posts">"Berichten"</string>
+    <string name="the_end">"Einde"</string>
+    <string name="now_meet">"Ontmoet nu|de heilige"</string>
+    <string name="end_title">"Het|einde"</string>
+    <string name="more_posts">"Meer|berichten"</string>
+    <string name="post_note">"Dit bericht\nstaat op Instagram"</string>
+    <string name="post_hint">"Richt de camera van je telefoon op de code of volg @hindu_saints."</string>
+    <string name="pause_title">"Ben je|er nog?"</string>
+    <string name="pause_hint">"Raak het scherm aan om hier te blijven"</string>
+    <string name="the_post">"Het|bericht"</string>
+    <string name="the_reels">"De|reels"</string>
+    <string name="meet_next">"Ontmoet|ook"</string>
+    <string name="take">"Neem deze pagina mee"</string>
+    <string name="take_hint">"Richt de camera van je telefoon op de code."</string>
+    <string name="path_hint">"De heiligen die je ontmoet\nwachten hier op je"</string>
+    <string name="home">"Begin"</string>
+    <string name="back">"Terug"</string>
+    <string name="your_path">"Jouw pad"</string>
+    <string name="newest">"Nieuwste"</string>
+    <string name="see_all">"Alles zien"</string>
+    <string name="touch">"Raak aan om te beginnen"</string>
+    <string name="language">"Taal"</string>
+    <string name="century">"|e| eeuw"</string>
+    <string name="century_odd">""</string>
+    <string name="era_one">"Allen in de\n%s eeuw"</string>
+    <string name="era_range">"Van de %1$s\ntot de %2$s eeuw"</string>
+    <string name="bce">" v.Chr."</string>
+    <string name="same_tradition">"Zelfde traditie"</string>
+    <string name="also_in">"Ook in %s"</string>
+    <string name="same_era">"Zelfde tijd"</string>
+    <string name="guru">"Goeroe"</string>
+    <string name="disciple">"Leerling"</string>
+    <string name="associated">"Verbonden"</string>
+    <string name="incarnation">"Incarnatie"</string>
+    <string name="lineage">"Lijn"</string>
+    <string name="influence">"Invloed"</string>
+    <string name="husband">"Echtgenoot"</string>
+    <string name="wife">"Echtgenote"</string>
+    <string name="contemporary">"Tijdgenoot"</string>
+    <string name="related">"Verwant"</string>
+    <string name="household">"Huishouden"</string>
+    <string name="family">"Familie"</string>
+    <string name="child">"Kind"</string>
+    <string name="parent">"Ouder"</string>
+    <string name="son">"Zoon"</string>
+    <string name="daughter">"Dochter"</string>
+    <string name="father">"Vader"</string>
+    <string name="mother">"Moeder"</string>
+    <string name="born">"Geboren %s"</string>
+    <string name="samadhi">"Samadhi %s"</string>
+    <string name="you_are_here">"Je bent hier"</string>
+    <plurals name="saints">
+        <item quantity="one">"%d heilige"</item>
+        <item quantity="other">"%d heiligen"</item>
+    </plurals>
+    <plurals name="reels">
+        <item quantity="one">"%d reel"</item>
+        <item quantity="other">"%d reels"</item>
+    </plurals>
+    <plurals name="pages">
+        <item quantity="one">"%d pagina"</item>
+        <item quantity="other">"%d pagina’s"</item>
+    </plurals>
+    <plurals name="vitrines">
+        <item quantity="one">"%d vitrine"</item>
+        <item quantity="other">"%d vitrines"</item>
+    </plurals>
+    <plurals name="posts_line">
+        <item quantity="one">"%d bericht van @hindu_saints"</item>
+        <item quantity="other">"%d berichten van @hindu_saints, nieuwste eerst"</item>
+    </plurals>
+</resources>

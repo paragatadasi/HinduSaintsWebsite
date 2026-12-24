@@ -3,13 +3,16 @@ package org.hindusaints.kiosk.gallery
 import android.graphics.Canvas
 import android.graphics.Paint
 import android.graphics.RectF
+import org.hindusaints.kiosk.R
 import org.hindusaints.kiosk.core.Frame
 import org.hindusaints.kiosk.core.Grip
 import org.hindusaints.kiosk.core.Palette
 import org.hindusaints.kiosk.core.Screen
 import org.hindusaints.kiosk.core.Spring
 import org.hindusaints.kiosk.core.Type
+import org.hindusaints.kiosk.core.Words
 import org.hindusaints.kiosk.core.drawTextCentred
+import org.hindusaints.kiosk.core.fit
 import org.hindusaints.kiosk.core.withAlpha
 import org.hindusaints.kiosk.stage.Icon
 import org.hindusaints.kiosk.stage.Stop
@@ -17,14 +20,14 @@ import org.hindusaints.kiosk.stage.View
 
 /** The ways to explore, in one row at hand height, with a mark that slides to the one that is open. */
 class Ways(private val gallery: Gallery) {
-    private class Way(val label: String, val icon: Icon, val view: View)
+    private class Way(val label: Int, val icon: Icon, val view: View)
 
     private val ways = listOfNotNull(
-        Way("Time", Icon.TIME, View.TIME),
-        Way("Places", Icon.PLACE, View.PLACES),
-        Way("Traditions", Icon.TRADITION, View.TRADITIONS),
-        if (gallery.archive.museum != null) Way("Museum", Icon.MUSEUM, View.MUSEUM) else null,
-        Way("Find", Icon.FIND, View.FIND)
+        Way(R.string.time, Icon.TIME, View.TIME),
+        Way(R.string.places, Icon.PLACE, View.PLACES),
+        Way(R.string.traditions, Icon.TRADITION, View.TRADITIONS),
+        if (gallery.archive.museum != null) Way(R.string.museum, Icon.MUSEUM, View.MUSEUM) else null,
+        Way(R.string.find, Icon.FIND, View.FIND)
     )
     private val line = Paint()
     private val area = RectF()
@@ -60,7 +63,8 @@ class Ways(private val gallery: Gallery) {
             val on = index == here
             val color = if (on) Palette.CLAY else Palette.INK
             way.icon.draw(canvas, middle(index), top + 44f, 46f, color, alpha, 2.1f)
-            canvas.drawTextCentred(way.label, middle(index), top + 102f, (if (on) leaning else upright).apply { this.color = color.withAlpha(alpha) })
+            val label = Words[way.label]
+            canvas.drawTextCentred(label, middle(index), top + 102f, (if (on) leaning else upright).fit(label, wide - 14f, 31f).apply { this.color = color.withAlpha(alpha) })
         }
     }
 

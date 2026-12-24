@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <bool name="roman_centuries">false</bool>
+    <string name="title">"Hindu-|Heilige"</string>
+    <string name="encounter">"Begegne|einem Heiligen"</string>
+    <string name="time">"Zeit"</string>
+    <string name="places">"Orte"</string>
+    <string name="traditions">"Traditionen"</string>
+    <string name="museum">"Museum"</string>
+    <string name="find">"Suche"</string>
+    <string name="find_title">"Heilige|finden"</string>
+    <string name="find_hint">"Gib einen Namen oder einen Ort ein"</string>
+    <string name="find_none">"Noch niemand mit diesem Namen. Versuche es mit weniger Buchstaben."</string>
+    <string name="clear">"Leeren"</string>
+    <string name="space">"Leerzeichen"</string>
+    <string name="delete">"Löschen"</string>
+    <string name="vitrine">"Vitrine %s"</string>
+    <string name="time_title">"Durch|die Jahrhunderte"</string>
+    <string name="time_hint">"Streiche mit dem Finger über die Gesichter"</string>
+    <string name="places_title">"Quer durch|Indien"</string>
+    <string name="places_hint">"Streiche mit dem Finger über die Karte"</string>
+    <string name="museum_title">"Das|Museum"</string>
+    <string name="museum_hint">"Streiche mit dem Finger durch die Räume"</string>
+    <string name="also_here">"Auch in dieser Vitrine"</string>
+    <string name="only_here">"In dieser Vitrine"</string>
+    <string name="posts">"Beiträge"</string>
+    <string name="the_end">"Ende"</string>
+    <string name="now_meet">"Begegne nun|dem Heiligen"</string>
+    <string name="end_title">"Das|Ende"</string>
+    <string name="more_posts">"Weitere|Beiträge"</string>
+    <string name="post_note">"Dieser Beitrag\nist auf Instagram"</string>
+    <string name="post_hint">"Richte die Handykamera auf den Code oder folge @hindu_saints."</string>
+    <string name="pause_title">"Noch|da?"</string>
+    <string name="pause_hint">"Berühre den Bildschirm, um hier zu bleiben"</string>
+    <string name="the_post">"Der|Beitrag"</string>
+    <string name="the_reels">"Die|Reels"</string>
+    <string name="meet_next">"Nächste|Begegnung"</string>
+    <string name="take">"Nimm diese Seite mit"</string>
+    <string name="take_hint">"Richte die Handykamera auf den Code."</string>
+    <string name="path_hint">"Deine Begegnungen\nwarten hier auf dich"</string>
+    <string name="home">"Start"</string>
+    <string name="back">"Zurück"</string>
+    <string name="your_path">"Dein Weg"</string>
+    <string name="newest">"Neue Beiträge"</string>
+    <string name="see_all">"Alle"</string>
+    <string name="touch">"Zum Beginnen berühren"</string>
+    <string name="language">"Sprache"</string>
+    <string name="century">"|.| Jahrhundert"</string>
+    <string name="century_odd">""</string>
+    <string name="era_one">"Alle im\n%s Jahrhundert"</string>
+    <string name="era_range">"Vom %1$s bis\nzum %2$s Jahrhundert"</string>
+    <string name="bce">" v. Chr."</string>
+    <string name="same_tradition">"Gleiche Tradition"</string>
+    <string name="also_in">"Auch in %s"</string>
+    <string name="same_era">"Gleiche Zeit"</string>
+    <string name="guru">"Guru"</string>
+    <string name="disciple">"Schüler"</string>
+    <string name="associated">"Verbunden"</string>
+    <string name="incarnation">"Inkarnation"</string>
+    <string name="lineage">"Linie"</string>
+    <string name="influence">"Einfluss"</string>
+    <string name="husband">"Ehemann"</string>
+    <string name="wife">"Ehefrau"</string>
+    <string name="contemporary">"Zeitgenosse"</string>
+    <string name="related">"Verwandt"</string>
+    <string name="household">"Haushalt"</string>
+    <string name="family">"Familie"</string>
+    <string name="child">"Kind"</string>
+    <string name="parent">"Elternteil"</string>
+    <string name="son">"Sohn"</string>
+    <string name="daughter">"Tochter"</string>
+    <string name="father">"Vater"</string>
+    <string name="mother">"Mutter"</string>
+    <string name="born">"Geboren %s"</string>
+    <string name="samadhi">"Samadhi %s"</string>
+    <string name="you_are_here">"Du bist hier"</string>
+    <plurals name="saints">
+        <item quantity="one">"%d Heiliger"</item>
+        <item quantity="other">"%d Heilige"</item>
+    </plurals>
+    <plurals name="reels">
+        <item quantity="one">"%d Reel"</item>
+        <item quantity="other">"%d Reels"</item>
+    </plurals>
+    <plurals name="pages">
+        <item quantity="one">"%d Seite"</item>
+        <item quantity="other">"%d Seiten"</item>
+    </plurals>
+    <plurals name="vitrines">
+        <item quantity="one">"%d Vitrine"</item>
+        <item quantity="other">"%d Vitrinen"</item>
+    </plurals>
+    <plurals name="posts_line">
+        <item quantity="one">"%d Beitrag von @hindu_saints"</item>
+        <item quantity="other">"%d Beiträge von @hindu_saints, neueste zuerst"</item>
+    </plurals>
+</resources>

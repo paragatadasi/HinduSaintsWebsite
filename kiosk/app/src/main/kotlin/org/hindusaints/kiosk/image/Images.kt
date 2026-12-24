@@ -97,6 +97,14 @@ class Images(private val library: Library) {
         missing.clear()
     }
 
+    /** Forgets the printed covers of these saints, because something else is to be written on them. */
+    fun reprint(ids: List<String>) {
+        for (look in Look.entries) if (look.role == null && look != Look.CODE) for (id in ids) {
+            ready.getValue(look).remove(id)
+            loading.remove(look.name + id)?.let { workers.queue.remove(it) }
+        }
+    }
+
     fun trim() {
         Look.entries.forEach { look -> trim(ready.getValue(look), look.kept / 2) }
     }
@@ -110,7 +118,9 @@ class Images(private val library: Library) {
         }
         val bitmap = runCatching { decode(load.look, load.src) }.getOrNull()
         main.post {
-            if (loading[key] === load) loading.remove(key)
+            // Somebody asked again since, or it was printed in another language.
+            if (loading[key] !== load) return@post
+            loading.remove(key)
             if (bitmap == null) missing.add(key) else {
                 val kept = ready.getValue(load.look)
                 kept[load.src] = bitmap

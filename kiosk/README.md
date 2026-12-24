@@ -167,6 +167,7 @@ adb shell wm size 1080x1920   # "wm size reset" undoes it
 | `app/…/image` | Loading and cutting pictures, printing covers |
 | `app/…/system` | Settings, the lock, starting after a restart or a crash |
 | `app/…/staff` | The staff panel |
+| `app/src/main/res/values-*/words.xml` | What visitors read, one file for each language. A new language needs a file and a line in `core/Words.kt` |
 | `content` | Scripts that build the pack and the artwork |
 
 [DESIGN.md](DESIGN.md) explains why it looks and works as it does.

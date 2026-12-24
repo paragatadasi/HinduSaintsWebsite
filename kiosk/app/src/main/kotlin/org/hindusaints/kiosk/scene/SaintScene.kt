@@ -6,17 +6,19 @@ import android.graphics.RectF
 import android.text.SpannableStringBuilder
 import android.text.Spanned
 import android.text.style.RelativeSizeSpan
+import org.hindusaints.kiosk.R
 import org.hindusaints.kiosk.content.Post
 import org.hindusaints.kiosk.core.Anim
 import org.hindusaints.kiosk.core.Frame
 import org.hindusaints.kiosk.core.Grip
-import org.hindusaints.kiosk.core.Heading
 import org.hindusaints.kiosk.core.Layer
 import org.hindusaints.kiosk.core.Palette
 import org.hindusaints.kiosk.core.Screen
 import org.hindusaints.kiosk.core.Scroll
 import org.hindusaints.kiosk.core.TextBlock
 import org.hindusaints.kiosk.core.Type
+import org.hindusaints.kiosk.core.Words
+import org.hindusaints.kiosk.core.fittingText
 import org.hindusaints.kiosk.core.ramp
 import org.hindusaints.kiosk.core.withAlpha
 import org.hindusaints.kiosk.image.Atlas
@@ -55,13 +57,13 @@ class SaintScene(stage: Stage, private val person: Stop.Person, from: Origin?) :
     /** "Virpur" says nothing new beside "Rajkot / Virpur". */
     private val facts = (saint.places.map { it.name } + saint.traditions.map { it.name }).let { all -> all.filterIndexed { index, name -> all.withIndex().none { (other, longer) -> other != index && name in longer && (longer != name || other < index) } } }.joinToString("  ·  ").takeIf { it.isNotEmpty() }?.let { TextBlock(it, Type.italic(33f, Palette.CLAY), COLUMN, 2, lineSpacing = 1.16f) }
     private val about = saint.about?.let { TextBlock(set(it), Type.serif(38f), COLUMN, lineSpacing = 1.36f) }
-    private val reading = Heading("The", if (post == null && reels.isNotEmpty()) "reels" else "post", 58f)
-    private val meeting = Heading("Meet", "next", 58f)
+    private val reading = Words.heading(if (post == null && reels.isNotEmpty()) R.string.the_reels else R.string.the_post, 58f, 560f)
+    private val meeting = Words.heading(R.string.meet_next, 58f)
     private val link = Type.sans(28f)
-    private val reasons = saint.kin.map { kin -> kin.reason?.let { TextBlock(it, Type.italic(28f, Palette.SOFT), KIN - 6f, 1) } }
+    private val reasons = saint.kin.map { kin -> kin.reason?.let { TextBlock(Words.reason(it), Type.italic(28f, Palette.SOFT), KIN - 6f, 1) } }
     private val qr = Qr(stage.images, "${stage.site}/saints/${saint.id}")
-    private val take = TextBlock("Take this page with you", Type.serif(50f), 620f, 2, lineSpacing = 1.02f)
-    private val hint = TextBlock("Point your phone’s camera at the code.", Type.serif(31f, Palette.SOFT), 620f, 2, lineSpacing = 1.2f)
+    private val take = fittingText(Words[R.string.take], 640f, 50f, 38f, 2, spacing = 1.02f) { Type.serif(it) }
+    private val hint = TextBlock(Words[R.string.take_hint], Type.serif(31f, Palette.SOFT), 640f, 2, lineSpacing = 1.2f)
 
     // Everything on the paper, from top to bottom. The paper begins where the cover ends.
     private val factsTop = 46f
@@ -212,8 +214,8 @@ class SaintScene(stage: Stage, private val person: Stop.Person, from: Origin?) :
     private fun drawPost(canvas: Canvas) {
         reading.draw(canvas, Screen.EDGE, postTop + 44f, 1f)
         val count = listOfNotNull(
-            reels.size.takeIf { it > 0 }?.let { if (it == 1) "1 reel" else "$it reels" },
-            post?.let { "${it.slides.size} pages" }
+            reels.size.takeIf { it > 0 }?.let { Words.count(R.plurals.reels, it) },
+            post?.let { Words.count(R.plurals.pages, it.slides.size) }
         ).joinToString("  ·  ")
         Cover.drawArrow(canvas, Screen.WIDTH - Screen.EDGE, postTop + 33f, 34f, Palette.CLAY, 2.4f)
         canvas.drawText(count, Screen.WIDTH - Screen.EDGE - 48f - link.measureText(count), postTop + 42f, link)

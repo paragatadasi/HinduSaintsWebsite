@@ -1,9 +1,12 @@
 package org.hindusaints.kiosk.gallery
 
 import android.graphics.Canvas
+import org.hindusaints.kiosk.R
 import org.hindusaints.kiosk.content.Saint
 import org.hindusaints.kiosk.core.Screen
 import org.hindusaints.kiosk.core.Type
+import org.hindusaints.kiosk.core.Words
+import org.hindusaints.kiosk.core.fit
 import org.hindusaints.kiosk.core.mix
 import org.hindusaints.kiosk.core.ramp
 import org.hindusaints.kiosk.core.withAlpha
@@ -19,6 +22,10 @@ import kotlin.math.abs
 class Poster(private val stage: Stage) {
     private val brand = Type.caps(44f)
     private val invitation = Type.italic(50f)
+
+    /** Whoever comes by should see that their language is here, so every other cover invites in another one. */
+    private val invitations by lazy { Words.everywhere(R.string.touch) }
+    private fun invite(saint: Saint): String = if (saint.index % 2 == 0) Words[R.string.touch] else invitations[saint.index / 2 % invitations.size]
     private val low get() = Screen.height - 1920f
 
     fun prepare(saint: Saint) {
@@ -47,7 +54,8 @@ class Poster(private val stage: Stage) {
         if (bright > 0f) {
             val color = cover.ground.words.withAlpha(bright)
             canvas.drawText("HINDU SAINTS", Cover.SIDE, 104f, brand.apply { this.color = color })
-            canvas.drawText("Touch to begin", Cover.SIDE, sheet - 150f, invitation.apply { this.color = color })
+            val words = invite(saint)
+            canvas.drawText(words, Cover.SIDE, sheet - 150f, invitation.fit(words, 760f, 50f).apply { this.color = color })
             Cover.drawArrow(canvas, mix(0.86f, 0.935f, bright) * Cover.WIDE, sheet - 165f, 92f, color, 3.4f)
         }
         canvas.restore()

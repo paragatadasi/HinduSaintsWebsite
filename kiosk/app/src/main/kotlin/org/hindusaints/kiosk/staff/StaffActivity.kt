@@ -3,10 +3,10 @@ package org.hindusaints.kiosk.staff
 import android.app.Activity
 import android.app.ActivityManager
 import android.content.Intent
+import android.content.res.ColorStateList
 import android.graphics.Typeface
 import android.graphics.drawable.GradientDrawable
 import android.graphics.drawable.RippleDrawable
-import android.content.res.ColorStateList
 import android.os.Build
 import android.os.Bundle
 import android.os.Handler
@@ -27,6 +27,7 @@ import android.widget.TextView
 import org.hindusaints.kiosk.BuildConfig
 import org.hindusaints.kiosk.KioskApp
 import org.hindusaints.kiosk.content.Sync
+import org.hindusaints.kiosk.core.Language
 import org.hindusaints.kiosk.core.Palette
 import org.hindusaints.kiosk.core.Type
 import org.hindusaints.kiosk.core.withAlpha
@@ -134,6 +135,7 @@ class StaffActivity : Activity() {
 
         list.section("Screen")
         list.addView(stepper("Start over after", { "${settings.patience} seconds" }) { settings.patience = (settings.patience + it * 15).coerceIn(30, 600) })
+        list.addView(stepper("Language at the start", { settings.language.title }) { settings.language = Language.entries[(settings.language.ordinal + it).mod(Language.entries.size)] })
         list.addView(stepper("Height of the lower panel", { "${(settings.lift / LIFT_STEP)}" }) { settings.lift = (settings.lift + it * LIFT_STEP).coerceIn(LIFT_STEP, 480) })
         list.addView(switch("Sound of reels", settings.sound) { settings.sound = it })
         list.addView(switch("Dark at night", settings.night) {

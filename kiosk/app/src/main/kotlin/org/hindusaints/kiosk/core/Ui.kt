@@ -5,6 +5,9 @@ import android.content.res.AssetManager
 import android.graphics.Canvas
 import android.graphics.Paint
 import android.graphics.Typeface
+import android.graphics.fonts.Font
+import android.graphics.fonts.FontFamily
+import android.os.Build
 import android.text.Layout
 import android.text.StaticLayout
 import android.text.TextPaint
@@ -86,7 +89,10 @@ fun Int.withAlpha(alpha: Float): Int {
     return (this and 0x00FFFFFF) or ((own * alpha.coerceIn(0f, 1f)).toInt() shl 24)
 }
 
-/** One serif for everything there is to read, and Android's own letters for what there is to press. */
+/**
+ * One serif for everything there is to read, and Android's own letters for what there is to press. Scripts the
+ * serif does not have come from Android, which has all of India's and those of Russian.
+ */
 object Type {
     private lateinit var regular: Typeface
     private lateinit var medium: Typeface
@@ -94,10 +100,15 @@ object Type {
     private val system: Typeface by lazy { Typeface.create("sans-serif-medium", Typeface.NORMAL) }
 
     fun load(assets: AssetManager) {
-        regular = Typeface.createFromAsset(assets, "fonts/text_regular.ttf")
-        medium = Typeface.createFromAsset(assets, "fonts/text_medium.ttf")
-        italic = Typeface.createFromAsset(assets, "fonts/text_italic.ttf")
+        regular = face(assets, "fonts/text_regular.ttf")
+        medium = face(assets, "fonts/text_medium.ttf")
+        italic = face(assets, "fonts/text_italic.ttf")
     }
+
+    /** From Android 10 a missing script is taken from the serifs of the system, before that from its plain letters. */
+    private fun face(assets: AssetManager, path: String): Typeface =
+        if (Build.VERSION.SDK_INT < 29) Typeface.createFromAsset(assets, path)
+        else Typeface.CustomFallbackBuilder(FontFamily.Builder(Font.Builder(assets, path).build()).build()).setSystemFallback("serif").build()
 
     /** Titles are set tight, reading text is not. */
     fun serif(size: Float, color: Int = Palette.INK, spacing: Float = if (size > 44f) -0.025f else 0f) = paint(regular, size, color, spacing)
@@ -141,6 +152,8 @@ class TextBlock(
         )
         .setLineSpacing(0f, lineSpacing)
         .setIncludePad(false)
+        // Letters of India reach higher and lower than Latin ones, and the lines make room for them.
+        .apply { if (Build.VERSION.SDK_INT >= 28) setUseLineSpacingFromFallbacks(true) }
         .setMaxLines(maxLines)
         .setEllipsize(TextUtils.TruncateAt.END)
         .setBreakStrategy(if (align == Align.CENTRE) Layout.BREAK_STRATEGY_BALANCED else Layout.BREAK_STRATEGY_HIGH_QUALITY)
@@ -172,7 +185,7 @@ class TextBlock(
 /** The largest size, up to [size], at which the text fits in the given lines and no word has to be broken. */
 fun fittingText(text: String, width: Float, size: Float, smallest: Float, lines: Int, align: Align = Align.LEFT, spacing: Float = 1f, paint: (Float) -> TextPaint): TextBlock {
     var current = size
-    val longest = paint(size).let { own -> text.split(' ').maxOf { own.measureText(it) } }
+    val longest = paint(size).let { own -> text.split(' ', '\n').maxOf { own.measureText(it) } }
     if (longest > width - 2f) current = (size * (width - 2f) / longest).coerceAtLeast(12f)
     while (true) {
         val block = TextBlock(text, paint(current), width, if (current <= smallest) lines else Int.MAX_VALUE, align, spacing)
@@ -181,15 +194,43 @@ fun fittingText(text: String, width: Float, size: Float, smallest: Float, lines:
     }
 }
 
-/** A title in two voices, the second one leaning: "Through *the centuries*". */
-class Heading(private val first: String, private val second: String = "", size: Float = 96f) {
+/** Sets this type at [size], or smaller when [text] would not fit into [room]. Words differ in length from language to language. */
+fun <T : Paint> T.fit(text: String, room: Float, size: Float): T = apply {
+    textSize = size
+    val wide = measureText(text)
+    if (wide > room) textSize = size * room / wide
+}
+
+/** A title in two voices, the second one leaning: "Through *the centuries*". It becomes smaller rather than wider than [room]. */
+class Heading(private val first: String, private val second: String = "", size: Float = 96f, room: Float = Screen.WIDTH - 2 * Screen.EDGE) {
     private val upright = Type.serif(size)
     private val leaning = Type.italic(size)
-    private val at = if (second.isEmpty()) 0f else upright.measureText("$first ")
-    val width = if (second.isEmpty()) upright.measureText(first) else at + leaning.measureText(second)
 
-    fun draw(canvas: Canvas, x: Float, y: Float, alpha: Float) {
+    /** "Hindu-Heilige" is one word. */
+    private val gap = if (second.isEmpty() || first.endsWith('-')) "" else " "
+    private val at: Float
+    val width: Float
+
+    init {
+        val both = arrayOf(upright, leaning)
+        // The scripts of India reach further down, and their letters are wider. Set tight they would run into each other.
+        if (Words.language.indic) for (paint in both) {
+            paint.letterSpacing = 0f
+            paint.textSize = size * 0.74f
+        }
+        fun wide() = upright.measureText(first + gap) + leaning.measureText(second)
+        val whole = wide()
+        if (whole > room) for (paint in both) paint.textSize *= room / whole
+        at = upright.measureText(first + gap)
+        width = wide()
+    }
+
+    /** What hangs below the line of a script of India must not touch the words under the title. */
+    private val up = if (Words.language.indic) size * 0.07f else 0f
+
+    fun draw(canvas: Canvas, x: Float, line: Float, alpha: Float) {
         if (alpha <= 0.004f) return
+        val y = line - up
         canvas.drawText(first, x, y, upright.apply { color = Palette.INK.withAlpha(alpha) })
         if (second.isNotEmpty()) canvas.drawText(second, x + at, y, leaning.apply { color = Palette.INK.withAlpha(alpha) })
     }

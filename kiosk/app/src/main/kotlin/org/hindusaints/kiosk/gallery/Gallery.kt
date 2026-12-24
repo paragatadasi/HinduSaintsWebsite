@@ -98,6 +98,12 @@ class Gallery(val stage: Stage) {
         under = -1
     }
 
+    /** Everything stays where it is and says the same in another language. */
+    fun speak() {
+        arrangements.values.forEach { it.speak() }
+        Frame.wake()
+    }
+
     /** Throws the cards at home as a visitor would. */
     fun spin(by: Int) {
         (current as? Wheel)?.spin(by)

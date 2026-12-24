@@ -5,14 +5,14 @@ import android.graphics.Canvas
 import android.graphics.Paint
 import android.graphics.RectF
 import android.os.SystemClock
+import org.hindusaints.kiosk.R
 import org.hindusaints.kiosk.core.Frame
 import org.hindusaints.kiosk.core.Grip
-import org.hindusaints.kiosk.core.Heading
 import org.hindusaints.kiosk.core.Palette
 import org.hindusaints.kiosk.core.Screen
 import org.hindusaints.kiosk.core.Spring
-import org.hindusaints.kiosk.core.TextBlock
 import org.hindusaints.kiosk.core.Type
+import org.hindusaints.kiosk.core.Words
 import org.hindusaints.kiosk.core.drawTextCentred
 import org.hindusaints.kiosk.core.drawTextRight
 import org.hindusaints.kiosk.core.fittingText
@@ -224,7 +224,7 @@ class PostScene(stage: Stage, private val reading: Stop.Reading, from: Origin?) 
         val position = turn.value
         Cover.drawArrow(canvas, 540f - 300f, pager, -86f, Palette.CLAY.withAlpha(shown * mix(0.22f, 1f, position.coerceIn(0f, 1f))), 3.4f)
         Cover.drawArrow(canvas, 540f + 300f, pager, 86f, Palette.CLAY.withAlpha(shown * mix(0.22f, 1f, (last - position).coerceIn(0f, 1f))), 3.4f)
-        if (goal >= last) canvas.drawTextCentred("The end", 540f, pager + 14f, done.apply { color = Palette.INK.withAlpha(shown) }) else if (!watching || cinema.length > 0) {
+        if (goal >= last) canvas.drawTextCentred(Words[R.string.the_end], 540f, pager + 14f, done.apply { color = Palette.INK.withAlpha(shown) }) else if (!watching || cinema.length > 0) {
             val here = if (watching) clock(cinema.position) else two(goal + 1)
             val all = " / " + if (watching) clock(cinema.length) else two(pages.size)
             val left = 540f - (number.measureText(here) + number.measureText(all)) / 2
@@ -350,12 +350,12 @@ class PostScene(stage: Stage, private val reading: Stop.Reading, from: Origin?) 
 
     /** After the last page: the saint, a link to take away, and more posts. */
     private inner class Ending {
-        private val heading = if (saint != null) Heading("Now meet", "the saint", 62f) else Heading("The", "end", 62f)
-        private val more = Heading("More", "posts", 62f)
+        private val heading = Words.heading(if (saint != null) R.string.now_meet else R.string.end_title, 62f)
+        private val more = Words.heading(R.string.more_posts, 62f)
         private val posts = stage.archive?.posts.orEmpty().let { all -> (1..4).mapNotNull { step -> all.getOrNull((post.index + step) % all.size) } }.filter { it !== post }
         private val qr = Qr(stage.images, post.url.ifEmpty { stage.site })
-        private val note = TextBlock("This post\nis on Instagram", Type.serif(44f), 360f, 3, lineSpacing = 1.04f)
-        private val hint = TextBlock("Point your phone’s camera at the code, or follow @hindu_saints.", Type.serif(30f, Palette.SOFT), 350f, 5, lineSpacing = 1.22f)
+        private val note = fittingText(Words[R.string.post_note], 390f, 44f, 32f, 3, spacing = 1.04f) { Type.serif(it) }
+        private val hint = fittingText(Words[R.string.post_hint], 380f, 30f, 22f, 4, spacing = 1.18f) { Type.serif(it, Palette.SOFT) }
 
         // Spread over the room there is, so a taller or shorter panel stays balanced.
         private val spare = ((room - 1130f) / 2).coerceIn(0f, 60f)
@@ -430,7 +430,6 @@ class PostScene(stage: Stage, private val reading: Stop.Reading, from: Origin?) 
         /** A hand that lay on the page this many milliseconds did not mean to tap it. */
         private const val RESTING = 700L
 
-        private val months = listOf("January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December")
         /** 75000 milliseconds as "1:15". */
         fun clock(milliseconds: Int) = (milliseconds / 1000).let { "${it / 60}:${two(it % 60)}" }
         private fun two(number: Int) = number.toString().padStart(2, '0')
@@ -438,13 +437,13 @@ class PostScene(stage: Stage, private val reading: Stop.Reading, from: Origin?) 
         /** "2026-07-25T06:58:43Z" as "25 July 2026". */
         fun readableDate(posted: String): String {
             val parts = parts(posted) ?: return ""
-            return "${parts[2]} ${months[parts[1] - 1]} ${parts[0]}"
+            return Words.date(parts[0], parts[1], parts[2])
         }
 
         /** The same moment as "July 2026". */
         fun readableMonth(posted: String): String {
             val parts = parts(posted) ?: return ""
-            return "${months[parts[1] - 1]} ${parts[0]}"
+            return Words.date(parts[0], parts[1], null)
         }
 
         private fun parts(posted: String) = posted.take(10).split('-').mapNotNull { it.toIntOrNull() }.takeIf { it.size == 3 && it[1] in 1..12 }

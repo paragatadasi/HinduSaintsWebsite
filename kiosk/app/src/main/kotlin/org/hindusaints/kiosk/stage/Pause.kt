@@ -3,13 +3,16 @@ package org.hindusaints.kiosk.stage
 import android.graphics.Canvas
 import android.graphics.Paint
 import android.graphics.RectF
+import org.hindusaints.kiosk.R
 import org.hindusaints.kiosk.core.Anim
 import org.hindusaints.kiosk.core.Ease
-import org.hindusaints.kiosk.core.Heading
 import org.hindusaints.kiosk.core.Palette
 import org.hindusaints.kiosk.core.Screen
 import org.hindusaints.kiosk.core.Type
+import org.hindusaints.kiosk.core.Words
 import org.hindusaints.kiosk.core.drawTextCentred
+import org.hindusaints.kiosk.core.fit
+import org.hindusaints.kiosk.core.spoken
 import org.hindusaints.kiosk.core.withAlpha
 
 /** Asks before starting over, so nobody loses their place while reading slowly. */
@@ -18,7 +21,7 @@ class Pause(private val stage: Stage) {
     private val left = Anim(1f)
     private val paint = Paint(Paint.ANTI_ALIAS_FLAG or Paint.FILTER_BITMAP_FLAG)
     private val area = RectF()
-    private val title by lazy { Heading("Still", "looking?", 104f) }
+    private val title by spoken { Words.heading(R.string.pause_title, 104f) }
     private val hint by lazy { Type.serif(36f, Palette.SOFT) }
 
     fun show(passed: Float) {
@@ -55,7 +58,8 @@ class Pause(private val stage: Stage) {
         paint.color = Palette.LINE.withAlpha(alpha)
         canvas.drawRect(540f - 250f, low, 540f + 250f, low + 1.6f, paint)
         title.draw(canvas, 540f - title.width / 2, low + 150f, alpha)
-        canvas.drawTextCentred("Touch the screen to stay here", 540f, low + 218f, hint.apply { color = Palette.SOFT.withAlpha(alpha) })
+        val how = Words[R.string.pause_hint]
+        canvas.drawTextCentred(how, 540f, low + 218f, hint.fit(how, 940f, 36f).apply { color = Palette.SOFT.withAlpha(alpha) })
     }
 
     companion object {

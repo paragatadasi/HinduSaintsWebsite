@@ -3,15 +3,18 @@ package org.hindusaints.kiosk.gallery
 import android.graphics.Canvas
 import android.graphics.Paint
 import android.graphics.RectF
+import org.hindusaints.kiosk.R
 import org.hindusaints.kiosk.content.find
 import org.hindusaints.kiosk.content.nextLetters
 import org.hindusaints.kiosk.core.Frame
 import org.hindusaints.kiosk.core.Grip
-import org.hindusaints.kiosk.core.Heading
 import org.hindusaints.kiosk.core.Palette
 import org.hindusaints.kiosk.core.Screen
 import org.hindusaints.kiosk.core.Type
+import org.hindusaints.kiosk.core.Words
 import org.hindusaints.kiosk.core.drawTextCentred
+import org.hindusaints.kiosk.core.fit
+import org.hindusaints.kiosk.core.spoken
 import org.hindusaints.kiosk.core.withAlpha
 import org.hindusaints.kiosk.image.Atlas
 import org.hindusaints.kiosk.image.Look
@@ -40,7 +43,7 @@ class Find(gallery: Gallery) : Arrangement(gallery) {
     private val keys = ArrayList<Key>()
     private val keyTop get() = Screen.dockTop - 4 * KEY - 24f
     private val paint = Paint(Paint.ANTI_ALIAS_FLAG)
-    private val title = Heading("Find", "a saint")
+    private val title by spoken { Words.heading(R.string.find_title) }
     private val letters = Type.serif(45f, spacing = 0f)
     private val words = Type.serif(31f)
     private val query = Type.serif(88f)
@@ -125,12 +128,11 @@ class Find(gallery: Gallery) : Arrangement(gallery) {
         paint.color = Palette.LINE.withAlpha(alpha)
         canvas.drawRect(Screen.EDGE, 176f, Screen.WIDTH - Screen.EDGE, 177.6f, paint)
         val said = when {
-            typed.isEmpty() -> "Type a name or a place"
-            found.isEmpty() -> "Nobody by that name yet. Try fewer letters."
-            found.size == 1 -> "1 saint"
-            else -> "${found.size} saints"
+            typed.isEmpty() -> Words[R.string.find_hint]
+            found.isEmpty() -> Words[R.string.find_none]
+            else -> Words.count(R.plurals.saints, found.size)
         }
-        canvas.drawText(said, Screen.EDGE + 2f, 222f, note.apply { color = Palette.SOFT.withAlpha(alpha) })
+        canvas.drawText(said, Screen.EDGE + 2f, 222f, note.fit(said, Screen.WIDTH - 2 * Screen.EDGE, 31f).apply { color = Palette.SOFT.withAlpha(alpha) })
         drawKeys(canvas, alpha)
     }
 
@@ -144,7 +146,9 @@ class Find(gallery: Gallery) : Arrangement(gallery) {
             paint.color = Palette.SHADE.withAlpha(alpha * if (leads) 1f else 0.4f)
             canvas.drawRoundRect(key.area, 6f, 6f, paint)
             val type = if (letter) letters else words
-            canvas.drawTextCentred(key.label, key.area.centerX(), key.area.centerY() + type.textSize * 0.33f, type.apply { color = Palette.INK.withAlpha(alpha * if (leads) 1f else 0.24f) })
+            val label = names[key.label]?.let { Words[it] } ?: key.label
+            if (!letter) type.fit(label, key.area.width() - 24f, 31f)
+            canvas.drawTextCentred(label, key.area.centerX(), key.area.centerY() + type.textSize * 0.33f, type.apply { color = Palette.INK.withAlpha(alpha * if (leads) 1f else 0.24f) })
         }
     }
 
@@ -174,8 +178,9 @@ class Find(gallery: Gallery) : Arrangement(gallery) {
         const val SIDE = Screen.EDGE
         const val RESULTS = 260f
         const val LARGEST = 310f
-        const val CLEAR = "Clear"
-        const val SPACE = "Space"
-        const val DELETE = "Delete"
+        const val CLEAR = "clear"
+        const val SPACE = "space"
+        const val DELETE = "delete"
+        val names = mapOf(CLEAR to R.string.clear, SPACE to R.string.space, DELETE to R.string.delete)
     }
 }

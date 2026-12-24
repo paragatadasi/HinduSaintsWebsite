@@ -14,6 +14,7 @@ import android.graphics.Shader
 import org.hindusaints.kiosk.content.Saint
 import org.hindusaints.kiosk.core.Palette
 import org.hindusaints.kiosk.core.Type
+import org.hindusaints.kiosk.core.Words
 import org.hindusaints.kiosk.core.mix
 import org.hindusaints.kiosk.core.withAlpha
 import kotlin.math.abs
@@ -167,7 +168,7 @@ class Cover(val saint: Saint, val print: Print, face: FloatArray?) {
     }
 
     private val over = (saint.places.firstOrNull()?.name ?: saint.traditions.firstOrNull()?.name).orEmpty().substringBefore(',').uppercase()
-    val dates = saint.dates.orEmpty()
+    val dates get() = Words.dates(saint.dates.orEmpty())
     private val lines: List<String>
     private val size: Float
 

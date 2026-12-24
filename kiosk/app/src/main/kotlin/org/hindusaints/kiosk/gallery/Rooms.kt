@@ -4,20 +4,23 @@ import android.graphics.Canvas
 import android.graphics.Paint
 import android.graphics.RectF
 import android.text.TextUtils
+import org.hindusaints.kiosk.R
 import org.hindusaints.kiosk.content.Area
 import org.hindusaints.kiosk.content.Museum
 import org.hindusaints.kiosk.content.Region
 import org.hindusaints.kiosk.content.Vitrine
 import org.hindusaints.kiosk.core.Frame
 import org.hindusaints.kiosk.core.Grip
-import org.hindusaints.kiosk.core.Heading
 import org.hindusaints.kiosk.core.Palette
 import org.hindusaints.kiosk.core.Screen
 import org.hindusaints.kiosk.core.TextBlock
 import org.hindusaints.kiosk.core.Type
+import org.hindusaints.kiosk.core.Words
 import org.hindusaints.kiosk.core.drawTextCentred
+import org.hindusaints.kiosk.core.fit
 import org.hindusaints.kiosk.core.fittingText
 import org.hindusaints.kiosk.core.follow
+import org.hindusaints.kiosk.core.spoken
 import org.hindusaints.kiosk.core.withAlpha
 import kotlin.math.abs
 import kotlin.math.hypot
@@ -48,7 +51,7 @@ class Rooms(gallery: Gallery, private val museum: Museum) : Arrangement(gallery)
     private val strength = FloatArray(museum.vitrines.size)
     private val glow = FloatArray(museum.vitrines.size)
 
-    private val title = Heading("The", "museum")
+    private val title by spoken { Words.heading(R.string.museum_title) }
     private val hint = Type.serif(29f)
     private val upright = Type.serif(31f)
     private val leaning = Type.italic(31f)
@@ -73,6 +76,8 @@ class Rooms(gallery: Gallery, private val museum: Museum) : Arrangement(gallery)
         }
     }
 
+    override fun speak() = describe()
+
     private fun choose(region: Region?, vitrine: Vitrine?, animate: Boolean = true) {
         if (region === this.region && vitrine === this.vitrine) return
         this.region = region
@@ -81,16 +86,22 @@ class Rooms(gallery: Gallery, private val museum: Museum) : Arrangement(gallery)
         others = vitrine?.others.orEmpty().map { TextUtils.ellipsize(it, person, COLUMN - 30f, TextUtils.TruncateAt.END).toString() }
         val columns = (others.size + LINES - 1) / LINES
         tray.show(shown.map { it.index }.distinct(), animate, if (columns == 0) 0f else columns * COLUMN + if (shown.isEmpty()) 0f else 30f)
-        name = fittingText(vitrine?.title ?: region?.name ?: "Vitrine ${vitrine?.number}", Screen.WIDTH - 2 * Screen.EDGE, 58f, 38f, 2, spacing = 1.04f) { Type.serif(it) }
-        val count = vitrine?.everybody ?: region?.vitrines.orEmpty().sumOf { it.everybody }
-        val people = if (count == 1) "1 saint" else "$count saints"
-        caption = listOfNotNull(
-            if (vitrine != null) "Vitrine ${vitrine.number}" else region?.let { if (it.vitrines.size == 1) "1 vitrine" else "${it.vitrines.size} vitrines" },
-            region?.name?.takeIf { vitrine?.title != null },
-            people.takeIf { count > 0 }
-        ).joinToString("  ·  ")
+        describe()
         if (animate) gallery.stage.tick(vitrine?.index ?: (museum.vitrines.size + (region?.index ?: 0)))
         Frame.wake()
+    }
+
+    private fun describe() {
+        val vitrine = vitrine
+        val region = region
+        val numbered = vitrine?.let { Words[R.string.vitrine, it.number] }
+        name = fittingText(vitrine?.title ?: region?.name ?: numbered.orEmpty(), Screen.WIDTH - 2 * Screen.EDGE, 58f, 38f, 2, spacing = 1.04f) { Type.serif(it) }
+        val count = vitrine?.everybody ?: region?.vitrines.orEmpty().sumOf { it.everybody }
+        caption = listOfNotNull(
+            numbered ?: region?.let { Words.count(R.plurals.vitrines, it.vitrines.size) },
+            region?.name?.takeIf { vitrine?.title != null },
+            Words.count(R.plurals.saints, count).takeIf { count > 0 }
+        ).joinToString("  ·  ")
     }
 
     private fun wanted(vitrine: Vitrine) = if (vitrine.region != null && vitrine.region === region) 1f else 0f
@@ -124,8 +135,9 @@ class Rooms(gallery: Gallery, private val museum: Museum) : Arrangement(gallery)
         val alpha = shown.value
         if (alpha <= 0.004f) return
         title.draw(canvas, Screen.EDGE, 142f, alpha)
-        canvas.drawText("Slide a finger through the rooms", Screen.EDGE + 2f, 190f, hint.apply { color = Palette.SOFT.withAlpha(alpha) })
-        for (mark in museum.landmarks) drawLandmark(canvas, mark.name, mark.area, mark.here, alpha)
+        val how = Words[R.string.museum_hint]
+        canvas.drawText(how, Screen.EDGE + 2f, 190f, hint.fit(how, Screen.WIDTH - 2 * Screen.EDGE, 29f).apply { color = Palette.SOFT.withAlpha(alpha) })
+        for (mark in museum.landmarks) drawLandmark(canvas, if (mark.here) Words[R.string.you_are_here] else mark.name, mark.area, mark.here, alpha)
         for (each in museum.vitrines) {
             lay(each.area)
             area.inset(2.5f, 2.5f)
@@ -152,7 +164,7 @@ class Rooms(gallery: Gallery, private val museum: Museum) : Arrangement(gallery)
         }
         name?.let {
             it.draw(canvas, Screen.EDGE, tray.top - 24f - it.height, alpha)
-            canvas.drawText(caption, Screen.EDGE + 2f, tray.top - 38f - it.height, note.apply { color = Palette.CLAY.withAlpha(alpha) })
+            canvas.drawText(caption, Screen.EDGE + 2f, tray.top - 38f - it.height, note.fit(caption, Screen.WIDTH - 2 * Screen.EDGE, 31f).apply { color = Palette.CLAY.withAlpha(alpha) })
         }
         drawOthers(canvas, alpha)
     }
@@ -166,7 +178,8 @@ class Rooms(gallery: Gallery, private val museum: Museum) : Arrangement(gallery)
             paint.color = Palette.LINE.withAlpha(alpha)
             canvas.drawRect(left - 14f, tray.top, left - 12.4f, tray.top + LINES * LINE + 46f, paint)
         }
-        canvas.drawText(if (covers) "Also in this vitrine" else "In this vitrine", left + if (covers) 10f else 0f, tray.top + 24f, also.apply { color = Palette.CLAY.withAlpha(alpha) })
+        val who = Words[if (covers) R.string.also_here else R.string.only_here]
+        canvas.drawText(who, left + if (covers) 10f else 0f, tray.top + 24f, also.apply { color = Palette.CLAY.withAlpha(alpha) })
         person.color = Palette.SOFT.withAlpha(alpha)
         others.forEachIndexed { index, name ->
             val x = left + index / LINES * COLUMN + if (covers) 10f else 0f

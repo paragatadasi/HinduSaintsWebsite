@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <bool name="roman_centuries">false</bool>
+    <string name="title">"ഹൈന്ദവ|മഹാത്മാക്കൾ"</string>
+    <string name="encounter">"ഒരു മഹാത്മാവിനെ|പരിചയപ്പെടൂ"</string>
+    <string name="time">"കാലം"</string>
+    <string name="places">"സ്ഥലങ്ങൾ"</string>
+    <string name="traditions">"പാരമ്പര്യങ്ങൾ"</string>
+    <string name="museum">"മ്യൂസിയം"</string>
+    <string name="find">"തിരയുക"</string>
+    <string name="find_title">"മഹാത്മാവിനെ|കണ്ടെത്തൂ"</string>
+    <string name="find_hint">"പേരോ സ്ഥലമോ ടൈപ്പ് ചെയ്യുക"</string>
+    <string name="find_none">"ഈ പേരിൽ ഇതുവരെ ആരുമില്ല. കുറച്ച് അക്ഷരങ്ങൾ മാത്രം നൽകി നോക്കൂ."</string>
+    <string name="clear">"മായ്ക്കുക"</string>
+    <string name="space">"സ്പേസ്"</string>
+    <string name="delete">"നീക്കുക"</string>
+    <string name="vitrine">"ഷോകേസ് %s"</string>
+    <string name="time_title">"നൂറ്റാണ്ടുകളിലൂടെ|ഒരു യാത്ര"</string>
+    <string name="time_hint">"മുഖങ്ങൾക്കു മുകളിലൂടെ വിരലോടിക്കൂ"</string>
+    <string name="places_title">"ഇന്ത്യ|മുഴുവൻ"</string>
+    <string name="places_hint">"ഭൂപടത്തിലൂടെ വിരലോടിക്കൂ"</string>
+    <string name="museum_title">"നമ്മുടെ|മ്യൂസിയം"</string>
+    <string name="museum_hint">"മുറികളിലൂടെ വിരലോടിക്കൂ"</string>
+    <string name="also_here">"ഈ ഷോകേസിൽ ഇവരും"</string>
+    <string name="only_here">"ഈ ഷോകേസിൽ"</string>
+    <string name="posts">"പോസ്റ്റുകൾ"</string>
+    <string name="the_end">"അവസാനം"</string>
+    <string name="now_meet">"ഇനി പരിചയപ്പെടൂ|മഹാത്മാവിനെ"</string>
+    <string name="end_title">"ഇവിടെ|അവസാനം"</string>
+    <string name="more_posts">"കൂടുതൽ|പോസ്റ്റുകൾ"</string>
+    <string name="post_note">"ഈ പോസ്റ്റ്\nInstagram-ൽ ഉണ്ട്"</string>
+    <string name="post_hint">"ഫോൺ ക്യാമറ കോഡിനു നേരെ പിടിക്കുക, അല്ലെങ്കിൽ @hindu_saints പിന്തുടരുക."</string>
+    <string name="pause_title">"ഇപ്പോഴും|ഇവിടെയുണ്ടോ?"</string>
+    <string name="pause_hint">"ഇവിടെ തുടരാൻ സ്ക്രീനിൽ തൊടുക"</string>
+    <string name="the_post">"മുഴുവൻ|പോസ്റ്റ്"</string>
+    <string name="the_reels">"എല്ലാ|റീലുകളും"</string>
+    <string name="meet_next">"ഇവരെയും|പരിചയപ്പെടൂ"</string>
+    <string name="take">"ഈ പേജ് ഒപ്പം കൊണ്ടുപോകൂ"</string>
+    <string name="take_hint">"ഫോൺ ക്യാമറ കോഡിനു നേരെ പിടിക്കുക."</string>
+    <string name="path_hint">"നിങ്ങൾ പരിചയപ്പെടുന്നവർ\nഇവിടെ കാത്തിരിക്കും"</string>
+    <string name="home">"ഹോം"</string>
+    <string name="back">"പിന്നോട്ട്"</string>
+    <string name="your_path">"നിങ്ങളുടെ പാത"</string>
+    <string name="newest">"പുതിയവ"</string>
+    <string name="see_all">"എല്ലാം"</string>
+    <string name="touch">"തുടങ്ങാൻ തൊടുക"</string>
+    <string name="language">"ഭാഷ"</string>
+    <string name="century">"|-ാം| നൂറ്റാണ്ട്"</string>
+    <string name="century_odd">""</string>
+    <string name="era_one">"എല്ലാവരും\n%s നൂറ്റാണ്ട്"</string>
+    <string name="era_range">"%1$s മുതൽ\n%2$s നൂറ്റാണ്ട് വരെ"</string>
+    <string name="bce">" ബി.സി."</string>
+    <string name="same_tradition">"അതേ പാരമ്പര്യം"</string>
+    <string name="also_in">"%s-ലും"</string>
+    <string name="same_era">"അതേ കാലം"</string>
+    <string name="guru">"ഗുരു"</string>
+    <string name="disciple">"ശിഷ്യൻ"</string>
+    <string name="associated">"ബന്ധപ്പെട്ടത്"</string>
+    <string name="incarnation">"അവതാരം"</string>
+    <string name="lineage">"ഗുരുപരമ്പര"</string>
+    <string name="influence">"സ്വാധീനം"</string>
+    <string name="husband">"ഭർത്താവ്"</string>
+    <string name="wife">"ഭാര്യ"</string>
+    <string name="contemporary">"സമകാലികൻ"</string>
+    <string name="related">"ബന്ധപ്പെട്ടത്"</string>
+    <string name="household">"ഗൃഹം"</string>
+    <string name="family">"കുടുംബം"</string>
+    <string name="child">"സന്താനം"</string>
+    <string name="parent">"മാതാപിതാക്കൾ"</string>
+    <string name="son">"മകൻ"</string>
+    <string name="daughter">"മകൾ"</string>
+    <string name="father">"അച്ഛൻ"</string>
+    <string name="mother">"അമ്മ"</string>
+    <string name="born">"ജനനം %s"</string>
+    <string name="samadhi">"സമാധി %s"</string>
+    <string name="you_are_here">"നിങ്ങൾ ഇവിടെയാണ്"</string>
+    <plurals name="saints">
+        <item quantity="one">"%d മഹാത്മാവ്"</item>
+        <item quantity="other">"%d മഹാത്മാക്കൾ"</item>
+    </plurals>
+    <plurals name="reels">
+        <item quantity="one">"%d റീൽ"</item>
+        <item quantity="other">"%d റീലുകൾ"</item>
+    </plurals>
+    <plurals name="pages">
+        <item quantity="one">"%d പേജ്"</item>
+        <item quantity="other">"%d പേജുകൾ"</item>
+    </plurals>
+    <plurals name="vitrines">
+        <item quantity="one">"%d ഷോകേസ്"</item>
+        <item quantity="other">"%d ഷോകേസുകൾ"</item>
+    </plurals>
+    <plurals name="posts_line">
+        <item quantity="one">"@hindu_saints-ന്റെ %d പോസ്റ്റ്"</item>
+        <item quantity="other">"@hindu_saints-ന്റെ %d പോസ്റ്റുകൾ, പുതിയവ ആദ്യം"</item>
+    </plurals>
+</resources>

@@ -3,16 +3,19 @@ package org.hindusaints.kiosk.gallery
 import android.graphics.Canvas
 import android.graphics.Paint
 import android.graphics.RectF
+import org.hindusaints.kiosk.R
 import org.hindusaints.kiosk.content.Saint
 import org.hindusaints.kiosk.core.Frame
 import org.hindusaints.kiosk.core.Grip
-import org.hindusaints.kiosk.core.Heading
 import org.hindusaints.kiosk.core.Palette
 import org.hindusaints.kiosk.core.Screen
 import org.hindusaints.kiosk.core.Spring
 import org.hindusaints.kiosk.core.Type
+import org.hindusaints.kiosk.core.Words
 import org.hindusaints.kiosk.core.drawTextCentred
+import org.hindusaints.kiosk.core.fit
 import org.hindusaints.kiosk.core.ramp
+import org.hindusaints.kiosk.core.spoken
 import org.hindusaints.kiosk.core.withAlpha
 import org.hindusaints.kiosk.image.Atlas
 import org.hindusaints.kiosk.image.Cover
@@ -26,7 +29,8 @@ import kotlin.math.hypot
  */
 class Wheel(gallery: Gallery) : Arrangement(gallery) {
     private val fan = Fan(gallery.stage)
-    private val title = Heading("Hindu", "saints")
+    private val title by spoken { Words.heading(R.string.title, room = Screen.WIDTH - 2 * Screen.EDGE - 220f) }
+    private val encounter by spoken { Words.pair(R.string.encounter) }
     private val number = Type.serif(40f)
     private val label = Type.serif(37f, Palette.CREAM, -0.01f)
     private val leaning = Type.italic(37f, Palette.CREAM, -0.01f)
@@ -150,8 +154,8 @@ class Wheel(gallery: Gallery) : Arrangement(gallery) {
         canvas.save()
         canvas.translate(540f, sunY)
         canvas.scale(Screen.fit, Screen.fit)
-        canvas.drawTextCentred("Encounter", 0f, -6f, label.apply { color = Palette.CREAM.withAlpha(alpha) })
-        canvas.drawTextCentred("a saint", 0f, 36f, leaning.apply { color = Palette.CREAM.withAlpha(alpha) })
+        canvas.drawTextCentred(encounter.first, 0f, -6f, label.fit(encounter.first, 1.7f * SUN, 37f).apply { color = Palette.CREAM.withAlpha(alpha) })
+        canvas.drawTextCentred(encounter.second, 0f, 36f, leaning.fit(encounter.second, 1.6f * SUN, 37f).apply { color = Palette.CREAM.withAlpha(alpha) })
         canvas.restore()
     }
 

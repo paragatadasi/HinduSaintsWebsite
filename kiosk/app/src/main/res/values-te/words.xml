@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <bool name="roman_centuries">false</bool>
+    <string name="title">"హిందూ|సాధువులు"</string>
+    <string name="encounter">"ఒక సాధువును|కలవండి"</string>
+    <string name="time">"కాలం"</string>
+    <string name="places">"ప్రదేశాలు"</string>
+    <string name="traditions">"సంప్రదాయాలు"</string>
+    <string name="museum">"మ్యూజియం"</string>
+    <string name="find">"వెతకండి"</string>
+    <string name="find_title">"సాధువును|వెతకండి"</string>
+    <string name="find_hint">"పేరు లేదా ప్రదేశం టైప్ చేయండి"</string>
+    <string name="find_none">"ఈ పేరుతో ఇంకా ఎవరూ లేరు. తక్కువ అక్షరాలతో ప్రయత్నించండి."</string>
+    <string name="clear">"తుడిచివేయి"</string>
+    <string name="space">"స్పేస్"</string>
+    <string name="delete">"తొలగించు"</string>
+    <string name="vitrine">"షోకేస్ %s"</string>
+    <string name="time_title">"శతాబ్దాల|గుండా"</string>
+    <string name="time_hint">"ముఖాలపై వేలు జరపండి"</string>
+    <string name="places_title">"భారతదేశం|అంతటా"</string>
+    <string name="places_hint">"మ్యాప్‌పై వేలు జరపండి"</string>
+    <string name="museum_title">"మన|మ్యూజియం"</string>
+    <string name="museum_hint">"గదులపై వేలు జరపండి"</string>
+    <string name="also_here">"ఈ షోకేస్‌లో వీరు కూడా"</string>
+    <string name="only_here">"ఈ షోకేస్‌లో"</string>
+    <string name="posts">"పోస్టులు"</string>
+    <string name="the_end">"ముగింపు"</string>
+    <string name="now_meet">"ఇప్పుడు కలవండి|సాధువును"</string>
+    <string name="end_title">"ఇక్కడితో|ముగింపు"</string>
+    <string name="more_posts">"మరిన్ని|పోస్టులు"</string>
+    <string name="post_note">"ఈ పోస్ట్\nInstagramలో ఉంది"</string>
+    <string name="post_hint">"ఫోన్ కెమెరాను కోడ్ వైపు ఉంచండి లేదా @hindu_saints ను అనుసరించండి."</string>
+    <string name="pause_title">"ఇంకా|ఉన్నారా?"</string>
+    <string name="pause_hint">"ఇక్కడే ఉండటానికి స్క్రీన్‌ను తాకండి"</string>
+    <string name="the_post">"పూర్తి|పోస్ట్"</string>
+    <string name="the_reels">"అన్ని|రీల్స్"</string>
+    <string name="meet_next">"వీరిని కూడా|కలవండి"</string>
+    <string name="take">"ఈ పేజీని మీతో తీసుకెళ్లండి"</string>
+    <string name="take_hint">"ఫోన్ కెమెరాను కోడ్ వైపు ఉంచండి."</string>
+    <string name="path_hint">"మీరు కలిసే సాధువులు\nఇక్కడ మీ కోసం వేచి ఉంటారు"</string>
+    <string name="home">"హోమ్"</string>
+    <string name="back">"వెనుకకు"</string>
+    <string name="your_path">"మీ మార్గం"</string>
+    <string name="newest">"కొత్తవి"</string>
+    <string name="see_all">"అన్నీ"</string>
+    <string name="touch">"ప్రారంభించడానికి తాకండి"</string>
+    <string name="language">"భాష"</string>
+    <string name="century">"|వ| శతాబ్దం"</string>
+    <string name="century_odd">""</string>
+    <string name="era_one">"అందరూ\n%s శతాబ్దం"</string>
+    <string name="era_range">"%1$s నుండి\n%2$s శతాబ్దం వరకు"</string>
+    <string name="bce">" క్రీ.పూ."</string>
+    <string name="same_tradition">"అదే సంప్రదాయం"</string>
+    <string name="also_in">"%s లో కూడా"</string>
+    <string name="same_era">"అదే కాలం"</string>
+    <string name="guru">"గురువు"</string>
+    <string name="disciple">"శిష్యుడు"</string>
+    <string name="associated">"అనుబంధం"</string>
+    <string name="incarnation">"అవతారం"</string>
+    <string name="lineage">"పరంపర"</string>
+    <string name="influence">"ప్రభావం"</string>
+    <string name="husband">"భర్త"</string>
+    <string name="wife">"భార్య"</string>
+    <string name="contemporary">"సమకాలికులు"</string>
+    <string name="related">"సంబంధం"</string>
+    <string name="household">"గృహం"</string>
+    <string name="family">"కుటుంబం"</string>
+    <string name="child">"సంతానం"</string>
+    <string name="parent">"తల్లి లేదా తండ్రి"</string>
+    <string name="son">"కుమారుడు"</string>
+    <string name="daughter">"కుమార్తె"</string>
+    <string name="father">"తండ్రి"</string>
+    <string name="mother">"తల్లి"</string>
+    <string name="born">"జననం %s"</string>
+    <string name="samadhi">"సమాధి %s"</string>
+    <string name="you_are_here">"మీరు ఇక్కడ ఉన్నారు"</string>
+    <plurals name="saints">
+        <item quantity="one">"%d సాధువు"</item>
+        <item quantity="other">"%d సాధువులు"</item>
+    </plurals>
+    <plurals name="reels">
+        <item quantity="one">"%d రీల్"</item>
+        <item quantity="other">"%d రీల్స్"</item>
+    </plurals>
+    <plurals name="pages">
+        <item quantity="one">"%d పేజీ"</item>
+        <item quantity="other">"%d పేజీలు"</item>
+    </plurals>
+    <plurals name="vitrines">
+        <item quantity="one">"%d షోకేస్"</item>
+        <item quantity="other">"%d షోకేస్‌లు"</item>
+    </plurals>
+    <plurals name="posts_line">
+        <item quantity="one">"@hindu_saints నుండి %d పోస్ట్"</item>
+        <item quantity="other">"@hindu_saints నుండి %d పోస్టులు, కొత్తవి ముందు"</item>
+    </plurals>
+</resources>

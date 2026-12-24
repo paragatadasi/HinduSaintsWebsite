@@ -5,6 +5,7 @@ import android.graphics.LinearGradient
 import android.graphics.Paint
 import android.graphics.RectF
 import android.graphics.Shader
+import org.hindusaints.kiosk.R
 import org.hindusaints.kiosk.content.Archive
 import org.hindusaints.kiosk.content.Post
 import org.hindusaints.kiosk.core.Frame
@@ -13,11 +14,14 @@ import org.hindusaints.kiosk.core.Palette
 import org.hindusaints.kiosk.core.Screen
 import org.hindusaints.kiosk.core.Scroll
 import org.hindusaints.kiosk.core.Spring
-import org.hindusaints.kiosk.core.TextBlock
 import org.hindusaints.kiosk.core.Type
+import org.hindusaints.kiosk.core.Words
 import org.hindusaints.kiosk.core.drawTextCentred
 import org.hindusaints.kiosk.core.drawTextRight
+import org.hindusaints.kiosk.core.fit
+import org.hindusaints.kiosk.core.fittingText
 import org.hindusaints.kiosk.core.ramp
+import org.hindusaints.kiosk.core.spoken
 import org.hindusaints.kiosk.core.withAlpha
 import org.hindusaints.kiosk.image.Atlas
 import org.hindusaints.kiosk.image.Cover
@@ -25,7 +29,7 @@ import org.hindusaints.kiosk.image.Look
 import kotlin.math.abs
 
 /**
- * The narrow panel that never leaves: home, back, everything this visitor has seen, and the newest
+ * The narrow panel that never leaves: home, back, the language, everything this visitor has seen, and the newest
  * posts with the way to all of them. One touch returns to any of it, exactly as it was left.
  */
 class Dock(private val stage: Stage) {
@@ -49,7 +53,7 @@ class Dock(private val stage: Stage) {
     private val area = RectF()
     private val label = Type.sans(25f, Palette.INK)
     private val heading = Type.italic(27f, Palette.CLAY)
-    private val hint = TextBlock("The saints you meet\nwill wait for you here", Type.italic(28f, Palette.SOFT), 420f, 2, lineSpacing = 1.14f)
+    private val hint by spoken { fittingText(Words[R.string.path_hint], STRIP_RIGHT - STRIP_LEFT - 28f, 28f, 19f, 2, spacing = 1.14f) { Type.italic(it, Palette.SOFT) } }
 
     fun show(archive: Archive) {
         newest = archive.posts.take(NEWEST)
@@ -88,11 +92,14 @@ class Dock(private val stage: Stage) {
         area.set(HOME_X - 29f, top + 74f - 29f, HOME_X + 29f, top + 74f + 29f)
         paint.color = Palette.SUN
         if (disc == null) canvas.drawOval(area, paint) else canvas.drawBitmap(disc, null, area, paint)
-        canvas.drawTextCentred("Home", HOME_X, top + 140f, label.apply { color = Palette.INK })
+        name(canvas, Words[R.string.home], HOME_X, top, Palette.INK)
 
         val faint = 0.24f + 0.76f * backShown.value
         Cover.drawArrow(canvas, BACK_X - 29f, top + 74f, -58f, Palette.CLAY.withAlpha(faint), 3.2f)
-        canvas.drawTextCentred("Back", BACK_X, top + 140f, label.apply { color = Palette.INK.withAlpha(faint) })
+        name(canvas, Words[R.string.back], BACK_X, top, Palette.INK.withAlpha(faint))
+
+        Icon.LANGUAGE.draw(canvas, LANGUAGE_X, top + 74f, 62f, Palette.CLAY, 1f, 2.3f)
+        name(canvas, Words.language.title, LANGUAGE_X, top, Palette.INK)
 
         paint.color = Palette.LINE
         canvas.drawRect(STRIP_LEFT - 14f, top + 30f, STRIP_LEFT - 12.4f, top + Screen.DOCK - 22f, paint)
@@ -101,12 +108,15 @@ class Dock(private val stage: Stage) {
         drawNewest(canvas, top)
     }
 
+    private fun name(canvas: Canvas, text: String, x: Float, top: Float, color: Int) =
+        canvas.drawTextCentred(text, x, top + 140f, label.fit(text, BACK_X - HOME_X - 6f, 25f).apply { this.color = color })
+
     private fun drawPath(canvas: Canvas, top: Float) {
         if (thumbs.isEmpty()) {
             hint.draw(canvas, STRIP_LEFT + 14f, top + (Screen.DOCK - hint.height) / 2)
             return
         }
-        canvas.drawText("Your path", STRIP_LEFT + 10f, top + 35f, heading)
+        Words[R.string.your_path].let { canvas.drawText(it, STRIP_LEFT + 10f, top + 35f, heading.fit(it, STRIP_RIGHT - STRIP_LEFT - 30f, 27f)) }
         strip.draw(canvas, STRIP_LEFT, top + PICTURES, STRIP_RIGHT - STRIP_LEFT, 116f) { own ->
             thumbs.forEachIndexed { index, thumb ->
                 val x = STRIP_LEFT + PITCH / 2 + index * PITCH - strip.position
@@ -160,9 +170,12 @@ class Dock(private val stage: Stage) {
     }
 
     private fun drawNewest(canvas: Canvas, top: Float) {
-        canvas.drawText("Newest posts", STRIP_RIGHT + 34f, top + 35f, heading)
+        val all = Words[R.string.see_all]
+        label.fit(all, 150f, 25f)
+        val room = SEE_ALL - 40f - label.measureText(all) - 18f - (STRIP_RIGHT + 34f)
         Cover.drawArrow(canvas, SEE_ALL, top + 26f, 28f, Palette.CLAY, 2.4f)
-        canvas.drawTextRight("See all", SEE_ALL - 40f, top + 35f, label.apply { color = Palette.CLAY })
+        canvas.drawTextRight(all, SEE_ALL - 40f, top + 35f, label.apply { color = Palette.CLAY })
+        Words[R.string.newest].let { canvas.drawText(it, STRIP_RIGHT + 34f, top + 35f, heading.fit(it, room, 27f)) }
         newest.forEachIndexed { index, post -> cover(canvas, post, newestX(index), top + PICTURES + HIGH / 2) }
     }
 
@@ -174,7 +187,8 @@ class Dock(private val stage: Stage) {
         val middle = (HOME_X + BACK_X) / 2
         return when {
             x < middle -> press(x, y, 0f, middle) { stage.home() }
-            x < STRIP_LEFT - 13f -> if (stage.trail.canGoBack) press(x, y, middle, STRIP_LEFT - 14f) { stage.back() } else null
+            x > (BACK_X + LANGUAGE_X) / 2 && x < STRIP_LEFT - 13f -> press(x, y, (BACK_X + LANGUAGE_X) / 2, STRIP_LEFT - 14f) { stage.languages.show() }
+            x < STRIP_LEFT - 13f -> if (stage.trail.canGoBack) press(x, y, middle, (BACK_X + LANGUAGE_X) / 2) { stage.back() } else null
             x > STRIP_RIGHT + 13f && y < top + PICTURES - 4f -> {
                 area.set(STRIP_RIGHT + 14f, top + 2f, Screen.WIDTH, top + PICTURES - 4f)
                 stage.ripples.on(area, x, y, grip = object : Grip() {
@@ -242,13 +256,14 @@ class Dock(private val stage: Stage) {
     private companion object {
         const val BLACK = 0xFF000000.toInt()
         const val NEWEST = 3
-        const val HOME_X = 88f
-        const val BACK_X = 206f
-        const val STRIP_LEFT = 292f
+        const val HOME_X = 66f
+        const val BACK_X = 164f
+        const val LANGUAGE_X = 262f
+        const val STRIP_LEFT = 326f
         const val STRIP_RIGHT = 704f
 
         /** Four pictures and a part of the fifth, which says that there are more. */
-        const val PITCH = 94f
+        const val PITCH = 88f
         const val VEIL = 46f
         const val SEE_ALL = 1046f
 

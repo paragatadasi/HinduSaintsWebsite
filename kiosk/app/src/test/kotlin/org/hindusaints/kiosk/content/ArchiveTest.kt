@@ -79,11 +79,11 @@ class ArchiveTest {
 
     @Test fun `relationships come first and say what they are`() {
         val kin = archive.saint("mira")!!.kin
-        assertEquals("Guru", kin.first { it.saint.id == "ravidas" }.reason)
+        assertEquals(Reason(Tie.KNOWN, "Guru"), kin.first { it.saint.id == "ravidas" }.reason)
         assertEquals("ravidas", kin.first().saint.id)
         // Listed as related without a role: the reason is what they share, never a guess.
-        assertEquals("Same tradition", kin.first { it.saint.id == "kabir" }.reason)
-        assertEquals("Also in Varanasi", archive.saint("kabir")!!.kin.first { it.saint.id == "ravidas" }.reason)
+        assertEquals(Reason(Tie.TRADITION), kin.first { it.saint.id == "kabir" }.reason)
+        assertEquals(Reason(Tie.PLACE, "Varanasi"), archive.saint("kabir")!!.kin.first { it.saint.id == "ravidas" }.reason)
     }
 
     @Test fun `nobody is a dead end and nobody meets themselves`() {

@@ -11,10 +11,8 @@ import android.util.DisplayMetrics
 import android.util.Log
 import android.view.WindowManager
 import android.widget.FrameLayout
-import java.util.Calendar
-import kotlin.math.max
-import kotlin.math.min
 import org.hindusaints.kiosk.content.Sync
+import org.hindusaints.kiosk.core.Language
 import org.hindusaints.kiosk.core.Screen
 import org.hindusaints.kiosk.staff.StaffActivity
 import org.hindusaints.kiosk.stage.Cinema
@@ -26,6 +24,9 @@ import org.hindusaints.kiosk.system.Settings
 import org.hindusaints.kiosk.system.Speed
 import org.hindusaints.kiosk.system.clearBars
 import org.hindusaints.kiosk.system.fillScreen
+import java.util.Calendar
+import kotlin.math.max
+import kotlin.math.min
 
 class MainActivity : Activity() {
     private val app get() = application as KioskApp
@@ -117,6 +118,7 @@ class MainActivity : Activity() {
     override fun onResume() {
         super.onResume()
         stage.patience = app.settings.patience
+        stage.native = app.settings.language
         stage.cinema.sound = app.settings.sound
         Screen.lift = app.settings.lift.toFloat()
         stage.invalidate()
@@ -170,8 +172,8 @@ class MainActivity : Activity() {
     override fun onBackPressed() = stage.back()
 
     /**
-     * Debug builds can be sent straight to a saint or post, and to another website:
-     * am start -n … --es saint sri-kabir-devji, or --es server http://10.0.2.2:3000
+     * Debug builds can be sent straight to a saint or post, in any language, and to another website:
+     * am start -n … --es saint sri-kabir-devji --es language hi, or --es server http://10.0.2.2:3000
      */
     private fun drive(intent: Intent?) {
         if (!BuildConfig.DEBUG || intent == null) return
@@ -184,7 +186,8 @@ class MainActivity : Activity() {
 
     private fun visit(intent: Intent) {
         val archive = stage.archive ?: return
-        if (stage.resting && (intent.hasExtra("saint") || intent.hasExtra("post"))) stage.begin()
+        if (stage.resting && (intent.hasExtra("language") || intent.hasExtra("saint") || intent.hasExtra("post"))) stage.begin()
+        intent.getStringExtra("language")?.let { stage.speak(Language.of(it)) }
         intent.getStringExtra("saint")?.let(archive::saint)?.let { stage.open(Stop.Person(it)) }
         intent.getStringExtra("post")?.let(archive::post)?.let { stage.open(Stop.Reading(it)) }
         if (intent.hasExtra("rest")) stage.rest()

@@ -16,11 +16,13 @@ import org.hindusaints.kiosk.core.Align
 import org.hindusaints.kiosk.core.Anim
 import org.hindusaints.kiosk.core.Frame
 import org.hindusaints.kiosk.core.Grip
+import org.hindusaints.kiosk.core.Language
 import org.hindusaints.kiosk.core.Palette
 import org.hindusaints.kiosk.core.Screen
 import org.hindusaints.kiosk.core.TextBlock
 import org.hindusaints.kiosk.core.Touches
 import org.hindusaints.kiosk.core.Type
+import org.hindusaints.kiosk.core.Words
 import org.hindusaints.kiosk.gallery.Gallery
 import org.hindusaints.kiosk.image.Art
 import org.hindusaints.kiosk.image.Atlas
@@ -28,9 +30,9 @@ import org.hindusaints.kiosk.image.Cover
 import org.hindusaints.kiosk.image.Covers
 import org.hindusaints.kiosk.image.Images
 import org.hindusaints.kiosk.image.Look
+import org.hindusaints.kiosk.scene.PostScene
 import org.hindusaints.kiosk.scene.SaintScene
 import org.hindusaints.kiosk.scene.ShelfScene
-import org.hindusaints.kiosk.scene.PostScene
 
 /**
  * The one view of the app. It holds the gallery, the pages in front of it and the dock, and paints
@@ -50,6 +52,7 @@ class Stage(context: Context, val images: Images, val art: Art, val cinema: Cine
     private val touches = Touches(::pick)
     private val pause = Pause(this)
     private val pull = Pull(this)
+    val languages = Languages(this)
 
     /** Nobody is here; one cover after the other fills the screen. */
     var resting = true
@@ -57,6 +60,13 @@ class Stage(context: Context, val images: Images, val art: Art, val cinema: Cine
 
     /** Seconds without a touch before the screen asks, and then rests. */
     var patience = 90
+
+    /** The language every visit begins in. */
+    var native = Language.ENGLISH
+        set(value) {
+            field = value
+            if (resting) speak(value)
+        }
 
     private var touchedAt = SystemClock.elapsedRealtime()
 
@@ -142,6 +152,7 @@ class Stage(context: Context, val images: Images, val art: Art, val cinema: Cine
     }
 
     fun back() {
+        if (languages.hide()) return
         val stop = trail.back() ?: return
         ripples.clear(Screen.dockTop)
         dock.follow()
@@ -194,6 +205,24 @@ class Stage(context: Context, val images: Images, val art: Art, val cinema: Cine
         }
     }
 
+    /** Everything says the same in another language. The visitor stays exactly where they are. */
+    fun speak(language: Language) {
+        if (language == Words.language) return
+        Words.use(language)
+        val archive = archive ?: return
+        images.reprint(archive.saints.filter { Words.translates(it.dates) }.map { it.id })
+        gallery.speak()
+        ripples.clear(Screen.height)
+        val stop = front?.stop
+        if (stop != null) {
+            pull.letGo()
+            cinema.stop()
+            scenes.clear()
+            scenes.add(scene(stop, null).also { it.appearAtOnce() })
+        }
+        Frame.wake()
+    }
+
     private fun scene(stop: Stop, from: Origin?): Scene = when (stop) {
         is Stop.Person -> SaintScene(this, stop, from)
         is Stop.Reading -> PostScene(this, stop, from)
@@ -215,12 +244,14 @@ class Stage(context: Context, val images: Images, val art: Art, val cinema: Cine
         if (resting) return
         resting = true
         pause.hide()
+        languages.hide()
         touches.cancel()
         trail.forget()
         dock.follow()
         gallery.arrange(View.HOME)
         clear()
         gallery.rest.to(1f)
+        speak(native)
         images.trim()
         if (night) shade()
         onVisitor(false)
@@ -265,7 +296,11 @@ class Stage(context: Context, val images: Images, val art: Art, val cinema: Cine
             return gallery.awaken(x, y)
         }
         if (gallery.rest.value > 0.4f) return null
-        if (y >= Screen.dockTop - 4f) return dock.grip(x, y)
+        if (y >= Screen.dockTop - 4f) {
+            if (languages.hide()) return null
+            return dock.grip(x, y)
+        }
+        if (languages.open) return languages.grip(x, y)
         val front = front ?: return gallery.grip(x, y)
         if (front.open.value < 0.6f) return null
         return pull.edge(x, y, front) ?: front.grip(x, y)
@@ -277,7 +312,7 @@ class Stage(context: Context, val images: Images, val art: Art, val cinema: Cine
     /** Android's own Back gesture, from the start to the end of the swipe. */
     fun backStarted(left: Boolean) {
         val front = front
-        if (front != null && !resting) pull.start(front, if (left) 1f else -1f)
+        if (front != null && !resting && !languages.open) pull.start(front, if (left) 1f else -1f)
     }
 
     fun backMoved(progress: Float) = pull.follow(progress)
@@ -334,6 +369,7 @@ class Stage(context: Context, val images: Images, val art: Art, val cinema: Cine
         }
         // A film ends with its page, however the visitor leaves it.
         if (cinema.owner != null && cinema.owner !== front) post { if (cinema.owner !== this.front) cinema.stop() }
+        languages.draw(canvas)
         dock.draw(canvas, 1f - gallery.rest.value)
         ripples.draw(canvas)
         pause.draw(canvas)

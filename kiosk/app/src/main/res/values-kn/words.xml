@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <bool name="roman_centuries">false</bool>
+    <string name="title">"ಹಿಂದೂ|ಸಂತರು"</string>
+    <string name="encounter">"ಒಬ್ಬ ಸಂತರನ್ನು|ಭೇಟಿಯಾಗಿ"</string>
+    <string name="time">"ಕಾಲ"</string>
+    <string name="places">"ಸ್ಥಳಗಳು"</string>
+    <string name="traditions">"ಪರಂಪರೆಗಳು"</string>
+    <string name="museum">"ಮ್ಯೂಸಿಯಂ"</string>
+    <string name="find">"ಹುಡುಕಿ"</string>
+    <string name="find_title">"ಸಂತರನ್ನು|ಹುಡುಕಿ"</string>
+    <string name="find_hint">"ಹೆಸರು ಅಥವಾ ಸ್ಥಳವನ್ನು ಬರೆಯಿರಿ"</string>
+    <string name="find_none">"ಈ ಹೆಸರಿನವರು ಇನ್ನೂ ಇಲ್ಲ. ಕಡಿಮೆ ಅಕ್ಷರಗಳಿಂದ ಪ್ರಯತ್ನಿಸಿ."</string>
+    <string name="clear">"ಅಳಿಸಿ"</string>
+    <string name="space">"ಸ್ಪೇಸ್"</string>
+    <string name="delete">"ತೆಗೆ"</string>
+    <string name="vitrine">"ಶೋಕೇಸ್ %s"</string>
+    <string name="time_title">"ಶತಮಾನಗಳ|ಮೂಲಕ"</string>
+    <string name="time_hint">"ಮುಖಗಳ ಮೇಲೆ ಬೆರಳನ್ನು ಸರಿಸಿ"</string>
+    <string name="places_title">"ಭಾರತದ|ಉದ್ದಗಲಕ್ಕೂ"</string>
+    <string name="places_hint">"ನಕ್ಷೆಯ ಮೇಲೆ ಬೆರಳನ್ನು ಸರಿಸಿ"</string>
+    <string name="museum_title">"ನಮ್ಮ|ಮ್ಯೂಸಿಯಂ"</string>
+    <string name="museum_hint">"ಕೊಠಡಿಗಳ ಮೇಲೆ ಬೆರಳನ್ನು ಸರಿಸಿ"</string>
+    <string name="also_here">"ಈ ಶೋಕೇಸ್‌ನಲ್ಲಿ ಇವರೂ ಇದ್ದಾರೆ"</string>
+    <string name="only_here">"ಈ ಶೋಕೇಸ್‌ನಲ್ಲಿ"</string>
+    <string name="posts">"ಪೋಸ್ಟ್‌ಗಳು"</string>
+    <string name="the_end">"ಮುಕ್ತಾಯ"</string>
+    <string name="now_meet">"ಈಗ ಭೇಟಿಯಾಗಿ|ಸಂತರನ್ನು"</string>
+    <string name="end_title">"ಇಲ್ಲಿಗೆ|ಮುಕ್ತಾಯ"</string>
+    <string name="more_posts">"ಇನ್ನಷ್ಟು|ಪೋಸ್ಟ್‌ಗಳು"</string>
+    <string name="post_note">"ಈ ಪೋಸ್ಟ್\nInstagramನಲ್ಲಿದೆ"</string>
+    <string name="post_hint">"ಫೋನ್ ಕ್ಯಾಮೆರಾವನ್ನು ಕೋಡ್ ಕಡೆಗೆ ಹಿಡಿಯಿರಿ ಅಥವಾ @hindu_saints ಅನ್ನು ಅನುಸರಿಸಿ."</string>
+    <string name="pause_title">"ಇನ್ನೂ|ಇದ್ದೀರಾ?"</string>
+    <string name="pause_hint">"ಇಲ್ಲಿಯೇ ಇರಲು ಪರದೆಯನ್ನು ಸ್ಪರ್ಶಿಸಿ"</string>
+    <string name="the_post">"ಪೂರ್ಣ|ಪೋಸ್ಟ್"</string>
+    <string name="the_reels">"ಎಲ್ಲಾ|ರೀಲ್‌ಗಳು"</string>
+    <string name="meet_next">"ಇವರನ್ನೂ|ಭೇಟಿಯಾಗಿ"</string>
+    <string name="take">"ಈ ಪುಟವನ್ನು ಜೊತೆಗೆ ಕೊಂಡೊಯ್ಯಿರಿ"</string>
+    <string name="take_hint">"ಫೋನ್ ಕ್ಯಾಮೆರಾವನ್ನು ಕೋಡ್ ಕಡೆಗೆ ಹಿಡಿಯಿರಿ."</string>
+    <string name="path_hint">"ನೀವು ಭೇಟಿಯಾಗುವ ಸಂತರು\nಇಲ್ಲಿ ನಿಮಗಾಗಿ ಕಾಯುತ್ತಾರೆ"</string>
+    <string name="home">"ಹೋಮ್"</string>
+    <string name="back">"ಹಿಂದೆ"</string>
+    <string name="your_path">"ನಿಮ್ಮ ಹಾದಿ"</string>
+    <string name="newest">"ಹೊಸವು"</string>
+    <string name="see_all">"ಎಲ್ಲಾ"</string>
+    <string name="touch">"ಪ್ರಾರಂಭಿಸಲು ಸ್ಪರ್ಶಿಸಿ"</string>
+    <string name="language">"ಭಾಷೆ"</string>
+    <string name="century">"|ನೇ| ಶತಮಾನ"</string>
+    <string name="century_odd">""</string>
+    <string name="era_one">"ಎಲ್ಲರೂ\n%s ಶತಮಾನ"</string>
+    <string name="era_range">"%1$s ರಿಂದ\n%2$s ಶತಮಾನದವರೆಗೆ"</string>
+    <string name="bce">" ಕ್ರಿ.ಪೂ."</string>
+    <string name="same_tradition">"ಅದೇ ಪರಂಪರೆ"</string>
+    <string name="also_in">"%s ನಲ್ಲಿಯೂ"</string>
+    <string name="same_era">"ಅದೇ ಕಾಲ"</string>
+    <string name="guru">"ಗುರು"</string>
+    <string name="disciple">"ಶಿಷ್ಯ"</string>
+    <string name="associated">"ಸಂಬಂಧಿತ"</string>
+    <string name="incarnation">"ಅವತಾರ"</string>
+    <string name="lineage">"ಗುರು ಪರಂಪರೆ"</string>
+    <string name="influence">"ಪ್ರಭಾವ"</string>
+    <string name="husband">"ಪತಿ"</string>
+    <string name="wife">"ಪತ್ನಿ"</string>
+    <string name="contemporary">"ಸಮಕಾಲೀನ"</string>
+    <string name="related">"ಸಂಬಂಧಿತ"</string>
+    <string name="household">"ಮನೆತನ"</string>
+    <string name="family">"ಕುಟುಂಬ"</string>
+    <string name="child">"ಮಗು"</string>
+    <string name="parent">"ಪೋಷಕರು"</string>
+    <string name="son">"ಮಗ"</string>
+    <string name="daughter">"ಮಗಳು"</string>
+    <string name="father">"ತಂದೆ"</string>
+    <string name="mother">"ತಾಯಿ"</string>
+    <string name="born">"ಜನನ %s"</string>
+    <string name="samadhi">"ಸಮಾಧಿ %s"</string>
+    <string name="you_are_here">"ನೀವು ಇಲ್ಲಿದ್ದೀರಿ"</string>
+    <plurals name="saints">
+        <item quantity="one">"%d ಸಂತ"</item>
+        <item quantity="other">"%d ಸಂತರು"</item>
+    </plurals>
+    <plurals name="reels">
+        <item quantity="one">"%d ರೀಲ್"</item>
+        <item quantity="other">"%d ರೀಲ್‌ಗಳು"</item>
+    </plurals>
+    <plurals name="pages">
+        <item quantity="one">"%d ಪುಟ"</item>
+        <item quantity="other">"%d ಪುಟಗಳು"</item>
+    </plurals>
+    <plurals name="vitrines">
+        <item quantity="one">"%d ಶೋಕೇಸ್"</item>
+        <item quantity="other">"%d ಶೋಕೇಸ್‌ಗಳು"</item>
+    </plurals>
+    <plurals name="posts_line">
+        <item quantity="one">"@hindu_saints ನ %d ಪೋಸ್ಟ್"</item>
+        <item quantity="other">"@hindu_saints ನ %d ಪೋಸ್ಟ್‌ಗಳು, ಹೊಸವು ಮೊದಲು"</item>
+    </plurals>
+</resources>

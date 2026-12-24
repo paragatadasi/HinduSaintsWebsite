@@ -2,6 +2,7 @@ package org.hindusaints.kiosk.system
 
 import android.content.Context
 import android.content.SharedPreferences
+import org.hindusaints.kiosk.core.Language
 import java.security.MessageDigest
 
 /** What staff can change. It stays on the tablet and survives updates. */
@@ -22,6 +23,11 @@ class Settings(context: Context) {
     var patience: Int
         get() = store.getInt("patience", 90)
         set(value) = store.edit().putInt("patience", value).apply()
+
+    /** The language the screen begins in, for every visitor anew. */
+    var language: Language
+        get() = Language.of(store.getString("language", null))
+        set(value) = store.edit().putString("language", value.code).apply()
 
     /** Reels are heard as well as seen. */
     var sound: Boolean

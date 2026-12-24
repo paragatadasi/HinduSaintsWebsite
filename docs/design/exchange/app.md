@@ -98,6 +98,9 @@ Nothing in a portrait is generated, retouched or cut out.
 
 ## Log
 
+- **24 December, night.** The app speaks 20 languages: ten of Europe, ten of India. Only
+  its own words so far. Texts about the saints, names, traditions and places come from the
+  website, so their translations belong there, with a review before they are published.
 - **24 December, evening.** Reels play in the app: by themselves once opened, a touch
   pauses, the line below runs through the film, and the end leads to the saint. On a
   saint's page they come before the story and never replace it. The website now keeps

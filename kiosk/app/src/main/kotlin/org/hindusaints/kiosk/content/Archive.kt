@@ -56,8 +56,14 @@ class Saint(
 
 class Named(val id: String, val name: String)
 
-/** Someone to meet next, and the reason: "Guru", "Also in Puri", "Same tradition". */
-class Kin(val saint: Saint, val reason: String?)
+/** What ties two saints: a relationship the website knows, or something they share. */
+enum class Tie { KNOWN, TRADITION, PLACE, ERA }
+
+/** [detail] is the relationship as the website calls it ("Guru"), or the name of the place. */
+data class Reason(val tie: Tie, val detail: String? = null)
+
+/** Someone to meet next, and why. */
+class Kin(val saint: Saint, val reason: Reason?)
 
 class Tradition(val index: Int, val id: String, val name: String, val saints: List<Saint>)
 
@@ -173,7 +179,7 @@ class Archive(
                 val saint = saints[index]
                 val known = row["related"].asList().mapNotNull { entry ->
                     val fields = entry.asMap()
-                    byId[fields["id"].asText()]?.let { Kin(it, fields["as"].asText()) }
+                    byId[fields["id"].asText()]?.let { Kin(it, fields["as"].asText()?.let { role -> Reason(Tie.KNOWN, role) }) }
                 }
                 saint.kin = connect(saint, known, saints)
             }
@@ -199,10 +205,10 @@ class Archive(
             return found.values.take(KIN)
         }
 
-        private fun sharedReason(saint: Saint, other: Saint): String? = when {
-            other.traditions.any { it in saint.traditions } -> "Same tradition"
-            sharedPlace(saint, other) != null -> "Also in ${sharedPlace(saint, other)}"
-            livedTogether(saint, other) -> "Same era"
+        private fun sharedReason(saint: Saint, other: Saint): Reason? = when {
+            other.traditions.any { it in saint.traditions } -> Reason(Tie.TRADITION)
+            sharedPlace(saint, other) != null -> Reason(Tie.PLACE, sharedPlace(saint, other))
+            livedTogether(saint, other) -> Reason(Tie.ERA)
             else -> null
         }
 

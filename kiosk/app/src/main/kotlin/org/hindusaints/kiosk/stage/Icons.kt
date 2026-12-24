@@ -36,6 +36,13 @@ enum class Icon(build: Path.() -> Unit) {
         addCircle(21f, 21f, 13f, Path.Direction.CW)
         moveTo(30.6f, 30.6f); lineTo(41f, 41f)
     }),
+    /** A globe. */
+    LANGUAGE({
+        addCircle(24f, 24f, 17f, Path.Direction.CW)
+        addOval(16.5f, 7f, 31.5f, 41f, Path.Direction.CW)
+        moveTo(8.5f, 18f); lineTo(39.5f, 18f)
+        moveTo(8.5f, 30f); lineTo(39.5f, 30f)
+    }),
     BACK({ moveTo(28.5f, 11f); lineTo(15.5f, 24f); lineTo(28.5f, 37f) }),
     NEXT({ moveTo(19.5f, 11f); lineTo(32.5f, 24f); lineTo(19.5f, 37f) }),
     CLOSE({ moveTo(13f, 13f); lineTo(35f, 35f); moveTo(35f, 13f); lineTo(13f, 35f) });
