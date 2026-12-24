@@ -58,9 +58,13 @@ class SaintScene(stage: Stage, private val person: Stop.Person, from: Origin?) :
     private val qrText = TextBlock("Take ${saint.name} with you", Type.display(50f), 600f, 3, lineSpacing = 0.94f)
     private val qrHint = TextBlock("Point your phone’s camera at the code to open this page.", Type.body(30f, Palette.MUTED), 600f, 3, lineSpacing = 1.2f)
 
+    /** How much the room above a raised dock falls short. The words move up by it, the picture by half. */
+    private val short = max(0f, 1620f - Screen.contentBottom)
+
     // Everything below the picture, from top to bottom.
-    private val nameTop = NAME_BOTTOM - name.height
-    private val factsTop = NAME_BOTTOM + 14f
+    private val nameBottom = NAME_BOTTOM - short
+    private val nameTop = nameBottom - name.height
+    private val factsTop = nameBottom + 14f
     private val storyTop = factsTop + facts.height + 40f
     private val aboutTop = storyTop + if (story != null) 54f + PAGE_HIGH + 56f else 10f
     private val kinTop = aboutTop + (about?.let { it.height + 76f } ?: 0f)
@@ -81,7 +85,7 @@ class SaintScene(stage: Stage, private val person: Stop.Person, from: Origin?) :
         scroll.position = person.scroll.coerceIn(0f, scroll.max)
         pages.max = max(0f, (story?.slides?.size ?: 0) * PAGE_PITCH + 2 * EDGE - 18f - Screen.WIDTH)
         pages.position = person.pages.coerceIn(0f, pages.max)
-        shade.shader = LinearGradient(0f, 700f, 0f, 1352f, intArrayOf(Palette.NIGHT.withAlpha(0f), Palette.NIGHT.withAlpha(0.5f), Palette.NIGHT.withAlpha(0.94f), Palette.NIGHT), floatArrayOf(0f, 0.36f, 0.68f, 1f), Shader.TileMode.CLAMP)
+        shade.shader = LinearGradient(0f, 700f - short, 0f, 1352f - short, intArrayOf(Palette.NIGHT.withAlpha(0f), Palette.NIGHT.withAlpha(0.5f), Palette.NIGHT.withAlpha(0.94f), Palette.NIGHT), floatArrayOf(0f, 0.36f, 0.68f, 1f), Shader.TileMode.CLAMP)
         fade.shader = LinearGradient(0f, Screen.contentBottom - 90f, 0f, Screen.contentBottom + 10f, Palette.NIGHT.withAlpha(0f), Palette.NIGHT, Shader.TileMode.CLAMP)
         stage.images.get(Look.HERO, saint.portrait, urgent = true)
     }
@@ -128,10 +132,10 @@ class SaintScene(stage: Stage, private val person: Stop.Person, from: Origin?) :
         canvas.clipRect(0f, 0f, Screen.WIDTH, Screen.contentBottom + 10f)
         canvas.translate(0f, rise - up)
         shade.alpha = (255 * shown).toInt()
-        canvas.drawRect(0f, 700f, Screen.WIDTH, 1352f, shade)
-        if (up > 0f) {
+        canvas.drawRect(0f, 700f - short, Screen.WIDTH, 1352f - short, shade)
+        if (up > 0f || short > 0f) {
             night.color = Palette.NIGHT.withAlpha(shown)
-            canvas.drawRect(0f, 1351f, Screen.WIDTH, Screen.height + up, night)
+            canvas.drawRect(0f, 1351f - short, Screen.WIDTH, Screen.height + up, night)
         }
         name.draw(canvas, 50f, nameTop, shown)
         facts.draw(canvas, 40f, factsTop, shown)
@@ -149,7 +153,7 @@ class SaintScene(stage: Stage, private val person: Stop.Person, from: Origin?) :
     }
 
     private fun drawHero(canvas: Canvas, part: Float, up: Float) {
-        val top = -up * 0.55f
+        val top = -(up + short) * 0.55f
         if (top < -HERO) return
         if (saint.portrait == null) return drawEmblem(canvas, part, top)
         val from = origin

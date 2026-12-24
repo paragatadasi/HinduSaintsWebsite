@@ -38,7 +38,7 @@ class Modes(private val sky: Sky) {
     private val label by lazy { Type.label(27f) }
     private var shown = 0f
 
-    private val top get() = Screen.contentBottom - HEIGHT
+    private val top get() = Screen.modesTop
 
     fun draw(canvas: Canvas, look: Float, wanted: Boolean) {
         val target = if (wanted) 1f else 0f
@@ -51,7 +51,7 @@ class Modes(private val sky: Sky) {
             val on = if (mode.held || mode.view == sky.view) 1f else 0f
             mode.lit += (on - mode.lit) * follow(if (on > mode.lit) 40f else 10f)
             if (kotlin.math.abs(on - mode.lit) > 0.004f) Frame.wake() else mode.lit = on
-            area.set(LEFT + index * WIDE + 6f, y, LEFT + (index + 1) * WIDE - 6f, y + HEIGHT)
+            area.set(LEFT + index * WIDE + 6f, y, LEFT + (index + 1) * WIDE - 6f, Screen.contentBottom + y - top)
             back.color = Palette.SURFACE.withAlpha(alpha * 0.86f)
             canvas.drawRoundRect(area, 26f, 26f, back)
             if (mode.lit > 0f) {
@@ -80,7 +80,6 @@ class Modes(private val sky: Sky) {
     }
 
     private companion object {
-        const val HEIGHT = 110f
         const val LEFT = 20f
         const val WIDE = 208f
     }

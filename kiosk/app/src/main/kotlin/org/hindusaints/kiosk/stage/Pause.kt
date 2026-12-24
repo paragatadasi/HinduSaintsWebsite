@@ -43,7 +43,7 @@ class Pause(private val stage: Stage) {
     fun draw(canvas: Canvas) {
         val alpha = shown.value
         if (alpha <= 0.004f) return
-        shade.color = Palette.NIGHT.withAlpha(0.84f * alpha)
+        shade.color = Palette.NIGHT.withAlpha(0.93f * alpha)
         canvas.drawRect(0f, 0f, Screen.WIDTH, Screen.height, shade)
         val y = Screen.height * 0.46f
         area.set(540f - 90f, y - 90f, 540f + 90f, y + 90f)

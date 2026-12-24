@@ -18,7 +18,7 @@ import kotlin.math.ceil
  * Every name, written once. Setting type is the most expensive thing the sky would do in a frame,
  * so the names are kept as pictures: one sheet for each width they appear in.
  */
-class Names private constructor(private val sheets: List<Sheet>) {
+class Names private constructor(private val sheets: List<Sheet>, private val scale: Float) {
     private class Sheet(val bitmap: Bitmap, val width: Float, val cellWide: Int, val cellHigh: Int, val columns: Int, val heights: FloatArray)
 
     private val paint = Paint(Paint.FILTER_BITMAP_FLAG)
@@ -30,10 +30,10 @@ class Names private constructor(private val sheets: List<Sheet>) {
         val sheet = sheets[if (radius > 70f) 0 else if (radius > 54f) 1 else 2]
         val left = saint % sheet.columns * sheet.cellWide
         val top = saint / sheet.columns * sheet.cellHigh
-        val high = ceil(sheet.heights[saint] * Screen.scale).toInt().coerceAtMost(sheet.cellHigh)
+        val high = ceil(sheet.heights[saint] * scale).toInt().coerceAtMost(sheet.cellHigh)
         source.set(left, top, left + sheet.cellWide, top + high)
-        val wide = sheet.cellWide / Screen.scale
-        target.set(x - wide / 2, y, x + wide / 2, y + high / Screen.scale)
+        val wide = sheet.cellWide / scale
+        target.set(x - wide / 2, y, x + wide / 2, y + high / scale)
         paint.color = Palette.TEXT.withAlpha(alpha)
         canvas.drawBitmap(sheet.bitmap, source, target, paint)
     }
@@ -44,11 +44,11 @@ class Names private constructor(private val sheets: List<Sheet>) {
         private const val WIDEST = 2048
 
         /** Takes a moment, so it belongs on a background thread. */
-        fun write(archive: Archive) = Names(WIDTHS.indices.map { index ->
+        fun write(archive: Archive, scale: Float = Screen.scale) = Names(WIDTHS.indices.map { index ->
             val width = WIDTHS[index]
             val blocks = archive.saints.map { saint -> caption(saint.name, width, SIZES[index], 0.93f) }
-            val cellWide = ceil(width * Screen.scale).toInt() + 2
-            val cellHigh = ceil((blocks.maxOfOrNull { it.height } ?: 1f) * Screen.scale).toInt() + 2
+            val cellWide = ceil(width * scale).toInt() + 2
+            val cellHigh = ceil((blocks.maxOfOrNull { it.height } ?: 1f) * scale).toInt() + 2
             val columns = maxOf(1, WIDEST / cellWide)
             val rows = maxOf(1, ceil(blocks.size / columns.toFloat()).toInt())
             // Only the shape of the letters is kept; their colour is chosen when drawing.
@@ -57,13 +57,13 @@ class Names private constructor(private val sheets: List<Sheet>) {
             blocks.forEachIndexed { saint, block ->
                 canvas.save()
                 canvas.translate((saint % columns * cellWide).toFloat() + 1f, (saint / columns * cellHigh).toFloat())
-                canvas.scale(Screen.scale, Screen.scale)
+                canvas.scale(scale, scale)
                 block.draw(canvas, 0f, 0f)
                 canvas.restore()
             }
             bitmap.prepareToDraw()
             if (BuildConfig.DEBUG) Log.i("Kiosk", "Names ${width.toInt()} wide: ${blocks.count { it.cut }} cut, ${blocks.count { it.lines > 2 }} on three lines")
             Sheet(bitmap, width, cellWide, cellHigh, columns, FloatArray(blocks.size) { blocks[it].height })
-        })
+        }, scale)
     }
 }

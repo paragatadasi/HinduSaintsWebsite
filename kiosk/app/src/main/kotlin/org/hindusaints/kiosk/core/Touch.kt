@@ -55,7 +55,7 @@ class Touches(private val pick: (x: Float, y: Float) -> Grip?) {
     }
 
     private fun down(event: MotionEvent, index: Int) {
-        val x = event.getX(index) / Screen.scale
+        val x = (event.getX(index) - Screen.margin) / Screen.scale
         val y = event.getY(index) / Screen.scale
         val grip = pick(x, y) ?: return
         fingers[event.getPointerId(index)] = Finger(grip, x, y).also { it.track(event, index) }
@@ -64,7 +64,7 @@ class Touches(private val pick: (x: Float, y: Float) -> Grip?) {
     private fun move(event: MotionEvent) {
         for (index in 0 until event.pointerCount) {
             val finger = fingers[event.getPointerId(index)] ?: continue
-            val x = event.getX(index) / Screen.scale
+            val x = (event.getX(index) - Screen.margin) / Screen.scale
             val y = event.getY(index) / Screen.scale
             finger.track(event, index)
             if (!finger.dragging && hypot(x - finger.startX, y - finger.startY) > SLOP) {
@@ -94,7 +94,7 @@ class Touches(private val pick: (x: Float, y: Float) -> Grip?) {
 
     /** The tracker follows a single finger, so each one gets its own events. */
     private fun Finger.track(event: MotionEvent, index: Int) {
-        val own = MotionEvent.obtain(event.downTime, event.eventTime, MotionEvent.ACTION_MOVE, event.getX(index) / Screen.scale, event.getY(index) / Screen.scale, 0)
+        val own = MotionEvent.obtain(event.downTime, event.eventTime, MotionEvent.ACTION_MOVE, (event.getX(index) - Screen.margin) / Screen.scale, event.getY(index) / Screen.scale, 0)
         tracker.addMovement(own)
         own.recycle()
     }

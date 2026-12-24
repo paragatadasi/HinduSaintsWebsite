@@ -10,6 +10,7 @@ import org.hindusaints.kiosk.core.Ease
 import org.hindusaints.kiosk.core.Frame
 import org.hindusaints.kiosk.core.Grip
 import org.hindusaints.kiosk.core.Palette
+import org.hindusaints.kiosk.core.Screen
 import org.hindusaints.kiosk.core.Type
 import org.hindusaints.kiosk.core.drawTextCentred
 import org.hindusaints.kiosk.core.mix
@@ -51,6 +52,11 @@ class Orbit(sky: Sky) : Arrangement(sky) {
     private var arrived = true
     private val press = Anim(0f)
 
+    private val fit get() = Screen.fit
+    private val middle get() = Y * fit
+    private val moon get() = MOON * fit
+    private val halo get() = HALO * fit
+
     private val line = Paint(Paint.ANTI_ALIAS_FLAG).apply { style = Paint.Style.STROKE }
     private val picture = Paint(Paint.FILTER_BITMAP_FLAG)
     private val light = Paint(Paint.FILTER_BITMAP_FLAG).apply { xfermode = PorterDuffXfermode(PorterDuff.Mode.ADD) }
@@ -78,20 +84,20 @@ class Orbit(sky: Sky) : Arrangement(sky) {
         if (slot < 0) {
             rest(saint, spot)
             // Lights stay in the sky, not in front of the moon.
-            val distance = hypot(spot.x - X, spot.y - Y)
-            if (distance < HALO) {
-                val out = (HALO + distance * 0.3f) / max(distance, 1f)
+            val distance = hypot(spot.x - X, spot.y - middle)
+            if (distance < halo) {
+                val out = (halo + distance * 0.3f) / max(distance, 1f)
                 spot.x = X + (spot.x - X) * out
-                spot.y = Y + (spot.y - Y) * out
+                spot.y = middle + (spot.y - middle) * out
             }
         } else {
             val ring = ring(slot)
             val angle = angle(slot)
-            spot.set(X + cos(angle) * ring.wide, Y + sin(angle) * ring.high, ring.size, 1f, 1f)
+            spot.set(X + cos(angle) * ring.wide, middle + sin(angle) * ring.high * fit, ring.size * fit, 1f, 1f)
         }
         if (called > 0f) {
             val part = ramp(called, 0.04f, 1f)
-            spot.set(mix(spot.x, X, part), mix(spot.y, Y, part), mix(spot.radius, 196f, part), 1f, spot.name * (1f - part))
+            spot.set(mix(spot.x, X, part), mix(spot.y, middle, part), mix(spot.radius, moon, part), 1f, spot.name * (1f - part))
         } else if (chosen >= 0 && slot >= 0) {
             spot.name *= 1f - ramp(calling.value, 0f, 0.3f)
         }
@@ -125,7 +131,7 @@ class Orbit(sky: Sky) : Arrangement(sky) {
         if (chosen >= 0 && !arrived && calling.value >= 1f) {
             arrived = true
             val saint = chosen
-            sky.open(saint, Origin.round(X, Y, 196f))
+            sky.open(saint, Origin.round(X, middle, moon))
         }
     }
 
@@ -135,33 +141,37 @@ class Orbit(sky: Sky) : Arrangement(sky) {
         val art = sky.stage.art
         line.strokeWidth = 1.5f
         line.color = Palette.GOLD.withAlpha(0.30f * alpha)
-        area.set(X - inner.wide, Y - inner.high, X + inner.wide, Y + inner.high)
+        area.set(X - inner.wide, middle - inner.high * fit, X + inner.wide, middle + inner.high * fit)
         canvas.drawOval(area, line)
         line.color = Palette.GOLD.withAlpha(0.20f * alpha)
-        area.set(X - outer.wide, Y - outer.high, X + outer.wide, Y + outer.high)
+        area.set(X - outer.wide, middle - outer.high * fit, X + outer.wide, middle + outer.high * fit)
         canvas.drawOval(area, line)
 
         light.alpha = (255 * alpha * (0.4f + 0.05f * sin(sky.breath * 0.8).toFloat() + 0.25f * calling.value)).toInt()
-        area.set(X - 470f, Y - 470f, X + 470f, Y + 470f)
+        area.set(X - 470f * fit, middle - 470f * fit, X + 470f * fit, middle + 470f * fit)
         canvas.drawBitmap(art.glow, null, area, light)
 
         val swell = (0.9f + 0.1f * alpha) * (1f - 0.03f * press.value)
         art.halo?.let {
             canvas.save()
-            canvas.rotate((turn * 14 % 360).toFloat(), X, Y)
+            canvas.rotate((turn * 14 % 360).toFloat(), X, middle)
             picture.alpha = (255 * alpha * 0.9f).toInt()
-            area.set(X - HALO * swell, Y - HALO * swell, X + HALO * swell, Y + HALO * swell)
+            area.set(X - halo * swell, middle - halo * swell, X + halo * swell, middle + halo * swell)
             canvas.drawBitmap(it, null, area, picture)
             canvas.restore()
         }
         art.moon?.let {
             picture.alpha = (255 * alpha).toInt()
-            area.set(X - MOON * swell, Y - MOON * swell, X + MOON * swell, Y + MOON * swell)
+            area.set(X - moon * swell, middle - moon * swell, X + moon * swell, middle + moon * swell)
             canvas.drawBitmap(it, null, area, picture)
         }
         val said = alpha * (1f - ramp(calling.value, 0f, 0.3f))
-        canvas.drawTextCentred("Encounter", X, Y - 4f, small.apply { color = Palette.INK.withAlpha(said) })
-        canvas.drawTextCentred("a saint", X, Y + 54f, words.apply { color = Palette.INK.withAlpha(said) })
+        canvas.save()
+        canvas.translate(X, middle)
+        canvas.scale(fit, fit)
+        canvas.drawTextCentred("Encounter", 0f, -4f, small.apply { color = Palette.INK.withAlpha(said) })
+        canvas.drawTextCentred("a saint", 0f, 54f, words.apply { color = Palette.INK.withAlpha(said) })
+        canvas.restore()
     }
 
     /** Turns the sky and lets it settle on somebody the visitor has not met. */
@@ -188,9 +198,9 @@ class Orbit(sky: Sky) : Arrangement(sky) {
     }
 
     override fun grip(x: Float, y: Float): Grip? {
-        if (y > 1500f) return null
-        val fromMoon = hypot(x - X, y - Y)
-        if (fromMoon < MOON + 14f) {
+        if (y > Screen.modesTop) return null
+        val fromMoon = hypot(x - X, y - middle)
+        if (fromMoon < moon + 14f) {
             press.to(1f, 90f)
             return object : Turn(x, y, inner) {
                 override fun tap(x: Float, y: Float) = encounter()
@@ -213,7 +223,7 @@ class Orbit(sky: Sky) : Arrangement(sky) {
             }
         }
         if (touched >= 0) sky.stage.images.get(Look.HERO, saints[touched].portrait, urgent = true)
-        return object : Turn(x, y, if (fromMoon > (inner.high + outer.high) / 2) outer else inner) {
+        return object : Turn(x, y, if (fromMoon > (inner.high + outer.high) / 2 * fit) outer else inner) {
             override fun tap(x: Float, y: Float) {
                 if (touched >= 0) sky.open(touched, sky.origin(touched))
             }
@@ -244,7 +254,7 @@ class Orbit(sky: Sky) : Arrangement(sky) {
         /** How far a movement at this point turns the sky, in radians. */
         private fun around(x: Float, y: Float, dx: Float, dy: Float): Float {
             val rx = x - X
-            val ry = y - Y
+            val ry = y - middle
             val distance = (rx * rx + ry * ry).coerceAtLeast(200f * 200f)
             return (rx * dy - ry * dx) / distance
         }

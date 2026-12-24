@@ -26,10 +26,17 @@ import kotlin.math.sqrt
  * once and its saints come forward to a tray at hand height.
  */
 class Places(sky: Sky) : Arrangement(sky) {
-    private class Pin(val place: Place, val x: Float, val y: Float)
+    private inner class Pin(val place: Place, private val east: Float, private val south: Float) {
+        val x get() = TIP + (east - TIP) * size
+        val y get() = TOP + south * size
+    }
+
+    /** The tray sits right above the ways to explore, and the map takes the room that is left. */
+    private val shelf get() = Screen.modesTop - TRAY
+    private val size get() = min(1f, (shelf - TOP) / 986f)
 
     private val map = sky.stage.art.map
-    private val pins = archive.places.map { Pin(it, map.x(it.longitude), TOP + map.y(it.latitude)) }
+    private val pins = archive.places.map { Pin(it, map.x(it.longitude), map.y(it.latitude)) }
 
     /** Where each saint waits on the map: beside the place they are best known for. */
     private val homes = arrayOfNulls<Pin>(saints.size)
@@ -95,7 +102,7 @@ class Places(sky: Sky) : Arrangement(sky) {
             val inRow = if (row == rows() - 1) tray.size - row * columns else columns
             val pitch = min(1036f / columns, 196f)
             val column = inTray % columns
-            val middle = if (rows() == 1) TRAY + 126f else TRAY + 52f + row * 149f
+            val middle = shelf + if (rows() == 1) 126f else 52f + row * 149f
             spot.set(540f + (column - (inRow - 1) / 2f) * pitch, middle, trayRadius, 1f, 1f)
             return
         }
@@ -112,7 +119,7 @@ class Places(sky: Sky) : Arrangement(sky) {
         Sky.title(canvas, "Across India", "Slide a finger over the map", alpha)
         sky.stage.art.india?.let {
             picture.alpha = (255 * alpha).toInt()
-            area.set(0f, TOP, map.width, TOP + map.height)
+            area.set(TIP - TIP * size, TOP, TIP + (map.width - TIP) * size, TOP + map.height * size)
             canvas.drawBitmap(it, null, area, picture)
         }
         val pin = chosen ?: return
@@ -125,13 +132,13 @@ class Places(sky: Sky) : Arrangement(sky) {
         Frame.drift()
 
         val title = heading ?: return
-        title.draw(canvas, 452f, TRAY - 142f, alpha)
-        count?.draw(canvas, 456f, TRAY - 142f + title.height + 2f, alpha)
+        title.draw(canvas, 452f, shelf - 142f, alpha)
+        count?.draw(canvas, 456f, shelf - 142f + title.height + 2f, alpha)
     }
 
     override fun grip(x: Float, y: Float): Grip? {
-        if (y > Screen.contentBottom - 110f) return null
-        if (y > TRAY - 24f) {
+        if (y > Screen.modesTop) return null
+        if (y > shelf - 24f) {
             val touched = tray.minByOrNull { hypot(sky.spot(it).x - x, sky.spot(it).y - y) } ?: return null
             if (hypot(sky.spot(touched).x - x, sky.spot(touched).y - y) > trayRadius + 40f) return null
             sky.stage.images.get(Look.HERO, saints[touched].portrait, urgent = true)
@@ -153,7 +160,10 @@ class Places(sky: Sky) : Arrangement(sky) {
 
     private companion object {
         const val TOP = 206f
-        const val TRAY = 1192f
+
+        /** Height of the tray, and how far east the southern tip lies: the map shrinks towards it. */
+        const val TRAY = 318f
+        const val TIP = 400f
         const val MOST = 20
     }
 }

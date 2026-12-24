@@ -263,6 +263,11 @@ class Stage(context: Context, val images: Images, val art: Art) : AndroidView(co
             return
         }
         canvas.save()
+        if (Screen.margin > 0f) {
+            canvas.drawColor(Palette.NIGHT)
+            canvas.translate(Screen.margin, 0f)
+            canvas.clipRect(0f, 0f, Screen.WIDTH * Screen.scale, height.toFloat())
+        }
         canvas.scale(Screen.scale, Screen.scale)
 
         scenes.removeAll { it.gone }

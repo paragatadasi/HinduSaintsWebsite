@@ -23,7 +23,6 @@ import org.hindusaints.kiosk.MainActivity
 object Kiosk {
     fun isOwner(context: Context) = manager(context).isDeviceOwnerApp(context.packageName)
 
-
     fun lock(activity: Activity) {
         if (!isOwner(activity)) return
         val manager = manager(activity)

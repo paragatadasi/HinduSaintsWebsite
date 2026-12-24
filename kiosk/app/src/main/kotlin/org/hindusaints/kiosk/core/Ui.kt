@@ -9,6 +9,7 @@ import android.text.Layout
 import android.text.StaticLayout
 import android.text.TextPaint
 import android.text.TextUtils
+import kotlin.math.min
 
 /**
  * The screen in units. It is always 1080 units wide, whatever the panel, and one unit is about
@@ -18,9 +19,16 @@ object Screen {
     const val WIDTH = 1080f
     const val DOCK = 172f
 
-    var height = 1920f
+    /** Every scene has room at this height. */
+    private const val SHORTEST = 1920f
+
+    var height = SHORTEST
         private set
     var scale = 1f
+        private set
+
+    /** Pixels left free at both sides of a screen that is wider than 9:16, or that keeps a system bar. */
+    var margin = 0f
         private set
 
     /** How far the controls sit above the lower edge. Staff can raise them to hand height. */
@@ -31,8 +39,15 @@ object Screen {
     /** Where scenes end and the dock begins. */
     val contentBottom get() = dockTop - 18f
 
+    /** The upper edge of the row of ways to explore. */
+    val modesTop get() = contentBottom - 110f
+
+    /** Less than 1 when staff have raised the dock. What lies above it then moves closer together. */
+    val fit get() = min(1f, modesTop / 1510f)
+
     fun measure(width: Int, height: Int) {
-        scale = width / WIDTH
+        scale = min(width / WIDTH, height / SHORTEST)
+        margin = (width - WIDTH * scale) / 2
         this.height = height / scale
     }
 }

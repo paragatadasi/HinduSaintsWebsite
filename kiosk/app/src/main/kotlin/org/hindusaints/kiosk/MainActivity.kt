@@ -7,7 +7,11 @@ import android.os.Build
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
+import android.util.DisplayMetrics
 import android.view.WindowManager
+import java.util.Calendar
+import kotlin.math.max
+import kotlin.math.min
 import org.hindusaints.kiosk.content.Sync
 import org.hindusaints.kiosk.core.Screen
 import org.hindusaints.kiosk.staff.StaffActivity
@@ -17,7 +21,6 @@ import org.hindusaints.kiosk.system.Kiosk
 import org.hindusaints.kiosk.system.Settings
 import org.hindusaints.kiosk.system.Speed
 import org.hindusaints.kiosk.system.fillScreen
-import java.util.Calendar
 
 class MainActivity : Activity() {
     private val app get() = application as KioskApp
@@ -41,6 +44,7 @@ class MainActivity : Activity() {
         if (Build.VERSION.SDK_INT >= 28) {
             window.attributes = window.attributes.apply { layoutInDisplayCutoutMode = WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_SHORT_EDGES }
         }
+        measure()
         stage = Stage(this, app.images, app.art)
         setContentView(stage)
         stage.onVisitor = { here ->
@@ -55,6 +59,13 @@ class MainActivity : Activity() {
         refresh()
         app.sync.start()
         drive(intent)
+    }
+
+    /** The names are written before the first layout, in the size this screen needs. */
+    @Suppress("DEPRECATION")
+    private fun measure() {
+        val display = DisplayMetrics().also { windowManager.defaultDisplay.getRealMetrics(it) }
+        Screen.measure(min(display.widthPixels, display.heightPixels), max(display.widthPixels, display.heightPixels))
     }
 
     /** Shows what is on the tablet now. Reading it takes a moment; if somebody arrives meanwhile, it waits for the next rest. */

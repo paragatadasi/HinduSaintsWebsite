@@ -4,6 +4,7 @@ import android.graphics.Bitmap
 import android.graphics.Canvas
 import android.graphics.Paint
 import android.graphics.RectF
+import android.os.SystemClock
 import org.hindusaints.kiosk.core.Align
 import org.hindusaints.kiosk.core.Frame
 import org.hindusaints.kiosk.core.Grip
@@ -71,6 +72,8 @@ class StoryScene(stage: Stage, private val reading: Stop.Reading, from: Origin?)
 
     private fun turnTo(page: Int) {
         goal = page.coerceIn(0, last)
+        // A palm may rest on the page while somebody else turns it.
+        held = false
         reading.page = goal
         preload(goal)
         Frame.wake()
@@ -121,15 +124,12 @@ class StoryScene(stage: Stage, private val reading: Stop.Reading, from: Origin?)
             return
         }
         val bitmap = bitmapOf(index)
-        val high = height(bitmap)
-        val top = HEADER + (room - high) / 2
-        val full = Origin(0f, top, Screen.WIDTH, top + high, 0f)
+        val full = frame(bitmap)
         val from = origin
         val shape = if (from == null) full else Origin.between(from, full, part)
         val alpha = if (from == null) part else if (closing) min(1f, part * 6f) else 1f
         if (bitmap == null) return
-        val scale = (shape.right - shape.left) / Screen.WIDTH
-        image.set(shape.left, shape.top, shape.right, shape.top + high * scale)
+        image.set(shape.left, shape.top, shape.right, shape.top + (shape.right - shape.left) * bitmap.height / bitmap.width)
         picture.draw(canvas, bitmap, image, shape.left, shape.top, shape.right, min(shape.bottom, image.bottom), shape.corner, alpha)
     }
 
@@ -144,19 +144,18 @@ class StoryScene(stage: Stage, private val reading: Stop.Reading, from: Origin?)
             }
             if (index !in pages.indices) continue
             val bitmap = bitmapOf(index)
-            val high = height(bitmap)
-            val top = HEADER + (room - high) / 2
+            val frame = frame(bitmap)
+            image.set(left + frame.left, frame.top, left + frame.right, frame.bottom)
             if (bitmap == null) {
                 paint.color = Palette.SURFACE
-                canvas.drawRect(left, top, left + Screen.WIDTH, top + high, paint)
+                canvas.drawRect(image, paint)
                 stage.art.emblem?.let {
                     paint.alpha = 70
-                    area.set(left + 440f, top + high / 2 - 100f, left + 640f, top + high / 2 + 100f)
+                    area.set(image.centerX() - 100f, image.centerY() - 100f, image.centerX() + 100f, image.centerY() + 100f)
                     canvas.drawBitmap(it, null, area, paint)
                 }
                 continue
             }
-            image.set(left, top, left + Screen.WIDTH, top + high)
             paint.alpha = 255
             paint.isFilterBitmap = true
             canvas.drawBitmap(bitmap, null, image, paint)
@@ -167,7 +166,15 @@ class StoryScene(stage: Stage, private val reading: Stop.Reading, from: Origin?)
     private fun bitmapOf(index: Int): Bitmap? =
         stage.images.get(Look.SLIDE, pages[index], urgent = index == goal) ?: stage.images.peek(Look.PAGE, pages[index]) ?: if (index == 0) stage.images.get(Look.COVER, pages[0]) else null
 
-    private fun height(bitmap: Bitmap?) = min(room, if (bitmap == null) 1350f else Screen.WIDTH * bitmap.height / bitmap.width)
+    /** The whole page, as large as fits and never out of shape. */
+    private fun frame(bitmap: Bitmap?): Origin {
+        val ratio = if (bitmap == null) 1.25f else bitmap.height / bitmap.width.toFloat()
+        val wide = min(Screen.WIDTH, room / ratio)
+        val high = wide * ratio
+        val left = (Screen.WIDTH - wide) / 2
+        val top = HEADER + (room - high) / 2
+        return Origin(left, top, left + wide, top + high, 0f)
+    }
 
     private fun drawHeader(canvas: Canvas, shown: Float) {
         var x = 40f
@@ -241,7 +248,7 @@ class StoryScene(stage: Stage, private val reading: Stop.Reading, from: Origin?)
 
     private inner class Swipe(private val action: (() -> Unit)?) : Grip() {
         private val start = goal
-        private var thrown = false
+        private val since = SystemClock.uptimeMillis()
 
         init {
             // Catch a page that is still turning.
@@ -250,14 +257,13 @@ class StoryScene(stage: Stage, private val reading: Stop.Reading, from: Origin?)
         }
 
         override fun drag(x: Float, y: Float, dx: Float, dy: Float) {
+            held = true
             val beyond = position < 0f || position > last
             position -= dx / (Screen.WIDTH + GAP) * if (beyond) 0.35f else 1f
             Frame.wake()
         }
 
         override fun release(vx: Float, vy: Float) {
-            thrown = true
-            held = false
             speed = -vx / (Screen.WIDTH + GAP)
             val flick = abs(vx) > 320f && abs(vx) > abs(vy)
             turnTo(if (flick) (if (vx < 0f) floor(position).toInt() + 1 else floor(position).toInt()).coerceIn(start - 1, start + 1) else position.roundToInt())
@@ -265,6 +271,7 @@ class StoryScene(stage: Stage, private val reading: Stop.Reading, from: Origin?)
 
         override fun tap(x: Float, y: Float) {
             if (action != null) return action.invoke()
+            if (goal != start || SystemClock.uptimeMillis() - since > RESTING) return
             // The sides of a page turn it, as people expect from the same post on their phone.
             if (goal < last && x > Screen.WIDTH * 0.62f) turnTo(goal + 1) else if (x < Screen.WIDTH * 0.38f) turnTo(goal - 1)
         }
@@ -371,6 +378,9 @@ class StoryScene(stage: Stage, private val reading: Stop.Reading, from: Origin?)
         private const val COVER_HIGH = 281f
         private const val QR = 212f
         private const val MARKS_LEFT = 196f
+
+        /** A hand that lay on the page this many milliseconds did not mean to tap it. */
+        private const val RESTING = 700L
         private const val MARKS_RIGHT = 884f
 
         private val months = listOf("January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December")
