@@ -40,6 +40,9 @@ abstract class Scene(protected val stage: Stage, val stop: Stop, var origin: Ori
 
     protected open fun left() {}
 
+    /** Where in this scene [stop] was opened from, so it can go back there. Null when it is not in sight. */
+    open fun place(stop: Stop): Origin? = null
+
     open fun step() {}
     abstract fun draw(canvas: Canvas)
     abstract fun grip(x: Float, y: Float): Grip?

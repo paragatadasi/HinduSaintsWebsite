@@ -126,7 +126,8 @@ class Stage(context: Context, val images: Images, val art: Art) : AndroidView(co
         if (archive == null) return
         if (to.key == trail.current.key) return
         val stop = trail.go(to)
-        if (page != null && stop is Stop.Reading) stop.page = page
+        // A story read to the end starts again; a story left in the middle goes on there.
+        if (stop is Stop.Reading) stop.page = page ?: if (stop.page < stop.story.slides.size) stop.page else 0
         dock.follow()
         if (stop is Stop.Sky) {
             sky.arrange(stop.view)
@@ -146,8 +147,9 @@ class Stage(context: Context, val images: Images, val art: Art) : AndroidView(co
             return
         }
         // What the visitor returns to is already there when the scene in front of it leaves.
-        scenes.add(0, scene(stop, null).also { it.appearAtOnce() })
-        leaving?.leave(place(leaving.stop))
+        val behind = scene(stop, null).also { it.appearAtOnce() }
+        scenes.add(0, behind)
+        leaving?.leave(behind.place(leaving.stop))
     }
 
     fun home() {

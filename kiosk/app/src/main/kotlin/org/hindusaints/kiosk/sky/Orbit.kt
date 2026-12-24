@@ -90,7 +90,7 @@ class Orbit(sky: Sky) : Arrangement(sky) {
             spot.set(X + cos(angle) * ring.wide, Y + sin(angle) * ring.high, ring.size, 1f, 1f)
         }
         if (called > 0f) {
-            val part = ramp(called, 0.45f, 1f)
+            val part = ramp(called, 0.04f, 1f)
             spot.set(mix(spot.x, X, part), mix(spot.y, Y, part), mix(spot.radius, 196f, part), 1f, spot.name * (1f - part))
         } else if (chosen >= 0 && slot >= 0) {
             spot.name *= 1f - ramp(calling.value, 0f, 0.3f)
@@ -159,7 +159,7 @@ class Orbit(sky: Sky) : Arrangement(sky) {
             area.set(X - MOON * swell, Y - MOON * swell, X + MOON * swell, Y + MOON * swell)
             canvas.drawBitmap(it, null, area, picture)
         }
-        val said = alpha * (1f - ramp(calling.value, 0f, 0.35f))
+        val said = alpha * (1f - ramp(calling.value, 0f, 0.3f))
         canvas.drawTextCentred("Encounter", X, Y - 4f, small.apply { color = Palette.INK.withAlpha(said) })
         canvas.drawTextCentred("a saint", X, Y + 54f, words.apply { color = Palette.INK.withAlpha(said) })
     }
@@ -175,7 +175,7 @@ class Orbit(sky: Sky) : Arrangement(sky) {
         sky.stage.images.get(Look.SILVER, saints[saint].portrait, urgent = true)
         speed = 5.2f
         calling.set(0f)
-        calling.to(1f, 1250f, ease = Ease.linear)
+        calling.to(1f, 680f, ease = Ease.linear)
     }
 
     /** The visitor came back from the saint the moon introduced. */

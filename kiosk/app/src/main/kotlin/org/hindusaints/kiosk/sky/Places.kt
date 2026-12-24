@@ -95,7 +95,7 @@ class Places(sky: Sky) : Arrangement(sky) {
             val inRow = if (row == rows() - 1) tray.size - row * columns else columns
             val pitch = min(1036f / columns, 196f)
             val column = inTray % columns
-            val middle = if (rows() == 1) TRAY + 126f else TRAY + 56f + row * 152f
+            val middle = if (rows() == 1) TRAY + 126f else TRAY + 52f + row * 149f
             spot.set(540f + (column - (inRow - 1) / 2f) * pitch, middle, trayRadius, 1f, 1f)
             return
         }

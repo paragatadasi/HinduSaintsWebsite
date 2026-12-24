@@ -15,8 +15,12 @@ sealed class Stop {
     class Person(val saint: Saint) : Stop() {
         override val key = "saint:${saint.id}"
         var scroll = 0f
+
+        /** How far the strip of pages was moved. */
+        var pages = 0f
     }
 
+    /** After the last [page] comes the ending. */
     class Reading(val story: Story, var page: Int = 0) : Stop() {
         override val key = "story:${story.id}"
     }

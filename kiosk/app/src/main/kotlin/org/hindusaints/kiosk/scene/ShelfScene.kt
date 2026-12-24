@@ -50,6 +50,16 @@ class ShelfScene(stage: Stage, private val shelf: Stop.Shelf, from: Origin?) : S
         shelf.scroll = scroll.position
     }
 
+    override fun place(stop: Stop): Origin? {
+        val index = if (stop is Stop.Reading) stop.story.index else return null
+        return coverAt(index).takeIf { it.bottom > 0f && it.top < Screen.contentBottom }
+    }
+
+    private fun coverAt(index: Int): Origin {
+        val top = y(index) - scroll.position
+        return Origin(x(index), top, x(index) + WIDE, top + HIGH, 18f)
+    }
+
     override fun draw(canvas: Canvas) {
         val part = open.value
         paint.color = Palette.NIGHT.withAlpha(ramp(part, 0f, 0.7f))
@@ -122,9 +132,7 @@ class ShelfScene(stage: Stage, private val shelf: Stop.Shelf, from: Origin?) : S
 
             override fun tap(x: Float, y: Float) {
                 if (story == null || moving) return
-                val left = x(index)
-                val top = y(index) - scroll.position
-                stage.open(Stop.Reading(story), Origin(left, top, left + WIDE, top + HIGH, 18f))
+                stage.open(Stop.Reading(story), coverAt(index))
             }
 
             override fun end() {

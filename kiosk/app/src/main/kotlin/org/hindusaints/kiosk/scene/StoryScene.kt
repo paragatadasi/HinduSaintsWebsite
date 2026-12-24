@@ -12,6 +12,7 @@ import org.hindusaints.kiosk.core.Screen
 import org.hindusaints.kiosk.core.TextBlock
 import org.hindusaints.kiosk.core.Type
 import org.hindusaints.kiosk.core.drawTextCentred
+import org.hindusaints.kiosk.core.caption
 import org.hindusaints.kiosk.core.fittingText
 import org.hindusaints.kiosk.core.follow
 import org.hindusaints.kiosk.core.ramp
@@ -70,9 +71,15 @@ class StoryScene(stage: Stage, private val reading: Stop.Reading, from: Origin?)
 
     private fun turnTo(page: Int) {
         goal = page.coerceIn(0, last)
-        reading.page = min(goal, pages.size - 1)
+        reading.page = goal
         preload(goal)
         Frame.wake()
+    }
+
+    override fun place(stop: Stop): Origin? = when {
+        goal == last -> ending.place(stop)
+        stop is Stop.Person && stop.saint === saint -> FACE
+        else -> null
     }
 
     override fun step() {
@@ -107,7 +114,13 @@ class StoryScene(stage: Stage, private val reading: Stop.Reading, from: Origin?)
     /** The page the visitor touched swells to full width. */
     private fun drawGrowing(canvas: Canvas, part: Float) {
         val index = position.roundToInt().coerceIn(0, last)
-        val bitmap = pages.getOrNull(index)?.let { bitmapOf(index) }
+        if (index == last) {
+            canvas.saveLayerAlpha(0f, 0f, Screen.WIDTH, controlTop, (255 * part).toInt())
+            ending.draw(canvas, 0f)
+            canvas.restore()
+            return
+        }
+        val bitmap = bitmapOf(index)
         val high = height(bitmap)
         val top = HEADER + (room - high) / 2
         val full = Origin(0f, top, Screen.WIDTH, top + high, 0f)
@@ -205,7 +218,7 @@ class StoryScene(stage: Stage, private val reading: Stop.Reading, from: Origin?)
         if (y < HEADER && saint != null && x < 760f) {
             stage.images.get(Look.HERO, saint.portrait, urgent = true)
             return object : Grip() {
-                override fun tap(x: Float, y: Float) = stage.open(Stop.Person(saint), Origin.round(74f, HEADER / 2, 37f))
+                override fun tap(x: Float, y: Float) = stage.open(Stop.Person(saint), FACE)
             }
         }
         return Swipe(if (goal == last && !held) ending.touched(x, y) else null)
@@ -267,7 +280,7 @@ class StoryScene(stage: Stage, private val reading: Stop.Reading, from: Origin?)
         private val meet = TextBlock(if (saint != null) "The story of" else "The end", Type.caps(34f, Palette.GOLD, 0.08f), 660f, 1)
         private val name = fittingText(saint?.name ?: story.title, 640f, 88f, 54f, 3, spacing = 0.88f) { Type.display(it) }
         private val others = (saint?.kin?.map { it.saint } ?: emptyList()).take(4)
-        private val otherNames = others.map { fittingText(it.name, 236f, 25f, 21f, 2, Align.CENTRE, 0.98f) { size -> Type.label(size) } }
+        private val otherNames = others.map { caption(it.name, 236f, 25f, 0.98f) }
         private val stories = stage.archive?.stories.orEmpty().let { all -> (1..4).mapNotNull { step -> all.getOrNull((story.index + step) % all.size) } }.filter { it !== story }
         private val covers = stories.map { Picture() }
         private val heading = Type.caps(31f, Palette.GOLD, 0.07f)
@@ -313,6 +326,16 @@ class StoryScene(stage: Stage, private val reading: Stop.Reading, from: Origin?)
             canvas.restore()
         }
 
+        fun place(stop: Stop): Origin? = when {
+            stop is Stop.Person && stop.saint === saint -> large
+            stop is Stop.Person -> others.indexOf(stop.saint).takeIf { it >= 0 }?.let(::otherAt)
+            stop is Stop.Reading -> stories.indexOf(stop.story).takeIf { it >= 0 }?.let(::coverAt)
+            else -> null
+        }
+
+        private val large get() = Origin.round(200f, faceY, 126f)
+        private fun otherAt(index: Int) = Origin.round(otherX(index), othersY, 74f)
+        private fun coverAt(index: Int) = Origin(coverX(index), coversTop, coverX(index) + COVER_WIDE, coversTop + COVER_HIGH, 16f)
         private fun otherX(index: Int) = 540f + (index - (others.size - 1) / 2f) * 246f
         private fun coverX(index: Int) = 58f + index * (COVER_WIDE + 21f)
 
@@ -320,18 +343,18 @@ class StoryScene(stage: Stage, private val reading: Stop.Reading, from: Origin?)
             others.forEachIndexed { index, other ->
                 if (hypot(x - otherX(index), y - othersY - 24f) < 122f) {
                     stage.images.get(Look.HERO, other.portrait, urgent = true)
-                    return { stage.open(Stop.Person(other), Origin.round(otherX(index), othersY, 74f)) }
+                    return { stage.open(Stop.Person(other), otherAt(index)) }
                 }
             }
             if (y > coversTop - 20f && y < coversTop + COVER_HIGH + 20f) {
                 val index = ((x - 58f) / (COVER_WIDE + 21f)).toInt()
                 val other = stories.getOrNull(index) ?: return null
                 stage.images.get(Look.SLIDE, other.slides.first(), urgent = true)
-                return { stage.open(Stop.Reading(other), Origin(coverX(index), coversTop, coverX(index) + COVER_WIDE, coversTop + COVER_HIGH, 16f), page = 0) }
+                return { stage.open(Stop.Reading(other), coverAt(index), page = 0) }
             }
             if (saint != null && y < othersTop - 16f) {
                 stage.images.get(Look.HERO, saint.portrait, urgent = true)
-                return { stage.open(Stop.Person(saint), Origin.round(200f, faceY, 126f)) }
+                return { stage.open(Stop.Person(saint), large) }
             }
             return null
         }
@@ -339,6 +362,9 @@ class StoryScene(stage: Stage, private val reading: Stop.Reading, from: Origin?)
 
     companion object {
         private const val HEADER = 98f
+
+        /** The saint's face beside the title. */
+        private val FACE = Origin.round(74f, HEADER / 2, 37f)
         private const val CONTROL = 140f
         private const val GAP = 26f
         private const val COVER_WIDE = 225f

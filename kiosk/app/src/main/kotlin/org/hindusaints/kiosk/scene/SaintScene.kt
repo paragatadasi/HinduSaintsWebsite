@@ -15,6 +15,7 @@ import org.hindusaints.kiosk.core.Screen
 import org.hindusaints.kiosk.core.Scroll
 import org.hindusaints.kiosk.core.TextBlock
 import org.hindusaints.kiosk.core.Type
+import org.hindusaints.kiosk.core.caption
 import org.hindusaints.kiosk.core.fittingText
 import org.hindusaints.kiosk.core.mix
 import org.hindusaints.kiosk.core.ramp
@@ -43,7 +44,7 @@ class SaintScene(stage: Stage, private val person: Stop.Person, from: Origin?) :
     private val image = RectF()
     private val heroShown = Anim(0f)
 
-    private val name = fittingText(saint.name, 980f, 118f, 74f, 2, Align.CENTRE, 0.86f) { Type.display(it) }
+    private val name = if (saint.name.length > 44) fittingText(saint.name, 980f, 84f, 70f, 3, Align.CENTRE, 0.86f) { Type.display(it) } else fittingText(saint.name, 980f, 118f, 74f, 2, Align.CENTRE, 0.86f) { Type.display(it) }
     private val facts = TextBlock(
         listOfNotNull(saint.dates, saint.places.firstOrNull()?.name, saint.traditions.firstOrNull()?.name).joinToString("   ·   "),
         Type.body(33f, Palette.BRIGHT), 1000f, 2, Align.CENTRE, 1.15f
@@ -51,7 +52,7 @@ class SaintScene(stage: Stage, private val person: Stop.Person, from: Origin?) :
     private val about = saint.about?.let { TextBlock(paragraphs(it), Type.body(37f), COLUMN, lineSpacing = 1.34f) }
     private val heading = Type.caps(33f, Palette.GOLD, 0.07f)
     private val quiet = Type.body(30f, Palette.MUTED)
-    private val kinNames = saint.kin.map { TextBlock(it.saint.name, Type.label(26f), KIN_WIDE - 10f, 2, Align.CENTRE, 0.98f) }
+    private val kinNames = saint.kin.map { caption(it.saint.name, KIN_WIDE - 10f, 26f, 0.98f) }
     private val kinReasons = saint.kin.map { kin -> kin.reason?.let { TextBlock(it, Type.body(24f, Palette.BRIGHT), KIN_WIDE - 6f, 1, Align.CENTRE) } }
     private val qr by lazy { Qr("${stage.site}/saints/${saint.id}") }
     private val qrText = TextBlock("Take ${saint.name} with you", Type.display(50f), 600f, 3, lineSpacing = 0.94f)
@@ -79,6 +80,7 @@ class SaintScene(stage: Stage, private val person: Stop.Person, from: Origin?) :
         scroll.max = max(0f, end - Screen.contentBottom)
         scroll.position = person.scroll.coerceIn(0f, scroll.max)
         pages.max = max(0f, (story?.slides?.size ?: 0) * PAGE_PITCH + 2 * EDGE - 18f - Screen.WIDTH)
+        pages.position = person.pages.coerceIn(0f, pages.max)
         shade.shader = LinearGradient(0f, 700f, 0f, 1352f, intArrayOf(Palette.NIGHT.withAlpha(0f), Palette.NIGHT.withAlpha(0.5f), Palette.NIGHT.withAlpha(0.94f), Palette.NIGHT), floatArrayOf(0f, 0.36f, 0.68f, 1f), Shader.TileMode.CLAMP)
         fade.shader = LinearGradient(0f, Screen.contentBottom - 90f, 0f, Screen.contentBottom + 10f, Palette.NIGHT.withAlpha(0f), Palette.NIGHT, Shader.TileMode.CLAMP)
         stage.images.get(Look.HERO, saint.portrait, urgent = true)
@@ -88,6 +90,24 @@ class SaintScene(stage: Stage, private val person: Stop.Person, from: Origin?) :
         scroll.step()
         pages.step()
         person.scroll = scroll.position
+        person.pages = pages.position
+    }
+
+    override fun place(stop: Stop): Origin? = when {
+        stop is Stop.Reading && stop.story === story -> {
+            // The strip moves to the page that was read last, which then lands in it.
+            val page = stop.page.coerceAtMost(story.slides.size - 1)
+            pages.position = pages.position.coerceIn((page + 1) * PAGE_PITCH + 2 * EDGE - 18f - Screen.WIDTH, page * PAGE_PITCH).coerceIn(0f, pages.max)
+            pageAt(page).takeIf { it.bottom > 0f && it.top < Screen.contentBottom }
+        }
+        stop is Stop.Person -> saint.kin.indexOfFirst { it.saint === stop.saint }.takeIf { it >= 0 }?.let { kin -> Origin.round(kinX(kin), kinY(kin) - scroll.position, KIN).takeIf { it.top > -KIN && it.top < Screen.contentBottom - KIN } }
+        else -> null
+    }
+
+    private fun pageAt(index: Int): Origin {
+        val left = EDGE + index * PAGE_PITCH - pages.position
+        val top = storyTop + 54f - scroll.position
+        return Origin(left, top, left + PAGE_WIDE, top + PAGE_HIGH, 16f)
     }
 
     override fun left() {
@@ -283,9 +303,7 @@ class SaintScene(stage: Stage, private val person: Stop.Person, from: Origin?) :
 
             override fun tap(x: Float, y: Float) {
                 if (touched >= 0 && story != null) {
-                    val left = EDGE + touched * PAGE_PITCH - pages.position
-                    val top = storyTop + 54f - scroll.position
-                    stage.open(Stop.Reading(story, touched), Origin(left, top, left + PAGE_WIDE, top + PAGE_HIGH, 16f), page = touched)
+                    stage.open(Stop.Reading(story, touched), pageAt(touched), page = touched)
                 } else if (kin != null) {
                     val next = saint.kin[kin].saint
                     stage.open(Stop.Person(next), Origin.round(kinX(kin), kinY(kin) - scroll.position, KIN))

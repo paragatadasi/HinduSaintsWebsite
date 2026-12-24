@@ -119,6 +119,9 @@ class TextBlock(
 
     val height = layout.height.toFloat()
     val lines = layout.lineCount
+
+    /** The text did not fit and ends in dots. */
+    val cut = layout.getEllipsisCount(layout.lineCount - 1) > 0
     val widest = (0 until layout.lineCount).maxOfOrNull { layout.getLineWidth(it) } ?: 0f
 
     fun draw(canvas: Canvas, x: Float, y: Float, alpha: Float = 1f) {
@@ -142,6 +145,12 @@ fun fittingText(text: String, width: Float, size: Float, smallest: Float, lines:
         if (block.lines <= lines || current <= smallest) return block
         current -= 4f
     }
+}
+
+/** A name below a face. A long one gets smaller, then a third line, before anything of it is lost. */
+fun caption(name: String, width: Float, size: Float, spacing: Float = 0.94f): TextBlock {
+    val block = fittingText(name, width, size, size * 0.86f, 2, Align.CENTRE, spacing) { Type.label(it) }
+    return if (block.cut) fittingText(name, width, size * 0.86f, size * 0.8f, 3, Align.CENTRE, spacing) { Type.label(it) } else block
 }
 
 fun Canvas.drawTextCentred(text: String, x: Float, y: Float, paint: Paint) {

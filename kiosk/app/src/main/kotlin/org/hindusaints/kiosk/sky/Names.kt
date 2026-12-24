@@ -5,12 +5,12 @@ import android.graphics.Canvas
 import android.graphics.Paint
 import android.graphics.Rect
 import android.graphics.RectF
+import android.util.Log
+import org.hindusaints.kiosk.BuildConfig
 import org.hindusaints.kiosk.content.Archive
-import org.hindusaints.kiosk.core.Align
 import org.hindusaints.kiosk.core.Palette
 import org.hindusaints.kiosk.core.Screen
-import org.hindusaints.kiosk.core.Type
-import org.hindusaints.kiosk.core.fittingText
+import org.hindusaints.kiosk.core.caption
 import org.hindusaints.kiosk.core.withAlpha
 import kotlin.math.ceil
 
@@ -46,7 +46,7 @@ class Names private constructor(private val sheets: List<Sheet>) {
         /** Takes a moment, so it belongs on a background thread. */
         fun write(archive: Archive) = Names(WIDTHS.indices.map { index ->
             val width = WIDTHS[index]
-            val blocks = archive.saints.map { saint -> fittingText(saint.name, width, SIZES[index], SIZES[index], 2, Align.CENTRE, 0.93f) { Type.label(it) } }
+            val blocks = archive.saints.map { saint -> caption(saint.name, width, SIZES[index], 0.93f) }
             val cellWide = ceil(width * Screen.scale).toInt() + 2
             val cellHigh = ceil((blocks.maxOfOrNull { it.height } ?: 1f) * Screen.scale).toInt() + 2
             val columns = maxOf(1, WIDEST / cellWide)
@@ -62,6 +62,7 @@ class Names private constructor(private val sheets: List<Sheet>) {
                 canvas.restore()
             }
             bitmap.prepareToDraw()
+            if (BuildConfig.DEBUG) Log.i("Kiosk", "Names ${width.toInt()} wide: ${blocks.count { it.cut }} cut, ${blocks.count { it.lines > 2 }} on three lines")
             Sheet(bitmap, width, cellWide, cellHigh, columns, FloatArray(blocks.size) { blocks[it].height })
         })
     }

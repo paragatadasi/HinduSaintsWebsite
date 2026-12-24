@@ -24,6 +24,7 @@ class Time(sky: Sky) : Arrangement(sky) {
     private var radius = 26f
     private val number by lazy { Type.display(50f, Palette.BRIGHT) }
     private val suffix by lazy { Type.body(24f, Palette.MUTED) }
+    private val era by lazy { Type.body(20f, Palette.MUTED) }
     private val line = Paint().apply { strokeWidth = 1.5f }
 
     init {
@@ -62,10 +63,12 @@ class Time(sky: Sky) : Arrangement(sky) {
         for (century in centuries) {
             val middle = (century.top + century.bottom) / 2
             val base = if (century.bottom - century.top > 90f) century.top + 50f else middle + 16f
-            canvas.drawText(century.label, 36f, base, number.apply { color = Palette.BRIGHT.withAlpha(alpha) })
-            val end = 38f + number.measureText(century.label)
-            canvas.drawText(ordinal(abs(century.number)), end, base, suffix.apply { color = Palette.MUTED.withAlpha(alpha) })
-            if (century.number < 0) canvas.drawText("BCE", end, base - 20f, suffix)
+            val early = century.number < 0
+            // Before the common era the label makes room for a second line.
+            val first = if (early) base - 9f else base
+            canvas.drawText(century.label, 36f, first, number.apply { color = Palette.BRIGHT.withAlpha(alpha) })
+            canvas.drawText(ordinal(abs(century.number)), 38f + number.measureText(century.label), first, suffix.apply { color = Palette.MUTED.withAlpha(alpha) })
+            if (early) canvas.drawText("BCE", 37f, first + 21f, era.apply { color = Palette.MUTED.withAlpha(alpha) })
             line.color = Palette.GOLD.withAlpha(0.16f * alpha)
             canvas.drawLine(36f, century.bottom + GAP / 2, 1044f, century.bottom + GAP / 2, line)
         }
