@@ -117,6 +117,7 @@ Restart `npm run dev` after changing these variables. If Google shows `Missing r
 - `/admin` protected CMS dashboard
 - `/media/[...key]` public delivery for uploaded media assets
 - `/admin/instagram` reconciliation queue
+- `/api/kiosk/content` public, published-only content for the entrance screen
 
 ## Local image hosting
 
@@ -167,6 +168,12 @@ for SPN/Vrindavan architecture, delivered phases, status and inventory semantics
 verification, release notes and remaining work. Shared UI principles are in
 [the design system](docs/design-system.md); access and mutation boundaries are in
 [the museum security contract](docs/museum-admin-security.md).
+
+## Entrance screen
+
+The Android app for the touch screen at the museum's entrance is in `kiosk`. See
+[its guide](kiosk/README.md) for building, installing and running it, and
+[its design notes](kiosk/DESIGN.md).
 
 ## Development checks
 

@@ -1,0 +1,80 @@
+# Why the entrance screen works as it does
+
+The screen stands at the entrance of the museum. It is taller than most people,
+its processor is slow, and visitors come alone or in groups, with a minute to
+spare. Some know many of these saints, others meet them here. Nobody has read
+instructions, and somebody else touched it just before.
+
+## What follows from that
+
+**Faces first.** The saints themselves are the way in: around the moon, along
+the river of time, on the map of India, by tradition. Nothing has to be read or
+typed to meet one. "Encounter a saint" chooses for those who don't know whom to
+look for.
+
+**One touch, one step.** Tapping does everything. Dragging adds to it (turn the
+orbit, slide over the map to find a place) but is never the only way. A touch is
+answered in the next picture the screen draws, and nobody waits for a movement
+to end: the next touch simply takes over.
+
+**The way back is always visible.** The narrow panel at the bottom stays on every
+screen. It holds Home, Back, the path of this visit as small pictures, and the
+newest stories. A saint opened from the map shrinks back into its place on the
+map, so visitors can see where they are.
+
+**Within reach.** Everything that must be touched to get around sits in the lower
+third of the screen. The top holds pictures and titles. All buttons are far
+larger than the 20 mm that museums recommend. How high the screen is mounted
+differs, so staff can raise the lower panel.
+
+**It belongs to the next visitor.** After 90 seconds without a touch it asks
+"Still looking?", and twelve seconds later it rests: a slow procession of saints
+that invites the next person. Any touch keeps the place.
+
+**Nobody gets lost outside.** Links to Instagram and the website are QR codes,
+so people take the story with them on their own phone. No sign-in, no address
+bar, no keyboard except in "Find".
+
+**The images are sacred.** Portraits and posts are shown as the website has them.
+Round portraits are cropped around the face and toned silver, and that is all:
+nothing is generated, retouched or covered with text. Missing dates or stories
+are left out instead of being filled in.
+
+## How it stays fast
+
+- One view paints everything on one canvas. There is no layout to compute while
+  something moves.
+- Every picture is stored in the size it is drawn in. Small faces come from one
+  shared image, and names are written once and then kept as pictures.
+- Pictures load on other threads, starting when a finger touches down, before it
+  lifts. Until one is there, its small version stands in.
+- When nothing moves, the screen draws less often, and black hours draw nothing.
+- Nothing is fetched while somebody waits. The network is only for the import.
+
+On emulators with Android 7.1 and 11 the app needs about 0.5 ms of its 16.7 ms
+per picture on the main thread, 3.2 ms at worst. That shows there is room, but
+an emulator uses the graphics chip of the computer. Only "Measure speed" on the
+real tablet says how smooth it is there.
+
+## What it is based on
+
+The tablets sold for this purpose are weaker than their size suggests:
+
+| Panel | Android | Memory | Screen |
+| --- | --- | --- | --- |
+| [Clevertouch CL Totem 55"](https://www.bhphotovideo.com/c/product/1918594-REG/clevertouch_1290061_55_cl_totem_freestanding.html) | 11 | 2 GB | 1080 × 1920 |
+| [Hikvision DS-D6055UT](https://assets.hikvision.com/prd/normal/all/doc/m000165685/DS-D6055UT-D_S_Datasheet_20250825.pdf) | 13 | 4 GB | 2160 × 3840 |
+
+So the app was made for Android 7, 2 GB of memory and Full HD, and scales to 4K.
+
+| Source | What it says | Here |
+| --- | --- | --- |
+| [Axiell, large touch screens in museums](https://www.axiell.com/blog-post/designing-for-large-touchscreen-displays) | Best between 91 and 152 cm above the floor. Above 122 cm some cannot reach. Navigation at the bottom, few gestures. | Navigation in the lower third, a tap does everything |
+| [DGUV on DIN 18040](https://cdn.vbg.de/media/308e3cf25d7e4b19a36efe7c27afad8b/dld:attachment/fi_bedienelemente_barriere.pdf) | Controls at 85 cm, up to 105 cm | Height of the lower panel can be set |
+| [Burmistrov 2015, touch screens in museums](https://istina.msu.ru/media/publications/book/f9b/819/11682532/Burmistrov-Touchscreen_Kiosks_in_Museums-2015.pdf) | Buttons of 20 to 30 mm | Main buttons of 55 mm and more on a 55-inch screen |
+| [Potenziani et al. 2025](https://doi.org/10.1007/978-3-031-61018-9_21) | Return to the start by itself, a home button, a screen that attracts, data kept locally, no automatic updates by day | All of these |
+| [Android, dedicated devices](https://developer.android.com/work/dpc/dedicated-devices/lock-task-mode) | Lock task mode keeps a device on one app | `system/Kiosk.kt` |
+
+On a 55-inch screen one unit of the layout is 0.63 mm. If its lower edge is 55 cm
+above the floor, the lower panel sits at 68 cm, the row above it at 78 cm and the
+moon at 131 cm. Raised to its highest position, the panel sits at 91 cm.

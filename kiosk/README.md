@@ -1,0 +1,148 @@
+# Entrance screen
+
+An Android app for the tall touch screen at the entrance of the Hindu Saints
+Museum. It shows the public archive of this website: saints, traditions, places
+and the `@hindu_saints` posts. It holds no museum or relic data.
+
+Everything is stored on the tablet, so nothing waits for the network. The app
+asks the website for changes every ten minutes and fetches only what is new.
+
+## Try it
+
+On a computer with the Android SDK, make a virtual tablet of 1080 × 1920 pixels
+at 160 dpi, start it, and run:
+
+```sh
+adb install path/to/hindu-saints-kiosk.apk
+adb shell am start -n org.hindusaints.kiosk/.MainActivity
+```
+
+It also installs on any phone with Android 7 or newer. There it is an app like
+any other, but everything looks small: it is drawn for a 55-inch screen.
+
+## Put it on the tablet
+
+The tablet needs Android 7 or newer, 1 GB of free space and **no Google or other
+account**. With an account on it, Android refuses to lock the tablet to one app.
+
+1. Turn on USB debugging: Settings, About tablet, tap "Build number" seven
+   times, then Developer options, USB debugging.
+2. Connect it to a computer over USB, or run `adb connect <address>`.
+3. Run `kiosk/install.sh path/to/hindu-saints-kiosk.apk`.
+4. On the screen, hold the lower left corner for three seconds and choose a PIN.
+   Do this right away: until then, anybody who finds the corner can choose it.
+5. Press "Measure speed" and note the result.
+
+The script prints what kind of tablet it is, installs the app, locks the tablet
+to it and restarts it. From then on the app opens by itself, comes back after a
+crash, and Home and Back do not leave it. Run the script again to update the
+app; settings and content stay.
+
+If the tablet cannot be locked, the app still runs full screen. Turn on "Open by
+itself after a restart" in the staff panel, press Home, and choose Hindu Saints.
+
+## Staff panel
+
+Hold the lower left corner for three seconds and enter the PIN.
+
+| Setting | What it does |
+| --- | --- |
+| Import new data now | Fetches what changed on the website right away, also while the screen is in use. |
+| Import new data automatically | Asks every ten minutes. When it is off, the screen shows what it has. |
+| Website | Where the content comes from. |
+| Start over after | How long nobody touches the screen before it asks "Still looking?" and then rests. |
+| Height of the lower panel | Raise it when the screen stands low, so nobody has to bend down. |
+| Dark at night | The resting screen is black during these hours. A touch lights it. |
+| Measure speed | Walks through the busiest scenes and says how smooth they were. |
+| Android settings | Leaves the app until somebody presses Home. |
+| Unlock this tablet for other uses | Gives the tablet back. The app can then be removed. Locking it again needs the script. |
+
+If the PIN is forgotten, connect the tablet to the computer again and run the
+line below. The panel then asks for a new PIN.
+
+```sh
+adb shell am broadcast -n org.hindusaints.kiosk/.system.ForgetPin
+```
+
+A new computer must first be allowed on the tablet's screen, and the locked
+screen may not show that question. Keep the computer that installed the app, or
+connect the new one while Android's settings are open.
+
+## How content reaches it
+
+- `GET /api/kiosk/content` on the website gives everything the screen shows, as
+  one document. The contract is `lib/kiosk-content.ts`. It is public and
+  read-only, and holds published content only, like the pages it mirrors.
+- The app stores that document and the pictures it lacks, cut to the sizes it
+  draws. The document is written last, so an import that breaks off changes
+  nothing and the next one carries on.
+- New content appears when the screen rests, never in front of a visitor.
+- A build made with `-Ppack` carries the whole archive, so the first start needs
+  no network either.
+
+The website must be deployed with the endpoint before the import can work. Until
+then the screen shows the archive that came with the app.
+
+## Build it
+
+Needs JDK 21 and the Android SDK (`ANDROID_HOME`), and Node for the pack.
+
+```sh
+npx tsx kiosk/content/build-pack.mts   # the archive, about 415 MB, into app/src/pack
+cd kiosk
+./gradlew :app:testDebugUnitTest       # no device needed
+./gradlew :app:assembleRelease -Ppack  # app/build/outputs/apk/release/app-release.apk
+```
+
+The pack builder finds faces with macOS. On another system it uses the focal
+points set on the website, and `face-corrections.json` for eight portraits where
+the wrong person was found.
+
+**Sign it with the project's own key before it goes into the museum.** Android
+only installs an update that is signed with the same key as the version on the
+tablet. Without `kiosk/signing.properties` the key of the computer that built it
+is used, and is easily lost. Create a key once and keep it with its password in
+a safe place, not in this repository:
+
+```sh
+keytool -genkeypair -keystore entrance.keystore -alias entrance -keyalg RSA -keysize 4096 -validity 10000
+```
+
+```properties
+# kiosk/signing.properties
+file=/path/to/entrance.keystore
+alias=entrance
+password=…
+```
+
+For development, a debug build reads content from a website on this computer:
+`adb shell am start -n org.hindusaints.kiosk/.MainActivity --es server http://10.0.2.2:3000`.
+It also opens a scene directly with `--es saint <slug>` or `--es story <shortcode>`.
+
+## On a slow tablet
+
+"Measure speed" says how it does. Around 60 pictures a second with few late ones
+is as good as the panel can show.
+
+A 4K panel has four times the pixels to fill, often with the same small graphics
+chip. If it is not smooth, let Android draw at Full HD and the panel scale it up:
+
+```sh
+adb shell wm size 1080x1920   # "wm size reset" undoes it
+```
+
+## Where things are
+
+| Folder | What it holds |
+| --- | --- |
+| `app/…/core` | The clock and movements, touch, text, colours |
+| `app/…/stage` | The one view that paints everything, the lower panel, the visitor's path |
+| `app/…/sky` | The resting screen and the ways to explore |
+| `app/…/scene` | A saint, a story, the shelf of stories |
+| `app/…/content` | The archive, search, and the import |
+| `app/…/image` | Loading and cutting pictures |
+| `app/…/system` | Settings, the lock, starting after a restart or a crash |
+| `app/…/staff` | The staff panel |
+| `content` | Scripts that build the pack and the artwork |
+
+[DESIGN.md](DESIGN.md) explains why it looks and works as it does.

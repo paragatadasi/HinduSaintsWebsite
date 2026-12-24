@@ -6,7 +6,7 @@
  *   npx tsx kiosk/content/build-pack.mts --stories 40         only the 40 newest stories get all their slides
  *   npx tsx kiosk/content/build-pack.mts --from https://hindusaints.org/api/kiosk/content
  *
- * The app makes the same sizes itself when it syncs (Derive.kt). Keep SIZES in step.
+ * The app cuts imported pictures by the same rules (image/Original.kt), and its CuttingTest holds the two together.
  */
 import { execFile } from "node:child_process";
 import { createHash } from "node:crypto";
