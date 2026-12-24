@@ -119,6 +119,8 @@ password=…
 For development, a debug build reads content from a website on this computer:
 `adb shell am start -n org.hindusaints.kiosk/.MainActivity --es server http://10.0.2.2:3000`.
 It also opens a scene directly with `--es saint <slug>` or `--es story <shortcode>`.
+To see what a change does to every cover, let a debug build write them all to
+`files/covers`: `adb shell am broadcast -n org.hindusaints.kiosk/.PrintCovers`.
 
 ## On a slow tablet
 
@@ -138,10 +140,10 @@ adb shell wm size 1080x1920   # "wm size reset" undoes it
 | --- | --- |
 | `app/…/core` | The clock and movements, touch, text, colours |
 | `app/…/stage` | The one view that paints everything, the lower panel, the visitor's path |
-| `app/…/sky` | The resting screen and the ways to explore |
+| `app/…/gallery` | The resting screen, the covers at home and the ways to explore |
 | `app/…/scene` | A saint, a story, the shelf of stories |
 | `app/…/content` | The archive, search, and the import |
-| `app/…/image` | Loading and cutting pictures |
+| `app/…/image` | Loading and cutting pictures, printing covers |
 | `app/…/system` | Settings, the lock, starting after a restart or a crash |
 | `app/…/staff` | The staff panel |
 | `content` | Scripts that build the pack and the artwork |

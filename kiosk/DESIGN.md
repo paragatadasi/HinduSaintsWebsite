@@ -7,20 +7,26 @@ instructions, and somebody else touched it just before.
 
 ## What follows from that
 
-**Faces first.** The saints themselves are the way in: around the moon, along
-the river of time, on the map of India, by tradition. Nothing has to be read or
-typed to meet one. "Encounter a saint" chooses for those who don't know whom to
-look for.
+**Faces first.** The saints themselves are the way in: as covers to leaf through,
+through the centuries, on the map of India, by tradition. Nothing has to be read
+or typed to meet one. The sun, "Encounter a saint", chooses for those who don't
+know whom to look for.
 
-**One touch, one step.** Tapping does everything. Dragging adds to it (turn the
-orbit, slide over the map to find a place) but is never the only way. A touch is
+**One touch, one step.** Tapping does everything. Dragging adds to it (throw the
+covers, slide over the map to find a place) but is never the only way. A touch is
 answered in the next picture the screen draws, and nobody waits for a movement
 to end: the next touch simply takes over.
 
+**It behaves like Android.** Everybody has a phone in their pocket and knows how it
+feels. Pages scroll, slow down and stretch at the end with Android's own scroller,
+touches answer with its ripple, and its back gesture pulls the page away and shows
+what lies behind it.
+
 **The way back is always visible.** The narrow panel at the bottom stays on every
 screen. It holds Home, Back, the path of this visit as small pictures, and the
-newest stories. A saint opened from the map shrinks back into its place on the
-map, so visitors can see where they are.
+newest stories. A cover becomes the page and shrinks back into its place, on the
+map as well, so visitors can see where they are. Saints they have met keep their
+own colours.
 
 **Within reach.** Everything that must be touched to get around sits in the lower
 third of the screen. The top holds pictures and titles. All buttons are far
@@ -28,31 +34,46 @@ larger than the 20 mm that museums recommend. How high the screen is mounted
 differs, so staff can raise the lower panel.
 
 **It belongs to the next visitor.** After 90 seconds without a touch it asks
-"Still looking?", and twelve seconds later it rests: a slow procession of saints
-that invites the next person. Any touch keeps the place.
+"Still looking?" while a sun goes down, and twelve seconds later it rests: one
+saint after another fills the whole screen and invites the next person. Any touch
+keeps the place.
 
 **Nobody gets lost outside.** Links to Instagram and the website are QR codes,
 so people take the story with them on their own phone. No sign-in, no address
 bar, no keyboard except in "Find".
 
-**The images are sacred.** Portraits and posts are shown as the website has them.
-Round portraits are cropped around the face and toned silver, and that is all:
-nothing is generated, retouched or covered with text. Missing dates or stories
-are left out instead of being filled in.
+**The images are sacred.** Posts are shown as the website has them. On a cover the
+portrait is cropped, printed in the ink of the cover and fades into its colour.
+The name begins below the face. Nothing is generated, retouched or cut out.
+Missing dates or stories are left out instead of being filled in.
+
+## How it looks
+
+The app and the new website share one language: ivory paper, dark brown ink, clay
+for whatever can be touched, a red sun, large quiet type with a leaning second
+line, hairlines, and room around everything. The covers bring the colour.
+
+Every saint has a cover, made from the portrait and the name by a rule, so new
+saints need no designer. [The exchange with the website's agent](../docs/design/exchange/app.md)
+explains the rule and what each side takes from the other.
+
+Android has no Georgia. Gelasio is free and made to the same widths.
 
 ## How it stays fast
 
 - One view paints everything on one canvas. There is no layout to compute while
   something moves.
 - Every picture is stored in the size it is drawn in. Small faces come from one
-  shared image, and names are written once and then kept as pictures.
+  shared image, and a cover is printed once, off the main thread, and then moves as
+  one picture.
 - Pictures load on other threads, starting when a finger touches down, before it
   lifts. Until one is there, its small version stands in.
 - When nothing moves, the screen draws less often, and black hours draw nothing.
 - Nothing is fetched while somebody waits. The network is only for the import.
 
-On emulators with Android 7.1 and 11 the app needs about 0.5 ms of its 16.7 ms
-per picture on the main thread, 3.2 ms at worst. That shows there is room, but
+On emulators with Android 7.1 and 11 the app typically needs about 0.6 ms of its
+16.7 ms per picture on the main thread, and stays below 3.2 ms in nine of ten
+pictures of every scene. That shows there is room, but
 an emulator uses the graphics chip of the computer. Only "Measure speed" on the
 real tablet says how smooth it is there.
 
@@ -76,5 +97,6 @@ So the app was made for Android 7, 2 GB of memory and Full HD, and scales to 4K.
 | [Android, dedicated devices](https://developer.android.com/work/dpc/dedicated-devices/lock-task-mode) | Lock task mode keeps a device on one app | `system/Kiosk.kt` |
 
 On a 55-inch screen one unit of the layout is 0.63 mm. If its lower edge is 55 cm
-above the floor, the lower panel sits at 68 cm, the row above it at 78 cm and the
-moon at 131 cm. Raised to its highest position, the panel sits at 91 cm.
+above the floor, the lower panel sits at 68 cm, the row above it at 77 cm, the sun
+at 94 cm and the middle of the cover at 139 cm. Raised to its highest position, the
+panel sits at 91 cm.
