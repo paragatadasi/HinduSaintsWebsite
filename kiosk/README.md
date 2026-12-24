@@ -22,8 +22,9 @@ any other, but everything looks small: it is drawn for a 55-inch screen.
 
 ## Put it on the tablet
 
-The tablet needs Android 7 or newer, 1 GB of free space and **no Google or other
-account**. With an account on it, Android refuses to lock the tablet to one app.
+The tablet needs Android 7 or newer, 1 GB of free space, **no Google or other
+account** and no other kiosk app that controls it. Otherwise Android refuses to
+lock the tablet to this app.
 
 1. Turn on USB debugging: Settings, About tablet, tap "Build number" seven
    times, then Developer options, USB debugging.

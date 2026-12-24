@@ -30,14 +30,16 @@ echo "Free space: $(on df -k /data | awk 'END { printf "%.1f GB", $4 / 1048576 }
 echo "Installing. This takes a few minutes over USB."
 "$adb" -s "$serial" install -r "$apk"
 
-owned || on dpm set-device-owner "$app/.system.AdminReceiver" > /dev/null 2>&1 || true
+reason=
+owned || reason=$(on dpm set-device-owner "$app/.system.AdminReceiver" 2>&1 || true)
 on settings put secure immersive_mode_confirmations confirmed
 # The app locks the tablet when it is opened, so this has to happen before the restart.
 on am start -n "$app/.MainActivity" > /dev/null
 for _ in $(seq 30); do locked && break; sleep 1; done
 if ! locked; then
-  echo "The app runs, but Android did not let it lock the tablet. Remove every account under"
-  echo "Settings > Accounts and run this again. Until then visitors can leave the app."
+  echo "The app runs, but Android did not let it lock the tablet, so visitors can leave the app. Android says:"
+  echo "$reason" | sed -n 's/.*Exception: //p; s/^Error: //p' | head -n 1
+  echo "Remove every account under Settings > Accounts and any other kiosk app, then run this again."
   exit 1
 fi
 
