@@ -2,7 +2,7 @@
 <resources>
     <bool name="roman_centuries">false</bool>
     <string name="title">"हिंदू|संत"</string>
-    <string name="encounter">"एका संताला|भेटा"</string>
+    <string name="encounter">"एका संतांना|भेटा"</string>
     <string name="time">"काळ"</string>
     <string name="places">"स्थळे"</string>
     <string name="traditions">"परंपरा"</string>
@@ -10,7 +10,7 @@
     <string name="find">"शोधा"</string>
     <string name="find_title">"संत|शोधा"</string>
     <string name="find_hint">"नाव किंवा ठिकाण लिहा"</string>
-    <string name="find_none">"या नावाचे अजून कोणी नाही. कमी अक्षरे लिहून पाहा."</string>
+    <string name="find_none">"या नावाचे संत अजून येथे नाहीत. कमी अक्षरे लिहून पाहा."</string>
     <string name="clear">"पुसा"</string>
     <string name="space">"स्पेस"</string>
     <string name="delete">"काढा"</string>
@@ -37,7 +37,7 @@
     <string name="meet_next">"यांनाही|भेटा"</string>
     <string name="take">"हे पान सोबत घेऊन जा"</string>
     <string name="take_hint">"फोनचा कॅमेरा कोडवर धरा."</string>
-    <string name="path_hint">"तुम्ही भेटलेले संत\nयेथे तुमची वाट पाहतील"</string>
+    <string name="path_hint">"तुम्ही ज्या संतांना भेटाल,\nते येथे तुमची वाट पाहतील"</string>
     <string name="home">"होम"</string>
     <string name="back">"मागे"</string>
     <string name="your_path">"तुमचा मार्ग"</string>
@@ -47,9 +47,9 @@
     <string name="language">"भाषा"</string>
     <string name="century">"|वे| शतक"</string>
     <string name="century_odd">"1=ले;2=रे;3=रे;4=थे"</string>
-    <string name="era_one">"सर्व\n%s शतक"</string>
+    <string name="era_one">"काळ\n%s शतक"</string>
     <string name="era_range">"%1$s ते\n%2$s शतक"</string>
-    <string name="bce">" इ.स.पू."</string>
+    <string name="bce">"इ.स.पू. |"</string>
     <string name="same_tradition">"तीच परंपरा"</string>
     <string name="also_in">"%s येथेही"</string>
     <string name="same_era">"तोच काळ"</string>
@@ -66,7 +66,7 @@
     <string name="household">"घरातील"</string>
     <string name="family">"कुटुंब"</string>
     <string name="child">"अपत्य"</string>
-    <string name="parent">"पालक"</string>
+    <string name="parent">"माता/पिता"</string>
     <string name="son">"पुत्र"</string>
     <string name="daughter">"कन्या"</string>
     <string name="father">"वडील"</string>

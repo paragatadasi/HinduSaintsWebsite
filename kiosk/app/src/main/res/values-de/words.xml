@@ -2,7 +2,7 @@
 <resources>
     <bool name="roman_centuries">false</bool>
     <string name="title">"Hindu-|Heilige"</string>
-    <string name="encounter">"Begegne|einem Heiligen"</string>
+    <string name="encounter">"Begegne|den Heiligen"</string>
     <string name="time">"Zeit"</string>
     <string name="places">"Orte"</string>
     <string name="traditions">"Traditionen"</string>
@@ -16,7 +16,7 @@
     <string name="delete">"Löschen"</string>
     <string name="vitrine">"Vitrine %s"</string>
     <string name="time_title">"Durch|die Jahrhunderte"</string>
-    <string name="time_hint">"Streiche mit dem Finger über die Gesichter"</string>
+    <string name="time_hint">"Streiche mit dem Finger über die Porträts"</string>
     <string name="places_title">"Quer durch|Indien"</string>
     <string name="places_hint">"Streiche mit dem Finger über die Karte"</string>
     <string name="museum_title">"Das|Museum"</string>
@@ -25,7 +25,7 @@
     <string name="only_here">"In dieser Vitrine"</string>
     <string name="posts">"Beiträge"</string>
     <string name="the_end">"Ende"</string>
-    <string name="now_meet">"Begegne nun|dem Heiligen"</string>
+    <string name="now_meet">"Weiter zur|Begegnung"</string>
     <string name="end_title">"Das|Ende"</string>
     <string name="more_posts">"Weitere|Beiträge"</string>
     <string name="post_note">"Dieser Beitrag\nist auf Instagram"</string>
@@ -49,21 +49,21 @@
     <string name="century_odd">""</string>
     <string name="era_one">"Alle im\n%s Jahrhundert"</string>
     <string name="era_range">"Vom %1$s bis\nzum %2$s Jahrhundert"</string>
-    <string name="bce">" v. Chr."</string>
+    <string name="bce">"| v. Chr."</string>
     <string name="same_tradition">"Gleiche Tradition"</string>
     <string name="also_in">"Auch in %s"</string>
     <string name="same_era">"Gleiche Zeit"</string>
     <string name="guru">"Guru"</string>
-    <string name="disciple">"Schüler"</string>
+    <string name="disciple">"Schüler/-in"</string>
     <string name="associated">"Verbunden"</string>
     <string name="incarnation">"Inkarnation"</string>
-    <string name="lineage">"Linie"</string>
+    <string name="lineage">"Traditionslinie"</string>
     <string name="influence">"Einfluss"</string>
     <string name="husband">"Ehemann"</string>
     <string name="wife">"Ehefrau"</string>
-    <string name="contemporary">"Zeitgenosse"</string>
-    <string name="related">"Verwandt"</string>
-    <string name="household">"Haushalt"</string>
+    <string name="contemporary">"Gleiche Zeit"</string>
+    <string name="related">"Verbunden"</string>
+    <string name="household">"Im selben Haushalt"</string>
     <string name="family">"Familie"</string>
     <string name="child">"Kind"</string>
     <string name="parent">"Elternteil"</string>

@@ -10,7 +10,7 @@
     <string name="find">"खोजें"</string>
     <string name="find_title">"संत|खोजें"</string>
     <string name="find_hint">"नाम या स्थान लिखें"</string>
-    <string name="find_none">"इस नाम का अभी कोई नहीं है। कम अक्षर लिखकर देखें।"</string>
+    <string name="find_none">"इस नाम के कोई संत अभी यहाँ नहीं हैं। कम अक्षर लिखकर देखें।"</string>
     <string name="clear">"साफ़ करें"</string>
     <string name="space">"स्पेस"</string>
     <string name="delete">"हटाएँ"</string>
@@ -29,14 +29,14 @@
     <string name="end_title">"यहाँ|समाप्त"</string>
     <string name="more_posts">"और|पोस्ट"</string>
     <string name="post_note">"यह पोस्ट\nInstagram पर है"</string>
-    <string name="post_hint">"फ़ोन का कैमरा कोड पर रखें या @hindu_saints को फ़ॉलो करें।"</string>
+    <string name="post_hint">"फ़ोन का कैमरा कोड की ओर करें या @hindu_saints को फ़ॉलो करें।"</string>
     <string name="pause_title">"क्या आप|यहीं हैं?"</string>
     <string name="pause_hint">"यहीं रहने के लिए स्क्रीन को छुएँ"</string>
     <string name="the_post">"पूरी|पोस्ट"</string>
     <string name="the_reels">"सभी|रील"</string>
     <string name="meet_next">"इनसे भी|मिलें"</string>
     <string name="take">"यह पृष्ठ अपने साथ ले जाएँ"</string>
-    <string name="take_hint">"फ़ोन का कैमरा कोड पर रखें।"</string>
+    <string name="take_hint">"फ़ोन का कैमरा कोड की ओर करें।"</string>
     <string name="path_hint">"जिन संतों से आप मिलेंगे,\nवे यहाँ आपकी प्रतीक्षा करेंगे"</string>
     <string name="home">"होम"</string>
     <string name="back">"वापस"</string>
@@ -49,7 +49,7 @@
     <string name="century_odd">"1=ली;2=री;3=री;4=थी;6=ठी"</string>
     <string name="era_one">"सभी\n%s सदी में"</string>
     <string name="era_range">"%1$s से\n%2$s सदी तक"</string>
-    <string name="bce">" ई.पू."</string>
+    <string name="bce">"ई.पू. |"</string>
     <string name="same_tradition">"वही परंपरा"</string>
     <string name="also_in">"%s में भी"</string>
     <string name="same_era">"वही काल"</string>
@@ -63,10 +63,10 @@
     <string name="wife">"पत्नी"</string>
     <string name="contemporary">"समकालीन"</string>
     <string name="related">"संबंधित"</string>
-    <string name="household">"गृहस्थी"</string>
+    <string name="household">"परिजन"</string>
     <string name="family">"परिवार"</string>
     <string name="child">"संतान"</string>
-    <string name="parent">"माता-पिता"</string>
+    <string name="parent">"माता/पिता"</string>
     <string name="son">"पुत्र"</string>
     <string name="daughter">"पुत्री"</string>
     <string name="father">"पिता"</string>

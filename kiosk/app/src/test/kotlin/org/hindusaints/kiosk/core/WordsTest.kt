@@ -55,6 +55,8 @@ class WordsTest {
         assertEquals("Du XIVe\nau XIXe siècle", era(Language.FRENCH, 14, 19))
         assertEquals("Del siglo IX\nal siglo XX", era(Language.SPANISH, 9, 20))
         assertEquals("Vom 1. bis\nzum 4. Jahrhundert", era(Language.GERMAN, 1, 4))
+        assertEquals("ई.पू. 6ठी से\n21वीं सदी तक", era(Language.HINDI, -6, 21))
+        assertEquals("ई.पू. 6ठी से\n3री सदी तक", era(Language.HINDI, -6, -3))
         assertEquals("6ठी से\n15वीं सदी तक", era(Language.HINDI, 6, 15))
     }
 }

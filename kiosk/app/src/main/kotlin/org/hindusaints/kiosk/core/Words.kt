@@ -149,10 +149,14 @@ fun <T : Any> spoken(make: () -> T): ReadOnlyProperty<Any?, T> {
 /**
  * How a language counts centuries: "15th century", "XVe siècle", "siglo XV". [form] is what stands before the
  * number, right behind it, and after it. [odd] lists the endings that differ, as in "1=st;2=nd".
+ * [early] is what stands before or after a century before the common era: "6th century BCE", "ई.पू. 6ठी सदी".
  */
-class Centuries(private val roman: Boolean, form: String, odd: String, private val one: String, private val range: String, private val early: String) {
+class Centuries(private val roman: Boolean, form: String, odd: String, private val one: String, private val range: String, early: String) {
     private val parts = form.split('|')
     private val endings = odd.split(';').filter { '=' in it }.associate { it.substringBefore('=').toInt() to it.substringAfter('=') }
+
+    private val sooner = early.substringBefore('|')
+    private val later = early.substringAfter('|')
 
     val before get() = parts[0]
     val after get() = parts[2]
@@ -161,16 +165,17 @@ class Centuries(private val roman: Boolean, form: String, odd: String, private v
 
     /** What stands right behind the number, which is negative before the common era. */
     fun ending(century: Int) = (endings[abs(century)] ?: parts[1])
-    fun early(century: Int) = if (century < 0) early else ""
+    fun sooner(century: Int) = if (century < 0) sooner else ""
+    fun later(century: Int) = if (century < 0) later else ""
 
     private fun named(century: Int) = number(century) + ending(century)
 
     /** When the saints of a tradition lived. */
     fun era(first: Int, last: Int): String = when {
-        first == last -> one.format(Locale.ROOT, named(first)) + early(first)
+        first == last -> one.format(Locale.ROOT, sooner(first) + named(first)) + later(first)
         // With both of them before the common era, saying so once at the end is enough.
-        last < 0 -> range.format(Locale.ROOT, named(first), named(last)) + early
-        else -> range.format(Locale.ROOT, named(first) + early(first), named(last))
+        last < 0 -> range.format(Locale.ROOT, sooner + named(first), named(last)) + later
+        else -> range.format(Locale.ROOT, sooner(first) + named(first) + later(first), named(last))
     }
 
     private fun roman(number: Int): String {

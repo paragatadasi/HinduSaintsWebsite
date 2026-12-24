@@ -58,7 +58,7 @@ class Time(gallery: Gallery) : Arrangement(gallery) {
     }
 
     private fun columnsOf(century: Century, pitch: Float): Int {
-        val short = number.measureText(Words.centuries.number(century.number)) + rest.measureText(Words.centuries.ending(century.number) + Words.centuries.early(century.number))
+        val short = number.measureText(Words.centuries.number(century.number)) + rest.measureText(Words.centuries.ending(century.number) + Words.centuries.sooner(century.number) + Words.centuries.later(century.number))
         return max(century.members.size, ceil(max(130f, short + 14f) / pitch).toInt())
     }
 
@@ -87,7 +87,7 @@ class Time(gallery: Gallery) : Arrangement(gallery) {
                     // Only a century with a row of its own has room to say that it is one.
                     val words = Words.centuries
                     val alone = together.size == 1
-                    labels.add(Label(if (alone) words.before else "", words.number(century.number), words.ending(century.number) + (if (alone) words.after else "") + words.early(century.number), left + column * pitch, top + 47f))
+                    labels.add(Label(words.sooner(century.number) + if (alone) words.before else "", words.number(century.number), words.ending(century.number) + (if (alone) words.after else "") + words.later(century.number), left + column * pitch, top + 47f))
                     century.members.forEachIndexed { at, saint ->
                         x[saint] = left + (column + at % columns) * pitch + (pitch - GAP) / 2
                         y[saint] = top + LABEL + at / columns * row + (row - GAP) / 2

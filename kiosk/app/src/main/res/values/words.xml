@@ -50,7 +50,7 @@
     <string name="century_odd">"1=st;2=nd;3=rd;21=st"</string>
     <string name="era_one">"All in the\n%s century"</string>
     <string name="era_range">"From the %1$s\nto the %2$s century"</string>
-    <string name="bce">" BCE"</string>
+    <string name="bce">"| BCE"</string>
     <string name="same_tradition">"Same tradition"</string>
     <string name="also_in">"Also in %s"</string>
     <string name="same_era">"Same era"</string>

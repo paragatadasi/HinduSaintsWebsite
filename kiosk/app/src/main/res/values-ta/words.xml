@@ -1,21 +1,21 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <bool name="roman_centuries">false</bool>
-    <string name="title">"இந்து|மகான்கள்"</string>
-    <string name="encounter">"ஒரு மகானை|சந்தியுங்கள்"</string>
+    <string name="title">"இந்து|அருளாளர்கள்"</string>
+    <string name="encounter">"அருளாளரைச்|சந்தியுங்கள்"</string>
     <string name="time">"காலம்"</string>
     <string name="places">"இடங்கள்"</string>
     <string name="traditions">"மரபுகள்"</string>
     <string name="museum">"மியூசியம்"</string>
     <string name="find">"தேடு"</string>
-    <string name="find_title">"மகானைத்|தேடுங்கள்"</string>
+    <string name="find_title">"அருளாளரைத்|தேடுங்கள்"</string>
     <string name="find_hint">"பெயர் அல்லது இடத்தை உள்ளிடவும்"</string>
-    <string name="find_none">"இப்பெயரில் இன்னும் யாரும் இல்லை. குறைவான எழுத்துகளை முயலவும்."</string>
+    <string name="find_none">"இப்பெயரில் இன்னும் யாரும் இல்லை. குறைவான எழுத்துகளுடன் முயலவும்."</string>
     <string name="clear">"அழி"</string>
     <string name="space">"இடைவெளி"</string>
     <string name="delete">"நீக்கு"</string>
     <string name="vitrine">"காட்சிப்பேழை %s"</string>
-    <string name="time_title">"நூற்றாண்டுகள்|ஊடாக"</string>
+    <string name="time_title">"நூற்றாண்டுகளின்|ஊடாக"</string>
     <string name="time_hint">"முகங்களின் மீது விரலை நகர்த்துங்கள்"</string>
     <string name="places_title">"இந்தியா|முழுவதும்"</string>
     <string name="places_hint">"வரைபடத்தின் மீது விரலை நகர்த்துங்கள்"</string>
@@ -24,22 +24,22 @@
     <string name="also_here">"இப்பேழையில் இவர்களும்"</string>
     <string name="only_here">"இப்பேழையில்"</string>
     <string name="posts">"பதிவுகள்"</string>
-    <string name="the_end">"முடிவு"</string>
-    <string name="now_meet">"இப்போது சந்தியுங்கள்|மகானை"</string>
+    <string name="the_end">"முற்றும்"</string>
+    <string name="now_meet">"இப்போது அருளாளரைச்|சந்தியுங்கள்"</string>
     <string name="end_title">"இத்துடன்|முடிவு"</string>
     <string name="more_posts">"மேலும்|பதிவுகள்"</string>
     <string name="post_note">"இப்பதிவு\nInstagram-இல் உள்ளது"</string>
-    <string name="post_hint">"தொலைபேசி கேமராவைக் குறியீட்டின் மீது காட்டுங்கள் அல்லது @hindu_saints-ஐப் பின்தொடருங்கள்."</string>
+    <string name="post_hint">"தொலைபேசி கேமராவைக் குறியீட்டை நோக்கிப் பிடியுங்கள் அல்லது @hindu_saints-ஐப் பின்தொடருங்கள்."</string>
     <string name="pause_title">"இன்னும்|இருக்கிறீர்களா?"</string>
     <string name="pause_hint">"இங்கேயே இருக்கத் திரையைத் தொடவும்"</string>
     <string name="the_post">"முழுப்|பதிவு"</string>
     <string name="the_reels">"அனைத்து|ரீல்கள்"</string>
     <string name="meet_next">"இவர்களையும்|சந்தியுங்கள்"</string>
     <string name="take">"இப்பக்கத்தை உடன் எடுத்துச் செல்லுங்கள்"</string>
-    <string name="take_hint">"தொலைபேசி கேமராவைக் குறியீட்டின் மீது காட்டுங்கள்."</string>
-    <string name="path_hint">"சந்தித்த மகான்கள்\nஇங்கே காத்திருப்பார்கள்"</string>
+    <string name="take_hint">"தொலைபேசி கேமராவைக் குறியீட்டை நோக்கிப் பிடியுங்கள்."</string>
+    <string name="path_hint">"சந்திக்கும் அருளாளர்கள்\nஇங்கே காத்திருப்பார்கள்"</string>
     <string name="home">"முகப்பு"</string>
-    <string name="back">"பின்"</string>
+    <string name="back">"பின்செல்"</string>
     <string name="your_path">"உங்கள் பாதை"</string>
     <string name="newest">"புதியவை"</string>
     <string name="see_all">"அனைத்தும்"</string>
@@ -47,9 +47,9 @@
     <string name="language">"மொழி"</string>
     <string name="century">"|ஆம்| நூற்றாண்டு"</string>
     <string name="century_odd">""</string>
-    <string name="era_one">"அனைவரும்\n%s நூற்றாண்டு"</string>
+    <string name="era_one">"அனைவரும்\n%s நூற்றாண்டினர்"</string>
     <string name="era_range">"%1$s முதல்\n%2$s நூற்றாண்டு வரை"</string>
-    <string name="bce">" கி.மு."</string>
+    <string name="bce">"கி.மு. |"</string>
     <string name="same_tradition">"அதே மரபு"</string>
     <string name="also_in">"%s-இலும்"</string>
     <string name="same_era">"அதே காலம்"</string>
@@ -63,7 +63,7 @@
     <string name="wife">"மனைவி"</string>
     <string name="contemporary">"சமகாலத்தவர்"</string>
     <string name="related">"தொடர்புடையவர்"</string>
-    <string name="household">"இல்லம்"</string>
+    <string name="household">"இல்லத்தார்"</string>
     <string name="family">"குடும்பம்"</string>
     <string name="child">"பிள்ளை"</string>
     <string name="parent">"பெற்றோர்"</string>
@@ -75,8 +75,8 @@
     <string name="samadhi">"சமாதி %s"</string>
     <string name="you_are_here">"நீங்கள் இங்கே"</string>
     <plurals name="saints">
-        <item quantity="one">"%d மகான்"</item>
-        <item quantity="other">"%d மகான்கள்"</item>
+        <item quantity="one">"%d அருளாளர்"</item>
+        <item quantity="other">"%d அருளாளர்கள்"</item>
     </plurals>
     <plurals name="reels">
         <item quantity="one">"%d ரீல்"</item>
@@ -87,8 +87,8 @@
         <item quantity="other">"%d பக்கங்கள்"</item>
     </plurals>
     <plurals name="vitrines">
-        <item quantity="one">"%d பேழை"</item>
-        <item quantity="other">"%d பேழைகள்"</item>
+        <item quantity="one">"%d காட்சிப்பேழை"</item>
+        <item quantity="other">"%d காட்சிப்பேழைகள்"</item>
     </plurals>
     <plurals name="posts_line">
         <item quantity="one">"@hindu_saints-இன் %d பதிவு"</item>
