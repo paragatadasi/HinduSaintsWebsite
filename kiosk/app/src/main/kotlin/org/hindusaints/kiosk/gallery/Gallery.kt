@@ -125,8 +125,6 @@ class Gallery(val stage: Stage) {
         lens += ((if (fingerDown && arrangement.magnifies) 1f else 0f) - lens) * follow(if (fingerDown) 28f else 14f)
         if (lens > 0.004f && !(fingerDown && lens > 0.996f)) Frame.wake()
 
-        var nearest = -1
-        var nearestDistance = Float.MAX_VALUE
         for (saint in spots.indices) {
             val spot = spots[saint]
             arrangement.place(saint, goal)
@@ -148,31 +146,39 @@ class Gallery(val stage: Stage) {
             if (lens > 0.004f && spot.alpha > 0.5f) {
                 val dx = spot.x - fingerX
                 val dy = spot.y - fingerY
-                val distance = hypot(dx, dy)
-                if (distance < nearestDistance) {
-                    nearestDistance = distance
-                    nearest = saint
-                }
-                val pull = exp(-distance * distance / (2f * LENS * LENS)) * lens
+                val pull = exp(-(dx * dx + dy * dy) / (2f * LENS * LENS)) * lens
                 spot.x += dx * pull * 0.6f
                 spot.y += dy * pull * 0.6f
                 spot.wide *= 1f + pull * 0.7f
             }
         }
-        if (lens > 0.004f) for (twin in arrangement.twins) {
+        if (fingerDown) look()
+        callout.step(under, fingerX, fingerY, lens)
+        previous?.let { if (!it.shown.running && it.shown.target == 0f) previous = null }
+    }
+
+    /** Finds out who is under the finger. The lens moves everybody away from it, but nobody past anybody else. */
+    private fun look() {
+        var nearest = -1
+        var closest = REACH
+        for (saint in spots.indices) {
+            val spot = spots[saint]
+            if (spot.alpha < 0.5f) continue
+            val distance = hypot(spot.x - fingerX, spot.y - fingerY)
+            if (distance < closest) {
+                closest = distance
+                nearest = saint
+            }
+        }
+        for (twin in current?.twins.orEmpty()) {
             val distance = hypot(twin.x - fingerX, twin.y - fingerY)
-            if (distance < nearestDistance) {
-                nearestDistance = distance
+            if (distance < closest) {
+                closest = distance
                 nearest = twin.saint
             }
         }
-        if (fingerDown) {
-            val now = if (nearestDistance < 95f) nearest else -1
-            if (now != under && now >= 0) stage.tick(now)
-            under = now
-        }
-        callout.step(under, fingerX, fingerY, lens)
-        previous?.let { if (!it.shown.running && it.shown.target == 0f) previous = null }
+        if (nearest >= 0) stage.tick(nearest)
+        under = nearest
     }
 
     fun draw(canvas: Canvas) {
@@ -252,6 +258,8 @@ class Gallery(val stage: Stage) {
             fingerY = y
             fingerDown = true
             lens = maxOf(lens, 0.35f)
+            // At once and not with the next frame: a quick tap may be over before there is one.
+            look()
             Frame.wake()
         }
 
@@ -267,6 +275,9 @@ class Gallery(val stage: Stage) {
         private fun choose() {
             val saint = archive.saints.getOrNull(under) ?: return
             open(saint, callout.origin() ?: origin(saint))
+            callout.vanish()
+            fingerDown = false
+            under = -1
         }
 
         override fun end() {
@@ -280,6 +291,9 @@ class Gallery(val stage: Stage) {
         const val SMALL = 112f
         private const val LARGE = 340f
         private const val LENS = 70f
+
+        /** A finger this far from everybody points at nobody. */
+        private const val REACH = 95f
         private const val TRAVEL = 620f
 
         fun stamp(x: Float, y: Float, wide: Float) = Origin(x - wide / 2, y - wide * Atlas.SHAPE / 2, x + wide / 2, y + wide * Atlas.SHAPE / 2, close = wide <= 170f)
@@ -308,6 +322,11 @@ private class Callout(private val gallery: Gallery) {
         if (abs(target - grow) > 0.004f || hypot(goalX - x, goalY - y) > 0.5f && target > 0f) Frame.wake()
         val who = gallery.archive.saints.getOrNull(saint) ?: return
         if (target > 0f) gallery.stage.images.get(Look.HERO, who.portrait)
+    }
+
+    /** The page has taken its place. */
+    fun vanish() {
+        grow = 0f
     }
 
     fun origin(): Origin? = if (saint >= 0 && grow > 0.3f) Origin(x - WIDE / 2, y - HIGH / 2, x + WIDE / 2, y + HIGH / 2) else null

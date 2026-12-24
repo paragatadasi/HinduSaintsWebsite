@@ -64,6 +64,9 @@ class Fan(private val stage: Stage) {
     /** Whoever comes after the card in front. */
     val following: Saint? get() = if (has(goal + 1)) members[index(goal + 1)] else null
 
+    /** The card in front at this moment. */
+    val showing get() = index(place.roundToInt())
+
     /** The card in front, or about to be. */
     val front get() = index(goal)
     private val goal get() = glide?.target?.roundToInt() ?: swing?.target ?: turn.target.roundToInt()
@@ -134,7 +137,7 @@ class Fan(private val stage: Stage) {
 
     private fun drawCard(canvas: Canvas, card: Int, away: Float, alpha: Float, rest: Float) {
         val saint = members[index(card)]
-        val seen = alpha * mix(1f - ramp(abs(away), 1.05f, 1.7f), 1f, rest)
+        val seen = alpha * mix(1f - ramp(abs(away), 1.02f, 1.42f), 1f, rest)
         if (seen <= 0.004f || rest > 0.98f && abs(away) >= 1f) return
         val up = if (abs(away) < 0.5f) lift.value else 0f
         val width = mix(width(away) * (1f + up * 0.00035f), Screen.WIDTH, rest)
@@ -191,7 +194,8 @@ class Fan(private val stage: Stage) {
         swing = null
         turn.set(at)
         held = true
-        val saint = members[index(at.roundToInt())]
+        val start = at.roundToInt()
+        val saint = members[index(start)]
         if (inside) stage.images.get(Look.HERO, saint.portrait, urgent = true)
         if (inside) stage.images.get(Look.WORDS, saint.id, urgent = true)
         return object : Grip() {
@@ -217,7 +221,7 @@ class Fan(private val stage: Stage) {
                 if (upright) {
                     if (vy < -500f || lift.value > 130f && vy < 300f) open(saint, origin())
                     lift.to(0f, 0f)
-                } else throwBy(-vx / (STEP * wide))
+                } else throwBy(-vx / (STEP * wide), start)
             }
 
             override fun tap(x: Float, y: Float) {
@@ -239,12 +243,14 @@ class Fan(private val stage: Stage) {
         }
     }
 
-    private fun settle() = throwBy(0f)
+    private fun settle() = throwBy(0f, turn.value.roundToInt())
 
-    /** [speed] in cards per second. */
-    private fun throwBy(speed: Float) {
+    /** [speed] in cards per second. The hand was at [start] when the finger caught it. */
+    private fun throwBy(speed: Float, start: Int) {
         val from = turn.value
-        var target = (from + speed / FRICTION).roundToInt()
+        // On a panel this large nobody drags a card all the way: a third of it says what is meant.
+        val lean = (from - start).coerceIn(-1f, 1f).let { if (abs(it) > 0.3f) 0.2f * sign(it) else 0f }
+        var target = (from + lean + speed / FRICTION).roundToInt()
         // A short flick is meant for the next card, even when it is a weak one.
         if (target == from.roundToInt() && abs(speed) > 0.7f) target = if (speed > 0f) kotlin.math.floor(from).toInt() + 1 else kotlin.math.ceil(from).toInt() - 1
         if (!endless) target = target.coerceIn(0, members.size - 1)

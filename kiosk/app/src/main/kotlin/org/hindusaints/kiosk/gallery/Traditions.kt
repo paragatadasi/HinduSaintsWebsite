@@ -103,7 +103,7 @@ class Traditions(gallery: Gallery) : Arrangement(gallery) {
         val members = rows[chosen].saints
         if (members.size == 1) return
         val y = pagerY
-        val here = (fan.front + 1).toString().padStart(2, '0')
+        val here = (fan.showing + 1).toString().padStart(2, '0')
         val all = " / ${members.size.toString().padStart(2, '0')}"
         val left = fan.x - (pager.measureText(here) + pager.measureText(all)) / 2
         canvas.drawText(here, left, y + 13f, pager.apply { color = Palette.INK.withAlpha(alpha) })

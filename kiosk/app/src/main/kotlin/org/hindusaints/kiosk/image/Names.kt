@@ -8,6 +8,9 @@ object Names {
     private const val LARGEST = 0.125f
     private const val LARGEST_OF_THREE = 0.1f
 
+    /** How much longer the longest line may become to avoid a break that reads badly. */
+    private const val ODD = 1.6f
+
     /** Below this a second line is not enough. */
     private const val SMALL = 0.092f
 
@@ -33,7 +36,7 @@ object Names {
             val left = count - lines.size
             if (left == 1) {
                 val all = lines + words.drop(start).joinToString(" ")
-                val longest = all.withIndex().maxOf { (index, line) -> measure(line, index == count - 1) } + if (breaksWell(all)) 0f else 0.6f
+                val longest = all.withIndex().maxOf { (index, line) -> measure(line, index == count - 1) } + if (breaksWell(all)) 0f else ODD
                 if (longest < shortest) {
                     shortest = longest
                     best = all

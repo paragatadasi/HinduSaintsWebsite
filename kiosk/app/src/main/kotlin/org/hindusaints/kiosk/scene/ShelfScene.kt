@@ -101,8 +101,9 @@ class ShelfScene(stage: Stage, private val shelf: Stop.Shelf, from: Origin?) : S
             paint.color = Palette.SHADE
             canvas.drawRect(area, paint)
         } else picture.draw(canvas, bitmap, area)
-        titles.getOrPut(index) { TextBlock(story.title, Type.serif(30f), WIDE, 1) }.draw(canvas, x(index), y(index) + HIGH + 14f)
-        canvas.drawText(dates[index], x(index), y(index) + HIGH + 82f, date)
+        val name = titles.getOrPut(index) { TextBlock(story.title, Type.serif(30f), WIDE, 2, lineSpacing = 1.02f) }
+        name.draw(canvas, x(index), y(index) + HIGH + 14f)
+        canvas.drawText(dates[index], x(index), y(index) + HIGH + 42f + name.height, date)
     }
 
     private fun x(index: Int) = Screen.EDGE + index % ACROSS * PITCH_X
@@ -208,7 +209,7 @@ class ShelfScene(stage: Stage, private val shelf: Stop.Shelf, from: Origin?) : S
         const val WIDE = 302f
         const val HIGH = 377.5f
         const val PITCH_X = 331f
-        const val PITCH_Y = 512f
+        const val PITCH_Y = 540f
         const val TOP = 238f
 
         const val HANDLE = 110f

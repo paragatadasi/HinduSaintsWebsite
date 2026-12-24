@@ -3,6 +3,9 @@ package org.hindusaints.kiosk.scene
 import android.graphics.Canvas
 import android.graphics.Paint
 import android.graphics.RectF
+import android.text.SpannableStringBuilder
+import android.text.Spanned
+import android.text.style.RelativeSizeSpan
 import org.hindusaints.kiosk.core.Anim
 import org.hindusaints.kiosk.core.Frame
 import org.hindusaints.kiosk.core.Grip
@@ -40,7 +43,7 @@ class SaintScene(stage: Stage, private val person: Stop.Person, from: Origin?) :
 
     /** "Virpur" says nothing new beside "Rajkot / Virpur". */
     private val facts = (saint.places.map { it.name } + saint.traditions.map { it.name }).let { all -> all.filterIndexed { index, name -> all.withIndex().none { (other, longer) -> other != index && name in longer && (longer != name || other < index) } } }.joinToString("  ·  ").takeIf { it.isNotEmpty() }?.let { TextBlock(it, Type.italic(33f, Palette.CLAY), COLUMN, 2, lineSpacing = 1.16f) }
-    private val about = saint.about?.let { TextBlock(paragraphs(it), Type.serif(38f), COLUMN, lineSpacing = 1.36f) }
+    private val about = saint.about?.let { TextBlock(set(it), Type.serif(38f), COLUMN, lineSpacing = 1.36f) }
     private val reading = Heading("The", "story", 58f)
     private val meeting = Heading("Meet", "next", 58f)
     private val link = Type.sans(28f)
@@ -302,8 +305,32 @@ class SaintScene(stage: Stage, private val person: Stop.Person, from: Origin?) :
     }
 
     companion object {
-        /** Lists written inside a sentence ("texts like: - the Bijak, - the Sakhi Granth") get a line each. */
-        fun paragraphs(text: String) = text.replace(Regex("(?<=[:;,.])\\s+[-–•]\\s+(?=\\p{L})"), "\n•  ").replace(Regex("\n{3,}"), "\n\n").trim()
+        /** Sets a description as a page of a book: a little air between paragraphs, none between the lines of a verse. */
+        private fun set(text: String): CharSequence = SpannableStringBuilder().apply {
+            val lines = paragraphs(text)
+            lines.forEachIndexed { index, line ->
+                append(line)
+                if (index == lines.size - 1) return@forEachIndexed
+                append('\n')
+                if (line.isEmpty()) setSpan(RelativeSizeSpan(0.5f), length - 1, length, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
+            }
+        }
+
+        /**
+         * The lines of a description, with an empty one wherever there should be a gap. Lists written inside a
+         * sentence ("texts like: - the Bijak, - the Sakhi Granth") get a line each.
+         */
+        fun paragraphs(text: String): List<String> {
+            val lines = text.replace("\r", "").replace(Regex("(?<=[:;,.])[^\\S\n]+[-–•]\\s+(?=\\p{L})"), "\n•  ").trim().split('\n').map { it.trim() }
+            return lines.flatMapIndexed { index, line ->
+                val before = lines.getOrNull(index - 1).orEmpty()
+                val gap = before.isNotEmpty() && line.isNotEmpty() && !line.startsWith("•") && before.length > VERSE
+                if (line.isEmpty() && before.isEmpty()) emptyList() else if (gap) listOf("", line) else listOf(line)
+            }
+        }
+
+        /** A line of a verse is shorter than this. */
+        private const val VERSE = 80
 
         private const val COLUMN = Screen.WIDTH - 2 * Screen.EDGE
         private const val PAGE_WIDE = 232f

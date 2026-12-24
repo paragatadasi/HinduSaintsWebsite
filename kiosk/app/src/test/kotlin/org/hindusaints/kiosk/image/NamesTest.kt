@@ -21,6 +21,7 @@ class NamesTest {
 
     @Test fun `little words stay with what they belong to`() {
         assertEquals(listOf("Sri Ramdas", "of Bengal"), split("Sri Ramdas of Bengal"))
+        assertTrue(split("Sri Shiva Kumar Swami of Siddaganga Mutt").none { it.endsWith(" of") })
         assertTrue(split("Sri Nichidatsu Fujii (Fujii Guruji)").none { it.endsWith("(Fujii") })
     }
 

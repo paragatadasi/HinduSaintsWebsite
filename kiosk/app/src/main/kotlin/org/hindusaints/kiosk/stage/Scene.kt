@@ -7,6 +7,7 @@ import org.hindusaints.kiosk.core.Grip
 import org.hindusaints.kiosk.core.Screen
 import org.hindusaints.kiosk.core.Spring
 import org.hindusaints.kiosk.core.mix
+import org.hindusaints.kiosk.core.ramp
 
 /**
  * The shape a page grows out of, and shrinks back into. [close] says that it shows only the face,
@@ -62,6 +63,8 @@ abstract class Scene(protected val stage: Stage, val stop: Stop, var origin: Ori
 
     private fun enter(canvas: Canvas, window: Origin) {
         bounds.set(window.left, window.top, window.right, window.bottom)
+        // Paper on paper: the shadow is what tells the page from what it lies on.
+        stage.printer.shadow(canvas, window.left, window.top, window.wide, window.high, if (whole != null) 1f else ramp(open.value, 0f, 0.2f) * (1f - ramp(open.value, 0.8f, 1f)))
         if (origin == null && open.value < 1f) canvas.saveLayerAlpha(bounds, (255 * open.value).toInt()) else canvas.save()
         if (window.corner > 0.5f) {
             outline.rewind()

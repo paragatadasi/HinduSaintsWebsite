@@ -23,6 +23,13 @@ class PrintTest {
         assertEquals(Ground.PARCHMENT, Print.of(portrait(0xFFCFE6F5.toInt()), side, 2).ground)
     }
 
+    @Test fun `dark hair up to the edge asks for a dark cover, except on a white background`() {
+        val hair = { x: Int, y: Int -> if (y < 8) 0xFF140C08.toInt() else if ((x + y) % 2 == 0) 0xFFB07850.toInt() else 0xFF603820.toInt() }
+        fun head(background: Int) = portrait(background, hair).also { pixels -> for (y in 0..3) for (x in 7..16) pixels[y * side + x] = 0xFF140C08.toInt() }
+        assertTrue(Print.of(head(0xFFD8B090.toInt()), side, 1).ground.dark)
+        assertEquals(Ground.PARCHMENT, Print.of(head(0xFFFFFFFF.toInt()), side, 1).ground)
+    }
+
     @Test fun `a dark picture goes on the colour nearest to its background`() {
         assertEquals(Ground.OXBLOOD, Print.of(portrait(0xFF8A2A1A.toInt()), side, 1).ground)
         assertEquals(Ground.FOREST, Print.of(portrait(0xFF2C5A1E.toInt()), side, 1).ground)

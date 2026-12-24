@@ -72,15 +72,16 @@ class Printer(private val images: Images) {
 
     /** Only the part that can be seen around the card is drawn. */
     fun shadow(canvas: Canvas, left: Float, top: Float, wide: Float, high: Float, alpha: Float) {
-        val out = wide * SPREAD / SHEET
-        val down = wide * DROP
+        if (alpha <= 0.004f) return
+        val out = wide.coerceAtMost(LARGEST) * SPREAD / SHEET
+        val down = wide.coerceAtMost(LARGEST) * DROP
         paint.color = Palette.INK.withAlpha(alpha * 0.34f)
         val right = left + wide
         val bottom = top + high
         val low = bottom + down + out
         val sheetHigh = SHEET * Atlas.SHAPE
         // How much of the shadow's own picture lies under the card.
-        val inTop = SPREAD - down * SHEET / wide
+        val inTop = SPREAD - DROP * SHEET
         val inBottom = inTop + sheetHigh
         strip(canvas, 0f, inTop, SPREAD, SOFT.height.toFloat(), left - out, top, left, low)
         strip(canvas, SPREAD + SHEET, inTop, SOFT.width.toFloat(), SOFT.height.toFloat(), right, top, right + out, low)
@@ -100,6 +101,9 @@ class Printer(private val images: Images) {
         const val SHEET = 200f
         const val SPREAD = 28f
         const val DROP = 0.028f
+
+        /** Beyond this width a card lies no higher, so its shadow grows no further. */
+        const val LARGEST = 700f
 
         val SOFT: Bitmap by lazy {
             val high = SHEET * Atlas.SHAPE

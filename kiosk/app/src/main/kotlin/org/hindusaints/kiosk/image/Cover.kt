@@ -80,6 +80,7 @@ class Print(val ground: Ground, val toned: Boolean) {
             val red = FloatArray(count)
             val yellow = FloatArray(count)
             val edges = ArrayList<Int>()
+            val crown = ArrayList<Int>()
             for (index in pixels.indices) {
                 oklab(pixels[index]) { l, a, b ->
                     light[index] = l
@@ -89,6 +90,7 @@ class Print(val ground: Ground, val toned: Boolean) {
                 val x = index % side / side.toFloat()
                 val y = index / side / side.toFloat()
                 if ((x < 0.125f || x >= 0.875f || y < 0.083f) && y < 0.8f) edges.add(index)
+                if (y < 0.1f && x > 0.3f && x < 0.7f) crown.add(index)
             }
             // A photograph without colour, or toned in one, has all its colours on a short straight line.
             val middleRed = red.average().toFloat()
@@ -108,13 +110,15 @@ class Print(val ground: Ground, val toned: Boolean) {
             val toned = spread < 0.02f || spread < 0.0275f && narrow < 0.005f
 
             val brightness = edges.map { light[it] }.sorted()[edges.size / 2]
+            // Dark hair that reaches the upper edge cannot fade into light paper, unless it is cut out on white.
+            val covered = crown.map { light[it] }.sorted()[crown.size / 2] < 0.42f && brightness < 0.88f
             val r = edges.map { red[it] }.average().toFloat()
             val y = edges.map { yellow[it] }.average().toFloat()
             val strength = hypot(r, y)
             val hue = (Math.toDegrees(atan2(y, r).toDouble()).toFloat() + 360f) % 360f
             val any = DARK[Math.floorMod(lot, DARK.size)]
             val ground = when {
-                brightness > 0.66f -> Ground.PARCHMENT
+                brightness > 0.66f && !covered -> Ground.PARCHMENT
                 toned || strength < 0.022f -> any
                 hue < 80f || hue > 330f -> if (brightness < 0.42f && strength < 0.045f) any else Ground.OXBLOOD
                 hue < 170f -> Ground.FOREST
@@ -233,8 +237,11 @@ class Cover(val saint: Saint, val print: Print, face: FloatArray?) {
         if (close >= 1f) return
         val from = mix(0.636f, 0.84f, rest) * WIDE
         val until = mix(0.936f, 1.18f, rest) * WIDE
-        tools.fade(canvas, ground, from, until, max(area.bottom, until), alpha * (1f - close))
-        tools.fade(canvas, ground, 0.19f * WIDE, 0f, 0f, alpha * (1f - close) * if (ground.dark) 0.72f else 0.8f)
+        // A little further than the picture. Where both ended together, a line would shine through.
+        tools.fade(canvas, ground, from, until, max(area.bottom + 3f, until), alpha * (1f - close))
+        // The line in capitals needs a calm ground. Without one the picture may reach the top.
+        val veil = if (over.isEmpty()) 0.4f else if (ground.dark) 0.8f else 0.9f
+        tools.fade(canvas, ground, 0.21f * WIDE, 0f, 0f, alpha * (1f - close) * veil)
     }
 
     private fun place(area: RectF, close: Float, rest: Float, breath: Float) {

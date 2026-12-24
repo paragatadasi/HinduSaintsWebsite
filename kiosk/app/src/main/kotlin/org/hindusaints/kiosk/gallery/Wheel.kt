@@ -119,7 +119,7 @@ class Wheel(gallery: Gallery) : Arrangement(gallery) {
 
     /** "12 / 254", the place in the row in ink. */
     private fun drawCount(canvas: Canvas, alpha: Float) {
-        val here = (fan.front + 1).toString().padStart(2, '0')
+        val here = (fan.showing + 1).toString().padStart(2, '0')
         val all = " / ${fan.members.size}"
         val right = Screen.WIDTH - Screen.EDGE
         val wide = number.measureText(all)
