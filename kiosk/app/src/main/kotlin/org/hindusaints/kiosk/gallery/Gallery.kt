@@ -96,6 +96,11 @@ class Gallery(val stage: Stage) {
         under = -1
     }
 
+    /** Throws the cards at home as a visitor would. */
+    fun spin(by: Int) {
+        (current as? Wheel)?.spin(by)
+    }
+
     /** Sends a saint from where they are now to where they belong. */
     fun move(saint: Int, milliseconds: Float, delay: Float = 0f) {
         left[saint].copy(spots[saint])

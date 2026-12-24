@@ -22,6 +22,7 @@ import org.hindusaints.kiosk.core.withAlpha
 import org.hindusaints.kiosk.image.Atlas
 import org.hindusaints.kiosk.image.Cover
 import org.hindusaints.kiosk.image.Look
+import org.hindusaints.kiosk.image.Qr
 import org.hindusaints.kiosk.stage.Origin
 import org.hindusaints.kiosk.stage.Scene
 import org.hindusaints.kiosk.stage.Stage
@@ -272,7 +273,7 @@ class StoryScene(stage: Stage, private val reading: Stop.Reading, from: Origin?)
         private val heading = if (saint != null) Heading("Now meet", "the saint", 62f) else Heading("The", "end", 62f)
         private val more = Heading("More", "stories", 62f)
         private val stories = stage.archive?.stories.orEmpty().let { all -> (1..4).mapNotNull { step -> all.getOrNull((story.index + step) % all.size) } }.filter { it !== story }
-        private val qr = Qr(story.url.ifEmpty { stage.site })
+        private val qr = Qr(stage.images, story.url.ifEmpty { stage.site })
         private val note = TextBlock("This story\nis on Instagram", Type.serif(44f), 360f, 3, lineSpacing = 1.04f)
         private val hint = TextBlock("Point your phone’s camera at the code, or follow @hindu_saints.", Type.serif(30f, Palette.SOFT), 350f, 5, lineSpacing = 1.22f)
 

@@ -171,7 +171,7 @@ function clampBox(left: number, top: number, boxWidth: number, boxHeight: number
 
 /** Baseline JPEG: progressive files take two to three times as long to decode on a slow tablet. */
 function encode(image: sharp.Sharp, quality: number) {
-  return image.flatten({ background: "#050914" }).jpeg({
+  return image.flatten({ background: "#efdcbc" }).jpeg({
     quality,
     progressive: false,
     optimiseCoding: true,

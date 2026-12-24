@@ -21,6 +21,7 @@ import org.hindusaints.kiosk.core.withAlpha
 import org.hindusaints.kiosk.image.Atlas
 import org.hindusaints.kiosk.image.Cover
 import org.hindusaints.kiosk.image.Look
+import org.hindusaints.kiosk.image.Qr
 import org.hindusaints.kiosk.stage.Origin
 import org.hindusaints.kiosk.stage.Scene
 import org.hindusaints.kiosk.stage.Stage
@@ -48,7 +49,7 @@ class SaintScene(stage: Stage, private val person: Stop.Person, from: Origin?) :
     private val meeting = Heading("Meet", "next", 58f)
     private val link = Type.sans(28f)
     private val reasons = saint.kin.map { kin -> kin.reason?.let { TextBlock(it, Type.italic(28f, Palette.SOFT), KIN - 6f, 1) } }
-    private val qr by lazy { Qr("${stage.site}/saints/${saint.id}") }
+    private val qr = Qr(stage.images, "${stage.site}/saints/${saint.id}")
     private val take = TextBlock("Take this page with you", Type.serif(50f), 620f, 2, lineSpacing = 1.02f)
     private val hint = TextBlock("Point your phone’s camera at the code.", Type.serif(31f, Palette.SOFT), 620f, 2, lineSpacing = 1.2f)
 
@@ -184,7 +185,7 @@ class SaintScene(stage: Stage, private val person: Stop.Person, from: Origin?) :
         if (qrTop < high) {
             paint.color = Palette.LINE
             canvas.drawRect(Screen.EDGE, qrTop - 36f, Screen.WIDTH - Screen.EDGE, qrTop - 34.4f, paint)
-            qr.draw(canvas, Screen.EDGE, qrTop + 14f, QR, 1f)
+            if (!qr.draw(canvas, Screen.EDGE, qrTop + 14f, QR)) paper.forget()
             val x = Screen.EDGE + QR + 58f
             val top = qrTop + 14f + (QR - take.height - hint.height - 14f) / 2
             take.draw(canvas, x, top)

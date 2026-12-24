@@ -18,21 +18,23 @@ class Speed(private val stage: Stage, private val done: (String) -> Unit) {
     fun start() {
         val archive = stage.archive ?: return done("Nothing to measure yet")
         val told = archive.saints.filter { it.story != null && it.kin.isNotEmpty() }.ifEmpty { archive.saints }
+        val saint = told[told.size / 3]
         val walk = listOf<() -> Unit>(
             { stage.begin() },
             {
                 Frame.watch = { times.add(it) }
-                stage.open(Stop.Person(told[told.size / 3]))
+                stage.gallery.spin(6)
             },
-            { told[told.size / 3].story?.let { stage.open(Stop.Reading(it)) } },
-            { stage.back() },
-            { stage.open(Stop.Person(told[told.size / 2])) },
-            { stage.home() },
             { stage.open(Stop.Gallery(View.TIME)) },
+            { stage.open(Stop.Person(saint), stage.gallery.origin(saint)) },
+            { saint.story?.let { stage.open(Stop.Reading(it)) } },
+            { stage.back() },
+            { stage.back() },
             { stage.open(Stop.Gallery(View.PLACES)) },
             { stage.open(Stop.Gallery(View.TRADITIONS)) },
             { stage.open(Stop.Shelf()) },
             { stage.home() },
+            { stage.gallery.spin(-6) },
             {
                 Frame.watch = null
                 stage.rest()

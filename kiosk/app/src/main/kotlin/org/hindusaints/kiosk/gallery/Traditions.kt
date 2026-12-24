@@ -4,6 +4,7 @@ import android.graphics.Canvas
 import android.graphics.Paint
 import android.graphics.RectF
 import org.hindusaints.kiosk.content.Saint
+import org.hindusaints.kiosk.core.Align
 import org.hindusaints.kiosk.core.Frame
 import org.hindusaints.kiosk.core.Grip
 import org.hindusaints.kiosk.core.Heading
@@ -16,14 +17,16 @@ import org.hindusaints.kiosk.core.Type
 import org.hindusaints.kiosk.core.withAlpha
 import org.hindusaints.kiosk.image.Atlas
 import org.hindusaints.kiosk.image.Cover
+import kotlin.math.abs
 import kotlin.math.max
 
 /** A numbered list of traditions beside a hand of covers: the saints of the one that is chosen. */
 class Traditions(gallery: Gallery) : Arrangement(gallery) {
     private class Row(val name: String, val saints: List<Saint>, val top: Float) {
-        val upright = TextBlock(name, Type.serif(38f), NAME, 3, lineSpacing = 1.02f)
-        val leaning = TextBlock(name, Type.italic(38f, Palette.CLAY), NAME, 3, lineSpacing = 1.02f)
+        val leaning = TextBlock(name, Type.italic(36.5f, Palette.CLAY), NAME, 3, lineSpacing = 1.02f)
+        val upright = TextBlock(leaning.broken, Type.serif(36.5f), NAME + 60f, 3, lineSpacing = 1.02f)
         val height = max(94f, upright.height + 46f)
+        val era = era(saints)?.let { TextBlock(it, Type.italic(36f, Palette.CLAY), ERA, 2, Align.CENTRE, 1.12f) }
     }
 
     private val rows = ArrayList<Row>()
@@ -86,9 +89,12 @@ class Traditions(gallery: Gallery) : Arrangement(gallery) {
                 val textTop = top + (row.height - name.height) / 2
                 own.drawText((index + 1).toString().padStart(2, '0'), Screen.EDGE + 4f, textTop + 34f, number.apply { color = Palette.CLAY.withAlpha(alpha * if (on) 1f else 0.62f) })
                 name.draw(own, Screen.EDGE + 62f, textTop, alpha)
-                if (on) Cover.drawArrow(own, LIST - 22f, top + row.height / 2, 38f, Palette.CLAY.withAlpha(alpha), 2.6f)
+                if (on) Cover.drawArrow(own, LIST - 20f, top + row.height / 2, 34f, Palette.CLAY.withAlpha(alpha), 2.6f)
             }
         }
+        // Rows leave under this line.
+        line.color = Palette.LINE.withAlpha(alpha)
+        if (scroll.position > 0f) canvas.drawRect(Screen.EDGE, TOP, LIST - 20f, TOP + 1.6f, line)
     }
 
     override fun over(canvas: Canvas) {
@@ -100,8 +106,10 @@ class Traditions(gallery: Gallery) : Arrangement(gallery) {
         canvas.translate(come * 70f, 0f)
         fan.draw(canvas, alpha * (1f - come * 0.8f))
         canvas.restore()
-        val members = rows[chosen].saints
+        val row = rows[chosen]
+        val members = row.saints
         if (members.size == 1) return
+        row.era?.draw(canvas, fan.x - ERA / 2, pagerY + 74f, alpha * (1f - come))
         val y = pagerY
         val here = (fan.showing + 1).toString().padStart(2, '0')
         val all = " / ${members.size.toString().padStart(2, '0')}"
@@ -154,9 +162,23 @@ class Traditions(gallery: Gallery) : Arrangement(gallery) {
         return gallery.stage.ripples.on(area, x, y, grip = list)
     }
 
-    private companion object {
-        const val TOP = 226f
-        const val LIST = 498f
-        const val NAME = 322f
+    companion object {
+        private const val TOP = 226f
+        private const val LIST = 498f
+        private const val NAME = 318f
+        private const val ERA = 420f
+
+        /** When the saints of a tradition lived, as far as the archive knows. */
+        fun era(saints: List<Saint>): String? {
+            val centuries = saints.mapNotNull { it.century }.sorted()
+            if (centuries.size < 2) return null
+            fun named(century: Int) = "${abs(century)}${Time.ordinal(abs(century))}"
+            val (first, last) = centuries.first() to centuries.last()
+            return when {
+                first == last -> "All in the\n${named(first)} century" + if (first < 0) " BCE" else ""
+                first < 0 -> "From the ${named(first)} century BCE\nto the ${named(last)} century" + if (last < 0) " BCE" else ""
+                else -> "From the ${named(first)}\nto the ${named(last)} century"
+            }
+        }
     }
 }

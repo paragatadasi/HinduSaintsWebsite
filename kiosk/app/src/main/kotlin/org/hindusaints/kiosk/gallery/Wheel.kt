@@ -83,6 +83,8 @@ class Wheel(gallery: Gallery) : Arrangement(gallery) {
         gallery.stage.images.get(Look.WORDS, next?.id)
     }
 
+    fun spin(by: Int) = fan.spin(by)
+
     override fun place(saint: Int, spot: Spot) = rest(spot)
     override fun delay(saint: Int) = 0f
     override fun origin(saint: Saint) = fan.origin(saint) ?: if (saint === introduced) sunOrigin() else null

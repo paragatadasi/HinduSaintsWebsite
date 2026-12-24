@@ -149,6 +149,9 @@ class TextBlock(
     /** How wide the longest line really is. */
     val wide get() = (0 until layout.lineCount).maxOf { layout.getLineWidth(it) }
 
+    /** The text with its line breaks written out, so another typeface can be broken at the same places. */
+    val broken get() = (0 until layout.lineCount).joinToString("\n") { layout.text.substring(layout.getLineStart(it), layout.getLineEnd(it)).trim() }
+
     /** The text did not fit and ends in dots. */
     val cut = layout.getEllipsisCount(layout.lineCount - 1) > 0
 

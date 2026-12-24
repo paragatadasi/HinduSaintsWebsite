@@ -88,6 +88,9 @@ class Fan(private val stage: Stage) {
         prepare(target)
     }
 
+    /** As if a visitor had thrown the hand past [by] cards. */
+    fun spin(by: Int) = throwBy(by * FRICTION, turn.value.roundToInt())
+
     /** The slow change of the resting screen. */
     fun drift(milliseconds: Float) {
         val from = goal

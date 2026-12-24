@@ -27,7 +27,10 @@ enum class Look(val role: Role?, val kept: Int) {
     /** A saint's cover with everything on it, large and small, and its words alone. These go by the saint's id. */
     CARD(null, 14),
     SMALL(null, 64),
-    WORDS(null, 8)
+    WORDS(null, 8),
+
+    /** The square code of an address, to take away on a phone. */
+    CODE(null, 6)
 }
 
 /**
@@ -126,11 +129,18 @@ class Images(private val library: Library) {
     }
 
     private fun decode(look: Look, src: String): Bitmap? {
-        val role = look.role ?: return covers?.print(look, src)?.also { it.prepareToDraw() }
+        val role = look.role ?: return if (look == Look.CODE) Qr.print(src) else covers?.print(look, src)?.let(::settle)
         val options = BitmapFactory.Options()
         if (look == Look.PAGE) options.inSampleSize = 4
         if (HARDWARE) options.inPreferredConfig = Bitmap.Config.HARDWARE
         return library.open(fileOf(role, src))?.use { BitmapFactory.decodeStream(it, null, options) }?.also { it.prepareToDraw() }
+    }
+
+    /** Moves a printed cover into the graphics memory, so drawing it for the first time costs no more than later. */
+    private fun settle(cover: Bitmap): Bitmap {
+        val moved = if (HARDWARE && cover.config == Bitmap.Config.ARGB_8888) cover.copy(Bitmap.Config.HARDWARE, false) else null
+        if (moved != null) cover.recycle()
+        return (moved ?: cover).also { it.prepareToDraw() }
     }
 
     companion object {
