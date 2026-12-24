@@ -138,6 +138,7 @@ class Dock(private val stage: Stage) {
         }
         paint.color = BLACK
         canvas.drawBitmap(bitmap, null, area, paint)
+        if (stage.cinema.has(story)) Cinema.mark(canvas, area)
     }
 
     private fun drawNewest(canvas: Canvas, top: Float) {

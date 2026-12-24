@@ -23,6 +23,7 @@ import org.hindusaints.kiosk.image.Atlas
 import org.hindusaints.kiosk.image.Cover
 import org.hindusaints.kiosk.image.Look
 import org.hindusaints.kiosk.image.Qr
+import org.hindusaints.kiosk.stage.Cinema
 import org.hindusaints.kiosk.stage.Origin
 import org.hindusaints.kiosk.stage.Scene
 import org.hindusaints.kiosk.stage.Stage
@@ -35,11 +36,25 @@ import kotlin.math.roundToInt
 /**
  * An Instagram post, read like a book. Pages follow the finger one to one, the arrows sit at hand
  * height, and the line below them can be dragged to leaf through quickly.
+ *
+ * A reel is a story with one page that plays by itself once it has opened. The line then runs through the film.
  */
 class StoryScene(stage: Stage, private val reading: Stop.Reading, from: Origin?) : Scene(stage, reading, from) {
     private val story = reading.story
     private val saint = story.saints.firstOrNull()
     private val pages = story.slides
+
+    private val cinema = stage.cinema
+    private val film = cinema.has(story)
+
+    /** The film has begun once. After its end it waits for a touch. */
+    private var begun = false
+
+    /** It stands still only because its page has been turned away. */
+    private var turned = false
+
+    /** The film is what the visitor looks at, so the line and the numbers belong to it. */
+    private val watching get() = film && goal == 0
 
     /** One more after the last page, for where to go next. */
     private val last = pages.size
@@ -65,6 +80,7 @@ class StoryScene(stage: Stage, private val reading: Stop.Reading, from: Origin?)
 
     /** A page as large as fits, with a little of its neighbours showing. */
     private val wide = min(940f, room / 1.25f)
+    private val filmWide get() = bitmapOf(0)?.let { min(wide, room * it.width / it.height) } ?: wide
 
     init {
         turn.set(reading.page.toFloat())
@@ -83,6 +99,34 @@ class StoryScene(stage: Stage, private val reading: Stop.Reading, from: Origin?)
         if (reading.page != target) stage.tick(target)
         reading.page = target
         preload(target)
+    }
+
+    override fun step() {
+        if (!film) return
+        val mine = cinema.owner === this
+        when {
+            !begun && covers && goal == 0 && turn.still -> begin()
+            mine && goal != 0 && cinema.running -> {
+                turned = true
+                cinema.pause()
+            }
+            mine && turned && goal == 0 && turn.still && !held -> {
+                turned = false
+                cinema.resume()
+            }
+        }
+    }
+
+    private fun begin() {
+        begun = true
+        cinema.play(story, this) { if (goal == 0) turnTo(last) }
+    }
+
+    /** A touch on the film stops it, and the next one lets it go on. */
+    private fun touchFilm() = if (cinema.owner !== this) begin() else if (cinema.running) cinema.pause() else cinema.resume()
+
+    override fun left() {
+        if (cinema.owner === this) cinema.stop()
     }
 
     override fun place(stop: Stop): Origin? = when {
@@ -147,7 +191,19 @@ class StoryScene(stage: Stage, private val reading: Stop.Reading, from: Origin?)
                 picture.draw(canvas, bitmap, area, alpha)
                 if (cut) canvas.restore()
             }
+            if (film && index == 0) placeFilm(canvas, full, alpha)
         }
+    }
+
+    /** The film lies on its still, also while the page is turned or pulled away. */
+    private fun placeFilm(canvas: Canvas, still: Origin, alpha: Float) {
+        if (cinema.owner === this) {
+            val page = window()
+            val scale = page.wide / Screen.WIDTH * Screen.scale
+            val left = Screen.margin + page.left * Screen.scale
+            val top = page.top * Screen.scale
+            cinema.place(left + still.left * scale, top + still.top * scale, left + still.right * scale, top + still.bottom * scale)
+        } else if (begun || open.value < 1f || !turn.still) Cinema.mark(canvas, (still.left + still.right) / 2, (still.top + still.bottom) / 2, still.wide * 0.1f, alpha * ramp(open.value, 0.6f, 1f))
     }
 
     /** Full size when ready, the small cover until then. */
@@ -168,23 +224,30 @@ class StoryScene(stage: Stage, private val reading: Stop.Reading, from: Origin?)
         val position = turn.value
         Cover.drawArrow(canvas, 540f - 300f, pager, -86f, Palette.CLAY.withAlpha(shown * mix(0.22f, 1f, position.coerceIn(0f, 1f))), 3.4f)
         Cover.drawArrow(canvas, 540f + 300f, pager, 86f, Palette.CLAY.withAlpha(shown * mix(0.22f, 1f, (last - position).coerceIn(0f, 1f))), 3.4f)
-        if (goal >= last) canvas.drawTextCentred("The end", 540f, pager + 14f, done.apply { color = Palette.INK.withAlpha(shown) }) else {
-            val here = two(goal + 1)
-            val all = " / ${two(pages.size)}"
+        if (goal >= last) canvas.drawTextCentred("The end", 540f, pager + 14f, done.apply { color = Palette.INK.withAlpha(shown) }) else if (!watching || cinema.length > 0) {
+            val here = if (watching) clock(cinema.position) else two(goal + 1)
+            val all = " / " + if (watching) clock(cinema.length) else two(pages.size)
             val left = 540f - (number.measureText(here) + number.measureText(all)) / 2
             canvas.drawText(here, left, pager + 14f, number.apply { color = Palette.INK.withAlpha(shown) })
             canvas.drawText(all, left + number.measureText(here), pager + 14f, number.apply { color = Palette.CLAY.withAlpha(shown) })
         }
         paint.color = Palette.LINE.withAlpha(shown)
         canvas.drawRect(LEFT, line - 1f, RIGHT, line + 1f, paint)
+        paint.color = Palette.CLAY.withAlpha(shown)
+        if (watching) {
+            val seen = if (cinema.owner === this && cinema.length > 0) (cinema.position / cinema.length.toFloat()).coerceIn(0f, 1f) else 0f
+            val end = LEFT + seen * (RIGHT - LEFT)
+            canvas.drawRect(LEFT, line - 3f, end, line + 3f, paint)
+            canvas.drawCircle(end, line, 11f, paint)
+            return
+        }
         val piece = (RIGHT - LEFT) / (last + 1)
         val at = LEFT + position.coerceIn(0f, last.toFloat()) * piece
-        paint.color = Palette.CLAY.withAlpha(shown)
         canvas.drawRect(at, line - 3f, at + piece, line + 3f, paint)
     }
 
     override fun grip(x: Float, y: Float): Grip? {
-        if (y > line - 50f) return Leaf().also { it.at(x) }
+        if (y > line - 50f) return if (watching) Wind().also { it.at(x) } else Leaf().also { it.at(x) }
         if (y > pager - 74f) {
             val by = if (x < 540f) -1 else 1
             area.set(540f + by * 257f - 130f, pager - 66f, 540f + by * 257f + 130f, pager + 66f)
@@ -212,6 +275,22 @@ class StoryScene(stage: Stage, private val reading: Stop.Reading, from: Origin?)
     private inner class Leaf : Grip() {
         fun at(x: Float) = turnTo(((x - LEFT) / (RIGHT - LEFT) * (last + 1)).toInt().coerceIn(0, last))
         override fun drag(x: Float, y: Float, dx: Float, dy: Float) = at(x)
+    }
+
+    /** Dragging along the line of a film goes to that moment. */
+    private inner class Wind : Grip() {
+        private val on = cinema.running
+
+        init {
+            if (cinema.owner !== this@StoryScene) begin() else cinema.pause()
+        }
+
+        fun at(x: Float) = cinema.seek(((x - LEFT) / (RIGHT - LEFT) * cinema.length).toInt().coerceIn(0, (cinema.length - 200).coerceAtLeast(0)))
+        override fun drag(x: Float, y: Float, dx: Float, dy: Float) = at(x)
+
+        override fun end() {
+            if (on) cinema.resume()
+        }
     }
 
     private inner class Swipe(private val action: (() -> Unit)?) : Grip() {
@@ -257,6 +336,7 @@ class StoryScene(stage: Stage, private val reading: Stop.Reading, from: Origin?)
             if (held) return turnTo(turn.value.roundToInt())
             if (action != null) return action.invoke()
             if (goal != start || SystemClock.uptimeMillis() - since > RESTING) return
+            if (watching && x in (Screen.WIDTH - filmWide) / 2..(Screen.WIDTH + filmWide) / 2) return touchFilm()
             // The sides of a page turn it, as people expect from the same post on their phone.
             if (x > Screen.WIDTH * 0.62f) turnTo(goal + 1) else if (x < Screen.WIDTH * 0.38f) turnTo(goal - 1)
         }
@@ -298,6 +378,7 @@ class StoryScene(stage: Stage, private val reading: Stop.Reading, from: Origin?)
                 val bitmap = stage.images.get(Look.COVER, other.slides.first())
                 area.set(index * PITCH, coversTop, index * PITCH + COVER_WIDE, coversTop + COVER_HIGH)
                 if (bitmap != null) picture.draw(canvas, bitmap, area, alpha)
+                if (cinema.has(other)) Cinema.mark(canvas, area, alpha)
             }
             canvas.restore()
         }
@@ -350,6 +431,8 @@ class StoryScene(stage: Stage, private val reading: Stop.Reading, from: Origin?)
         private const val RESTING = 700L
 
         private val months = listOf("January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December")
+        /** 75000 milliseconds as "1:15". */
+        fun clock(milliseconds: Int) = (milliseconds / 1000).let { "${it / 60}:${two(it % 60)}" }
         private fun two(number: Int) = number.toString().padStart(2, '0')
 
         /** "2026-07-25T06:58:43Z" as "25 July 2026". */

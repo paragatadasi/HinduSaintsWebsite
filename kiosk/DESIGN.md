@@ -47,6 +47,11 @@ portrait is cropped, printed in the ink of the cover and fades into its colour.
 The name begins below the face. Nothing is generated, retouched or cut out.
 Missing dates or stories are left out instead of being filled in.
 
+A reel plays by itself when it has opened, because whoever touched it asked for it.
+It plays once: at the end the page turns to the saint and to more stories, so the
+screen never loops in an empty hall. It plays from the tablet, inside its page, and
+while it runs the screen does not ask whether anybody is there.
+
 ## How it looks
 
 The app and the new website share one language: ivory paper, dark brown ink, clay

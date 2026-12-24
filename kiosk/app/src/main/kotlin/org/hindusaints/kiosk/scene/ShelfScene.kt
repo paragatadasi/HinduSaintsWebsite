@@ -16,6 +16,7 @@ import org.hindusaints.kiosk.core.Type
 import org.hindusaints.kiosk.core.drawTextRight
 import org.hindusaints.kiosk.core.withAlpha
 import org.hindusaints.kiosk.image.Look
+import org.hindusaints.kiosk.stage.Cinema
 import org.hindusaints.kiosk.stage.Origin
 import org.hindusaints.kiosk.stage.Scene
 import org.hindusaints.kiosk.stage.Stage
@@ -101,6 +102,7 @@ class ShelfScene(stage: Stage, private val shelf: Stop.Shelf, from: Origin?) : S
             paint.color = Palette.SHADE
             canvas.drawRect(area, paint)
         } else picture.draw(canvas, bitmap, area)
+        if (stage.cinema.has(story)) Cinema.mark(canvas, area)
         val name = titles.getOrPut(index) { TextBlock(story.title, Type.serif(30f), WIDE, 2, lineSpacing = 1.02f) }
         name.draw(canvas, x(index), y(index) + HIGH + 14f)
         canvas.drawText(dates[index], x(index), y(index) + HIGH + 42f + name.height, date)

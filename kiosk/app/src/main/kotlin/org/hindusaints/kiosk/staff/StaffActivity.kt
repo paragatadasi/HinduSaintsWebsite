@@ -135,6 +135,7 @@ class StaffActivity : Activity() {
         list.section("Screen")
         list.addView(stepper("Start over after", { "${settings.patience} seconds" }) { settings.patience = (settings.patience + it * 15).coerceIn(30, 600) })
         list.addView(stepper("Height of the lower panel", { "${(settings.lift / LIFT_STEP)}" }) { settings.lift = (settings.lift + it * LIFT_STEP).coerceIn(LIFT_STEP, 480) })
+        list.addView(switch("Sound of reels", settings.sound) { settings.sound = it })
         list.addView(switch("Dark at night", settings.night) {
             settings.night = it
             showSettings()
@@ -187,6 +188,7 @@ class StaffActivity : Activity() {
         content?.text = here + "\n" + when (state.step) {
             Sync.Step.ASKING -> "Asking the website…"
             Sync.Step.FETCHING -> "Fetching picture ${state.done + 1} of ${state.total}."
+            Sync.Step.FILMING -> "Fetching reel ${state.done + 1} of ${state.total}."
             Sync.Step.FAILED -> "${state.problem}"
             Sync.Step.IMPORTED -> when (val pictures = state.total - state.skipped) {
                 0 -> "New data imported."

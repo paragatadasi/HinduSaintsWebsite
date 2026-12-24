@@ -37,7 +37,7 @@ import org.hindusaints.kiosk.scene.StoryScene
  * them all on one canvas, so anything can grow into anything else without a seam.
  */
 @SuppressLint("ViewConstructor")
-class Stage(context: Context, val images: Images, val art: Art) : AndroidView(context) {
+class Stage(context: Context, val images: Images, val art: Art, val cinema: Cinema) : AndroidView(context) {
     val trail = Trail()
     val gallery = Gallery(this)
     val printer = Printer(images)
@@ -105,6 +105,7 @@ class Stage(context: Context, val images: Images, val art: Art) : AndroidView(co
             this.site = site
             notice = null
             images.clear()
+            cinema.look()
             images.covers = covers
             printer.show(atlas, covers)
             scenes.clear()
@@ -227,10 +228,15 @@ class Stage(context: Context, val images: Images, val art: Art) : AndroidView(co
     /** Called about once a second. */
     fun watch() {
         if (resting || patience <= 0) return
+        // Somebody who watches a film to its end has no reason to touch the screen.
+        if (cinema.running) touchedAt = SystemClock.elapsedRealtime()
         val quiet = (SystemClock.elapsedRealtime() - touchedAt) / 1000f
         when {
             quiet > patience + Pause.SECONDS -> rest()
-            quiet > patience -> pause.show(quiet - patience)
+            quiet > patience -> {
+                cinema.stop()
+                pause.show(quiet - patience)
+            }
         }
     }
 
@@ -325,6 +331,8 @@ class Stage(context: Context, val images: Images, val art: Art) : AndroidView(co
             scene.step()
             scene.draw(canvas)
         }
+        // A film ends with its page, however the visitor leaves it.
+        if (cinema.owner != null && cinema.owner !== front) post { if (cinema.owner !== this.front) cinema.stop() }
         dock.draw(canvas, 1f - gallery.rest.value)
         ripples.draw(canvas)
         pause.draw(canvas)

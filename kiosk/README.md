@@ -69,6 +69,7 @@ Hold the lower left corner for three seconds and enter the PIN.
 | Website | Where the content comes from. |
 | Start over after | How long nobody touches the screen before it asks "Still looking?" and then rests. |
 | Height of the lower panel | Raise it when the screen stands low, so nobody has to bend down. |
+| Sound of reels | Off plays them silently. How loud they are is set in Android's settings. |
 | Dark at night | The resting screen is black during these hours. A touch lights it. |
 | Measure speed | Walks through the busiest scenes and says how smooth they were. |
 | Android settings | Leaves the app until somebody presses Home. |
@@ -93,6 +94,8 @@ connect the new one while Android's settings are open.
 - The app stores that document and the pictures it lacks, cut to the sizes it
   draws. The document is written last, so an import that breaks off changes
   nothing and the next one carries on.
+- The films of reels come last, newest first, and need about 10 to 40 MB each. Until
+  a film is there, and when the tablet is full, the reel shows its still.
 - New content appears when the screen rests, never in front of a visitor.
 - A build made with `-Ppack` carries the whole archive, so the first start needs
   no network either.

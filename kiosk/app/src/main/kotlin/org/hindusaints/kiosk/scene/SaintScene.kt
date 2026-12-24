@@ -6,6 +6,7 @@ import android.graphics.RectF
 import android.text.SpannableStringBuilder
 import android.text.Spanned
 import android.text.style.RelativeSizeSpan
+import org.hindusaints.kiosk.content.Story
 import org.hindusaints.kiosk.core.Anim
 import org.hindusaints.kiosk.core.Frame
 import org.hindusaints.kiosk.core.Grip
@@ -22,6 +23,7 @@ import org.hindusaints.kiosk.image.Atlas
 import org.hindusaints.kiosk.image.Cover
 import org.hindusaints.kiosk.image.Look
 import org.hindusaints.kiosk.image.Qr
+import org.hindusaints.kiosk.stage.Cinema
 import org.hindusaints.kiosk.stage.Origin
 import org.hindusaints.kiosk.stage.Scene
 import org.hindusaints.kiosk.stage.Stage
@@ -38,6 +40,14 @@ class SaintScene(stage: Stage, private val person: Stop.Person, from: Origin?) :
     private val cover = stage.printer.cover(saint)
     private val story = saint.story
 
+    /** Everything to look at, in one strip: the reels, then the pages of the story. */
+    private class Cell(val story: Story, val page: Int) {
+        val slide get() = story.slides[page]
+    }
+
+    private val reels = saint.reels.map { Cell(it, 0) }
+    private val cells = reels + story?.slides.orEmpty().indices.map { Cell(story!!, it) }
+
     private val scroll = Scroll(stage.context)
     private val pages = Scroll(stage.context, sideways = true)
     private val others = Scroll(stage.context, sideways = true)
@@ -45,7 +55,7 @@ class SaintScene(stage: Stage, private val person: Stop.Person, from: Origin?) :
     /** "Virpur" says nothing new beside "Rajkot / Virpur". */
     private val facts = (saint.places.map { it.name } + saint.traditions.map { it.name }).let { all -> all.filterIndexed { index, name -> all.withIndex().none { (other, longer) -> other != index && name in longer && (longer != name || other < index) } } }.joinToString("  ·  ").takeIf { it.isNotEmpty() }?.let { TextBlock(it, Type.italic(33f, Palette.CLAY), COLUMN, 2, lineSpacing = 1.16f) }
     private val about = saint.about?.let { TextBlock(set(it), Type.serif(38f), COLUMN, lineSpacing = 1.36f) }
-    private val reading = Heading("The", "story", 58f)
+    private val reading = Heading("The", if (story == null && reels.isNotEmpty()) "reels" else "story", 58f)
     private val meeting = Heading("Meet", "next", 58f)
     private val link = Type.sans(28f)
     private val reasons = saint.kin.map { kin -> kin.reason?.let { TextBlock(it, Type.italic(28f, Palette.SOFT), KIN - 6f, 1) } }
@@ -57,7 +67,7 @@ class SaintScene(stage: Stage, private val person: Stop.Person, from: Origin?) :
     private val factsTop = 46f
     private val storyTop = factsTop + (facts?.let { it.height + 44f } ?: 0f)
     private val pagesTop = storyTop + 88f
-    private val aboutTop = if (story != null) pagesTop + PAGE_HIGH + 64f else storyTop + 6f
+    private val aboutTop = if (cells.isNotEmpty()) pagesTop + PAGE_HIGH + 64f else storyTop + 6f
     private val kinTop = aboutTop + (about?.let { it.height + 74f } ?: 0f)
     private val kinCovers = kinTop + 88f
     private val qrTop = if (saint.kin.isEmpty()) kinTop else kinCovers + KIN * Atlas.SHAPE + (if (reasons.any { it != null }) 58f else 0f) + 70f
@@ -75,7 +85,7 @@ class SaintScene(stage: Stage, private val person: Stop.Person, from: Origin?) :
     init {
         scroll.max = max(0f, Cover.HIGH + end - Screen.dockTop)
         scroll.jumpTo(person.scroll)
-        pages.max = max(0f, (story?.slides?.size ?: 0) * PAGE_PITCH - PAGE_GAP + 2 * Screen.EDGE - Screen.WIDTH)
+        pages.max = max(0f, cells.size * PAGE_PITCH - PAGE_GAP + 2 * Screen.EDGE - Screen.WIDTH)
         pages.jumpTo(person.pages)
         others.max = max(0f, saint.kin.size * KIN_PITCH - KIN_GAP + 2 * Screen.EDGE - Screen.WIDTH)
         stage.images.get(Look.HERO, saint.portrait, urgent = true)
@@ -91,9 +101,9 @@ class SaintScene(stage: Stage, private val person: Stop.Person, from: Origin?) :
     }
 
     override fun place(stop: Stop): Origin? = when {
-        stop is Stop.Reading && stop.story === story -> {
+        stop is Stop.Reading && cells.any { it.story === stop.story } -> {
             // The strip moves to the page that was read last, which then lands in it.
-            val page = stop.page.coerceAtMost(story.slides.size - 1)
+            val page = cells.indexOfLast { it.story === stop.story && it.page <= stop.page }
             pages.jumpTo(pages.position.coerceIn((page + 1) * PAGE_PITCH - PAGE_GAP + 2 * Screen.EDGE - Screen.WIDTH, page * PAGE_PITCH))
             paper.forget()
             pageAt(page).takeIf { it.inSight }
@@ -181,7 +191,7 @@ class SaintScene(stage: Stage, private val person: Stop.Person, from: Origin?) :
         paint.color = Palette.PAPER
         canvas.drawRect(0f, max(0f, above), Screen.WIDTH, high, paint)
         facts?.draw(canvas, Screen.EDGE, factsTop)
-        if (story != null && pagesTop + PAGE_HIGH > above) drawStory(canvas)
+        if (cells.isNotEmpty() && pagesTop + PAGE_HIGH > above) drawStory(canvas)
         if (aboutTop < high) about?.draw(canvas, Screen.EDGE, aboutTop)
         if (kinTop < high && saint.kin.isNotEmpty()) drawKin(canvas)
         if (qrTop < high) {
@@ -196,16 +206,18 @@ class SaintScene(stage: Stage, private val person: Stop.Person, from: Origin?) :
     }
 
     private fun drawStory(canvas: Canvas) {
-        val story = story ?: return
         reading.draw(canvas, Screen.EDGE, storyTop + 44f, 1f)
-        val count = "${story.slides.size} pages"
+        val count = listOfNotNull(
+            reels.size.takeIf { it > 0 }?.let { if (it == 1) "1 reel" else "$it reels" },
+            story?.let { "${it.slides.size} pages" }
+        ).joinToString("  ·  ")
         Cover.drawArrow(canvas, Screen.WIDTH - Screen.EDGE, storyTop + 33f, 34f, Palette.CLAY, 2.4f)
         canvas.drawText(count, Screen.WIDTH - Screen.EDGE - 48f - link.measureText(count), storyTop + 42f, link)
-        story.slides.forEachIndexed { index, slide ->
+        cells.forEachIndexed { index, cell ->
             val left = Screen.EDGE + index * PAGE_PITCH - pages.position
             if (left > Screen.WIDTH || left < -PAGE_WIDE) return@forEachIndexed
             area.set(left, pagesTop, left + PAGE_WIDE, pagesTop + PAGE_HIGH)
-            val bitmap = if (index == 0) stage.images.get(Look.COVER, slide) else stage.images.get(Look.PAGE, slide)
+            val bitmap = stage.images.get(if (cell.page == 0) Look.COVER else Look.PAGE, cell.slide)
             if (bitmap == null) {
                 paint.color = Palette.SHADE
                 canvas.drawRect(area, paint)
@@ -217,6 +229,8 @@ class SaintScene(stage: Stage, private val person: Stop.Person, from: Origin?) :
             area.bottom = pagesTop + PAGE_WIDE * bitmap.height / bitmap.width
             picture.draw(canvas, bitmap, area)
             canvas.restore()
+            area.bottom = pagesTop + PAGE_HIGH
+            if (stage.cinema.has(cell.story)) Cinema.mark(canvas, area)
         }
     }
 
@@ -235,20 +249,20 @@ class SaintScene(stage: Stage, private val person: Stop.Person, from: Origin?) :
         val at = y - paperTop
         val still = !scroll.moving
         val strip = when {
-            story != null && at in pagesTop - 10f..pagesTop + PAGE_HIGH + 10f -> pages
+            cells.isNotEmpty() && at in pagesTop - 10f..pagesTop + PAGE_HIGH + 10f -> pages
             saint.kin.isNotEmpty() && at in kinCovers - 10f..kinCovers + KIN * Atlas.SHAPE + 10f -> others
             else -> null
         }
         val calm = still && strip?.moving != true
-        val page = if (strip === pages && calm) ((x - Screen.EDGE + pages.position) / PAGE_PITCH).toInt().coerceIn(0, story!!.slides.size - 1) else -1
+        val page = if (strip === pages && calm) ((x - Screen.EDGE + pages.position) / PAGE_PITCH).toInt().coerceIn(0, cells.size - 1) else -1
         val kin = if (strip === others && calm) saint.kin.getOrNull(((x - Screen.EDGE + others.position) / KIN_PITCH).toInt()) else null
-        if (page >= 0) stage.images.get(Look.SLIDE, story!!.slides[page], urgent = true)
+        if (page >= 0) stage.images.get(Look.SLIDE, cells[page].slide, urgent = true)
         if (kin != null) {
             stage.images.get(Look.HERO, kin.saint.portrait, urgent = true)
             stage.images.get(Look.WORDS, kin.saint.id, urgent = true)
         }
         // The heading of the story opens it as well.
-        val heading = story != null && calm && at in storyTop - 20f..pagesTop - 10f
+        val heading = cells.isNotEmpty() && calm && at in storyTop - 20f..pagesTop - 10f
         scroll.hold()
         val grip = object : Grip() {
             private var decided = false
@@ -288,8 +302,8 @@ class SaintScene(stage: Stage, private val person: Stop.Person, from: Origin?) :
 
             override fun tap(x: Float, y: Float) {
                 when {
-                    page >= 0 -> stage.open(Stop.Reading(story!!, page), pageAt(page), page = page)
-                    heading -> stage.open(Stop.Reading(story!!), pageAt(0).takeIf { it.inSight })
+                    page >= 0 -> cells[page].let { stage.open(Stop.Reading(it.story, it.page), pageAt(page), page = it.page) }
+                    heading -> cells[if (story == null) 0 else reels.size].let { stage.open(Stop.Reading(it.story), pageAt(cells.indexOf(it)).takeIf { place -> place.inSight }) }
                     kin != null -> stage.open(Stop.Person(kin.saint), kinAt(saint.kin.indexOf(kin)))
                 }
             }

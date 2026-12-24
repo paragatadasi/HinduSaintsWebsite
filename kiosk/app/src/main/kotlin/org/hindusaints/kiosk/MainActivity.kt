@@ -10,12 +10,14 @@ import android.os.Looper
 import android.util.DisplayMetrics
 import android.util.Log
 import android.view.WindowManager
+import android.widget.FrameLayout
 import java.util.Calendar
 import kotlin.math.max
 import kotlin.math.min
 import org.hindusaints.kiosk.content.Sync
 import org.hindusaints.kiosk.core.Screen
 import org.hindusaints.kiosk.staff.StaffActivity
+import org.hindusaints.kiosk.stage.Cinema
 import org.hindusaints.kiosk.stage.Stage
 import org.hindusaints.kiosk.stage.Stop
 import org.hindusaints.kiosk.system.BackGesture
@@ -50,8 +52,12 @@ class MainActivity : Activity() {
         }
         window.fillScreen()
         measure()
-        stage = Stage(this, app.images, app.art)
-        setContentView(stage)
+        val cinema = Cinema(this, app.library)
+        stage = Stage(this, app.images, app.art, cinema)
+        setContentView(FrameLayout(this).apply {
+            addView(stage)
+            addView(cinema)
+        })
         BackGesture.listen(this, stage)
         stage.onVisitor = { here ->
             app.sync.visitor = here
@@ -61,6 +67,10 @@ class MainActivity : Activity() {
         app.sync.onImport = {
             fresh = true
             if (stage.resting) refresh()
+        }
+        app.sync.onFilm = {
+            cinema.look()
+            stage.invalidate()
         }
         refresh()
         app.sync.start()
@@ -107,6 +117,7 @@ class MainActivity : Activity() {
     override fun onResume() {
         super.onResume()
         stage.patience = app.settings.patience
+        stage.cinema.sound = app.settings.sound
         Screen.lift = app.settings.lift.toFloat()
         stage.invalidate()
         app.sync.onState = ::explain
@@ -139,6 +150,7 @@ class MainActivity : Activity() {
 
     override fun onPause() {
         clock.removeCallbacks(tick)
+        stage.cinema.stop()
         super.onPause()
     }
 

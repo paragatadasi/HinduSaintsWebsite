@@ -23,6 +23,11 @@ class Settings(context: Context) {
         get() = store.getInt("patience", 90)
         set(value) = store.edit().putInt("patience", value).apply()
 
+    /** Reels are heard as well as seen. */
+    var sound: Boolean
+        get() = store.getBoolean("sound", true)
+        set(value) = store.edit().putBoolean("sound", value).apply()
+
     /** How far the lower panel sits above the edge of the screen, in units of the layout. */
     var lift: Int
         get() = store.getInt("lift", 110)

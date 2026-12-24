@@ -34,6 +34,10 @@ class Saint(
     var story: Story? = null
         internal set
 
+    /** Films about the saint, newest first. They come beside the story and never take its place. */
+    var reels: List<Story> = emptyList()
+        internal set
+
     /** The middle of the saint's life, used to place them in time. */
     val year: Int? = when {
         born != null && samadhi != null -> (born + samadhi) / 2
@@ -66,7 +70,9 @@ class Story(
     val postedAt: String?,
     val caption: String?,
     val slides: List<String>,
-    val saints: List<Saint>
+    val saints: List<Saint>,
+    /** Public path of a reel's film on the website. */
+    val film: String? = null
 ) {
     /** The saint's name, or the first line of the caption for posts about a theme. */
     val title: String = saints.firstOrNull()?.name ?: caption?.lineSequence()?.firstOrNull { it.length > 3 }?.trim() ?: "Story"
@@ -101,6 +107,9 @@ class Archive(
             story.slides.forEach { add(Role.SLIDE to it) }
         }
     }
+
+    /** The films of all reels, newest first. */
+    fun films(): List<String> = stories.mapNotNull { it.film }.distinct()
 
     companion object {
         const val FORMAT = 1
@@ -150,9 +159,10 @@ class Archive(
                 .map { row -> row to row["slides"].asList().mapNotNull { it.asText() }.filter { it !in without } }
                 .filter { (row, slides) -> row["id"].asText() != null && slides.isNotEmpty() }
                 .mapIndexed { index, (row, slides) ->
-                    Story(index, row["id"].asText()!!, row["url"].asText().orEmpty(), row["postedAt"].asText(), row["caption"].asText(), slides, members(row["saints"]))
+                    Story(index, row["id"].asText()!!, row["url"].asText().orEmpty(), row["postedAt"].asText(), row["caption"].asText(), slides, members(row["saints"]), row["video"].asText())
                 }
-            stories.forEach { story -> story.saints.forEach { if (it.story == null) it.story = story } }
+            stories.filter { it.film == null }.forEach { story -> story.saints.forEach { if (it.story == null) it.story = story } }
+            saints.forEach { saint -> saint.reels = stories.filter { it.film != null && saint in it.saints } }
 
             saintRows.forEachIndexed { index, row ->
                 val saint = saints[index]
@@ -210,6 +220,11 @@ enum class Role(val folder: String) { HERO("hero"), FACE("face"), COVER("cover")
 
 /** Files are named after the picture's public path, so nothing has to look them up. */
 fun fileOf(role: Role, src: String) = "${role.folder}/${keyOf(src)}.jpg"
+
+/** Where the film of a reel is kept. */
+fun filmOf(src: String) = "$FILMS/${keyOf(src)}.mp4"
+
+const val FILMS = "film"
 
 fun keyOf(src: String): String {
     val hash = MessageDigest.getInstance("SHA-1").digest(src.toByteArray())

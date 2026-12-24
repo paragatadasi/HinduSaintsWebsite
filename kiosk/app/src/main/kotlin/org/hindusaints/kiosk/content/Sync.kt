@@ -46,7 +46,7 @@ fun missing(archive: Archive, faces: Map<String, FloatArray>, has: (String) -> B
  * the screen as it was, and the next one carries on where it stopped.
  */
 class Sync(context: Context, private val library: Library, private val settings: Settings) {
-    enum class Step { IDLE, ASKING, FETCHING, CURRENT, IMPORTED, FAILED }
+    enum class Step { IDLE, ASKING, FETCHING, FILMING, CURRENT, IMPORTED, FAILED }
 
     /** [problem] is written for the person at the tablet. [skipped] pictures could not be used. */
     class State(val step: Step, val done: Int = 0, val total: Int = 0, val skipped: Int = 0, val problem: String? = null)
@@ -60,6 +60,9 @@ class Sync(context: Context, private val library: Library, private val settings:
     /** Main thread. A new archive is complete on the tablet. */
     var onImport: () -> Unit = {}
 
+    /** Main thread. The film of a reel is complete on the tablet. */
+    var onFilm: () -> Unit = {}
+
     /** While somebody uses the screen, its processor belongs to them. */
     @Volatile var visitor = false
 
@@ -72,6 +75,9 @@ class Sync(context: Context, private val library: Library, private val settings:
 
     /** Until the first import after a start has gone well, the pictures are checked even when the content is current. */
     private var checked = false
+
+    /** The version of the content whose films have all been looked after. */
+    private var filmed: String? = null
 
     /** The version of the content on the tablet. */
     private var shown: String? = null
@@ -92,6 +98,7 @@ class Sync(context: Context, private val library: Library, private val settings:
         worker.removeCallbacks(round)
         worker.post {
             checked = false
+            filmed = null
             val next = import()
             byHand = false
             plan(next)
@@ -101,10 +108,14 @@ class Sync(context: Context, private val library: Library, private val settings:
     /** Removes pictures that nothing shows any more. To be called once [archive] is on the screen. */
     fun tidy(archive: Archive) {
         worker.post {
+            // An import that has finished meanwhile already waits to be shown, and its pictures must stay.
+            if (latest?.let { it.version != archive.version } == true) return@post
             val wanted = archive.images().mapTo(HashSet()) { (role, src) -> fileOf(role, src) }
             for (role in Role.entries) {
                 File(library.imported, role.folder).listFiles()?.forEach { if ("${role.folder}/${it.name}" !in wanted) it.delete() }
             }
+            val films = archive.films().mapTo(HashSet()) { filmOf(it) }
+            File(library.imported, FILMS).listFiles()?.forEach { if ("$FILMS/${it.name}" !in films) it.delete() }
             incoming.deleteRecursively()
         }
     }
@@ -117,6 +128,7 @@ class Sync(context: Context, private val library: Library, private val settings:
     /** Gives the milliseconds until it is worth asking again: soon when only the connection failed. */
     private fun import(): Long = try {
         work()
+        films()
         EVERY
     } catch (problem: Exception) {
         tell(State(Step.FAILED, state.done, state.total, problem = explain(problem)))
@@ -151,6 +163,35 @@ class Sync(context: Context, private val library: Library, private val settings:
         latest = archive
         tell(State(Step.IMPORTED, jobs.size, jobs.size, unusable.size))
         main.post { onImport() }
+    }
+
+    /**
+     * Films are large, so they come last: the new content is on the screen by then, and a reel shows its
+     * still until its film is here. The newest come first. When the tablet is full, older ones stay stills.
+     */
+    private fun films() {
+        val archive = latest ?: library.archive() ?: return
+        if (filmed == archive.version) return
+        val before = state
+        val wanted = archive.films().filter { !library.hasFilm(it) }
+        val folder = File(library.imported, FILMS).apply { mkdirs() }
+        for ((index, film) in wanted.withIndex()) {
+            while (visitor && !byHand) Thread.sleep(500)
+            if (folder.usableSpace < SPARE + LARGEST_FILM) break
+            tell(State(Step.FILMING, index, wanted.size))
+            val part = File(library.imported, "${filmOf(film)}.part")
+            try {
+                download(film, part, LARGEST_FILM)
+                if (!part.renameTo(File(library.imported, filmOf(film)))) throw IOException("Could not store a film")
+                main.post { onFilm() }
+            } catch (broken: Unusable) {
+                // Its still stays. The next start or a hand on "Import" tries again.
+            } finally {
+                part.delete()
+            }
+        }
+        filmed = archive.version
+        if (wanted.isNotEmpty()) tell(before)
     }
 
     /** The content as text, or null when it is still [version]. */
@@ -210,7 +251,7 @@ class Sync(context: Context, private val library: Library, private val settings:
         if (!part.renameTo(File(library.imported, name))) throw IOException("Could not store $name")
     }
 
-    private fun download(src: String, file: File) {
+    private fun download(src: String, file: File, largest: Long = LARGEST) {
         // The website stores its pictures under its own address, or on a public address of their own.
         val address = if (src.startsWith("/")) settings.server + URI(null, null, src, null).toASCIIString() else src
         if (!address.startsWith("https://") && !address.startsWith("${settings.server}/")) throw Unusable()
@@ -224,7 +265,7 @@ class Sync(context: Context, private val library: Library, private val settings:
                         val read = from.read(piece)
                         if (read < 0) break
                         size += read
-                        if (size > LARGEST) throw Unusable()
+                        if (size > largest) throw Unusable()
                         to.write(piece, 0, read)
                     }
                 }
@@ -262,6 +303,7 @@ class Sync(context: Context, private val library: Library, private val settings:
 
         /** The largest original that is accepted, in bytes. */
         const val LARGEST = 40_000_000L
+        const val LARGEST_FILM = 160_000_000L
 
         /** Room to leave free on the tablet, and what one picture takes in all its sizes. */
         const val SPARE = 150_000_000L

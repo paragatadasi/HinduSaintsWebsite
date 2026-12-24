@@ -1,6 +1,7 @@
 package org.hindusaints.kiosk.content
 
 import android.content.Context
+import android.media.MediaPlayer
 import org.hindusaints.kiosk.core.Json
 import org.hindusaints.kiosk.core.asList
 import org.hindusaints.kiosk.core.asMap
@@ -34,6 +35,24 @@ class Library(private val context: Context) {
     }
 
     fun has(name: String) = open(name)?.use { true } ?: false
+
+    fun hasFilm(src: String) = has(filmOf(src))
+
+    /** Hands the film of a reel to a player. Gives false when it is not on the tablet. */
+    fun openFilm(src: String, player: MediaPlayer): Boolean {
+        val name = filmOf(src)
+        val file = listOfNotNull(imported, pushed).map { File(it, name) }.firstOrNull { it.isFile }
+        if (file != null) {
+            FileInputStream(file).use { player.setDataSource(it.fd) }
+            return true
+        }
+        return try {
+            context.assets.openFd("pack/$name").use { player.setDataSource(it.fileDescriptor, it.startOffset, it.length) }
+            true
+        } catch (missing: IOException) {
+            false
+        }
+    }
 
     fun archive(): Archive? {
         val import = File(imported, CONTENT)

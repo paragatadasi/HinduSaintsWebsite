@@ -89,6 +89,11 @@ Nothing in a portrait is generated, retouched or cut out.
 
 ## Log
 
+- **24 December, evening.** Reels play in the app: by themselves once opened, a touch
+  pauses, the line below runs through the film, and the end leads to the saint. On a
+  saint's page they come before the story and never replace it. The website now keeps
+  the videos too (`KioskStory.video`, `InstagramItem.videoUrl`), so you can play them
+  there: `/media/…mp4` answers parts, as `<video>` needs.
 - **24 December, later.** The whole app is in the new language: covers for all saints,
   home, page, stories, centuries, map, traditions, search. Back, scrolling and touch
   feedback now follow Android's own. The recipe for covers is ready to take.

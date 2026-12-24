@@ -10,7 +10,7 @@
  */
 import { execFile } from "node:child_process";
 import { createHash } from "node:crypto";
-import { access, mkdir, readFile, readdir, rename, rm, writeFile } from "node:fs/promises";
+import { access, copyFile, mkdir, readFile, readdir, rename, rm, writeFile } from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -69,6 +69,15 @@ for (const { portrait } of content.saints) {
   if (portrait) faceInHero[keyOf(portrait.src)] = await locateFace(portrait);
 }
 
+// Films of reels go in as they are. A pack read from the pages has none: only the endpoint names them.
+const films = content.stories.flatMap((story) => story.video ? [story.video] : []);
+await inParallel(films, 2, async (src) => {
+  const target = path.join(options.out, "film", `${keyOf(src)}.mp4`);
+  if (await exists(target)) return;
+  await mkdir(path.dirname(target), { recursive: true });
+  await copyFile(await sourceFile(src), target);
+});
+
 let made = 0;
 await inParallel([...jobs], os.availableParallelism(), async ([name, job]) => {
   const target = path.join(options.out, name);
@@ -82,8 +91,8 @@ await inParallel([...jobs], os.availableParallelism(), async ([name, job]) => {
 
 await writeFile(path.join(options.out, "content.json"), JSON.stringify(content));
 await writeFile(path.join(options.out, "faces.json"), JSON.stringify(faceInHero));
-await removeStale(new Set(jobs.keys()));
-console.log(`Pack ${content.version}: ${content.saints.length} saints, ${content.stories.length} stories, ${jobs.size} images (${made} new) in ${((Date.now() - started) / 1000).toFixed(1)} s`);
+await removeStale(new Set([...jobs.keys(), ...films.map((src) => `film/${keyOf(src)}.mp4`)]));
+console.log(`Pack ${content.version}: ${content.saints.length} saints, ${content.stories.length} stories, ${jobs.size} images (${made} new), ${films.length} films in ${((Date.now() - started) / 1000).toFixed(1)} s`);
 
 /** Images are named after their public path, so the app finds a file without a lookup table. */
 function keyOf(src: string) {
@@ -234,7 +243,7 @@ async function fetchContent(url: string) {
 }
 
 async function removeStale(wanted: Set<string>) {
-  for (const role of Object.keys(SIZES)) {
+  for (const role of [...Object.keys(SIZES), "film"]) {
     for (const file of await readdir(path.join(options.out, role)).catch(() => [])) {
       if (!wanted.has(`${role}/${file}`)) await rm(path.join(options.out, role, file));
     }

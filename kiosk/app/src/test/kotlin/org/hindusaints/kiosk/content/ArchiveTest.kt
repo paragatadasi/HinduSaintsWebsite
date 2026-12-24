@@ -46,6 +46,17 @@ class ArchiveTest {
         assertNull(less.saint("mira")!!.portrait)
     }
 
+    @Test fun `a newer reel comes beside the story and does not take its place`() {
+        val reel = """{"id": "reel", "slides": ["/media/r.jpg"], "video": "/media/r.mp4", "saints": ["mira", "kabir"]},"""
+        val archive = Archive.read(SAMPLE.replace("\"stories\": [", "\"stories\": [$reel"))
+        assertEquals("new", archive.saint("mira")!!.story!!.id)
+        assertEquals(listOf("reel"), archive.saint("mira")!!.reels.map { it.id })
+        assertNull(archive.saint("kabir")!!.story)
+        assertEquals(listOf("reel"), archive.saint("kabir")!!.reels.map { it.id })
+        assertEquals(listOf("/media/r.mp4"), archive.films())
+        assertEquals("film/", filmOf("/media/r.mp4").take(5))
+    }
+
     @Test fun `content for a later app is refused as such`() {
         assertThrows(UnknownFormat::class.java) { Archive.read(SAMPLE.replace("\"format\": 1", "\"format\": 2")) }
         assertThrows(UnknownFormat::class.java) { Archive.read("""{"error": "Try again"}""") }
