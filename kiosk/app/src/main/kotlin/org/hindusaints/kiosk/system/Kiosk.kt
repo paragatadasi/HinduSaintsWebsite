@@ -8,13 +8,13 @@ import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
 import android.content.IntentFilter
+import android.content.pm.PackageManager
 import android.os.BatteryManager
 import android.os.Build
 import android.os.UserManager
 import android.provider.Settings.Global
 import android.view.View
 import android.view.Window
-import org.hindusaints.kiosk.MainActivity
 
 /**
  * Keeps the tablet on this app. That needs the app to be the tablet's owner, which is set once
@@ -23,16 +23,25 @@ import org.hindusaints.kiosk.MainActivity
 object Kiosk {
     fun isOwner(context: Context) = manager(context).isDeviceOwnerApp(context.packageName)
 
+    private fun home(context: Context) = ComponentName(context, "org.hindusaints.kiosk.Home")
+
+    /** As the home screen, the app opens by itself after a restart. */
+    fun setHome(context: Context, on: Boolean) {
+        val state = if (on) PackageManager.COMPONENT_ENABLED_STATE_ENABLED else PackageManager.COMPONENT_ENABLED_STATE_DISABLED
+        context.packageManager.setComponentEnabledSetting(home(context), state, PackageManager.DONT_KILL_APP)
+    }
+
     fun lock(activity: Activity) {
         if (!isOwner(activity)) return
         val manager = manager(activity)
         val admin = ComponentName(activity, AdminReceiver::class.java)
         runCatching {
+            setHome(activity, true)
             manager.setLockTaskPackages(admin, arrayOf(activity.packageName))
             manager.addPersistentPreferredActivity(admin, IntentFilter(Intent.ACTION_MAIN).apply {
                 addCategory(Intent.CATEGORY_HOME)
                 addCategory(Intent.CATEGORY_DEFAULT)
-            }, ComponentName(activity, MainActivity::class.java))
+            }, home(activity))
             manager.setKeyguardDisabled(admin, true)
             manager.setStatusBarDisabled(admin, true)
             manager.setGlobalSetting(admin, Global.STAY_ON_WHILE_PLUGGED_IN, (BatteryManager.BATTERY_PLUGGED_AC or BatteryManager.BATTERY_PLUGGED_USB or BatteryManager.BATTERY_PLUGGED_WIRELESS).toString())

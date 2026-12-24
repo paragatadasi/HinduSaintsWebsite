@@ -147,6 +147,12 @@ class StaffActivity : Activity() {
 
         list.section("Tablet")
         list.addView(text(describeTablet(), 30f, Palette.MUTED))
+        if (!Kiosk.isOwner(this)) {
+            list.addView(switch("Open by itself after a restart", settings.home) {
+                settings.home = it
+                Kiosk.setHome(this, it)
+            })
+        }
         list.addView(row(
             button("Measure speed") {
                 setResult(MEASURE)

@@ -33,13 +33,21 @@
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
-            <!-- As the home app, it comes back after a restart or when someone presses Home. -->
+        </activity>
+
+        <!-- As the home screen, the app comes back after a restart or when someone presses Home. Kiosk.setHome
+             switches this on. Until then it is an app like any other, also on a phone somebody tries it on. -->
+        <activity-alias
+            android:name=".Home"
+            android:enabled="false"
+            android:exported="true"
+            android:targetActivity=".MainActivity">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.HOME" />
                 <category android:name="android.intent.category.DEFAULT" />
             </intent-filter>
-        </activity>
+        </activity-alias>
 
         <activity
             android:name=".staff.StaffActivity"

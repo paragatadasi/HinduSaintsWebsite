@@ -41,6 +41,11 @@ class Settings(context: Context) {
         get() = store.getInt("nightTo", 7)
         set(value) = store.edit().putInt("nightTo", value).apply()
 
+    /** Opens by itself after a restart. A tablet that is locked to the app always does. */
+    var home: Boolean
+        get() = store.getBoolean("home", false)
+        set(value) = store.edit().putBoolean("home", value).apply()
+
     /** The last measurement, in words. */
     var speed: String?
         get() = store.getString("speed", null)
