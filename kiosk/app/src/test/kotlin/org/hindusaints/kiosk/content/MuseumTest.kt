@@ -19,8 +19,17 @@ class MuseumTest {
     }
 
     @Test
-    fun leavesOutWhoIsNotPublished() {
-        assertEquals(1, Museum.read(ROOMS, saints)!!.vitrines[0].saints.size)
+    fun namesThoseWithoutAPage() {
+        val vitrine = Museum.read(ROOMS, saints)!!.vitrines[0]
+        assertEquals(listOf("Newer", "Somebody"), vitrine.others)
+        assertEquals(3, vitrine.everybody)
+    }
+
+    @Test
+    fun theWebsiteKnowsWhoHasMoved() {
+        val museum = Museum.read(ROOMS, saints, """{"vitrines": [{"number": "B", "saints": [{"id": "mira", "name": "Mira"}]}]}""")!!
+        assertEquals(listOf(0, 1), museum.vitrines.map { it.everybody })
+        assertEquals(1, Museum.read(ROOMS, saints, "broken")!!.vitrines[0].saints.size)
     }
 
     @Test
@@ -33,7 +42,7 @@ class MuseumTest {
             "regions": [{"id": "one", "name": "One"}],
             "landmarks": [{"name": "Here", "area": [0, 3, 1, 1], "here": true}],
             "vitrines": [
-                {"number": "A", "region": "one", "area": [0, 0, 1, 1], "saints": ["mira", "somebody-else"]},
+                {"number": "A", "region": "one", "area": [0, 0, 1, 1], "saints": [{"id": "mira", "name": "Mira"}, {"id": "newer", "name": "Newer"}, {"name": "Somebody"}]},
                 {"number": "B", "region": "gone", "area": [1, 0, 1, 1], "saints": []},
                 {"number": "C", "region": "one", "area": [1, 0], "saints": []}
             ]}"""

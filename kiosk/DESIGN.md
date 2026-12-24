@@ -70,8 +70,10 @@ Android has no Georgia. Gelasio is free and made to the same widths.
 
 **The museum is a plan, not a list.** The rooms are seen from above, with the names of
 the regions on the free floor beside them. A finger on a vitrine or a region brings its
-saints out as covers, in the same row as on the map of India. The rooms come from a
-private file, `museum.json`. Without it the page and its entry do not exist.
+saints out as covers, in the same row as on the map of India. Everybody in a vitrine is
+named, but only those with a page are covers: a cover opens, a grey name does not.
+The rooms come from a private file, `museum.json`. Without it the page and its entry do
+not exist. Who stands where can also come from the website, once its team allows it.
 
 Inside a cover the border is nine hundredths of its width on every side.
 

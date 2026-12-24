@@ -18,13 +18,13 @@ class Tray(private val gallery: Gallery) {
     private val at = IntArray(gallery.archive.saints.size) { -1 }
     private val scroll = Scroll(gallery.stage.context, sideways = true)
 
-    /** Those who were here go home, the others come forward. */
-    fun show(next: List<Int>, animate: Boolean) {
+    /** Those who were here go home, the others come forward. [extra] is room for something else behind the last cover. */
+    fun show(next: List<Int>, animate: Boolean, extra: Float = 0f) {
         val before = row
         before.forEach { at[it] = -1 }
         row = next
         row.forEachIndexed { index, saint -> at[saint] = index }
-        scroll.max = (row.size * PITCH - (PITCH - COVER) + 2 * Screen.EDGE - Screen.WIDTH).coerceAtLeast(0f)
+        scroll.max = (row.size * PITCH - (PITCH - COVER) + extra + 2 * Screen.EDGE - Screen.WIDTH).coerceAtLeast(0f)
         scroll.jumpTo(0f)
         if (animate) {
             before.forEach { if (at[it] < 0) gallery.move(it, 300f) }
@@ -33,6 +33,9 @@ class Tray(private val gallery: Gallery) {
         row.take(6).forEach { gallery.stage.images.get(Look.SMALL, saints[it].id) }
         Frame.wake()
     }
+
+    /** Where the row ends right now, with the usual gap. */
+    val end get() = Screen.EDGE + row.size * PITCH - scroll.position
 
     fun step() = scroll.step()
 

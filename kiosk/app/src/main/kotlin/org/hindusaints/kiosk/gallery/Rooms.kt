@@ -3,6 +3,7 @@ package org.hindusaints.kiosk.gallery
 import android.graphics.Canvas
 import android.graphics.Paint
 import android.graphics.RectF
+import android.text.TextUtils
 import org.hindusaints.kiosk.content.Area
 import org.hindusaints.kiosk.content.Museum
 import org.hindusaints.kiosk.content.Region
@@ -38,6 +39,11 @@ class Rooms(gallery: Gallery, private val museum: Museum) : Arrangement(gallery)
     private var name: TextBlock? = null
     private var caption = ""
 
+    /** Who else is in the vitrine, shortened to a column. They have no page, so they are words and not covers. */
+    private var others = emptyList<String>()
+    private val also = Type.italic(25f)
+    private val person = Type.serif(27f)
+
     /** How strongly each vitrine is printed, and how red it is. */
     private val strength = FloatArray(museum.vitrines.size)
     private val glow = FloatArray(museum.vitrines.size)
@@ -49,7 +55,6 @@ class Rooms(gallery: Gallery, private val museum: Museum) : Arrangement(gallery)
     private val small = Type.italic(25f)
     private val number = Type.serif(24f)
     private val note = Type.italic(31f)
-    private val nobody = TextBlock("The saints in this vitrine do not have a page yet.", Type.serif(33f, Palette.SOFT), 620f, 2, lineSpacing = 1.2f)
     private val paint = Paint(Paint.ANTI_ALIAS_FLAG)
     private val area = RectF()
 
@@ -73,13 +78,16 @@ class Rooms(gallery: Gallery, private val museum: Museum) : Arrangement(gallery)
         this.region = region
         this.vitrine = vitrine
         val shown = vitrine?.saints ?: region?.saints.orEmpty()
-        tray.show(shown.map { it.index }.distinct(), animate)
+        others = vitrine?.others.orEmpty().map { TextUtils.ellipsize(it, person, COLUMN - 30f, TextUtils.TruncateAt.END).toString() }
+        val columns = (others.size + LINES - 1) / LINES
+        tray.show(shown.map { it.index }.distinct(), animate, if (columns == 0) 0f else columns * COLUMN + if (shown.isEmpty()) 0f else 30f)
         name = fittingText(vitrine?.title ?: region?.name ?: "Vitrine ${vitrine?.number}", Screen.WIDTH - 2 * Screen.EDGE, 58f, 38f, 2, spacing = 1.04f) { Type.serif(it) }
-        val people = if (shown.size == 1) "1 saint" else "${shown.size} saints"
+        val count = vitrine?.everybody ?: region?.vitrines.orEmpty().sumOf { it.everybody }
+        val people = if (count == 1) "1 saint" else "$count saints"
         caption = listOfNotNull(
             if (vitrine != null) "Vitrine ${vitrine.number}" else region?.let { if (it.vitrines.size == 1) "1 vitrine" else "${it.vitrines.size} vitrines" },
             region?.name?.takeIf { vitrine?.title != null },
-            people.takeIf { shown.isNotEmpty() }
+            people.takeIf { count > 0 }
         ).joinToString("  ·  ")
         if (animate) gallery.stage.tick(vitrine?.index ?: (museum.vitrines.size + (region?.index ?: 0)))
         Frame.wake()
@@ -146,7 +154,24 @@ class Rooms(gallery: Gallery, private val museum: Museum) : Arrangement(gallery)
             it.draw(canvas, Screen.EDGE, tray.top - 24f - it.height, alpha)
             canvas.drawText(caption, Screen.EDGE + 2f, tray.top - 38f - it.height, note.apply { color = Palette.CLAY.withAlpha(alpha) })
         }
-        if (vitrine?.saints?.isEmpty() == true) nobody.draw(canvas, Screen.EDGE, tray.top + 24f, alpha)
+        drawOthers(canvas, alpha)
+    }
+
+    private fun drawOthers(canvas: Canvas, alpha: Float) {
+        if (others.isEmpty()) return
+        val covers = vitrine?.saints?.isNotEmpty() == true
+        val left = tray.end + if (covers) 14f else 0f
+        if (left > Screen.WIDTH) return
+        if (covers) {
+            paint.color = Palette.LINE.withAlpha(alpha)
+            canvas.drawRect(left - 14f, tray.top, left - 12.4f, tray.top + LINES * LINE + 46f, paint)
+        }
+        canvas.drawText(if (covers) "Also in this vitrine" else "In this vitrine", left + if (covers) 10f else 0f, tray.top + 24f, also.apply { color = Palette.CLAY.withAlpha(alpha) })
+        person.color = Palette.SOFT.withAlpha(alpha)
+        others.forEachIndexed { index, name ->
+            val x = left + index / LINES * COLUMN + if (covers) 10f else 0f
+            if (x < Screen.WIDTH && x > -COLUMN) canvas.drawText(name, x, tray.top + 66f + index % LINES * LINE, person)
+        }
     }
 
     private fun drawLandmark(canvas: Canvas, name: String, part: Area, here: Boolean, alpha: Float) {
@@ -204,5 +229,10 @@ class Rooms(gallery: Gallery, private val museum: Museum) : Arrangement(gallery)
         /** Room for the name of what is chosen, between the plan and the covers. */
         const val WORDS = 184f
         const val REACH = 44f
+
+        /** The names of those without a page stand in columns of this width. */
+        const val COLUMN = 420f
+        const val LINES = 5
+        const val LINE = 42f
     }
 }
