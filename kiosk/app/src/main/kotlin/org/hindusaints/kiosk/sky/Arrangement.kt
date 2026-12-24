@@ -63,7 +63,7 @@ abstract class Arrangement(protected val sky: Sky) {
     /** A saint without a place in this arrangement rests in the sky as a point of light. */
     protected fun rest(saint: Int, spot: Spot, dim: Float = 1f) {
         val at = saint * 5
-        val glimmer = 0.72f + 0.28f * sin(sky.breath * lights[at + 3] + saint)
+        val glimmer = 0.72f + 0.28f * sin(sky.breath * lights[at + 3] + saint).toFloat()
         spot.set(lights[at], lights[at + 1], lights[at + 2], dim * glimmer * lights[at + 4])
     }
 

@@ -1,24 +1,36 @@
 package org.hindusaints.kiosk
 
+import android.annotation.SuppressLint
 import android.app.Activity
 import android.content.Intent
 import android.os.Build
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
-import android.view.View
 import android.view.WindowManager
+import org.hindusaints.kiosk.content.Sync
+import org.hindusaints.kiosk.core.Screen
+import org.hindusaints.kiosk.staff.StaffActivity
 import org.hindusaints.kiosk.stage.Stage
 import org.hindusaints.kiosk.stage.Stop
+import org.hindusaints.kiosk.system.Kiosk
+import org.hindusaints.kiosk.system.Settings
+import org.hindusaints.kiosk.system.Speed
+import org.hindusaints.kiosk.system.fillScreen
+import java.util.Calendar
 
 class MainActivity : Activity() {
     private val app get() = application as KioskApp
     private lateinit var stage: Stage
+
+    /** New content is on the tablet and waits for the screen to rest. */
+    private var fresh = false
     private val clock = Handler(Looper.getMainLooper())
 
     private val tick = object : Runnable {
         override fun run() {
             stage.tick()
+            keepNight()
             clock.postDelayed(this, 1000)
         }
     }
@@ -31,13 +43,77 @@ class MainActivity : Activity() {
         }
         stage = Stage(this, app.images, app.art)
         setContentView(stage)
-        app.load { loaded -> if (loaded != null) stage.show(loaded.archive, loaded.atlas, loaded.names, loaded.faces) }
+        stage.onVisitor = { here ->
+            app.sync.visitor = here
+            if (!here && fresh) refresh()
+        }
+        stage.onStaff = { startActivityForResult(Intent(this, StaffActivity::class.java), STAFF) }
+        app.sync.onImport = {
+            fresh = true
+            if (stage.resting) refresh()
+        }
+        refresh()
+        app.sync.start()
         drive(intent)
+    }
+
+    /** Shows what is on the tablet now. Reading it takes a moment; if somebody arrives meanwhile, it waits for the next rest. */
+    private fun refresh() {
+        fresh = false
+        app.load { loaded ->
+            when {
+                loaded == null -> explain(app.sync.state)
+                stage.archive != null && !stage.resting -> fresh = true
+                else -> {
+                    app.shown = loaded.archive
+                    stage.show(loaded.archive, loaded.atlas, loaded.names, loaded.faces, loaded.site)
+                    app.sync.tidy(loaded.archive)
+                }
+            }
+        }
+    }
+
+    /** Only a tablet without any content has something to explain. */
+    private fun explain(state: Sync.State) {
+        if (stage.archive != null) return
+        stage.notice = when (state.step) {
+            Sync.Step.FETCHING -> "Preparing the archive\n${state.done} of ${state.total} pictures"
+            Sync.Step.FAILED -> "${state.problem}\nTrying again in a moment."
+            else -> "Preparing the archive"
+        }
     }
 
     override fun onResume() {
         super.onResume()
+        stage.patience = app.settings.patience
+        Screen.lift = app.settings.lift.toFloat()
+        stage.invalidate()
+        app.sync.onState = ::explain
+        explain(app.sync.state)
+        Kiosk.lock(this)
         clock.post(tick)
+    }
+
+    /** Coming back from the settings starts fresh, so staff see at once what they changed or imported. */
+    @Deprecated("Deprecated in Java")
+    override fun onActivityResult(request: Int, result: Int, data: Intent?) {
+        if (request != STAFF) return
+        stage.rest()
+        if (fresh) refresh()
+        if (result == StaffActivity.MEASURE) {
+            Speed(stage) { report ->
+                app.settings.speed = report
+                stage.onStaff()
+            }.start()
+        }
+    }
+
+    private fun keepNight() {
+        val settings = app.settings
+        val hour = Calendar.getInstance().get(Calendar.HOUR_OF_DAY)
+        stage.night = settings.night && Settings.isNight(hour, settings.nightFrom, settings.nightTo)
+        val brightness = if (stage.night && stage.resting) WindowManager.LayoutParams.BRIGHTNESS_OVERRIDE_OFF else WindowManager.LayoutParams.BRIGHTNESS_OVERRIDE_NONE
+        if (window.attributes.screenBrightness != brightness) window.attributes = window.attributes.apply { screenBrightness = brightness }
     }
 
     override fun onPause() {
@@ -52,25 +128,32 @@ class MainActivity : Activity() {
 
     override fun onWindowFocusChanged(focused: Boolean) {
         super.onWindowFocusChanged(focused)
-        if (focused) fillScreen()
+        if (focused) window.fillScreen()
     }
 
-    @Suppress("DEPRECATION")
-    private fun fillScreen() {
-        window.decorView.systemUiVisibility = View.SYSTEM_UI_FLAG_LAYOUT_STABLE or
-            View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION or
-            View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN or
-            View.SYSTEM_UI_FLAG_HIDE_NAVIGATION or
-            View.SYSTEM_UI_FLAG_FULLSCREEN or
-            View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY
-    }
+    /** Android's own Back goes one step back in the trail and never leaves the app. The manifest keeps this call alive on Android 16. */
+    @SuppressLint("GestureBackNavigation")
+    @Deprecated("Deprecated in Java")
+    override fun onBackPressed() = stage.back()
 
-    /** Debug builds can be sent straight to a saint or story: am start -n … --es saint sri-kabir-devji */
+    /**
+     * Debug builds can be sent straight to a saint or story, and to another website:
+     * am start -n … --es saint sri-kabir-devji, or --es server http://10.0.2.2:3000
+     */
     private fun drive(intent: Intent?) {
         if (!BuildConfig.DEBUG || intent == null) return
+        intent.getStringExtra("server")?.let {
+            app.settings.server = it
+            app.sync.now()
+        }
         val archive = stage.archive ?: return
+        if (stage.resting && (intent.hasExtra("saint") || intent.hasExtra("story"))) stage.begin()
         intent.getStringExtra("saint")?.let(archive::saint)?.let { stage.open(Stop.Person(it)) }
         intent.getStringExtra("story")?.let(archive::story)?.let { stage.open(Stop.Reading(it)) }
         if (intent.hasExtra("rest")) stage.rest()
+    }
+
+    private companion object {
+        const val STAFF = 1
     }
 }

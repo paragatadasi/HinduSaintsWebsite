@@ -45,12 +45,12 @@ class Sky(val stage: Stage) {
     val tilt = Anim(0f)
 
     /** Slow time for things that glimmer. */
-    var breath = 0f
+    var breath = 0.0
         private set
 
     private var spots = emptyArray<Spot>()
     private var left = emptyArray<Spot>()
-    private var began = FloatArray(0)
+    private var began = DoubleArray(0)
     private var lasts = FloatArray(0)
     private val goal = Spot()
     private var large = IntArray(64)
@@ -82,7 +82,7 @@ class Sky(val stage: Stage) {
         this.names = names
         spots = Array(archive.saints.size) { Spot() }
         left = Array(archive.saints.size) { Spot() }
-        began = FloatArray(archive.saints.size)
+        began = DoubleArray(archive.saints.size)
         lasts = FloatArray(archive.saints.size) { 1f }
         arrangements = mapOf(
             View.PROCESSION to Procession(this),
@@ -149,7 +149,7 @@ class Sky(val stage: Stage) {
             val spot = spots[saint]
             arrangement.place(saint, goal)
             val duration = lasts[saint]
-            val time = if (duration == 0f) 1f else (Frame.now - began[saint]) / duration
+            val time = if (duration == 0f) 1f else ((Frame.now - began[saint]) / duration).toFloat()
             if (time >= 1f) spot.copy(goal) else {
                 Frame.wake()
                 val from = left[saint]

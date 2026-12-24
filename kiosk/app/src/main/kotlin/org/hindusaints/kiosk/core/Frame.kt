@@ -17,17 +17,16 @@ import kotlin.math.pow
 object Frame {
     private const val LONGEST_STEP = 48f
 
-    /** Milliseconds of drawn time. */
-    var now = 0f
+    /** Milliseconds of drawn time. A Float would be too coarse to count single frames after a few days. */
+    var now = 0.0
         private set
 
     /** Seconds since the previous frame. */
     var step = 0f
         private set
 
-    var awakeUntil = 0f
-        private set
-    private var driftUntil = 0f
+    private var awakeUntil = 0.0
+    private var driftUntil = 0.0
 
     var drawing = false
         private set
@@ -35,9 +34,14 @@ object Frame {
     /** Asks the stage for another frame. */
     var request: () -> Unit = {}
 
+    /** Told how long each frame of a movement took, while somebody measures. */
+    var watch: ((Int) -> Unit)? = null
+    private var moving = false
+
     private var last = 0L
 
     fun begin(time: Long) {
+        if (moving && last != 0L) watch?.invoke((time - last).toInt())
         val passed = if (last == 0L) 16f else min((time - last).toFloat(), LONGEST_STEP)
         last = time
         now += max(passed, 0f)
@@ -50,7 +54,8 @@ object Frame {
     /** When the next frame is wanted. */
     fun end(): Next {
         drawing = false
-        return if (now < awakeUntil) Next.SOON else if (now < driftUntil) Next.LATER else Next.NEVER
+        moving = now < awakeUntil
+        return if (moving) Next.SOON else if (now < driftUntil) Next.LATER else Next.NEVER
     }
 
     /** After standing still, the next frame starts a fresh step instead of a long one. */
@@ -114,11 +119,11 @@ class Anim(initial: Float = 0f) {
             start = Frame.now
             Frame.wake(duration + delay + 34f)
         }
-        return ((Frame.now - start - delay) / duration).coerceIn(0f, 1f)
+        return ((Frame.now - start - delay) / duration).toFloat().coerceIn(0f, 1f)
     }
 
     private companion object {
-        const val NOT_STARTED = -1f
+        const val NOT_STARTED = -1.0
     }
 }
 

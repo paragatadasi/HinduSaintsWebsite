@@ -11,13 +11,13 @@ class Procession(sky: Sky) : Arrangement(sky) {
     private val deck = Deck(saints.indices.filter { saints[it].portrait != null }, saints.size)
     private val slots = IntArray(COUNT) { deck.deal(it, -1) }
     private val rounds = IntArray(COUNT) { floor(it / COUNT.toFloat()).toInt() }
-    private var travelled = 0f
+    private var travelled = 0.0
 
     override fun step() {
         travelled += Frame.step / CROSSING
         Frame.drift()
         for (slot in 0 until COUNT) {
-            val round = floor(travelled + slot / COUNT.toFloat()).toInt()
+            val round = floor(travelled + slot / COUNT.toDouble()).toInt()
             if (round == rounds[slot]) continue
             rounds[slot] = round
             slots[slot] = deck.deal(slot, slots[slot])
@@ -28,12 +28,12 @@ class Procession(sky: Sky) : Arrangement(sky) {
     override fun place(saint: Int, spot: Spot) {
         val slot = deck.slotOf(saint)
         if (slot < 0) return rest(saint, spot)
-        val along = (travelled + slot / COUNT.toFloat()) % 1f
+        val along = ((travelled + slot / COUNT.toDouble()) % 1.0).toFloat()
         val lane = slot % 3
         val arch = sin(along * PI.toFloat())
         spot.set(
             -130f + along * 1340f,
-            Sky.SKY + HEIGHTS[lane] - arch * 285f + 14f * sin(sky.breath * 0.5f + slot * 1.7f),
+            Sky.SKY + HEIGHTS[lane] - arch * 285f + 14f * sin(sky.breath * 0.5 + slot * 1.7).toFloat(),
             SIZES[lane],
             ramp(along, 0.02f, 0.12f) * (1f - ramp(along, 0.88f, 0.98f))
         )

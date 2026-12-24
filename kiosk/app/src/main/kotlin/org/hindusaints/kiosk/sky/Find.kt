@@ -158,7 +158,7 @@ class Find(sky: Sky) : Arrangement(sky) {
         else {
             canvas.drawTextCentred(shownText(), 540f, 181f, query.apply { color = Palette.CREAM.withAlpha(alpha) })
             val end = 540f + query.measureText(shownText()) / 2 + 8f
-            back.color = Palette.BRIGHT.withAlpha(alpha * (if (sin(sky.breath * 6f) > -0.2f) 1f else 0f))
+            back.color = Palette.BRIGHT.withAlpha(alpha * (if (sin(sky.breath * 6) > -0.2) 1f else 0f))
             canvas.drawRect(end, 126f, end + 3f, 190f, back)
             Frame.wake()
         }

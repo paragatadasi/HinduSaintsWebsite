@@ -1,0 +1,273 @@
+package org.hindusaints.kiosk.content
+
+import android.content.Context
+import android.os.Handler
+import android.os.HandlerThread
+import android.os.Looper
+import android.os.Process
+import org.hindusaints.kiosk.BuildConfig
+import org.hindusaints.kiosk.image.Cutting
+import org.hindusaints.kiosk.image.Original
+import org.hindusaints.kiosk.image.store
+import org.hindusaints.kiosk.system.Settings
+import java.io.File
+import java.io.IOException
+import java.net.HttpURLConnection
+import java.net.URI
+import java.net.URL
+import java.util.EnumSet
+import kotlin.math.abs
+
+/** A picture the tablet lacks, and what to cut from it. */
+class Job(val src: String, val roles: Set<Role>, val focus: FloatArray?)
+
+/** What must be fetched before [archive] can be shown. [faces] tells which focal point each portrait was cut with. */
+fun missing(archive: Archive, faces: Map<String, FloatArray>, has: (String) -> Boolean): List<Job> {
+    val roles = LinkedHashMap<String, EnumSet<Role>>()
+    fun need(src: String, role: Role) = roles.getOrPut(src) { EnumSet.noneOf(Role::class.java) }.add(role)
+    for ((role, src) in archive.images()) if (!has(fileOf(role, src))) need(src, role)
+    val focus = archive.saints.mapNotNull { saint -> saint.portrait?.let { it to saint.focus } }.toMap()
+    for ((src, middle) in focus) {
+        val cut = faces[keyOf(src)]
+        // On the website an editor has moved the middle of this portrait.
+        val moved = cut != null && cut.size >= 6 && (abs(cut[4] - middle[0]) > 0.5f || abs(cut[5] - middle[1]) > 0.5f)
+        if (moved || cut == null || roles[src]?.any { it == Role.HERO || it == Role.FACE } == true) {
+            need(src, Role.HERO)
+            need(src, Role.FACE)
+        }
+    }
+    return roles.map { (src, needed) -> Job(src, needed, focus[src]) }
+}
+
+/**
+ * Keeps the archive on the tablet the same as the website's. Every few minutes it asks for the
+ * content; while nothing has changed the answer is empty. After a change only the pictures the
+ * tablet lacks are fetched, and content.json is written last. So an import that is cut off leaves
+ * the screen as it was, and the next one carries on where it stopped.
+ */
+class Sync(context: Context, private val library: Library, private val settings: Settings) {
+    enum class Step { IDLE, ASKING, FETCHING, CURRENT, IMPORTED, FAILED }
+
+    /** [problem] is written for the person at the tablet. [skipped] pictures could not be used. */
+    class State(val step: Step, val done: Int = 0, val total: Int = 0, val skipped: Int = 0, val problem: String? = null)
+
+    @Volatile var state = State(Step.IDLE)
+        private set
+
+    /** Main thread. */
+    var onState: (State) -> Unit = {}
+
+    /** Main thread. A new archive is complete on the tablet. */
+    var onImport: () -> Unit = {}
+
+    /** While somebody uses the screen, its processor belongs to them. */
+    @Volatile var visitor = false
+
+    private val main = Handler(Looper.getMainLooper())
+    private val worker = HandlerThread("import", Process.THREAD_PRIORITY_BACKGROUND).apply { start() }.let { Handler(it.looper) }
+    private val incoming = File(context.cacheDir, "incoming")
+
+    /** Staff asked for this import and are waiting for it. */
+    @Volatile private var byHand = false
+
+    /** Until the first import after a start has gone well, the pictures are checked even when the content is current. */
+    private var checked = false
+
+    /** The version of the content on the tablet. */
+    private var shown: String? = null
+
+    /** The archive of the last import, which may still wait for the screen to rest. */
+    @Volatile var latest: Archive? = null
+        private set
+
+    private val round = Runnable {
+        val well = !settings.automatic || import()
+        plan(if (well) EVERY else AGAIN)
+    }
+
+    fun start() = plan(SOON)
+
+    /** Imports what is new right away, also while the screen is in use. */
+    fun now() {
+        byHand = true
+        worker.removeCallbacks(round)
+        worker.post {
+            checked = false
+            val well = import()
+            byHand = false
+            plan(if (well) EVERY else AGAIN)
+        }
+    }
+
+    /** Removes pictures that nothing shows any more. To be called once [archive] is on the screen. */
+    fun tidy(archive: Archive) {
+        worker.post {
+            val wanted = archive.images().mapTo(HashSet()) { (role, src) -> fileOf(role, src) }
+            for (role in Role.entries) {
+                File(library.imported, role.folder).listFiles()?.forEach { if ("${role.folder}/${it.name}" !in wanted) it.delete() }
+            }
+            incoming.deleteRecursively()
+        }
+    }
+
+    private fun plan(delay: Long) {
+        worker.removeCallbacks(round)
+        worker.postDelayed(round, delay)
+    }
+
+    private fun import(): Boolean = try {
+        work()
+        true
+    } catch (problem: Exception) {
+        tell(State(Step.FAILED, state.done, state.total, problem = explain(problem)))
+        false
+    }
+
+    private fun work() {
+        tell(State(Step.ASKING))
+        if (shown == null) shown = library.archive()?.version
+        val text = ask(shown.takeIf { checked })
+        settings.checkedAt = System.currentTimeMillis()
+        if (text == null) return tell(State(Step.CURRENT))
+
+        val archive = try {
+            Archive.read(text)
+        } catch (newer: UnknownFormat) {
+            throw Problem("The website has moved on. This app needs an update to read it.")
+        } catch (unreadable: IllegalArgumentException) {
+            throw Problem("The website's answer could not be read.")
+        }
+        // An empty answer means something is wrong over there. The screen keeps what it has.
+        if (archive.saints.isEmpty()) throw Problem("The website sent no saints.")
+
+        val jobs = missing(archive, library.faces(), library::has)
+        val unusable = fetch(jobs)
+        checked = true
+        if (jobs.size == unusable.size && shown == archive.version) return tell(State(Step.CURRENT, skipped = unusable.size))
+
+        keep(Library.UNUSABLE, unusable.joinToString("\n"))
+        keep(Library.CONTENT, text)
+        shown = archive.version
+        latest = archive
+        tell(State(Step.IMPORTED, jobs.size, jobs.size, unusable.size))
+        main.post { onImport() }
+    }
+
+    /** The content as text, or null when it is still [version]. */
+    private fun ask(version: String?): String? {
+        val connection = connect("${settings.server}/api/kiosk/content")
+        if (version != null) connection.setRequestProperty("If-None-Match", "\"$version\"")
+        return when (connection.responseCode) {
+            HttpURLConnection.HTTP_OK -> connection.inputStream.use { it.readBytes().decodeToString() }
+            HttpURLConnection.HTTP_NOT_MODIFIED -> null
+            HttpURLConnection.HTTP_NOT_FOUND -> throw Problem("The website does not offer its content for this screen yet.")
+            else -> throw Problem("The website answered with error ${connection.responseCode}.")
+        }
+    }
+
+    /** Fetches and cuts the pictures one after the other. Gives those that could not be used. */
+    private fun fetch(jobs: List<Job>): List<String> {
+        if (jobs.isEmpty()) return emptyList()
+        if (library.imported.apply { mkdirs() }.usableSpace < SPARE + jobs.size * PER_PICTURE) throw Problem("The tablet is too full for ${jobs.size} new pictures.")
+        incoming.mkdirs()
+        val faces = library.importedFaces().toMutableMap()
+        val unusable = ArrayList<String>()
+        jobs.forEachIndexed { index, job ->
+            while (visitor && !byHand) Thread.sleep(500)
+            tell(State(Step.FETCHING, index, jobs.size, unusable.size))
+            val file = File(incoming, keyOf(job.src))
+            try {
+                download(job.src, file)
+                cut(Original(file), job)?.let {
+                    faces[keyOf(job.src)] = it
+                    keep(Library.FACES, faces.entries.joinToString(",\n", "{\n", "\n}\n") { (key, box) -> "\"$key\": [${box.joinToString()}]" })
+                }
+            } catch (broken: Unusable) {
+                unusable.add(job.src)
+            } finally {
+                file.delete()
+            }
+        }
+        return unusable
+    }
+
+    /** For a portrait it gives what faces.json keeps about it. */
+    private fun cut(original: Original, job: Job): FloatArray? {
+        fun target(role: Role) = File(library.imported, fileOf(role, job.src))
+        if (Role.SLIDE in job.roles) original.slide(target(Role.SLIDE))
+        if (Role.COVER in job.roles) original.cover(target(Role.COVER))
+        if (Role.HERO !in job.roles || job.focus == null) return null
+        val face = original.findFace(job.focus)
+        original.face(face, job.focus, target(Role.FACE))
+        original.hero(face, job.focus, target(Role.HERO))
+        return Cutting.place(face, original.width, original.height, job.focus) + job.focus
+    }
+
+    /** The old file stays whole until the new one is complete. */
+    private fun keep(name: String, text: String) {
+        val part = File(library.imported.apply { mkdirs() }, "$name.part")
+        store(part) { it.write(text.toByteArray()) }
+        if (!part.renameTo(File(library.imported, name))) throw IOException("Could not store $name")
+    }
+
+    private fun download(src: String, file: File) {
+        // The website stores its pictures under its own address, or on a public address of their own.
+        val address = if (src.startsWith("/")) settings.server + URI(null, null, src, null).toASCIIString() else src
+        if (!address.startsWith("https://") && !address.startsWith("${settings.server}/")) throw Unusable()
+        val connection = connect(address)
+        when (val code = connection.responseCode) {
+            HttpURLConnection.HTTP_OK -> connection.inputStream.use { from ->
+                file.outputStream().use { to ->
+                    val piece = ByteArray(16 * 1024)
+                    var size = 0L
+                    while (true) {
+                        val read = from.read(piece)
+                        if (read < 0) break
+                        size += read
+                        if (size > LARGEST) throw Unusable()
+                        to.write(piece, 0, read)
+                    }
+                }
+            }
+            HttpURLConnection.HTTP_CLIENT_TIMEOUT, 429 -> throw IOException("Answered $code")
+            in 400..499 -> throw Unusable()
+            else -> throw IOException("Answered $code")
+        }
+    }
+
+    private fun connect(address: String) = (URL(address).openConnection() as HttpURLConnection).apply {
+        connectTimeout = 15_000
+        readTimeout = 30_000
+        useCaches = false
+        setRequestProperty("User-Agent", "HinduSaintsKiosk/${BuildConfig.VERSION_NAME}")
+    }
+
+    private fun tell(next: State) {
+        state = next
+        main.post { onState(state) }
+    }
+
+    private fun explain(problem: Exception) = when (problem) {
+        is Problem -> problem.message
+        is IOException -> "The website could not be reached."
+        else -> "The import stopped unexpectedly (${problem.javaClass.simpleName})."
+    }
+
+    private class Problem(message: String) : Exception(message)
+
+    private companion object {
+        const val SOON = 10_000L
+        const val EVERY = 10 * 60_000L
+        const val AGAIN = 2 * 60_000L
+
+        /** The largest original that is accepted, in bytes. */
+        const val LARGEST = 40_000_000L
+
+        /** Room to leave free on the tablet, and what one picture takes in all its sizes. */
+        const val SPARE = 150_000_000L
+        const val PER_PICTURE = 400_000L
+    }
+}
+
+/** A picture that will not get better by trying again. */
+class Unusable : Exception()

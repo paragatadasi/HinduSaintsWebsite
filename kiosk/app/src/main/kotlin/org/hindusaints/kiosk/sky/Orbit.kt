@@ -39,10 +39,11 @@ class Orbit(sky: Sky) : Arrangement(sky) {
     private val slots = IntArray(inner.count + outer.count) { deck.deal(it, -1) }
     private val hidden = BooleanArray(slots.size)
 
-    private var turn = 0.35f
+    private var turn = 0.35
     private var speed = DRIFT
     private var held = false
     private var sinceChange = 0f
+    private var changes = 0
 
     // The moon introduces somebody.
     private var chosen = -1
@@ -66,7 +67,7 @@ class Orbit(sky: Sky) : Arrangement(sky) {
 
     private fun angle(slot: Int): Float {
         val ring = if (slot < inner.count) inner else outer
-        return turn * ring.pace + (slot - ring.first) * 2f * PI.toFloat() / ring.count
+        return (turn * ring.pace % (2 * PI)).toFloat() + (slot - ring.first) * 2f * PI.toFloat() / ring.count
     }
 
     private fun ring(slot: Int) = if (slot < inner.count) inner else outer
@@ -115,7 +116,7 @@ class Orbit(sky: Sky) : Arrangement(sky) {
         sinceChange += Frame.step
         if (sinceChange > 6.5f && !held && chosen < 0 && abs(speed) < DRIFT * 3f) {
             sinceChange = 0f
-            val slot = (chance((sky.breath * 10).toInt(), 9) * inner.count).toInt()
+            val slot = (chance(changes++, 9) * inner.count).toInt()
             val leaving = slots[slot]
             slots[slot] = deck.deal(slot, leaving)
             sky.move(leaving, 1900f)
@@ -140,14 +141,14 @@ class Orbit(sky: Sky) : Arrangement(sky) {
         area.set(X - outer.wide, Y - outer.high, X + outer.wide, Y + outer.high)
         canvas.drawOval(area, line)
 
-        light.alpha = (255 * alpha * (0.4f + 0.05f * sin(sky.breath * 0.8f) + 0.25f * calling.value)).toInt()
+        light.alpha = (255 * alpha * (0.4f + 0.05f * sin(sky.breath * 0.8).toFloat() + 0.25f * calling.value)).toInt()
         area.set(X - 470f, Y - 470f, X + 470f, Y + 470f)
         canvas.drawBitmap(art.glow, null, area, light)
 
         val swell = (0.9f + 0.1f * alpha) * (1f - 0.03f * press.value)
         art.halo?.let {
             canvas.save()
-            canvas.rotate(turn * 14f, X, Y)
+            canvas.rotate((turn * 14 % 360).toFloat(), X, Y)
             picture.alpha = (255 * alpha * 0.9f).toInt()
             area.set(X - HALO * swell, Y - HALO * swell, X + HALO * swell, Y + HALO * swell)
             canvas.drawBitmap(it, null, area, picture)

@@ -271,7 +271,7 @@ class StoryScene(stage: Stage, private val reading: Stop.Reading, from: Origin?)
         private val stories = stage.archive?.stories.orEmpty().let { all -> (1..4).mapNotNull { step -> all.getOrNull((story.index + step) % all.size) } }.filter { it !== story }
         private val covers = stories.map { Picture() }
         private val heading = Type.caps(31f, Palette.GOLD, 0.07f)
-        private val qr = Qr(story.url.ifEmpty { stage.archive?.site.orEmpty() })
+        private val qr = Qr(story.url.ifEmpty { stage.site })
         private val note = TextBlock("Follow @hindu_saints", Type.display(48f), 660f, 2, lineSpacing = 0.96f)
         private val hint = TextBlock("Point your phone’s camera at the code to open this story on Instagram.", Type.body(28f, Palette.MUTED), 640f, 3, lineSpacing = 1.18f)
 

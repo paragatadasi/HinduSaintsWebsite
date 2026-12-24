@@ -1,5 +1,6 @@
 package org.hindusaints.kiosk.core
 
+import android.annotation.SuppressLint
 import android.content.res.AssetManager
 import android.graphics.Canvas
 import android.graphics.Paint
@@ -90,6 +91,7 @@ object Type {
 enum class Align { LEFT, CENTRE, RIGHT }
 
 /** Text broken into lines once and drawn many times. */
+@SuppressLint("WrongConstant") // The newer names for the same numbers only exist from Android 10.
 class TextBlock(
     text: CharSequence,
     private val paint: TextPaint,

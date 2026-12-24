@@ -25,7 +25,7 @@ class River(private val sky: Sky) {
     private val eyebrow by lazy { Type.caps(38f, Palette.GOLD, 0.16f) }
     private val invite by lazy { Type.display(58f, Palette.CREAM) }
     private val title by lazy { TextBlock("Step into the world of the saints", Type.display(116f), 960f, 2, Align.CENTRE, 0.86f) }
-    private var time = 0f
+    private var time = 0.0
 
     /** Lights in the painting: x, y, size, strength. */
     private val lamps = floatArrayOf(
@@ -47,7 +47,7 @@ class River(private val sky: Sky) {
         var at = 0
         while (at < lamps.size) {
             val index = at / 4
-            val flicker = if (index == 0) 0.9f + 0.1f * sin(time * 0.7f) else 0.72f + 0.16f * sin(time * (3.1f + index * 0.37f) + index) + 0.12f * sin(time * (7.3f + index) + index * 2f)
+            val flicker = if (index == 0) 0.9f + 0.1f * sin(time * 0.7).toFloat() else 0.72f + 0.16f * sin(time * (3.1 + index * 0.37) + index).toFloat() + 0.12f * sin(time * (7.3 + index) + index * 2).toFloat()
             val half = lamps[at + 2] / 2f * (0.94f + 0.06f * flicker)
             area.set(lamps[at] - half, top + lamps[at + 1] - half, lamps[at] + half, top + lamps[at + 1] + half)
             light.alpha = (255 * lamps[at + 3] * flicker).toInt()
@@ -67,12 +67,12 @@ class River(private val sky: Sky) {
         val x = 236f
         val y = top + 1318f
         for (index in 0 until 3) {
-            val part = (time * 0.36f + index / 3f) % 1f
+            val part = ((time * 0.36 + index / 3.0) % 1.0).toFloat()
             ring.strokeWidth = 5f * (1f - part) + 1f
             ring.color = Palette.BRIGHT.withAlpha(alpha * (1f - part) * 0.9f)
             canvas.drawCircle(x, y, 44f + part * 120f, ring)
         }
-        light.alpha = (255 * alpha * (0.75f + 0.25f * cos(time * 2f * PI.toFloat() * 0.36f))).toInt()
+        light.alpha = (255 * alpha * (0.75f + 0.25f * cos(time * 2 * PI * 0.36).toFloat())).toInt()
         area.set(x - 80f, y - 80f, x + 80f, y + 80f)
         canvas.drawBitmap(sky.stage.art.glow, null, area, light)
         canvas.drawTextCentred("Touch", x, y + 198f, invite.apply { color = Palette.CREAM.withAlpha(alpha) })

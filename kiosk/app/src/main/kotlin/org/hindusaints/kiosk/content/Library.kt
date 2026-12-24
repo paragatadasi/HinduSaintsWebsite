@@ -36,33 +36,39 @@ class Library(private val context: Context) {
     fun has(name: String) = open(name)?.use { true } ?: false
 
     fun archive(): Archive? {
-        // An import that turned out unreadable must not blank the screen: fall back to the pack.
-        for (source in listOf<() -> InputStream?>({ File(imported, CONTENT).takeIf { it.isFile }?.let(::FileInputStream) }, { pushed?.let { File(it, CONTENT) }?.takeIf { it.isFile }?.let(::FileInputStream) }, { runCatching { context.assets.open("pack/$CONTENT") }.getOrNull() })) {
-            val archive = runCatching { source()?.use { Archive.read(it.readBytes().decodeToString()) } }.getOrNull()
-            if (archive != null && archive.saints.isNotEmpty()) return archive
+        val import = File(imported, CONTENT)
+        val updated = context.packageManager.getPackageInfo(context.packageName, 0).lastUpdateTime
+        // What came onto the tablet last is shown: an import, or the pack inside a newer version of the app.
+        val pack = { readPack(CONTENT)?.let { Archive.read(it) } }
+        val latest = { readImport(CONTENT)?.let { Archive.read(it, readImport(UNUSABLE).orEmpty().lines().toSet()) } }
+        // Something unreadable must not blank the screen, so the next one gets its turn.
+        return (if (import.lastModified() >= updated) listOf(latest, pack) else listOf(pack, latest)).firstNotNullOfOrNull { read ->
+            runCatching(read).getOrNull()?.takeIf { it.saints.isNotEmpty() }
         }
-        return null
     }
 
-    /** Where the face sits inside each portrait: left, top, width and height as fractions. */
-    fun faces(): Map<String, FloatArray> {
-        val found = HashMap<String, FloatArray>()
-        for (folder in listOf(null, imported)) {
-            val text = runCatching { (if (folder == null) openPack(FACES) else File(folder, FACES).takeIf { it.isFile }?.let(::FileInputStream))?.use { it.readBytes().decodeToString() } }.getOrNull() ?: continue
-            runCatching {
-                Json.parse(text).asMap().forEach { (key, value) ->
-                    val box = value.asList().mapNotNull { it.asNumber() }
-                    if (box.size == 4) found[key] = box.toFloatArray()
-                }
-            }
-        }
-        return found
-    }
+    /**
+     * What is known about each portrait: where the face sits inside it (left, top, width and height
+     * as fractions), then the focal point it was cut with.
+     */
+    fun faces(): Map<String, FloatArray> = readFaces(readPack(FACES)) + readFaces(readImport(FACES))
 
-    private fun openPack(name: String): InputStream? = pushed?.let { File(it, name) }?.takeIf { it.isFile }?.let(::FileInputStream) ?: runCatching { context.assets.open("pack/$name") }.getOrNull()
+    fun importedFaces(): Map<String, FloatArray> = readFaces(readImport(FACES))
+
+    private fun readFaces(text: String?): Map<String, FloatArray> = runCatching {
+        Json.parse(text ?: "{}").asMap().mapValues { (_, value) -> value.asList().mapNotNull { it.asNumber() }.toFloatArray() }.filterValues { it.size >= 4 }
+    }.getOrDefault(emptyMap())
+
+    private fun readImport(name: String): String? = File(imported, name).takeIf { it.isFile }?.readText()
+
+    private fun readPack(name: String): String? = pushed?.let { File(it, name) }?.takeIf { it.isFile }?.readText()
+        ?: runCatching { context.assets.open("pack/$name").use { it.readBytes().decodeToString() } }.getOrNull()
 
     companion object {
         const val CONTENT = "content.json"
         const val FACES = "faces.json"
+
+        /** The pictures of an import that could not be fetched or read, one in each line. */
+        const val UNUSABLE = "unusable.txt"
     }
 }

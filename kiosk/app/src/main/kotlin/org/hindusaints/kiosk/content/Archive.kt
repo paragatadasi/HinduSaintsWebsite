@@ -22,6 +22,8 @@ class Saint(
     val about: String?,
     /** Public path of the portrait on the website. */
     val portrait: String?,
+    /** The middle of the portrait as the website's editors set it, in percent. */
+    val focus: FloatArray,
     val places: List<Named>
 ) {
     /** Traditions, relatives and stories are filled in once everything is read. */
@@ -104,9 +106,10 @@ class Archive(
         const val FORMAT = 1
         private const val KIN = 8
 
-        fun read(text: String): Archive {
+        /** Pictures in [without] could not be fetched. They are left out, so nobody turns to an empty page. */
+        fun read(text: String, without: Set<String> = emptySet()): Archive {
             val root = Json.parse(text).asMap()
-            require(root["format"].asNumber()?.toInt() == FORMAT) { "Unknown content format" }
+            if (root["format"].asNumber()?.toInt() != FORMAT) throw UnknownFormat()
 
             val saintRows = root["saints"].asList().map { it.asMap() }.filter { it["id"].asText() != null && it["name"].asText() != null }
             val saints = saintRows.mapIndexed { index, row ->
@@ -120,7 +123,8 @@ class Archive(
                     born = row["born"].asNumber()?.toInt(),
                     samadhi = row["samadhi"].asNumber()?.toInt(),
                     about = row["about"].asText(),
-                    portrait = row["portrait"].asMap()["src"].asText(),
+                    portrait = row["portrait"].asMap()["src"].asText()?.takeIf { it !in without },
+                    focus = row["portrait"].asMap()["focus"].asMap().let { floatArrayOf(it["x"].asNumber() ?: 50f, it["y"].asNumber() ?: 30f) },
                     places = row["places"].asList().mapNotNull { place ->
                         val fields = place.asMap()
                         Named(fields["id"].asText() ?: return@mapNotNull null, fields["name"].asText() ?: return@mapNotNull null)
@@ -143,9 +147,10 @@ class Archive(
                 }
 
             val stories = root["stories"].asList().map { it.asMap() }
-                .filter { it["id"].asText() != null && it["slides"].asList().isNotEmpty() }
-                .mapIndexed { index, row ->
-                    Story(index, row["id"].asText()!!, row["url"].asText().orEmpty(), row["postedAt"].asText(), row["caption"].asText(), row["slides"].asList().mapNotNull { it.asText() }, members(row["saints"]))
+                .map { row -> row to row["slides"].asList().mapNotNull { it.asText() }.filter { it !in without } }
+                .filter { (row, slides) -> row["id"].asText() != null && slides.isNotEmpty() }
+                .mapIndexed { index, (row, slides) ->
+                    Story(index, row["id"].asText()!!, row["url"].asText().orEmpty(), row["postedAt"].asText(), row["caption"].asText(), slides, members(row["saints"]))
                 }
             stories.forEach { story -> story.saints.forEach { if (it.story == null) it.story = story } }
 
@@ -196,6 +201,9 @@ class Archive(
         private fun distanceInTime(saint: Saint, other: Saint) = if (saint.year == null || other.year == null) 500 else abs(saint.year - other.year)
     }
 }
+
+/** Written by a website that is ahead of this app. */
+class UnknownFormat : IllegalArgumentException()
 
 /** The sizes pictures are stored in. Folder names match the content pack. */
 enum class Role(val folder: String) { HERO("hero"), FACE("face"), COVER("cover"), SLIDE("slide") }

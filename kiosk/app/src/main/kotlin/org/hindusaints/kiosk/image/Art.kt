@@ -7,6 +7,7 @@ import android.graphics.Canvas
 import android.graphics.Paint
 import android.graphics.RadialGradient
 import android.graphics.Shader
+import android.os.Build
 import org.hindusaints.kiosk.core.Json
 import org.hindusaints.kiosk.core.asMap
 import org.hindusaints.kiosk.core.asNumber
@@ -50,9 +51,12 @@ class Art(private val assets: AssetManager) {
         }
     }
 
-    private fun read(name: String): Bitmap? = runCatching {
+    /** The emblem for painting into other pictures, which hardware bitmaps do not allow. */
+    fun readEmblem(): Bitmap? = read("emblem.webp", hardware = false)
+
+    private fun read(name: String, hardware: Boolean = Images.HARDWARE): Bitmap? = runCatching {
         val options = BitmapFactory.Options()
-        if (Images.HARDWARE) options.inPreferredConfig = Bitmap.Config.HARDWARE
+        if (hardware && Build.VERSION.SDK_INT >= 28) options.inPreferredConfig = Bitmap.Config.HARDWARE
         assets.open("art/$name").use { BitmapFactory.decodeStream(it, null, options) }?.also { it.prepareToDraw() }
     }.getOrNull()
 }

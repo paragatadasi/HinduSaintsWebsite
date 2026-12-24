@@ -53,7 +53,7 @@ class SaintScene(stage: Stage, private val person: Stop.Person, from: Origin?) :
     private val quiet = Type.body(30f, Palette.MUTED)
     private val kinNames = saint.kin.map { TextBlock(it.saint.name, Type.label(26f), KIN_WIDE - 10f, 2, Align.CENTRE, 0.98f) }
     private val kinReasons = saint.kin.map { kin -> kin.reason?.let { TextBlock(it, Type.body(24f, Palette.BRIGHT), KIN_WIDE - 6f, 1, Align.CENTRE) } }
-    private val qr by lazy { Qr("${stage.archive?.site}/saints/${saint.id}") }
+    private val qr by lazy { Qr("${stage.site}/saints/${saint.id}") }
     private val qrText = TextBlock("Take ${saint.name} with you", Type.display(50f), 600f, 3, lineSpacing = 0.94f)
     private val qrHint = TextBlock("Point your phone’s camera at the code to open this page.", Type.body(30f, Palette.MUTED), 600f, 3, lineSpacing = 1.2f)
 
@@ -131,6 +131,7 @@ class SaintScene(stage: Stage, private val person: Stop.Person, from: Origin?) :
     private fun drawHero(canvas: Canvas, part: Float, up: Float) {
         val top = -up * 0.55f
         if (top < -HERO) return
+        if (saint.portrait == null) return drawEmblem(canvas, part, top)
         val from = origin
         val bitmap = stage.images.get(Look.HERO, saint.portrait, urgent = true)
         if (bitmap != null && heroShown.target == 0f) if (part > 0.02f && part < 0.9f || from == null) heroShown.to(1f, 260f) else heroShown.set(1f)
@@ -169,6 +170,23 @@ class SaintScene(stage: Stage, private val person: Stop.Person, from: Origin?) :
             stage.sky.medallion(canvas, saint.index, x1 + face[2] * image.width() / 2, y1 + face[3] * image.height() / 2, rim, silver)
         }
         hero.outline(canvas, left, shapeTop, right, bottom, corner, 5f, 0.9f * (1f - ramp(part, 0.3f, 0.95f)))
+    }
+
+    /** No portrait yet: the emblem in its halo instead of an empty sky. */
+    private fun drawEmblem(canvas: Canvas, part: Float, top: Float) {
+        val from = origin
+        val x = mix(from?.let { (it.left + it.right) / 2 } ?: 540f, 540f, part)
+        val y = mix(from?.let { (it.top + it.bottom) / 2 } ?: 560f, 560f + top, part)
+        val size = mix(from?.let { (it.right - it.left) / 2 } ?: 200f, 236f, part)
+        medal.alpha = (255 * part).toInt()
+        stage.art.halo?.let {
+            area.set(x - size * 1.9f, y - size * 1.9f, x + size * 1.9f, y + size * 1.9f)
+            canvas.drawBitmap(it, null, area, medal)
+        }
+        stage.art.emblem?.let {
+            area.set(x - size, y - size, x + size, y + size)
+            canvas.drawBitmap(it, null, area, medal)
+        }
     }
 
     private fun drawStory(canvas: Canvas, up: Float, shown: Float) {

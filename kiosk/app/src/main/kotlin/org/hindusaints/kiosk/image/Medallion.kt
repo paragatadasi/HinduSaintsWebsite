@@ -18,6 +18,7 @@ import org.hindusaints.kiosk.content.Archive
 import org.hindusaints.kiosk.content.Library
 import org.hindusaints.kiosk.content.Role
 import org.hindusaints.kiosk.content.fileOf
+import org.hindusaints.kiosk.core.Palette
 import org.hindusaints.kiosk.core.Screen
 import kotlin.math.ceil
 
@@ -45,7 +46,21 @@ object Medallion {
         }
         if (silver) paint.colorFilter = SILVER
         canvas.drawCircle(x, y, inner, paint)
+        frame(canvas, x, y, radius)
+    }
 
+    /** A saint without a portrait yet: the emblem takes the place of the face. */
+    fun drawEmblem(canvas: Canvas, emblem: Bitmap?, x: Float, y: Float, radius: Float) {
+        val paint = Paint(Paint.ANTI_ALIAS_FLAG or Paint.FILTER_BITMAP_FLAG)
+        paint.color = Palette.RAISED
+        canvas.drawCircle(x, y, radius * INNER, paint)
+        val half = radius * 0.72f
+        if (emblem != null) canvas.drawBitmap(emblem, null, RectF(x - half, y - half, x + half, y + half), paint)
+        frame(canvas, x, y, radius)
+    }
+
+    private fun frame(canvas: Canvas, x: Float, y: Float, radius: Float) {
+        val inner = radius * INNER
         // A little shade at the rim sets the portrait into its ring.
         val shade = Paint(Paint.ANTI_ALIAS_FLAG)
         shade.shader = RadialGradient(x, y, inner, intArrayOf(0x00050914, 0x00050914, 0x8C050914.toInt()), floatArrayOf(0f, 0.72f, 1f), Shader.TileMode.CLAMP)
@@ -149,7 +164,7 @@ class Atlas private constructor(val bitmap: Bitmap, private val cell: Int, priva
         private const val PADDING = 2
         private const val WIDEST = 2048
 
-        fun build(archive: Archive, library: Library): Atlas {
+        fun build(archive: Archive, library: Library, art: Art): Atlas {
             val cell = if (Screen.scale > 1.5f) 148 else 100
             val columns = WIDEST / cell
             val count = archive.saints.size
@@ -158,12 +173,17 @@ class Atlas private constructor(val bitmap: Bitmap, private val cell: Int, priva
             val canvas = Canvas(bitmap)
             val options = BitmapFactory.Options().apply { inSampleSize = if (cell > 120) 1 else 2 }
             val radius = cell / 2f - PADDING
+            val emblem by lazy { art.readEmblem() }
             fun centreX(index: Int) = index % columns * cell + cell / 2f
             fun centreY(index: Int) = index / columns * cell + cell / 2f
             for (saint in archive.saints) {
-                val face = saint.portrait?.let { src -> runCatching { library.open(fileOf(Role.FACE, src))?.use { BitmapFactory.decodeStream(it, null, options) } }.getOrNull() } ?: continue
-                Medallion.draw(canvas, face, centreX(saint.index), centreY(saint.index), radius, silver = true)
-                face.recycle()
+                val face = saint.portrait?.let { src -> runCatching { library.open(fileOf(Role.FACE, src))?.use { BitmapFactory.decodeStream(it, null, options) } }.getOrNull() }
+                if (face == null) {
+                    Medallion.drawEmblem(canvas, emblem, centreX(saint.index), centreY(saint.index), radius)
+                } else {
+                    Medallion.draw(canvas, face, centreX(saint.index), centreY(saint.index), radius, silver = true)
+                    face.recycle()
+                }
             }
             val light = Paint(Paint.ANTI_ALIAS_FLAG)
             light.shader = RadialGradient(centreX(count), centreY(count), radius, intArrayOf(0xFFFFF6DE.toInt(), 0xE0FFDD94.toInt(), 0x59F1B545, 0x00F1B545), floatArrayOf(0f, 0.16f, 0.42f, 1f), Shader.TileMode.CLAMP)

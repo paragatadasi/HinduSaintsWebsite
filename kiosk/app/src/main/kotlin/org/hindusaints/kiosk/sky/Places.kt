@@ -116,7 +116,7 @@ class Places(sky: Sky) : Arrangement(sky) {
             canvas.drawBitmap(it, null, area, picture)
         }
         val pin = chosen ?: return
-        val pulse = 0.5f + 0.5f * sin(sky.breath * 3.2f)
+        val pulse = 0.5f + 0.5f * sin(sky.breath * 3.2).toFloat()
         light.alpha = (255 * alpha * (0.62f + 0.2f * pulse)).toInt()
         area.set(pin.x - 120f, pin.y - 120f, pin.x + 120f, pin.y + 120f)
         canvas.drawBitmap(sky.stage.art.glow, null, area, light)

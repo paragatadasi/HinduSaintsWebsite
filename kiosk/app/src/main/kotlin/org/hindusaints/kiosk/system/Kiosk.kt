@@ -1,0 +1,70 @@
+package org.hindusaints.kiosk.system
+
+import android.app.Activity
+import android.app.ActivityManager
+import android.app.admin.DevicePolicyManager
+import android.app.admin.SystemUpdatePolicy
+import android.content.ComponentName
+import android.content.Context
+import android.content.Intent
+import android.content.IntentFilter
+import android.os.BatteryManager
+import android.os.Build
+import android.os.UserManager
+import android.provider.Settings.Global
+import android.view.View
+import android.view.Window
+import org.hindusaints.kiosk.MainActivity
+
+/**
+ * Keeps the tablet on this app. That needs the app to be the tablet's owner, which is set once
+ * over USB when it is installed (see the README). Without it the app still runs full screen.
+ */
+object Kiosk {
+    fun isOwner(context: Context) = manager(context).isDeviceOwnerApp(context.packageName)
+
+
+    fun lock(activity: Activity) {
+        if (!isOwner(activity)) return
+        val manager = manager(activity)
+        val admin = ComponentName(activity, AdminReceiver::class.java)
+        runCatching {
+            manager.setLockTaskPackages(admin, arrayOf(activity.packageName))
+            manager.addPersistentPreferredActivity(admin, IntentFilter(Intent.ACTION_MAIN).apply {
+                addCategory(Intent.CATEGORY_HOME)
+                addCategory(Intent.CATEGORY_DEFAULT)
+            }, ComponentName(activity, MainActivity::class.java))
+            manager.setKeyguardDisabled(admin, true)
+            manager.setStatusBarDisabled(admin, true)
+            manager.setGlobalSetting(admin, Global.STAY_ON_WHILE_PLUGGED_IN, (BatteryManager.BATTERY_PLUGGED_AC or BatteryManager.BATTERY_PLUGGED_USB or BatteryManager.BATTERY_PLUGGED_WIRELESS).toString())
+            // Android updates itself between two and four in the night instead of in front of visitors.
+            manager.setSystemUpdatePolicy(admin, SystemUpdatePolicy.createWindowedInstallPolicy(120, 240))
+            manager.addUserRestriction(admin, UserManager.DISALLOW_SAFE_BOOT)
+            // A crash then restarts the app instead of leaving a message on the screen.
+            if (Build.VERSION.SDK_INT >= 28) manager.addUserRestriction(admin, UserManager.DISALLOW_SYSTEM_ERROR_DIALOGS)
+        }
+        val state = (activity.getSystemService(Context.ACTIVITY_SERVICE) as ActivityManager).lockTaskModeState
+        if (state == ActivityManager.LOCK_TASK_MODE_NONE) runCatching { activity.startLockTask() }
+    }
+
+    /** Lets staff leave for Android's settings. Opening the app again locks it. */
+    fun release(activity: Activity) {
+        if (!isOwner(activity)) return
+        runCatching {
+            activity.stopLockTask()
+            manager(activity).setStatusBarDisabled(ComponentName(activity, AdminReceiver::class.java), false)
+        }
+    }
+
+    private fun manager(context: Context) = context.getSystemService(Context.DEVICE_POLICY_SERVICE) as DevicePolicyManager
+}
+
+@Suppress("DEPRECATION")
+fun Window.fillScreen() {
+    decorView.systemUiVisibility = View.SYSTEM_UI_FLAG_LAYOUT_STABLE or
+        View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION or
+        View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN or
+        View.SYSTEM_UI_FLAG_HIDE_NAVIGATION or
+        View.SYSTEM_UI_FLAG_FULLSCREEN or
+        View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY
+}

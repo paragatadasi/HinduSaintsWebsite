@@ -11,13 +11,16 @@ import android.os.SystemClock
 import android.view.MotionEvent
 import android.view.View as AndroidView
 import org.hindusaints.kiosk.content.Archive
+import org.hindusaints.kiosk.core.Align
 import org.hindusaints.kiosk.core.Anim
 import org.hindusaints.kiosk.core.Ease
 import org.hindusaints.kiosk.core.Frame
 import org.hindusaints.kiosk.core.Grip
 import org.hindusaints.kiosk.core.Palette
 import org.hindusaints.kiosk.core.Screen
+import org.hindusaints.kiosk.core.TextBlock
 import org.hindusaints.kiosk.core.Touches
+import org.hindusaints.kiosk.core.Type
 import org.hindusaints.kiosk.image.Art
 import org.hindusaints.kiosk.image.Atlas
 import org.hindusaints.kiosk.image.Images
@@ -53,10 +56,36 @@ class Stage(context: Context, val images: Images, val art: Art) : AndroidView(co
 
     private var touchedAt = SystemClock.elapsedRealtime()
 
-    /** Called when the screen has come to rest, the moment to swap in new content. */
-    var onRest: () -> Unit = {}
+    /** Somebody has begun, or the screen has come to rest. Rest is the moment to swap in new content. */
+    var onVisitor: (Boolean) -> Unit = {}
+
+    /** Staff have held the lower left corner. */
+    var onStaff: () -> Unit = {}
+
+    /** At night the resting screen is black. A touch lights it again. */
+    var night = false
+        set(value) {
+            if (field == value) return
+            field = value
+            if (resting && archive != null) shade()
+        }
+
+    /** The website a phone is sent to. */
+    var site = ""
+        private set
+
+    /** Said in the middle of the screen while there is nothing to show. */
+    var notice: String? = null
+        set(value) {
+            if (field == value) return
+            field = value
+            said = value?.let { TextBlock(it, Type.body(40f, Palette.MUTED), 760f, 6, Align.CENTRE, 1.2f) }
+            invalidate()
+        }
+    private var said: TextBlock? = null
 
     private val curtain = Anim(1f)
+    private var swap: (() -> Unit)? = null
     private val paint = Paint()
 
     init {
@@ -69,14 +98,26 @@ class Stage(context: Context, val images: Images, val art: Art) : AndroidView(co
     var faces: Map<String, FloatArray> = emptyMap()
         private set
 
-    fun show(archive: Archive, atlas: Atlas, names: Names, faces: Map<String, FloatArray>) {
-        this.archive = archive
-        this.faces = faces
-        images.clear()
-        sky.show(archive, atlas, names)
-        dock.show(archive)
-        curtain.to(0f, 900f)
+    /** Shows an archive. When another one was there before, the change hides behind a short fade. */
+    fun show(archive: Archive, atlas: Atlas, names: Names, faces: Map<String, FloatArray>, site: String) {
+        val put = {
+            this.archive = archive
+            this.faces = faces
+            this.site = site
+            notice = null
+            images.clear()
+            scenes.clear()
+            sky.show(archive, atlas, names)
+            dock.show(archive)
+            shade()
+        }
+        if (this.archive == null) put() else {
+            swap = put
+            curtain.to(1f, 700f)
+        }
     }
+
+    private fun shade() = if (night && resting) curtain.to(1f, 4000f) else curtain.to(0f, 900f)
 
     // ---- Going places ----
 
@@ -137,10 +178,12 @@ class Stage(context: Context, val images: Images, val art: Art) : AndroidView(co
 
     // ---- Coming and going of visitors ----
 
-    private fun begin() {
+    fun begin() {
         resting = false
+        if (night) shade()
         sky.tilt.to(1f, 1500f, ease = Ease.inOut)
         sky.arrange(View.ORBIT)
+        onVisitor(true)
     }
 
     fun rest() {
@@ -154,7 +197,8 @@ class Stage(context: Context, val images: Images, val art: Art) : AndroidView(co
         sky.tilt.to(0f, 2200f, ease = Ease.inOut)
         sky.arrange(View.PROCESSION)
         images.trim()
-        onRest()
+        if (night) shade()
+        onVisitor(false)
     }
 
     /** Called about once a second. */
@@ -172,13 +216,20 @@ class Stage(context: Context, val images: Images, val art: Art) : AndroidView(co
     @SuppressLint("ClickableViewAccessibility")
     override fun onTouchEvent(event: MotionEvent): Boolean {
         touchedAt = SystemClock.elapsedRealtime()
+        if (event.actionMasked != MotionEvent.ACTION_MOVE) removeCallbacks(staff)
         touches.handle(event)
         return true
     }
 
+    private val staff = Runnable { onStaff() }
+
     private fun pick(x: Float, y: Float): Grip? {
         ripples.add(x, y)
-        if (archive == null) return null
+        if (x < CORNER && y > Screen.height - CORNER) {
+            postDelayed(staff, HOLD)
+            return null
+        }
+        if (archive == null || swap != null) return null
         if (pause.hide()) return null
         if (resting) {
             begin()
@@ -198,6 +249,17 @@ class Stage(context: Context, val images: Images, val art: Art) : AndroidView(co
 
     override fun onDraw(canvas: Canvas) {
         Frame.begin(drawingTime)
+        if (!curtain.running) swap?.let {
+            swap = null
+            it()
+        }
+        if (night && resting && curtain.target == 1f && !curtain.running && swap == null) {
+            // Black, and nothing to do until morning or the next touch.
+            canvas.drawColor(BLACK)
+            ripples.draw(canvas)
+            if (Frame.end() == Frame.Next.SOON) postInvalidateOnAnimation() else Frame.rest()
+            return
+        }
         canvas.save()
         canvas.scale(Screen.scale, Screen.scale)
 
@@ -222,6 +284,7 @@ class Stage(context: Context, val images: Images, val art: Art) : AndroidView(co
             paint.alpha = (255 * dark).toInt()
             canvas.drawRect(0f, 0f, Screen.WIDTH, Screen.height, paint)
         }
+        if (archive == null) drawNotice(canvas)
         canvas.restore()
         when (Frame.end()) {
             Frame.Next.SOON -> postInvalidateOnAnimation()
@@ -230,11 +293,26 @@ class Stage(context: Context, val images: Images, val art: Art) : AndroidView(co
         }
     }
 
+    private fun drawNotice(canvas: Canvas) {
+        val words = said ?: return
+        art.emblem?.let {
+            paint.alpha = 255
+            paint.isFilterBitmap = true
+            canvas.drawBitmap(it, null, RectF(540f - 90f, Screen.height * 0.4f - 90f, 540f + 90f, Screen.height * 0.4f + 90f), paint)
+        }
+        words.draw(canvas, 160f, Screen.height * 0.4f + 150f)
+    }
+
     private val redraw = Runnable { invalidate() }
 
     private companion object {
         /** Just more than one frame at 60 a second, so the one after next is taken. */
         const val HALF_PACE = 17L
+
+        /** The corner for staff, below the dock where visitors have no reason to rest a finger. */
+        const val CORNER = 110f
+        const val HOLD = 3000L
+        const val BLACK = 0xFF000000.toInt()
     }
 }
 

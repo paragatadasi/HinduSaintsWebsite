@@ -132,10 +132,12 @@ class Dock(private val stage: Stage) {
 
     private fun round(canvas: Canvas, stop: Stop.Person, x: Float, y: Float, grow: Float, shown: Float, lit: Float) {
         val radius = 49f * grow
-        val bitmap = stage.images.get(Look.COLOUR, stop.saint.portrait) ?: return
-        picture.alpha = (255 * shown * grow).toInt()
+        val bitmap = stage.images.get(Look.COLOUR, stop.saint.portrait)
         area.set(x - radius, y - radius, x + radius, y + radius)
-        canvas.drawBitmap(bitmap, null, area, picture)
+        if (bitmap != null) {
+            picture.alpha = (255 * shown * grow).toInt()
+            canvas.drawBitmap(bitmap, null, area, picture)
+        } else if (stop.saint.portrait == null) stage.sky.medallion(canvas, stop.saint.index, x, y, radius, shown * grow)
         if (lit > 0.01f) {
             edge.strokeWidth = 4f
             edge.color = Palette.BRIGHT.withAlpha(shown * lit)
