@@ -8,6 +8,7 @@ import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
 import android.util.DisplayMetrics
+import android.util.Log
 import android.view.WindowManager
 import java.util.Calendar
 import kotlin.math.max
@@ -82,8 +83,12 @@ class MainActivity : Activity() {
                 stage.archive != null && !stage.resting -> fresh = true
                 else -> {
                     app.shown = loaded.archive
+                    val first = stage.archive == null
                     stage.show(loaded.archive, loaded.atlas, loaded.covers, loaded.site)
                     app.sync.tidy(loaded.archive)
+                    // kiosk/dev.mjs waits for this line.
+                    if (BuildConfig.DEBUG) Log.i("Kiosk", "showing ${loaded.archive.saints.size} saints")
+                    if (BuildConfig.DEBUG && first) visit(intent)
                 }
             }
         }
@@ -162,6 +167,10 @@ class MainActivity : Activity() {
             app.settings.server = it
             app.sync.now()
         }
+        visit(intent)
+    }
+
+    private fun visit(intent: Intent) {
         val archive = stage.archive ?: return
         if (stage.resting && (intent.hasExtra("saint") || intent.hasExtra("story"))) stage.begin()
         intent.getStringExtra("saint")?.let(archive::saint)?.let { stage.open(Stop.Person(it)) }

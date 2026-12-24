@@ -9,16 +9,31 @@ asks the website for changes every ten minutes and fetches only what is new.
 
 ## Try it
 
-On a computer with the Android SDK, make a virtual tablet of 1080 × 1920 pixels
-at 160 dpi, start it, and run:
+Install Node and [Android Studio](https://developer.android.com/studio), and open
+Android Studio once so that it finishes its setup. Then, in this repository on the
+branch `codex/entrance-kiosk-android`:
 
 ```sh
-adb install path/to/hindu-saints-kiosk.apk
-adb shell am start -n org.hindusaints.kiosk/.MainActivity
+npm run kiosk
 ```
 
-It also installs on any phone with Android 7 or newer. There it is an app like
-any other, but everything looks small: it is drawn for a 55-inch screen.
+This builds the app from source and opens it on a virtual tablet as tall as the
+one in the museum. The mouse is your finger. The first time it also collects the
+saints and pictures from the public website, about 415 MB, which takes several
+minutes.
+
+Leave it running: a saved file is on the screen moments later, and so is
+everything others push. [AGENTS.md](AGENTS.md) says how to work on it together.
+
+| Command | What it does |
+| --- | --- |
+| `npm run kiosk -- --fresh` | Reads the website again first. |
+| `npm run kiosk -- --once` | Builds and starts, and does not follow. |
+| `npm run kiosk -- open saint <slug>` | Goes straight to a saint. `open story <shortcode>` goes to a post. |
+| `npm run kiosk -- shot` | Saves a picture of the screen. |
+| `npm run kiosk -- --device <serial>` | Uses a connected phone or tablet instead. |
+
+On a phone everything looks small: the app is drawn for a 55-inch screen.
 
 ## Put it on the tablet
 
@@ -29,7 +44,8 @@ lock the tablet to this app.
 1. Turn on USB debugging: Settings, About tablet, tap "Build number" seven
    times, then Developer options, USB debugging.
 2. Connect it to a computer over USB, or run `adb connect <address>`.
-3. Run `kiosk/install.sh path/to/hindu-saints-kiosk.apk`.
+3. Build the app with the whole archive ([Build it](#build-it)) and run
+   `kiosk/install.sh kiosk/app/build/outputs/apk/release/app-release.apk`.
 4. On the screen, hold the lower left corner for three seconds and choose a PIN.
    Do this right away: until then, anybody who finds the corner can choose it.
 5. Press "Measure speed" and note the result.
@@ -85,6 +101,8 @@ The website must be deployed with the endpoint before the import can work. Until
 then the screen shows the archive that came with the app.
 
 ## Build it
+
+This is the version for the museum. To try or change the app, `npm run kiosk` is enough.
 
 Needs JDK 21 and the Android SDK (`ANDROID_HOME`), and Node for the pack.
 
