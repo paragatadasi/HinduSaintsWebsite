@@ -43,6 +43,7 @@ export const getKioskContent = unstable_cache(async () => {
         postedAt: post.postedAt?.toISOString() ?? null,
         caption: post.captionText,
         slides: getPublicInstagramMediaAssetUrls(post.mediaAssets),
+        video: post.videoUrl,
         saintSlugs: post.saints.map(({ saint }) => saint.slug)
       })),
       // The home page also shows recent posts about a theme instead of a saint.
@@ -108,7 +109,11 @@ function getPostRows() {
     where: {
       status: { in: [...REVIEWED_MATCHES] },
       mediaAssets: { some: {} },
-      saints: { some: { matchStatus: { in: [...REVIEWED_MATCHES] }, saint: { status: "published" } } }
+      OR: [
+        { saints: { some: { matchStatus: { in: [...REVIEWED_MATCHES] }, saint: { status: "published" } } } },
+        // A reel need not be about one saint. An editor has to have published it.
+        { type: "reel", status: "published", videoUrl: { not: null } }
+      ]
     },
     orderBy: [{ postedAt: { sort: "desc", nulls: "last" } }, { id: "asc" }],
     select: {
@@ -116,6 +121,7 @@ function getPostRows() {
       instagramShortcode: true,
       captionText: true,
       postedAt: true,
+      videoUrl: true,
       mediaAssets: {
         orderBy: { sortOrder: "asc" },
         select: { cachedUrl: true, sourceUrl: true, variants: true }

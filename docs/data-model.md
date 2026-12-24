@@ -31,6 +31,7 @@ Important rules:
   deliberately minimal public contract containing their name, neutral fallback
   copy, and associated published saints. Archived traditions remain private.
 - `InstagramItem` stores real imported Instagram post/reel/carousel records.
+- `InstagramItem.videoUrl` is the site's own copy of a reel's video. `videoWithheld` means Instagram does not hand that video out.
 - Instagram items can map to multiple saints through `InstagramItemSaint`.
 - Public saint pages expose Instagram URLs for matched/published `InstagramItemSaint` links when the attached `InstagramItem` is matched/published and the saint itself is published.
 - Guru/disciple data belongs in `SaintRelationship`, not in one-off text fields.

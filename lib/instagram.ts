@@ -44,9 +44,25 @@ export function getInstagramSlideImageUrls(rawPayloadJson: unknown, fallbackUrl?
   return getInstagramImageUrls(rawPayloadJson, fallbackUrl);
 }
 
+/** The still of a post: for a video its thumbnail, never the video file that Instagram lists before it. */
+export function getInstagramStillUrl(rawPayloadJson: unknown) {
+  const raw = getRawPayload(rawPayloadJson);
+  return raw && pickText(raw, isVideo(raw) ? STILL_KEYS : [...STILL_KEYS, ...MEDIA_KEYS]);
+}
+
+/** The video of a reel. Instagram leaves it out when the music in it is licensed. */
+export function getInstagramVideoUrl(rawPayloadJson: unknown) {
+  const raw = getRawPayload(rawPayloadJson);
+  if (!raw) return undefined;
+  return pickText(raw, isVideo(raw) ? [...VIDEO_KEYS, ...MEDIA_KEYS] : VIDEO_KEYS);
+}
+
 type RawPayload = Record<string, unknown>;
 
-const IMAGE_KEYS = ["thumbnailUrl", "thumbnail_url", "imageUrl", "image_url", "mediaUrl", "media_url", "url"];
+/** Instagram uses these for the picture of a picture and for the film of a video. */
+const MEDIA_KEYS = ["mediaUrl", "media_url"];
+const VIDEO_KEYS = ["videoUrl", "video_url"];
+const STILL_KEYS = ["thumbnailUrl", "thumbnail_url", "thumbnail", "imageUrl", "image_url"];
 
 function getRawPayload(value: unknown): RawPayload | undefined {
   return value && typeof value === "object" && !Array.isArray(value) ? value as RawPayload : undefined;
@@ -54,7 +70,19 @@ function getRawPayload(value: unknown): RawPayload | undefined {
 
 function pickImageUrl(raw: RawPayload | undefined) {
   if (!raw) return undefined;
-  const normalizedKeys = new Set(IMAGE_KEYS.map((key) => key.toLowerCase()));
-  const match = Object.entries(raw).find(([key, value]) => normalizedKeys.has(key.trim().toLowerCase()) && value != null);
-  return typeof match?.[1] === "string" ? match[1].trim() || undefined : undefined;
+  return pickText(raw, isVideo(raw) ? STILL_KEYS : [...STILL_KEYS, ...MEDIA_KEYS, "url"]);
+}
+
+function isVideo(raw: RawPayload) {
+  return /video|reel/i.test(pickText(raw, ["media_type", "mediaType", "type"]) ?? "");
+}
+
+/** The first of these fields that is filled in, whatever order the payload lists them in. */
+function pickText(raw: RawPayload, keys: string[]) {
+  const values = new Map(Object.entries(raw).map(([key, value]) => [key.trim().toLowerCase(), value]));
+  for (const key of keys) {
+    const value = values.get(key.toLowerCase());
+    if (typeof value === "string" && value.trim()) return value.trim();
+  }
+  return undefined;
 }

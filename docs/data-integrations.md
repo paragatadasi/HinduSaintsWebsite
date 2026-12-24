@@ -225,6 +225,17 @@ records when API media URLs are available. If a post is missing cached media or
 first-page extraction, use `Re-fetch incomplete` on `/admin/instagram` to retry
 the API pull, media caching, and extraction for those existing records.
 
+The video of a reel is stored as well, because Instagram's address for it expires
+within days. `InstagramItem.videoUrl` points to the site's own MP4 and
+`InstagramMediaAsset` holds its still. Instagram leaves the video out when the
+music in it is licensed; such a reel is marked `videoWithheld` and is not asked
+for again. Reels imported before videos were kept are repaired by
+`Re-fetch incomplete`. A video may be up to 150 MB, or `MEDIA_VIDEO_MAX_BYTES`.
+
+The entrance screen plays a reel once an editor has approved it: matched to a
+published saint, or, when it is about no single saint, with the status
+`published`. A video inside a carousel is shown as its still.
+
 Use `--limit N` or `INSTAGRAM_IMPORT_LIMIT` for a smaller refresh:
 
 ```sh

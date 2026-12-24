@@ -34,6 +34,7 @@ export type KioskRows = {
     postedAt: string | null;
     caption: string | null;
     slides: string[];
+    video?: string | null;
     saintSlugs: string[];
   }>;
 };
@@ -192,7 +193,7 @@ function toStories(rows: KioskRows["stories"], published: Set<string>): KioskSto
   for (const row of rows) {
     const id = row.shortcode?.trim() || row.url.match(/instagram\.com\/(?:p|reel)\/([\w-]+)/i)?.[1];
     // The tablet keeps its own copies, so only images this site stores can be shown.
-    const slides = row.slides.filter(isStoredImage);
+    const slides = row.slides.filter(isStoredMedia);
     if (!id || slides.length === 0 || stories.has(id)) continue;
 
     stories.set(id, {
@@ -201,6 +202,7 @@ function toStories(rows: KioskRows["stories"], published: Set<string>): KioskSto
       ...present("postedAt", row.postedAt ?? undefined),
       ...present("caption", clean(row.caption)),
       slides,
+      ...present("video", row.video && isStoredMedia(row.video) ? row.video : undefined),
       saints: [...new Set(row.saintSlugs)].filter((slug) => published.has(slug))
     });
   }
@@ -211,12 +213,12 @@ function toStories(rows: KioskRows["stories"], published: Set<string>): KioskSto
 }
 
 function toImage(image: ImageRow | undefined): KioskImage | undefined {
-  if (!image || !isStoredImage(image.url)) return undefined;
+  if (!image || !isStoredMedia(image.url)) return undefined;
   return { src: image.url, focus: { x: image.focalX, y: image.focalY } };
 }
 
 /** Uploads live under /media/, or on the public media host when object storage is used. Placeholders and Instagram's expiring links do not count. */
-function isStoredImage(url: string) {
+function isStoredMedia(url: string) {
   if (url.startsWith("/media/")) return !url.includes("..");
   return /^https:\/\//i.test(url) && !/(^|\.)(cdninstagram\.com|fbcdn\.net)$/i.test(hostOf(url));
 }

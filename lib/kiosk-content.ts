@@ -58,6 +58,8 @@ export type KioskStory = {
   caption?: string;
   /** Slide images in reading order. */
   slides: string[];
+  /** The film of a reel, an MP4 this site stores. Its only slide is then the still. */
+  video?: string;
   /** Published saints the post is about, main one first. Empty for theme posts. */
   saints: string[];
 };

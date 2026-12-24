@@ -155,3 +155,16 @@ test("the version changes with the content and with nothing else", () => {
   assert.equal(project({ saints: [...rows].reverse() }).version, version);
   assert.notEqual(project({ saints: [saint("a", { shortDescription: "New" }), saint("b")] }).version, version);
 });
+
+test("a reel carries its film only while this site stores it", () => {
+  const story = { shortcode: null, postedAt: null, caption: null, slides: ["/media/still.jpg"], saintSlugs: [] };
+  const { stories } = project({
+    stories: [
+      { ...story, url: "https://www.instagram.com/reel/kept/", video: "/media/instagram-video/kept.mp4" },
+      { ...story, url: "https://www.instagram.com/reel/expiring/", video: "https://scontent.cdninstagram.com/film.mp4" },
+      { ...story, url: "https://www.instagram.com/p/picture/", video: null }
+    ]
+  });
+  assert.equal(stories.find(({ id }) => id === "kept")?.video, "/media/instagram-video/kept.mp4");
+  assert.ok(stories.filter(({ id }) => id !== "kept").every((entry) => !("video" in entry)));
+});
