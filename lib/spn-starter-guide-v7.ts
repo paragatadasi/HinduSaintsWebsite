@@ -18,7 +18,7 @@ const vitrines = previous.vitrines.map(v => {
   return sourceIds.length === g.sourceIds.length ? g : {...g, id: `v7:${g.id}`, sourceIds};
  };
  const families = v.families.map(g => trim(g)).filter(g => g.sourceIds.length).map(g => ({...g,
-  edges: "edges" in g ? g.edges.filter(e => g.sourceIds.includes(e.fromSourceId) && g.sourceIds.includes(e.toSourceId)) : []}));
+  edges: "edges" in g && g.edges ? g.edges.filter(e => g.sourceIds.includes(e.fromSourceId) && g.sourceIds.includes(e.toSourceId)) : []}));
  const cityGroups = v.cityGroups.map(g => trim(g)).filter(g => g.sourceIds.length);
  const approved = packet.cases.find(c => c.code === v.code);
  if (v.code === "28") {

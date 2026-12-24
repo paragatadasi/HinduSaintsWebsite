@@ -1,0 +1,59 @@
+package org.hindusaints.kiosk.stage
+
+import android.graphics.Canvas
+import android.graphics.Paint
+import android.graphics.Path
+import org.hindusaints.kiosk.core.withAlpha
+
+/** Line icons on a 48-unit square, in the weight of the website's own. */
+enum class Icon(build: Path.() -> Unit) {
+    TIME({
+        addCircle(24f, 24f, 17f, Path.Direction.CW)
+        moveTo(24f, 13f); lineTo(24f, 24f); lineTo(31.5f, 28.5f)
+    }),
+    PLACE({
+        moveTo(24f, 42f); cubicTo(17f, 34f, 10f, 27f, 10f, 19.5f)
+        cubicTo(10f, 11.5f, 16.3f, 6f, 24f, 6f); cubicTo(31.7f, 6f, 38f, 11.5f, 38f, 19.5f)
+        cubicTo(38f, 27f, 31f, 34f, 24f, 42f); close()
+        addCircle(24f, 19.5f, 5.2f, Path.Direction.CW)
+    }),
+    /** A lotus, after the emblem. */
+    TRADITION({
+        moveTo(24f, 9f); cubicTo(30.5f, 15f, 32f, 24f, 24f, 35f); cubicTo(16f, 24f, 17.5f, 15f, 24f, 9f); close()
+        moveTo(24f, 35f); cubicTo(14f, 34f, 8f, 27f, 8.5f, 17.5f); cubicTo(12.5f, 18f, 15.5f, 19.5f, 17.8f, 22f)
+        moveTo(24f, 35f); cubicTo(34f, 34f, 40f, 27f, 39.5f, 17.5f); cubicTo(35.5f, 18f, 32.5f, 19.5f, 30.2f, 22f)
+        moveTo(13f, 40f); lineTo(35f, 40f)
+    }),
+    STORY({
+        addRoundRect(9f, 8f, 31f, 37f, 4f, 4f, Path.Direction.CW)
+        moveTo(35.5f, 12.5f); cubicTo(38f, 12.8f, 39.5f, 14.4f, 39.5f, 17f); lineTo(39.5f, 37f)
+        cubicTo(39.5f, 40f, 38f, 41.5f, 35f, 41.5f); lineTo(16f, 41.5f)
+    }),
+    FIND({
+        addCircle(21f, 21f, 13f, Path.Direction.CW)
+        moveTo(30.6f, 30.6f); lineTo(41f, 41f)
+    }),
+    BACK({ moveTo(28.5f, 11f); lineTo(15.5f, 24f); lineTo(28.5f, 37f) }),
+    NEXT({ moveTo(19.5f, 11f); lineTo(32.5f, 24f); lineTo(19.5f, 37f) }),
+    CLOSE({ moveTo(13f, 13f); lineTo(35f, 35f); moveTo(35f, 13f); lineTo(13f, 35f) });
+
+    private val path = Path().apply(build)
+
+    fun draw(canvas: Canvas, x: Float, y: Float, size: Float, color: Int, alpha: Float = 1f, weight: Float = 2.6f) {
+        paint.color = color.withAlpha(alpha)
+        paint.strokeWidth = weight
+        canvas.save()
+        canvas.translate(x - size / 2, y - size / 2)
+        canvas.scale(size / 48f, size / 48f)
+        canvas.drawPath(path, paint)
+        canvas.restore()
+    }
+
+    private companion object {
+        val paint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+            style = Paint.Style.STROKE
+            strokeCap = Paint.Cap.ROUND
+            strokeJoin = Paint.Join.ROUND
+        }
+    }
+}

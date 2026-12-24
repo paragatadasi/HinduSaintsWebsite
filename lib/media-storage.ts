@@ -1,6 +1,11 @@
 import { randomUUID } from "node:crypto";
-import { mkdir, readFile, unlink, writeFile } from "node:fs/promises";
+import { createReadStream, createWriteStream } from "node:fs";
+import { mkdir, readFile, rename, rm, stat, unlink, writeFile } from "node:fs/promises";
+import os from "node:os";
 import path from "node:path";
+import { Readable, Transform } from "node:stream";
+import { pipeline } from "node:stream/promises";
+import type { ReadableStream as WebReadableStream } from "node:stream/web";
 import {
   DeleteObjectCommand,
   GetObjectCommand,
@@ -11,6 +16,8 @@ import sharp from "sharp";
 
 const mediaRoutePrefix = "/media";
 const defaultMaxBytes = 5 * 1024 * 1024;
+const defaultMaxVideoBytes = 150 * 1024 * 1024;
+const videoType = "video/mp4";
 const responsiveWidths = [320, 640, 960, 1280, 1920] as const;
 
 const allowedImageTypes = {
@@ -59,6 +66,11 @@ export function getMediaUploadRoot() {
 export function getMediaUploadMaxBytes() {
   const configured = Number(process.env.MEDIA_UPLOAD_MAX_BYTES);
   return Number.isFinite(configured) && configured > 0 ? configured : defaultMaxBytes;
+}
+
+function getMediaVideoMaxBytes() {
+  const configured = Number(process.env.MEDIA_VIDEO_MAX_BYTES);
+  return Number.isFinite(configured) && configured > 0 ? configured : defaultMaxVideoBytes;
 }
 
 export function shouldRequireMediaUploadAuth() {
@@ -242,6 +254,84 @@ export async function saveImageBuffer({
       url: getPublicMediaUrl(variant.storageKey)
     }))
   };
+}
+
+/** Stores an MP4 piece by piece, so a long video never has to fit into memory. */
+export async function saveVideoStream({ body, fileName, folder }: { body: ReadableStream; fileName: string; folder: string }) {
+  const storageKey = normalizeStorageKey(
+    [folder, new Date().toISOString().slice(0, 10), `${sanitizeFileStem(fileName)}-${randomUUID()}.mp4`].join("/")
+  );
+  const usesObjectStorage = getMediaStorageBackend() === "s3";
+  const target = path.join(getMediaUploadRoot(), storageKey);
+  const part = usesObjectStorage ? path.join(os.tmpdir(), `${randomUUID()}.part`) : `${target}.part`;
+  await mkdir(path.dirname(part), { recursive: true });
+
+  try {
+    await pipeline(Readable.fromWeb(body as WebReadableStream), acceptOnlyMp4(getMediaVideoMaxBytes()), createWriteStream(part, { flags: "wx" }));
+
+    if (usesObjectStorage) {
+      await getS3Client().send(new PutObjectCommand({
+        Bucket: requireEnvironmentValue("MEDIA_S3_BUCKET"),
+        Key: storageKey,
+        Body: createReadStream(part),
+        ContentLength: (await stat(part)).size,
+        CacheControl: "public, max-age=31536000, immutable",
+        ContentType: videoType
+      }));
+    } else {
+      await rename(part, target);
+    }
+  } finally {
+    await rm(part, { force: true });
+  }
+
+  return { url: getPublicMediaUrl(storageKey), storageKey };
+}
+
+/** Every MP4 names its type in bytes 4 to 8. */
+function acceptOnlyMp4(limit: number) {
+  let head = Buffer.alloc(0);
+  let size = 0;
+
+  return new Transform({
+    transform(chunk: Buffer, _encoding, done) {
+      size += chunk.length;
+      if (size > limit) return done(new Error("Video is larger than the configured limit."));
+      if (head.length < 8) {
+        head = Buffer.concat([head, chunk.subarray(0, 8)]);
+        if (head.length >= 8 && head.toString("latin1", 4, 8) !== "ftyp") return done(new Error("File is not an MP4 video."));
+      }
+      done(null, chunk);
+    },
+    flush(done) {
+      done(head.length < 8 ? new Error("Video is empty.") : null);
+    }
+  });
+}
+
+export function isVideoStorageKey(storageKey: string) {
+  return storageKey.toLowerCase().endsWith(".mp4");
+}
+
+/** Part of a stored video, or all of it. Browsers ask for parts to start quickly and to jump. Null means the part lies outside. */
+export async function openStoredVideo(storageKey: string, range?: string | null) {
+  const root = getMediaUploadRoot();
+  const file = path.resolve(root, normalizeStorageKey(storageKey));
+  if (!file.startsWith(root + path.sep)) throw new Error("Media storage key resolves outside the upload root.");
+
+  const { size } = await stat(file);
+  const part = parseByteRange(range, size);
+  if (part === null) return { size, part, stream: undefined };
+  return { size, part, stream: Readable.toWeb(createReadStream(file, part)) as ReadableStream };
+}
+
+/** Undefined when the whole file is wanted, null when the part does not exist. */
+export function parseByteRange(range: string | null | undefined, size: number) {
+  const match = range?.trim().match(/^bytes=(\d*)-(\d*)$/);
+  if (!match || (!match[1] && !match[2])) return undefined;
+  const start = match[1] ? Number(match[1]) : Math.max(0, size - Number(match[2]));
+  const end = match[1] && match[2] ? Math.min(Number(match[2]), size - 1) : size - 1;
+  return start <= end ? { start, end } : null;
 }
 
 async function createResponsiveVariants({

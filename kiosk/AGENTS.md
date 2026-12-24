@@ -1,0 +1,40 @@
+# Working on the entrance app
+
+Several agents and people work on this app, on different computers. The branch is
+the only thing they share: nobody passes around built apps, every computer builds
+from source.
+
+## The loop
+
+Work on `codex/entrance-kiosk-android` itself, not on a branch of your own.
+
+1. Run `npm run kiosk` and leave it running. It builds the app, starts it on a
+   virtual tablet, and rebuilds when a file is saved or somebody pushes. Agents
+   without a screen add `-- --no-window`.
+2. Make one small change and look at it: `npm run kiosk -- open saint <slug>`,
+   then `npm run kiosk -- shot`, and read the picture.
+3. Run `./gradlew :app:testDebugUnitTest` in `kiosk/`.
+4. Commit only your own files, `git pull --rebase`, `git push`. The others see it
+   on their screens within half a minute.
+
+Push small and often, and only what builds. Never force-push. If two changes
+disagree, keep the newer one, say so in the commit, and let people decide.
+Something big or uncertain goes on its own `codex/kiosk-<topic>` branch first.
+
+## Feedback
+
+People say what they notice, and their agent either fixes it right away or writes
+it down as a GitHub issue titled "Entrance screen: …". Say what was seen, what was
+expected, the commit, and the `open` line that leads there. Look through the open
+ones when you start: `gh issue list --search "Entrance screen in:title"`.
+A commit that says `Fixes #12` closes the issue only once it reaches `main`, so
+close it yourself after pushing, with the commit.
+
+The repository is public. No museum, room or relic details, nothing about private
+people, and no passwords, neither in code nor in issues or pictures.
+
+## Before changing how it looks or moves
+
+Read [DESIGN.md](DESIGN.md), and `docs/design/exchange/` for what the website's
+agent is doing. Only existing pictures of the saints are used: cropped, toned or
+faded, never generated, altered or cut out.

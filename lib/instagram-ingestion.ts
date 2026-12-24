@@ -1,9 +1,10 @@
 import { createHash } from "node:crypto";
 import { Prisma, type Confidence, type InstagramType, type MatchStatus } from "@/lib/generated/prisma/client";
 import { db } from "@/lib/db";
-import { getInstagramShortcode, getInstagramTypeFromUrl } from "@/lib/instagram";
+import { getInstagramShortcode, getInstagramStillUrl, getInstagramTypeFromUrl } from "@/lib/instagram";
 import { cacheInstagramMediaAssets } from "@/lib/instagram-cover-cache";
 import { extractInstagramFirstPageDraft } from "@/lib/instagram-first-page-extraction";
+import { cacheInstagramVideo } from "@/lib/instagram-video-cache";
 import { parseInstagramFirstPageMetadata, type InstagramFirstPageMetadata } from "@/lib/instagram-metadata";
 import { confidenceForNameMatch } from "@/lib/reconciliation";
 
@@ -86,7 +87,7 @@ export async function createInstagramIncompleteRepairJob({ createdByEmail, sourc
       status: "queued",
       sourceName: sourceName ?? getInstagramSourceName(),
       createdByEmail: createdByEmail ?? undefined,
-      message: "Queued repair for posts missing cached media or first-page extraction."
+      message: "Queued repair for posts missing cached media, a reel's video or first-page extraction."
     }
   });
 }
@@ -355,7 +356,7 @@ async function ingestInstagramRows({
 }: IngestRowsOptions) {
   const normalizedRows = (await Promise.all(rows.map(normalizeRow))).filter((row): row is InstagramImportRow => Boolean(row));
   const candidates = await loadSaintCandidates();
-  const summary = { rows: rows.length, validRows: normalizedRows.length, imported: 0, skipped: 0, updated: 0, suggested: 0, needsReview: 0, failed: 0, mediaCached: 0 };
+  const summary = { rows: rows.length, validRows: normalizedRows.length, imported: 0, skipped: 0, updated: 0, suggested: 0, needsReview: 0, failed: 0, mediaCached: 0, videosCached: 0 };
 
   if (jobId) await updateJob(jobId, { totalRows: normalizedRows.length });
 
@@ -363,7 +364,7 @@ async function ingestInstagramRows({
     try {
       const existingItem = await db.instagramItem.findUnique({
         where: { instagramUrl: row.instagramUrl },
-        select: { id: true, status: true, matchConfidence: true, firstPageText: true, firstPageMetadata: true }
+        select: { id: true, status: true, matchConfidence: true, firstPageText: true, firstPageMetadata: true, videoUrl: true }
       });
 
       if (skipExisting && existingItem) {
@@ -431,6 +432,15 @@ async function ingestInstagramRows({
           where: { id: item.id },
           data: { thumbnailUrl: cachedMediaAssets[0].cachedUrl }
         });
+      }
+
+      if (row.type === "reel" && !existingItem?.videoUrl) {
+        const stored = await cacheInstagramVideo({
+          fileNamePrefix: row.instagramShortcode ?? stableHash(row.instagramUrl),
+          instagramItemId: item.id,
+          rawPayloadJson: row.raw
+        });
+        if (stored) summary.videosCached += 1;
       }
 
       await db.externalRecord.upsert({
@@ -523,7 +533,7 @@ async function normalizeRow(raw: RawInstagramRow): Promise<InstagramImportRow | 
     "altText",
     "alt_text"
   ]);
-  const thumbnailUrl = pickString(raw, ["thumbnailUrl", "thumbnail_url", "thumbnail", "imageUrl", "image_url", "mediaUrl", "media_url"]);
+  const thumbnailUrl = getInstagramStillUrl(raw);
   const firstPageDraft = importedFirstPageText
     ? { firstPageText: importedFirstPageText, metadata: parseInstagramFirstPageMetadata(importedFirstPageText) }
     : await extractInstagramFirstPageDraft({ rawPayloadJson: raw, captionText, thumbnailUrl });
@@ -673,7 +683,8 @@ export function getIncompleteInstagramItemWhere(): Prisma.InstagramItemWhereInpu
     OR: [
       { firstPageText: null },
       { firstPageMetadata: { equals: Prisma.JsonNull } },
-      { mediaAssets: { none: {} } }
+      { mediaAssets: { none: {} } },
+      { type: "reel", videoUrl: null, videoWithheld: false }
     ]
   };
 }
@@ -693,6 +704,8 @@ export async function getIncompleteInstagramItemSummaries(limit = 50): Promise<I
       firstPageText: true,
       firstPageMetadata: true,
       postedAt: true,
+      videoUrl: true,
+      videoWithheld: true,
       mediaAssets: {
         select: { id: true },
         take: 1
@@ -712,7 +725,8 @@ export async function getIncompleteInstagramItemSummaries(limit = 50): Promise<I
     missing: [
       item.firstPageText ? undefined : "first-page text",
       hasFirstPageMetadata(item.firstPageMetadata) ? undefined : "first-page metadata",
-      item.mediaAssets.length > 0 ? undefined : "cached media"
+      item.mediaAssets.length > 0 ? undefined : "cached media",
+      item.type !== "reel" || item.videoUrl || item.videoWithheld ? undefined : "video"
     ].filter((value): value is string => Boolean(value))
   }));
 }

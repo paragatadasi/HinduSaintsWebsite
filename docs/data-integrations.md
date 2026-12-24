@@ -198,8 +198,9 @@ web refresh imports all available Instagram API posts when no `InstagramItem`
 records exist. Later refreshes stop when they reach an already-known post and
 skip existing records instead of re-importing them.
 
-Production also runs the same refresh path automatically once per day at
-7:05 AM Europe/Berlin. The public GitHub Actions workflow calls the deployed
+Production also runs the same refresh path automatically once per day, scheduled
+for 7:05 AM Europe/Berlin. GitHub often starts scheduled workflows late, sometimes
+by hours. The public GitHub Actions workflow calls the deployed
 app's protected `/api/cron/instagram-refresh` endpoint; the endpoint queues the
 same ingestion job as the admin `Refresh Queue` button and skips itself if an
 Instagram ingestion job is already queued or running.
@@ -223,6 +224,17 @@ Imported media is downloaded into the site media store as `InstagramMediaAsset`
 records when API media URLs are available. If a post is missing cached media or
 first-page extraction, use `Re-fetch incomplete` on `/admin/instagram` to retry
 the API pull, media caching, and extraction for those existing records.
+
+The video of a reel is stored as well, because Instagram's address for it expires
+within days. `InstagramItem.videoUrl` points to the site's own MP4 and
+`InstagramMediaAsset` holds its still. Instagram leaves the video out when the
+music in it is licensed; such a reel is marked `videoWithheld` and is not asked
+for again. Reels imported before videos were kept are repaired by
+`Re-fetch incomplete`. A video may be up to 150 MB, or `MEDIA_VIDEO_MAX_BYTES`.
+
+The entrance screen plays a reel once an editor has approved it: matched to a
+published saint, or, when it is about no single saint, with the status
+`published`. A video inside a carousel is shown as its still.
 
 Use `--limit N` or `INSTAGRAM_IMPORT_LIMIT` for a smaller refresh:
 

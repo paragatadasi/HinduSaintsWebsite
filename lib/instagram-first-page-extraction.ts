@@ -1,5 +1,5 @@
 import { compactMetadata, parseInstagramFirstPageMetadata, type InstagramFirstPageMetadata } from "./instagram-metadata";
-import { getInstagramSlideImageUrls } from "./instagram";
+import { getInstagramSlideImageUrls, getInstagramStillUrl, getInstagramVideoUrl } from "./instagram";
 import { getStoredMediaFile } from "./media-storage";
 
 type RawPayload = Record<string, unknown>;
@@ -239,7 +239,8 @@ function getCachedMediaIdentity(asset: CachedInstagramMediaAsset) {
 export function getFirstPageImageUrl(rawPayloadJson: unknown, fallbackUrl?: string | null) {
   const raw = getRawPayload(rawPayloadJson);
   const childImageUrl = getFirstCarouselChildImageUrl(raw);
-  return childImageUrl ?? pickString(raw, IMAGE_KEYS) ?? (normalizeText(fallbackUrl ?? undefined) || undefined);
+  const imageUrl = getInstagramVideoUrl(raw) ? getInstagramStillUrl(raw) : pickString(raw, IMAGE_KEYS);
+  return childImageUrl ?? imageUrl ?? (normalizeText(fallbackUrl ?? undefined) || undefined);
 }
 
 function draftFromText(value: string | null | undefined, source: "stored_text" | "caption") {

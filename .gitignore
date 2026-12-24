@@ -3,6 +3,7 @@ node_modules
 out
 dist
 lib/generated/prisma
+*.d.json.ts
 .env
 .env.local
 .env.production

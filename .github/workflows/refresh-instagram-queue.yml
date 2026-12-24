@@ -3,7 +3,9 @@ name: Refresh Instagram Queue
 on:
   workflow_dispatch:
   schedule:
-    - cron: "5 5,6 * * *"
+    # 07:05 in Berlin, first in summer and then in winter. The check below picks the one that applies.
+    - cron: "5 5 * * *"
+    - cron: "5 6 * * *"
 
 permissions:
   contents: read
@@ -19,15 +21,19 @@ jobs:
     steps:
       - name: Check Europe/Berlin refresh time
         id: berlin_time
+        env:
+          SCHEDULE: ${{ github.event.schedule }}
         run: |
           if [ "${GITHUB_EVENT_NAME}" = "workflow_dispatch" ]; then
             echo "should_run=true" >> "${GITHUB_OUTPUT}"
             exit 0
           fi
 
-          berlin_time="$(TZ=Europe/Berlin date +%H:%M)"
-          if [ "${berlin_time}" != "07:05" ]; then
-            echo "Skipping because Europe/Berlin time is ${berlin_time}, not 07:05."
+          # GitHub starts scheduled runs late, often by hours, so the clock says nothing about
+          # which schedule this is. The season does.
+          if [ "$(TZ=Europe/Berlin date +%z)" = "+0200" ]; then wanted="5 5 * * *"; else wanted="5 6 * * *"; fi
+          if [ "${SCHEDULE}" != "${wanted}" ]; then
+            echo "Skipping '${SCHEDULE}': 07:05 in Berlin is '${wanted}' at this time of year."
             echo "should_run=false" >> "${GITHUB_OUTPUT}"
             exit 0
           fi

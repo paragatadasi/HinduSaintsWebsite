@@ -1127,6 +1127,11 @@ model InstagramItem {
   firstPageMetadata   Json?
   postedAt            DateTime?
   thumbnailUrl        String?
+  /// The site's own copy of a reel's video. Instagram's address expires within days.
+  videoUrl            String?
+  videoStorageKey     String?
+  /// Instagram gave no video for this reel, as it does when the music in it is licensed.
+  videoWithheld       Boolean                 @default(false)
   status              MatchStatus             @default(imported)
   matchConfidence     Confidence?
   sourceImportBatchId String?

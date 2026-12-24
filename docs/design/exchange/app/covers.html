@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Covers made from the archive</title>
+<!--
+  The app's saint covers in plain HTML and CSS, to open in a browser and take apart. Nothing here is laid out by hand:
+  the ground comes from cover-ground.ts, the filters are the same matrices the app prints with, and every size is a
+  part of the cover's own width, so one component works from a thumbnail to a whole screen.
+-->
+<style>
+  body { margin: 0; padding: 4vw; background: #FBF5E9; color: #2A1D14; font-family: Georgia, serif }
+  main { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 28px }
+
+  .cover { container-type: inline-size; position: relative; display: block; aspect-ratio: 5 / 6; overflow: hidden; background: var(--ground); color: var(--words); text-decoration: none; box-shadow: 0 .6rem 1.4rem rgb(42 29 20 / .2) }
+  /* A very close portrait moves up by --lift, so the name never lies on a mouth. */
+  .cover img { position: absolute; top: calc(-1 * var(--lift, 0cqw)); left: 0; width: 100%; aspect-ratio: 4 / 5; object-fit: cover }
+  /* The portrait sinks into the ground below, and a little above, where the line in capitals needs a calm place. */
+  .cover::before, .cover::after { content: ""; position: absolute; inset: 0; --a: var(--ground); --0: transparent; --1: color-mix(in srgb, var(--a) 15.6%, transparent); --2: color-mix(in srgb, var(--a) 50%, transparent); --3: color-mix(in srgb, var(--a) 84.4%, transparent) }
+  .cover::before { bottom: auto; height: 21cqw; opacity: var(--veil); background: linear-gradient(to top, var(--0), var(--1), var(--2), var(--3), var(--a)); z-index: 1 }
+  .cover::after { top: 63.6cqw; background: linear-gradient(to bottom, var(--0) 0, var(--1) 7.5cqw, var(--2) 15cqw, var(--3) 22.5cqw, var(--a) 30cqw) }
+  .cover > span, .cover > strong { position: absolute; left: 6.5cqw; z-index: 2 }
+  .over { top: 5.6cqw; font-size: 4.3cqw; letter-spacing: .12em; text-transform: uppercase }
+  .name { bottom: 11.6cqw; font-weight: 400; font-size: var(--size, 12.5cqw); line-height: 1; letter-spacing: -.03em }
+  .dates { bottom: 5.2cqw; font-size: 5cqw }
+  .arrow { left: auto !important; right: 6.5cqw; bottom: 5.4cqw; font-size: 6cqw; line-height: .8 }
+
+  .parchment { --ground: #EFDCBC; --words: #2A1D14; --veil: .9 }
+  .oxblood { --ground: #71271C; --words: #F8ECD6; --veil: .8 }
+  .teal { --ground: #0D3537; --words: #F8ECD6; --veil: .8 }
+  .forest { --ground: #0F392F; --words: #F8ECD6; --veil: .8 }
+  .night { --ground: #122B49; --words: #F8ECD6; --veil: .8 }
+
+  /* A picture with colours of its own keeps them, calmed and warmed. One without takes those of its cover. */
+  .cover img { filter: url(#on-dark) }
+  .parchment img { filter: url(#on-parchment) }
+  .toned.parchment img { filter: url(#tone-parchment) }
+  .toned.oxblood img { filter: url(#tone-oxblood) }
+  .toned.teal img { filter: url(#tone-teal) }
+  .toned.forest img { filter: url(#tone-forest) }
+  .toned.night img { filter: url(#tone-night) }
+</style>
+
+<svg width="0" height="0" style="position: absolute" color-interpolation-filters="sRGB">
+  <filter id="on-dark"><feColorMatrix values=".8898 .1001 .0101 0 0  .0291 .9361 .0098 0 0  .0276 .0926 .8048 0 0  0 0 0 1 0"/></filter>
+  <filter id="on-parchment"><feColorMatrix values=".8898 .1001 .0101 0 0  .0277 .8914 .0094 0 0  .0241 .0807 .7018 0 0  0 0 0 1 0"/></filter>
+  <filter id="tone-parchment"><feColorMatrix values=".2357 .4627 .0899 0 .1489  .2285 .4486 .0871 0 .0984  .201 .3946 .0766 0 .065  0 0 0 1 0"/></filter>
+  <filter id="tone-oxblood"><feColorMatrix values=".222 .4359 .0847 0 .2894  .277 .5439 .1056 0 .0731  .2583 .5071 .0985 0 .0445  0 0 0 1 0"/></filter>
+  <filter id="tone-teal"><feColorMatrix values=".318 .6242 .1212 0 -.0058  .2636 .5175 .1005 0 .1144  .2324 .4562 .0886 0 .1242  0 0 0 1 0"/></filter>
+  <filter id="tone-forest"><feColorMatrix values=".3161 .6205 .1205 0 .0001  .2598 .51 .099 0 .1262  .2401 .4713 .0915 0 .1006  0 0 0 1 0"/></filter>
+  <filter id="tone-night"><feColorMatrix values=".3132 .6148 .1194 0 .0089  .2732 .5364 .1042 0 .0849  .2151 .4223 .082 0 .1773  0 0 0 1 0"/></filter>
+</svg>
+
+<main>
+  <a class="cover oxblood" href="https://hindusaints.org/saints/sri-neem-karoli-baba">
+    <img src="https://hindusaints.org/media/media/2026-08-03/sri-neem-karoli-baba-portrait-6b7a9051-7142-4d7c-9d3b-e4b3b758126b.jpg" style="object-position: 50% 58%" alt="">
+    <span class="over">Nainital</span><strong class="name">Sri Neem<br><em>Karoli Baba</em></strong><span class="dates">1900–1973</span><span class="arrow">→</span>
+  </a>
+  <a class="cover toned night" href="https://hindusaints.org/saints/sri-lahiri-mahasaya">
+    <img src="https://hindusaints.org/media/media/2026-08-02/sri-lahiri-mahasaya-portrait-d6732d60-dae0-476b-a855-efe136e68b60.jpg" style="object-position: 51% 51%" alt="">
+    <span class="over">Varanasi</span><strong class="name">Sri Lahiri<br><em>Mahasaya</em></strong><span class="dates">1828–1895</span><span class="arrow">→</span>
+  </a>
+  <a class="cover parchment" href="https://hindusaints.org/saints/sri-kabir-devji">
+    <img src="https://hindusaints.org/media/media/2026-07-29/sri-kabir-devji-portrait-096d2378-d598-4944-b3e7-6cd9454f337f.jpg" style="object-position: 50% 47%" alt="">
+    <span class="over">Varanasi</span><strong class="name">Sri Kabir<br><em>Devji</em></strong><span class="dates">1398–1518</span><span class="arrow">→</span>
+  </a>
+  <a class="cover toned forest" href="https://hindusaints.org/saints/sri-paramahamsa-yogananda">
+    <img src="https://hindusaints.org/media/media/2026-07-28/sri-paramahamsa-yogananda-portrait-7039dc3b-b3f8-4e81-ba6c-c1f614d581b7.jpg" style="object-position: 50% 49%; --lift: 18cqw" alt="">
+    <span class="over">Los Angeles</span><strong class="name" style="--size: 11.2cqw">Sri Paramahansa<br><em>Yogananda</em></strong><span class="dates">1893–1952</span><span class="arrow">→</span>
+  </a>
+  <a class="cover toned parchment" href="https://hindusaints.org/saints/sri-gajanan-maharaj">
+    <img src="https://hindusaints.org/media/airtable-media/2026-07-25/image-db14700c-dc47-48e3-97f8-537dd6cfd7c7.png" style="object-position: 50% 30%" alt="">
+    <span class="over">Shegaon</span><strong class="name">Sri Gajanan<br><em>Maharaj</em></strong><span class="dates">1850–1910</span><span class="arrow">→</span>
+  </a>
+  <a class="cover teal" href="https://hindusaints.org/saints/sri-samarth-ramdas">
+    <img src="https://hindusaints.org/media/media/2026-10-14/sri-samarth-ramdas-portrait-268a4b83-a5d8-470b-9c73-7a087e9f8448.jpg" style="object-position: 50% 53%" alt="">
+    <span class="over">Pune</span><strong class="name">Sri Samarth<br><em>Ramdas</em></strong><span class="dates">1608–1681</span><span class="arrow">→</span>
+  </a>
+</main>
+</html>

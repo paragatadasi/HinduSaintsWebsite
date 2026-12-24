@@ -24,7 +24,7 @@ test("Baman and Vaman stay separate and co-located78;29 remaining source actions
  const ids=scope.colocatedTo78.map(r=>r.sourceId);assert.equal(ids.length,2);assert.notEqual(scope.colocatedTo78[0].saintId,scope.colocatedTo78[1].saintId);
  for(const id of ids){assert.equal(guide.rows.find(r=>r.sourceId===id)?.vitrine,"78");assert.equal(definition.suggestions.find(s=>s.id===`row:${id}`)?.targetVitrine,"78");}
  const v29=guide.vitrines.find(v=>v.code==="29")!,members=[...v29.families,...v29.cityGroups].flatMap(g=>g.sourceIds);assert.equal(new Set(members).size,members.length);assert.ok(ids.every(id=>!members.includes(id)));assert.equal(v29.families.find(g=>g.id==="v6-29-v3-keshava")?.sourceIds.length,3);
- const pair=guide.vitrines.find(v=>v.code==="78")!.families.find(g=>g.id==="v6-baman-vaman-display-78")!;assert.deepEqual(pair.sourceIds.sort(),ids.sort());assert.ok("edges" in pair);assert.equal(pair.edges.length,0);
+ const pair=guide.vitrines.find(v=>v.code==="78")!.families.find(g=>g.id==="v6-baman-vaman-display-78")!;assert.deepEqual(pair.sourceIds.sort(),ids.sort());assert.ok("edges" in pair && pair.edges);assert.equal(pair.edges.length,0);
 });
 test("v5 digest/history, physical facts, source evidence, tiers and76 remain unchanged",()=>{
  assert.equal(old.contentDigest,rawV5.contentDigest);assert.deepEqual(old.rows,rawV5.rows);assert.equal(readStarterGuideDefinition(old.version).readOnly,true);assert.deepEqual(guide.physicalConfirmations,old.physicalConfirmations);assert.deepEqual(guide.transitionRowsOutsideStarter,old.transitionRowsOutsideStarter);assert.deepEqual(guide.vitrines.find(v=>v.code==="76"),old.vitrines.find(v=>v.code==="76"));
