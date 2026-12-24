@@ -163,7 +163,7 @@ class Cover(val saint: Saint, val print: Print, face: FloatArray?) {
         val middle = (this.face[1] + this.face[3] / 2) * PICTURE - 0.05f * size
         val chin = middle + 0.62f * size
         val highest = max(0f, middle - 0.1f * size - 0.24f * WIDE)
-        lift = min(chin - 0.7f * WIDE, highest).coerceIn(0f, 0.24f * WIDE)
+        lift = min(chin - 0.67f * WIDE, highest).coerceIn(0f, 0.24f * WIDE)
     }
 
     private val over = (saint.places.firstOrNull()?.name ?: saint.traditions.firstOrNull()?.name).orEmpty().substringBefore(',').uppercase()
@@ -235,13 +235,13 @@ class Cover(val saint: Saint, val print: Print, face: FloatArray?) {
         canvas.drawBitmap(portrait, null, area, paint)
         paint.colorFilter = null
         if (close >= 1f) return
-        val from = mix(0.636f, 0.84f, rest) * WIDE
-        val until = mix(0.936f, 1.18f, rest) * WIDE
+        val from = mix(0.606f, 0.84f, rest) * WIDE
+        val until = mix(0.906f, 1.18f, rest) * WIDE
         // A little further than the picture. Where both ended together, a line would shine through.
         tools.fade(canvas, ground, from, until, max(area.bottom + 3f, until), alpha * (1f - close))
         // The line in capitals needs a calm ground. Without one the picture may reach the top.
         val veil = if (over.isEmpty()) 0.4f else if (ground.dark) 0.8f else 0.9f
-        tools.fade(canvas, ground, 0.21f * WIDE, 0f, 0f, alpha * (1f - close) * veil)
+        tools.fade(canvas, ground, 0.235f * WIDE, 0f, 0f, alpha * (1f - close) * veil)
     }
 
     private fun place(area: RectF, close: Float, rest: Float, breath: Float) {
@@ -280,13 +280,13 @@ class Cover(val saint: Saint, val print: Print, face: FloatArray?) {
     fun drawNotes(canvas: Canvas, alpha: Float, arrow: Float = 1f, dated: Boolean = true) {
         if (alpha <= 0.004f) return
         val color = ground.words.withAlpha(alpha)
-        canvas.drawText(over, SIDE, 0.092f * WIDE, Tools.mine.caps.apply { this.color = color })
+        canvas.drawText(over, SIDE, 0.114f * WIDE, Tools.mine.caps.apply { this.color = color })
         if (dated) canvas.drawText(dates, SIDE, DATES, Tools.mine.small.apply { this.color = color })
         drawArrow(canvas, alpha * arrow)
     }
 
     fun drawArrow(canvas: Canvas, alpha: Float) {
-        if (alpha > 0.004f) drawArrow(canvas, 0.935f * WIDE, DATES - 0.0135f * WIDE, 0.07f * WIDE, ground.words.withAlpha(alpha), 0.0045f * WIDE)
+        if (alpha > 0.004f) drawArrow(canvas, WIDE - SIDE, DATES - 0.0135f * WIDE, 0.07f * WIDE, ground.words.withAlpha(alpha), 0.0045f * WIDE)
     }
 
     /** The same arrow pointing down: the page goes on below. */
@@ -294,8 +294,8 @@ class Cover(val saint: Saint, val print: Print, face: FloatArray?) {
         if (alpha <= 0.004f) return
         val y = DATES - 0.0135f * WIDE
         canvas.save()
-        canvas.rotate(90f, 0.9f * WIDE, y)
-        drawArrow(canvas, 0.935f * WIDE, y, 0.07f * WIDE, ground.words.withAlpha(alpha), 0.0045f * WIDE)
+        canvas.rotate(90f, WIDE - SIDE - 0.035f * WIDE, y)
+        drawArrow(canvas, WIDE - SIDE, y, 0.07f * WIDE, ground.words.withAlpha(alpha), 0.0045f * WIDE)
         canvas.restore()
     }
 
@@ -307,13 +307,14 @@ class Cover(val saint: Saint, val print: Print, face: FloatArray?) {
 
         /** The portrait itself is a little taller than its cover. */
         const val PICTURE = 1350f
-        const val SIDE = 0.0648f * WIDE
-        private const val NAME = 0.0622f * WIDE
-        const val TITLE = 0.878f * HIGH
-        const val DATES = 0.947f * HIGH
+        /** The empty border inside a cover, the same on every side. */
+        const val SIDE = 0.09f * WIDE
+        private const val NAME = 0.0874f * WIDE
+        const val TITLE = 0.854f * HIGH
+        const val DATES = 0.923f * HIGH
 
         /** The strip at the top that holds the line in capitals. */
-        private const val OVER_TOP = 52f
+        private const val OVER_TOP = 76f
         private const val OVER_HIGH = 68f
         private const val BLACK = 0xFF000000.toInt()
 

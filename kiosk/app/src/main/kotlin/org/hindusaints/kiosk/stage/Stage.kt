@@ -30,7 +30,7 @@ import org.hindusaints.kiosk.image.Images
 import org.hindusaints.kiosk.image.Look
 import org.hindusaints.kiosk.scene.SaintScene
 import org.hindusaints.kiosk.scene.ShelfScene
-import org.hindusaints.kiosk.scene.StoryScene
+import org.hindusaints.kiosk.scene.PostScene
 
 /**
  * The one view of the app. It holds the gallery, the pages in front of it and the dock, and paints
@@ -123,14 +123,14 @@ class Stage(context: Context, val images: Images, val art: Art, val cinema: Cine
 
     // ---- Going places ----
 
-    /** [page] opens a story at that page, even when it was left at another. */
+    /** [page] opens a post at that page, even when it was left at another. */
     fun open(to: Stop, from: Origin? = null, page: Int? = null) {
         if (archive == null) return
         if (to.key == trail.current.key) return
         pull.letGo()
         val stop = trail.go(to)
-        // A story read to the end starts again; a story left in the middle goes on there.
-        if (stop is Stop.Reading) stop.page = page ?: if (stop.page < stop.story.slides.size) stop.page else 0
+        // A post read to the end starts again; a post left in the middle goes on there.
+        if (stop is Stop.Reading) stop.page = page ?: if (stop.page < stop.post.slides.size) stop.page else 0
         dock.follow()
         if (stop is Stop.Gallery) {
             gallery.arrange(stop.view)
@@ -196,7 +196,7 @@ class Stage(context: Context, val images: Images, val art: Art, val cinema: Cine
 
     private fun scene(stop: Stop, from: Origin?): Scene = when (stop) {
         is Stop.Person -> SaintScene(this, stop, from)
-        is Stop.Reading -> StoryScene(this, stop, from)
+        is Stop.Reading -> PostScene(this, stop, from)
         is Stop.Shelf -> ShelfScene(this, stop, from)
         is Stop.Gallery -> error("The gallery is not a page")
     }
@@ -204,6 +204,7 @@ class Stage(context: Context, val images: Images, val art: Art, val cinema: Cine
     // ---- Coming and going of visitors ----
 
     fun begin() {
+        touchedAt = SystemClock.elapsedRealtime()
         resting = false
         if (night) shade()
         gallery.rest.to(0f)

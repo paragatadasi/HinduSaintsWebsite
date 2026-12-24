@@ -3,7 +3,7 @@ package org.hindusaints.kiosk.scene
 import android.graphics.Canvas
 import android.graphics.Paint
 import android.graphics.RectF
-import org.hindusaints.kiosk.content.Story
+import org.hindusaints.kiosk.content.Post
 import org.hindusaints.kiosk.core.Frame
 import org.hindusaints.kiosk.core.Grip
 import org.hindusaints.kiosk.core.Heading
@@ -24,16 +24,16 @@ import org.hindusaints.kiosk.stage.Stop
 import kotlin.math.abs
 import kotlin.math.max
 
-/** Every story as its cover, newest first. A handle at the side runs through the years. */
+/** Every post as its cover, newest first. A handle at the side runs through the years. */
 class ShelfScene(stage: Stage, private val shelf: Stop.Shelf, from: Origin?) : Scene(stage, shelf, from) {
-    private val stories = stage.archive?.stories.orEmpty()
+    private val posts = stage.archive?.posts.orEmpty()
     private val scroll = Scroll(stage.context)
     private val titles = HashMap<Int, TextBlock>()
-    private val dates = stories.map { it.postedAt?.let(StoryScene::readableDate).orEmpty() }
+    private val dates = posts.map { it.postedAt?.let(PostScene::readableDate).orEmpty() }
     private val picture = Picture()
     private val area = RectF()
     private val paint = Paint(Paint.ANTI_ALIAS_FLAG)
-    private val title = Heading("Stories")
+    private val title = Heading("Posts")
     private val hint = Type.serif(29f, Palette.SOFT)
     private val date = Type.italic(27f, Palette.SOFT)
     private val month = Type.italic(58f)
@@ -47,7 +47,7 @@ class ShelfScene(stage: Stage, private val shelf: Stop.Shelf, from: Origin?) : S
     private val window get() = Screen.dockTop
 
     init {
-        val rows = (stories.size + ACROSS - 1) / ACROSS
+        val rows = (posts.size + ACROSS - 1) / ACROSS
         scroll.max = max(0f, TOP + rows * PITCH_Y - 10f - window)
         scroll.jumpTo(shelf.scroll)
     }
@@ -61,7 +61,7 @@ class ShelfScene(stage: Stage, private val shelf: Stop.Shelf, from: Origin?) : S
         if (wanted == 1f && !scroll.moving) Frame.drift()
     }
 
-    override fun place(stop: Stop): Origin? = if (stop is Stop.Reading) coverAt(stop.story.index).takeIf { it.inSight } else null
+    override fun place(stop: Stop): Origin? = if (stop is Stop.Reading) coverAt(stop.post.index).takeIf { it.inSight } else null
 
     private fun coverAt(index: Int): Origin {
         val top = y(index) - scroll.position
@@ -83,27 +83,27 @@ class ShelfScene(stage: Stage, private val shelf: Stop.Shelf, from: Origin?) : S
         canvas.translate(0f, -up)
         if (up < TOP) {
             title.draw(canvas, Screen.EDGE, 142f, 1f)
-            canvas.drawText("${stories.size} posts from @hindu_saints, newest first", Screen.EDGE + 2f, 190f, hint)
+            canvas.drawText("${posts.size} posts from @hindu_saints, newest first", Screen.EDGE + 2f, 190f, hint)
         }
         val first = (((up - TOP) / PITCH_Y).toInt() * ACROSS).coerceAtLeast(0)
-        val last = ((((up + high - TOP) / PITCH_Y).toInt() + 1) * ACROSS).coerceAtMost(stories.size)
+        val last = ((((up + high - TOP) / PITCH_Y).toInt() + 1) * ACROSS).coerceAtMost(posts.size)
         for (index in first until last) drawCover(canvas, index)
         canvas.restore()
         // The rows just out of sight load before they are needed.
-        for (index in last until (last + 3 * ACROSS).coerceAtMost(stories.size)) stage.images.get(Look.COVER, stories[index].slides.first())
-        for (index in (first - 2 * ACROSS).coerceAtLeast(0) until first) stage.images.get(Look.COVER, stories[index].slides.first())
+        for (index in last until (last + 3 * ACROSS).coerceAtMost(posts.size)) stage.images.get(Look.COVER, posts[index].slides.first())
+        for (index in (first - 2 * ACROSS).coerceAtLeast(0) until first) stage.images.get(Look.COVER, posts[index].slides.first())
     }
 
     private fun drawCover(canvas: Canvas, index: Int) {
-        val story = stories[index]
-        val bitmap = stage.images.get(Look.COVER, story.slides.first())
+        val post = posts[index]
+        val bitmap = stage.images.get(Look.COVER, post.slides.first())
         area.set(x(index), y(index), x(index) + WIDE, y(index) + HIGH)
         if (bitmap == null) {
             paint.color = Palette.SHADE
             canvas.drawRect(area, paint)
         } else picture.draw(canvas, bitmap, area)
-        if (stage.cinema.has(story)) Cinema.mark(canvas, area)
-        val name = titles.getOrPut(index) { TextBlock(story.title, Type.serif(30f), WIDE, 2, lineSpacing = 1.02f) }
+        if (stage.cinema.has(post)) Cinema.mark(canvas, area)
+        val name = titles.getOrPut(index) { TextBlock(post.title, Type.serif(30f), WIDE, 2, lineSpacing = 1.02f) }
         name.draw(canvas, x(index), y(index) + HIGH + 14f)
         canvas.drawText(dates[index], x(index), y(index) + HIGH + 42f + name.height, date)
     }
@@ -127,9 +127,9 @@ class ShelfScene(stage: Stage, private val shelf: Stop.Shelf, from: Origin?) : S
         area.set(right - wide, y - HANDLE / 2, right, y + HANDLE / 2)
         canvas.drawRect(area, paint)
         if (held <= 0.01f) return
-        // The month of the story at the top of what can be seen.
+        // The month of the post at the top of what can be seen.
         val index = ((scroll.position + window * 0.3f - TOP) / PITCH_Y).toInt().coerceAtLeast(0) * ACROSS
-        val text = stories.getOrNull(index)?.postedAt?.let(StoryScene::readableMonth).orEmpty()
+        val text = posts.getOrNull(index)?.postedAt?.let(PostScene::readableMonth).orEmpty()
         val room = month.measureText(text) + 84f
         area.set(right - 96f - room, y - 66f, right - 96f, y + 66f)
         stage.printer.shadow(canvas, area.left, area.top, area.width(), area.height(), held * 0.8f)
@@ -165,8 +165,8 @@ class ShelfScene(stage: Stage, private val shelf: Stop.Shelf, from: Origin?) : S
         val column = ((x - Screen.EDGE + (PITCH_X - WIDE) / 2) / PITCH_X).toInt().coerceIn(0, ACROSS - 1)
         val index = if (y + scroll.position < TOP) -1 else ((y + scroll.position - TOP) / PITCH_Y).toInt() * ACROSS + column
         // A touch that only stops a moving shelf should not open whatever happens to be there.
-        val story: Story? = if (still) stories.getOrNull(index) else null
-        if (story != null) stage.images.get(Look.SLIDE, story.slides.first(), urgent = true)
+        val post: Post? = if (still) posts.getOrNull(index) else null
+        if (post != null) stage.images.get(Look.SLIDE, post.slides.first(), urgent = true)
         scroll.hold()
         val grip = object : Grip() {
             private var decided = false
@@ -192,7 +192,7 @@ class ShelfScene(stage: Stage, private val shelf: Stop.Shelf, from: Origin?) : S
             }
 
             override fun tap(x: Float, y: Float) {
-                if (story != null) stage.open(Stop.Reading(story), coverAt(index))
+                if (post != null) stage.open(Stop.Reading(post), coverAt(index))
             }
 
             override fun end() {
@@ -200,7 +200,7 @@ class ShelfScene(stage: Stage, private val shelf: Stop.Shelf, from: Origin?) : S
                 Frame.wake()
             }
         }
-        if (story == null) return grip
+        if (post == null) return grip
         val at = coverAt(index)
         area.set(at.left, at.top, at.right, at.bottom)
         return stage.ripples.on(area, x, y, grip = grip)

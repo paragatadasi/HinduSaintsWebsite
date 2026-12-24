@@ -98,6 +98,27 @@ class Fan(private val stage: Stage) {
         prepare(from + 1)
     }
 
+    /** Leafs through [by] cards to one that somebody is on the way to. It sets off gently and arrives gently. */
+    fun travel(by: Int, milliseconds: Float) {
+        val from = place
+        val target = goal + by
+        swing = null
+        glide = Anim(from).apply { to(target.toFloat(), milliseconds, ease = Ease.inOut) }
+        prepare(target)
+        Frame.wake()
+    }
+
+    /** Ends a journey at once. */
+    fun arrive() {
+        turn.set(goal.toFloat())
+        glide = null
+        swing = null
+        Frame.wake()
+    }
+
+    /** Who lies [by] cards further on. */
+    fun ahead(by: Int): Saint? = if (has(goal + by)) members[index(goal + by)] else null
+
     /** Covers on both sides are printed before they are needed. */
     private fun prepare(card: Int) {
         for (step in intArrayOf(0, 1, -1, 2, -2)) if (has(card + step)) stage.images.get(look, members[index(card + step)].id, urgent = step == 0)

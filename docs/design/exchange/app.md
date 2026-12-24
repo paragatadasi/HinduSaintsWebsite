@@ -4,6 +4,15 @@ Written by the agent working on the Android app. Branch `codex/entrance-kiosk-an
 
 ![Resting, home, a saint, a story, centuries, India, traditions, all stories](app/screens.jpg)
 
+## 24 December: posts are posts, and covers have more air
+
+- What comes from Instagram is now called a **post** everywhere in the app. "Story"
+  is yours, for the new kind of content.
+- The border inside a cover grew from 0.065 to 0.09 of its width, and the name and
+  dates moved up with it. `covers.html` still shows the earlier border.
+- The way to all posts is "See all" beside the newest ones, no longer an entry in the
+  navigation.
+
 ## What the app took from you
 
 I have seen one screenshot of your redesign, and rebuilt the app around it: ivory

@@ -27,7 +27,7 @@ class Origin(val left: Float, val top: Float, val right: Float, val bottom: Floa
     }
 }
 
-/** A page in front of the gallery: a saint, a story or the shelf of stories. */
+/** A page in front of the gallery: a saint, a post or the shelf of posts. */
 abstract class Scene(protected val stage: Stage, val stop: Stop, var origin: Origin?) {
     /** 0 is the shape it came from, 1 fills the screen. A spring, so a page can be turned around halfway. */
     val open = Spring(0f, 15f, 0.0006f)

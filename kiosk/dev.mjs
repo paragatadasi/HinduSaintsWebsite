@@ -4,7 +4,7 @@
  *   npm run kiosk                          build, start, then follow: every saved file and every push rebuilds it
  *   npm run kiosk -- --once                build and start, then stop
  *   npm run kiosk -- --fresh               also read the website again
- *   npm run kiosk -- open saint <slug>     go to a saint, or: open story <shortcode>
+ *   npm run kiosk -- open saint <slug>     go to a saint, or: open post <shortcode>
  *   npm run kiosk -- shot [file.png]       save what the screen shows
  *
  *   --no-window       a tablet without a window, for agents
@@ -216,7 +216,7 @@ async function pull(refused) {
 }
 
 async function open([kind, id]) {
-  if (!["saint", "story"].includes(kind) || !/^[\w-]+$/.test(id ?? "")) stop("Use: open saint <slug>, or: open story <shortcode>");
+  if (!["saint", "post"].includes(kind) || !/^[\w-]+$/.test(id ?? "")) stop("Use: open saint <slug>, or: open post <shortcode>");
   await needTablet();
   await adb("shell", "am", "start", "-n", `${APP}/.MainActivity`, "--es", kind, id);
 }

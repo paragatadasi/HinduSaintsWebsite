@@ -184,7 +184,7 @@ class StaffActivity : Activity() {
         if (!open) return
         val state = app.sync.state
         val archive = app.sync.latest ?: app.shown
-        val here = if (archive == null) "Nothing on this tablet yet." else "${archive.saints.size} saints and ${archive.stories.size} stories on this tablet."
+        val here = if (archive == null) "Nothing on this tablet yet." else "${archive.saints.size} saints and ${archive.posts.size} posts on this tablet."
         content?.text = here + "\n" + when (state.step) {
             Sync.Step.ASKING -> "Asking the website…"
             Sync.Step.FETCHING -> "Fetching picture ${state.done + 1} of ${state.total}."
@@ -360,7 +360,7 @@ class StaffActivity : Activity() {
         private const val IDLE = 180_000L
         private const val LIFT_STEP = 40
 
-        /** Digits of one height, which are easier to read in settings than the old-style ones of the stories. */
+        /** Digits of one height, which are easier to read in settings than the old-style ones of the posts. */
         private const val EVEN_DIGITS = "lnum"
     }
 }

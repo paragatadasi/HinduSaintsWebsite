@@ -29,7 +29,7 @@ everything others push. [AGENTS.md](AGENTS.md) says how to work on it together.
 | --- | --- |
 | `npm run kiosk -- --fresh` | Reads the website again first. |
 | `npm run kiosk -- --once` | Builds and starts, and does not follow. |
-| `npm run kiosk -- open saint <slug>` | Goes straight to a saint. `open story <shortcode>` goes to a post. |
+| `npm run kiosk -- open saint <slug>` | Goes straight to a saint. `open post <shortcode>` goes to a post. |
 | `npm run kiosk -- shot` | Saves a picture of the screen. |
 | `npm run kiosk -- --device <serial>` | Uses a connected phone or tablet instead. |
 
@@ -139,7 +139,7 @@ password=…
 
 For development, a debug build reads content from a website on this computer:
 `adb shell am start -n org.hindusaints.kiosk/.MainActivity --es server http://10.0.2.2:3000`.
-It also opens a scene directly with `--es saint <slug>` or `--es story <shortcode>`.
+It also opens a scene directly with `--es saint <slug>` or `--es post <shortcode>`.
 To see what a change does to every cover, let a debug build write them all to
 `files/covers`: `adb shell am broadcast -n org.hindusaints.kiosk/.PrintCovers`.
 
@@ -162,7 +162,7 @@ adb shell wm size 1080x1920   # "wm size reset" undoes it
 | `app/…/core` | The clock and movements, touch, text, colours |
 | `app/…/stage` | The one view that paints everything, the lower panel, the visitor's path |
 | `app/…/gallery` | The resting screen, the covers at home and the ways to explore |
-| `app/…/scene` | A saint, a story, the shelf of stories |
+| `app/…/scene` | A saint, a post, the shelf of posts |
 | `app/…/content` | The archive, search, and the import |
 | `app/…/image` | Loading and cutting pictures, printing covers |
 | `app/…/system` | Settings, the lock, starting after a restart or a crash |

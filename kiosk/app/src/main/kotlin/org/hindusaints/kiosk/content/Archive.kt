@@ -26,16 +26,16 @@ class Saint(
     val focus: FloatArray,
     val places: List<Named>
 ) {
-    /** Traditions, relatives and stories are filled in once everything is read. */
+    /** Traditions, relatives and posts are filled in once everything is read. */
     var traditions: List<Tradition> = emptyList()
         internal set
     var kin: List<Kin> = emptyList()
         internal set
-    var story: Story? = null
+    var post: Post? = null
         internal set
 
-    /** Films about the saint, newest first. They come beside the story and never take its place. */
-    var reels: List<Story> = emptyList()
+    /** Films about the saint, newest first. They come beside the post and never take its place. */
+    var reels: List<Post> = emptyList()
         internal set
 
     /** The middle of the saint's life, used to place them in time. */
@@ -63,7 +63,7 @@ class Tradition(val index: Int, val id: String, val name: String, val saints: Li
 
 class Place(val index: Int, val id: String, val name: String, val state: Boolean, val latitude: Float, val longitude: Float, val saints: List<Saint>)
 
-class Story(
+class Post(
     val index: Int,
     val id: String,
     val url: String,
@@ -75,7 +75,7 @@ class Story(
     val film: String? = null
 ) {
     /** The saint's name, or the first line of the caption for posts about a theme. */
-    val title: String = saints.firstOrNull()?.name ?: caption?.lineSequence()?.firstOrNull { it.length > 3 }?.trim() ?: "Story"
+    val title: String = saints.firstOrNull()?.name ?: caption?.lineSequence()?.firstOrNull { it.length > 3 }?.trim() ?: "Post"
 }
 
 /** Everything the screen can show, read from content.json. */
@@ -86,13 +86,13 @@ class Archive(
     val traditions: List<Tradition>,
     val places: List<Place>,
     /** Newest first. */
-    val stories: List<Story>
+    val posts: List<Post>
 ) {
     private val saintsById = saints.associateBy { it.id }
-    private val storiesById = stories.associateBy { it.id }
+    private val postsById = posts.associateBy { it.id }
 
     fun saint(id: String) = saintsById[id]
-    fun story(id: String) = storiesById[id]
+    fun post(id: String) = postsById[id]
 
     /** Every picture the archive needs, so a sync knows what is missing. */
     fun images(): List<Pair<Role, String>> = buildList {
@@ -102,14 +102,14 @@ class Archive(
                 add(Role.HERO to it)
             }
         }
-        stories.forEach { story ->
-            add(Role.COVER to story.slides.first())
-            story.slides.forEach { add(Role.SLIDE to it) }
+        posts.forEach { post ->
+            add(Role.COVER to post.slides.first())
+            post.slides.forEach { add(Role.SLIDE to it) }
         }
     }
 
     /** The films of all reels, newest first. */
-    fun films(): List<String> = stories.mapNotNull { it.film }.distinct()
+    fun films(): List<String> = posts.mapNotNull { it.film }.distinct()
 
     companion object {
         const val FORMAT = 1
@@ -155,14 +155,15 @@ class Archive(
                     Place(index, row["id"].asText().orEmpty(), row["name"].asText().orEmpty(), row["scope"].asText() == "state", row["latitude"].asNumber()!!, row["longitude"].asNumber()!!, members(row["saints"]))
                 }
 
-            val stories = root["stories"].asList().map { it.asMap() }
+            // Archives made before the website had stories of its own call the posts that.
+            val posts = (root["posts"] ?: root["stories"]).asList().map { it.asMap() }
                 .map { row -> row to row["slides"].asList().mapNotNull { it.asText() }.filter { it !in without } }
                 .filter { (row, slides) -> row["id"].asText() != null && slides.isNotEmpty() }
                 .mapIndexed { index, (row, slides) ->
-                    Story(index, row["id"].asText()!!, row["url"].asText().orEmpty(), row["postedAt"].asText(), row["caption"].asText(), slides, members(row["saints"]), row["video"].asText())
+                    Post(index, row["id"].asText()!!, row["url"].asText().orEmpty(), row["postedAt"].asText(), row["caption"].asText(), slides, members(row["saints"]), row["video"].asText())
                 }
-            stories.filter { it.film == null }.forEach { story -> story.saints.forEach { if (it.story == null) it.story = story } }
-            saints.forEach { saint -> saint.reels = stories.filter { it.film != null && saint in it.saints } }
+            posts.filter { it.film == null }.forEach { post -> post.saints.forEach { if (it.post == null) it.post = post } }
+            saints.forEach { saint -> saint.reels = posts.filter { it.film != null && saint in it.saints } }
 
             saintRows.forEachIndexed { index, row ->
                 val saint = saints[index]
@@ -172,7 +173,7 @@ class Archive(
                 }
                 saint.kin = connect(saint, known, saints)
             }
-            return Archive(root["version"].asText().orEmpty(), root["site"].asText().orEmpty(), saints, traditions, places, stories)
+            return Archive(root["version"].asText().orEmpty(), root["site"].asText().orEmpty(), saints, traditions, places, posts)
         }
 
         /**

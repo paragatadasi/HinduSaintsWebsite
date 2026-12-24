@@ -4,7 +4,7 @@ import kotlin.math.min
 
 /** How a name is broken into lines on a cover. Sizes are fractions of the cover's width. */
 object Names {
-    private const val ROOM = 0.875f
+    private const val ROOM = 0.824f
     private const val LARGEST = 0.125f
     private const val LARGEST_OF_THREE = 0.1f
 

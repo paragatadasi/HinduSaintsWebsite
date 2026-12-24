@@ -170,7 +170,7 @@ class MainActivity : Activity() {
     override fun onBackPressed() = stage.back()
 
     /**
-     * Debug builds can be sent straight to a saint or story, and to another website:
+     * Debug builds can be sent straight to a saint or post, and to another website:
      * am start -n … --es saint sri-kabir-devji, or --es server http://10.0.2.2:3000
      */
     private fun drive(intent: Intent?) {
@@ -184,9 +184,9 @@ class MainActivity : Activity() {
 
     private fun visit(intent: Intent) {
         val archive = stage.archive ?: return
-        if (stage.resting && (intent.hasExtra("saint") || intent.hasExtra("story"))) stage.begin()
+        if (stage.resting && (intent.hasExtra("saint") || intent.hasExtra("post"))) stage.begin()
         intent.getStringExtra("saint")?.let(archive::saint)?.let { stage.open(Stop.Person(it)) }
-        intent.getStringExtra("story")?.let(archive::story)?.let { stage.open(Stop.Reading(it)) }
+        intent.getStringExtra("post")?.let(archive::post)?.let { stage.open(Stop.Reading(it)) }
         if (intent.hasExtra("rest")) stage.rest()
     }
 

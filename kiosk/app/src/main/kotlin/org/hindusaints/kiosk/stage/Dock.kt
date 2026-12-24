@@ -1,10 +1,12 @@
 package org.hindusaints.kiosk.stage
 
 import android.graphics.Canvas
+import android.graphics.LinearGradient
 import android.graphics.Paint
 import android.graphics.RectF
+import android.graphics.Shader
 import org.hindusaints.kiosk.content.Archive
-import org.hindusaints.kiosk.content.Story
+import org.hindusaints.kiosk.content.Post
 import org.hindusaints.kiosk.core.Frame
 import org.hindusaints.kiosk.core.Grip
 import org.hindusaints.kiosk.core.Palette
@@ -14,6 +16,7 @@ import org.hindusaints.kiosk.core.Spring
 import org.hindusaints.kiosk.core.TextBlock
 import org.hindusaints.kiosk.core.Type
 import org.hindusaints.kiosk.core.drawTextCentred
+import org.hindusaints.kiosk.core.drawTextRight
 import org.hindusaints.kiosk.core.ramp
 import org.hindusaints.kiosk.core.withAlpha
 import org.hindusaints.kiosk.image.Atlas
@@ -23,7 +26,7 @@ import kotlin.math.abs
 
 /**
  * The narrow panel that never leaves: home, back, everything this visitor has seen, and the newest
- * stories. One touch returns to any of it, exactly as it was left.
+ * posts with the way to all of them. One touch returns to any of it, exactly as it was left.
  */
 class Dock(private val stage: Stage) {
     private class Thumb(val stop: Stop) {
@@ -33,7 +36,7 @@ class Dock(private val stage: Stage) {
     }
 
     private val thumbs = ArrayList<Thumb>()
-    private var newest = emptyList<Story>()
+    private var newest = emptyList<Post>()
     private val strip = Scroll(stage.context, sideways = true)
     private val backShown = Spring(0f, 16f, 0.004f)
 
@@ -42,13 +45,14 @@ class Dock(private val stage: Stage) {
     private val marked = Spring(0f, 20f, 0.004f)
 
     private val paint = Paint(Paint.ANTI_ALIAS_FLAG or Paint.FILTER_BITMAP_FLAG)
+    private val veil = Paint().apply { shader = LinearGradient(0f, 0f, VEIL, 0f, Palette.PAPER, Palette.PAPER.withAlpha(0f), Shader.TileMode.CLAMP) }
     private val area = RectF()
     private val label = Type.sans(25f, Palette.INK)
     private val heading = Type.italic(27f, Palette.CLAY)
     private val hint = TextBlock("The saints you meet\nwill wait for you here", Type.italic(28f, Palette.SOFT), 420f, 2, lineSpacing = 1.14f)
 
     fun show(archive: Archive) {
-        newest = archive.stories.take(NEWEST)
+        newest = archive.posts.take(NEWEST)
         thumbs.clear()
     }
 
@@ -102,7 +106,7 @@ class Dock(private val stage: Stage) {
             hint.draw(canvas, STRIP_LEFT + 14f, top + (Screen.DOCK - hint.height) / 2)
             return
         }
-        canvas.drawText("Your path", STRIP_LEFT + 10f, top + 39f, heading)
+        canvas.drawText("Your path", STRIP_LEFT + 10f, top + 35f, heading)
         strip.draw(canvas, STRIP_LEFT, top + PICTURES, STRIP_RIGHT - STRIP_LEFT, 116f) { own ->
             thumbs.forEachIndexed { index, thumb ->
                 val x = STRIP_LEFT + PITCH / 2 + index * PITCH - strip.position
@@ -114,7 +118,7 @@ class Dock(private val stage: Stage) {
                 own.scale(grow, grow)
                 when (val stop = thumb.stop) {
                     is Stop.Person -> stage.printer.stamp(own, stop.saint, -PERSON / 2, -HIGH / 2, PERSON, 1f, met = true)
-                    is Stop.Reading -> cover(own, stop.story, 0f, 0f)
+                    is Stop.Reading -> cover(own, stop.post, 0f, 0f)
                     else -> Unit
                 }
                 own.restore()
@@ -126,11 +130,25 @@ class Dock(private val stage: Stage) {
                 own.drawRect(x - PERSON / 2, top + PICTURES + HIGH + 9f, x + PERSON / 2, top + PICTURES + HIGH + 13f, paint)
             }
         }
+        // Where the path goes on, it fades into the paper instead of ending at a line.
+        fade(canvas, STRIP_LEFT, 1f, top, strip.position)
+        fade(canvas, STRIP_RIGHT, -1f, top, strip.max - strip.position)
     }
 
-    private fun cover(canvas: Canvas, story: Story, x: Float, y: Float) {
-        area.set(x - STORY / 2, y - HIGH / 2, x + STORY / 2, y + HIGH / 2)
-        val bitmap = stage.images.get(Look.COVER, story.slides.first())
+    private fun fade(canvas: Canvas, edge: Float, inward: Float, top: Float, more: Float) {
+        val alpha = ramp(more, 0f, 40f)
+        if (alpha <= 0.01f) return
+        veil.alpha = (255 * alpha).toInt()
+        canvas.save()
+        canvas.translate(edge, 0f)
+        canvas.scale(inward, 1f)
+        canvas.drawRect(0f, top + PICTURES - 2f, VEIL, top + PICTURES + 116f, veil)
+        canvas.restore()
+    }
+
+    private fun cover(canvas: Canvas, post: Post, x: Float, y: Float) {
+        area.set(x - POST / 2, y - HIGH / 2, x + POST / 2, y + HIGH / 2)
+        val bitmap = stage.images.get(Look.COVER, post.slides.first())
         if (bitmap == null) {
             paint.color = Palette.SHADE
             canvas.drawRect(area, paint)
@@ -138,15 +156,17 @@ class Dock(private val stage: Stage) {
         }
         paint.color = BLACK
         canvas.drawBitmap(bitmap, null, area, paint)
-        if (stage.cinema.has(story)) Cinema.mark(canvas, area)
+        if (stage.cinema.has(post)) Cinema.mark(canvas, area)
     }
 
     private fun drawNewest(canvas: Canvas, top: Float) {
-        canvas.drawText("Newest stories", STRIP_RIGHT + 34f, top + 39f, heading)
-        newest.forEachIndexed { index, story -> cover(canvas, story, newestX(index), top + PICTURES + HIGH / 2) }
+        canvas.drawText("Newest posts", STRIP_RIGHT + 34f, top + 35f, heading)
+        Cover.drawArrow(canvas, SEE_ALL, top + 26f, 28f, Palette.CLAY, 2.4f)
+        canvas.drawTextRight("See all", SEE_ALL - 40f, top + 35f, label.apply { color = Palette.CLAY })
+        newest.forEachIndexed { index, post -> cover(canvas, post, newestX(index), top + PICTURES + HIGH / 2) }
     }
 
-    private fun newestX(index: Int) = STRIP_RIGHT + 34f + STORY / 2 + index * 106f
+    private fun newestX(index: Int) = STRIP_RIGHT + 34f + POST / 2 + index * 106f
 
     fun grip(x: Float, y: Float): Grip? {
         val top = Screen.dockTop
@@ -155,14 +175,20 @@ class Dock(private val stage: Stage) {
         return when {
             x < middle -> press(x, y, 0f, middle) { stage.home() }
             x < STRIP_LEFT - 13f -> if (stage.trail.canGoBack) press(x, y, middle, STRIP_LEFT - 14f) { stage.back() } else null
+            x > STRIP_RIGHT + 13f && y < top + PICTURES - 4f -> {
+                area.set(STRIP_RIGHT + 14f, top + 2f, Screen.WIDTH, top + PICTURES - 4f)
+                stage.ripples.on(area, x, y, grip = object : Grip() {
+                    override fun tap(x: Float, y: Float) = stage.open(Stop.Shelf())
+                })
+            }
             x > STRIP_RIGHT + 13f -> {
                 val index = newest.indices.minByOrNull { abs(newestX(it) - x) } ?: return null
-                val story = newest[index]
-                stage.images.get(Look.SLIDE, story.slides.first(), urgent = true)
-                val from = picture(newestX(index), STORY)
+                val post = newest[index]
+                stage.images.get(Look.SLIDE, post.slides.first(), urgent = true)
+                val from = picture(newestX(index), POST)
                 area.set(from.left, from.top, from.right, from.bottom)
                 stage.ripples.on(area, x, y, grip = object : Grip() {
-                    override fun tap(x: Float, y: Float) = stage.open(Stop.Reading(story), from)
+                    override fun tap(x: Float, y: Float) = stage.open(Stop.Reading(post), from)
                 })
             }
             else -> path(x, y)
@@ -193,7 +219,7 @@ class Dock(private val stage: Stage) {
 
             override fun tap(x: Float, y: Float) {
                 val stop = thumb?.stop ?: return
-                stage.open(stop, if (stop is Stop.Person) picture(thumb.x, PERSON, close = true) else picture(thumb.x, STORY))
+                stage.open(stop, if (stop is Stop.Person) picture(thumb.x, PERSON, close = true) else picture(thumb.x, POST))
             }
 
             override fun end() {
@@ -201,7 +227,7 @@ class Dock(private val stage: Stage) {
             }
         }
         if (thumb == null) return grip
-        val from = picture(thumb.x, if (thumb.stop is Stop.Person) PERSON else STORY)
+        val from = picture(thumb.x, if (thumb.stop is Stop.Person) PERSON else POST)
         area.set(from.left.coerceAtLeast(STRIP_LEFT), from.top, from.right.coerceAtMost(STRIP_RIGHT), from.bottom)
         return stage.ripples.on(area, x, y, grip = grip)
     }
@@ -220,12 +246,16 @@ class Dock(private val stage: Stage) {
         const val BACK_X = 206f
         const val STRIP_LEFT = 292f
         const val STRIP_RIGHT = 704f
-        const val PITCH = 102f
 
-        /** Pictures begin this far below the dock's upper edge. A saint is five wide and six high, a story four and five. */
+        /** Four pictures and a part of the fifth, which says that there are more. */
+        const val PITCH = 94f
+        const val VEIL = 46f
+        const val SEE_ALL = 1046f
+
+        /** Pictures begin this far below the dock's upper edge. A saint is five wide and six high, a post four and five. */
         const val PICTURES = 54f
         const val HIGH = 98f
         const val PERSON = HIGH / Atlas.SHAPE
-        const val STORY = HIGH * 0.8f
+        const val POST = HIGH * 0.8f
     }
 }
