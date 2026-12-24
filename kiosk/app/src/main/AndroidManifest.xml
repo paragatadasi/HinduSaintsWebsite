@@ -67,6 +67,12 @@
             </intent-filter>
         </receiver>
 
+        <!-- Only a computer connected over USB holds this permission. -->
+        <receiver
+            android:name=".system.ForgetPin"
+            android:exported="true"
+            android:permission="android.permission.DUMP" />
+
         <receiver
             android:name=".system.AdminReceiver"
             android:exported="true"

@@ -60,6 +60,8 @@ class Settings(context: Context) {
 
     fun choosePin(pin: String) = store.edit().putString("pin", hash(pin)).apply()
 
+    fun forgetPin() = store.edit().remove("pin").apply()
+
     fun isPin(pin: String) = store.getString("pin", null) == hash(pin)
 
     private fun hash(pin: String) = MessageDigest.getInstance("SHA-256").digest("hindu-saints:$pin".toByteArray()).joinToString("") { "%02x".format(it) }

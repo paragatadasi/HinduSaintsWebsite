@@ -64,6 +64,23 @@ object Kiosk {
         }
     }
 
+    /** Undoes everything [lock] did, so the tablet can be used for something else and the app removed. */
+    fun giveUp(activity: Activity) {
+        if (!isOwner(activity)) return
+        val manager = manager(activity)
+        val admin = ComponentName(activity, AdminReceiver::class.java)
+        release(activity)
+        runCatching {
+            manager.clearPackagePersistentPreferredActivities(admin, activity.packageName)
+            manager.setKeyguardDisabled(admin, false)
+            manager.setSystemUpdatePolicy(admin, null)
+            manager.clearUserRestriction(admin, UserManager.DISALLOW_SAFE_BOOT)
+            if (Build.VERSION.SDK_INT >= 28) manager.clearUserRestriction(admin, UserManager.DISALLOW_SYSTEM_ERROR_DIALOGS)
+        }
+        @Suppress("DEPRECATION") runCatching { manager.clearDeviceOwnerApp(activity.packageName) }
+        setHome(activity, false)
+    }
+
     private fun manager(context: Context) = context.getSystemService(Context.DEVICE_POLICY_SERVICE) as DevicePolicyManager
 }
 

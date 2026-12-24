@@ -147,7 +147,7 @@ class StaffActivity : Activity() {
 
         list.section("Tablet")
         list.addView(text(describeTablet(), 30f, Palette.MUTED))
-        if (!Kiosk.isOwner(this)) {
+        if (Kiosk.isOwner(this)) list.addView(unlock()) else {
             list.addView(switch("Open by itself after a restart", settings.home) {
                 settings.home = it
                 Kiosk.setHome(this, it)
@@ -240,6 +240,22 @@ class StaffActivity : Activity() {
                 window.fillScreen()
             }, LinearLayout.LayoutParams(190.units, WRAP_CONTENT).apply { leftMargin = 18.units })
         }
+    }
+
+    /** Locking again needs the installation script, so this asks twice. */
+    private fun unlock(): View {
+        var sure = false
+        lateinit var button: TextView
+        button = button("Unlock this tablet for other uses") {
+            if (sure) {
+                Kiosk.giveUp(this)
+                showSettings()
+            } else {
+                sure = true
+                button.text = "Visitors can then leave the app. Unlock?"
+            }
+        }
+        return button
     }
 
     private fun describeTablet(): String {
