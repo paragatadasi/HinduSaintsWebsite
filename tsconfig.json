@@ -10,6 +10,8 @@
     "module": "esnext",
     "moduleResolution": "bundler",
     "resolveJsonModule": true,
+    "allowArbitraryExtensions": true,
+    "noUncheckedSideEffectImports": false,
     "isolatedModules": true,
     "jsx": "preserve",
     "incremental": true,
