@@ -183,3 +183,30 @@ candidate enumeration, import retries, and independent results in a review batch
 
 The additive migration is 20261113000000_carousel_extraction. Run it in the
 deployment migration phase. The feature adds no environment variables.
+
+## Browser import controls
+
+The protected Instagram queue links to /admin/instagram/extractions. Search by
+saint name or alias and select the explicit matched carousel. This specific-item
+chooser applies no assumed date cutoff. Load source to obtain the source JSON,
+fingerprint and ordered cached-slide links.
+
+Paste or choose an extraction JSON file. The form fills omitted saint ID, item ID,
+and source fingerprint. It supplies its own request UUID, replacing an uploaded
+request UUID, and retains it for retries. Supplied saint/item IDs must match the selected source.
+It checks the complete UTF-8 request size, submits to the existing protected API,
+and compares the saved rawOutput and document through a fresh GET. Uncertain
+retries retain the same request UUID and payload. The saved ID links to a private
+detail page showing the stored output, document and full JSON read-back.
+
+The import controls require the same Instagram review access as the API. Saving
+requires long-form editing permission. Existing metadata, version and source
+checks remain server-side. The initial controls support extraction submission and
+read-back; agent review requests continue through the existing review API.
+
+## Carousel archive import
+
+The protected /admin/instagram/extractions chooser/import and its saved detail
+page reuse ReviewWorkflow, ReviewSection, admin-field and admin-form-button.
+The integration review locations are the source chooser, loaded source reference,
+editable JSON import, validation failure, uncertain retry and verified read-back.
