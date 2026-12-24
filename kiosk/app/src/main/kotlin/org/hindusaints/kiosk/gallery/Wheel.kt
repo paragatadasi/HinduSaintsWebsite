@@ -18,7 +18,6 @@ import org.hindusaints.kiosk.image.Atlas
 import org.hindusaints.kiosk.image.Cover
 import org.hindusaints.kiosk.image.Look
 import org.hindusaints.kiosk.stage.Origin
-import org.hindusaints.kiosk.stage.Stop
 import kotlin.math.hypot
 
 /**
@@ -36,8 +35,13 @@ class Wheel(gallery: Gallery) : Arrangement(gallery) {
     private val press = Spring(0f, 26f)
     private var since = 0f
 
-    /** Whom the sun introduces next, chosen early so the page is ready when it is touched. */
-    private var next: Saint? = null
+    /** How many cards further on the one lies whom the sun introduces next. Chosen early, so the covers on the way are ready. */
+    private var way = 0
+    private var chosenAt = -1
+
+    /** On the way to somebody, and since when the hand has come to rest there. */
+    private var bound = false
+    private var arrived = 0.0
 
     private val sunY get() = Screen.waysTop - 204f * Screen.fit
     private val sun get() = SUN * Screen.fit
@@ -57,7 +61,8 @@ class Wheel(gallery: Gallery) : Arrangement(gallery) {
 
     override fun begin() {
         measure()
-        introduce()
+        bound = false
+        chosenAt = -1
     }
 
     /** Two covers of the same colour never lie next to each other, as long as there are others. */
@@ -77,28 +82,35 @@ class Wheel(gallery: Gallery) : Arrangement(gallery) {
         return order
     }
 
-    private fun introduce() {
-        next = saints.filter { it.portrait != null && it !== next && !gallery.stage.trail.met(it) }.randomOrNull() ?: saints.random()
-        gallery.stage.images.get(Look.HERO, next?.portrait)
-        gallery.stage.images.get(Look.WORDS, next?.id)
+    /** The hand was shuffled, so whoever lies a few cards on is there by chance. Saints already met are passed by. */
+    private fun choose() {
+        chosenAt = fan.front
+        val last = fan.members.size - 1
+        val near = (NEAREST..FARTHEST).filter { it <= last }.shuffled()
+        way = (near + (FARTHEST + 1..last)).firstOrNull { step -> fan.ahead(step)?.let { !gallery.stage.trail.met(it) } == true } ?: near.firstOrNull() ?: last
+        val images = gallery.stage.images
+        for (step in 1 until way.coerceAtMost(FARTHEST)) images.get(Look.SMALL, fan.ahead(step)?.id)
+        fan.ahead(way)?.let {
+            images.get(Look.HERO, it.portrait)
+            images.get(Look.WORDS, it.id)
+        }
     }
 
     fun spin(by: Int) = fan.spin(by)
 
     override fun place(saint: Int, spot: Spot) = rest(spot)
     override fun delay(saint: Int) = 0f
-    override fun origin(saint: Saint) = fan.origin(saint) ?: if (saint === introduced) sunOrigin() else null
-    private var introduced: Saint? = null
-
-    private fun sunOrigin() = Origin(Screen.WIDTH / 2 - sun, sunY - sun, Screen.WIDTH / 2 + sun, sunY + sun, corner = sun, close = true, tint = Palette.SUN)
+    override fun origin(saint: Saint) = fan.origin(saint)
 
     override fun step() {
         fan.update()
         // The picture keeps the size it has when somebody touches the screen, and forgets it on the way to the card.
         if (gallery.rest.target < 1f) {
             if (gallery.rest.still) since = 0f
+            if (bound) meet() else if (!fan.moving && fan.front != chosenAt) choose()
             return
         }
+        bound = false
         since += Frame.step
         Frame.drift()
         if (since > 1f) fan.following?.let(poster::prepare)
@@ -145,10 +157,12 @@ class Wheel(gallery: Gallery) : Arrangement(gallery) {
 
     override fun grip(x: Float, y: Float): Grip? {
         if (y > Screen.waysTop) return null
+        val onTheWay = bound
+        bound = false
         if (hypot(x - 540f, y - sunY) < sun + 16f) {
             press.to(1f)
             return object : Grip() {
-                override fun tap(x: Float, y: Float) = encounter()
+                override fun tap(x: Float, y: Float) = if (onTheWay) hurry() else encounter()
                 override fun end() = press.to(0f)
             }
         }
@@ -172,18 +186,53 @@ class Wheel(gallery: Gallery) : Arrangement(gallery) {
         }
     }
 
+    /** Leafs through the hand to somebody, and then opens their card as a finger would. */
     private fun encounter() {
-        val saint = next ?: return
-        introduced = saint
+        if (fan.moving || fan.front != chosenAt) {
+            fan.arrive()
+            choose()
+        }
+        val saint = fan.ahead(way) ?: return
         gallery.stage.images.get(Look.HERO, saint.portrait, urgent = true)
-        gallery.stage.open(Stop.Person(saint), sunOrigin())
-        introduce()
+        gallery.stage.images.get(Look.WORDS, saint.id, urgent = true)
+        bound = true
+        arrived = 0.0
+        fan.travel(way, 700f + 130f * way.coerceAtMost(FARTHEST))
+    }
+
+    /** Whoever touches the sun again does not want to wait. */
+    private fun hurry() {
+        fan.arrive()
+        open()
+    }
+
+    private fun meet() {
+        // Something else was opened on the way.
+        if (gallery.stage.front != null) bound = false else {
+            Frame.wake()
+            if (fan.moving) return
+            if (arrived == 0.0) arrived = Frame.now
+            if (Frame.now - arrived >= LOOK) open()
+        }
+    }
+
+    private fun open() {
+        bound = false
+        val saint = fan.members.getOrNull(fan.front) ?: return
+        gallery.open(saint, fan.origin())
     }
 
     private companion object {
         /** How long a cover stays on the resting screen, in seconds. */
         const val STAY = 8f
         const val SUN = 112f
+
+        /** How many cards the sun leafs through. */
+        const val NEAREST = 7
+        const val FARTHEST = 11
+
+        /** Milliseconds to see who it is before the card opens. */
+        const val LOOK = 180.0
         const val ARROW = 268f
     }
 }

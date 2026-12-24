@@ -17,7 +17,7 @@ const val SAMPLE = """{
   ],
   "traditions": [{"id": "bhakti", "name": "Bhakti", "saints": ["kabir", "mira"]}, {"id": "empty", "name": "Empty", "saints": ["hidden"]}],
   "places": [{"id": "varanasi", "name": "Varanasi", "scope": "city", "latitude": 25.3, "longitude": 83.0, "saints": ["kabir", "ravidas"]}, {"id": "nowhere", "name": "Nowhere", "saints": ["mira"]}],
-  "stories": [
+  "posts": [
     {"id": "new", "url": "https://www.instagram.com/p/new/", "slides": ["/media/m1.jpg", "/media/m2.jpg"], "saints": ["mira"]},
     {"id": "old", "caption": "Ten\nWhat a guru is", "slides": ["/media/g1.jpg"], "saints": []},
     {"id": "gone", "slides": [], "saints": ["kabir"]}
@@ -30,28 +30,34 @@ class ArchiveTest {
     private val archive = sample()
     private fun names(typed: String) = archive.find(typed).map { it.id }
 
+    @Test
+    fun readsPostsUnderTheirEarlierName() {
+        val archive = Archive.read(SAMPLE.replace("\"posts\": [", "\"stories\": ["))
+        assertEquals(listOf("new", "old"), archive.posts.map { it.id })
+    }
+
     @Test fun `keeps what can be shown and drops what cannot`() {
-        assertEquals(listOf("new", "old"), archive.stories.map { it.id })
+        assertEquals(listOf("new", "old"), archive.posts.map { it.id })
         assertEquals(listOf("varanasi"), archive.places.map { it.id })
         assertEquals(listOf("bhakti"), archive.traditions.map { it.id })
-        assertEquals("What a guru is", archive.story("old")!!.title)
-        assertEquals("new", archive.saint("mira")!!.story!!.id)
-        assertNull(archive.saint("kabir")!!.story)
+        assertEquals("What a guru is", archive.post("old")!!.title)
+        assertEquals("new", archive.saint("mira")!!.post!!.id)
+        assertNull(archive.saint("kabir")!!.post)
     }
 
     @Test fun `a picture that cannot be fetched leaves no empty page`() {
         val less = sample(setOf("/media/m2.jpg", "/media/g1.jpg", "/media/mira.jpg"))
-        assertEquals(listOf("/media/m1.jpg"), less.story("new")!!.slides)
-        assertNull(less.story("old"))
+        assertEquals(listOf("/media/m1.jpg"), less.post("new")!!.slides)
+        assertNull(less.post("old"))
         assertNull(less.saint("mira")!!.portrait)
     }
 
-    @Test fun `a newer reel comes beside the story and does not take its place`() {
+    @Test fun `a newer reel comes beside the post and does not take its place`() {
         val reel = """{"id": "reel", "slides": ["/media/r.jpg"], "video": "/media/r.mp4", "saints": ["mira", "kabir"]},"""
-        val archive = Archive.read(SAMPLE.replace("\"stories\": [", "\"stories\": [$reel"))
-        assertEquals("new", archive.saint("mira")!!.story!!.id)
+        val archive = Archive.read(SAMPLE.replace("\"posts\": [", "\"posts\": [$reel"))
+        assertEquals("new", archive.saint("mira")!!.post!!.id)
         assertEquals(listOf("reel"), archive.saint("mira")!!.reels.map { it.id })
-        assertNull(archive.saint("kabir")!!.story)
+        assertNull(archive.saint("kabir")!!.post)
         assertEquals(listOf("reel"), archive.saint("kabir")!!.reels.map { it.id })
         assertEquals(listOf("/media/r.mp4"), archive.films())
         assertEquals("film/", filmOf("/media/r.mp4").take(5))

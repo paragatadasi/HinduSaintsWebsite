@@ -14,7 +14,7 @@ import android.view.Surface
 import android.view.TextureView
 import android.widget.FrameLayout
 import org.hindusaints.kiosk.content.Library
-import org.hindusaints.kiosk.content.Story
+import org.hindusaints.kiosk.content.Post
 import org.hindusaints.kiosk.core.Frame
 import org.hindusaints.kiosk.core.Palette
 import org.hindusaints.kiosk.core.withAlpha
@@ -53,15 +53,15 @@ class Cinema(context: Context, private val library: Library) : FrameLayout(conte
         setWillNotDraw(false)
     }
 
-    /** Whether the film of [story] is on the tablet. */
-    fun has(story: Story): Boolean = story.film?.let { film -> here.getOrPut(film) { library.hasFilm(film) } } ?: false
+    /** Whether the film of [post] is on the tablet. */
+    fun has(post: Post): Boolean = post.film?.let { film -> here.getOrPut(film) { library.hasFilm(film) } } ?: false
 
     /** Films have arrived or gone. */
     fun look() = here.clear()
 
-    fun play(story: Story, owner: Scene, ended: () -> Unit) {
+    fun play(post: Post, owner: Scene, ended: () -> Unit) {
         stop()
-        val film = story.film ?: return
+        val film = post.film ?: return
         val player = MediaPlayer()
         this.player = player
         this.film = film

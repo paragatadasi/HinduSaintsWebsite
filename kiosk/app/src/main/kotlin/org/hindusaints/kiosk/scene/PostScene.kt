@@ -37,15 +37,15 @@ import kotlin.math.roundToInt
  * An Instagram post, read like a book. Pages follow the finger one to one, the arrows sit at hand
  * height, and the line below them can be dragged to leaf through quickly.
  *
- * A reel is a story with one page that plays by itself once it has opened. The line then runs through the film.
+ * A reel is a post with one page that plays by itself once it has opened. The line then runs through the film.
  */
-class StoryScene(stage: Stage, private val reading: Stop.Reading, from: Origin?) : Scene(stage, reading, from) {
-    private val story = reading.story
-    private val saint = story.saints.firstOrNull()
-    private val pages = story.slides
+class PostScene(stage: Stage, private val reading: Stop.Reading, from: Origin?) : Scene(stage, reading, from) {
+    private val post = reading.post
+    private val saint = post.saints.firstOrNull()
+    private val pages = post.slides
 
     private val cinema = stage.cinema
-    private val film = cinema.has(story)
+    private val film = cinema.has(post)
 
     /** The film has begun once. After its end it waits for a touch. */
     private var begun = false
@@ -63,9 +63,9 @@ class StoryScene(stage: Stage, private val reading: Stop.Reading, from: Origin?)
     private val goal get() = turn.target.roundToInt()
     private var held = false
 
-    private val date = story.postedAt?.let(::readableDate).orEmpty()
+    private val date = post.postedAt?.let(::readableDate).orEmpty()
     private val small = Type.italic(30f, Palette.SOFT)
-    private val title = fittingText(story.title, Screen.WIDTH - 2 * Screen.EDGE - small.measureText(date) - if (saint != null) 188f else 40f, 47f, 34f, 1) { Type.serif(it) }
+    private val title = fittingText(post.title, Screen.WIDTH - 2 * Screen.EDGE - small.measureText(date) - if (saint != null) 188f else 40f, 47f, 34f, 1) { Type.serif(it) }
     private val number = Type.serif(46f)
     private val done = Type.italic(46f)
     private val paint = Paint(Paint.ANTI_ALIAS_FLAG)
@@ -119,7 +119,7 @@ class StoryScene(stage: Stage, private val reading: Stop.Reading, from: Origin?)
 
     private fun begin() {
         begun = true
-        cinema.play(story, this) { if (goal == 0) turnTo(last) }
+        cinema.play(post, this) { if (goal == 0) turnTo(last) }
     }
 
     /** A touch on the film stops it, and the next one lets it go on. */
@@ -282,7 +282,7 @@ class StoryScene(stage: Stage, private val reading: Stop.Reading, from: Origin?)
         private val on = cinema.running
 
         init {
-            if (cinema.owner !== this@StoryScene) begin() else cinema.pause()
+            if (cinema.owner !== this@PostScene) begin() else cinema.pause()
         }
 
         fun at(x: Float) = cinema.seek(((x - LEFT) / (RIGHT - LEFT) * cinema.length).toInt().coerceIn(0, (cinema.length - 200).coerceAtLeast(0)))
@@ -348,13 +348,13 @@ class StoryScene(stage: Stage, private val reading: Stop.Reading, from: Origin?)
         }
     }
 
-    /** After the last page: the saint, a link to take away, and more stories. */
+    /** After the last page: the saint, a link to take away, and more posts. */
     private inner class Ending {
         private val heading = if (saint != null) Heading("Now meet", "the saint", 62f) else Heading("The", "end", 62f)
-        private val more = Heading("More", "stories", 62f)
-        private val stories = stage.archive?.stories.orEmpty().let { all -> (1..4).mapNotNull { step -> all.getOrNull((story.index + step) % all.size) } }.filter { it !== story }
-        private val qr = Qr(stage.images, story.url.ifEmpty { stage.site })
-        private val note = TextBlock("This story\nis on Instagram", Type.serif(44f), 360f, 3, lineSpacing = 1.04f)
+        private val more = Heading("More", "posts", 62f)
+        private val posts = stage.archive?.posts.orEmpty().let { all -> (1..4).mapNotNull { step -> all.getOrNull((post.index + step) % all.size) } }.filter { it !== post }
+        private val qr = Qr(stage.images, post.url.ifEmpty { stage.site })
+        private val note = TextBlock("This post\nis on Instagram", Type.serif(44f), 360f, 3, lineSpacing = 1.04f)
         private val hint = TextBlock("Point your phone’s camera at the code, or follow @hindu_saints.", Type.serif(30f, Palette.SOFT), 350f, 5, lineSpacing = 1.22f)
 
         // Spread over the room there is, so a taller or shorter panel stays balanced.
@@ -373,8 +373,8 @@ class StoryScene(stage: Stage, private val reading: Stop.Reading, from: Origin?)
             qr.draw(canvas, x, coverTop + 4f, QR, alpha)
             note.draw(canvas, x, coverTop + QR + 40f, alpha)
             hint.draw(canvas, x, coverTop + QR + 40f + note.height + 12f, alpha)
-            if (stories.isNotEmpty()) more.draw(canvas, 0f, moreTop + 48f, alpha)
-            stories.forEachIndexed { index, other ->
+            if (posts.isNotEmpty()) more.draw(canvas, 0f, moreTop + 48f, alpha)
+            posts.forEachIndexed { index, other ->
                 val bitmap = stage.images.get(Look.COVER, other.slides.first())
                 area.set(index * PITCH, coversTop, index * PITCH + COVER_WIDE, coversTop + COVER_HIGH)
                 if (bitmap != null) picture.draw(canvas, bitmap, area, alpha)
@@ -389,7 +389,7 @@ class StoryScene(stage: Stage, private val reading: Stop.Reading, from: Origin?)
 
         fun place(stop: Stop): Origin? = when {
             stop is Stop.Person && stop.saint === saint -> large
-            stop is Stop.Reading -> stories.indexOf(stop.story).takeIf { it >= 0 }?.let(::coverAt)
+            stop is Stop.Reading -> posts.indexOf(stop.post).takeIf { it >= 0 }?.let(::coverAt)
             else -> null
         }
 
@@ -400,10 +400,10 @@ class StoryScene(stage: Stage, private val reading: Stop.Reading, from: Origin?)
                 stage.images.get(Look.WORDS, saint.id, urgent = true)
                 return large to { stage.open(Stop.Person(saint), large) }
             }
-            for (index in stories.indices) {
+            for (index in posts.indices) {
                 val at = coverAt(index)
                 if (x !in at.left..at.right || y !in at.top..at.bottom) continue
-                val other = stories[index]
+                val other = posts[index]
                 stage.images.get(Look.SLIDE, other.slides.first(), urgent = true)
                 return at to { stage.open(Stop.Reading(other), at, page = 0) }
             }
@@ -423,7 +423,7 @@ class StoryScene(stage: Stage, private val reading: Stop.Reading, from: Origin?)
         private const val COVER_HIGH = 271f
         private const val PITCH = 241f
 
-        /** The line that shows how far the story has been read. */
+        /** The line that shows how far the post has been read. */
         private const val LEFT = 197f
         private const val RIGHT = 883f
 

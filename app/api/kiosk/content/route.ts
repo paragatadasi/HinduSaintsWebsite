@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { matchesEtag } from "@/lib/http-etag";
 import { getKioskContent } from "@/lib/kiosk-data";
 
 export const runtime = "nodejs";
@@ -13,13 +14,8 @@ export async function GET(request: Request) {
   const etag = `"${content.version}"`;
   const headers = { "Cache-Control": "public, max-age=60", ETag: etag };
 
-  if (matches(request.headers.get("if-none-match"), etag)) {
+  if (matchesEtag(request.headers.get("if-none-match"), etag)) {
     return new NextResponse(null, { status: 304, headers });
   }
   return NextResponse.json(content, { headers });
-}
-
-/** Proxies that compress a response mark its tag as weak, so W/ is ignored. */
-function matches(header: string | null, etag: string) {
-  return header?.split(",").some((candidate) => candidate.trim().replace(/^W\//, "").replace(/-gzip"$/, "\"") === etag) ?? false;
 }

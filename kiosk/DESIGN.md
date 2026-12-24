@@ -12,6 +12,10 @@ through the centuries, on the map of India, by tradition. Nothing has to be read
 or typed to meet one. The sun, "Encounter a saint", chooses for those who don't
 know whom to look for.
 
+**Chance is a journey.** "Encounter a saint" leafs through seven to eleven covers
+and comes to rest on somebody the visitor has not met, whose cover then opens as it
+does under a finger. A second touch arrives at once, any other touch calls it off.
+
 **One touch, one step.** Tapping does everything. Dragging adds to it (throw the
 covers, slide over the map to find a place) but is never the only way. A touch is
 answered in the next picture the screen draws, and nobody waits for a movement
@@ -24,7 +28,7 @@ what lies behind it.
 
 **The way back is always visible.** The narrow panel at the bottom stays on every
 screen. It holds Home, Back, the path of this visit as small pictures, and the
-newest stories. A cover becomes the page and shrinks back into its place, on the
+newest posts with the way to all of them. A cover becomes the page and shrinks back into its place, on the
 map as well, so visitors can see where they are. Saints they have met keep their
 own colours.
 
@@ -39,16 +43,16 @@ saint after another fills the whole screen and invites the next person. Any touc
 keeps the place.
 
 **Nobody gets lost outside.** Links to Instagram and the website are QR codes,
-so people take the story with them on their own phone. No sign-in, no address
+so people take what they read with them on their own phone. No sign-in, no address
 bar, no keyboard except in "Find".
 
 **The images are sacred.** Posts are shown as the website has them. On a cover the
 portrait is cropped, printed in the ink of the cover and fades into its colour.
 The name begins below the face. Nothing is generated, retouched or cut out.
-Missing dates or stories are left out instead of being filled in.
+Missing dates or texts are left out instead of being filled in.
 
 A reel plays by itself when it has opened, because whoever touched it asked for it.
-It plays once: at the end the page turns to the saint and to more stories, so the
+It plays once: at the end the page turns to the saint and to more posts, so the
 screen never loops in an empty hall. It plays from the tablet, inside its page, and
 while it runs the screen does not ask whether anybody is there.
 
@@ -63,6 +67,18 @@ saints need no designer. [The exchange with the website's agent](../docs/design/
 explains the rule and what each side takes from the other.
 
 Android has no Georgia. Gelasio is free and made to the same widths.
+
+**The museum is a plan, not a list.** The rooms are seen from above, with the names of
+the regions on the free floor beside them. A finger on a vitrine or a region brings its
+saints out as covers, in the same row as on the map of India. Everybody in a vitrine is
+named, but only those with a page are covers: a cover opens, a grey name does not.
+The rooms come from a private file, `museum.json`. Without it the page and its entry do
+not exist. Who stands where can also come from the website, once its team allows it.
+
+Inside a cover the border is nine hundredths of its width on every side.
+
+What comes from Instagram is a **post**. "Story" is kept for the stories the website
+is getting. Names of files and fields made earlier may still say it.
 
 ## How it stays fast
 

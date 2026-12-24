@@ -6,7 +6,7 @@ import android.graphics.Paint
 import android.graphics.RectF
 import org.hindusaints.kiosk.core.withAlpha
 
-/** Draws a page of a story or its cover. They have square corners, so this is always one simple call. */
+/** Draws a page of a post or its cover. They have square corners, so this is always one simple call. */
 class Picture {
     private val paint = Paint(Paint.FILTER_BITMAP_FLAG or Paint.ANTI_ALIAS_FLAG)
 

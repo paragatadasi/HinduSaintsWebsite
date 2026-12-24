@@ -49,7 +49,7 @@ class Gallery(val stage: Stage) {
         private set
     private var current: Arrangement? = null
     private var previous: Arrangement? = null
-    private val ways = Ways(this)
+    private lateinit var ways: Ways
 
     /** The pile the stamps are dealt from: the middle of the cards at home. */
     val pileX = Screen.WIDTH / 2
@@ -70,13 +70,15 @@ class Gallery(val stage: Stage) {
         left = Array(archive.saints.size) { Spot() }
         began = DoubleArray(archive.saints.size)
         lasts = FloatArray(archive.saints.size)
-        arrangements = mapOf(
+        ways = Ways(this)
+        arrangements = listOfNotNull(
             View.HOME to Wheel(this),
             View.TIME to Time(this),
             View.PLACES to Places(this),
             View.TRADITIONS to Traditions(this),
+            archive.museum?.let { View.MUSEUM to Rooms(this, it) },
             View.FIND to Find(this)
-        )
+        ).toMap()
         current = null
         previous = null
         arrange(View.HOME, instantly = true)

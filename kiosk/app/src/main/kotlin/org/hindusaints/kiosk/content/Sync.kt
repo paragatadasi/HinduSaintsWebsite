@@ -1,5 +1,10 @@
 package org.hindusaints.kiosk.content
 
+import org.hindusaints.kiosk.core.Json
+import org.hindusaints.kiosk.core.asList
+import org.hindusaints.kiosk.core.asMap
+import org.hindusaints.kiosk.core.asNumber
+import org.hindusaints.kiosk.core.asText
 import android.content.Context
 import android.os.Handler
 import android.os.HandlerThread
@@ -128,6 +133,7 @@ class Sync(context: Context, private val library: Library, private val settings:
     /** Gives the milliseconds until it is worth asking again: soon when only the connection failed. */
     private fun import(): Long = try {
         work()
+        positions()
         films()
         EVERY
     } catch (problem: Exception) {
@@ -162,6 +168,20 @@ class Sync(context: Context, private val library: Library, private val settings:
         shown = archive.version
         latest = archive
         tell(State(Step.IMPORTED, jobs.size, jobs.size, unusable.size))
+        main.post { onImport() }
+    }
+
+    /** Who stands in which vitrine. The website answers 404 until its team makes this public; the tablet then keeps what it has. */
+    private fun positions() {
+        if (!library.hasPlan()) return
+        val before = library.positions()
+        val connection = connect("${settings.server}/api/kiosk/museum")
+        before?.let { Json.parse(it).asMap()["version"].asText() }?.let { connection.setRequestProperty("If-None-Match", "\"$it\"") }
+        if (connection.responseCode != HttpURLConnection.HTTP_OK) return
+        val text = connection.inputStream.use { it.readBytes().decodeToString() }
+        val answer = runCatching { Json.parse(text).asMap() }.getOrNull() ?: return
+        if (answer["format"].asNumber()?.toInt() != 1 || answer["vitrines"].asList().isEmpty() || text == before) return
+        keep(Library.POSITIONS, text)
         main.post { onImport() }
     }
 

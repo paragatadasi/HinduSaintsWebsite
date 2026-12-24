@@ -24,10 +24,13 @@ enum class Icon(build: Path.() -> Unit) {
         moveTo(24f, 35f); cubicTo(34f, 34f, 40f, 27f, 39.5f, 17.5f); cubicTo(35.5f, 18f, 32.5f, 19.5f, 30.2f, 22f)
         moveTo(13f, 40f); lineTo(35f, 40f)
     }),
-    STORY({
-        addRoundRect(9f, 8f, 31f, 37f, 4f, 4f, Path.Direction.CW)
-        moveTo(35.5f, 12.5f); cubicTo(38f, 12.8f, 39.5f, 14.4f, 39.5f, 17f); lineTo(39.5f, 37f)
-        cubicTo(39.5f, 40f, 38f, 41.5f, 35f, 41.5f); lineTo(16f, 41.5f)
+    /** A front with columns. */
+    MUSEUM({
+        moveTo(7f, 18f); lineTo(24f, 8f); lineTo(41f, 18f); close()
+        moveTo(12f, 23f); lineTo(12f, 35f)
+        moveTo(24f, 23f); lineTo(24f, 35f)
+        moveTo(36f, 23f); lineTo(36f, 35f)
+        moveTo(7f, 40f); lineTo(41f, 40f)
     }),
     FIND({
         addCircle(21f, 21f, 13f, Path.Direction.CW)

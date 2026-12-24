@@ -1,7 +1,7 @@
 package org.hindusaints.kiosk.stage
 
 import org.hindusaints.kiosk.content.Saint
-import org.hindusaints.kiosk.content.Story
+import org.hindusaints.kiosk.content.Post
 
 /** Somewhere the visitor can be. It remembers what they were looking at, so coming back changes nothing. */
 sealed class Stop {
@@ -21,21 +21,21 @@ sealed class Stop {
     }
 
     /** After the last [page] comes the ending. */
-    class Reading(val story: Story, var page: Int = 0) : Stop() {
-        override val key = "story:${story.id}"
+    class Reading(val post: Post, var page: Int = 0) : Stop() {
+        override val key = "post:${post.id}"
     }
 
     class Shelf : Stop() {
-        override val key = "stories"
+        override val key = "posts"
         var scroll = 0f
     }
 }
 
 /** The ways all saints are laid out. */
-enum class View { HOME, TIME, PLACES, TRADITIONS, FIND }
+enum class View { HOME, TIME, PLACES, TRADITIONS, MUSEUM, FIND }
 
 /**
- * Where the visitor has been. [path] is what the dock shows: each saint and story once, in the order
+ * Where the visitor has been. [path] is what the dock shows: each saint and post once, in the order
  * they were first met. Back follows every step, including the ways of looking at all of them.
  */
 class Trail(private val home: Stop = Stop.Gallery(View.HOME)) {
