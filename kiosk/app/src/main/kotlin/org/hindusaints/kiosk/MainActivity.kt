@@ -32,7 +32,7 @@ class MainActivity : Activity() {
 
     private val tick = object : Runnable {
         override fun run() {
-            stage.tick()
+            stage.watch()
             keepNight()
             clock.postDelayed(this, 1000)
         }
@@ -62,7 +62,7 @@ class MainActivity : Activity() {
         drive(intent)
     }
 
-    /** The names are written before the first layout, in the size this screen needs. */
+    /** Pictures are prepared before the first layout, in the size this screen needs. */
     @Suppress("DEPRECATION")
     private fun measure() {
         val display = DisplayMetrics().also { windowManager.defaultDisplay.getRealMetrics(it) }
@@ -78,7 +78,7 @@ class MainActivity : Activity() {
                 stage.archive != null && !stage.resting -> fresh = true
                 else -> {
                     app.shown = loaded.archive
-                    stage.show(loaded.archive, loaded.atlas, loaded.names, loaded.faces, loaded.site)
+                    stage.show(loaded.archive, loaded.atlas, loaded.covers, loaded.site)
                     app.sync.tidy(loaded.archive)
                 }
             }

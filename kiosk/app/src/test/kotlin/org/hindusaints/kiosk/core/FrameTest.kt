@@ -49,20 +49,50 @@ class FrameTest {
         assertEquals(Frame.Next.NEVER, Frame.end())
     }
 
-    @Test fun `a throw past the end comes back to it`() {
+    /** Where a spring is after [milliseconds], drawn in steps of [step]. */
+    private fun after(milliseconds: Int, step: Long, spring: Spring): Float {
+        repeat((milliseconds / step).toInt()) { frame(step); spring.value; Frame.end() }
+        return spring.value
+    }
+
+    @Test fun `a spring arrives without swinging past its target`() {
         Frame.rest()
-        val scroll = Scroll(0f, 500f)
-        scroll.position = 450f
-        scroll.release(4_000f)
-        var furthest = 0f
-        repeat(240) {
+        frame()
+        val spring = Spring(0f)
+        spring.to(1f)
+        var before = 0f
+        repeat(90) {
             frame()
-            scroll.step()
-            furthest = maxOf(furthest, scroll.position)
+            val now = spring.value
+            assertTrue("$now after $before", now in before..1f)
+            before = now
             Frame.end()
         }
-        assertTrue("went to $furthest", furthest in 500f..800f)
-        assertEquals(500f, scroll.position)
-        assertFalse(scroll.moving)
+        assertTrue(spring.still)
+        assertEquals(1f, spring.value)
+    }
+
+    @Test fun `a spring moves the same on a slow tablet as on a fast one`() {
+        Frame.rest()
+        frame()
+        val fast = after(160, 8, Spring(0f).apply { to(1f) })
+        val slow = after(160, 40, Spring(0f).apply { to(1f) })
+        assertEquals(fast, slow, 0.0005f)
+    }
+
+    @Test fun `a spring that is turned around keeps its speed`() {
+        Frame.rest()
+        frame()
+        val spring = Spring(0f)
+        spring.to(1f)
+        after(64, 16, spring)
+        val speed = spring.speed
+        assertTrue(speed > 0f)
+        spring.to(0f)
+        assertEquals(speed, spring.speed)
+        val turned = spring.value
+        frame(4)
+        assertTrue("goes on for a moment before it comes back", spring.value > turned)
+        Frame.end()
     }
 }

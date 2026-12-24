@@ -28,9 +28,9 @@ class Speed(private val stage: Stage, private val done: (String) -> Unit) {
             { stage.back() },
             { stage.open(Stop.Person(told[told.size / 2])) },
             { stage.home() },
-            { stage.open(Stop.Sky(View.TIME)) },
-            { stage.open(Stop.Sky(View.PLACES)) },
-            { stage.open(Stop.Sky(View.TRADITIONS)) },
+            { stage.open(Stop.Gallery(View.TIME)) },
+            { stage.open(Stop.Gallery(View.PLACES)) },
+            { stage.open(Stop.Gallery(View.TRADITIONS)) },
             { stage.open(Stop.Shelf()) },
             { stage.home() },
             {

@@ -1,0 +1,61 @@
+package org.hindusaints.kiosk.gallery
+
+import android.graphics.Canvas
+import org.hindusaints.kiosk.content.Saint
+import org.hindusaints.kiosk.core.Screen
+import org.hindusaints.kiosk.core.Type
+import org.hindusaints.kiosk.core.mix
+import org.hindusaints.kiosk.core.ramp
+import org.hindusaints.kiosk.core.withAlpha
+import org.hindusaints.kiosk.image.Cover
+import org.hindusaints.kiosk.image.Look
+import org.hindusaints.kiosk.stage.Stage
+import kotlin.math.abs
+
+/**
+ * A cover as tall as the screen. It is the same sheet as the card, so it can shrink into one in front of
+ * the visitor's eyes: the picture and the name stay what they are and only move closer together.
+ */
+class Poster(private val stage: Stage) {
+    private val brand = Type.caps(44f)
+    private val invitation = Type.italic(50f)
+    private val low get() = Screen.height - 1920f
+
+    fun prepare(saint: Saint) {
+        stage.images.get(Look.HERO, saint.portrait)
+        stage.images.get(Look.WORDS, saint.id)
+    }
+
+    /** [rest] is 1 for the whole screen and 0 for the card. [breath] lets the picture come very slowly closer. */
+    fun draw(canvas: Canvas, saint: Saint, left: Float, top: Float, wide: Float, high: Float, rest: Float, breath: Float) {
+        val cover = stage.printer.cover(saint)
+        val portrait = stage.images.get(Look.HERO, saint.portrait, urgent = true)
+        if (rest < 1f) stage.printer.shadow(canvas, left, top, wide, high, 1f - rest)
+        canvas.save()
+        canvas.translate(left, top)
+        canvas.scale(wide / Cover.WIDE, wide / Cover.WIDE)
+        val sheet = high * Cover.WIDE / wide
+        canvas.clipRect(0f, 0f, Cover.WIDE, sheet)
+        cover.drawPicture(canvas, portrait, sheet, rest = rest, breath = breath)
+        if (saint.portrait == null) cover.drawSun(canvas)
+        val down = rest * (DOWN + low * 0.6f)
+        // The place leaves the top of the card and appears again beside the name, without crossing the face.
+        val lower = rest > 0.5f
+        cover.drawWords(canvas, stage.images.get(Look.WORDS, saint.id, urgent = true), 1f, down, if (lower) cover.nameTop + down - ABOVE else 0f, abs(rest * 2f - 1f))
+        cover.drawArrow(canvas, 1f - ramp(rest, 0f, 0.3f))
+        val bright = ramp(rest, 0.5f, 1f)
+        if (bright > 0f) {
+            val color = cover.ground.words.withAlpha(bright)
+            canvas.drawText("HINDU SAINTS", Cover.SIDE, 104f, brand.apply { this.color = color })
+            canvas.drawText("Touch to begin", Cover.SIDE, sheet - 150f, invitation.apply { this.color = color })
+            Cover.drawArrow(canvas, mix(0.86f, 0.935f, bright) * Cover.WIDE, sheet - 165f, 92f, color, 3.4f)
+        }
+        canvas.restore()
+    }
+
+    private companion object {
+        /** How much lower the name stands than on the card, and how close the place comes to it. */
+        const val DOWN = 268f
+        const val ABOVE = 128f
+    }
+}

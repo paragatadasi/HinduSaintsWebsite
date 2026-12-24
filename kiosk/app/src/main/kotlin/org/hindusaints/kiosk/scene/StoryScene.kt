@@ -5,78 +5,83 @@ import android.graphics.Canvas
 import android.graphics.Paint
 import android.graphics.RectF
 import android.os.SystemClock
-import org.hindusaints.kiosk.core.Align
 import org.hindusaints.kiosk.core.Frame
 import org.hindusaints.kiosk.core.Grip
+import org.hindusaints.kiosk.core.Heading
 import org.hindusaints.kiosk.core.Palette
 import org.hindusaints.kiosk.core.Screen
+import org.hindusaints.kiosk.core.Spring
 import org.hindusaints.kiosk.core.TextBlock
 import org.hindusaints.kiosk.core.Type
 import org.hindusaints.kiosk.core.drawTextCentred
-import org.hindusaints.kiosk.core.caption
+import org.hindusaints.kiosk.core.drawTextRight
 import org.hindusaints.kiosk.core.fittingText
-import org.hindusaints.kiosk.core.follow
+import org.hindusaints.kiosk.core.mix
 import org.hindusaints.kiosk.core.ramp
 import org.hindusaints.kiosk.core.withAlpha
+import org.hindusaints.kiosk.image.Atlas
+import org.hindusaints.kiosk.image.Cover
 import org.hindusaints.kiosk.image.Look
-import org.hindusaints.kiosk.stage.Icon
 import org.hindusaints.kiosk.stage.Origin
 import org.hindusaints.kiosk.stage.Scene
 import org.hindusaints.kiosk.stage.Stage
 import org.hindusaints.kiosk.stage.Stop
 import kotlin.math.abs
 import kotlin.math.floor
-import kotlin.math.hypot
 import kotlin.math.min
 import kotlin.math.roundToInt
 
 /**
- * An Instagram post, read like a book. Pages follow the finger one to one, the large arrows sit at
- * hand height, and the row of marks between them can be dragged to leaf through quickly.
+ * An Instagram post, read like a book. Pages follow the finger one to one, the arrows sit at hand
+ * height, and the line below them can be dragged to leaf through quickly.
  */
 class StoryScene(stage: Stage, private val reading: Stop.Reading, from: Origin?) : Scene(stage, reading, from) {
     private val story = reading.story
     private val saint = story.saints.firstOrNull()
     private val pages = story.slides
+
     /** One more after the last page, for where to go next. */
     private val last = pages.size
 
-    private var position = reading.page.toFloat()
-    private var goal = reading.page
-    private var speed = 0f
+    private val turn = Spring(reading.page.toFloat(), 16f, 0.0006f)
+    private val goal get() = turn.target.roundToInt()
     private var held = false
-    private var previousHeld = 0f
-    private var nextHeld = 0f
-    private var previousDown = false
-    private var nextDown = false
 
-    private val title = fittingText(story.title, 700f, 46f, 34f, 1) { Type.display(it) }
-    private val date = story.postedAt?.let { Type.body(28f, Palette.MUTED) to readableDate(it) }
+    private val date = story.postedAt?.let(::readableDate).orEmpty()
+    private val small = Type.italic(30f, Palette.SOFT)
+    private val title = fittingText(story.title, Screen.WIDTH - 2 * Screen.EDGE - small.measureText(date) - if (saint != null) 188f else 40f, 47f, 34f, 1) { Type.serif(it) }
+    private val number = Type.serif(46f)
+    private val done = Type.italic(46f)
     private val paint = Paint(Paint.ANTI_ALIAS_FLAG)
     private val picture = Picture()
-    private val image = RectF()
     private val area = RectF()
-    private val count = Type.label(32f)
     private val ending by lazy { Ending() }
 
-    private val controlTop = Screen.contentBottom - CONTROL
-    private val room = controlTop - 14f - HEADER
+    /** The row with the arrows, and the line below it. */
+    private val pager = Screen.dockTop - 178f
+    private val line = Screen.dockTop - 72f
+    private val room = pager - 74f - HEADER
+
+    /** A page as large as fits, with a little of its neighbours showing. */
+    private val wide = min(940f, room / 1.25f)
 
     init {
-        preload(goal)
+        turn.set(reading.page.toFloat())
+        preload(reading.page)
     }
 
     private fun preload(page: Int) {
         for (step in intArrayOf(0, 1, -1, 2, -2)) pages.getOrNull(page + step)?.let { stage.images.get(Look.SLIDE, it, urgent = step in -1..1) }
     }
 
-    private fun turnTo(page: Int) {
-        goal = page.coerceIn(0, last)
+    private fun turnTo(page: Int, speed: Float = turn.speed) {
+        val target = page.coerceIn(0, last)
         // A palm may rest on the page while somebody else turns it.
         held = false
-        reading.page = goal
-        preload(goal)
-        Frame.wake()
+        turn.to(target.toFloat(), speed)
+        if (reading.page != target) stage.tick(target)
+        reading.page = target
+        preload(target)
     }
 
     override fun place(stop: Stop): Origin? = when {
@@ -85,80 +90,62 @@ class StoryScene(stage: Stage, private val reading: Stop.Reading, from: Origin?)
         else -> null
     }
 
-    override fun step() {
-        if (!held) {
-            // A spring without bounce: quick to answer, calm to arrive.
-            val pull = 210f
-            val brake = 29f
-            speed += ((goal - position) * pull - speed * brake) * Frame.step
-            position += speed * Frame.step
-            if (abs(goal - position) < 0.0006f && abs(speed) < 0.01f) {
-                position = goal.toFloat()
-                speed = 0f
-            } else Frame.wake()
-        }
-        previousHeld += ((if (previousDown) 1f else 0f) - previousHeld) * follow(if (previousDown) 50f else 12f)
-        nextHeld += ((if (nextDown) 1f else 0f) - nextHeld) * follow(if (nextDown) 50f else 12f)
-        if (abs((if (nextDown) 1f else 0f) - nextHeld) + abs((if (previousDown) 1f else 0f) - previousHeld) > 0.01f) Frame.wake()
-    }
-
     override fun draw(canvas: Canvas) {
         val part = open.value
-        paint.color = Palette.NIGHT.withAlpha(if (origin == null) part else ramp(part, 0f, 0.6f))
+        if (whole != null && part >= 1f) return within(canvas, window()) { drawAll(canvas) }
+        if (part >= 1f) return drawAll(canvas)
+        val alpha = ramp(part, 0f, 0.7f)
+        paint.color = Palette.PAPER.withAlpha(alpha)
         canvas.drawRect(0f, 0f, Screen.WIDTH, Screen.height, paint)
-        if (part < 1f) drawGrowing(canvas, part) else drawPages(canvas)
-        val shown = ramp(part, 0.6f, 1f)
-        if (shown > 0f) {
-            drawHeader(canvas, shown)
-            drawControls(canvas, shown)
-        }
+        drawPages(canvas, part)
+        drawAround(canvas, ramp(part, 0.45f, 1f))
     }
 
-    /** The page the visitor touched swells to full width. */
-    private fun drawGrowing(canvas: Canvas, part: Float) {
-        val index = position.roundToInt().coerceIn(0, last)
-        if (index == last) {
-            canvas.saveLayerAlpha(0f, 0f, Screen.WIDTH, controlTop, (255 * part).toInt())
-            ending.draw(canvas, 0f)
-            canvas.restore()
-            return
-        }
-        val bitmap = bitmapOf(index)
-        val full = frame(bitmap)
-        val from = origin
-        val shape = if (from == null) full else Origin.between(from, full, part)
-        val alpha = if (from == null) part else if (closing) min(1f, part * 6f) else 1f
-        if (bitmap == null) return
-        image.set(shape.left, shape.top, shape.right, shape.top + (shape.right - shape.left) * bitmap.height / bitmap.width)
-        picture.draw(canvas, bitmap, image, shape.left, shape.top, shape.right, min(shape.bottom, image.bottom), shape.corner, alpha)
+    private fun drawAll(canvas: Canvas) {
+        paint.color = Palette.PAPER
+        canvas.drawRect(0f, 0f, Screen.WIDTH, Screen.height, paint)
+        drawPages(canvas, 1f)
+        drawAround(canvas, 1f)
     }
 
-    private fun drawPages(canvas: Canvas) {
-        val first = floor(position).toInt()
-        for (index in first..first + 1) {
-            val left = (index - position) * (Screen.WIDTH + GAP)
-            if (left >= Screen.WIDTH || left <= -Screen.WIDTH) continue
+    /** The page the visitor touched swells to its full size, and its neighbours come in from the sides. */
+    private fun drawPages(canvas: Canvas, part: Float) {
+        val position = turn.value
+        val middle = position.roundToInt()
+        val pitch = (wide + GAP) * mix(1.25f, 1f, part)
+        for (index in floor(position - 1f).toInt()..floor(position + 2f).toInt()) {
+            val left = (Screen.WIDTH - wide) / 2 + (index - position) * pitch
+            if (index !in 0..last || left >= Screen.WIDTH || left + wide <= 0f) continue
             if (index == last) {
-                ending.draw(canvas, left)
+                ending.draw(canvas, left, part)
                 continue
             }
-            if (index !in pages.indices) continue
             val bitmap = bitmapOf(index)
-            val frame = frame(bitmap)
-            image.set(left + frame.left, frame.top, left + frame.right, frame.bottom)
+            val ratio = if (bitmap == null) 1.25f else bitmap.height / bitmap.width.toFloat()
+            val high = min(room, wide * ratio)
+            val broad = high / ratio
+            val inset = (wide - broad) / 2
+            val full = Origin(left + inset, HEADER + (room - high) / 2, left + inset + broad, HEADER + (room + high) / 2)
+            val from = origin
+            val place = if (part < 1f && index == middle && from != null) Origin.between(from, full, part) else full
+            val alpha = if (part >= 1f) 1f else if (index == middle && from != null) (if (closing) min(1f, part * 6f) else 1f) else part
+            area.set(place.left, place.top, place.right, place.bottom)
+            if (part >= 1f && index == middle) stage.printer.shadow(canvas, area.left, area.top, area.width(), area.height(), 0.8f)
             if (bitmap == null) {
-                paint.color = Palette.SURFACE
-                canvas.drawRect(image, paint)
-                stage.art.emblem?.let {
-                    paint.alpha = 70
-                    area.set(image.centerX() - 100f, image.centerY() - 100f, image.centerX() + 100f, image.centerY() + 100f)
-                    canvas.drawBitmap(it, null, area, paint)
+                paint.color = Palette.SHADE.withAlpha(alpha)
+                canvas.drawRect(area, paint)
+            } else {
+                // A cover in a list may be cut a little shorter than the page it stands for.
+                val whole = area.width() * ratio
+                val cut = whole > area.height() + 1f
+                if (cut) {
+                    canvas.save()
+                    canvas.clipRect(area)
+                    area.bottom = area.top + whole
                 }
-                continue
+                picture.draw(canvas, bitmap, area, alpha)
+                if (cut) canvas.restore()
             }
-            paint.alpha = 255
-            paint.isFilterBitmap = true
-            canvas.drawBitmap(bitmap, null, image, paint)
         }
     }
 
@@ -166,230 +153,216 @@ class StoryScene(stage: Stage, private val reading: Stop.Reading, from: Origin?)
     private fun bitmapOf(index: Int): Bitmap? =
         stage.images.get(Look.SLIDE, pages[index], urgent = index == goal) ?: stage.images.peek(Look.PAGE, pages[index]) ?: if (index == 0) stage.images.get(Look.COVER, pages[0]) else null
 
-    /** The whole page, as large as fits and never out of shape. */
-    private fun frame(bitmap: Bitmap?): Origin {
-        val ratio = if (bitmap == null) 1.25f else bitmap.height / bitmap.width.toFloat()
-        val wide = min(Screen.WIDTH, room / ratio)
-        val high = wide * ratio
-        val left = (Screen.WIDTH - wide) / 2
-        val top = HEADER + (room - high) / 2
-        return Origin(left, top, left + wide, top + high, 0f)
-    }
-
-    private fun drawHeader(canvas: Canvas, shown: Float) {
-        var x = 40f
+    private fun drawAround(canvas: Canvas, shown: Float) {
+        if (shown <= 0f) return
+        var x = Screen.EDGE
         if (saint != null) {
-            stage.sky.medallion(canvas, saint.index, 74f, HEADER / 2, 37f, shown)
-            x = 130f
+            stage.printer.stamp(canvas, saint, FACE.left, FACE.top, FACE.wide, shown, stage.trail.met(saint))
+            x = FACE.right + 24f
         }
-        title.draw(canvas, x, (HEADER - title.height) / 2, shown)
-        date?.let { (paint, text) -> canvas.drawText(text, Screen.WIDTH - 40f - paint.measureText(text), HEADER / 2 + 10f, paint.apply { color = Palette.MUTED.withAlpha(shown) }) }
-    }
+        title.draw(canvas, x, 84f - title.height / 2, shown)
+        if (saint != null) Cover.drawArrow(canvas, x + title.wide + 58f, 86f, 36f, Palette.CLAY.withAlpha(shown), 2.4f)
+        canvas.drawTextRight(date, Screen.WIDTH - Screen.EDGE, 96f, small.apply { color = Palette.SOFT.withAlpha(shown) })
 
-    private fun drawControls(canvas: Canvas, shown: Float) {
-        val middle = controlTop + CONTROL / 2
-        arrow(canvas, 96f, middle, Icon.BACK, previousHeld, shown * if (goal > 0) 1f else 0.25f)
-        arrow(canvas, Screen.WIDTH - 96f, middle, Icon.NEXT, nextHeld, shown * if (goal < last) 1f else 0.25f)
-
-        val label = if (goal >= last) "The end" else "${goal + 1} of ${pages.size}"
-        canvas.drawTextCentred(label, 540f, controlTop + 42f, count.apply { color = Palette.TEXT.withAlpha(shown) })
-        val wide = (MARKS_RIGHT - MARKS_LEFT) / pages.size
-        for (index in pages.indices) {
-            val near = (1f - abs(position - index)).coerceIn(0f, 1f)
-            val left = MARKS_LEFT + index * wide + 4f
-            val high = 9f + 9f * near
-            area.set(left, controlTop + 84f - high / 2, left + wide - 8f, controlTop + 84f + high / 2)
-            paint.color = (if (index <= position + 0.5f) Palette.BRIGHT else Palette.MUTED).withAlpha(shown * (if (index <= position + 0.5f) 0.55f + 0.45f * near else 0.28f))
-            canvas.drawRoundRect(area, high / 2, high / 2, paint)
+        val position = turn.value
+        Cover.drawArrow(canvas, 540f - 300f, pager, -86f, Palette.CLAY.withAlpha(shown * mix(0.22f, 1f, position.coerceIn(0f, 1f))), 3.4f)
+        Cover.drawArrow(canvas, 540f + 300f, pager, 86f, Palette.CLAY.withAlpha(shown * mix(0.22f, 1f, (last - position).coerceIn(0f, 1f))), 3.4f)
+        if (goal >= last) canvas.drawTextCentred("The end", 540f, pager + 14f, done.apply { color = Palette.INK.withAlpha(shown) }) else {
+            val here = two(goal + 1)
+            val all = " / ${two(pages.size)}"
+            val left = 540f - (number.measureText(here) + number.measureText(all)) / 2
+            canvas.drawText(here, left, pager + 14f, number.apply { color = Palette.INK.withAlpha(shown) })
+            canvas.drawText(all, left + number.measureText(here), pager + 14f, number.apply { color = Palette.CLAY.withAlpha(shown) })
         }
-    }
-
-    private fun arrow(canvas: Canvas, x: Float, y: Float, icon: Icon, held: Float, alpha: Float) {
-        val half = 58f - 4f * held
-        paint.color = Palette.RAISED.withAlpha(alpha)
-        canvas.drawCircle(x, y, half, paint)
-        if (held > 0.01f) {
-            paint.color = Palette.AMBER.withAlpha(alpha * held * 0.6f)
-            canvas.drawCircle(x, y, half, paint)
-        }
-        picture.outline(canvas, x - half, y - half, x + half, y + half, half, 2f, 0.7f * alpha)
-        icon.draw(canvas, x + if (icon == Icon.BACK) -2f else 2f, y, 58f, Palette.BRIGHT, alpha, 3.2f)
+        paint.color = Palette.LINE.withAlpha(shown)
+        canvas.drawRect(LEFT, line - 1f, RIGHT, line + 1f, paint)
+        val piece = (RIGHT - LEFT) / (last + 1)
+        val at = LEFT + position.coerceIn(0f, last.toFloat()) * piece
+        paint.color = Palette.CLAY.withAlpha(shown)
+        canvas.drawRect(at, line - 3f, at + piece, line + 3f, paint)
     }
 
     override fun grip(x: Float, y: Float): Grip? {
-        if (y > controlTop - 6f) {
-            if (x < 200f) return button({ previousDown = it }) { turnTo(goal - 1) }
-            if (x > Screen.WIDTH - 200f) return button({ nextDown = it }) { turnTo(goal + 1) }
-            return Leaf().also { it.at(x) }
+        if (y > line - 50f) return Leaf().also { it.at(x) }
+        if (y > pager - 74f) {
+            val by = if (x < 540f) -1 else 1
+            area.set(540f + by * 257f - 130f, pager - 66f, 540f + by * 257f + 130f, pager + 66f)
+            // The page turns on touch, not on lift: that is what makes it feel immediate.
+            turnTo(goal + by)
+            return stage.ripples.on(area, x, y, grip = Grip())
         }
-        if (y < HEADER && saint != null && x < 760f) {
+        if (y < HEADER && saint != null && x < 800f) {
             stage.images.get(Look.HERO, saint.portrait, urgent = true)
-            return object : Grip() {
+            stage.images.get(Look.WORDS, saint.id, urgent = true)
+            area.set(FACE.left - 20f, FACE.top - 14f, FACE.right + title.wide + 100f, FACE.bottom + 14f)
+            return stage.ripples.on(area, x, y, grip = object : Grip() {
                 override fun tap(x: Float, y: Float) = stage.open(Stop.Person(saint), FACE)
-            }
+            })
         }
-        return Swipe(if (goal == last && !held) ending.touched(x, y) else null)
-    }
-
-    private fun button(press: (Boolean) -> Unit, action: () -> Unit): Grip {
-        press(true)
-        // The page turns on touch, not on lift: that is what makes it feel immediate.
-        action()
-        return object : Grip() {
-            override fun end() = press(false)
+        val action = if (goal == last && turn.still) ending.touched(x, y) else null
+        val swipe = Swipe(action?.second)
+        return if (action == null) swipe else {
+            area.set(action.first.left, action.first.top, action.first.right, action.first.bottom)
+            stage.ripples.on(area, x, y, grip = swipe)
         }
     }
 
-    /** Dragging along the marks leafs through the pages. */
+    /** Dragging along the line leafs through the pages. */
     private inner class Leaf : Grip() {
-        fun at(x: Float) = turnTo(((x - MARKS_LEFT) / (MARKS_RIGHT - MARKS_LEFT) * pages.size).toInt().coerceIn(0, pages.size - 1))
+        fun at(x: Float) = turnTo(((x - LEFT) / (RIGHT - LEFT) * (last + 1)).toInt().coerceIn(0, last))
         override fun drag(x: Float, y: Float, dx: Float, dy: Float) = at(x)
     }
 
     private inner class Swipe(private val action: (() -> Unit)?) : Grip() {
         private val start = goal
         private val since = SystemClock.uptimeMillis()
+        private var decided = false
+        private var pulled: Grip? = null
+        private var done = false
 
         init {
             // Catch a page that is still turning.
+            if (!turn.still) hold()
+        }
+
+        private fun hold() {
             held = true
-            speed = 0f
+            turn.set(turn.value)
         }
 
         override fun drag(x: Float, y: Float, dx: Float, dy: Float) {
-            held = true
-            val beyond = position < 0f || position > last
-            position -= dx / (Screen.WIDTH + GAP) * if (beyond) 0.35f else 1f
-            Frame.wake()
+            if (!decided && (dx != 0f || dy != 0f)) {
+                decided = true
+                if (dy > 0f && dy > abs(dx) * 1.2f) pulled = stage.pullDown() else hold()
+            }
+            pulled?.let { return it.drag(x, y, dx, dy) }
+            if (!held) return
+            val beyond = turn.value < 0f || turn.value > last
+            turn.set(turn.value - dx / (wide + GAP) * if (beyond) 0.35f else 1f)
         }
 
         override fun release(vx: Float, vy: Float) {
-            speed = -vx / (Screen.WIDTH + GAP)
+            done = true
+            pulled?.let { return it.release(vx, vy) }
+            if (!held) return
+            val position = turn.value
             val flick = abs(vx) > 320f && abs(vx) > abs(vy)
-            turnTo(if (flick) (if (vx < 0f) floor(position).toInt() + 1 else floor(position).toInt()).coerceIn(start - 1, start + 1) else position.roundToInt())
+            val target = if (flick) (if (vx < 0f) floor(position).toInt() + 1 else floor(position).toInt()).coerceIn(start - 1, start + 1) else position.roundToInt()
+            turnTo(target, (-vx / (wide + GAP)).coerceIn(-9f, 9f))
         }
 
         override fun tap(x: Float, y: Float) {
+            done = true
+            if (held) return turnTo(turn.value.roundToInt())
             if (action != null) return action.invoke()
             if (goal != start || SystemClock.uptimeMillis() - since > RESTING) return
             // The sides of a page turn it, as people expect from the same post on their phone.
-            if (goal < last && x > Screen.WIDTH * 0.62f) turnTo(goal + 1) else if (x < Screen.WIDTH * 0.38f) turnTo(goal - 1)
+            if (x > Screen.WIDTH * 0.62f) turnTo(goal + 1) else if (x < Screen.WIDTH * 0.38f) turnTo(goal - 1)
         }
 
         override fun end() {
+            if (held && !done) turnTo(turn.value.roundToInt())
             held = false
             Frame.wake()
         }
     }
 
-    /** After the last page: the saint, others close to them, more stories, and a link to take away. */
+    /** After the last page: the saint, a link to take away, and more stories. */
     private inner class Ending {
-        private val meet = TextBlock(if (saint != null) "The story of" else "The end", Type.caps(34f, Palette.GOLD, 0.08f), 660f, 1)
-        private val name = fittingText(saint?.name ?: story.title, 640f, 88f, 54f, 3, spacing = 0.88f) { Type.display(it) }
-        private val others = (saint?.kin?.map { it.saint } ?: emptyList()).take(4)
-        private val otherNames = others.map { caption(it.name, 236f, 25f, 0.98f) }
+        private val heading = if (saint != null) Heading("Now meet", "the saint", 62f) else Heading("The", "end", 62f)
+        private val more = Heading("More", "stories", 62f)
         private val stories = stage.archive?.stories.orEmpty().let { all -> (1..4).mapNotNull { step -> all.getOrNull((story.index + step) % all.size) } }.filter { it !== story }
-        private val covers = stories.map { Picture() }
-        private val heading = Type.caps(31f, Palette.GOLD, 0.07f)
         private val qr = Qr(story.url.ifEmpty { stage.site })
-        private val note = TextBlock("Follow @hindu_saints", Type.display(48f), 660f, 2, lineSpacing = 0.96f)
-        private val hint = TextBlock("Point your phone’s camera at the code to open this story on Instagram.", Type.body(28f, Palette.MUTED), 640f, 3, lineSpacing = 1.18f)
+        private val note = TextBlock("This story\nis on Instagram", Type.serif(44f), 360f, 3, lineSpacing = 1.04f)
+        private val hint = TextBlock("Point your phone’s camera at the code, or follow @hindu_saints.", Type.serif(30f, Palette.SOFT), 350f, 5, lineSpacing = 1.22f)
 
         // Spread over the room there is, so a taller or shorter panel stays balanced.
-        private val spare = ((controlTop - HEADER - 1290f) / 4).coerceIn(0f, 60f)
-        private val faceY = HEADER + 140f + spare * 0.5f
-        private val othersTop = faceY + 170f + spare
-        private val othersY = othersTop + 58f + 74f
-        private val storiesTop = if (others.isEmpty()) othersTop else othersY + 74f + 82f + spare
-        private val coversTop = storiesTop + 44f
-        private val qrY = coversTop + COVER_HIGH + 40f + spare
+        private val spare = ((room - 1130f) / 2).coerceIn(0f, 60f)
+        private val top = HEADER + 10f + spare * 0.6f
+        private val coverTop = top + 96f
+        private val moreTop = coverTop + SAINT * Atlas.SHAPE + 74f + spare
+        private val coversTop = moreTop + 88f
 
-        fun draw(canvas: Canvas, left: Float) {
+        fun draw(canvas: Canvas, left: Float, alpha: Float) {
             canvas.save()
             canvas.translate(left, 0f)
-            val textX = if (saint != null) 358f else 60f
-            if (saint != null) stage.sky.medallion(canvas, saint.index, 200f, faceY, 126f, 1f)
-            val top = faceY - (meet.height + name.height + 4f) / 2
-            meet.draw(canvas, textX, top)
-            name.draw(canvas, textX, top + meet.height + 4f)
-
-            if (others.isNotEmpty()) canvas.drawText("Meet next", 58f, othersTop + 26f, heading)
-            others.forEachIndexed { index, other ->
-                stage.sky.medallion(canvas, other.index, otherX(index), othersY, 74f, 1f)
-                otherNames[index].draw(canvas, otherX(index) - 118f, othersY + 82f)
-            }
-            canvas.drawText("More stories", 58f, storiesTop + 26f, heading)
+            heading.draw(canvas, 0f, top + 48f, alpha)
+            if (saint != null) stage.printer.card(canvas, saint, 0f, coverTop, SAINT, Look.CARD, alpha)
+            val x = if (saint != null) SAINT + 72f else 0f
+            qr.draw(canvas, x, coverTop + 4f, QR, alpha)
+            note.draw(canvas, x, coverTop + QR + 40f, alpha)
+            hint.draw(canvas, x, coverTop + QR + 40f + note.height + 12f, alpha)
+            if (stories.isNotEmpty()) more.draw(canvas, 0f, moreTop + 48f, alpha)
             stories.forEachIndexed { index, other ->
-                val x = coverX(index)
                 val bitmap = stage.images.get(Look.COVER, other.slides.first())
-                image.set(x, coversTop, x + COVER_WIDE, coversTop + COVER_HIGH)
-                if (bitmap != null) covers[index].draw(canvas, bitmap, image, image.left, image.top, image.right, image.bottom, 16f)
-                covers[index].outline(canvas, image.left, image.top, image.right, image.bottom, 16f, 1.5f, 0.4f)
+                area.set(index * PITCH, coversTop, index * PITCH + COVER_WIDE, coversTop + COVER_HIGH)
+                if (bitmap != null) picture.draw(canvas, bitmap, area, alpha)
             }
-            qr.draw(canvas, 58f, qrY, QR, 1f)
-            val textTop = qrY + (QR - note.height - hint.height - 10f) / 2
-            note.draw(canvas, 58f + QR + 44f, textTop)
-            hint.draw(canvas, 58f + QR + 44f, textTop + note.height + 10f)
             canvas.restore()
         }
 
+        private val left get() = (Screen.WIDTH - wide) / 2
+        private val large get() = Origin(left, coverTop, left + SAINT, coverTop + SAINT * Atlas.SHAPE)
+        private fun coverAt(index: Int) = Origin(left + index * PITCH, coversTop, left + index * PITCH + COVER_WIDE, coversTop + COVER_HIGH)
+
         fun place(stop: Stop): Origin? = when {
             stop is Stop.Person && stop.saint === saint -> large
-            stop is Stop.Person -> others.indexOf(stop.saint).takeIf { it >= 0 }?.let(::otherAt)
             stop is Stop.Reading -> stories.indexOf(stop.story).takeIf { it >= 0 }?.let(::coverAt)
             else -> null
         }
 
-        private val large get() = Origin.round(200f, faceY, 126f)
-        private fun otherAt(index: Int) = Origin.round(otherX(index), othersY, 74f)
-        private fun coverAt(index: Int) = Origin(coverX(index), coversTop, coverX(index) + COVER_WIDE, coversTop + COVER_HIGH, 16f)
-        private fun otherX(index: Int) = 540f + (index - (others.size - 1) / 2f) * 246f
-        private fun coverX(index: Int) = 58f + index * (COVER_WIDE + 21f)
-
-        fun touched(x: Float, y: Float): (() -> Unit)? {
-            others.forEachIndexed { index, other ->
-                if (hypot(x - otherX(index), y - othersY - 24f) < 122f) {
-                    stage.images.get(Look.HERO, other.portrait, urgent = true)
-                    return { stage.open(Stop.Person(other), otherAt(index)) }
-                }
-            }
-            if (y > coversTop - 20f && y < coversTop + COVER_HIGH + 20f) {
-                val index = ((x - 58f) / (COVER_WIDE + 21f)).toInt()
-                val other = stories.getOrNull(index) ?: return null
-                stage.images.get(Look.SLIDE, other.slides.first(), urgent = true)
-                return { stage.open(Stop.Reading(other), coverAt(index), page = 0) }
-            }
-            if (saint != null && y < othersTop - 16f) {
+        /** What lies there, and what a tap on it does. */
+        fun touched(x: Float, y: Float): Pair<Origin, () -> Unit>? {
+            if (saint != null && x in large.left..large.right && y in large.top..large.bottom) {
                 stage.images.get(Look.HERO, saint.portrait, urgent = true)
-                return { stage.open(Stop.Person(saint), large) }
+                stage.images.get(Look.WORDS, saint.id, urgent = true)
+                return large to { stage.open(Stop.Person(saint), large) }
+            }
+            for (index in stories.indices) {
+                val at = coverAt(index)
+                if (x !in at.left..at.right || y !in at.top..at.bottom) continue
+                val other = stories[index]
+                stage.images.get(Look.SLIDE, other.slides.first(), urgent = true)
+                return at to { stage.open(Stop.Reading(other), at, page = 0) }
             }
             return null
         }
     }
 
     companion object {
-        private const val HEADER = 98f
+        private const val HEADER = 158f
 
         /** The saint's face beside the title. */
-        private val FACE = Origin.round(74f, HEADER / 2, 37f)
-        private const val CONTROL = 140f
+        private val FACE = Origin(Screen.EDGE, 42f, Screen.EDGE + 70f, 42f + 70f * Atlas.SHAPE, close = true)
         private const val GAP = 26f
-        private const val COVER_WIDE = 225f
-        private const val COVER_HIGH = 281f
-        private const val QR = 212f
-        private const val MARKS_LEFT = 196f
+        private const val SAINT = 470f
+        private const val QR = 216f
+        private const val COVER_WIDE = 217f
+        private const val COVER_HIGH = 271f
+        private const val PITCH = 241f
+
+        /** The line that shows how far the story has been read. */
+        private const val LEFT = 197f
+        private const val RIGHT = 883f
 
         /** A hand that lay on the page this many milliseconds did not mean to tap it. */
         private const val RESTING = 700L
-        private const val MARKS_RIGHT = 884f
 
         private val months = listOf("January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December")
+        private fun two(number: Int) = number.toString().padStart(2, '0')
 
         /** "2026-07-25T06:58:43Z" as "25 July 2026". */
         fun readableDate(posted: String): String {
-            val parts = posted.take(10).split('-').mapNotNull { it.toIntOrNull() }
-            if (parts.size != 3 || parts[1] !in 1..12) return ""
+            val parts = parts(posted) ?: return ""
             return "${parts[2]} ${months[parts[1] - 1]} ${parts[0]}"
         }
+
+        /** The same moment as "July 2026". */
+        fun readableMonth(posted: String): String {
+            val parts = parts(posted) ?: return ""
+            return "${months[parts[1] - 1]} ${parts[0]}"
+        }
+
+        private fun parts(posted: String) = posted.take(10).split('-').mapNotNull { it.toIntOrNull() }.takeIf { it.size == 3 && it[1] in 1..12 }
     }
 }

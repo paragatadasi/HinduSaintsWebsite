@@ -9,7 +9,6 @@ import android.graphics.Rect
 import android.media.ExifInterface
 import android.media.FaceDetector
 import org.hindusaints.kiosk.content.Unusable
-import org.hindusaints.kiosk.core.Palette
 import java.io.File
 import java.io.FileOutputStream
 import java.io.IOException
@@ -171,7 +170,7 @@ class Original(private val file: File) {
         val made = Bitmap.createBitmap(wide, high, Bitmap.Config.ARGB_8888)
         val source = Rect((crop.left * scale).roundToInt(), (crop.top * scale).roundToInt(), ((crop.left + crop.width) * scale).roundToInt(), ((crop.top + crop.height) * scale).roundToInt())
         Canvas(made).apply {
-            drawColor(Palette.NIGHT)
+            drawColor(Ground.PARCHMENT.color)
             drawBitmap(picture, source, Rect(0, 0, wide, high), SMOOTH)
         }
         picture.recycle()

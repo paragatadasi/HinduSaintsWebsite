@@ -1,98 +1,87 @@
 package org.hindusaints.kiosk.scene
 
 import android.graphics.Canvas
-import android.graphics.LinearGradient
 import android.graphics.Paint
 import android.graphics.RectF
-import android.graphics.Shader
-import org.hindusaints.kiosk.content.keyOf
-import org.hindusaints.kiosk.core.Align
 import org.hindusaints.kiosk.core.Anim
 import org.hindusaints.kiosk.core.Frame
 import org.hindusaints.kiosk.core.Grip
+import org.hindusaints.kiosk.core.Heading
+import org.hindusaints.kiosk.core.Layer
 import org.hindusaints.kiosk.core.Palette
 import org.hindusaints.kiosk.core.Screen
 import org.hindusaints.kiosk.core.Scroll
 import org.hindusaints.kiosk.core.TextBlock
 import org.hindusaints.kiosk.core.Type
-import org.hindusaints.kiosk.core.caption
-import org.hindusaints.kiosk.core.fittingText
-import org.hindusaints.kiosk.core.mix
 import org.hindusaints.kiosk.core.ramp
 import org.hindusaints.kiosk.core.withAlpha
+import org.hindusaints.kiosk.image.Atlas
+import org.hindusaints.kiosk.image.Cover
 import org.hindusaints.kiosk.image.Look
-import org.hindusaints.kiosk.image.Medallion
 import org.hindusaints.kiosk.stage.Origin
 import org.hindusaints.kiosk.stage.Scene
 import org.hindusaints.kiosk.stage.Stage
 import org.hindusaints.kiosk.stage.Stop
 import kotlin.math.abs
-import kotlin.math.hypot
 import kotlin.math.max
 
 /**
- * Meeting a saint. The small silver face grows to life size and gains its colour; below it wait the
- * story, a few words, and others to meet next.
+ * Meeting a saint. The cover that was touched grows until it fills the width of the screen. Below it, on
+ * paper that slides over the picture, wait the story, a few words, and others to meet next.
  */
 class SaintScene(stage: Stage, private val person: Stop.Person, from: Origin?) : Scene(stage, person, from) {
     private val saint = person.saint
+    private val cover = stage.printer.cover(saint)
     private val story = saint.story
-    private val face = stage.faces[saint.portrait?.let(::keyOf)] ?: floatArrayOf(0.1f, 0.02f, 0.8f, 0.64f)
 
-    private val scroll = Scroll()
-    private val hero = Picture()
-    private val image = RectF()
-    private val heroShown = Anim(0f)
+    private val scroll = Scroll(stage.context)
+    private val pages = Scroll(stage.context, sideways = true)
+    private val others = Scroll(stage.context, sideways = true)
 
-    private val name = if (saint.name.length > 44) fittingText(saint.name, 980f, 84f, 70f, 3, Align.CENTRE, 0.86f) { Type.display(it) } else fittingText(saint.name, 980f, 118f, 74f, 2, Align.CENTRE, 0.86f) { Type.display(it) }
-    private val facts = TextBlock(
-        listOfNotNull(saint.dates, saint.places.firstOrNull()?.name, saint.traditions.firstOrNull()?.name).joinToString("   ·   "),
-        Type.body(33f, Palette.BRIGHT), 1000f, 2, Align.CENTRE, 1.15f
-    )
-    private val about = saint.about?.let { TextBlock(paragraphs(it), Type.body(37f), COLUMN, lineSpacing = 1.34f) }
-    private val heading = Type.caps(33f, Palette.GOLD, 0.07f)
-    private val quiet = Type.body(30f, Palette.MUTED)
-    private val kinNames = saint.kin.map { caption(it.saint.name, KIN_WIDE - 10f, 26f, 0.98f) }
-    private val kinReasons = saint.kin.map { kin -> kin.reason?.let { TextBlock(it, Type.body(24f, Palette.BRIGHT), KIN_WIDE - 6f, 1, Align.CENTRE) } }
+    /** "Virpur" says nothing new beside "Rajkot / Virpur". */
+    private val facts = (saint.places.map { it.name } + saint.traditions.map { it.name }).let { all -> all.filterIndexed { index, name -> all.withIndex().none { (other, longer) -> other != index && name in longer && (longer != name || other < index) } } }.joinToString("  ·  ").takeIf { it.isNotEmpty() }?.let { TextBlock(it, Type.italic(33f, Palette.CLAY), COLUMN, 2, lineSpacing = 1.16f) }
+    private val about = saint.about?.let { TextBlock(paragraphs(it), Type.serif(38f), COLUMN, lineSpacing = 1.36f) }
+    private val reading = Heading("The", "story", 58f)
+    private val meeting = Heading("Meet", "next", 58f)
+    private val link = Type.sans(28f)
+    private val reasons = saint.kin.map { kin -> kin.reason?.let { TextBlock(it, Type.italic(28f, Palette.SOFT), KIN - 6f, 1) } }
     private val qr by lazy { Qr("${stage.site}/saints/${saint.id}") }
-    private val qrText = TextBlock("Take ${saint.name} with you", Type.display(50f), 600f, 3, lineSpacing = 0.94f)
-    private val qrHint = TextBlock("Point your phone’s camera at the code to open this page.", Type.body(30f, Palette.MUTED), 600f, 3, lineSpacing = 1.2f)
+    private val take = TextBlock("Take this page with you", Type.serif(50f), 620f, 2, lineSpacing = 1.02f)
+    private val hint = TextBlock("Point your phone’s camera at the code.", Type.serif(31f, Palette.SOFT), 620f, 2, lineSpacing = 1.2f)
 
-    /** How much the room above a raised dock falls short. The words move up by it, the picture by half. */
-    private val short = max(0f, 1620f - Screen.contentBottom)
+    // Everything on the paper, from top to bottom. The paper begins where the cover ends.
+    private val factsTop = 46f
+    private val storyTop = factsTop + (facts?.let { it.height + 44f } ?: 0f)
+    private val pagesTop = storyTop + 88f
+    private val aboutTop = if (story != null) pagesTop + PAGE_HIGH + 64f else storyTop + 6f
+    private val kinTop = aboutTop + (about?.let { it.height + 74f } ?: 0f)
+    private val kinCovers = kinTop + 88f
+    private val qrTop = if (saint.kin.isEmpty()) kinTop else kinCovers + KIN * Atlas.SHAPE + (if (reasons.any { it != null }) 58f else 0f) + 70f
+    private val end = qrTop + QR + 70f
 
-    // Everything below the picture, from top to bottom.
-    private val nameBottom = NAME_BOTTOM - short
-    private val nameTop = nameBottom - name.height
-    private val factsTop = nameBottom + 14f
-    private val storyTop = factsTop + facts.height + 40f
-    private val aboutTop = storyTop + if (story != null) 54f + PAGE_HIGH + 56f else 10f
-    private val kinTop = aboutTop + (about?.let { it.height + 76f } ?: 0f)
-    private val kinRows = (saint.kin.size + KIN_ACROSS - 1) / KIN_ACROSS
-    private val qrTop = kinTop + if (kinRows > 0) 62f + kinRows * KIN_HIGH + 34f else 0f
-    private val end = qrTop + QR + 56f
-
-    private val pages = Scroll()
-    private val page = Picture()
-    private val shade = Paint()
-    private val night = Paint()
-    private val fade = Paint()
-    private val medal = Paint(Paint.FILTER_BITMAP_FLAG)
+    private val paper = Layer()
+    private val paint = Paint(Paint.ANTI_ALIAS_FLAG)
+    private val picture = Picture()
     private val area = RectF()
 
+    /** The portrait fades in over the small face when it was not ready in time. */
+    private val portrait = Anim(0f)
+    private val met = stage.trail.met(saint)
+
     init {
-        scroll.max = max(0f, end - Screen.contentBottom)
-        scroll.position = person.scroll.coerceIn(0f, scroll.max)
-        pages.max = max(0f, (story?.slides?.size ?: 0) * PAGE_PITCH + 2 * EDGE - 18f - Screen.WIDTH)
-        pages.position = person.pages.coerceIn(0f, pages.max)
-        shade.shader = LinearGradient(0f, 700f - short, 0f, 1352f - short, intArrayOf(Palette.NIGHT.withAlpha(0f), Palette.NIGHT.withAlpha(0.5f), Palette.NIGHT.withAlpha(0.94f), Palette.NIGHT), floatArrayOf(0f, 0.36f, 0.68f, 1f), Shader.TileMode.CLAMP)
-        fade.shader = LinearGradient(0f, Screen.contentBottom - 90f, 0f, Screen.contentBottom + 10f, Palette.NIGHT.withAlpha(0f), Palette.NIGHT, Shader.TileMode.CLAMP)
+        scroll.max = max(0f, Cover.HIGH + end - Screen.dockTop)
+        scroll.jumpTo(person.scroll)
+        pages.max = max(0f, (story?.slides?.size ?: 0) * PAGE_PITCH - PAGE_GAP + 2 * Screen.EDGE - Screen.WIDTH)
+        pages.jumpTo(person.pages)
+        others.max = max(0f, saint.kin.size * KIN_PITCH - KIN_GAP + 2 * Screen.EDGE - Screen.WIDTH)
         stage.images.get(Look.HERO, saint.portrait, urgent = true)
+        stage.images.get(Look.WORDS, saint.id, urgent = true)
     }
 
     override fun step() {
         scroll.step()
         pages.step()
+        others.step()
         person.scroll = scroll.position
         person.pages = pages.position
     }
@@ -101,241 +90,229 @@ class SaintScene(stage: Stage, private val person: Stop.Person, from: Origin?) :
         stop is Stop.Reading && stop.story === story -> {
             // The strip moves to the page that was read last, which then lands in it.
             val page = stop.page.coerceAtMost(story.slides.size - 1)
-            pages.position = pages.position.coerceIn((page + 1) * PAGE_PITCH + 2 * EDGE - 18f - Screen.WIDTH, page * PAGE_PITCH).coerceIn(0f, pages.max)
-            pageAt(page).takeIf { it.bottom > 0f && it.top < Screen.contentBottom }
+            pages.jumpTo(pages.position.coerceIn((page + 1) * PAGE_PITCH - PAGE_GAP + 2 * Screen.EDGE - Screen.WIDTH, page * PAGE_PITCH))
+            paper.forget()
+            pageAt(page).takeIf { it.inSight }
         }
-        stop is Stop.Person -> saint.kin.indexOfFirst { it.saint === stop.saint }.takeIf { it >= 0 }?.let { kin -> Origin.round(kinX(kin), kinY(kin) - scroll.position, KIN).takeIf { it.top > -KIN && it.top < Screen.contentBottom - KIN } }
+        stop is Stop.Person -> saint.kin.indexOfFirst { it.saint === stop.saint }.takeIf { it >= 0 }?.let(::kinAt)?.takeIf { it.inSight }
         else -> null
     }
 
+    /** Where the paper begins on the screen. */
+    private val paperTop get() = Cover.HIGH - scroll.position
+
     private fun pageAt(index: Int): Origin {
-        val left = EDGE + index * PAGE_PITCH - pages.position
-        val top = storyTop + 54f - scroll.position
-        return Origin(left, top, left + PAGE_WIDE, top + PAGE_HIGH, 16f)
+        val left = Screen.EDGE + index * PAGE_PITCH - pages.position
+        val top = paperTop + pagesTop
+        return Origin(left, top, left + PAGE_WIDE, top + PAGE_HIGH)
     }
 
-    override fun left() {
-        scroll.letGo()
+    private fun kinAt(index: Int): Origin {
+        val left = Screen.EDGE + index * KIN_PITCH - others.position
+        val top = paperTop + kinCovers
+        return Origin(left, top, left + KIN, top + KIN * Atlas.SHAPE)
     }
+
+    override fun left() = scroll.letGo()
 
     override fun draw(canvas: Canvas) {
-        val part = open.value
-        val up = scroll.position
-        night.color = Palette.NIGHT.withAlpha(if (origin == null) part else ramp(part, 0f, 0.55f))
-        canvas.drawRect(0f, 0f, Screen.WIDTH, Screen.height, night)
-        drawHero(canvas, part, up)
-
-        val shown = ramp(part, 0.5f, 1f)
-        if (shown <= 0f) return
-        val rise = (1f - part) * 90f
-        canvas.save()
-        canvas.clipRect(0f, 0f, Screen.WIDTH, Screen.contentBottom + 10f)
-        canvas.translate(0f, rise - up)
-        shade.alpha = (255 * shown).toInt()
-        canvas.drawRect(0f, 700f - short, Screen.WIDTH, 1352f - short, shade)
-        if (up > 0f || short > 0f) {
-            night.color = Palette.NIGHT.withAlpha(shown)
-            canvas.drawRect(0f, 1351f - short, Screen.WIDTH, Screen.height + up, night)
-        }
-        name.draw(canvas, 50f, nameTop, shown)
-        facts.draw(canvas, 40f, factsTop, shown)
-        if (story != null) drawStory(canvas, up, shown)
-        about?.let { if (aboutTop - up < Screen.height) it.draw(canvas, EDGE, aboutTop, shown) }
-        if (kinTop - up < Screen.height) drawKin(canvas, shown)
-        if (qrTop - up < Screen.height) drawQr(canvas, shown)
-        canvas.restore()
-
-        // Text sinks into the night above the dock, which also says there is more.
-        if (up < scroll.max - 1f) {
-            fade.alpha = (255 * shown).toInt()
-            canvas.drawRect(0f, Screen.contentBottom - 90f, Screen.WIDTH, Screen.contentBottom + 10f, fade)
-        }
-    }
-
-    private fun drawHero(canvas: Canvas, part: Float, up: Float) {
-        val top = -(up + short) * 0.55f
-        if (top < -HERO) return
-        if (saint.portrait == null) return drawEmblem(canvas, part, top)
-        val from = origin
-        val bitmap = stage.images.get(Look.HERO, saint.portrait, urgent = true)
-        if (bitmap != null && heroShown.target == 0f) if (part > 0.02f && part < 0.9f || from == null) heroShown.to(1f, 260f) else heroShown.set(1f)
-        val seen = heroShown.value
-
-        if (from == null) {
-            // Nowhere to come from or go to: fade, with a breath of movement.
-            val grow = mix(1.05f, 1f, part)
-            val x = 540f - 540f * grow
-            image.set(x, top, x + 1080f * grow, top + HERO * grow)
-            bitmap?.let { hero.draw(canvas, it, image, image.left, image.top, image.right, image.bottom, 0f, part * seen) }
+        if (!moving) {
+            paper.forget()
+            scroll.draw(canvas, 0f, 0f, Screen.WIDTH, Screen.dockTop) { own ->
+                drawCover(own, 1f)
+                own.save()
+                own.translate(0f, paperTop)
+                drawPaper(own, Screen.dockTop - paperTop)
+                own.restore()
+            }
             return
         }
-        // The face inside the painting lies exactly over the round one it grows from.
-        val round = (from.right - from.left) / 2 * Medallion.INNER
-        val small = round * 2 / (face[2] * Screen.WIDTH)
-        val scale = mix(small, 1f, part)
-        val startX = (from.left + from.right) / 2 - (face[0] + face[2] / 2) * Screen.WIDTH * small
-        val startY = (from.top + from.bottom) / 2 - (face[1] + face[3] / 2) * HERO * small
-        val x = mix(startX, 0f, part)
-        val y = mix(startY, top, part)
-        image.set(x, y, x + Screen.WIDTH * scale, y + HERO * scale)
-        val inset = (from.right - from.left) / 2 - round
-        val left = mix(from.left + inset, 0f, part)
-        val shapeTop = mix(from.top + inset, top, part)
-        val right = mix(from.right - inset, Screen.WIDTH, part)
-        val bottom = mix(from.bottom - inset, top + HERO, part)
-        val corner = mix(round, 0f, ramp(part, 0.1f, 1f))
-        if (bitmap != null) hero.draw(canvas, bitmap, image, left, shapeTop, right, bottom, corner, seen)
-        val silver = 1f - ramp(part, 0.02f, 0.5f) * seen
-        if (silver > 0f) {
-            // Until the painting is ready, and as it takes on colour, the small face stands in for it.
-            val x1 = image.left + face[0] * image.width()
-            val y1 = image.top + face[1] * image.height()
-            val rim = face[2] * image.width() / Medallion.INNER / 2
-            stage.sky.medallion(canvas, saint.index, x1 + face[2] * image.width() / 2, y1 + face[3] * image.height() / 2, rim, silver)
+        val part = open.value
+        within(canvas, window()) { high ->
+            drawCover(canvas, part)
+            val top = paperTop
+            if (high > top) {
+                canvas.translate(0f, top)
+                paper.draw(canvas, Screen.WIDTH, Screen.height - top) { drawPaper(it, Screen.height - top) }
+            }
         }
-        hero.outline(canvas, left, shapeTop, right, bottom, corner, 5f, 0.9f * (1f - ramp(part, 0.3f, 0.95f)))
     }
 
-    /** No portrait yet: the emblem in its halo instead of an empty sky. */
-    private fun drawEmblem(canvas: Canvas, part: Float, top: Float) {
+    private fun drawCover(canvas: Canvas, part: Float) {
+        val low = paperTop
+        if (low <= 0f) return
         val from = origin
-        val x = mix(from?.let { (it.left + it.right) / 2 } ?: 540f, 540f, part)
-        val y = mix(from?.let { (it.top + it.bottom) / 2 } ?: 560f, 560f + top, part)
-        val size = mix(from?.let { (it.right - it.left) / 2 } ?: 200f, 236f, part)
-        medal.alpha = (255 * part).toInt()
-        stage.art.halo?.let {
-            area.set(x - size * 1.9f, y - size * 1.9f, x + size * 1.9f, y + size * 1.9f)
-            canvas.drawBitmap(it, null, area, medal)
+        val close = if (from?.close == true && part < 1f) 1f - ramp(part, 0f, 0.86f) else 0f
+        val bitmap = stage.images.get(Look.HERO, saint.portrait, urgent = true)
+        // The picture is moved at half the pace of the paper, which seems to slide over it.
+        canvas.save()
+        canvas.clipRect(0f, 0f, Screen.WIDTH, low)
+        canvas.translate(0f, -scroll.position / 2)
+        if (bitmap != null && portrait.target == 0f) if (part > 0.05f && part < 1f || from == null) portrait.to(1f, 220f) else portrait.set(1f)
+        val seen = if (saint.portrait == null) 1f else portrait.value
+        val small = if (from?.close == true) 1f - ramp(part, 0.1f, 0.6f) * seen else 1f - seen
+        if (bitmap == null || seen < 1f) cover.drawPicture(canvas, null, Cover.HIGH)
+        if (bitmap != null) cover.drawPicture(canvas, bitmap, Cover.HIGH, close, alpha = seen)
+        if (saint.portrait == null) cover.drawSun(canvas)
+        if (small > 0f && saint.portrait != null) {
+            // Until the portrait is ready, and while a stamp is still small, its face lies over the same face.
+            cover.placeStamp(area, close)
+            stage.printer.stamp(canvas, saint, area.left, area.top, area.width(), small * (if (close > 0f || from?.close == true) 1f else 0.5f), met)
         }
-        stage.art.emblem?.let {
-            area.set(x - size, y - size, x + size, y + size)
-            canvas.drawBitmap(it, null, area, medal)
+        val words = if (from?.close == true) ramp(part, 0.35f, 0.85f) else 1f
+        cover.drawWords(canvas, stage.images.get(Look.WORDS, saint.id, urgent = true), words)
+        cover.drawArrow(canvas, words * (1f - ramp(part, 0f, 0.6f)))
+        if (from != null && from.tint != 0 && part < 0.5f) {
+            paint.color = from.tint.withAlpha(1f - ramp(part, 0f, 0.4f))
+            canvas.drawRect(0f, 0f, Screen.WIDTH, Cover.HIGH, paint)
+        }
+        canvas.restore()
+    }
+
+    private fun drawPaper(canvas: Canvas, high: Float) {
+        // What the scroll has moved above the top of the screen need not be drawn.
+        val above = -paperTop
+        paint.color = Palette.PAPER
+        canvas.drawRect(0f, max(0f, above), Screen.WIDTH, high, paint)
+        facts?.draw(canvas, Screen.EDGE, factsTop)
+        if (story != null && pagesTop + PAGE_HIGH > above) drawStory(canvas)
+        if (aboutTop < high) about?.draw(canvas, Screen.EDGE, aboutTop)
+        if (kinTop < high && saint.kin.isNotEmpty()) drawKin(canvas)
+        if (qrTop < high) {
+            paint.color = Palette.LINE
+            canvas.drawRect(Screen.EDGE, qrTop - 36f, Screen.WIDTH - Screen.EDGE, qrTop - 34.4f, paint)
+            qr.draw(canvas, Screen.EDGE, qrTop + 14f, QR, 1f)
+            val x = Screen.EDGE + QR + 58f
+            val top = qrTop + 14f + (QR - take.height - hint.height - 14f) / 2
+            take.draw(canvas, x, top)
+            hint.draw(canvas, x, top + take.height + 14f)
         }
     }
 
-    private fun drawStory(canvas: Canvas, up: Float, shown: Float) {
+    private fun drawStory(canvas: Canvas) {
         val story = story ?: return
-        if (storyTop - up < -PAGE_HIGH - 80f) return
-        canvas.drawText("The story", EDGE, storyTop + 26f, heading.apply { color = Palette.GOLD.withAlpha(shown) })
+        reading.draw(canvas, Screen.EDGE, storyTop + 44f, 1f)
         val count = "${story.slides.size} pages"
-        canvas.drawText(count, Screen.WIDTH - EDGE - quiet.measureText(count), storyTop + 26f, quiet.apply { color = Palette.MUTED.withAlpha(shown) })
-        val top = storyTop + 54f
+        Cover.drawArrow(canvas, Screen.WIDTH - Screen.EDGE, storyTop + 33f, 34f, Palette.CLAY, 2.4f)
+        canvas.drawText(count, Screen.WIDTH - Screen.EDGE - 48f - link.measureText(count), storyTop + 42f, link)
         story.slides.forEachIndexed { index, slide ->
-            val left = EDGE + index * PAGE_PITCH - pages.position
+            val left = Screen.EDGE + index * PAGE_PITCH - pages.position
             if (left > Screen.WIDTH || left < -PAGE_WIDE) return@forEachIndexed
-            image.set(left, top, left + PAGE_WIDE, top + PAGE_HIGH)
+            area.set(left, pagesTop, left + PAGE_WIDE, pagesTop + PAGE_HIGH)
             val bitmap = if (index == 0) stage.images.get(Look.COVER, slide) else stage.images.get(Look.PAGE, slide)
-            if (bitmap != null) {
-                image.bottom = top + PAGE_WIDE * bitmap.height / bitmap.width
-                page(index).draw(canvas, bitmap, image, left, top, left + PAGE_WIDE, top + PAGE_HIGH, 16f, shown)
-            } else {
-                night.color = Palette.SURFACE.withAlpha(shown)
-                canvas.drawRoundRect(image, 16f, 16f, night)
+            if (bitmap == null) {
+                paint.color = Palette.SHADE
+                canvas.drawRect(area, paint)
+                paper.forget()
+                return@forEachIndexed
             }
-            page.outline(canvas, left, top, left + PAGE_WIDE, top + PAGE_HIGH, 16f, 1.5f, 0.4f * shown)
+            canvas.save()
+            canvas.clipRect(area)
+            area.bottom = pagesTop + PAGE_WIDE * bitmap.height / bitmap.width
+            picture.draw(canvas, bitmap, area)
+            canvas.restore()
         }
     }
 
-    private val shelves = HashMap<Int, Picture>()
-    private fun page(index: Int) = shelves.getOrPut(index) { Picture() }
-
-    private fun drawKin(canvas: Canvas, shown: Float) {
-        if (saint.kin.isEmpty()) return
-        canvas.drawText("Meet next", EDGE, kinTop + 26f, heading.apply { color = Palette.GOLD.withAlpha(shown) })
+    private fun drawKin(canvas: Canvas) {
+        meeting.draw(canvas, Screen.EDGE, kinTop + 44f, 1f)
         saint.kin.forEachIndexed { index, kin ->
-            val x = kinX(index)
-            val y = kinY(index)
-            stage.sky.medallion(canvas, kin.saint.index, x, y, KIN, shown)
-            var below = y + KIN + 12f
-            kinReasons[index]?.let {
-                it.draw(canvas, x - (KIN_WIDE - 6f) / 2, below, shown)
-                below += it.height + 2f
-            }
-            kinNames[index].draw(canvas, x - (KIN_WIDE - 10f) / 2, below, shown)
+            val left = Screen.EDGE + index * KIN_PITCH - others.position
+            if (left > Screen.WIDTH || left < -KIN) return@forEachIndexed
+            stage.printer.card(canvas, kin.saint, left, kinCovers, KIN, Look.SMALL)
+            if (stage.images.peek(Look.SMALL, kin.saint.id) == null) paper.forget()
+            reasons[index]?.draw(canvas, left + 2f, kinCovers + KIN * Atlas.SHAPE + 18f)
         }
-    }
-
-    private fun kinX(index: Int): Float {
-        val row = index / KIN_ACROSS
-        val inRow = if (row == kinRows - 1) saint.kin.size - row * KIN_ACROSS else KIN_ACROSS
-        return 540f + (index % KIN_ACROSS - (inRow - 1) / 2f) * KIN_WIDE
-    }
-
-    private fun kinY(index: Int) = kinTop + 62f + KIN + index / KIN_ACROSS * KIN_HIGH
-
-    private fun drawQr(canvas: Canvas, shown: Float) {
-        area.set(EDGE - 14f, qrTop - 24f, Screen.WIDTH - EDGE + 14f, qrTop + QR + 24f)
-        night.color = Palette.SURFACE.withAlpha(0.8f * shown)
-        canvas.drawRoundRect(area, 34f, 34f, night)
-        qr.draw(canvas, EDGE + 12f, qrTop, QR, shown)
-        val x = EDGE + QR + 56f
-        val top = qrTop + (QR - qrText.height - qrHint.height - 16f) / 2
-        qrText.draw(canvas, x, top, shown)
-        qrHint.draw(canvas, x, top + qrText.height + 16f, shown)
     }
 
     override fun grip(x: Float, y: Float): Grip {
-        val touchedAt = y + scroll.position
-        val inStory = story != null && touchedAt in storyTop..(storyTop + 54f + PAGE_HIGH + 12f)
-        val touched = if (inStory) ((x - EDGE + pages.position) / PAGE_PITCH).toInt().coerceIn(0, story!!.slides.size - 1) else -1
-        if (touched >= 0) stage.images.get(Look.SLIDE, story!!.slides[touched], urgent = true)
-        val kin = saint.kin.indices.minByOrNull { hypot(kinX(it) - x, kinY(it) + 26f - touchedAt) }
-            ?.takeIf { hypot(kinX(it) - x, kinY(it) + 26f - touchedAt) < KIN + 56f }
-        if (kin != null) stage.images.get(Look.HERO, saint.kin[kin].saint.portrait, urgent = true)
+        val at = y - paperTop
+        val still = !scroll.moving
+        val strip = when {
+            story != null && at in pagesTop - 10f..pagesTop + PAGE_HIGH + 10f -> pages
+            saint.kin.isNotEmpty() && at in kinCovers - 10f..kinCovers + KIN * Atlas.SHAPE + 10f -> others
+            else -> null
+        }
+        val calm = still && strip?.moving != true
+        val page = if (strip === pages && calm) ((x - Screen.EDGE + pages.position) / PAGE_PITCH).toInt().coerceIn(0, story!!.slides.size - 1) else -1
+        val kin = if (strip === others && calm) saint.kin.getOrNull(((x - Screen.EDGE + others.position) / KIN_PITCH).toInt()) else null
+        if (page >= 0) stage.images.get(Look.SLIDE, story!!.slides[page], urgent = true)
+        if (kin != null) {
+            stage.images.get(Look.HERO, kin.saint.portrait, urgent = true)
+            stage.images.get(Look.WORDS, kin.saint.id, urgent = true)
+        }
+        // The heading of the story opens it as well.
+        val heading = story != null && calm && at in storyTop - 20f..pagesTop - 10f
         scroll.hold()
-        return object : Grip() {
-            private var sideways = false
+        val grip = object : Grip() {
             private var decided = false
+            private var sideways: Scroll? = null
+            private var pulled: Grip? = null
             private var thrown = false
 
             override fun drag(x: Float, y: Float, dx: Float, dy: Float) {
                 if (!decided && (dx != 0f || dy != 0f)) {
                     decided = true
-                    sideways = inStory && abs(dx) > abs(dy)
-                    if (sideways) {
+                    if (strip != null && abs(dx) > abs(dy)) {
+                        sideways = strip
                         scroll.letGo()
-                        pages.hold()
+                        strip.hold()
+                    } else if (dy > 0f && scroll.position <= 0f && still) {
+                        scroll.letGo()
+                        pulled = stage.pullDown()
                     }
                 }
-                if (sideways) pages.drag(-dx) else scroll.drag(-dy)
+                val pulled = pulled
+                when {
+                    pulled != null -> pulled.drag(x, y, dx, dy)
+                    sideways != null -> sideways?.drag(-dx, (y - paperTop) / Screen.height)
+                    else -> scroll.drag(-dy, x / Screen.WIDTH)
+                }
             }
 
             override fun release(vx: Float, vy: Float) {
                 thrown = true
-                if (sideways) pages.release(-vx) else scroll.release(-vy)
+                val pulled = pulled
+                when {
+                    pulled != null -> pulled.release(vx, vy)
+                    sideways != null -> sideways?.release(-vx)
+                    else -> scroll.release(-vy)
+                }
             }
 
             override fun tap(x: Float, y: Float) {
-                if (touched >= 0 && story != null) {
-                    stage.open(Stop.Reading(story, touched), pageAt(touched), page = touched)
-                } else if (kin != null) {
-                    val next = saint.kin[kin].saint
-                    stage.open(Stop.Person(next), Origin.round(kinX(kin), kinY(kin) - scroll.position, KIN))
+                when {
+                    page >= 0 -> stage.open(Stop.Reading(story!!, page), pageAt(page), page = page)
+                    heading -> stage.open(Stop.Reading(story!!), pageAt(0).takeIf { it.inSight })
+                    kin != null -> stage.open(Stop.Person(kin.saint), kinAt(saint.kin.indexOf(kin)))
                 }
             }
 
             override fun end() {
-                if (!thrown) scroll.letGo()
+                if (!thrown) {
+                    scroll.letGo()
+                    sideways?.letGo()
+                }
                 Frame.wake()
             }
         }
+        val touched = if (page >= 0) pageAt(page) else if (kin != null) kinAt(saint.kin.indexOf(kin)) else return grip
+        area.set(touched.left, touched.top, touched.right, touched.bottom)
+        return stage.ripples.on(area, x, y, dark = kin != null && stage.printer.cover(kin.saint).ground.dark, grip = grip)
     }
 
     companion object {
         /** Lists written inside a sentence ("texts like: - the Bijak, - the Sakhi Granth") get a line each. */
         fun paragraphs(text: String) = text.replace(Regex("(?<=[:;,.])\\s+[-–•]\\s+(?=\\p{L})"), "\n•  ").replace(Regex("\n{3,}"), "\n\n").trim()
 
-        private const val HERO = 1350f
-        private const val NAME_BOTTOM = 1108f
-        private const val EDGE = 58f
-        private const val COLUMN = 964f
-        private const val PAGE_WIDE = 208f
-        private const val PAGE_HIGH = 260f
-        private const val PAGE_PITCH = 226f
-        private const val KIN = 86f
-        private const val KIN_ACROSS = 4
-        private const val KIN_WIDE = 246f
-        private const val KIN_HIGH = 306f
-        private const val QR = 264f
+        private const val COLUMN = Screen.WIDTH - 2 * Screen.EDGE
+        private const val PAGE_WIDE = 232f
+        private const val PAGE_HIGH = 290f
+        private const val PAGE_GAP = 18f
+        private const val PAGE_PITCH = PAGE_WIDE + PAGE_GAP
+        private const val KIN = 290f
+        private const val KIN_GAP = 26f
+        private const val KIN_PITCH = KIN + KIN_GAP
+        private const val QR = 232f
     }
 }

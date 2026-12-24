@@ -10,13 +10,13 @@ import org.hindusaints.kiosk.core.Frame
 import org.hindusaints.kiosk.core.Type
 import org.hindusaints.kiosk.image.Art
 import org.hindusaints.kiosk.image.Atlas
+import org.hindusaints.kiosk.image.Covers
 import org.hindusaints.kiosk.image.Images
-import org.hindusaints.kiosk.sky.Names
 import org.hindusaints.kiosk.system.Rescue
 import org.hindusaints.kiosk.system.Settings
 import kotlin.concurrent.thread
 
-/** What lives as long as the app: the archive, its pictures, the paintings and the link to the website. */
+/** What lives as long as the app: the archive, its pictures and the link to the website. */
 class KioskApp : Application() {
     lateinit var settings: Settings
         private set
@@ -34,7 +34,7 @@ class KioskApp : Application() {
 
     private val main = Handler(Looper.getMainLooper())
 
-    class Loaded(val archive: Archive, val atlas: Atlas, val names: Names, val faces: Map<String, FloatArray>, val site: String)
+    class Loaded(val archive: Archive, val atlas: Atlas, val covers: Covers, val site: String)
 
     override fun onCreate() {
         super.onCreate()
@@ -43,9 +43,9 @@ class KioskApp : Application() {
         library = Library(this)
         if (!BuildConfig.DEBUG) Thread.setDefaultUncaughtExceptionHandler(Rescue(this, library))
         images = Images(library)
-        art = Art(assets)
+        art = Art(assets, fine = resources.displayMetrics.widthPixels > 1400)
         sync = Sync(this, library, settings)
-        thread(name = "paintings") {
+        thread(name = "art") {
             art.load()
             main.post { Frame.wake() }
         }
@@ -57,7 +57,10 @@ class KioskApp : Application() {
             val archive = library.archive()
             // A website that does not know its own public address would send phones nowhere.
             val site = archive?.site?.takeIf { it.startsWith("https://") } ?: settings.server
-            val loaded = archive?.let { Loaded(it, Atlas.build(it, library, art), Names.write(it), library.faces(), site) }
+            val loaded = archive?.let {
+                val atlas = Atlas.build(it, library)
+                Loaded(it, atlas, Covers(it, library, atlas.prints, library.faces()), site)
+            }
             main.post { then(loaded) }
         }
     }

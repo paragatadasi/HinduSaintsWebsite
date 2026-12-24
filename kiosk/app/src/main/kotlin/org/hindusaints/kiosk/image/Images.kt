@@ -15,16 +15,19 @@ import java.util.concurrent.ThreadPoolExecutor
 import java.util.concurrent.TimeUnit
 
 /** How a picture is prepared, and how many of each stay in memory. */
-enum class Look(val role: Role, val kept: Int) {
+enum class Look(val role: Role?, val kept: Int) {
     HERO(Role.HERO, 4),
     SLIDE(Role.SLIDE, 8),
     COVER(Role.COVER, 72),
     /** A slide at a quarter of its size, for the strip of pages. */
     PAGE(Role.SLIDE, 60),
-    /** Round, silver, with a gold ring: a saint still to be met. */
-    SILVER(Role.FACE, 72),
-    /** The same in colour: a saint the visitor has met. */
-    COLOUR(Role.FACE, 40)
+    /** A face alone, in the colours of its cover. */
+    FACE(Role.FACE, 40),
+
+    /** A saint's cover with everything on it, large and small, and its words alone. These go by the saint's id. */
+    CARD(null, 14),
+    SMALL(null, 64),
+    WORDS(null, 8)
 }
 
 /**
@@ -32,6 +35,9 @@ enum class Look(val role: Role, val kept: Int) {
  * ready, [get] returns null and the caller draws what it already has. Main thread only.
  */
 class Images(private val library: Library) {
+    /** The covers of the archive on the screen. Set together with it. */
+    @Volatile var covers: Covers? = null
+
     private class Load(val look: Look, val src: String, val order: Long, val urgent: Boolean, val run: (Load) -> Unit) : Runnable, Comparable<Load> {
         @Volatile var wantedAt = System.nanoTime()
 
@@ -59,7 +65,10 @@ class Images(private val library: Library) {
         }, "pictures")
     }
 
-    /** The picture if it is ready. Otherwise it starts loading; the stage draws again when it arrives. */
+    /**
+     * The picture if it is ready. Otherwise it starts loading; the stage draws again when it arrives.
+     * [src] is the public path of a picture, or a saint's id for a cover.
+     */
     fun get(look: Look, src: String?, urgent: Boolean = false): Bitmap? {
         if (src == null) return null
         ready.getValue(look)[src]?.let { return it }
@@ -117,13 +126,11 @@ class Images(private val library: Library) {
     }
 
     private fun decode(look: Look, src: String): Bitmap? {
+        val role = look.role ?: return covers?.print(look, src)?.also { it.prepareToDraw() }
         val options = BitmapFactory.Options()
-        val round = look == Look.SILVER || look == Look.COLOUR
         if (look == Look.PAGE) options.inSampleSize = 4
-        if (!round && HARDWARE) options.inPreferredConfig = Bitmap.Config.HARDWARE
-        val bitmap = library.open(fileOf(look.role, src))?.use { BitmapFactory.decodeStream(it, null, options) } ?: return null
-        if (!round) return bitmap.also { it.prepareToDraw() }
-        return Medallion.make(bitmap, Medallion.LARGE, silver = look == Look.SILVER).also { it.prepareToDraw() }
+        if (HARDWARE) options.inPreferredConfig = Bitmap.Config.HARDWARE
+        return library.open(fileOf(role, src))?.use { BitmapFactory.decodeStream(it, null, options) }?.also { it.prepareToDraw() }
     }
 
     companion object {

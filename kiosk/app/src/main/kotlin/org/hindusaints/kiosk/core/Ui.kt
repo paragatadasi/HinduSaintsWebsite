@@ -19,6 +19,12 @@ object Screen {
     const val WIDTH = 1080f
     const val DOCK = 172f
 
+    /** The height of the row of ways to explore. */
+    const val WAYS = 124f
+
+    /** Where text begins, on the paper as on the covers. */
+    const val EDGE = 58f
+
     /** Every scene has room at this height. */
     private const val SHORTEST = 1920f
 
@@ -34,16 +40,14 @@ object Screen {
     /** How far the controls sit above the lower edge. Staff can raise them to hand height. */
     var lift = 110f
 
+    /** Where scenes end and the dock begins. */
     val dockTop get() = height - lift - DOCK
 
-    /** Where scenes end and the dock begins. */
-    val contentBottom get() = dockTop - 18f
-
     /** The upper edge of the row of ways to explore. */
-    val modesTop get() = contentBottom - 110f
+    val waysTop get() = dockTop - WAYS
 
     /** Less than 1 when staff have raised the dock. What lies above it then moves closer together. */
-    val fit get() = min(1f, modesTop / 1510f)
+    val fit get() = min(1f, waysTop / 1514f)
 
     fun measure(width: Int, height: Int) {
         scale = min(width / WIDTH, height / SHORTEST)
@@ -52,21 +56,26 @@ object Screen {
     }
 }
 
-/** The website's "nocturne" theme. */
+/** Paper, ink and one warm accent. Every other colour belongs to the covers. */
 object Palette {
-    const val NIGHT = 0xFF050914.toInt()
-    const val DEEP = 0xFF08101D.toInt()
-    const val SURFACE = 0xFF121A28.toInt()
-    const val RAISED = 0xFF1A2434.toInt()
-    const val CREAM = 0xFFFFF0CF.toInt()
-    const val TEXT = 0xFFF7EAD3.toInt()
-    const val MUTED = 0xFFC4B79F.toInt()
-    const val GOLD = 0xFFF1B545.toInt()
-    const val BRIGHT = 0xFFFFC766.toInt()
-    const val AMBER = 0xFFE2A23A.toInt()
-    const val COPPER = 0xFFB8732C.toInt()
-    const val INK = 0xFF2A1705.toInt()
-    const val LINE = 0x38E8A944
+    const val PAPER = 0xFFFBF5E9.toInt()
+
+    /** Paper with a little shade on it: keys, and pictures that are still loading. */
+    const val SHADE = 0xFFF2E9D8.toInt()
+    const val LINE = 0xFFE4DAC8.toInt()
+    const val INK = 0xFF2A1D14.toInt()
+
+    /** Dates, counts and hints. */
+    const val SOFT = 0xFF7A6B5D.toInt()
+
+    /** Arrows, links and whatever is chosen. */
+    const val CLAY = 0xFF7A3E2A.toInt()
+
+    /** The one strong colour, for the sun and for the place a finger points at. */
+    const val SUN = 0xFFB63F27.toInt()
+
+    /** Words on a dark cover. */
+    const val CREAM = 0xFFF8ECD6.toInt()
 }
 
 fun Int.withAlpha(alpha: Float): Int {
@@ -74,30 +83,32 @@ fun Int.withAlpha(alpha: Float): Int {
     return (this and 0x00FFFFFF) or ((own * alpha.coerceIn(0f, 1f)).toInt() shl 24)
 }
 
+/** One serif for everything there is to read, and Android's own letters for what there is to press. */
 object Type {
-    private lateinit var display: Typeface
-    private lateinit var displayBold: Typeface
-    private lateinit var caps: Typeface
-    private lateinit var text: Typeface
-    private lateinit var textMedium: Typeface
+    private lateinit var regular: Typeface
+    private lateinit var medium: Typeface
+    private lateinit var italic: Typeface
+    private val system: Typeface by lazy { Typeface.create("sans-serif-medium", Typeface.NORMAL) }
 
     fun load(assets: AssetManager) {
-        display = Typeface.createFromAsset(assets, "fonts/display_semibold.ttf")
-        displayBold = Typeface.createFromAsset(assets, "fonts/display_bold.ttf")
-        caps = Typeface.createFromAsset(assets, "fonts/caps_semibold.ttf")
-        text = Typeface.createFromAsset(assets, "fonts/text_regular.ttf")
-        textMedium = Typeface.createFromAsset(assets, "fonts/text_medium.ttf")
+        regular = Typeface.createFromAsset(assets, "fonts/text_regular.ttf")
+        medium = Typeface.createFromAsset(assets, "fonts/text_medium.ttf")
+        italic = Typeface.createFromAsset(assets, "fonts/text_italic.ttf")
     }
 
-    fun display(size: Float, color: Int = Palette.CREAM) = paint(display, size, color)
-    fun displayBold(size: Float, color: Int = Palette.CREAM) = paint(displayBold, size, color)
-    fun caps(size: Float, color: Int = Palette.GOLD, spacing: Float = 0.08f) = paint(caps, size, color).apply { letterSpacing = spacing }
-    fun body(size: Float, color: Int = Palette.TEXT) = paint(text, size, color)
-    fun label(size: Float, color: Int = Palette.TEXT) = paint(textMedium, size, color)
+    /** Titles are set tight, reading text is not. */
+    fun serif(size: Float, color: Int = Palette.INK, spacing: Float = if (size > 44f) -0.025f else 0f) = paint(regular, size, color, spacing)
+    fun italic(size: Float, color: Int = Palette.INK, spacing: Float = if (size > 44f) -0.02f else 0f) = paint(italic, size, color, spacing)
+    fun strong(size: Float, color: Int = Palette.INK) = paint(medium, size, color, 0f)
 
-    private fun paint(face: Typeface, size: Float, color: Int) = TextPaint(Paint.ANTI_ALIAS_FLAG or Paint.SUBPIXEL_TEXT_FLAG).apply {
+    /** For a few words in capitals. The caller writes them that way. */
+    fun caps(size: Float, color: Int = Palette.INK) = paint(regular, size, color, 0.12f)
+    fun sans(size: Float, color: Int = Palette.CLAY) = paint(system, size, color, 0f)
+
+    private fun paint(face: Typeface, size: Float, color: Int, spacing: Float) = TextPaint(Paint.ANTI_ALIAS_FLAG or Paint.SUBPIXEL_TEXT_FLAG).apply {
         typeface = face
         textSize = size
+        letterSpacing = spacing
         this.color = color
         isLinearText = true
     }
@@ -135,42 +146,55 @@ class TextBlock(
     val height = layout.height.toFloat()
     val lines = layout.lineCount
 
+    /** How wide the longest line really is. */
+    val wide get() = (0 until layout.lineCount).maxOf { layout.getLineWidth(it) }
+
     /** The text did not fit and ends in dots. */
     val cut = layout.getEllipsisCount(layout.lineCount - 1) > 0
-    val widest = (0 until layout.lineCount).maxOfOrNull { layout.getLineWidth(it) } ?: 0f
 
-    fun draw(canvas: Canvas, x: Float, y: Float, alpha: Float = 1f) {
+    fun draw(canvas: Canvas, x: Float, y: Float, alpha: Float = 1f, color: Int = this.color) {
         if (alpha <= 0.004f) return
         paint.color = color.withAlpha(alpha)
         canvas.save()
         canvas.translate(x, y)
         layout.draw(canvas)
         canvas.restore()
-        paint.color = color
+        paint.color = this.color
     }
 }
 
 /** The largest size, up to [size], at which the text fits in the given lines and no word has to be broken. */
-fun fittingText(text: String, width: Float, size: Float, smallest: Float, lines: Int, align: Align = Align.LEFT, spacing: Float = 0.94f, paint: (Float) -> TextPaint): TextBlock {
+fun fittingText(text: String, width: Float, size: Float, smallest: Float, lines: Int, align: Align = Align.LEFT, spacing: Float = 1f, paint: (Float) -> TextPaint): TextBlock {
     var current = size
     val longest = paint(size).let { own -> text.split(' ').maxOf { own.measureText(it) } }
     if (longest > width - 2f) current = (size * (width - 2f) / longest).coerceAtLeast(12f)
     while (true) {
         val block = TextBlock(text, paint(current), width, if (current <= smallest) lines else Int.MAX_VALUE, align, spacing)
         if (block.lines <= lines || current <= smallest) return block
-        current -= 4f
+        current -= 2f
     }
 }
 
-/** A name below a face. A long one gets smaller, then a third line, before anything of it is lost. */
-fun caption(name: String, width: Float, size: Float, spacing: Float = 0.94f): TextBlock {
-    val block = fittingText(name, width, size, size * 0.86f, 2, Align.CENTRE, spacing) { Type.label(it) }
-    return if (block.cut) fittingText(name, width, size * 0.86f, size * 0.8f, 3, Align.CENTRE, spacing) { Type.label(it) } else block
+/** A title in two voices, the second one leaning: "Through *the centuries*". */
+class Heading(private val first: String, private val second: String = "", size: Float = 96f) {
+    private val upright = Type.serif(size)
+    private val leaning = Type.italic(size)
+    private val at = if (second.isEmpty()) 0f else upright.measureText("$first ")
+    val width = if (second.isEmpty()) upright.measureText(first) else at + leaning.measureText(second)
+
+    fun draw(canvas: Canvas, x: Float, y: Float, alpha: Float) {
+        if (alpha <= 0.004f) return
+        canvas.drawText(first, x, y, upright.apply { color = Palette.INK.withAlpha(alpha) })
+        if (second.isNotEmpty()) canvas.drawText(second, x + at, y, leaning.apply { color = Palette.INK.withAlpha(alpha) })
+    }
 }
 
-fun Canvas.drawTextCentred(text: String, x: Float, y: Float, paint: Paint) {
-    val align = paint.textAlign
-    paint.textAlign = Paint.Align.CENTER
-    drawText(text, x, y, paint)
+fun Canvas.drawTextCentred(text: String, x: Float, y: Float, paint: Paint) = aligned(Paint.Align.CENTER, text, x, y, paint)
+fun Canvas.drawTextRight(text: String, x: Float, y: Float, paint: Paint) = aligned(Paint.Align.RIGHT, text, x, y, paint)
+
+private fun Canvas.aligned(align: Paint.Align, text: String, x: Float, y: Float, paint: Paint) {
+    val own = paint.textAlign
     paint.textAlign = align
+    drawText(text, x, y, paint)
+    paint.textAlign = own
 }

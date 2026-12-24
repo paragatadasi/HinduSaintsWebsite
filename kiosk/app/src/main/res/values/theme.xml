@@ -1,10 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="night">#050914</color>
+    <color name="paper">#FBF5E9</color>
+    <color name="parchment">#EFDCBC</color>
 
-    <!-- One full-screen view paints everything, so the window itself draws only the night colour before it. -->
-    <style name="Kiosk" parent="@android:style/Theme.Material.NoActionBar">
-        <item name="android:windowBackground">@color/night</item>
+    <!-- One full-screen view paints everything, so the window itself draws only the paper before it. -->
+    <style name="Kiosk" parent="@android:style/Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@color/paper</item>
         <item name="android:statusBarColor">@android:color/transparent</item>
         <item name="android:navigationBarColor">@android:color/transparent</item>
         <item name="android:windowFullscreen">true</item>

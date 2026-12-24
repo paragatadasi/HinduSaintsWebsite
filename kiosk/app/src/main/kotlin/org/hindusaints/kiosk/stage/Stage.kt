@@ -4,16 +4,16 @@ import android.annotation.SuppressLint
 import android.content.Context
 import android.graphics.Canvas
 import android.graphics.Paint
-import android.graphics.PorterDuff
-import android.graphics.PorterDuffXfermode
 import android.graphics.RectF
+import android.graphics.drawable.Drawable
 import android.os.SystemClock
+import android.view.HapticFeedbackConstants
 import android.view.MotionEvent
 import android.view.View as AndroidView
 import org.hindusaints.kiosk.content.Archive
+import org.hindusaints.kiosk.content.Saint
 import org.hindusaints.kiosk.core.Align
 import org.hindusaints.kiosk.core.Anim
-import org.hindusaints.kiosk.core.Ease
 import org.hindusaints.kiosk.core.Frame
 import org.hindusaints.kiosk.core.Grip
 import org.hindusaints.kiosk.core.Palette
@@ -21,33 +21,37 @@ import org.hindusaints.kiosk.core.Screen
 import org.hindusaints.kiosk.core.TextBlock
 import org.hindusaints.kiosk.core.Touches
 import org.hindusaints.kiosk.core.Type
+import org.hindusaints.kiosk.gallery.Gallery
 import org.hindusaints.kiosk.image.Art
 import org.hindusaints.kiosk.image.Atlas
+import org.hindusaints.kiosk.image.Cover
+import org.hindusaints.kiosk.image.Covers
 import org.hindusaints.kiosk.image.Images
+import org.hindusaints.kiosk.image.Look
 import org.hindusaints.kiosk.scene.SaintScene
 import org.hindusaints.kiosk.scene.ShelfScene
 import org.hindusaints.kiosk.scene.StoryScene
-import org.hindusaints.kiosk.sky.Names
-import org.hindusaints.kiosk.sky.Sky
 
 /**
- * The one view of the app. It holds the sky, the scenes in front of it and the dock, and paints
+ * The one view of the app. It holds the gallery, the pages in front of it and the dock, and paints
  * them all on one canvas, so anything can grow into anything else without a seam.
  */
 @SuppressLint("ViewConstructor")
 class Stage(context: Context, val images: Images, val art: Art) : AndroidView(context) {
     val trail = Trail()
-    val sky = Sky(this)
+    val gallery = Gallery(this)
+    val printer = Printer(images)
+    val ripples = Ripples(this)
     var archive: Archive? = null
         private set
 
     private val dock = Dock(this)
     private val scenes = ArrayList<Scene>()
     private val touches = Touches(::pick)
-    private val ripples = Ripples(art)
     private val pause = Pause(this)
+    private val pull = Pull(this)
 
-    /** Nobody is here; the river is showing. */
+    /** Nobody is here; one cover after the other fills the screen. */
     var resting = true
         private set
 
@@ -79,35 +83,32 @@ class Stage(context: Context, val images: Images, val art: Art) : AndroidView(co
         set(value) {
             if (field == value) return
             field = value
-            said = value?.let { TextBlock(it, Type.body(40f, Palette.MUTED), 760f, 6, Align.CENTRE, 1.2f) }
+            said = value?.let { TextBlock(it, Type.serif(40f, Palette.SOFT), 760f, 6, Align.CENTRE, 1.2f) }
             invalidate()
         }
     private var said: TextBlock? = null
 
     private val curtain = Anim(1f)
     private var swap: (() -> Unit)? = null
-    private val paint = Paint()
+    private val paint = Paint(Paint.FILTER_BITMAP_FLAG)
+    private val area = RectF()
 
     init {
         Frame.request = { postInvalidateOnAnimation() }
         setLayerType(LAYER_TYPE_NONE, null)
-        isHapticFeedbackEnabled = false
     }
 
-    /** Where the face sits inside each portrait, by picture key. */
-    var faces: Map<String, FloatArray> = emptyMap()
-        private set
-
     /** Shows an archive. When another one was there before, the change hides behind a short fade. */
-    fun show(archive: Archive, atlas: Atlas, names: Names, faces: Map<String, FloatArray>, site: String) {
+    fun show(archive: Archive, atlas: Atlas, covers: Covers, site: String) {
         val put = {
             this.archive = archive
-            this.faces = faces
             this.site = site
             notice = null
             images.clear()
+            images.covers = covers
+            printer.show(atlas, covers)
             scenes.clear()
-            sky.show(archive, atlas, names)
+            gallery.show(archive, atlas)
             dock.show(archive)
             shade()
         }
@@ -125,12 +126,13 @@ class Stage(context: Context, val images: Images, val art: Art) : AndroidView(co
     fun open(to: Stop, from: Origin? = null, page: Int? = null) {
         if (archive == null) return
         if (to.key == trail.current.key) return
+        pull.letGo()
         val stop = trail.go(to)
         // A story read to the end starts again; a story left in the middle goes on there.
         if (stop is Stop.Reading) stop.page = page ?: if (stop.page < stop.story.slides.size) stop.page else 0
         dock.follow()
-        if (stop is Stop.Sky) {
-            sky.arrange(stop.view)
+        if (stop is Stop.Gallery) {
+            gallery.arrange(stop.view)
             clear()
             return
         }
@@ -140,42 +142,60 @@ class Stage(context: Context, val images: Images, val art: Art) : AndroidView(co
     fun back() {
         val stop = trail.back() ?: return
         dock.follow()
-        val leaving = scenes.lastOrNull { !it.closing }
-        if (stop is Stop.Sky) {
-            if (sky.view != stop.view) sky.arrange(stop.view)
+        val leaving = front
+        if (stop is Stop.Gallery) {
+            gallery.arrange(stop.view)
             clear()
             return
         }
-        // What the visitor returns to is already there when the scene in front of it leaves.
-        val behind = scene(stop, null).also { it.appearAtOnce() }
-        scenes.add(0, behind)
+        val behind = behind(stop)
         leaving?.leave(behind.place(leaving.stop))
+    }
+
+    /** What the visitor returns to is already there when the page in front of it leaves. */
+    private fun behind(stop: Stop) = scenes.firstOrNull { it.stop === stop && !it.closing && it !== front } ?: scene(stop, null).also {
+        it.appearAtOnce()
+        scenes.add(0, it)
+    }
+
+    /** The page in front, unless it is the gallery itself. */
+    val front get() = scenes.lastOrNull { !it.closing }
+
+    /** Shows what Back would lead to behind the page in front, while that is being pulled away. */
+    fun peek() {
+        when (val stop = trail.previous) {
+            null -> Unit
+            is Stop.Gallery -> gallery.arrange(stop.view, instantly = true)
+            else -> behind(stop)
+        }
+    }
+
+    /** The page in front went back to its place, so nothing is needed behind it. */
+    fun unpeek() {
+        val front = front
+        scenes.removeAll { !it.closing && it !== front }
     }
 
     fun home() {
         trail.goHome()
         dock.follow()
-        if (sky.view != View.ORBIT) sky.arrange(View.ORBIT)
+        gallery.arrange(View.HOME)
         clear()
     }
 
-    /** All scenes leave and the sky is there again. */
+    /** All pages leave and the gallery is there again. */
     private fun clear() {
         scenes.filter { !it.closing }.let { open ->
             open.dropLast(1).forEach { scenes.remove(it) }
-            open.lastOrNull()?.let { it.leave(place(it.stop)) }
+            open.lastOrNull()?.let { it.leave((it.stop as? Stop.Person)?.let { person -> gallery.origin(person.saint) }) }
         }
-        sky.settle()
     }
-
-    /** Where in the sky a scene can return to. */
-    private fun place(stop: Stop): Origin? = (stop as? Stop.Person)?.let { sky.origin(it.saint.index) }
 
     private fun scene(stop: Stop, from: Origin?): Scene = when (stop) {
         is Stop.Person -> SaintScene(this, stop, from)
         is Stop.Reading -> StoryScene(this, stop, from)
         is Stop.Shelf -> ShelfScene(this, stop, from)
-        is Stop.Sky -> error("The sky is not a scene")
+        is Stop.Gallery -> error("The gallery is not a page")
     }
 
     // ---- Coming and going of visitors ----
@@ -183,8 +203,7 @@ class Stage(context: Context, val images: Images, val art: Art) : AndroidView(co
     fun begin() {
         resting = false
         if (night) shade()
-        sky.tilt.to(1f, 1500f, ease = Ease.inOut)
-        sky.arrange(View.ORBIT)
+        gallery.rest.to(0f)
         onVisitor(true)
     }
 
@@ -195,16 +214,16 @@ class Stage(context: Context, val images: Images, val art: Art) : AndroidView(co
         touches.cancel()
         trail.forget()
         dock.follow()
+        gallery.arrange(View.HOME)
         clear()
-        sky.tilt.to(0f, 2200f, ease = Ease.inOut)
-        sky.arrange(View.PROCESSION)
+        gallery.rest.to(1f)
         images.trim()
         if (night) shade()
         onVisitor(false)
     }
 
     /** Called about once a second. */
-    fun tick() {
+    fun watch() {
         if (resting || patience <= 0) return
         val quiet = (SystemClock.elapsedRealtime() - touchedAt) / 1000f
         when {
@@ -226,7 +245,6 @@ class Stage(context: Context, val images: Images, val art: Art) : AndroidView(co
     private val staff = Runnable { onStaff() }
 
     private fun pick(x: Float, y: Float): Grip? {
-        ripples.add(x, y)
         if (x < CORNER && y > Screen.height - CORNER) {
             postDelayed(staff, HOLD)
             return null
@@ -235,13 +253,33 @@ class Stage(context: Context, val images: Images, val art: Art) : AndroidView(co
         if (pause.hide()) return null
         if (resting) {
             begin()
-            return null
+            return gallery.awaken(x, y)
         }
-        if (sky.tilt.value < 0.8f) return null
-        if (y >= Screen.dockTop - 8f) return dock.grip(x, y)
-        val front = scenes.lastOrNull { !it.closing }
-        return if (front != null) (if (front.open.value > 0.6f) front.grip(x, y) else null) else sky.grip(x, y)
+        if (gallery.rest.value > 0.4f) return null
+        if (y >= Screen.dockTop - 4f) return dock.grip(x, y)
+        val front = front ?: return gallery.grip(x, y)
+        if (front.open.value < 0.6f) return null
+        return pull.edge(x, y, front) ?: front.grip(x, y)
     }
+
+    /** Lets a page follow a finger that drags it down from its top. */
+    fun pullDown(): Grip? = front?.let { pull.down(it) }
+
+    /** Android's own Back gesture, from the start to the end of the swipe. */
+    fun backStarted(left: Boolean) = front?.let { pull.start(it, if (left) 1f else -1f) }
+    fun backMoved(progress: Float) = pull.follow(progress)
+    fun backCancelled() = pull.letGo()
+
+    private var ticked = Int.MIN_VALUE
+
+    /** A light tick in the hand when what lies under the finger has changed, on devices that can. */
+    fun tick(step: Int) {
+        if (step == ticked) return
+        ticked = step
+        performHapticFeedback(HapticFeedbackConstants.CLOCK_TICK)
+    }
+
+    override fun verifyDrawable(who: Drawable) = super.verifyDrawable(who) || ripples.owns(who)
 
     // ---- Drawing ----
 
@@ -258,36 +296,36 @@ class Stage(context: Context, val images: Images, val art: Art) : AndroidView(co
         if (night && resting && curtain.target == 1f && !curtain.running && swap == null) {
             // Black, and nothing to do until morning or the next touch.
             canvas.drawColor(BLACK)
-            ripples.draw(canvas)
             if (Frame.end() == Frame.Next.SOON) postInvalidateOnAnimation() else Frame.rest()
             return
         }
         canvas.save()
+        canvas.drawColor(Palette.PAPER)
         if (Screen.margin > 0f) {
-            canvas.drawColor(Palette.NIGHT)
             canvas.translate(Screen.margin, 0f)
             canvas.clipRect(0f, 0f, Screen.WIDTH * Screen.scale, height.toFloat())
         }
         canvas.scale(Screen.scale, Screen.scale)
 
         scenes.removeAll { it.gone }
-        val covering = scenes.indexOfLast { it.covers }
+        pull.step()
+        val covering = scenes.indexOfLast { it.covers && !pull.holds(it) }
         if (covering > 0) repeat(covering) { scenes.removeAt(0) }
         if (covering < 0) {
-            sky.step()
-            sky.draw(canvas)
+            gallery.step()
+            gallery.draw(canvas)
         }
         for (scene in scenes.toList()) {
             scene.step()
             scene.draw(canvas)
         }
-        dock.draw(canvas, sky.tilt.value)
-        pause.draw(canvas)
+        dock.draw(canvas, 1f - gallery.rest.value)
         ripples.draw(canvas)
+        pause.draw(canvas)
 
         val dark = curtain.value
         if (dark > 0f) {
-            paint.color = Palette.NIGHT
+            paint.color = if (night) BLACK else Palette.PAPER
             paint.alpha = (255 * dark).toInt()
             canvas.drawRect(0f, 0f, Screen.WIDTH, Screen.height, paint)
         }
@@ -302,12 +340,13 @@ class Stage(context: Context, val images: Images, val art: Art) : AndroidView(co
 
     private fun drawNotice(canvas: Canvas) {
         val words = said ?: return
-        art.emblem?.let {
-            paint.alpha = 255
-            paint.isFilterBitmap = true
-            canvas.drawBitmap(it, null, RectF(540f - 90f, Screen.height * 0.4f - 90f, 540f + 90f, Screen.height * 0.4f + 90f), paint)
+        val y = Screen.height * 0.4f
+        art.sun?.let {
+            paint.color = BLACK
+            area.set(540f - 100f, y - 100f, 540f + 100f, y + 100f)
+            canvas.drawBitmap(it, null, area, paint)
         }
-        words.draw(canvas, 160f, Screen.height * 0.4f + 150f)
+        words.draw(canvas, 160f, y + 160f)
     }
 
     private val redraw = Runnable { invalidate() }
@@ -320,38 +359,5 @@ class Stage(context: Context, val images: Images, val art: Art) : AndroidView(co
         const val CORNER = 110f
         const val HOLD = 3000L
         const val BLACK = 0xFF000000.toInt()
-    }
-}
-
-/** A touch of light under every finger, in the same frame as the touch. */
-private class Ripples(private val art: Art) {
-    private class Ripple(val x: Float, val y: Float) {
-        val spread = Anim(0f).apply { to(1f, 620f) }
-    }
-
-    private val ripples = ArrayList<Ripple>()
-    private val ring = Paint(Paint.ANTI_ALIAS_FLAG).apply { style = Paint.Style.STROKE }
-    private val light = Paint(Paint.FILTER_BITMAP_FLAG).apply { xfermode = PorterDuffXfermode(PorterDuff.Mode.ADD) }
-    private val area = RectF()
-
-    fun add(x: Float, y: Float) {
-        if (ripples.size > 8) ripples.removeAt(0)
-        ripples.add(Ripple(x, y))
-    }
-
-    fun draw(canvas: Canvas) {
-        if (ripples.isEmpty()) return
-        for (ripple in ripples) {
-            val part = ripple.spread.value
-            val radius = 26f + 74f * part
-            light.alpha = (150 * (1f - part)).toInt()
-            area.set(ripple.x - radius * 1.3f, ripple.y - radius * 1.3f, ripple.x + radius * 1.3f, ripple.y + radius * 1.3f)
-            canvas.drawBitmap(art.glow, null, area, light)
-            ring.strokeWidth = 3.5f * (1f - part) + 0.5f
-            ring.color = Palette.BRIGHT
-            ring.alpha = (220 * (1f - part)).toInt()
-            canvas.drawCircle(ripple.x, ripple.y, radius, ring)
-        }
-        ripples.removeAll { !it.spread.running }
     }
 }

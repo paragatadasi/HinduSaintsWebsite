@@ -2,8 +2,6 @@ package org.hindusaints.kiosk.core
 
 import android.view.MotionEvent
 import android.view.VelocityTracker
-import kotlin.math.abs
-import kotlin.math.exp
 import kotlin.math.hypot
 
 /**
@@ -103,83 +101,5 @@ class Touches(private val pick: (x: Float, y: Float) -> Grip?) {
         /** Infrared frames report a fingertip a few millimetres off as it lands and lifts. */
         const val SLOP = 22f
         const val FASTEST = 9000f
-    }
-}
-
-/** A position that can be dragged, thrown and pulled past its ends. */
-class Scroll(var min: Float = 0f, var max: Float = 0f) {
-    var position = 0f
-    private var speed = 0f
-    private var held = false
-    private var goal = Float.NaN
-
-    val moving get() = held || abs(speed) > 1f || !goal.isNaN()
-
-    fun hold() {
-        held = true
-        speed = 0f
-        goal = Float.NaN
-        Frame.wake()
-    }
-
-    fun drag(delta: Float) {
-        val outside = position < min || position > max
-        position += if (outside) delta * 0.4f else delta
-        Frame.wake()
-    }
-
-    fun release(velocity: Float) {
-        held = false
-        speed = velocity
-        Frame.wake()
-    }
-
-    /** The finger lifted without throwing. A glide that began meanwhile goes on. */
-    fun letGo() {
-        held = false
-        Frame.wake()
-    }
-
-    fun glideTo(target: Float) {
-        held = false
-        goal = target.coerceIn(min, max)
-        speed = 0f
-        Frame.wake()
-    }
-
-    fun jumpTo(target: Float) {
-        position = target.coerceIn(min, max)
-        speed = 0f
-        goal = Float.NaN
-        Frame.wake()
-    }
-
-    fun step() {
-        if (held) return
-        if (!goal.isNaN()) {
-            position += (goal - position) * follow(11f)
-            if (abs(goal - position) < 0.4f) {
-                position = goal
-                goal = Float.NaN
-            }
-            Frame.wake()
-            return
-        }
-        if (position < min || position > max) {
-            val edge = if (position < min) min else max
-            speed *= exp(-14f * Frame.step)
-            position += speed * Frame.step
-            position += (edge - position) * follow(13f)
-            if (abs(edge - position) < 0.4f && abs(speed) < 30f) {
-                position = edge
-                speed = 0f
-            } else Frame.wake()
-            return
-        }
-        if (abs(speed) > 12f) {
-            position += speed * Frame.step
-            speed *= exp(-2.1f * Frame.step)
-            Frame.wake()
-        } else speed = 0f
     }
 }

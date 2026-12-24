@@ -1,5 +1,6 @@
 package org.hindusaints.kiosk.core
 
+import kotlin.math.abs
 import kotlin.math.exp
 import kotlin.math.max
 import kotlin.math.min
@@ -127,15 +128,79 @@ class Anim(initial: Float = 0f) {
     }
 }
 
+/**
+ * A value on a spring that never swings past its target. It can be caught and sent somewhere else at any
+ * moment and keeps the speed it has, so nothing on the screen ever has to finish before it answers again.
+ */
+class Spring(initial: Float = 0f, private val quickness: Float = 18f, private val finest: Float = 0.001f) {
+    private var at = initial
+    private var velocity = 0f
+    private var seen = Frame.now
+
+    var target = initial
+        private set
+
+    val value: Float
+        get() {
+            follow()
+            return at
+        }
+
+    /** In units per second. */
+    val speed: Float
+        get() {
+            follow()
+            return velocity
+        }
+
+    val still: Boolean
+        get() {
+            follow()
+            return at == target && velocity == 0f
+        }
+
+    fun to(target: Float, speed: Float = this.speed) {
+        follow()
+        this.target = target
+        velocity = speed
+        Frame.wake()
+    }
+
+    /** Puts the value somewhere at once, for example under a finger. */
+    fun set(value: Float, speed: Float = 0f) {
+        at = value
+        target = value
+        velocity = speed
+        seen = Frame.now
+        Frame.wake()
+    }
+
+    private fun follow() {
+        val passed = ((Frame.now - seen) / 1000).toFloat()
+        seen = Frame.now
+        if (at == target && velocity == 0f) return
+        if (passed > 0f) {
+            val away = at - target
+            val pull = velocity + quickness * away
+            val fade = exp(-quickness * passed)
+            at = target + (away + pull * passed) * fade
+            velocity = (velocity - quickness * pull * passed) * fade
+            if (abs(at - target) < finest && abs(velocity) < finest * quickness) {
+                at = target
+                velocity = 0f
+            }
+        }
+        // Whoever draws the value keeps the clock running until it has arrived.
+        Frame.wake()
+    }
+}
+
 object Ease {
     /** The website's own curve, cubic-bezier(0.22, 1, 0.36, 1). */
     val out: (Float) -> Float = { 1f - (1f - it).pow(5) }
 
     /** Softer at the start, for large things that travel. */
     val inOut: (Float) -> Float = { if (it < 0.5f) 4f * it * it * it else 1f - (-2f * it + 2f).pow(3) / 2f }
-
-    /** Slows down over a long tail, like a wheel. */
-    val wheel: (Float) -> Float = { 1f - (1f - it).pow(3) }
 
     val linear: (Float) -> Float = { it }
 }

@@ -4,6 +4,8 @@ import android.graphics.Canvas
 import android.graphics.Paint
 import android.graphics.RectF
 import org.hindusaints.kiosk.core.Anim
+import org.hindusaints.kiosk.core.Ease
+import org.hindusaints.kiosk.core.Heading
 import org.hindusaints.kiosk.core.Palette
 import org.hindusaints.kiosk.core.Screen
 import org.hindusaints.kiosk.core.Type
@@ -14,24 +16,17 @@ import org.hindusaints.kiosk.core.withAlpha
 class Pause(private val stage: Stage) {
     private val shown = Anim(0f)
     private val left = Anim(1f)
-    private val shade = Paint()
-    private val ring = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-        style = Paint.Style.STROKE
-        strokeWidth = 7f
-        strokeCap = Paint.Cap.ROUND
-    }
+    private val paint = Paint(Paint.ANTI_ALIAS_FLAG or Paint.FILTER_BITMAP_FLAG)
     private val area = RectF()
-    private val title by lazy { Type.display(92f) }
-    private val hint by lazy { Type.body(34f, Palette.MUTED) }
+    private val title by lazy { Heading("Still", "looking?", 104f) }
+    private val hint by lazy { Type.serif(36f, Palette.SOFT) }
 
     fun show(passed: Float) {
         if (shown.target == 1f) return
         shown.to(1f, 420f)
         left.set(1f - passed / SECONDS)
-        left.to(0f, (SECONDS - passed) * 1000f) { it }
+        left.to(0f, (SECONDS - passed) * 1000f, ease = Ease.linear)
     }
-
-    private fun Anim.to(target: Float, milliseconds: Float, ease: (Float) -> Float) = to(target, milliseconds, 0f, ease)
 
     /** Returns true when it was showing, so the touch that dismisses it does nothing else. */
     fun hide(): Boolean {
@@ -43,23 +38,24 @@ class Pause(private val stage: Stage) {
     fun draw(canvas: Canvas) {
         val alpha = shown.value
         if (alpha <= 0.004f) return
-        shade.color = Palette.NIGHT.withAlpha(0.93f * alpha)
-        canvas.drawRect(0f, 0f, Screen.WIDTH, Screen.height, shade)
-        val y = Screen.height * 0.46f
-        area.set(540f - 90f, y - 90f, 540f + 90f, y + 90f)
-        ring.color = Palette.GOLD.withAlpha(alpha * 0.2f)
-        canvas.drawOval(area, ring)
-        ring.color = Palette.BRIGHT.withAlpha(alpha)
-        canvas.drawArc(area, -90f, 360f * left.value, false, ring)
-        canvas.drawTextCentred("Still looking?", 540f, y + 220f, title.apply { color = Palette.CREAM.withAlpha(alpha) })
-        canvas.drawTextCentred("Touch the screen to stay here", 540f, y + 282f, hint.apply { color = Palette.MUTED.withAlpha(alpha) })
-        stage.art.emblem?.let {
-            shade.color = 0
-            shade.alpha = (255 * alpha).toInt()
-            shade.isFilterBitmap = true
-            area.set(540f - 52f, y - 52f, 540f + 52f, y + 52f)
-            canvas.drawBitmap(it, null, area, shade)
-        }
+        paint.color = Palette.PAPER.withAlpha(0.96f * alpha)
+        canvas.drawRect(0f, 0f, Screen.WIDTH, Screen.height, paint)
+        val y = Screen.height * 0.42f
+        // The sun goes down while the question stands.
+        val radius = 118f
+        val low = y + radius
+        canvas.save()
+        canvas.clipRect(0f, 0f, Screen.WIDTH, low)
+        val sink = (1f - left.value) * radius * 2f
+        area.set(540f - radius, y - radius + sink, 540f + radius, y + radius + sink)
+        paint.color = Palette.SUN.withAlpha(alpha)
+        val disc = stage.art.sun
+        if (disc == null) canvas.drawOval(area, paint) else canvas.drawBitmap(disc, null, area, paint)
+        canvas.restore()
+        paint.color = Palette.LINE.withAlpha(alpha)
+        canvas.drawRect(540f - 250f, low, 540f + 250f, low + 1.6f, paint)
+        title.draw(canvas, 540f - title.width / 2, low + 150f, alpha)
+        canvas.drawTextCentred("Touch the screen to stay here", 540f, low + 218f, hint.apply { color = Palette.SOFT.withAlpha(alpha) })
     }
 
     companion object {

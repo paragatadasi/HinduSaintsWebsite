@@ -3,7 +3,6 @@ package org.hindusaints.kiosk.staff
 import android.app.Activity
 import android.app.ActivityManager
 import android.content.Intent
-import android.graphics.Color
 import android.graphics.Typeface
 import android.graphics.drawable.GradientDrawable
 import android.graphics.drawable.RippleDrawable
@@ -51,7 +50,7 @@ class StaffActivity : Activity() {
     override fun onCreate(state: Bundle?) {
         super.onCreate(state)
         root = FrameLayout(this).apply {
-            setBackgroundColor(Palette.NIGHT)
+            setBackgroundColor(Palette.PAPER)
             // Keeps the cursor and the keyboard away until somebody touches the address.
             isFocusableInTouchMode = true
         }
@@ -125,7 +124,7 @@ class StaffActivity : Activity() {
             setPadding(70.units, 80.units, 70.units, 110.units)
         }
         list.section("Content")
-        list.addView(text("", 34f, Palette.TEXT).also {
+        list.addView(text("", 34f, Palette.INK).also {
             content = it
             it.setPadding(0, 0, 0, 14.units)
         })
@@ -146,7 +145,7 @@ class StaffActivity : Activity() {
         }
 
         list.section("Tablet")
-        list.addView(text(describeTablet(), 30f, Palette.MUTED))
+        list.addView(text(describeTablet(), 30f, Palette.SOFT))
         if (Kiosk.isOwner(this)) list.addView(unlock()) else {
             list.addView(switch("Open by itself after a restart", settings.home) {
                 settings.home = it
@@ -217,8 +216,8 @@ class StaffActivity : Activity() {
             setText(settings.server)
             typeface = plain
             setTextSize(android.util.TypedValue.COMPLEX_UNIT_PX, 32f.units)
-            setTextColor(Palette.TEXT)
-            background = shape(Palette.DEEP, Palette.LINE)
+            setTextColor(Palette.INK)
+            background = shape(Palette.SHADE, Palette.LINE)
             setPadding(30.units, 24.units, 30.units, 24.units)
             inputType = InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_URI
             isSingleLine = true
@@ -226,7 +225,7 @@ class StaffActivity : Activity() {
         return LinearLayout(this).apply {
             gravity = Gravity.CENTER_VERTICAL
             setPadding(0, 8.units, 0, 8.units)
-            addView(text("Website", 34f, Palette.TEXT), LinearLayout.LayoutParams(190.units, WRAP_CONTENT))
+            addView(text("Website", 34f, Palette.INK), LinearLayout.LayoutParams(190.units, WRAP_CONTENT))
             addView(field, LinearLayout.LayoutParams(0, WRAP_CONTENT, 1f))
             addView(button("Save") {
                 val typed = field.text.toString()
@@ -275,20 +274,20 @@ class StaffActivity : Activity() {
 
     private val Int.units get() = (this * resources.displayMetrics.widthPixels / 1080f).roundToInt()
     private val Float.units get() = this * resources.displayMetrics.widthPixels / 1080f
-    private val plain: Typeface get() = Type.body(1f).typeface
+    private val plain: Typeface get() = Type.serif(1f).typeface
 
     private fun shape(fill: Int, line: Int) = GradientDrawable().apply {
         setColor(fill)
-        cornerRadius = 26f.units
+        cornerRadius = 8f.units
         setStroke(2.units.coerceAtLeast(1), line)
     }
 
     private fun LinearLayout.section(name: String) = addView(TextView(this@StaffActivity).apply {
         text = name
-        typeface = Type.caps(1f).typeface
-        letterSpacing = 0.06f
-        setTextColor(Palette.GOLD)
-        setTextSize(android.util.TypedValue.COMPLEX_UNIT_PX, 36f.units)
+        typeface = Type.serif(1f).typeface
+        letterSpacing = -0.02f
+        setTextColor(Palette.INK)
+        setTextSize(android.util.TypedValue.COMPLEX_UNIT_PX, 50f.units)
         setPadding(0, 44.units, 0, 12.units)
     })
 
@@ -303,14 +302,14 @@ class StaffActivity : Activity() {
 
     internal fun button(words: String, strong: Boolean = false, tap: () -> Unit) = TextView(this).apply {
         text = words
-        typeface = Type.label(1f).typeface
+        typeface = Type.sans(1f).typeface
         fontFeatureSettings = EVEN_DIGITS
         gravity = Gravity.CENTER
-        setTextColor(if (strong) Palette.INK else Palette.TEXT)
+        setTextColor(if (strong) Palette.PAPER else Palette.INK)
         setTextSize(android.util.TypedValue.COMPLEX_UNIT_PX, 34f.units)
         minHeight = 100.units
         setPadding(26.units, 0, 26.units, 0)
-        background = RippleDrawable(ColorStateList.valueOf(Color.WHITE.withAlpha(0.25f)), shape(if (strong) Palette.GOLD else Palette.RAISED, if (strong) Palette.GOLD else Palette.GOLD.withAlpha(0.4f)), null)
+        background = RippleDrawable(ColorStateList.valueOf((if (strong) Palette.CREAM else Palette.INK).withAlpha(0.18f)), shape(if (strong) Palette.CLAY else Palette.SHADE, if (strong) Palette.CLAY else Palette.LINE), null)
         setOnClickListener { tap() }
         layoutParams = LinearLayout.LayoutParams(MATCH_PARENT, WRAP_CONTENT).apply {
             topMargin = 12.units
@@ -326,28 +325,28 @@ class StaffActivity : Activity() {
         var now = on
         gravity = Gravity.CENTER_VERTICAL
         setPadding(0, 8.units, 0, 8.units)
-        addView(text(words, 34f, Palette.TEXT), LinearLayout.LayoutParams(0, WRAP_CONTENT, 1f))
+        addView(text(words, 34f, Palette.INK), LinearLayout.LayoutParams(0, WRAP_CONTENT, 1f))
         fun name() = if (now) "On" else "Off"
         lateinit var state: TextView
         state = button(name()) {
             now = !now
             state.text = name()
-            state.setTextColor(if (now) Palette.BRIGHT else Palette.MUTED)
+            state.setTextColor(if (now) Palette.CLAY else Palette.SOFT)
             change(now)
         }
-        state.setTextColor(if (now) Palette.BRIGHT else Palette.MUTED)
+        state.setTextColor(if (now) Palette.CLAY else Palette.SOFT)
         addView(state, LinearLayout.LayoutParams(190.units, WRAP_CONTENT))
     }
 
     private fun stepper(words: String, value: () -> String, change: (Int) -> Unit) = LinearLayout(this).apply {
         gravity = Gravity.CENTER_VERTICAL
         setPadding(0, 8.units, 0, 8.units)
-        val shown = text(value(), 34f, Palette.BRIGHT).apply { gravity = Gravity.CENTER }
+        val shown = text(value(), 34f, Palette.CLAY).apply { gravity = Gravity.CENTER }
         fun step(by: Int) = button(if (by < 0) "−" else "+") {
             change(by)
             shown.text = value()
         }
-        addView(text(words, 34f, Palette.TEXT), LinearLayout.LayoutParams(0, WRAP_CONTENT, 1f))
+        addView(text(words, 34f, Palette.INK), LinearLayout.LayoutParams(0, WRAP_CONTENT, 1f))
         addView(step(-1), LinearLayout.LayoutParams(100.units, WRAP_CONTENT))
         addView(shown, LinearLayout.LayoutParams(220.units, WRAP_CONTENT))
         addView(step(1), LinearLayout.LayoutParams(100.units, WRAP_CONTENT))
@@ -370,8 +369,8 @@ private class PinPad(private val home: StaffActivity, title: String, private val
     private var typed = ""
     private var wrong = 0
     private var closedUntil = 0L
-    private val words = home.text(title, 42f, Palette.CREAM).apply { gravity = Gravity.CENTER }
-    private val dots = home.text(" ", 60f, Palette.BRIGHT).apply { gravity = Gravity.CENTER }
+    private val words = home.text(title, 42f, Palette.INK).apply { gravity = Gravity.CENTER }
+    private val dots = home.text(" ", 60f, Palette.CLAY).apply { gravity = Gravity.CENTER }
 
     init {
         orientation = VERTICAL

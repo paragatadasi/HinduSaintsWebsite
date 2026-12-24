@@ -16,12 +16,12 @@ class TrailTest {
 
     @Test fun `back follows every step, the path shows each saint once`() {
         trail.go(Stop.Person(mira))
-        trail.go(Stop.Sky(View.TIME))
+        trail.go(Stop.Gallery(View.TIME))
         trail.go(Stop.Person(kabir))
         trail.go(Stop.Person(mira))
 
         assertEquals(listOf("saint:mira", "saint:kabir"), trail.path.map { it.key })
-        assertEquals(listOf("saint:kabir", "sky:TIME", "saint:mira", "sky:ORBIT"), generateSequence { trail.back()?.key }.toList())
+        assertEquals(listOf("saint:kabir", "gallery:TIME", "saint:mira", "gallery:HOME"), generateSequence { trail.back()?.key }.toList())
         assertNull(trail.back())
     }
 

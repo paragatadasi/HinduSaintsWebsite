@@ -8,8 +8,8 @@ sealed class Stop {
     /** Two stops with the same key are the same place. */
     abstract val key: String
 
-    class Sky(val view: View) : Stop() {
-        override val key = "sky:$view"
+    class Gallery(val view: View) : Stop() {
+        override val key = "gallery:$view"
     }
 
     class Person(val saint: Saint) : Stop() {
@@ -31,14 +31,14 @@ sealed class Stop {
     }
 }
 
-/** The ways the sky arranges its saints. */
-enum class View { PROCESSION, ORBIT, TIME, PLACES, TRADITIONS, FIND }
+/** The ways all saints are laid out. */
+enum class View { HOME, TIME, PLACES, TRADITIONS, FIND }
 
 /**
  * Where the visitor has been. [path] is what the dock shows: each saint and story once, in the order
- * they were first met. Back follows every step, including the ways of looking at the sky.
+ * they were first met. Back follows every step, including the ways of looking at all of them.
  */
-class Trail(private val home: Stop = Stop.Sky(View.ORBIT)) {
+class Trail(private val home: Stop = Stop.Gallery(View.HOME)) {
     private val seen = ArrayList<Stop>()
     private val people = HashSet<Saint>()
     private val steps = ArrayList<Stop>()
@@ -47,6 +47,9 @@ class Trail(private val home: Stop = Stop.Sky(View.ORBIT)) {
     var current: Stop = home
         private set
     val canGoBack get() = steps.isNotEmpty()
+
+    /** Where Back leads. */
+    val previous: Stop? get() = steps.lastOrNull()
 
     /** Goes to a stop, or to the same stop as it was left if the visitor has been there. */
     fun go(to: Stop): Stop {
