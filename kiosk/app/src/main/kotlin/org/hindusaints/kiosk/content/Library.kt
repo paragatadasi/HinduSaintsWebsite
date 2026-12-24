@@ -47,6 +47,11 @@ class Library(private val context: Context) {
         }
     }
 
+    /** Goes back to the pack, if there is one. Pictures stay, so importing again takes a moment only. */
+    fun forgetImport() {
+        if (readPack(CONTENT) != null) File(imported, CONTENT).delete()
+    }
+
     /**
      * What is known about each portrait: where the face sits inside it (left, top, width and height
      * as fractions), then the focal point it was cut with.

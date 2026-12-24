@@ -24,7 +24,7 @@ class Rescue(private val context: Context, private val library: Library) : Threa
             val now = System.currentTimeMillis()
             val recent = store.getString("times", "").orEmpty().split(',').mapNotNull { it.toLongOrNull() }.filter { now - it in 0..WINDOW } + now
             store.edit().putString("times", recent.joinToString(",")).commit()
-            if (recent.size == MANY) File(library.imported, Library.CONTENT).delete()
+            if (recent.size == MANY) library.forgetImport()
             // More often than that, a pause keeps the tablet from spinning.
             if (recent.size > MANY) Thread.sleep(5_000)
             context.startActivity(Intent(context, MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK))

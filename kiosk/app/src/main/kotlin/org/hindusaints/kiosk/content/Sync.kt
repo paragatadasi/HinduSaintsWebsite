@@ -81,8 +81,7 @@ class Sync(context: Context, private val library: Library, private val settings:
         private set
 
     private val round = Runnable {
-        val well = !settings.automatic || import()
-        plan(if (well) EVERY else AGAIN)
+        plan(if (settings.automatic) import() else EVERY)
     }
 
     fun start() = plan(SOON)
@@ -93,9 +92,9 @@ class Sync(context: Context, private val library: Library, private val settings:
         worker.removeCallbacks(round)
         worker.post {
             checked = false
-            val well = import()
+            val next = import()
             byHand = false
-            plan(if (well) EVERY else AGAIN)
+            plan(next)
         }
     }
 
@@ -115,12 +114,13 @@ class Sync(context: Context, private val library: Library, private val settings:
         worker.postDelayed(round, delay)
     }
 
-    private fun import(): Boolean = try {
+    /** Gives the milliseconds until it is worth asking again: soon when only the connection failed. */
+    private fun import(): Long = try {
         work()
-        true
+        EVERY
     } catch (problem: Exception) {
         tell(State(Step.FAILED, state.done, state.total, problem = explain(problem)))
-        false
+        if (problem is IOException) AGAIN else EVERY
     }
 
     private fun work() {
