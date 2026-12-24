@@ -4,6 +4,7 @@
 build
 local.properties
 app/src/pack
+signing.properties
 *.keystore
 *.jks
 dist

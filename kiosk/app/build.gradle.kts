@@ -1,6 +1,11 @@
+import java.util.Properties
+
 plugins {
     id("com.android.application") version "9.5.3"
 }
+
+// signing.properties names the project's own key and is never committed. See README.
+val signing = rootProject.file("signing.properties").takeIf { it.isFile }?.let { file -> Properties().apply { file.inputStream().use(::load) } }
 
 android {
     namespace = "org.hindusaints.kiosk"
@@ -14,13 +19,22 @@ android {
         versionName = "1.0"
     }
 
+    signingConfigs {
+        if (signing != null) create("project") {
+            storeFile = rootProject.file(signing.getProperty("file"))
+            storePassword = signing.getProperty("password")
+            keyAlias = signing.getProperty("alias")
+            keyPassword = signing.getProperty("password")
+        }
+    }
+
     buildTypes {
         release {
             isMinifyEnabled = true
             isShrinkResources = true
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "rules.pro")
-            // Signed with this computer's debug key until the project has its own. See README.
-            signingConfig = signingConfigs.getByName("debug")
+            // Without the project's key, this computer's debug key signs it.
+            signingConfig = signingConfigs.getByName(if (signing != null) "project" else "debug")
         }
     }
 
