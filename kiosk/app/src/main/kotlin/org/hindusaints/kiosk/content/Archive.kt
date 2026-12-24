@@ -44,6 +44,8 @@ class Saint(
     val century: Int? = year?.let { if (it > 0) (it - 1) / 100 + 1 else (it + 1) / 100 - 1 }
 
     val words = searchable(name).split(' ').filter { it.isNotEmpty() }
+    internal val sortKey = searchable(sortName)
+    internal val placeWords = places.flatMap { place -> searchable(place.name).let { listOf(it) + it.split(' ') } }.distinct()
 }
 
 class Named(val id: String, val name: String)
@@ -172,6 +174,8 @@ class Archive(
             add(others.filter { other -> other.traditions.any { it in saint.traditions } })
             add(others.filter { other -> sharedPlace(saint, other) != null })
             add(others.filter { livedTogether(saint, it) })
+            // Nothing is known that ties this saint to anyone: offer the next ones from A to Z, without a reason.
+            if (found.isEmpty()) for (step in 1..4) saints[(saint.index + step * 7) % saints.size].let { if (it !== saint) found[it] = Kin(it, null) }
             return found.values.take(KIN)
         }
 
@@ -214,9 +218,22 @@ fun searchable(text: String): String = Normalizer.normalize(text, Normalizer.For
 fun Archive.find(typed: String): List<Saint> {
     val parts = searchable(typed).split(' ').filter { it.isNotEmpty() }
     if (parts.isEmpty()) return saints
-    val named = saints.filter { saint -> parts.all { part -> saint.words.any { it.startsWith(part) } } }
-        .sortedBy { if (searchable(it.sortName).startsWith(parts.first())) 0 else 1 }
+    val named = saints.filter { it.named(parts) }.sortedBy { if (it.sortKey.startsWith(parts.first())) 0 else 1 }
     val whole = parts.joinToString(" ")
-    val placed = if (whole.length < 3) emptyList() else saints.filter { saint -> saint !in named && saint.places.any { place -> searchable(place.name).split(' ').any { it.startsWith(whole) } || searchable(place.name).startsWith(whole) } }
-    return named + placed
+    return named + saints.filter { !it.named(parts) && it.livedIn(whole) }
 }
+
+/** The letters after which somebody is still found, so a keyboard can show the ways that lead on. */
+fun Archive.nextLetters(typed: String): Set<Char> {
+    val start = searchable(typed)
+    val fresh = start.isEmpty() || typed.endsWith(' ')
+    val parts = start.split(' ').filter { it.isNotEmpty() }
+    val whole = parts.joinToString(" ") + if (fresh && parts.isNotEmpty()) " " else ""
+    return ('a'..'z').filterTo(HashSet()) { letter ->
+        val longer = if (fresh) parts + letter.toString() else parts.dropLast(1) + (parts.last() + letter)
+        saints.any { it.named(longer) || it.livedIn(whole + letter) }
+    }
+}
+
+private fun Saint.named(parts: List<String>) = parts.all { part -> words.any { it.startsWith(part) } }
+private fun Saint.livedIn(text: String) = placeWords.any { it.startsWith(text) }

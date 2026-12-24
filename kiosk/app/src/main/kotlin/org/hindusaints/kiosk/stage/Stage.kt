@@ -24,6 +24,7 @@ import org.hindusaints.kiosk.image.Images
 import org.hindusaints.kiosk.scene.SaintScene
 import org.hindusaints.kiosk.scene.ShelfScene
 import org.hindusaints.kiosk.scene.StoryScene
+import org.hindusaints.kiosk.sky.Names
 import org.hindusaints.kiosk.sky.Sky
 
 /**
@@ -68,11 +69,11 @@ class Stage(context: Context, val images: Images, val art: Art) : AndroidView(co
     var faces: Map<String, FloatArray> = emptyMap()
         private set
 
-    fun show(archive: Archive, atlas: Atlas, faces: Map<String, FloatArray>) {
+    fun show(archive: Archive, atlas: Atlas, names: Names, faces: Map<String, FloatArray>) {
         this.archive = archive
         this.faces = faces
         images.clear()
-        sky.show(archive, atlas)
+        sky.show(archive, atlas, names)
         dock.show(archive)
         curtain.to(0f, 900f)
     }
@@ -222,7 +223,18 @@ class Stage(context: Context, val images: Images, val art: Art) : AndroidView(co
             canvas.drawRect(0f, 0f, Screen.WIDTH, Screen.height, paint)
         }
         canvas.restore()
-        if (Frame.end()) postInvalidateOnAnimation() else Frame.rest()
+        when (Frame.end()) {
+            Frame.Next.SOON -> postInvalidateOnAnimation()
+            Frame.Next.LATER -> postOnAnimationDelayed(redraw, HALF_PACE)
+            Frame.Next.NEVER -> Frame.rest()
+        }
+    }
+
+    private val redraw = Runnable { invalidate() }
+
+    private companion object {
+        /** Just more than one frame at 60 a second, so the one after next is taken. */
+        const val HALF_PACE = 17L
     }
 }
 

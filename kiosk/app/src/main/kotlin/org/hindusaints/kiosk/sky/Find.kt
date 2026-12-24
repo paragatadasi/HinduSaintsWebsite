@@ -4,6 +4,7 @@ import android.graphics.Canvas
 import android.graphics.Paint
 import android.graphics.RectF
 import org.hindusaints.kiosk.content.find
+import org.hindusaints.kiosk.content.nextLetters
 import org.hindusaints.kiosk.core.Frame
 import org.hindusaints.kiosk.core.Grip
 import org.hindusaints.kiosk.core.Palette
@@ -31,6 +32,7 @@ class Find(sky: Sky) : Arrangement(sky) {
 
     private var typed = ""
     private var found = emptyList<Int>()
+    private var possible = emptySet<Char>()
     private val seat = IntArray(saints.size) { -1 }
     private var columns = 1
     private var pitchX = 60f
@@ -89,19 +91,22 @@ class Find(sky: Sky) : Arrangement(sky) {
         found = archive.find(typed).filter { it.portrait != null }.map { it.index }
         seat.fill(-1)
         found.forEachIndexed { index, saint -> seat[saint] = index }
-        few = found.size <= 20
-        val roomTop = 330f
+        possible = archive.nextLetters(typed)
+        few = found.size <= 36
+        val roomTop = 316f
         val room = keyTop - 26f - roomTop
         if (few) {
             columns = when {
                 found.size <= 3 -> maxOf(1, found.size)
                 found.size <= 8 -> 4
-                else -> 5
+                found.size <= 15 -> 5
+                found.size <= 24 -> 6
+                else -> 7
             }
             val rows = ceil(found.size / columns.toFloat()).coerceAtLeast(1f)
-            pitchX = min(1020f / columns, 300f)
+            pitchX = min(1044f / columns, 300f)
             pitchY = min(room / rows, pitchX + 70f)
-            radius = min(pitchX * 0.44f, (pitchY - 66f) / 2f).coerceAtMost(120f)
+            radius = min(pitchX * 0.44f, (pitchY - 58f) / 2f).coerceAtMost(120f)
         } else {
             var pitch = 130f
             while (pitch > 40f && ceil(found.size / (1040f / pitch).toInt().toFloat()) * pitch > room) pitch -= 1f
@@ -174,8 +179,11 @@ class Find(sky: Sky) : Arrangement(sky) {
             canvas.drawRoundRect(key.area, 20f, 20f, back)
             edge.color = Palette.LINE.withAlpha(alpha)
             canvas.drawRoundRect(key.area, 20f, 20f, edge)
-            val paint = if (key.label.length == 1) letters else words
-            paint.color = blend(Palette.TEXT, Palette.INK, key.pressed).withAlpha(alpha)
+            val letter = key.label.length == 1
+            val paint = if (letter) letters else words
+            // A letter that leads to nobody steps back, but can still be pressed.
+            val leads = !letter || key.label[0].lowercaseChar() in possible
+            paint.color = blend(Palette.TEXT, Palette.INK, key.pressed).withAlpha(alpha * if (leads) 1f else 0.26f)
             canvas.drawTextCentred(key.label, key.area.centerX(), key.area.centerY() + paint.textSize * 0.33f, paint)
         }
     }

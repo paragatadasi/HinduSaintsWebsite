@@ -15,7 +15,7 @@ class Procession(sky: Sky) : Arrangement(sky) {
 
     override fun step() {
         travelled += Frame.step / CROSSING
-        Frame.wake()
+        Frame.drift()
         for (slot in 0 until COUNT) {
             val round = floor(travelled + slot / COUNT.toFloat()).toInt()
             if (round == rounds[slot]) continue

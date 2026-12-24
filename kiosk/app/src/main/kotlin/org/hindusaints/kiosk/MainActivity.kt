@@ -31,7 +31,7 @@ class MainActivity : Activity() {
         }
         stage = Stage(this, app.images, app.art)
         setContentView(stage)
-        app.load { loaded -> if (loaded != null) stage.show(loaded.archive, loaded.atlas, loaded.faces) }
+        app.load { loaded -> if (loaded != null) stage.show(loaded.archive, loaded.atlas, loaded.names, loaded.faces) }
         drive(intent)
     }
 

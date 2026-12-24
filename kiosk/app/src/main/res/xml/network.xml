@@ -1,10 +1,4 @@
 <?xml version="1.0" encoding="utf-8"?>
 <network-security-config>
     <base-config cleartextTrafficPermitted="false" />
-    <!-- A website running on the developer's own computer, as seen from an emulator or over adb reverse. -->
-    <domain-config cleartextTrafficPermitted="true">
-        <domain>10.0.2.2</domain>
-        <domain>localhost</domain>
-        <domain>127.0.0.1</domain>
-    </domain-config>
 </network-security-config>

@@ -10,7 +10,9 @@ import kotlin.math.pow
  *
  * It counts drawn time, not wall time: when a frame arrives late the clock moves by one long
  * step at most, so a hiccup slows a movement for an instant and never makes it jump.
- * The screen keeps drawing until [awakeUntil]; anything that moves extends it with [wake].
+ * The screen draws every frame until [awakeUntil]; anything that moves extends it with [wake].
+ * What only glimmers or floats asks for [drift] instead, which draws every other frame. That is
+ * enough for slow light, and it keeps a tablet that is on all day cool and quick to answer.
  */
 object Frame {
     private const val LONGEST_STEP = 48f
@@ -25,6 +27,7 @@ object Frame {
 
     var awakeUntil = 0f
         private set
+    private var driftUntil = 0f
 
     var drawing = false
         private set
@@ -42,10 +45,12 @@ object Frame {
         drawing = true
     }
 
-    /** Returns true while something still moves. */
-    fun end(): Boolean {
+    enum class Next { SOON, LATER, NEVER }
+
+    /** When the next frame is wanted. */
+    fun end(): Next {
         drawing = false
-        return now < awakeUntil
+        return if (now < awakeUntil) Next.SOON else if (now < driftUntil) Next.LATER else Next.NEVER
     }
 
     /** After standing still, the next frame starts a fresh step instead of a long one. */
@@ -55,6 +60,11 @@ object Frame {
 
     fun wake(milliseconds: Float = 34f) {
         awakeUntil = max(awakeUntil, now + milliseconds)
+        if (!drawing) request()
+    }
+
+    fun drift() {
+        driftUntil = max(driftUntil, now + 50f)
         if (!drawing) request()
     }
 }

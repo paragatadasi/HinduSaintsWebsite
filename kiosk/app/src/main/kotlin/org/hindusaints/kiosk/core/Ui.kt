@@ -130,9 +130,11 @@ class TextBlock(
     }
 }
 
-/** The largest size, up to [size], at which the text fits in the given lines. */
+/** The largest size, up to [size], at which the text fits in the given lines and no word has to be broken. */
 fun fittingText(text: String, width: Float, size: Float, smallest: Float, lines: Int, align: Align = Align.LEFT, spacing: Float = 0.94f, paint: (Float) -> TextPaint): TextBlock {
     var current = size
+    val longest = paint(size).let { own -> text.split(' ').maxOf { own.measureText(it) } }
+    if (longest > width - 2f) current = (size * (width - 2f) / longest).coerceAtLeast(12f)
     while (true) {
         val block = TextBlock(text, paint(current), width, if (current <= smallest) lines else Int.MAX_VALUE, align, spacing)
         if (block.lines <= lines || current <= smallest) return block

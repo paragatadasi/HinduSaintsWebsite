@@ -36,6 +36,7 @@ enum class View { PROCESSION, ORBIT, TIME, PLACES, TRADITIONS, FIND }
  */
 class Trail(private val home: Stop = Stop.Sky(View.ORBIT)) {
     private val seen = ArrayList<Stop>()
+    private val people = HashSet<Saint>()
     private val steps = ArrayList<Stop>()
 
     val path: List<Stop> get() = seen
@@ -54,6 +55,7 @@ class Trail(private val home: Stop = Stop.Sky(View.ORBIT)) {
         if (stop in seen) return stop
         if (stop is Stop.Person || stop is Stop.Reading) {
             seen.add(stop)
+            if (stop is Stop.Person) people.add(stop.saint)
             if (seen.size > LONGEST) seen.removeAt(0)
         }
         return stop
@@ -74,11 +76,12 @@ class Trail(private val home: Stop = Stop.Sky(View.ORBIT)) {
 
     fun forget() {
         seen.clear()
+        people.clear()
         steps.clear()
         current = home
     }
 
-    fun met(saint: Saint) = seen.any { it is Stop.Person && it.saint === saint }
+    fun met(saint: Saint) = saint in people
 
     private companion object {
         const val LONGEST = 40

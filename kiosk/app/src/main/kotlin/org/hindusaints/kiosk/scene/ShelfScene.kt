@@ -14,6 +14,7 @@ import org.hindusaints.kiosk.core.Scroll
 import org.hindusaints.kiosk.core.TextBlock
 import org.hindusaints.kiosk.core.Type
 import org.hindusaints.kiosk.core.drawTextCentred
+import org.hindusaints.kiosk.core.fittingText
 import org.hindusaints.kiosk.core.ramp
 import org.hindusaints.kiosk.core.withAlpha
 import org.hindusaints.kiosk.image.Look
@@ -88,7 +89,7 @@ class ShelfScene(stage: Stage, private val shelf: Stop.Shelf, from: Origin?) : S
             canvas.drawRoundRect(image, 18f, 18f, paint)
         } else picture.draw(canvas, bitmap, image, left, top, right, bottom, 18f, shown)
         picture.outline(canvas, left, top, right, bottom, 18f, 1.5f, 0.34f * shown)
-        titles.getOrPut(index) { TextBlock(story.title, Type.label(26f), WIDE - 8f, 1) }.draw(canvas, x(index) + 6f, y(index) + HIGH + 10f, shown)
+        titles.getOrPut(index) { fittingText(story.title, WIDE - 8f, 26f, 21f, 1) { Type.label(it) } }.draw(canvas, x(index) + 6f, y(index) + HIGH + 10f, shown)
         story.postedAt?.let { canvas.drawText(StoryScene.readableDate(it), x(index) + 6f, y(index) + HIGH + 68f, date.apply { color = Palette.MUTED.withAlpha(shown) }) }
     }
 

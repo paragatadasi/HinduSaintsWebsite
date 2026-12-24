@@ -3,9 +3,7 @@ package org.hindusaints.kiosk.sky
 import android.graphics.Canvas
 import android.graphics.Paint
 import android.graphics.RectF
-import android.util.LruCache
 import org.hindusaints.kiosk.content.Archive
-import org.hindusaints.kiosk.core.Align
 import org.hindusaints.kiosk.core.Anim
 import org.hindusaints.kiosk.core.Ease
 import org.hindusaints.kiosk.core.Frame
@@ -40,6 +38,7 @@ class Sky(val stage: Stage) {
     lateinit var archive: Archive
         private set
     private var atlas: Atlas? = null
+    private var names: Names? = null
     val ready get() = atlas != null
 
     /** 0 looks at the river, 1 at the sky. */
@@ -68,7 +67,6 @@ class Sky(val stage: Stage) {
     private val face = Paint(Paint.FILTER_BITMAP_FLAG)
     private val picture = Paint(Paint.FILTER_BITMAP_FLAG)
     private val area = RectF()
-    private val names = LruCache<Int, TextBlock>(90)
 
     // The finger that browses the faces.
     private var fingerX = 0f
@@ -78,14 +76,14 @@ class Sky(val stage: Stage) {
     private var under = -1
     private val callout = Callout(this)
 
-    fun show(archive: Archive, atlas: Atlas) {
+    fun show(archive: Archive, atlas: Atlas, names: Names) {
         this.archive = archive
         this.atlas = atlas
+        this.names = names
         spots = Array(archive.saints.size) { Spot() }
         left = Array(archive.saints.size) { Spot() }
         began = FloatArray(archive.saints.size)
         lasts = FloatArray(archive.saints.size) { 1f }
-        names.evictAll()
         arrangements = mapOf(
             View.PROCESSION to Procession(this),
             View.ORBIT to Orbit(this),
@@ -196,7 +194,7 @@ class Sky(val stage: Stage) {
         val art = stage.art
         val look = tilt.value
         val camera = (WORLD - Screen.height) * (1f - look)
-        if (look < 1f) Frame.wake()
+        if (look < 1f) Frame.drift()
         picture.alpha = 255
         if (camera < SKY) art.sky?.let {
             area.set(0f, -camera, Screen.WIDTH, SKY - camera)
@@ -224,17 +222,17 @@ class Sky(val stage: Stage) {
     private fun drawFaces(canvas: Canvas) {
         val atlas = atlas ?: return
         current?.let { arrangement ->
-            face.alpha = (255 * arrangement.shown.value).toInt()
+            val alpha = arrangement.shown.value
             for (twin in arrangement.twins) {
                 val near = if (lens > 0.004f) exp(-((twin.x - fingerX) * (twin.x - fingerX) + (twin.y - fingerY) * (twin.y - fingerY)) / (2f * LENS * LENS)) * lens else 0f
-                atlas.draw(canvas, twin.saint, twin.x + (twin.x - fingerX) * near * 0.62f, twin.y + (twin.y - fingerY) * near * 0.62f, twin.radius * (1f + near * 0.72f), face)
+                atlas.add(canvas, twin.saint, twin.x + (twin.x - fingerX) * near * 0.62f, twin.y + (twin.y - fingerY) * near * 0.62f, twin.radius * (1f + near * 0.72f), alpha)
             }
         }
         var count = 0
         for (saint in spots.indices) {
             val spot = spots[saint]
             if (spot.alpha <= 0.01f || spot.radius < 0.5f) continue
-            if (spot.radius > SMALL) {
+            if (spot.radius > SMALL || spot.name > 0.01f) {
                 if (count == large.size) large = large.copyOf(count * 2)
                 var at = count
                 while (at > 0 && spots[large[at - 1]].radius > spot.radius) {
@@ -246,24 +244,24 @@ class Sky(val stage: Stage) {
                 continue
             }
             val faceShown = ramp(spot.radius, 8f, 15f)
-            if (faceShown < 1f) {
-                face.alpha = (255 * spot.alpha * (1f - faceShown)).toInt()
-                atlas.light(canvas, spot.x, spot.y, spot.radius * 1.5f, face)
-            }
+            if (faceShown < 1f) atlas.addLight(canvas, spot.x, spot.y, spot.radius * 1.5f, spot.alpha * (1f - faceShown))
             if (faceShown > 0f) {
-                face.alpha = (255 * spot.alpha * faceShown).toInt()
                 val colour = if (stage.trail.met(archive.saints[saint])) stage.images.get(Look.COLOUR, archive.saints[saint].portrait) else null
-                if (colour == null) atlas.draw(canvas, saint, spot.x, spot.y, spot.radius, face) else {
-                    area.set(spot.x - spot.radius, spot.y - spot.radius, spot.x + spot.radius, spot.y + spot.radius)
-                    canvas.drawBitmap(colour, null, area, face)
+                if (colour == null) atlas.add(canvas, saint, spot.x, spot.y, spot.radius, spot.alpha * faceShown) else {
+                    // The few who have been met come in colour, above the crowd.
+                    if (count == large.size) large = large.copyOf(count * 2)
+                    large.copyInto(large, 1, 0, count)
+                    large[0] = saint
+                    count += 1
                 }
             }
         }
+        atlas.flush(canvas)
         for (at in 0 until count) {
             val saint = large[at]
             val spot = spots[saint]
             medallion(canvas, saint, spot.x, spot.y, spot.radius, spot.alpha)
-            if (spot.name > 0.01f) name(saint).draw(canvas, spot.x - NAME / 2, spot.y + spot.radius + 8f, spot.name * spot.alpha)
+            if (spot.name > 0.01f) names?.draw(canvas, saint, spot.x, spot.y + spot.radius + 6f, spot.radius, spot.name * spot.alpha)
         }
     }
 
@@ -273,14 +271,13 @@ class Sky(val stage: Stage) {
         val who = archive.saints[saint]
         val look = if (stage.trail.met(who)) Look.COLOUR else Look.SILVER
         face.alpha = (255 * alpha).toInt()
-        val bitmap = stage.images.get(look, who.portrait)
+        // At small sizes the atlas is just as sharp and costs nothing to have ready.
+        val bitmap = if (look == Look.SILVER && radius <= SMALL) null else stage.images.get(look, who.portrait)
         if (bitmap == null) atlas?.draw(canvas, saint, x, y, radius, face) else {
             area.set(x - radius, y - radius, x + radius, y + radius)
             canvas.drawBitmap(bitmap, null, area, face)
         }
     }
-
-    private fun name(saint: Int): TextBlock = names.get(saint) ?: fittingText(archive.saints[saint].name, NAME, 23f, 19f, 2, Align.CENTRE, 0.95f) { Type.label(it) }.also { names.put(saint, it) }
 
     fun grip(x: Float, y: Float): Grip? {
         if (!ready) return null
@@ -333,7 +330,6 @@ class Sky(val stage: Stage) {
         const val SMALL = 50f
         const val LIGHT = 12f
         private const val LENS = 74f
-        private const val NAME = 214f
 
         fun title(canvas: Canvas, title: String, hint: String, alpha: Float) {
             if (alpha <= 0.01f) return

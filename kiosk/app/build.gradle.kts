@@ -18,7 +18,7 @@ android {
         release {
             isMinifyEnabled = true
             isShrinkResources = true
-            proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"))
+            proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "rules.pro")
             // Signed with this computer's debug key until the project has its own. See README.
             signingConfig = signingConfigs.getByName("debug")
         }

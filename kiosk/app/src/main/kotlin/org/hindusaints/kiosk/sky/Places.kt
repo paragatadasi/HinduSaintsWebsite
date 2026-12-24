@@ -73,8 +73,8 @@ class Places(sky: Sky) : Arrangement(sky) {
         tray = pin.place.saints.map { it.index }.take(MOST)
         tray.forEachIndexed { index, saint -> trayAt[saint] = index }
         val columns = columns()
-        trayRadius = min(82f, min(1000f / columns, 240f / rows()) * 0.46f)
-        heading = fittingText(pin.place.name, 620f, 84f, 52f, 1) { Type.display(it) }
+        trayRadius = if (rows() == 1) min(88f, 1000f / columns * 0.42f) else 50f
+        heading = fittingText(pin.place.name, 560f, 86f, 54f, 1) { Type.display(it) }
         count = TextBlock(if (pin.place.saints.size == 1) "1 saint" else "${pin.place.saints.size} saints", Type.body(30f, Palette.BRIGHT), 400f, 1)
         if (animate) {
             before.forEach { if (trayAt[it] < 0) sky.move(it, 420f) }
@@ -93,11 +93,10 @@ class Places(sky: Sky) : Arrangement(sky) {
             val columns = columns()
             val row = inTray / columns
             val inRow = if (row == rows() - 1) tray.size - row * columns else columns
-            val pitch = min(1000f / columns, 190f)
+            val pitch = min(1036f / columns, 196f)
             val column = inTray % columns
-            val names = if (rows() == 1) 1f else 0f
-            val middle = if (rows() == 1) TRAY + 78f else TRAY + 62f + row * (trayRadius * 2 + 12f)
-            spot.set(540f + (column - (inRow - 1) / 2f) * pitch, middle, trayRadius, 1f, names)
+            val middle = if (rows() == 1) TRAY + 126f else TRAY + 56f + row * 152f
+            spot.set(540f + (column - (inRow - 1) / 2f) * pitch, middle, trayRadius, 1f, 1f)
             return
         }
         val home = homes[saint] ?: return rest(saint, spot, 0.35f)
@@ -123,11 +122,11 @@ class Places(sky: Sky) : Arrangement(sky) {
         canvas.drawBitmap(sky.stage.art.glow, null, area, light)
         ring.color = Palette.BRIGHT.withAlpha(alpha * 0.9f)
         canvas.drawCircle(pin.x, pin.y, 34f + 5f * pulse, ring)
-        Frame.wake()
+        Frame.drift()
 
         val title = heading ?: return
-        title.draw(canvas, 40f, TRAY - 104f, alpha)
-        count?.draw(canvas, 40f + title.widest + 26f, TRAY - 104f + title.height - 47f, alpha)
+        title.draw(canvas, 452f, TRAY - 142f, alpha)
+        count?.draw(canvas, 456f, TRAY - 142f + title.height + 2f, alpha)
     }
 
     override fun grip(x: Float, y: Float): Grip? {
@@ -153,8 +152,8 @@ class Places(sky: Sky) : Arrangement(sky) {
     private fun nearest(x: Float, y: Float) = choose(pins.minByOrNull { hypot(it.x - x, it.y - y) })
 
     private companion object {
-        const val TOP = 214f
-        const val TRAY = 1250f
+        const val TOP = 206f
+        const val TRAY = 1192f
         const val MOST = 20
     }
 }

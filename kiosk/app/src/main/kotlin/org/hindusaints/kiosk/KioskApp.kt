@@ -10,6 +10,7 @@ import org.hindusaints.kiosk.core.Type
 import org.hindusaints.kiosk.image.Art
 import org.hindusaints.kiosk.image.Atlas
 import org.hindusaints.kiosk.image.Images
+import org.hindusaints.kiosk.sky.Names
 import kotlin.concurrent.thread
 
 /** What lives as long as the app: the archive, its pictures and the paintings. */
@@ -23,7 +24,7 @@ class KioskApp : Application() {
 
     private val main = Handler(Looper.getMainLooper())
 
-    class Loaded(val archive: Archive, val atlas: Atlas, val faces: Map<String, FloatArray>)
+    class Loaded(val archive: Archive, val atlas: Atlas, val names: Names, val faces: Map<String, FloatArray>)
 
     override fun onCreate() {
         super.onCreate()
@@ -41,7 +42,7 @@ class KioskApp : Application() {
     fun load(then: (Loaded?) -> Unit) {
         thread(name = "archive") {
             val archive = library.archive()
-            val loaded = archive?.let { Loaded(it, Atlas.build(it, library), library.faces()) }
+            val loaded = archive?.let { Loaded(it, Atlas.build(it, library), Names.write(it), library.faces()) }
             main.post { then(loaded) }
         }
     }

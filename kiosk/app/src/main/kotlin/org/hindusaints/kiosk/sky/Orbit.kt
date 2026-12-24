@@ -101,7 +101,7 @@ class Orbit(sky: Sky) : Arrangement(sky) {
             speed = DRIFT + (speed - DRIFT) * exp(-1.5f * Frame.step)
             turn += speed * Frame.step
         }
-        Frame.wake()
+        if (abs(speed) > DRIFT * 1.6f) Frame.wake() else Frame.drift()
         for (slot in inner.count until slots.size) {
             val x = X + cos(angle(slot)) * outer.wide
             val gone = x < -outer.size || x > 1080f + outer.size

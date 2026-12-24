@@ -62,8 +62,21 @@ abstract class Arrangement(protected val sky: Sky) {
 
     /** A saint without a place in this arrangement rests in the sky as a point of light. */
     protected fun rest(saint: Int, spot: Spot, dim: Float = 1f) {
-        val glimmer = 0.72f + 0.28f * sin(sky.breath * (0.5f + chance(saint, 5)) + saint)
-        spot.set(24f + chance(saint, 1) * 1032f, 30f + chance(saint, 2) * 1440f, 5f + chance(saint, 4) * 4.5f, dim * glimmer * (0.45f + 0.55f * chance(saint, 6)))
+        val at = saint * 5
+        val glimmer = 0.72f + 0.28f * sin(sky.breath * lights[at + 3] + saint)
+        spot.set(lights[at], lights[at + 1], lights[at + 2], dim * glimmer * lights[at + 4])
+    }
+
+    /** For each saint: where their light rests, its size, how fast it glimmers and how bright it is. */
+    private val lights = FloatArray(saints.size * 5) {
+        val saint = it / 5
+        when (it % 5) {
+            0 -> 24f + chance(saint, 1) * 1032f
+            1 -> 30f + chance(saint, 2) * 1440f
+            2 -> 5f + chance(saint, 4) * 4.5f
+            3 -> 0.5f + chance(saint, 5)
+            else -> 0.45f + 0.55f * chance(saint, 6)
+        }
     }
 }
 

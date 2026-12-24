@@ -262,49 +262,76 @@ class StoryScene(stage: Stage, private val reading: Stop.Reading, from: Origin?)
         }
     }
 
-    /** After the last page: the saint, others close to them, and a link to take away. */
+    /** After the last page: the saint, others close to them, more stories, and a link to take away. */
     private inner class Ending {
-        private val heading = TextBlock(if (saint != null) "Meet" else "The end", Type.caps(38f, Palette.GOLD, 0.1f), 900f, 1, Align.CENTRE)
-        private val name = fittingText(saint?.name ?: story.title, 940f, 100f, 60f, 2, Align.CENTRE, 0.88f) { Type.display(it) }
+        private val meet = TextBlock(if (saint != null) "The story of" else "The end", Type.caps(34f, Palette.GOLD, 0.08f), 660f, 1)
+        private val name = fittingText(saint?.name ?: story.title, 640f, 88f, 54f, 3, spacing = 0.88f) { Type.display(it) }
         private val others = (saint?.kin?.map { it.saint } ?: emptyList()).take(4)
-        private val otherNames = others.map { TextBlock(it.name, Type.label(25f), 236f, 2, Align.CENTRE, 0.98f) }
+        private val otherNames = others.map { fittingText(it.name, 236f, 25f, 21f, 2, Align.CENTRE, 0.98f) { size -> Type.label(size) } }
+        private val stories = stage.archive?.stories.orEmpty().let { all -> (1..4).mapNotNull { step -> all.getOrNull((story.index + step) % all.size) } }.filter { it !== story }
+        private val covers = stories.map { Picture() }
+        private val heading = Type.caps(31f, Palette.GOLD, 0.07f)
         private val qr = Qr(story.url.ifEmpty { stage.archive?.site.orEmpty() })
-        private val note = TextBlock("Follow @hindu_saints for a new story every few days.", Type.display(46f), 560f, 3, lineSpacing = 0.96f)
-        private val hint = TextBlock("The code opens this post on Instagram.", Type.body(29f, Palette.MUTED), 560f, 2, lineSpacing = 1.2f)
-        private val faceY = HEADER + 250f
-        private val nameY = faceY + 188f
-        private val othersY = nameY + name.height + 150f
-        private val qrY = min(othersY + 260f, controlTop - 300f)
+        private val note = TextBlock("Follow @hindu_saints", Type.display(48f), 660f, 2, lineSpacing = 0.96f)
+        private val hint = TextBlock("Point your phone’s camera at the code to open this story on Instagram.", Type.body(28f, Palette.MUTED), 640f, 3, lineSpacing = 1.18f)
+
+        // Spread over the room there is, so a taller or shorter panel stays balanced.
+        private val spare = ((controlTop - HEADER - 1290f) / 4).coerceIn(0f, 60f)
+        private val faceY = HEADER + 140f + spare * 0.5f
+        private val othersTop = faceY + 170f + spare
+        private val othersY = othersTop + 58f + 74f
+        private val storiesTop = if (others.isEmpty()) othersTop else othersY + 74f + 82f + spare
+        private val coversTop = storiesTop + 44f
+        private val qrY = coversTop + COVER_HIGH + 40f + spare
 
         fun draw(canvas: Canvas, left: Float) {
             canvas.save()
             canvas.translate(left, 0f)
-            heading.draw(canvas, 90f, HEADER + 14f)
-            if (saint != null) stage.sky.medallion(canvas, saint.index, 540f, faceY, 168f, 1f)
-            name.draw(canvas, 70f, nameY)
+            val textX = if (saint != null) 358f else 60f
+            if (saint != null) stage.sky.medallion(canvas, saint.index, 200f, faceY, 126f, 1f)
+            val top = faceY - (meet.height + name.height + 4f) / 2
+            meet.draw(canvas, textX, top)
+            name.draw(canvas, textX, top + meet.height + 4f)
+
+            if (others.isNotEmpty()) canvas.drawText("Meet next", 58f, othersTop + 26f, heading)
             others.forEachIndexed { index, other ->
-                stage.sky.medallion(canvas, other.index, otherX(index), othersY, 78f, 1f)
-                otherNames[index].draw(canvas, otherX(index) - 118f, othersY + 90f)
+                stage.sky.medallion(canvas, other.index, otherX(index), othersY, 74f, 1f)
+                otherNames[index].draw(canvas, otherX(index) - 118f, othersY + 82f)
             }
-            qr.draw(canvas, 100f, qrY, 260f, 1f)
-            val top = qrY + (260f - note.height - hint.height - 14f) / 2
-            note.draw(canvas, 410f, top)
-            hint.draw(canvas, 410f, top + note.height + 14f)
+            canvas.drawText("More stories", 58f, storiesTop + 26f, heading)
+            stories.forEachIndexed { index, other ->
+                val x = coverX(index)
+                val bitmap = stage.images.get(Look.COVER, other.slides.first())
+                image.set(x, coversTop, x + COVER_WIDE, coversTop + COVER_HIGH)
+                if (bitmap != null) covers[index].draw(canvas, bitmap, image, image.left, image.top, image.right, image.bottom, 16f)
+                covers[index].outline(canvas, image.left, image.top, image.right, image.bottom, 16f, 1.5f, 0.4f)
+            }
+            qr.draw(canvas, 58f, qrY, QR, 1f)
+            val textTop = qrY + (QR - note.height - hint.height - 10f) / 2
+            note.draw(canvas, 58f + QR + 44f, textTop)
+            hint.draw(canvas, 58f + QR + 44f, textTop + note.height + 10f)
             canvas.restore()
         }
 
-        private fun otherX(index: Int) = 540f + (index - (others.size - 1) / 2f) * 250f
+        private fun otherX(index: Int) = 540f + (index - (others.size - 1) / 2f) * 246f
+        private fun coverX(index: Int) = 58f + index * (COVER_WIDE + 21f)
 
         fun touched(x: Float, y: Float): (() -> Unit)? {
             others.forEachIndexed { index, other ->
-                if (hypot(x - otherX(index), y - othersY - 20f) < 130f) {
+                if (hypot(x - otherX(index), y - othersY - 24f) < 122f) {
                     stage.images.get(Look.HERO, other.portrait, urgent = true)
-                    return { stage.open(Stop.Person(other), Origin.round(otherX(index), othersY, 78f)) }
+                    return { stage.open(Stop.Person(other), Origin.round(otherX(index), othersY, 74f)) }
                 }
             }
-            if (saint != null && y < othersY - 110f) {
+            if (y > coversTop - 20f && y < coversTop + COVER_HIGH + 20f) {
+                val index = ((x - 58f) / (COVER_WIDE + 21f)).toInt()
+                val other = stories.getOrNull(index) ?: return null
+                stage.images.get(Look.SLIDE, other.slides.first(), urgent = true)
+                return { stage.open(Stop.Reading(other), Origin(coverX(index), coversTop, coverX(index) + COVER_WIDE, coversTop + COVER_HIGH, 16f), page = 0) }
+            }
+            if (saint != null && y < othersTop - 16f) {
                 stage.images.get(Look.HERO, saint.portrait, urgent = true)
-                return { stage.open(Stop.Person(saint), Origin.round(540f, faceY, 168f)) }
+                return { stage.open(Stop.Person(saint), Origin.round(200f, faceY, 126f)) }
             }
             return null
         }
@@ -314,6 +341,9 @@ class StoryScene(stage: Stage, private val reading: Stop.Reading, from: Origin?)
         private const val HEADER = 98f
         private const val CONTROL = 140f
         private const val GAP = 26f
+        private const val COVER_WIDE = 225f
+        private const val COVER_HIGH = 281f
+        private const val QR = 212f
         private const val MARKS_LEFT = 196f
         private const val MARKS_RIGHT = 884f
 

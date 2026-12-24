@@ -13,6 +13,7 @@ import android.graphics.Rect
 import android.graphics.RectF
 import android.graphics.Shader
 import android.graphics.SweepGradient
+import android.os.Build
 import org.hindusaints.kiosk.content.Archive
 import org.hindusaints.kiosk.content.Library
 import org.hindusaints.kiosk.content.Role
@@ -70,12 +71,69 @@ object Medallion {
 }
 
 /**
- * All faces at small size in one picture. The whole archive on screen is then one batch for the
- * graphics chip instead of 254 separate ones.
+ * All faces at small size in one picture. From Android 10 the whole crowd then goes to the
+ * graphics chip in a single call; before that it is one small call for each face.
  */
 class Atlas private constructor(val bitmap: Bitmap, private val cell: Int, private val columns: Int, private val count: Int) {
     private val source = Rect()
     private val target = RectF()
+
+    private var gathered = 0
+    private var corners = FloatArray(0)
+    private var cuts = FloatArray(0)
+    private var tints = IntArray(0)
+    private var triangles = ShortArray(0)
+    private val crowd = Paint(Paint.FILTER_BITMAP_FLAG).apply { shader = BitmapShader(bitmap, Shader.TileMode.CLAMP, Shader.TileMode.CLAMP) }
+    private val single = Paint(Paint.FILTER_BITMAP_FLAG)
+
+    /** Adds a face to the crowd that [flush] draws. */
+    fun add(canvas: Canvas, index: Int, x: Float, y: Float, radius: Float, alpha: Float) {
+        if (!TOGETHER) {
+            single.alpha = (255 * alpha).toInt()
+            draw(canvas, index, x, y, radius, single)
+            return
+        }
+        if (gathered * 8 == corners.size) grow()
+        val at = gathered * 8
+        corners[at] = x - radius
+        corners[at + 1] = y - radius
+        corners[at + 2] = x + radius
+        corners[at + 3] = y - radius
+        corners[at + 4] = x + radius
+        corners[at + 5] = y + radius
+        corners[at + 6] = x - radius
+        corners[at + 7] = y + radius
+        val left = (index % columns * cell + PADDING).toFloat()
+        val top = (index / columns * cell + PADDING).toFloat()
+        val size = cell - 2 * PADDING
+        cuts[at] = left
+        cuts[at + 1] = top
+        cuts[at + 2] = left + size
+        cuts[at + 3] = top
+        cuts[at + 4] = left + size
+        cuts[at + 5] = top + size
+        cuts[at + 6] = left
+        cuts[at + 7] = top + size
+        tints.fill(((255 * alpha).toInt() shl 24) or 0xFFFFFF, gathered * 4, gathered * 4 + 4)
+        gathered += 1
+    }
+
+    /** A saint as a point of light, from the same picture so it stays in the same crowd. */
+    fun addLight(canvas: Canvas, x: Float, y: Float, radius: Float, alpha: Float) = add(canvas, count, x, y, radius, alpha)
+
+    fun flush(canvas: Canvas) {
+        if (gathered == 0) return
+        canvas.drawVertices(Canvas.VertexMode.TRIANGLES, gathered * 8, corners, 0, cuts, 0, tints, 0, triangles, 0, gathered * 6, crowd)
+        gathered = 0
+    }
+
+    private fun grow() {
+        val room = if (gathered == 0) count + 60 else gathered * 2
+        corners = corners.copyOf(room * 8)
+        cuts = cuts.copyOf(room * 8)
+        tints = tints.copyOf(room * 4)
+        triangles = ShortArray(room * 6) { (it / 6 * 4 + CORNERS[it % 6]).toShort() }
+    }
 
     fun draw(canvas: Canvas, index: Int, x: Float, y: Float, radius: Float, paint: Paint) {
         val left = index % columns * cell + PADDING
@@ -85,10 +143,9 @@ class Atlas private constructor(val bitmap: Bitmap, private val cell: Int, priva
         canvas.drawBitmap(bitmap, source, target, paint)
     }
 
-    /** A saint as a point of light, from the same picture so it stays in the same batch. */
-    fun light(canvas: Canvas, x: Float, y: Float, radius: Float, paint: Paint) = draw(canvas, count, x, y, radius, paint)
-
     companion object {
+        private val TOGETHER = Build.VERSION.SDK_INT >= 29
+        private val CORNERS = intArrayOf(0, 1, 2, 0, 2, 3)
         private const val PADDING = 2
         private const val WIDEST = 2048
 
@@ -111,9 +168,10 @@ class Atlas private constructor(val bitmap: Bitmap, private val cell: Int, priva
             val light = Paint(Paint.ANTI_ALIAS_FLAG)
             light.shader = RadialGradient(centreX(count), centreY(count), radius, intArrayOf(0xFFFFF6DE.toInt(), 0xE0FFDD94.toInt(), 0x59F1B545, 0x00F1B545), floatArrayOf(0f, 0.16f, 0.42f, 1f), Shader.TileMode.CLAMP)
             canvas.drawCircle(centreX(count), centreY(count), radius, light)
-            bitmap.setHasMipMap(true)
-            bitmap.prepareToDraw()
-            return Atlas(bitmap, cell, columns, count)
+            // Straight into graphics memory where that is possible, which frees the copy in the app's own.
+            val kept = if (Images.HARDWARE) bitmap.copy(Bitmap.Config.HARDWARE, false)?.also { bitmap.recycle() } ?: bitmap else bitmap
+            kept.prepareToDraw()
+            return Atlas(kept, cell, columns, count)
         }
     }
 }
