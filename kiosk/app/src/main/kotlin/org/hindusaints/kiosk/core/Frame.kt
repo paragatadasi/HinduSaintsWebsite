@@ -1,0 +1,137 @@
+package org.hindusaints.kiosk.core
+
+import kotlin.math.exp
+import kotlin.math.max
+import kotlin.math.min
+import kotlin.math.pow
+
+/**
+ * The clock every movement runs on.
+ *
+ * It counts drawn time, not wall time: when a frame arrives late the clock moves by one long
+ * step at most, so a hiccup slows a movement for an instant and never makes it jump.
+ * The screen keeps drawing until [awakeUntil]; anything that moves extends it with [wake].
+ */
+object Frame {
+    private const val LONGEST_STEP = 48f
+
+    /** Milliseconds of drawn time. */
+    var now = 0f
+        private set
+
+    /** Seconds since the previous frame. */
+    var step = 0f
+        private set
+
+    var awakeUntil = 0f
+        private set
+
+    var drawing = false
+        private set
+
+    /** Asks the stage for another frame. */
+    var request: () -> Unit = {}
+
+    private var last = 0L
+
+    fun begin(time: Long) {
+        val passed = if (last == 0L) 16f else min((time - last).toFloat(), LONGEST_STEP)
+        last = time
+        now += max(passed, 0f)
+        step = max(passed, 0f) / 1000f
+        drawing = true
+    }
+
+    /** Returns true while something still moves. */
+    fun end(): Boolean {
+        drawing = false
+        return now < awakeUntil
+    }
+
+    /** After standing still, the next frame starts a fresh step instead of a long one. */
+    fun rest() {
+        last = 0L
+    }
+
+    fun wake(milliseconds: Float = 34f) {
+        awakeUntil = max(awakeUntil, now + milliseconds)
+        if (!drawing) request()
+    }
+}
+
+/** A value that eases to its target. Its clock starts with the first frame that draws it. */
+class Anim(initial: Float = 0f) {
+    private var from = initial
+    private var start = NOT_STARTED
+    private var duration = 0f
+    private var delay = 0f
+    private var ease: (Float) -> Float = Ease.out
+
+    var target = initial
+        private set
+
+    val value: Float
+        get() {
+            val t = progress()
+            return if (t >= 1f) target else from + (target - from) * ease(t)
+        }
+
+    val running: Boolean get() = progress() < 1f
+
+    fun to(target: Float, milliseconds: Float, delay: Float = 0f, ease: (Float) -> Float = Ease.out) {
+        from = value
+        this.target = target
+        this.duration = milliseconds
+        this.delay = delay
+        this.ease = ease
+        start = NOT_STARTED
+        Frame.wake(milliseconds + delay + 34f)
+    }
+
+    fun set(value: Float) {
+        from = value
+        target = value
+        duration = 0f
+        delay = 0f
+        start = NOT_STARTED
+        Frame.wake()
+    }
+
+    private fun progress(): Float {
+        if (duration == 0f) return 1f
+        if (start == NOT_STARTED) {
+            if (!Frame.drawing) return 0f
+            start = Frame.now
+            Frame.wake(duration + delay + 34f)
+        }
+        return ((Frame.now - start - delay) / duration).coerceIn(0f, 1f)
+    }
+
+    private companion object {
+        const val NOT_STARTED = -1f
+    }
+}
+
+object Ease {
+    /** The website's own curve, cubic-bezier(0.22, 1, 0.36, 1). */
+    val out: (Float) -> Float = { 1f - (1f - it).pow(5) }
+
+    /** Softer at the start, for large things that travel. */
+    val inOut: (Float) -> Float = { if (it < 0.5f) 4f * it * it * it else 1f - (-2f * it + 2f).pow(3) / 2f }
+
+    /** Slows down over a long tail, like a wheel. */
+    val wheel: (Float) -> Float = { 1f - (1f - it).pow(3) }
+
+    val linear: (Float) -> Float = { it }
+}
+
+fun mix(from: Float, to: Float, amount: Float) = from + (to - from) * amount
+
+/** 0 before [from], 1 after [to], smooth between. */
+fun ramp(value: Float, from: Float, to: Float): Float {
+    val t = ((value - from) / (to - from)).coerceIn(0f, 1f)
+    return t * t * (3f - 2f * t)
+}
+
+/** How far a value moves toward its target in one frame, whatever the frame rate. */
+fun follow(speed: Float) = 1f - exp(-speed * Frame.step)

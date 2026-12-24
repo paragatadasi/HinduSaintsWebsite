@@ -1,0 +1,86 @@
+package org.hindusaints.kiosk.stage
+
+import org.hindusaints.kiosk.content.Saint
+import org.hindusaints.kiosk.content.Story
+
+/** Somewhere the visitor can be. It remembers what they were looking at, so coming back changes nothing. */
+sealed class Stop {
+    /** Two stops with the same key are the same place. */
+    abstract val key: String
+
+    class Sky(val view: View) : Stop() {
+        override val key = "sky:$view"
+    }
+
+    class Person(val saint: Saint) : Stop() {
+        override val key = "saint:${saint.id}"
+        var scroll = 0f
+    }
+
+    class Reading(val story: Story, var page: Int = 0) : Stop() {
+        override val key = "story:${story.id}"
+    }
+
+    class Shelf : Stop() {
+        override val key = "stories"
+        var scroll = 0f
+    }
+}
+
+/** The ways the sky arranges its saints. */
+enum class View { PROCESSION, ORBIT, TIME, PLACES, TRADITIONS, FIND }
+
+/**
+ * Where the visitor has been. [path] is what the dock shows: each saint and story once, in the order
+ * they were first met. Back follows every step, including the ways of looking at the sky.
+ */
+class Trail(private val home: Stop = Stop.Sky(View.ORBIT)) {
+    private val seen = ArrayList<Stop>()
+    private val steps = ArrayList<Stop>()
+
+    val path: List<Stop> get() = seen
+    var current: Stop = home
+        private set
+    val canGoBack get() = steps.isNotEmpty()
+
+    /** Goes to a stop, or to the same stop as it was left if the visitor has been there. */
+    fun go(to: Stop): Stop {
+        if (to.key == current.key) return current
+        val known = seen.firstOrNull { it.key == to.key } ?: steps.lastOrNull { it.key == to.key && it !is Stop.Reading }
+        val stop = known ?: to
+        steps.add(current)
+        if (steps.size > LONGEST) steps.removeAt(0)
+        current = stop
+        if (stop in seen) return stop
+        if (stop is Stop.Person || stop is Stop.Reading) {
+            seen.add(stop)
+            if (seen.size > LONGEST) seen.removeAt(0)
+        }
+        return stop
+    }
+
+    fun back(): Stop? {
+        val previous = steps.removeLastOrNull() ?: return null
+        current = previous
+        return previous
+    }
+
+    /** Home is a fresh start for Back, but the path stays: it belongs to this visit. */
+    fun goHome(): Stop {
+        steps.clear()
+        current = home
+        return home
+    }
+
+    fun forget() {
+        seen.clear()
+        steps.clear()
+        current = home
+    }
+
+    fun met(saint: Saint) = seen.any { it is Stop.Person && it.saint === saint }
+
+    private companion object {
+        const val LONGEST = 40
+    }
+}

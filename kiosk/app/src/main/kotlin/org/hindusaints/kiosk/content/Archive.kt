@@ -1,0 +1,222 @@
+package org.hindusaints.kiosk.content
+
+import org.hindusaints.kiosk.core.Json
+import org.hindusaints.kiosk.core.asList
+import org.hindusaints.kiosk.core.asMap
+import org.hindusaints.kiosk.core.asNumber
+import org.hindusaints.kiosk.core.asText
+import java.security.MessageDigest
+import java.text.Normalizer
+import kotlin.math.abs
+import kotlin.math.max
+import kotlin.math.min
+
+class Saint(
+    val index: Int,
+    val id: String,
+    val name: String,
+    val sortName: String,
+    val dates: String?,
+    val born: Int?,
+    val samadhi: Int?,
+    val about: String?,
+    /** Public path of the portrait on the website. */
+    val portrait: String?,
+    val places: List<Named>
+) {
+    /** Traditions, relatives and stories are filled in once everything is read. */
+    var traditions: List<Tradition> = emptyList()
+        internal set
+    var kin: List<Kin> = emptyList()
+        internal set
+    var story: Story? = null
+        internal set
+
+    /** The middle of the saint's life, used to place them in time. */
+    val year: Int? = when {
+        born != null && samadhi != null -> (born + samadhi) / 2
+        born != null -> born + 30
+        samadhi != null -> samadhi - 30
+        else -> null
+    }
+
+    /** 15 for the fifteenth century, -6 for the sixth before the common era. */
+    val century: Int? = year?.let { if (it > 0) (it - 1) / 100 + 1 else (it + 1) / 100 - 1 }
+
+    val words = searchable(name).split(' ').filter { it.isNotEmpty() }
+}
+
+class Named(val id: String, val name: String)
+
+/** Someone to meet next, and the reason: "Guru", "Also in Puri", "Same tradition". */
+class Kin(val saint: Saint, val reason: String?)
+
+class Tradition(val index: Int, val id: String, val name: String, val saints: List<Saint>)
+
+class Place(val index: Int, val id: String, val name: String, val state: Boolean, val latitude: Float, val longitude: Float, val saints: List<Saint>)
+
+class Story(
+    val index: Int,
+    val id: String,
+    val url: String,
+    val postedAt: String?,
+    val caption: String?,
+    val slides: List<String>,
+    val saints: List<Saint>
+) {
+    /** The saint's name, or the first line of the caption for posts about a theme. */
+    val title: String = saints.firstOrNull()?.name ?: caption?.lineSequence()?.firstOrNull { it.length > 3 }?.trim() ?: "Story"
+}
+
+/** Everything the screen can show, read from content.json. */
+class Archive(
+    val version: String,
+    val site: String,
+    val saints: List<Saint>,
+    val traditions: List<Tradition>,
+    val places: List<Place>,
+    /** Newest first. */
+    val stories: List<Story>
+) {
+    private val saintsById = saints.associateBy { it.id }
+    private val storiesById = stories.associateBy { it.id }
+
+    fun saint(id: String) = saintsById[id]
+    fun story(id: String) = storiesById[id]
+
+    /** Every picture the archive needs, so a sync knows what is missing. */
+    fun images(): List<Pair<Role, String>> = buildList {
+        saints.forEach { saint ->
+            saint.portrait?.let {
+                add(Role.FACE to it)
+                add(Role.HERO to it)
+            }
+        }
+        stories.forEach { story ->
+            add(Role.COVER to story.slides.first())
+            story.slides.forEach { add(Role.SLIDE to it) }
+        }
+    }
+
+    companion object {
+        const val FORMAT = 1
+        private const val KIN = 8
+
+        fun read(text: String): Archive {
+            val root = Json.parse(text).asMap()
+            require(root["format"].asNumber()?.toInt() == FORMAT) { "Unknown content format" }
+
+            val saintRows = root["saints"].asList().map { it.asMap() }.filter { it["id"].asText() != null && it["name"].asText() != null }
+            val saints = saintRows.mapIndexed { index, row ->
+                val name = row["name"].asText()!!
+                Saint(
+                    index = index,
+                    id = row["id"].asText()!!,
+                    name = name,
+                    sortName = row["sortName"].asText() ?: name,
+                    dates = row["dates"].asText(),
+                    born = row["born"].asNumber()?.toInt(),
+                    samadhi = row["samadhi"].asNumber()?.toInt(),
+                    about = row["about"].asText(),
+                    portrait = row["portrait"].asMap()["src"].asText(),
+                    places = row["places"].asList().mapNotNull { place ->
+                        val fields = place.asMap()
+                        Named(fields["id"].asText() ?: return@mapNotNull null, fields["name"].asText() ?: return@mapNotNull null)
+                    }
+                )
+            }
+            val byId = saints.associateBy { it.id }
+            fun members(value: Any?) = value.asList().mapNotNull { byId[it.asText()] }
+
+            val traditions = root["traditions"].asList().map { it.asMap() }
+                .mapNotNull { row -> Triple(row["id"].asText() ?: return@mapNotNull null, row["name"].asText() ?: return@mapNotNull null, members(row["saints"])) }
+                .filter { it.third.isNotEmpty() }
+                .mapIndexed { index, (id, name, members) -> Tradition(index, id, name, members) }
+            saints.forEach { saint -> saint.traditions = traditions.filter { saint in it.saints } }
+
+            val places = root["places"].asList().map { it.asMap() }
+                .filter { it["latitude"].asNumber() != null && it["longitude"].asNumber() != null && members(it["saints"]).isNotEmpty() }
+                .mapIndexed { index, row ->
+                    Place(index, row["id"].asText().orEmpty(), row["name"].asText().orEmpty(), row["scope"].asText() == "state", row["latitude"].asNumber()!!, row["longitude"].asNumber()!!, members(row["saints"]))
+                }
+
+            val stories = root["stories"].asList().map { it.asMap() }
+                .filter { it["id"].asText() != null && it["slides"].asList().isNotEmpty() }
+                .mapIndexed { index, row ->
+                    Story(index, row["id"].asText()!!, row["url"].asText().orEmpty(), row["postedAt"].asText(), row["caption"].asText(), row["slides"].asList().mapNotNull { it.asText() }, members(row["saints"]))
+                }
+            stories.forEach { story -> story.saints.forEach { if (it.story == null) it.story = story } }
+
+            saintRows.forEachIndexed { index, row ->
+                val saint = saints[index]
+                val known = row["related"].asList().mapNotNull { entry ->
+                    val fields = entry.asMap()
+                    byId[fields["id"].asText()]?.let { Kin(it, fields["as"].asText()) }
+                }
+                saint.kin = connect(saint, known, saints)
+            }
+            return Archive(root["version"].asText().orEmpty(), root["site"].asText().orEmpty(), saints, traditions, places, stories)
+        }
+
+        /**
+         * Nobody is a dead end. Reviewed relationships come first; when there are few, saints of the same
+         * place, tradition or time follow. Each says why it is there, so a shared town never reads as a lineage.
+         */
+        private fun connect(saint: Saint, known: List<Kin>, saints: List<Saint>): List<Kin> {
+            val found = LinkedHashMap<Saint, Kin>()
+            known.sortedBy { if (it.reason == null) 1 else 0 }.forEach { kin ->
+                found[kin.saint] = Kin(kin.saint, kin.reason ?: sharedReason(saint, kin.saint))
+            }
+            val others = saints.filter { it !== saint && it !in found }
+            fun add(kin: List<Saint>) = kin.sortedBy { distanceInTime(saint, it) }.forEach { if (found.size < KIN && it !in found) found[it] = Kin(it, sharedReason(saint, it)) }
+            add(others.filter { other -> other.traditions.any { it in saint.traditions } })
+            add(others.filter { other -> sharedPlace(saint, other) != null })
+            add(others.filter { livedTogether(saint, it) })
+            return found.values.take(KIN)
+        }
+
+        private fun sharedReason(saint: Saint, other: Saint): String? = when {
+            other.traditions.any { it in saint.traditions } -> "Same tradition"
+            sharedPlace(saint, other) != null -> "Also in ${sharedPlace(saint, other)}"
+            livedTogether(saint, other) -> "Same era"
+            else -> null
+        }
+
+        private fun sharedPlace(saint: Saint, other: Saint) = saint.places.firstOrNull { place -> other.places.any { it.id == place.id } }?.name
+
+        private fun livedTogether(saint: Saint, other: Saint): Boolean {
+            if (saint.born == null || saint.samadhi == null || other.born == null || other.samadhi == null) return false
+            return min(saint.samadhi, other.samadhi) - max(saint.born, other.born) >= 20
+        }
+
+        private fun distanceInTime(saint: Saint, other: Saint) = if (saint.year == null || other.year == null) 500 else abs(saint.year - other.year)
+    }
+}
+
+/** The sizes pictures are stored in. Folder names match the content pack. */
+enum class Role(val folder: String) { HERO("hero"), FACE("face"), COVER("cover"), SLIDE("slide") }
+
+/** Files are named after the picture's public path, so nothing has to look them up. */
+fun fileOf(role: Role, src: String) = "${role.folder}/${keyOf(src)}.jpg"
+
+fun keyOf(src: String): String {
+    val hash = MessageDigest.getInstance("SHA-1").digest(src.toByteArray())
+    return buildString(16) { for (index in 0 until 8) append("%02x".format(hash[index])) }
+}
+
+private val marks = Regex("\\p{Mn}+")
+private val others = Regex("[^a-z0-9]+")
+
+/** Lower case without accents or punctuation, so "Mīrā" is found by typing "mira". */
+fun searchable(text: String): String = Normalizer.normalize(text, Normalizer.Form.NFD).replace(marks, "").lowercase().replace(others, " ").trim()
+
+/** Saints whose name has words starting with everything typed, best first, then saints of matching places. */
+fun Archive.find(typed: String): List<Saint> {
+    val parts = searchable(typed).split(' ').filter { it.isNotEmpty() }
+    if (parts.isEmpty()) return saints
+    val named = saints.filter { saint -> parts.all { part -> saint.words.any { it.startsWith(part) } } }
+        .sortedBy { if (searchable(it.sortName).startsWith(parts.first())) 0 else 1 }
+    val whole = parts.joinToString(" ")
+    val placed = if (whole.length < 3) emptyList() else saints.filter { saint -> saint !in named && saint.places.any { place -> searchable(place.name).split(' ').any { it.startsWith(whole) } || searchable(place.name).startsWith(whole) } }
+    return named + placed
+}
