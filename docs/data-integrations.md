@@ -198,8 +198,9 @@ web refresh imports all available Instagram API posts when no `InstagramItem`
 records exist. Later refreshes stop when they reach an already-known post and
 skip existing records instead of re-importing them.
 
-Production also runs the same refresh path automatically once per day at
-7:05 AM Europe/Berlin. The public GitHub Actions workflow calls the deployed
+Production also runs the same refresh path automatically once per day, scheduled
+for 7:05 AM Europe/Berlin. GitHub often starts scheduled workflows late, sometimes
+by hours. The public GitHub Actions workflow calls the deployed
 app's protected `/api/cron/instagram-refresh` endpoint; the endpoint queues the
 same ingestion job as the admin `Refresh Queue` button and skips itself if an
 Instagram ingestion job is already queued or running.
