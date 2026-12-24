@@ -21,6 +21,7 @@ import org.hindusaints.kiosk.system.BackGesture
 import org.hindusaints.kiosk.system.Kiosk
 import org.hindusaints.kiosk.system.Settings
 import org.hindusaints.kiosk.system.Speed
+import org.hindusaints.kiosk.system.clearBars
 import org.hindusaints.kiosk.system.fillScreen
 
 class MainActivity : Activity() {
@@ -35,6 +36,7 @@ class MainActivity : Activity() {
         override fun run() {
             stage.watch()
             keepNight()
+            window.clearBars()
             clock.postDelayed(this, 1000)
         }
     }

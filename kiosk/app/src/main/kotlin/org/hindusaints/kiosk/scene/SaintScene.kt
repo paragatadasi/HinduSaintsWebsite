@@ -166,6 +166,8 @@ class SaintScene(stage: Stage, private val person: Stop.Person, from: Origin?) :
         val words = if (from?.close == true) ramp(part, 0.35f, 0.85f) else 1f
         cover.drawWords(canvas, stage.images.get(Look.WORDS, saint.id, urgent = true), words)
         cover.drawArrow(canvas, words * (1f - ramp(part, 0f, 0.6f)))
+        // With the lower panel raised, the cover can hide that there is more to see.
+        if (Cover.HIGH > Screen.dockTop - 100f) cover.drawMore(canvas, ramp(part, 0.6f, 1f) * (1f - ramp(scroll.position, 20f, 160f)))
         if (from != null && from.tint != 0 && part < 0.5f) {
             paint.color = from.tint.withAlpha(1f - ramp(part, 0f, 0.4f))
             canvas.drawRect(0f, 0f, Screen.WIDTH, Cover.HIGH, paint)

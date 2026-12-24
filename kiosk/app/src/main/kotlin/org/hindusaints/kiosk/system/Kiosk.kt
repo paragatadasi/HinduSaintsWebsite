@@ -15,6 +15,7 @@ import android.os.UserManager
 import android.provider.Settings.Global
 import android.view.View
 import android.view.Window
+import android.view.WindowInsets
 
 /**
  * Keeps the tablet on this app. That needs the app to be the tablet's owner, which is set once
@@ -92,4 +93,9 @@ fun Window.fillScreen() {
         View.SYSTEM_UI_FLAG_HIDE_NAVIGATION or
         View.SYSTEM_UI_FLAG_FULLSCREEN or
         View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY
+}
+
+/** Android can leave its bars standing after many hands on the screen at once. This puts them away again. */
+fun Window.clearBars() {
+    if (Build.VERSION.SDK_INT >= 30 && decorView.rootWindowInsets?.isVisible(WindowInsets.Type.systemBars()) == true) insetsController?.hide(WindowInsets.Type.systemBars())
 }

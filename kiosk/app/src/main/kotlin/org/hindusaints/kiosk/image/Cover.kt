@@ -289,6 +289,16 @@ class Cover(val saint: Saint, val print: Print, face: FloatArray?) {
         if (alpha > 0.004f) drawArrow(canvas, 0.935f * WIDE, DATES - 0.0135f * WIDE, 0.07f * WIDE, ground.words.withAlpha(alpha), 0.0045f * WIDE)
     }
 
+    /** The same arrow pointing down: the page goes on below. */
+    fun drawMore(canvas: Canvas, alpha: Float) {
+        if (alpha <= 0.004f) return
+        val y = DATES - 0.0135f * WIDE
+        canvas.save()
+        canvas.rotate(90f, 0.9f * WIDE, y)
+        drawArrow(canvas, 0.935f * WIDE, y, 0.07f * WIDE, ground.words.withAlpha(alpha), 0.0045f * WIDE)
+        canvas.restore()
+    }
+
     companion object {
         const val WIDE = 1080f
 
