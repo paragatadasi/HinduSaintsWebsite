@@ -68,6 +68,11 @@ explains the rule and what each side takes from the other.
 
 Android has no Georgia. Gelasio is free and made to the same widths.
 
+**The museum is a plan, not a list.** The rooms are seen from above, with the names of
+the regions on the free floor beside them. A finger on a vitrine or a region brings its
+saints out as covers, in the same row as on the map of India. The rooms come from a
+private file, `museum.json`. Without it the page and its entry do not exist.
+
 Inside a cover the border is nine hundredths of its width on every side.
 
 What comes from Instagram is a **post**. "Story" is kept for the stories the website

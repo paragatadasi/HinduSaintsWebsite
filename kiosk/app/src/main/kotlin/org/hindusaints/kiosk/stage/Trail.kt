@@ -32,7 +32,7 @@ sealed class Stop {
 }
 
 /** The ways all saints are laid out. */
-enum class View { HOME, TIME, PLACES, TRADITIONS, FIND }
+enum class View { HOME, TIME, PLACES, TRADITIONS, MUSEUM, FIND }
 
 /**
  * Where the visitor has been. [path] is what the dock shows: each saint and post once, in the order

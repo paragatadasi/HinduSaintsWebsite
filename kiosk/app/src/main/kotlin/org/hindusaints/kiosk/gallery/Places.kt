@@ -9,15 +9,11 @@ import org.hindusaints.kiosk.core.Grip
 import org.hindusaints.kiosk.core.Heading
 import org.hindusaints.kiosk.core.Palette
 import org.hindusaints.kiosk.core.Screen
-import org.hindusaints.kiosk.core.Scroll
 import org.hindusaints.kiosk.core.Spring
 import org.hindusaints.kiosk.core.TextBlock
 import org.hindusaints.kiosk.core.Type
 import org.hindusaints.kiosk.core.fittingText
 import org.hindusaints.kiosk.core.withAlpha
-import org.hindusaints.kiosk.image.Atlas
-import org.hindusaints.kiosk.image.Look
-import kotlin.math.abs
 import kotlin.math.cos
 import kotlin.math.hypot
 import kotlin.math.min
@@ -35,7 +31,8 @@ class Places(gallery: Gallery) : Arrangement(gallery) {
     }
 
     /** The covers lie right above the ways to explore, and the map takes the room that is left. */
-    private val shelf get() = Screen.waysTop - 30f - COVER * Atlas.SHAPE
+    private val tray = Tray(gallery)
+    private val shelf get() = tray.top
     private val size get() = min(1.06f, (shelf - 96f - TOP) / map.height)
 
     private val map = gallery.stage.art.map
@@ -46,9 +43,6 @@ class Places(gallery: Gallery) : Arrangement(gallery) {
     private val seat = IntArray(saints.size)
 
     private var chosen: Pin? = null
-    private var row = emptyList<Int>()
-    private val rowAt = IntArray(saints.size) { -1 }
-    private val scroll = Scroll(gallery.stage.context, sideways = true)
     private var name: TextBlock? = null
     private var count = ""
 
@@ -84,31 +78,22 @@ class Places(gallery: Gallery) : Arrangement(gallery) {
 
     private fun choose(pin: Pin?, animate: Boolean = true) {
         if (pin == null || pin === chosen) return
-        val before = row
         chosen = pin
-        before.forEach { rowAt[it] = -1 }
-        row = pin.place.saints.map { it.index }
-        row.forEachIndexed { index, saint -> rowAt[saint] = index }
-        scroll.max = (row.size * PITCH - (PITCH - COVER) + 2 * Screen.EDGE - Screen.WIDTH).coerceAtLeast(0f)
-        scroll.jumpTo(0f)
+        tray.show(pin.place.saints.map { it.index }, animate)
         name = fittingText(pin.place.name, 760f, 66f, 44f, 1) { Type.serif(it) }
-        count = if (row.size == 1) "1 saint" else "${row.size} saints"
+        count = if (pin.place.saints.size == 1) "1 saint" else "${pin.place.saints.size} saints"
         if (animate) {
-            before.forEach { if (rowAt[it] < 0) gallery.move(it, 300f) }
-            row.forEachIndexed { index, saint -> gallery.move(saint, 360f, min(index, 6) * 14f) }
             markX.to(pin.x)
             markY.to(pin.y)
             gallery.stage.tick(pin.place.index)
         }
-        row.take(6).forEach { gallery.stage.images.get(Look.SMALL, saints[it].id) }
         Frame.wake()
     }
 
-    override fun step() = scroll.step()
+    override fun step() = tray.step()
 
     override fun place(saint: Int, spot: Spot) {
-        val at = rowAt[saint]
-        if (at >= 0) return spot.set(Screen.EDGE + at * PITCH + COVER / 2 - scroll.position, shelf + COVER * Atlas.SHAPE / 2, COVER)
+        if (tray.place(saint, spot)) return
         val home = homes[saint] ?: return rest(spot)
         // Seeds in a sunflower: many saints of one place stay close without covering each other.
         val turn = seat[saint] * 2.39996f
@@ -151,7 +136,7 @@ class Places(gallery: Gallery) : Arrangement(gallery) {
 
     override fun grip(x: Float, y: Float): Grip? {
         if (y > Screen.waysTop) return null
-        if (y > shelf - 20f) return Row(x)
+        if (y > shelf - 20f) return tray.grip(x)
         if (y < TOP - 30f) return null
         return object : Grip() {
             init {
@@ -166,39 +151,11 @@ class Places(gallery: Gallery) : Arrangement(gallery) {
         if (y < shelf - 90f) choose(pins.minByOrNull { hypot(it.x - x, it.y - y) })
     }
 
-    /** The covers of one place, which can be pushed along. */
-    private inner class Row(x: Float) : Grip() {
-        private val touched = if (scroll.moving) null else row.getOrNull(((x + scroll.position - Screen.EDGE) / PITCH).toInt())?.let { saints[it] }
-        private var thrown = false
-
-        init {
-            scroll.hold()
-            touched?.let { gallery.stage.images.get(Look.HERO, it.portrait, urgent = true) }
-        }
-
-        override fun drag(x: Float, y: Float, dx: Float, dy: Float) = scroll.drag(-dx)
-
-        override fun release(vx: Float, vy: Float) {
-            thrown = true
-            if (abs(vx) > abs(vy)) scroll.release(-vx) else scroll.letGo()
-        }
-
-        override fun tap(x: Float, y: Float) {
-            touched?.let { gallery.open(it, gallery.origin(it)) }
-        }
-
-        override fun end() {
-            if (!thrown) scroll.letGo()
-        }
-    }
-
     private companion object {
         const val TOP = 216f
 
         /** The line the map grows and shrinks around. */
         const val MIDDLE = 540f
         const val STAMP = 25f
-        const val COVER = 206f
-        const val PITCH = 222f
     }
 }

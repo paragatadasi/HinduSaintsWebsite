@@ -19,10 +19,11 @@ import org.hindusaints.kiosk.stage.View
 class Ways(private val gallery: Gallery) {
     private class Way(val label: String, val icon: Icon, val view: View)
 
-    private val ways = listOf(
+    private val ways = listOfNotNull(
         Way("Time", Icon.TIME, View.TIME),
         Way("Places", Icon.PLACE, View.PLACES),
         Way("Traditions", Icon.TRADITION, View.TRADITIONS),
+        if (gallery.archive.museum != null) Way("Museum", Icon.MUSEUM, View.MUSEUM) else null,
         Way("Find", Icon.FIND, View.FIND)
     )
     private val line = Paint()

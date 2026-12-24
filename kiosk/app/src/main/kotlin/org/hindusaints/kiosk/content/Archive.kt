@@ -88,6 +88,10 @@ class Archive(
     /** Newest first. */
     val posts: List<Post>
 ) {
+    /** The rooms around the tablet, when it knows them. */
+    var museum: Museum? = null
+        internal set
+
     private val saintsById = saints.associateBy { it.id }
     private val postsById = posts.associateBy { it.id }
 

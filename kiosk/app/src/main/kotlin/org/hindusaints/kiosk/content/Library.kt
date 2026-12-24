@@ -63,7 +63,7 @@ class Library(private val context: Context) {
         // Something unreadable must not blank the screen, so the next one gets its turn.
         return (if (import.lastModified() >= updated) listOf(latest, pack) else listOf(pack, latest)).firstNotNullOfOrNull { read ->
             runCatching(read).getOrNull()?.takeIf { it.saints.isNotEmpty() }
-        }
+        }?.also { archive -> archive.museum = runCatching { readPack(MUSEUM)?.let { Museum.read(it, archive.saints) } }.getOrNull() }
     }
 
     /** Goes back to the pack, if there is one. Pictures stay, so importing again takes a moment only. */
@@ -91,6 +91,9 @@ class Library(private val context: Context) {
     companion object {
         const val CONTENT = "content.json"
         const val FACES = "faces.json"
+
+        /** The rooms around the tablet. Private: copied by hand, never published. */
+        const val MUSEUM = "museum.json"
 
         /** The pictures of an import that could not be fetched or read, one in each line. */
         const val UNUSABLE = "unusable.txt"
