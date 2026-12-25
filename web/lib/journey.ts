@@ -13,7 +13,7 @@ export type Kept = {
   title: string;
   /** Story, Saint, Collection … */
   kind: string;
-  /** The passage itself, when somebody saved words and not a page. */
+  /** The passage itself, when somebody saved words and not a page. The source of a quotation stands in a second line. */
   words?: string;
 };
 

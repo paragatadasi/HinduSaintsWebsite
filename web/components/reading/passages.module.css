@@ -10,20 +10,20 @@
   background-color: color-mix(in srgb, var(--marked) 60%, transparent);
 }
 
-/* A paragraph says quietly that it can be touched. The rim does not move the words. */
-.text :is(p, blockquote, li) {
+/* A paragraph and a whole quotation say quietly that they can be touched. The rim does not move the words. */
+.text :is(blockquote, :is(p, li):not(blockquote *)) {
   --rim: 0 0 0 0.35em;
   transition: background-color var(--quick), box-shadow var(--quick);
 }
 
 @media (hover: hover) {
-  .text :is(p, blockquote, li):hover:not(:has(:is(p, blockquote, li, a):hover)) {
+  .text :is(blockquote, :is(p, li):not(blockquote *)):hover:not(:has(:is(a, blockquote, :is(p, li):not(blockquote *)):hover)) {
     background-color: color-mix(in srgb, var(--marked) 26%, transparent);
     box-shadow: var(--rim) color-mix(in srgb, var(--marked) 26%, transparent);
   }
 }
 
-.text :is(p, blockquote, li):focus-visible {
+.text :is(blockquote, p, li):focus-visible {
   outline-offset: 0.35em;
 }
 

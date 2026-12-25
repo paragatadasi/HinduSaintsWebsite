@@ -8,8 +8,8 @@ import { vars } from "@/lib/design/vars";
 import { isKept, keep, letGo, useJourney, type Kept } from "@/lib/journey";
 import styles from "./passages.module.css";
 
-/** What can be saved with one touch. Anything else is a selection. */
-const PASSAGE = "p, blockquote, li";
+/** What can be saved with one touch: a paragraph, or a quotation with the line that says whose it is. Anything else is a selection. */
+const PASSAGE = "blockquote, :is(p, li):not(blockquote *)";
 
 /** Milliseconds the answer to a touch stays, with its way back. */
 const ANSWER = 5200;
@@ -18,7 +18,7 @@ const ANSWER = 5200;
 type Offer = { words: string; range: Range; left: number; top: number; done?: "Saved to My Journey" | "Removed from My Journey" };
 
 /**
- * Lets people save words from a text. A touch on a paragraph offers the whole of it, a selection offers exactly that.
+ * Lets people save words from a text. A touch on a paragraph or a quotation offers the whole of it, a selection offers exactly that.
  * Nothing stands in the text for this: a paragraph answers when a pointer or the keyboard reaches it. Saved words keep a
  * soft colour, and My Journey leads back to them.
  */
@@ -31,7 +31,7 @@ export function Passages({ page, children }: { page: Omit<Kept, "words">; childr
   const [offer, setOffer] = useState<Offer>();
 
   const offerRange = (range: Range) => {
-    const words = range.toString().replace(/\s+/g, " ").trim();
+    const words = wordsOf(range);
     const area = text.current!.getBoundingClientRect();
     const end = Array.from(range.getClientRects()).at(-1);
     if (words.length < 3 || !end) return setOffer(undefined);
@@ -161,6 +161,9 @@ function useHighlight(name: string, ranges: () => Range[], when: string | undefi
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [name, when]);
 }
+
+/** The words of a passage without the breaks of its lines. Only the source of a quotation, "— Tukaram", keeps its own. */
+const wordsOf = (range: Range) => range.toString().split(/\n\s*(?=— )/).map((part) => part.replace(/\s+/g, " ").trim()).join("\n").trim();
 
 /** Finds words in a text again, wherever its paragraphs and links divide them. */
 function rangeOf(root: Node | null, words: string) {

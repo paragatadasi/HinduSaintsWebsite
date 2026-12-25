@@ -71,7 +71,7 @@ export function Trail({ people, lines, web, walks, begin }: Props) {
             {kept.map((item) => (
               <li key={item.href + item.words}>
                 <PageLink href={item.href} className={styles.saved}>
-                  {item.words && <blockquote className="type-lead">“{item.words}”</blockquote>}
+                  {item.words && <Saved words={item.words} />}
                   <span className={item.words ? "type-action accent" : "type-name"}><Lean>{item.title}</Lean></span>
                   <span className="type-small quiet">{item.kind}</span>
                 </PageLink>
@@ -90,6 +90,17 @@ export function Trail({ people, lines, web, walks, begin }: Props) {
       <LineShelf title="What you *read*" lines={read} />
       {crossings.length === 0 && <Next journey={journey} people={people} lines={lines} web={web} />}
     </>
+  );
+}
+
+/** Words that bring no marks of their own get them here. The source of a quotation stands below. */
+function Saved({ words }: { words: string }) {
+  const [said, ...source] = words.split("\n");
+  return (
+    <blockquote className="type-lead">
+      <p>{/["“”]/.test(said) ? said : `“${said}”`}</p>
+      {source.length > 0 && <footer className="type-small quiet">{source.join(" ")}</footer>}
+    </blockquote>
   );
 }
 
