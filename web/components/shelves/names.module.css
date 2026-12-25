@@ -22,8 +22,10 @@
   transition: color var(--quick);
 }
 
-.name:hover strong {
-  color: var(--accent);
+@media (hover: hover) {
+  .name:hover strong {
+    color: var(--accent);
+  }
 }
 
 .name > svg {

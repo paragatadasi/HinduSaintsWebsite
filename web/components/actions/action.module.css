@@ -15,12 +15,14 @@
   color: var(--quiet);
 }
 
-.action:hover {
-  color: var(--accent);
-}
+@media (hover: hover) {
+  .action:hover {
+    color: var(--accent);
+  }
 
-.accent:hover {
-  color: var(--text);
+  .accent:hover {
+    color: var(--text);
+  }
 }
 
 .action:disabled {
@@ -38,8 +40,10 @@
   border-color: currentColor;
 }
 
-.action:not(:disabled):hover .words {
-  border-color: currentColor;
+@media (hover: hover) {
+  .action:not(:disabled):hover .words {
+    border-color: currentColor;
+  }
 }
 
 /* The arrow goes a little ahead. */
@@ -47,14 +51,16 @@
   transition: translate var(--calm) var(--settle);
 }
 
-.action:hover svg[data-name="arrow-right"] {
-  translate: 0.25em 0;
-}
+@media (hover: hover) {
+  .action:hover svg[data-name="arrow-right"] {
+    translate: 0.25em 0;
+  }
 
-.action:hover svg[data-name="arrow-left"] {
-  translate: -0.25em 0;
-}
+  .action:hover svg[data-name="arrow-left"] {
+    translate: -0.25em 0;
+  }
 
-.action:hover svg[data-name="arrow-down"] {
-  translate: 0 0.2em;
+  .action:hover svg[data-name="arrow-down"] {
+    translate: 0 0.2em;
+  }
 }

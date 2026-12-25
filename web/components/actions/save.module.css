@@ -9,7 +9,12 @@
   transition: color var(--quick);
 }
 
-.save:hover,
 .kept {
   color: var(--accent);
+}
+
+@media (hover: hover) {
+  .save:hover {
+    color: var(--accent);
+  }
 }

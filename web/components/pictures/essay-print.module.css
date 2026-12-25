@@ -17,8 +17,10 @@
   transition: scale var(--slow) var(--settle);
 }
 
-.essay:hover .picture img {
-  scale: 1.025;
+@media (hover: hover) {
+  .essay:hover .picture img {
+    scale: 1.025;
+  }
 }
 
 .essay strong {
@@ -26,6 +28,8 @@
   transition: color var(--quick);
 }
 
-.essay:hover strong {
-  color: var(--accent);
+@media (hover: hover) {
+  .essay:hover strong {
+    color: var(--accent);
+  }
 }

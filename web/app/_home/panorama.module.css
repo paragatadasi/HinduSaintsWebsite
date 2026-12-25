@@ -92,8 +92,10 @@
   transition: color var(--quick);
 }
 
-.next:hover {
-  color: var(--accent);
+@media (hover: hover) {
+  .next:hover {
+    color: var(--accent);
+  }
 }
 
 .name {

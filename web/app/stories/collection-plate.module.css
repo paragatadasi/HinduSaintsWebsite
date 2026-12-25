@@ -11,8 +11,10 @@
   transition: scale var(--slow) var(--settle);
 }
 
-.plate:hover img {
-  scale: 1.025;
+@media (hover: hover) {
+  .plate:hover img {
+    scale: 1.025;
+  }
 }
 
 /* The picture sinks into the ground of the collection, and the name stands on it. */

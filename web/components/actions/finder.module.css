@@ -34,9 +34,16 @@
   text-align: start;
 }
 
-.name:is(:hover, [aria-selected="true"]) {
+.name[aria-selected="true"] {
   color: var(--accent);
   background-color: var(--surface);
+}
+
+@media (hover: hover) {
+  .name:hover {
+    color: var(--accent);
+    background-color: var(--surface);
+  }
 }
 
 .none {

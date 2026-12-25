@@ -26,6 +26,7 @@ for (const { file, text } of styles.filter((style) => !SOURCES.includes(style.fi
   find(file, rules, /(?<=:[^;{]*)\b(?:white|red|gold|gray|grey|blue|green|brown|orange|ivory|beige)\b(?=[^{]*;)/g, "a colour belongs in styles/tokens.css");
   find(file, rules, /(?<![\w-])\d*\.?\d+(?:px|rem)\b/g, "a length belongs in styles/tokens.css (em, %, cqw and fr are fine here)");
   find(file, rules, /font-family:(?!\s*var)[^;]*/g, "there is one family, and it is in the type tokens");
+  find(file, css.replace(/@media \(hover: hover\) \{(?:[^{}]*\{[^{}]*\})*[^{}]*\}/g, (block) => block.replace(/[^\n]/g, " ")), /[^\s{},]*:hover[^{,]*/g, "belongs into @media (hover: hover). On a touch screen it would stay after the finger has gone");
   for (const [media] of css.matchAll(/@media[^{]*\d+px[^{]*/g)) if (![...media.matchAll(/\d+px/g)].every(([width]) => WIDTHS.includes(width))) problems.push(`${file}  ${media.trim()}  only ${WIDTHS.join(" and ")} change the layout`);
 }
 

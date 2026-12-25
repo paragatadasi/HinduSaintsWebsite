@@ -74,9 +74,14 @@
   transition: color var(--quick);
 }
 
-.name:hover,
 .chosen {
   color: var(--accent);
+}
+
+@media (hover: hover) {
+  .name:hover {
+    color: var(--accent);
+  }
 }
 
 .chosen {

@@ -79,9 +79,16 @@
   animation: light calc(1.7 * var(--slow)) ease-in-out calc(1.2 * var(--slow) + var(--place) * var(--quick)) backwards;
 }
 
-.halo:is(:hover, :focus-visible)::before {
+.halo:focus-visible::before {
   opacity: 1;
   animation: none;
+}
+
+@media (hover: hover) {
+  .halo:hover::before {
+    opacity: 1;
+    animation: none;
+  }
 }
 
 /* A finger has nothing to rest on, so for a finger they never go out completely. */
@@ -106,8 +113,14 @@
   pointer-events: none;
 }
 
-.halo:is(:hover, :focus-visible) span {
+.halo:focus-visible span {
   opacity: 1;
+}
+
+@media (hover: hover) {
+  .halo:hover span {
+    opacity: 1;
+  }
 }
 
 @keyframes light {

@@ -87,8 +87,10 @@
   transition: color var(--quick);
 }
 
-.bar > :hover {
-  color: var(--accent);
+@media (hover: hover) {
+  .bar > :hover {
+    color: var(--accent);
+  }
 }
 
 .close {
@@ -140,8 +142,10 @@
   transition: opacity calc(1.6 * var(--slow)) ease-in-out, background-color var(--quick);
 }
 
-.return:hover {
-  background-color: var(--surface);
+@media (hover: hover) {
+  .return:hover {
+    background-color: var(--surface);
+  }
 }
 
 .room[data-silent] .return {

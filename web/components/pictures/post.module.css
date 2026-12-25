@@ -23,8 +23,10 @@
   transition: scale var(--slow) var(--settle);
 }
 
-.post:hover .picture img {
-  scale: 1.025;
+@media (hover: hover) {
+  .post:hover .picture img {
+    scale: 1.025;
+  }
 }
 
 .words {

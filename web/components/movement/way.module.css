@@ -45,8 +45,14 @@
   transition: color var(--quick);
 }
 
-.stop:is(:hover, [aria-current]) {
+.stop[aria-current] {
   color: var(--accent);
+}
+
+@media (hover: hover) {
+  .stop:hover {
+    color: var(--accent);
+  }
 }
 
 .picture {

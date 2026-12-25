@@ -21,8 +21,10 @@
   font-style: italic;
 }
 
-.choice:hover {
-  color: var(--accent);
+@media (hover: hover) {
+  .choice:hover {
+    color: var(--accent);
+  }
 }
 
 .choice:is([aria-pressed="true"], [aria-current]) {

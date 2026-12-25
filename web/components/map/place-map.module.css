@@ -30,8 +30,10 @@
   transition: scale var(--calm) var(--settle);
 }
 
-.map:hover .sun {
-  scale: 1.18;
+@media (hover: hover) {
+  .map:hover .sun {
+    scale: 1.18;
+  }
 }
 
 /* Beyond the mountains the sheet is empty, and nothing of the picture fades there. */
@@ -43,8 +45,10 @@
   transition: color var(--quick);
 }
 
-.map:hover .words {
-  color: var(--accent);
+@media (hover: hover) {
+  .map:hover .words {
+    color: var(--accent);
+  }
 }
 
 @media (width >= 720px) {

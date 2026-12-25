@@ -61,9 +61,11 @@
   font-style: italic;
 }
 
-.way:hover,
-.tool:hover {
-  color: var(--accent);
+@media (hover: hover) {
+  .way:hover,
+  .tool:hover {
+    color: var(--accent);
+  }
 }
 
 .tools {

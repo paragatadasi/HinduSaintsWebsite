@@ -33,8 +33,10 @@
   transition: scale var(--slow) var(--settle);
 }
 
-.print:hover .picture img {
-  scale: 1.03;
+@media (hover: hover) {
+  .print:hover .picture img {
+    scale: 1.03;
+  }
 }
 
 .field {
@@ -66,8 +68,10 @@
   font-size: max(5.6cqw, var(--least));
 }
 
-.print:hover .action {
-  text-decoration: underline;
-  text-decoration-thickness: var(--hairline);
-  text-underline-offset: 0.3em;
+@media (hover: hover) {
+  .print:hover .action {
+    text-decoration: underline;
+    text-decoration-thickness: var(--hairline);
+    text-underline-offset: 0.3em;
+  }
 }

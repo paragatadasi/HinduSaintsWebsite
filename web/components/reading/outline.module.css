@@ -9,8 +9,14 @@
   transition: color var(--quick);
 }
 
-.chapters a:is(:hover, [aria-current]) {
+.chapters a[aria-current] {
   color: var(--accent);
+}
+
+@media (hover: hover) {
+  .chapters a:hover {
+    color: var(--accent);
+  }
 }
 
 .chapters a[aria-current] {

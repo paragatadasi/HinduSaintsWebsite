@@ -21,8 +21,10 @@
   transition: scale var(--slow) var(--settle);
 }
 
-.door:hover .arch img {
-  scale: 1.035;
+@media (hover: hover) {
+  .door:hover .arch img {
+    scale: 1.035;
+  }
 }
 
 /* A thin gold line follows the opening. */

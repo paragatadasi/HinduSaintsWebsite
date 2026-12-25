@@ -32,8 +32,14 @@
   z-index: 0;
 }
 
-.place:has(:hover, :focus-visible) {
+.place:has(:focus-visible) {
   z-index: 2;
+}
+
+@media (hover: hover) {
+  .place:has(:hover) {
+    z-index: 2;
+  }
 }
 
 .place[inert] {
@@ -111,8 +117,14 @@
   opacity: 0.55;
 }
 
-.face:is(:hover, :focus-visible) .disc::after {
+.face:focus-visible .disc::after {
   opacity: 0;
+}
+
+@media (hover: hover) {
+  .face:hover .disc::after {
+    opacity: 0;
+  }
 }
 
 /* A second ring: devotees revere this life and the one in the middle as one. */
@@ -164,8 +176,14 @@
   pointer-events: none;
 }
 
-.face:is(:hover, :focus-visible) .name {
+.face:focus-visible .name {
   opacity: 1;
+}
+
+@media (hover: hover) {
+  .face:hover .name {
+    opacity: 1;
+  }
 }
 
 @keyframes appear {

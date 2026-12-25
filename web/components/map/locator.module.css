@@ -5,8 +5,10 @@
   transition: color var(--quick);
 }
 
-.locator:hover {
-  color: var(--accent);
+@media (hover: hover) {
+  .locator:hover {
+    color: var(--accent);
+  }
 }
 
 .india {

@@ -26,8 +26,10 @@
   padding-bottom: var(--space-6);
 }
 
-.who a:hover {
-  color: var(--accent);
+@media (hover: hover) {
+  .who a:hover {
+    color: var(--accent);
+  }
 }
 
 .chapter {
@@ -63,8 +65,10 @@
   margin-top: var(--space-8);
 }
 
-.photograph:hover {
-  color: var(--accent);
+@media (hover: hover) {
+  .photograph:hover {
+    color: var(--accent);
+  }
 }
 
 .ways {
@@ -92,8 +96,10 @@
   align-self: start;
 }
 
-.way:hover strong {
-  color: var(--accent);
+@media (hover: hover) {
+  .way:hover strong {
+    color: var(--accent);
+  }
 }
 
 .round {

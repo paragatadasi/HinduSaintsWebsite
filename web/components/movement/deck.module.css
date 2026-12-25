@@ -40,6 +40,11 @@
   width: 100%;
 }
 
+/* A hand that takes a card may be about to pull it. The cards behind must not shine through. */
+.card :is(a, button):active {
+  opacity: 1;
+}
+
 /* A hand of covers: each one further out lies lower, turned, and a little smaller. */
 .fan {
   --first-step: 78%;

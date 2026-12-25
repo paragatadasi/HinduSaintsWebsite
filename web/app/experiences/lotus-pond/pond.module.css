@@ -143,8 +143,10 @@
   transition: box-shadow var(--calm);
 }
 
-.face:hover {
-  color: var(--accent);
+@media (hover: hover) {
+  .face:hover {
+    color: var(--accent);
+  }
 }
 
 .face[aria-pressed="true"] {

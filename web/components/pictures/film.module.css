@@ -35,6 +35,8 @@
   margin-left: 0.15em;
 }
 
-.cover:hover .play {
-  scale: 1.08;
+@media (hover: hover) {
+  .cover:hover .play {
+    scale: 1.08;
+  }
 }

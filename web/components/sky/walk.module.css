@@ -176,8 +176,10 @@
   transition: color var(--quick);
 }
 
-.name:hover {
-  color: var(--accent);
+@media (hover: hover) {
+  .name:hover {
+    color: var(--accent);
+  }
 }
 
 .words {

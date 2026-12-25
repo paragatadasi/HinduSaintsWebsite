@@ -66,8 +66,10 @@
   margin-block: 1.6em;
 }
 
-a.person:hover {
-  color: var(--accent);
+@media (hover: hover) {
+  a.person:hover {
+    color: var(--accent);
+  }
 }
 
 .prose :is(ul, ol) {

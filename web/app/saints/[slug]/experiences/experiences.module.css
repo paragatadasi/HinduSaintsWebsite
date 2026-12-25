@@ -23,8 +23,10 @@
   transition: scale var(--slow) var(--settle);
 }
 
-.sitting:hover img {
-  scale: 1.025;
+@media (hover: hover) {
+  .sitting:hover img {
+    scale: 1.025;
+  }
 }
 
 /* The night grows a little darker towards the ground, and the words can be read everywhere. */

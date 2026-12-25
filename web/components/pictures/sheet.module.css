@@ -37,8 +37,10 @@
   transition: scale var(--slow) var(--settle);
 }
 
-.sheet:is(a, button):hover .picture {
-  scale: 1.025;
+@media (hover: hover) {
+  .sheet:is(a, button):hover .picture {
+    scale: 1.025;
+  }
 }
 
 /* The picture sinks into the ground below, and a little above, where the small line needs a calm place. */

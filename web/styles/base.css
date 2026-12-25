@@ -82,6 +82,11 @@
     text-decoration: none;
   }
 
+  /* Whatever is touched answers at once, even if the page it opens takes a moment. */
+  :is(a, button):active {
+    opacity: 0.7;
+  }
+
   button,
   input,
   select {
