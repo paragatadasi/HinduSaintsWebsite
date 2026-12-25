@@ -7,7 +7,7 @@ picture: /art/ashtavinayak/opening.webp
 saints: [morya-gosavi, sri-samarth-ramdas, veda-vyasa, sri-narayan-maharaj-2, gritsamada, kapila-muni, narada-muni]
 places: [morgaon]
 traditions: [ganapatyas]
-echoes: [/saints/morya-gosavi, /stories/why-does-ganesha-create-obstacles, /places/morgaon, /traditions/ganapatyas, /saints/gritsamada, /saints/sri-samarth-ramdas]
+echoes: [/saints/morya-gosavi, /collections/the-ganapatyas, /places/morgaon, /traditions/ganapatyas, /saints/gritsamada, /saints/sri-samarth-ramdas]
 source:
   title: Hindu Saints, 17 September 2026
   href: https://www.instagram.com/p/DdZDFgplntk/

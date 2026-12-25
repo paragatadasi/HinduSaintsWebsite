@@ -12,7 +12,7 @@ import { CollectionPlate } from "./collection-plate";
 import { JournalLine } from "./journal-line";
 import { StoryWall } from "./story-wall";
 
-const LEAD = "Read or watch stories from the lives of the saints.";
+const LEAD = "Read stories from the lives of the saints.";
 
 export const metadata: Metadata = { title: "Stories", description: LEAD };
 
@@ -26,7 +26,7 @@ export default async function StoriesPage() {
       </PageOpening>
       {(collections.length > 0 || essays.length > 0) && (
         <Band width="wide">
-          {collections.length > 0 && <Rail title="Collections">{collections.map((collection, index) => <CollectionPlate key={collection.slug} collection={collection} first={index < 4} />)}</Rail>}
+          {collections.length > 0 && <Rail title="Collections" id="collections">{collections.map((collection, index) => <CollectionPlate key={collection.slug} collection={collection} first={index < 4} />)}</Rail>}
           {essays.length > 0 && <JournalLine essays={essays} />}
         </Band>
       )}

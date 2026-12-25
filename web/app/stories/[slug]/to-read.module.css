@@ -8,9 +8,12 @@
   border-radius: var(--round);
 }
 
-/* As large as its own pixels allow. */
+/* The square artwork of a poster keeps its lower part free for a title. Here it is cut to a scene: a little wider than the
+   text, as large as its own pixels allow, and never so high that the text is out of sight. */
 .painting {
-  width: min(100%, 1.5 * var(--own));
+  position: relative;
+  width: min(100%, 1.25 * var(--width-reading), 1.5 * var(--own), 62svh * 1.5);
+  aspect-ratio: 3 / 2;
   margin-block: var(--space-3);
 }
 

@@ -7,7 +7,7 @@ picture: /art/twelve-forests/opening.webp
 saints: [dhruv-maharaj, sri-chaitanya-mahaprabhu, kapila-muni, vallabhacharya, paramananda-dasa, lokanath-goswami, rupa-goswami]
 places: [vraj]
 traditions: [gaudiya-vaishnava]
-echoes: [/stories/reading-to-the-trees, /stories/on-the-swing, /stories/krishna-returns-at-dusk, /journal/what-love-needs-in-the-moment, /places/vraj, /traditions/gaudiya-vaishnava]
+echoes: [/collections/saints-of-vraj, /collections/the-sakhis-of-radharani, /stories/the-anklet-in-the-well, /journal/what-love-needs-in-the-moment, /places/vraj, /traditions/gaudiya-vaishnava]
 source:
   title: Hindu Saints, 7 September 2026
   href: https://www.instagram.com/p/Dc-50IPjSlr/

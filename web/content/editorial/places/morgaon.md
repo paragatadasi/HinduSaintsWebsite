@@ -3,7 +3,7 @@ status: draft
 name: Morgaon
 region: Maharashtra
 at: { latitude: 18.28, longitude: 74.32 }
-picture: /art/prints/morgaon.webp
+picture: /art/prints/morgaon-2.webp
 ground: parchment
 summary: The first temple of the Ashtavinayak is in Morgaon, the village of peacocks.
 saints: [morya-gosavi, sri-samarth-ramdas]

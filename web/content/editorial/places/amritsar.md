@@ -3,7 +3,7 @@ status: draft
 name: Amritsar
 region: Punjab
 at: { latitude: 31.63, longitude: 74.87 }
-picture: /art/prints/amritsar.webp
+picture: /art/prints/amritsar-2.webp
 ground: teal
 summary: The words of Guru Arjan Dev Ji live on in the shabad Terā Kiyā Mitha Lāge.
 saints: [sri-guru-arjan-dev-ji]

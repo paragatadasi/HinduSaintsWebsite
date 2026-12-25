@@ -11,7 +11,7 @@ export default async function JourneyPage() {
   if (!choices.journey) notFound();
   const [saints, network, stories, essays, collections, pilgrimages] = await Promise.all([getSaints(), getNetwork(), getStories(), getEssays(), getCollections(), getPilgrimages()]);
   const readings = [...stories, ...essays, ...collections];
-  const [lines, [begin]] = await Promise.all([getLines(readings), getLines(stories.filter(({ slug }) => slug === "the-parable-of-the-homa-bird"))]);
+  const [lines, [begin]] = await Promise.all([getLines(readings), getLines(stories.filter(({ slug }) => slug === "karmabais-khichari"))]);
   // Some people have no profile, but stand between two who have one.
   const people = [...saints, ...network.saints].map(({ slug, name, shortName, href, ground, portrait, dates }): [string, Person] => [slug, { slug, name, shortName, href, ground, portrait, dates }]);
   return (

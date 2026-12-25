@@ -1,34 +1,27 @@
 ---
 status: draft
 title: "Lovers of the *divine name*"
-tagline: What happens when the Name is as familiar as the next breath?
-ground: forest
-order: 3
-picture: /art/collections/lovers-of-the-divine-name.webp
-banner: /art/collections/lovers-of-the-divine-name-banner.webp
-stories: [go-and-give-the-name, tera-kiya-mitha-lage]
-saints: [sri-haridas-thakur, sri-sitaramdas-omkarnath, sri-gondavalekar-maharaj, sri-guru-arjan-dev-ji, sri-chaitanya-mahaprabhu]
-places: [puri]
-traditions: [gaudiya-vaishnava]
+tagline: The ones who found Him in His name
+ground: ochre
+order: 4
+picture: /art/collections/lovers-of-the-divine-name-2.webp
+stories: [the-secret-he-shouted]
+saints: [sri-guru-arjan-dev-ji, sri-ramanujacharya, sri-chaitanya-mahaprabhu, sri-radha-raman-charan-das, sri-srila-krishnadas-babaji, bhaktisiddhanta-sarasvati-thakura-goswami, chokhamela, sri-namdev-maharaj]
+places: [pandharpur]
+traditions: [gaudiya-vaishnava, varkari]
 source:
-  title: Hindu Saints, 17–22 November 2026
-  href: "https://www.instagram.com/p/Df9TVELlvHu/"
-  note: Theme week of four posts. Prepared text with material from the published posts
+  title: Hindu Saints, 17 November 2026
+  href: "https://www.instagram.com/p/Df10NVljd9h/"
+  note: The opening post of this theme week, lightly edited
 ---
 
-In the shelter of the Name, all are welcome: great tapasvis, weary seekers, humble householders, and everyone in between.
+Some saints undertake arduous penance. Others surrender completely to the simple power of the Name.
 
-> “The name of the Lord is your sole refuge. It is your prop, shelter and abode.”
->
-> — Swami Sivananda
-
-## In the shelter of the Name
-
-### The Name
+## The Name
 
 [Guru Arjan Dev Ji](/saints/sri-guru-arjan-dev-ji) sang that it was all he wanted as he was being tortured to death.
 
-Sri Ramanujacharya risked the fires of hell just to share it.
+[Sri Ramanujacharya](/saints/sri-ramanujacharya) risked the fires of hell just to share it.
 
 [Chaitanya Mahaprabhu](/saints/sri-chaitanya-mahaprabhu), once renowned for defeating the greatest scholars in debate, abandoned all his scholarly pride to surrender to it.
 
@@ -44,137 +37,105 @@ What is the bliss that blossomed in them just to hear it?
 
 Perhaps the truth of the Divine Name lies beyond the reach of any ordinary words. But the lives and words of those who love it bring us one step closer.
 
-Opening pages · Slides 2–4
+## Radharamana Charan Das
 
-#### The power of the Divine Name
+![Radharamana Charan Das](saint:sri-radha-raman-charan-das)
 
-There is a story about the bridge to Lanka and the power of the name. As the Vanaras discover that writing Ram’s name makes the stones float, Ram becomes curious about the power of His own name and tries throwing a stone into the water Himself.
-
-But the stone sinks.
-
-So Ram asks Hanuman: if my name is so powerful, why can’t I just place the stones myself?
-
-> “Sri Rama Himself redeemed a single woman (Ahalya); while His Name corrected the errors of countless wicked souls.”
+> “Human life is precious. It is meant for His bhajan. Do His bhajan and you will be at peace.”
 >
-> — Goswami Tulsidas, Ramcaritmanas, Balakanda
+> — Radharamana Charan Das
 
-### Haridasa Thakur
+Before he was Radharamana Charan Das, he was Raicharan, an able young landlord. Outwardly he had position, responsibility, and intelligence. Inwardly, however, he was restless. Something in him was still searching, and that search led him to the banks of the Saraju.
 
-![Haridasa Thakur](saint:sri-haridas-thakur)
+There, he met his guru, Sri Shankararanya Puri, and received the Name.
 
-*Hare Krishna Hare Krishna*\
-*Krishna Krishna Hare Hare*\
-*Hare Rama Hare Rama*\
-*Rama Rama Hare Hare*
+As the mantras were breathed into him, the transmission shook his whole being. The efficient landlord gave way to a God-intoxicated seeker.
 
-> “Even if my body is cut to pieces, I will never give up the chanting of the holy name.”
+Thus began a life of wandering to practice his true calling: sankirtan. He moved through Bengal, Odisha, and beyond with his beloved companions, singing the Divine Name with such intensity that whole communities were stirred.
+
+For him, kirtan was not performance. It was transmission, awakening memory of God through rhythm, tears, and communal surrender. It is said that even the trees began to dance.
+
+> *Bhaja Nitai Gaura Radhe Shyama*\
+> *Japa Hare Krishna Hare Rama*
+
+His life was filled with miracles, like the dead girl who briefly rose at his touch to chant the Name once before leaving her body for good. But the greatest miracle was the immense transformation he created in each person he met.
+
+In one village, he met the poor cowherd Ram Behara, who had lost his only son but found no support. He was arrogant and irreligious, and his neighbors had no sympathy for him.
+
+But when he saw Radharamana Charan Das dancing through the village, something in him changed.
+
+He humbly asked the saint to come eat at his home, though they had no food to offer. Baba smiled and arranged a great kirtan there. The neighbors, enraptured by the Name, happily brought food to celebrate together, and many took initiation — including Ram Behara.
+
+## Srila Krishna Das Babaji
+
+![Srila Krishna Das Babaji](saint:sri-srila-krishnadas-babaji)
+
+> “Give up your idea that worshiping the Lord is imaginary. The Lord has descended as His own holy name.”
 >
-> — Haridasa Thakur
+> — Srila Krishna Das Babaji
 
-No account of the lovers of the Divine Name is complete without Haridasa Thakur. Chaitanya Mahaprabhu himself recognized him as Namacharya — Teacher of the Name.
+Krishna Das Babaji spread the simple, powerful truth: when we chant the Name, everything else is taken care of. He was the living proof of this.
 
-Believed to be an incarnation of the great bhakta Prahlada himself, Haridasa Thakur shared his legendary predecessor’s unshakeable grip on the Divine Name even in the face of murderous persecution.
+Though a brilliant graduate from Dhaka University, he renounced worldly comforts to search for a satguru. He found him in [Bhaktisiddhanta Sarasvati Thakur](/saints/bhaktisiddhanta-sarasvati-thakura-goswami) and promptly took initiation as Sadhikananda Das. His very name evoked the bliss of spiritual practice.
 
-Though raised Muslim, he followed the calling of his heart to the Names of Krishna, and he began to chant — continuously. It is said that he would chant the Name 300,000 times each day.
+Soon he began to live it to the extreme: chanting the Name 24/7.
 
-At the time, apostasy from Islam was a capital offense. When pressed to recant, he refused, explaining that there was only one God with many names. So he was sentenced to death.
+He never slept. He would chant in kirtan for eight hours every day and then spend the remaining sixteen hours chanting on his mala.
 
-It was no simple execution. To make an example of him, they dragged him through twenty-two marketplaces, brutally beating him in each one. Still, he prayed to the Lord not to punish his tormentors.
+Some devotees doubted that he really chanted for twenty-four hours a day and decided to investigate. They were astonished to discover it was true.
 
-Finally, they left him for dead by the river.
+Still, others complained that Sadhikananda was only chanting and not helping with other seva.
 
-But he was not dead. In fact, he immediately recovered, and his miraculous recovery only convinced the people more of his sainthood.
+To their surprise, their guru replied:
 
-So his persecutors tried a different strategy: they sent a prostitute to tempt him away from his vows.
-
-Unfazed, Haridasa Thakur kindly asked her to sit and listen while he finished his daily chanting. After three days of listening, the prostitute herself had a change of heart. She fell at Haridasa’s feet and begged him to become her spiritual master. She went on to become one of the most respected Vaishnavas of her time.
-
-Many came to debate and sway him, and all left changed by the Name instead.
-
-At the end of his life, when the time came to leave his body, he did so in the midst of a great kirtan, bathed in the reverberations of the Name.
-
-It is said that Chaitanya Mahaprabhu lifted up his body and danced with it, crying and chanting as he carried his beloved friend all the way to the sea.
-
-### Sitaramdas Omkarnath
-
-![Sitaramdas Omkarnath](saint:sri-sitaramdas-omkarnath)
-
-*Jai Guru*
-
-> “Chant His Name constantly. If you cannot do that, listen to it — and that will do.”
+> “If any of you are able to chant like Sadhikananda, you will get all your food and board without any other obligation. […] I want all of you to take shelter in the Lord and His name. If we can do this, then the Lord Himself will send us more of His servants to take care of the other aspects of temple service.”
 >
-> — Sitaramdas Omkarnath
+> — Bhaktisiddhanta Sarasvati Thakur
 
-Sitaramdas Omkarnath was touched early by the Divine Name. As a child, he would sit by the Ganges, absorbed in chanting the Name to himself.
+Some of those who had complained tried to imitate Sadhikananda, but none of them could match his natural enthusiasm for chanting.
 
-Once, during a Hare Krishna Nama Sankirtan, he entered a deep stillness. His fellow villagers assumed he had just fainted, but a sadhu present there explained that the boy had, in fact, attained samadhi. The sadhu instructed the villagers to sprinkle the water of the Ganges upon him and chant the name of Ram, and so he was brought back.
+Within a few days, they had all returned to their usual duties, and they stopped criticizing him.
 
-Under his guru, Dasarathidev Yogeswar, this natural inclination met discipline and focused study. But his turning point was still waiting for him — in Jagannath Puri.
+For his part, he never criticized anyone, and he greeted everyone with laughter. In this way, he kept his focus where it mattered: chanting.
 
-There, in the midst of a vow of silence, he reached a point of such spiritual urgency that he resolved to give up his body unless God appeared to him.
+He continued to hold tight to the Name for the rest of his life. When his guru passed and organizational politics began to unfold, when a greedy neighbor laid claim to the land he had bought for a preaching center, as he lay ill in a hospital towards the end of his life — through every trial, he simply smiled and kept chanting.
 
-Jagannath finally appeared to him, with a powerful inner command:
+In fact, during that particular hospital stay, a doctor once examined him with a stethoscope and was shocked to find that all he could hear was the divine name:
 
-> “Go, go, go and give the Name.”
+> *Hare Krishna Hare Krishna*\
+> *Krishna Krishna Hare Hare*\
+> *Hare Rama Hare Rama*\
+> *Rama Rama Hare Hare*
 
-Sitaram obeyed.
+The astonished doctor examined him again and then called his colleagues to examine him, too.
 
-He spent the rest of his life traveling widely, carrying the Name to people of all walks of life. He met people where they were, renovating temples, founding free schools, supporting poor families and children, and, most importantly, initiating countless people into nama-japa.
+All heard the same holy sound.
 
-He taught that the Divine Name is a sufficient path in itself, capable of giving what even severe austerities cannot.
+## Chokhamela
 
-Though he personally spread the Hare Krishna mahamantra and repeatedly heard the divine sound “Jai Guru” (the namesake of his Jaiguru Sampradaya), he saw no need for conversion to one Name or another. He taught that God could be reached by any sincere calling of the Name, saying, “The paths may differ, but HE is not different.”
+![Chokhamela](saint:chokhamela)
 
-### Sri Gondavalekar Maharaj
-
-![Sri Gondavalekar Maharaj](saint:sri-gondavalekar-maharaj)
-
-*Sri Ram Jai Ram Jai Jai Ram*
-
-> “Remember, where there is the Divine Name, there I live.”
+> “The path of the Yogi\
+> is filled with clutter;\
+> the chant is free;\
+> do it first.”
 >
-> — Sri Gondavalekar Maharaj
+> — Chokhamela
 
-Sri Gondavalekar Maharaj was also called early. At the tender age of twelve, he left his small village of Gondavale in search of his spiritual master.
+Centuries before, a similar incident unfolded in the life of the saint Chokhamela — or rather, it came to light after his passing.
 
-He found him in Sri Tukaram Chaitanya, fondly known as Sri Tukamai. After nine months of intense service, on the auspicious day of Ramnavami, Sri Tukamai blessed his young disciple with the Name—the Name of Ram.
+Chokhamela was a great bhakta of Lord Vitthala. Moved by the teachings of the saint [Namdev](/saints/sri-namdev-maharaj) and his legendary kirtan, he took initiation and dove deeper into the world of bhakti, singing the glories of the Lord in heartfelt abhangs and absorbing himself in the name of Vitthala.
 
-Young Gondavalekar promptly fell into a deep samadhi, and his individual identity was dissolved. At the age of sixteen, he had become a saint: Sri Brahmachaitanya Gondavalekar.
+Eventually, he moved to Pandharpur itself, the home of the original temple of Vitthala. But as a member of an untouchable caste, he was not allowed to even stand at the door of the temple, let alone enter it.
 
-On his guru’s instruction, he spent nine years traveling India before returning to Gondavale to live as a simple householder.
+Undeterred, Chokhamela built a small hut on the other side of the river to worship Vitthala there.
 
-He rejected status and comfort, living among villagers, pilgrims, farmers, and laborers. His teachings were equally simple and direct: devotion, service, and constant remembrance of the Divine Name. God, he said, lived not only in scriptures and caves, but in daily life.
+One day, while constructing a wall with a team of other builders, he and many others were crushed to death as the wall collapsed. But this was not the end of his story.
 
-His compassion shone like a soothing light during a devastating famine, when he fed thousands and restored dignity through work and care.
+Namdev did not want to leave his dear friend’s remains in such a haphazard state, so he took a group of followers to the site of the incident to recover them. But how was he to distinguish Chokhamela’s bones from all the others?
 
-Through his presence, the simple village of Gondavale was transformed into a center of devotion, with Rama at its heart.
+Simple: he began to listen to the bones.
 
-When the time came, he left his body peacefully, seated in meditation.
+Most were silent, as one would expect. But Chokhamela’s bones were still chanting: Vitthala, Vitthala, Vitthala. A body completely absorbed in chanting does not stop.
 
-He left these last words:
-
-> “Remember, where there is the Divine Name, there I live.”
-
-### The blessed lineage of the Rama Nama Kshetram
-
-The town of Guntur, Andhra Pradesh is the site of a very special temple, the Rama Nama Kshetram, home of millions of books of Rama Koti, each containing the 10 million repetitions of the name of Ram, handwritten by dedicated devotees. For over 80 years, the temple community has chanted the name of Ram continuously within its walls — an unbroken offering unlike any other. Behind this immense fountain of grace is one family with an incredible faith in the power of the Name.
-
-#### Sri Ragam Picchayya Garu
-
-When Ragam Picchayya Garu was very young, his brother took him to a temple of Sita Ram in Bhadrachalam. This moment of grace changed his life. He felt a deep connection and began chanting the name of Ram.
-
-The first test of his faith came immediately. By the end of the pilgrimage, he had contracted cholera and was in critical condition. The people mocked him, asking, “Why did you go on a pilgrimage? Even after visiting the temple, Rama is not saving you.”
-
-But the young boy was serene, replying, “In this lifetime, I was blessed with His darshan. If He wishes me to have a second darshan, He will keep me alive. Otherwise, I am happy that I had the chance to see Him at least once in my life.” Soon he recovered to full health.
-
-Opening excerpt · Slides 2–4. The grandson’s name is Ragam Rama Picchaya Garu, as corrected in the caption.
-
-#### Rama Koti books across generations
-
-Perhaps the most beautiful thing about this family is that the grace of Ram overflows to those around them, especially through the Rama Nama Kshetram. The continuous chanting and massive collection of Rama Koti books - including the originals from the first Sri Ragam Rama Picchayya Garu - have built immense power, and others have begun to experience the miracles of this grace.
-
-Once, a man came with his sick son to the guru Master E.K. According to the boy’s horoscope, this illness was life threatening.
-
-The guru considered this and told him to make his son roll around in front of the murti at Ramanama Kshetram. The man was skeptical, but he did as he was instructed. Shockingly, the son immediately recovered from his illness and got up on his own. The man fell at the feet of Master E.K., grateful for his grace, but the guru told him it was the grace of Rama from the continuous chanting at the temple that healed his son.
-
-In this way, the grace that sparked with one man’s commitment to the Name now flows to countless others.
+Chokhamela’s bones were finally buried at the foot of the steps of the temple he was never allowed to enter alive.

@@ -1,27 +1,43 @@
 # To review
 
 What came up while building, for the people who can answer it. A slug leads to its page: `/saints/…`, `/stories/…`,
-`/places/…`. Whoever settles a point takes it off this list. The numbers are from 25 December 2026.
+`/places/…`. Whoever settles a point takes it off this list. The numbers are from 26 December 2026.
 
 ## For the editors
 
 ### Before a draft is published
 
-The team approved the profiles and the connections on 25 December 2026: 107 texts about saints, 361 relations and 4
-circles. What is still a draft are 57 texts: 22 stories, 7 collections, 4 essays, 2 pilgrimages, 16 places and 6 traditions.
-Subtitles, introductions and the sentences below collections were written while building, so they need your eye most.
+The team approved the profiles and the connections on 25 December 2026. Still drafts: 20 stories, 15 collections, 2 essays,
+2 pilgrimages with 22 stops, 28 places and 13 traditions. 12 of the places and 7 of the traditions have no text yet, only a
+name and a print. The other drafts of the design study wait in `content/later/`.
 
-- **35 quotations have no source below them.** A few name it in the sentence before. `guru-and-disciple` has 17 of them.
-  The others are in `when-the-disciple-is-far-away`, `around-sri-ramakrishna`, `lovers-of-the-divine-name`,
-  `divine-partnerships`, `the-branches-of-kriya`, `the-forests-of-vraj`, `go-and-give-the-name`,
-  `a-song-of-rang-avadhoot`, `on-the-swing`, `tera-kiya-mitha-lage` and in the life of `sri-shirdi-sai-baba`.
+**The stories** come from our own posts, lightly edited. Where a source disagrees with the post, the text follows the source:
+
+- `two-rupees-from-akkalkot`: epilepsy, not leprosy (Sai Satcharitra, chapter 26).
+- `the-serpents-after-the-fire`: where Nagaraja withdrew, and the day his mother may see him, as the temple tells it.
+- `the-garland-of-my-neck`: only that the boy was disabled, because the accounts differ. In the one of Pingalwara the head
+  priest prays, here Bhagat Puran Singh himself.
+- `two-peacocks`: without the X-ray and the portrait in the ward, for which no source was found.
+- `the-blindfolded-goldsmith`: without the closing quotation, for which no verse was found.
+- `the-calf-at-the-kirtan` tells of a child bride and a beating, as Bahina Bai does in her autobiography.
+
+**The collections** are the posts that opened the 15 theme weeks. Please decide:
+
+- `the-sai-tradition`: does the anonymous story of a suicide attempt stay? Is "Raja di Raja" meant, or "Rajadhiraja"?
+- `navaratri`: the week had no opening post, so this is put together from the first words of its ten posts. Only the first two
+  sentences are new. Karmabai is a devotee of Jagannath here, and of Krishna in her story.
+- `the-six-goswamis-of-vrindavan`: two Goswamis are called Rati Manjari. The post says that the sultan relented, while in the
+  Caitanya-caritamrita (Madhya 20) Sanatana pays his jail keeper.
+- `the-sakhis-of-radharani`: two people are identified with Visakha.
+- `the-ganapatyas`: the pilgrimage is called annual. Other posts say monthly.
+- `saints-of-vraj`: what does "associated with the family of Mirabai" mean for Hita Harivansh?
+- `avadhoots`: *The Wayfarers* is the book of William Donkin. The post does not name him.
+
+**In other texts:**
+
 - **Some words have only our own post as their source:** two of Shirdi Sai Baba, one each of Haridasa Thakur, Sitaramdas
   Omkarnath (also on Home), Gondavalekar Maharaj, Mahavatar Babaji and Yogmaya Devi.
-- **Traces of Instagram** are left in `the-sai-tradition` ("this week we dive into", "not covered in the post",
-  "CORRECTION"), `the-forests-of-vraj`, `on-the-swing`, `the-servant-of-the-servant`,
-  `why-does-ganesha-create-obstacles` and `meher-baba-mohammed-and-the-masts`.
-- **Repeated or incomplete:** `the-branches-of-kriya` begins like `a-branch-for-each-soul`, whose first line is half
-  Malayalam. The verse in `what-love-needs-in-the-moment` lacks its last quarter.
+- **Incomplete:** the verse in `what-love-needs-in-the-moment` lacks its last quarter.
 - **Texts that do not describe their subject:** the places Puri, Dakshineswar and Kedgaon Bet, the traditions Gaudiya
   Vaishnavism and Dattatreya. In `haridwar` the sentence about the Kumbha of 1938 has no source.
 - **Names in more than one spelling.** Titles come from the archive, and its own texts often spell them differently: Haridas
@@ -127,28 +143,18 @@ picture has to be found.
 
 ## For the designer
 
-- **Larger originals.** 79 of 182 pictures are narrower than 480 px, and a sharp cover on a phone needs about 800.
-
-  | What | How many | Size today |
-  | --- | --- | --- |
-  | Story posters | 19 | 196 × 196 |
-  | Collection posters | 7 | 196 × 196 |
-  | Banners inside collections | 5 | 107 to 228 px wide |
-  | Prints of places and traditions | 22 | 309 × 309 |
-  | Scenes of the Panorama, `night-sea`, arches | 7 | 258 to 437 px wide |
-  | Portraits: Swami Ramdas, Swami Brahmananda, Gauranga Das Babaji | 3 | 41, 86 and 104 px wide |
-
-  As soon as a story has a painting of 480 px or more, it opens the story by itself.
+- **The new pictures** were painted with an image model on 26 December 2026, after the prints and posters of the study: 20
+  stories, 15 collections, 2 essays, 32 prints of places and traditions, the night sea. No saint is portrayed in them. The
+  prints of real places need the eye of somebody who knows them. Belur Math was corrected, because the study's print showed
+  another building.
+- **Still small:** the fourth scene of the Panorama with its round print and arch (883, 437 and 369 px wide), the twelve
+  forests (763), and three portraits: Swami Ramdas, Swami Brahmananda, Gauranga Das Babaji (41, 86 and 104).
 - **No picture has a credit yet.** `credit` in `content/art.json` shows it below the picture.
-- **Invented faces.** `the-portrait-that-survived` shows a face of Maheshwarnath Babaji, who in that story did not want his
-  likeness kept. The posters of Sarada Devi and Shirdi Sai Baba are new drawings too.
-- **The print of Belur Math** does not clearly look like the building. The study asks for a review of all prints.
-- **Films.** `meher-baba-mohammed-and-the-masts` has its subtitles only in the picture, so it needs a captions file,
-  and its closing logo is torn from second 63 on. `more-meetings-with-ma` has no sound.
 
 ## For Legal and IT
 
-- **The rights** to clips and music in the first film, which come from another video, and to all pictures.
+- **The rights** to all pictures. The two films wait in `content/later/`: the clips and music of the first come from another
+  video, and it still needs captions.
 - **The credit of the map** of India: Bharatlas, LGD_States, 2024, CC0 or CC BY 4.0. No exact address is recorded.
 - **What the law asks for:** see [decisions.md](decisions.md), "Before this can replace the live site".
 - **The live site runs on Next.js 15,** which receives security fixes until 31 January 2027.

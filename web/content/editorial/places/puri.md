@@ -2,7 +2,7 @@
 status: draft
 name: Puri
 region: Odisha
-picture: /art/prints/puri.webp
+picture: /art/prints/puri-2.webp
 ground: ochre
 summary: Kuladananda Brahmachari spent fourteen years keeping a diary of life with his guru, Gosaiji.
 saints: [sri-kuladananda-brahmachari, sri-vijay-krishna-goswami, sri-yogmaya-devi, sri-chaitanya-mahaprabhu, sri-haridas-thakur, sri-sitaramdas-omkarnath]

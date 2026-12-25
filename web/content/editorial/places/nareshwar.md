@@ -3,7 +3,7 @@ status: draft
 name: Nareshwar
 region: Gujarat
 at: { latitude: 21.872, longitude: 73.235 }
-picture: /art/prints/nareshwar.webp
+picture: /art/prints/nareshwar-2.webp
 ground: night
 summary: Sri Rang Avadhoot was a saint-poet belonging to the Dattatreya tradition.
 saints: [sri-rang-avadhoot]

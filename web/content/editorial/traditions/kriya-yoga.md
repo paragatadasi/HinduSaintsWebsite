@@ -2,7 +2,7 @@
 status: draft
 name: Kriya Yoga
 over: Mahavatar Babaji
-picture: /art/prints/tradition-kriya-yoga.webp
+picture: /art/prints/varanasi-2.webp
 ground: oxblood
 summary: |-
   The destiny is one, the paths are many—each a specific mix of Bhakti, Jnana, Karma, and every other flavor.

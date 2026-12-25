@@ -2,11 +2,11 @@
 status: draft
 title: "When the disciple is *far away*"
 opening: Śrī Rādhāramaṇa Caraṇa Dāsa Deva, known as Raicharan when he was young, had searched intensely for his guru.
-picture: /art/journal/when-the-disciple-is-far-away.webp
+picture: /art/journal/when-the-disciple-is-far-away-3.webp
 posted: 2026-09-16
 saints: [sri-radha-raman-charan-das]
 traditions: [gaudiya-vaishnava]
-echoes: [/stories/go-and-give-the-name, /saints/sri-samarth-ramdas]
+echoes: [/collections/the-innumerable-lilas-of-radharamana-charan-das, /saints/sri-samarth-ramdas]
 source:
   title: Hindu Saints, 16 September 2026
   href: "https://www.instagram.com/p/DdVapQQlqGK/"

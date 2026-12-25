@@ -1,569 +1,4 @@
 {
-  "/art/posters/the-parable-of-the-homa-bird.webp": {
-    "width": 530,
-    "height": 353,
-    "alt": "A golden bird flies up through red clouds. High above, another bird circles in front of the sun. Below lie hills and a winding river.",
-    "kind": "painting",
-    "focus": { "x": 62, "y": 43 },
-    "note": "Study: library.js, picture “bird”. Only 530 × 353 px: a larger original is needed."
-  },
-  "/art/posters/at-the-holy-mothers-table.webp": {
-    "width": 196,
-    "height": 196,
-    "alt": "Drawing of Sarada Devi looking up, a white cloth over her dark hair, a red sun behind her.",
-    "kind": "painting",
-    "focus": { "x": 54, "y": 33 },
-    "face": [0.545, 0.33, 0.33, 0.32],
-    "note": "Drawn for the design study. Study: posters-a.webp, row 1, column 1. A new likeness, not a photograph: somebody who knows her pictures should look at it. Only 196 × 196 px: a larger original is needed."
-  },
-  "/art/posters/a-song-of-rang-avadhoot.webp": {
-    "width": 196,
-    "height": 196,
-    "alt": "A bearded man sits cross-legged under a banyan at the edge of a lake. The full moon is reflected in the water.",
-    "kind": "scene",
-    "focus": { "x": 42, "y": 45 },
-    "note": "Drawn for the design study. Study: posters-a.webp, row 1, column 2. Only 196 × 196 px: a larger original is needed."
-  },
-  "/art/posters/reading-to-the-trees.webp": {
-    "width": 196,
-    "height": 196,
-    "alt": "A man in white sits under a large tree and reads a book. Behind him are two white cows and a small temple.",
-    "kind": "scene",
-    "focus": { "x": 44, "y": 44 },
-    "note": "Drawn for the design study. Study: posters-a.webp, row 1, column 3. Only 196 × 196 px: a larger original is needed."
-  },
-  "/art/posters/keep-shama-with-you.webp": {
-    "width": 196,
-    "height": 196,
-    "alt": "Drawing of Shirdi Sai Baba looking up, in a white headcloth, a broad orange brushstroke behind him.",
-    "kind": "painting",
-    "focus": { "x": 55, "y": 32 },
-    "face": [0.56, 0.305, 0.4, 0.39],
-    "note": "Drawn for the design study. Study: posters-a.webp, row 2, column 1. A new likeness, not a photograph: somebody who knows his pictures should look at it. Only 196 × 196 px: a larger original is needed."
-  },
-  "/art/posters/on-the-swing.webp": {
-    "width": 196,
-    "height": 196,
-    "alt": "Radha and Krishna lean against each other on a swing hung with white flowers.",
-    "kind": "painting",
-    "focus": { "x": 51, "y": 35 },
-    "note": "Drawn for the design study. Study: posters-a.webp, row 2, column 2. Only 196 × 196 px: a larger original is needed."
-  },
-  "/art/posters/tera-kiya-mitha-lage.webp": {
-    "width": 196,
-    "height": 196,
-    "alt": "A long-necked stringed instrument and a white flower lie on dark blue cloth.",
-    "kind": "scene",
-    "focus": { "x": 50, "y": 45 },
-    "note": "Drawn for the design study. Study: posters-a.webp, row 2, column 3. Only 196 × 196 px: a larger original is needed."
-  },
-  "/art/posters/krishna-returns-at-dusk.webp": {
-    "width": 196,
-    "height": 196,
-    "alt": "Krishna plays the flute and walks beside a herd of white cows. The sun stands low behind him.",
-    "kind": "scene",
-    "focus": { "x": 68, "y": 42 },
-    "note": "Drawn for the design study. Study: posters-a.webp, row 3, column 1. Only 196 × 196 px: a larger original is needed."
-  },
-  "/art/posters/babajis-promise.webp": {
-    "width": 196,
-    "height": 196,
-    "alt": "A young man with long hair sits on river steps at night. Lamps burn in the temples along the bank, and the full moon shines on the water.",
-    "kind": "scene",
-    "focus": { "x": 35, "y": 42 },
-    "note": "Drawn for the design study. Study: posters-a.webp, row 3, column 2. Only 196 × 196 px: a larger original is needed."
-  },
-  "/art/posters/the-portrait-that-survived.webp": {
-    "width": 196,
-    "height": 196,
-    "alt": "Drawing of a bearded man with long dark hair. His eyes are closed and his face is turned up into the rain.",
-    "kind": "painting",
-    "focus": { "x": 47, "y": 25 },
-    "face": [0.49, 0.21, 0.34, 0.34],
-    "note": "Drawn for the design study. Study: posters-a.webp, row 3, column 3. The face is invented. The story is about Maheshwarnath Babaji, who did not allow his likeness to be kept: the team should decide whether this picture may stand for him. Only 196 × 196 px: a larger original is needed."
-  },
-  "/art/posters/fourteen-years-with-a-guru.webp": {
-    "width": 196,
-    "height": 195,
-    "alt": "An open notebook with empty pages, a string of prayer beads and a fountain pen.",
-    "kind": "scene",
-    "focus": { "x": 50, "y": 38 },
-    "note": "Drawn for the design study. Study: posters-b.webp, row 1, column 1. Only 196 × 195 px: a larger original is needed."
-  },
-  "/art/posters/why-should-i-cry.webp": {
-    "width": 196,
-    "height": 195,
-    "alt": "A pair of golden earrings with pearls hangs from a flowering branch.",
-    "kind": "scene",
-    "focus": { "x": 54, "y": 36 },
-    "note": "Drawn for the design study. Study: posters-b.webp, row 1, column 2. Only 196 × 195 px: a larger original is needed."
-  },
-  "/art/posters/why-does-ganesha-create-obstacles.webp": {
-    "width": 196,
-    "height": 195,
-    "alt": "Ganesha with a golden crown and a garland of white flowers, his trunk curled to one side.",
-    "kind": "painting",
-    "focus": { "x": 52, "y": 34 },
-    "note": "Drawn for the design study. Study: posters-b.webp, row 1, column 3. Only 196 × 195 px: a larger original is needed."
-  },
-  "/art/posters/what-was-sarada-devi-cooking.webp": {
-    "width": 196,
-    "height": 186,
-    "alt": "A brass pot steams on a clay stove over glowing coals. A leaf and red chillies lie on top.",
-    "kind": "scene",
-    "focus": { "x": 49, "y": 45 },
-    "note": "Drawn for the design study. Study: posters-b.webp, row 2, column 1. Only 196 × 186 px: a larger original is needed."
-  },
-  "/art/posters/the-mantra-at-manasarovar.webp": {
-    "width": 196,
-    "height": 186,
-    "alt": "Mount Kailash covered in snow, mirrored in a still lake.",
-    "kind": "scene",
-    "focus": { "x": 50, "y": 36 },
-    "note": "Drawn for the design study. Study: posters-b.webp, row 2, column 2. Only 196 × 186 px: a larger original is needed."
-  },
-  "/art/posters/go-and-give-the-name.webp": {
-    "width": 196,
-    "height": 186,
-    "alt": "The tower of the temple in Puri at sunset. A string of prayer beads hangs in front.",
-    "kind": "scene",
-    "focus": { "x": 58, "y": 38 },
-    "note": "Drawn for the design study. Study: posters-b.webp, row 2, column 3. Only 196 × 186 px: a larger original is needed."
-  },
-  "/art/posters/the-18-siddhars.webp": {
-    "width": 196,
-    "height": 204,
-    "alt": "Golden stars over misty, wooded hills at night.",
-    "kind": "scene",
-    "focus": { "x": 50, "y": 30 },
-    "note": "Drawn for the design study. Study: posters-b.webp, row 3, column 1. Only 196 × 204 px: a larger original is needed."
-  },
-  "/art/posters/brinda-the-postman.webp": {
-    "width": 196,
-    "height": 204,
-    "alt": "A leather bag and a letter closed with a red wax seal.",
-    "kind": "scene",
-    "focus": { "x": 52, "y": 45 },
-    "note": "Drawn for the design study. Study: posters-b.webp, row 3, column 2. Only 196 × 204 px: a larger original is needed."
-  },
-  "/art/posters/the-servant-of-the-servant.webp": {
-    "width": 196,
-    "height": 204,
-    "alt": "A pair of wooden sandals, a white lotus and red petals.",
-    "kind": "scene",
-    "focus": { "x": 52, "y": 38 },
-    "note": "Drawn for the design study. Study: posters-b.webp, row 3, column 3. Only 196 × 204 px: a larger original is needed."
-  },
-  "/art/posters/the-servant-of-the-guru.webp": {
-    "width": 196,
-    "height": 196,
-    "alt": "Drawing of a woman in orange who sings with closed eyes and plays the tanpura, an orange sun behind her.",
-    "kind": "painting",
-    "focus": { "x": 48, "y": 30 },
-    "note": "Drawn for the design study. Study: posters-c.webp, row 1, column 1. Only 196 × 196 px: a larger original is needed."
-  },
-  "/art/posters/meher-baba-mohammed-and-the-masts.webp": {
-    "width": 540,
-    "height": 672,
-    "alt": "The mast Mohammed, a man with short hair and a short beard, smiles. Black and white film still.",
-    "kind": "still",
-    "focus": { "x": 58, "y": 100 },
-    "note": "Study: reel17.jpg, rows 0–672 of 960. The title of the film begins below. Whole picture: meher-baba-mohammed-and-the-masts-still.webp. The caption of the post says who he is. Only 540 × 672 px: a larger original is needed."
-  },
-  "/art/posters/meher-baba-mohammed-and-the-masts-still.webp": {
-    "width": 540,
-    "height": 960,
-    "alt": "Opening of the film: the mast Mohammed smiles. The words “Avadhoots today” stand across his chest.",
-    "kind": "still",
-    "focus": { "x": 55, "y": 45 },
-    "note": "Study: reel17.jpg, whole. For the film before it plays: the words belong to the film. Only 540 × 960 px: a larger original is needed."
-  },
-  "/art/posters/more-meetings-with-ma.webp": {
-    "width": 1440,
-    "height": 1205,
-    "alt": "Anandamayi Ma with long dark hair, dressed in white. Black and white photograph.",
-    "kind": "photograph",
-    "focus": { "x": 49, "y": 34 },
-    "face": [0.4875, 0.3369, 0.2743, 0.3278],
-    "note": "Study: cover-ma.jpg, rows 0–1205 of 1800. Name and dates begin below. The study's poster shows this photograph and not the first picture of the film, which has words in the middle."
-  },
-  "/art/posters/more-meetings-with-ma-still.webp": {
-    "width": 720,
-    "height": 1280,
-    "alt": "Opening of the film: Anandamayi Ma on the left, Sri Aurobindo on the right. Between them his words: “Ma Anandamayi remains in the state of Saccidānanda.”",
-    "kind": "still",
-    "focus": { "x": 50, "y": 45 },
-    "note": "Study: reel19.jpg, whole. For the film before it plays: the words belong to the film. Only 720 × 1280 px: a larger original is needed."
-  },
-  "/art/collections/the-sai-tradition.webp": {
-    "width": 196,
-    "height": 196,
-    "alt": "A stone gateway at night with an oil lamp on each side. Behind it lies the courtyard of a village house.",
-    "kind": "scene",
-    "focus": { "x": 57, "y": 45 },
-    "note": "Drawn for the design study. Study: posters-c.webp, row 1, column 3. Only 196 × 196 px: a larger original is needed."
-  },
-  "/art/collections/divine-partnerships.webp": {
-    "width": 196,
-    "height": 196,
-    "alt": "A garland of white jasmine and a garland of orange marigolds, tied together with red thread.",
-    "kind": "scene",
-    "focus": { "x": 45, "y": 38 },
-    "note": "Drawn for the design study. Study: posters-c.webp, row 2, column 1. Only 196 × 196 px: a larger original is needed."
-  },
-  "/art/collections/around-sri-ramakrishna.webp": {
-    "width": 196,
-    "height": 196,
-    "alt": "The temple of Dakshineswar on the river, an orange sun behind its towers. A boatman passes by.",
-    "kind": "scene",
-    "focus": { "x": 57, "y": 40 },
-    "note": "Drawn for the design study. Study: posters-c.webp, row 2, column 2. Only 196 × 196 px: a larger original is needed."
-  },
-  "/art/collections/lovers-of-the-divine-name.webp": {
-    "width": 196,
-    "height": 196,
-    "alt": "A flowering sprig of tulsi and a string of wooden prayer beads.",
-    "kind": "scene",
-    "focus": { "x": 52, "y": 38 },
-    "note": "Drawn for the design study. Study: posters-c.webp, row 2, column 3. Only 196 × 196 px: a larger original is needed."
-  },
-  "/art/collections/the-branches-of-kriya.webp": {
-    "width": 196,
-    "height": 196,
-    "alt": "An old conifer on a rocky slope. Behind it, clouds and snow-covered mountains.",
-    "kind": "scene",
-    "focus": { "x": 62, "y": 35 },
-    "note": "Drawn for the design study. Study: posters-c.webp, row 3, column 1. Only 196 × 196 px: a larger original is needed."
-  },
-  "/art/collections/the-forests-of-vraj.webp": {
-    "width": 196,
-    "height": 196,
-    "alt": "A peacock on a branch above a river at sunset.",
-    "kind": "scene",
-    "focus": { "x": 58, "y": 32 },
-    "note": "Drawn for the design study. Study: posters-c.webp, row 3, column 2. Only 196 × 196 px: a larger original is needed."
-  },
-  "/art/collections/guru-and-disciple.webp": {
-    "width": 196,
-    "height": 196,
-    "alt": "Seen from behind, an old man in orange with a staff and a younger person in white walk up a path to a temple on a hill.",
-    "kind": "scene",
-    "focus": { "x": 44, "y": 45 },
-    "note": "Drawn for the design study. Study: posters-c.webp, row 3, column 3. Only 196 × 196 px: a larger original is needed."
-  },
-  "/art/collections/divine-partnerships-banner.webp": {
-    "width": 168,
-    "height": 155,
-    "alt": "Ramakrishna and Sarada Devi side by side: two old photographs, tinted gold, on a night sky.",
-    "kind": "slide",
-    "focus": { "x": 50, "y": 40 },
-    "note": "Study: library.js, picture “both”. Old photographs, cut out and put together for a post. They did not sit for one picture. Only 168 × 155 px: a larger original is needed."
-  },
-  "/art/collections/around-sri-ramakrishna-banner.webp": {
-    "width": 228,
-    "height": 158,
-    "alt": "Old photographs of eight people put together into one group: Ramakrishna in the middle before an orange sun, Sarada Devi in front of him, women and men of their circle beside them.",
-    "kind": "slide",
-    "focus": { "x": 50, "y": 30 },
-    "note": "Study: library.js, picture “order”. Old photographs, cut out and put together for a post. They did not sit for one picture. The project's sign stands at the top left. Only 228 × 158 px: a larger original is needed."
-  },
-  "/art/collections/around-sri-ramakrishna-2.webp": {
-    "width": 121,
-    "height": 103,
-    "alt": "The emblem of the Ramakrishna Order and, in five circles, its parts: sun, lotus, waves, swan and serpent.",
-    "kind": "slide",
-    "focus": { "x": 50, "y": 40 },
-    "note": "Study: library.js, picture “emblem”, beside the paragraph on the emblem. Only 121 × 103 px: a larger original is needed."
-  },
-  "/art/collections/around-sri-ramakrishna-3.webp": {
-    "width": 135,
-    "height": 78,
-    "alt": "The main temple of Belur Math in black and white, an orange sun behind it.",
-    "kind": "slide",
-    "focus": { "x": 50, "y": 45 },
-    "note": "Study: library.js, picture “belur”, beside the paragraph on Belur Math. A photograph set on a coloured ground for a post. Only 135 × 78 px: a larger original is needed."
-  },
-  "/art/collections/lovers-of-the-divine-name-banner.webp": {
-    "width": 1440,
-    "height": 1061,
-    "alt": "Haridas Thakur sits under a tree by a river at dusk, his eyes lowered, a thin golden halo around his head. Painting.",
-    "kind": "painting",
-    "focus": { "x": 48, "y": 58 },
-    "note": "The study shows a detail of this painting (library.js, “haridasa”, 99 × 99 px). Taken larger from the published post: hindusaints.org/media/instagram-media/2026-12-24/df9tvellvhu-2-580fe821-c4d2-46fb-96fe-0508159a655d.jpg, rows 0–1061 of 1800. A quotation begins below."
-  },
-  "/art/collections/the-branches-of-kriya-banner.webp": {
-    "width": 1440,
-    "height": 995,
-    "alt": "Mahavatar Babaji with long dark hair, bare-chested, among hanging roots. Fine lines of light run through him and the trees. Painting.",
-    "kind": "painting",
-    "focus": { "x": 50, "y": 32 },
-    "note": "Published post: hindusaints.org/media/instagram-media/2026-12-24/dgh01i-dxl3-2-c07b93d7-e72c-4cf1-a585-7c8f7d4bb773.jpg, rows 0–995 of 1800. A quotation begins below. The study uses the cover of the same post (library.js, “kriya”). That cover adds nine small round portraits, one of them Guruji, so it must not be used."
-  },
-  "/art/collections/the-forests-of-vraj-banner.webp": {
-    "width": 1440,
-    "height": 798,
-    "alt": "The Yamuna flows between lotus petals. Each petal holds a scene from the forests of Vraj, among them Krishna with his flute, Lakshmi on a lotus and a white cow.",
-    "kind": "painting",
-    "focus": { "x": 55, "y": 40 },
-    "note": "Study: originals/groves-1.jpg, rows 90–888 of 1800. Whole picture: /art/twelve-forests/opening.webp. 1440 × 798 px: a larger original is needed for anything wider."
-  },
-  "/art/collections/guru-and-disciple-banner.webp": {
-    "width": 107,
-    "height": 86,
-    "alt": "Seen from behind, a man in white with a shoulder bag walks along a winding path through open fields.",
-    "kind": "painting",
-    "focus": { "x": 38, "y": 40 },
-    "note": "Study: library.js, picture “wander”. Only 107 × 86 px: a larger original is needed."
-  },
-  "/art/journal/a-branch-for-each-soul.webp": {
-    "width": 309,
-    "height": 308,
-    "alt": "View out of a cave onto snow-covered peaks. Print.",
-    "kind": "print",
-    "focus": { "x": 50, "y": 50 },
-    "note": "Study: place-prints.png, row 2, column 3, the card in the journal. The same picture as /art/prints/amarnath.webp. Only 309 × 308 px: a larger original is needed."
-  },
-  "/art/journal/a-branch-for-each-soul-2.webp": {
-    "width": 1440,
-    "height": 1119,
-    "alt": "Krishna appears in his many-armed form above a chariot with four white horses. Arjuna kneels before him with folded hands. In the clouds above, Vishnu rests on the serpent. Painting.",
-    "kind": "painting",
-    "focus": { "x": 58, "y": 50 },
-    "note": "The study shows it in 180 × 137 px (library.js, “gita”). Taken larger from the published post: hindusaints.org/media/instagram-media/2026-12-24/dgh01i-dxl3-14-fd8484e0-8a2f-4a16-96b1-156f3485160a.jpg, rows 0–1119 of 1800. The verse from the Gita begins below."
-  },
-  "/art/journal/a-branch-for-each-soul-3.webp": {
-    "width": 1440,
-    "height": 995,
-    "alt": "Mahavatar Babaji with long dark hair, bare-chested, among hanging roots. Fine lines of light run through him and the trees. Painting.",
-    "kind": "painting",
-    "focus": { "x": 50, "y": 32 },
-    "note": "Opens the essay in the study. The same picture as /art/collections/the-branches-of-kriya-banner.webp. Published post: hindusaints.org/media/instagram-media/2026-12-24/dgh01i-dxl3-2-c07b93d7-e72c-4cf1-a585-7c8f7d4bb773.jpg, rows 0–995 of 1800. A quotation begins below. The study uses the cover of the same post (library.js, “kriya”). That cover adds nine small round portraits, one of them Guruji, so it must not be used."
-  },
-  "/art/journal/when-the-disciple-is-far-away.webp": {
-    "width": 309,
-    "height": 309,
-    "alt": "A large red sun sets over a wide river. A person paddles a small boat. Print.",
-    "kind": "print",
-    "focus": { "x": 62, "y": 58 },
-    "note": "Study: place-prints.png, row 3, column 4, the card in the journal. The same picture as /art/prints/nareshwar.webp. Only 309 × 309 px: a larger original is needed."
-  },
-  "/art/journal/when-the-disciple-is-far-away-2.webp": {
-    "width": 107,
-    "height": 86,
-    "alt": "Seen from behind, a man in white with a shoulder bag walks along a winding path through open fields.",
-    "kind": "painting",
-    "focus": { "x": 38, "y": 40 },
-    "note": "Opens the essay in the study: library.js, picture “wander”. The same picture as /art/collections/guru-and-disciple-banner.webp. Only 107 × 86 px: a larger original is needed."
-  },
-  "/art/journal/divine-encounters-with-anandamayi-ma.webp": {
-    "width": 1440,
-    "height": 1205,
-    "alt": "Anandamayi Ma with long dark hair, dressed in white. Black and white photograph.",
-    "kind": "photograph",
-    "focus": { "x": 49, "y": 34 },
-    "face": [0.4875, 0.3369, 0.2743, 0.3278],
-    "note": "Study: cover-ma.jpg, rows 0–1205 of 1800. Name and dates begin below. The card in the journal."
-  },
-  "/art/journal/divine-encounters-with-anandamayi-ma-2.webp": {
-    "width": 115,
-    "height": 162,
-    "alt": "Anandamayi Ma, head and shoulders, with long dark hair: a black and white photograph on a dark ground with golden specks.",
-    "kind": "slide",
-    "focus": { "x": 50, "y": 40 },
-    "note": "Opens the essay in the study: library.js, picture “ma”. A photograph cut out and set on a painted ground for a post. Only 115 × 162 px: a larger original is needed."
-  },
-  "/art/journal/what-love-needs-in-the-moment.webp": {
-    "width": 763,
-    "height": 507,
-    "alt": "Krishna plays the flute in a long wooden boat. Radha and four gopis sit around him.",
-    "kind": "painting",
-    "focus": { "x": 54, "y": 45 },
-    "note": "Study: vana2.webp, row 1, column 1, the card in the journal. The same picture as /art/scenes/forest-09.webp. Only 763 × 507 px: a larger original is needed."
-  },
-  "/art/journal/what-love-needs-in-the-moment-2.webp": {
-    "width": 173,
-    "height": 104,
-    "alt": "Krishna sits among flowers with two gopis and reaches out to the one beside him.",
-    "kind": "painting",
-    "focus": { "x": 40, "y": 40 },
-    "note": "Opens the essay in the study: library.js, picture “friends”. Only 173 × 104 px: a larger original is needed."
-  },
-  "/art/prints/vraj.webp": {
-    "width": 309,
-    "height": 308,
-    "alt": "A peacock sits in a tree above a winding river, the sun low behind it. Print.",
-    "kind": "print",
-    "focus": { "x": 48, "y": 42 },
-    "note": "Study: place-prints.png, row 1, column 1. Made for the study, not an old print. Building and landscape need a check against real pictures before publication. Only 309 × 308 px: a larger original is needed."
-  },
-  "/art/prints/morgaon.webp": {
-    "width": 308,
-    "height": 308,
-    "alt": "A white temple with orange flags behind a field of ripe wheat. Print.",
-    "kind": "print",
-    "focus": { "x": 58, "y": 50 },
-    "note": "Study: place-prints.png, row 1, column 2. Made for the study, not an old print. Building and landscape need a check against real pictures before publication. Only 308 × 308 px: a larger original is needed."
-  },
-  "/art/prints/dakshineswar-in.webp": {
-    "width": 309,
-    "height": 308,
-    "alt": "The temple of Dakshineswar with its nine towers on the bank of the Ganges, a boat in front. Print.",
-    "kind": "print",
-    "focus": { "x": 62, "y": 42 },
-    "note": "Study: place-prints.png, row 1, column 3. Made for the study, not an old print. Building and landscape need a check against real pictures before publication. Only 309 × 308 px: a larger original is needed."
-  },
-  "/art/prints/shirdi.webp": {
-    "width": 309,
-    "height": 308,
-    "alt": "Seen from behind, a person in orange walks up steps to a white gate under a large tree. Print.",
-    "kind": "print",
-    "focus": { "x": 48, "y": 65 },
-    "note": "Study: place-prints.png, row 1, column 4. Made for the study, not an old print. Building and landscape need a check against real pictures before publication. Only 309 × 308 px: a larger original is needed."
-  },
-  "/art/prints/puri.webp": {
-    "width": 309,
-    "height": 308,
-    "alt": "The tall tower of the temple in Puri with a long red flag, palms around it. Print.",
-    "kind": "print",
-    "focus": { "x": 42, "y": 45 },
-    "note": "Study: place-prints.png, row 2, column 1. Made for the study, not an old print. Building and landscape need a check against real pictures before publication. Only 309 × 308 px: a larger original is needed."
-  },
-  "/art/prints/belur-math.webp": {
-    "width": 308,
-    "height": 308,
-    "alt": "A domed building among trees on the bank of a river. Print.",
-    "kind": "print",
-    "focus": { "x": 52, "y": 48 },
-    "note": "Study: place-prints.png, row 2, column 2. Made for the study, not an old print. Building and landscape need a check against real pictures before publication. Only 308 × 308 px: a larger original is needed."
-  },
-  "/art/prints/amarnath.webp": {
-    "width": 309,
-    "height": 308,
-    "alt": "View out of a cave onto snow-covered peaks. Print.",
-    "kind": "print",
-    "focus": { "x": 50, "y": 50 },
-    "note": "Study: place-prints.png, row 2, column 3. Made for the study, not an old print. Building and landscape need a check against real pictures before publication. Only 309 × 308 px: a larger original is needed."
-  },
-  "/art/prints/arunachala.webp": {
-    "width": 309,
-    "height": 308,
-    "alt": "The red mountain Arunachala. At its foot stands the gate tower of the temple. Print.",
-    "kind": "print",
-    "focus": { "x": 55, "y": 45 },
-    "note": "Study: place-prints.png, row 2, column 4. Made for the study, not an old print. Building and landscape need a check against real pictures before publication. Only 309 × 308 px: a larger original is needed."
-  },
-  "/art/prints/thiruvananthapuram.webp": {
-    "width": 309,
-    "height": 309,
-    "alt": "The gate tower of a temple between palms, mirrored in the temple pond. Print.",
-    "kind": "print",
-    "focus": { "x": 50, "y": 40 },
-    "note": "Study: place-prints.png, row 3, column 1. Made for the study, not an old print. Building and landscape need a check against real pictures before publication. Only 309 × 309 px: a larger original is needed."
-  },
-  "/art/prints/gondavale.webp": {
-    "width": 308,
-    "height": 309,
-    "alt": "Farmhouses and a large tree among wheat fields, a flat-topped mountain behind them. Print.",
-    "kind": "print",
-    "focus": { "x": 45, "y": 50 },
-    "note": "Study: place-prints.png, row 3, column 2. Made for the study, not an old print. Building and landscape need a check against real pictures before publication. Only 308 × 309 px: a larger original is needed."
-  },
-  "/art/prints/kedgaon-bet-in.webp": {
-    "width": 309,
-    "height": 309,
-    "alt": "A small island with a large tree and a stone pavilion. Print.",
-    "kind": "print",
-    "focus": { "x": 50, "y": 45 },
-    "note": "Study: place-prints.png, row 3, column 3. Made for the study, not an old print. Building and landscape need a check against real pictures before publication. Only 309 × 309 px: a larger original is needed."
-  },
-  "/art/prints/nareshwar.webp": {
-    "width": 309,
-    "height": 309,
-    "alt": "A large red sun sets over a wide river. A person paddles a small boat. Print.",
-    "kind": "print",
-    "focus": { "x": 62, "y": 45 },
-    "note": "Study: place-prints.png, row 3, column 4. Made for the study, not an old print. Building and landscape need a check against real pictures before publication. Only 309 × 309 px: a larger original is needed."
-  },
-  "/art/prints/amritsar.webp": {
-    "width": 309,
-    "height": 310,
-    "alt": "The Golden Temple in Amritsar, mirrored in the water around it. Print.",
-    "kind": "print",
-    "focus": { "x": 66, "y": 45 },
-    "note": "Study: place-prints.png, row 4, column 1. Made for the study, not an old print. Building and landscape need a check against real pictures before publication. Only 309 × 310 px: a larger original is needed."
-  },
-  "/art/prints/haridwar.webp": {
-    "width": 308,
-    "height": 310,
-    "alt": "Evening on the steps by the river in Haridwar. People stand at the water, and many small lamps float on it. Print.",
-    "kind": "print",
-    "focus": { "x": 45, "y": 55 },
-    "note": "Study: place-prints.png, row 4, column 2. Made for the study, not an old print. Building and landscape need a check against real pictures before publication. Only 308 × 310 px: a larger original is needed."
-  },
-  "/art/prints/varanasi.webp": {
-    "width": 309,
-    "height": 310,
-    "alt": "Temple towers and broad steps on the bank of the Ganges in Varanasi, a boat in front. Print.",
-    "kind": "print",
-    "focus": { "x": 45, "y": 45 },
-    "note": "Study: place-prints.png, row 4, column 3. Made for the study, not an old print. Building and landscape need a check against real pictures before publication. Only 309 × 310 px: a larger original is needed."
-  },
-  "/art/prints/night.webp": {
-    "width": 309,
-    "height": 310,
-    "alt": "A red sun above dark waves, with leaves and stars in the night sky. Print.",
-    "kind": "print",
-    "focus": { "x": 49, "y": 42 },
-    "note": "Study: place-prints.png, row 4, column 4. Made for the study. Only 309 × 310 px: a larger original is needed."
-  },
-  "/art/prints/tradition-ramakrishna-order.webp": {
-    "width": 308,
-    "height": 308,
-    "alt": "A domed building among trees on the bank of a river. Print.",
-    "kind": "print",
-    "focus": { "x": 52, "y": 48 },
-    "note": "Study: place-prints.png, row 2, column 2. The same picture as /art/prints/belur-math.webp. Made for the study, not an old print. Building and landscape need a check against real pictures before publication. Only 308 × 308 px: a larger original is needed."
-  },
-  "/art/prints/tradition-sai-tradition-2.webp": {
-    "width": 309,
-    "height": 308,
-    "alt": "Seen from behind, a person in orange walks up steps to a white gate under a large tree. Print.",
-    "kind": "print",
-    "focus": { "x": 48, "y": 65 },
-    "note": "Study: place-prints.png, row 1, column 4. The same picture as /art/prints/shirdi.webp. Made for the study, not an old print. Building and landscape need a check against real pictures before publication. Only 309 × 308 px: a larger original is needed."
-  },
-  "/art/prints/tradition-ganapatyas.webp": {
-    "width": 308,
-    "height": 308,
-    "alt": "A white temple with orange flags behind a field of ripe wheat. Print.",
-    "kind": "print",
-    "focus": { "x": 58, "y": 50 },
-    "note": "Study: place-prints.png, row 1, column 2. The same picture as /art/prints/morgaon.webp. Made for the study, not an old print. Building and landscape need a check against real pictures before publication. Only 308 × 308 px: a larger original is needed."
-  },
-  "/art/prints/tradition-gaudiya-vaishnava.webp": {
-    "width": 309,
-    "height": 308,
-    "alt": "A peacock sits in a tree above a winding river, the sun low behind it. Print.",
-    "kind": "print",
-    "focus": { "x": 48, "y": 42 },
-    "note": "Study: place-prints.png, row 1, column 1. The same picture as /art/prints/vraj.webp. Made for the study, not an old print. Building and landscape need a check against real pictures before publication. Only 309 × 308 px: a larger original is needed."
-  },
-  "/art/prints/tradition-kriya-yoga.webp": {
-    "width": 309,
-    "height": 310,
-    "alt": "Temple towers and broad steps on the bank of the Ganges in Varanasi, a boat in front. Print.",
-    "kind": "print",
-    "focus": { "x": 45, "y": 45 },
-    "note": "Study: place-prints.png, row 4, column 3. The same picture as /art/prints/varanasi.webp. Made for the study, not an old print. Building and landscape need a check against real pictures before publication. Only 309 × 310 px: a larger original is needed."
-  },
-  "/art/prints/tradition-datta-sampradaya.webp": {
-    "width": 309,
-    "height": 309,
-    "alt": "A large red sun sets over a wide river. A person paddles a small boat. Print.",
-    "kind": "print",
-    "focus": { "x": 62, "y": 45 },
-    "note": "Study: place-prints.png, row 3, column 4. The same picture as /art/prints/nareshwar.webp. Made for the study, not an old print. Building and landscape need a check against real pictures before publication. Only 309 × 309 px: a larger original is needed."
-  },
   "/art/portraits/sri-shirdi-sai-baba.webp": {
     "width": 330,
     "height": 474,
@@ -1198,30 +633,6 @@
     "focus": { "x": 62, "y": 55 },
     "note": "Opens Home. Study: blockprint.png (2172 × 724), whole width, no filter. Made for the study: no real place. 2000 × 667 px: a larger original is needed for anything wider."
   },
-  "/art/scenes/panorama-morgaon.webp": {
-    "width": 308,
-    "height": 308,
-    "alt": "A white temple with orange flags behind a field of ripe wheat. Print.",
-    "kind": "print",
-    "focus": { "x": 58, "y": 50 },
-    "note": "Panorama, first scene, and its round print. Study: place-prints.png, row 1, column 2. The same picture as /art/prints/morgaon.webp. Only 308 × 308 px: a larger original is needed."
-  },
-  "/art/scenes/panorama-vraj.webp": {
-    "width": 309,
-    "height": 308,
-    "alt": "A peacock sits in a tree above a winding river, the sun low behind it. Print.",
-    "kind": "print",
-    "focus": { "x": 48, "y": 42 },
-    "note": "Panorama, second scene (enlarged 1.11 times), and its round print. Study: place-prints.png, row 1, column 1. The same picture as /art/prints/vraj.webp. Only 309 × 308 px: a larger original is needed."
-  },
-  "/art/scenes/panorama-night-sea.webp": {
-    "width": 309,
-    "height": 310,
-    "alt": "A red sun above dark waves, with leaves and stars in the night sky. Print.",
-    "kind": "print",
-    "focus": { "x": 49, "y": 42 },
-    "note": "Panorama, third scene (enlarged 1.11 times), and its round print. Study: place-prints.png, row 4, column 4. The same picture as /art/prints/night.webp. Only 309 × 310 px: a larger original is needed."
-  },
   "/art/scenes/panorama-river-bank.webp": {
     "width": 883,
     "height": 438,
@@ -1254,14 +665,6 @@
     "focus": { "x": 50, "y": 45 },
     "note": "Paper Theatre, second arch. Study: originals/groves-1.jpg, columns 230–1210, rows 59–1234 (shown enlarged 1.47 times)."
   },
-  "/art/scenes/arch-constellation.webp": {
-    "width": 258,
-    "height": 310,
-    "alt": "A red sun above dark waves, with leaves and stars in the night sky. Print.",
-    "kind": "print",
-    "focus": { "x": 50, "y": 42 },
-    "note": "Paper Theatre, third arch: the middle of the night print. Study: place-prints.png, row 4, column 4, columns 966–1224. Only 258 × 310 px: a larger original is needed."
-  },
   "/art/scenes/arch-river.webp": {
     "width": 369,
     "height": 437,
@@ -1269,14 +672,6 @@
     "kind": "scene",
     "focus": { "x": 50, "y": 50 },
     "note": "Paper Theatre, fourth arch. Study: repose.webp, columns 1180–1549, rows 448–885. Only 369 × 437 px: a larger original is needed."
-  },
-  "/art/scenes/night-sea.webp": {
-    "width": 309,
-    "height": 310,
-    "alt": "A red sun above dark waves, with leaves and stars in the night sky. Print.",
-    "kind": "print",
-    "focus": { "x": 49, "y": 42 },
-    "note": "Ground of the Constellation, stretched to about 1014 × 709 px under a fine grain. The moving sun is the flat red of this print, rgb(206 72 45) at 91 %, in a circle. Study: place-prints.png, row 4, column 4. The same picture as /art/prints/night.webp. Only 309 × 310 px: a larger original is needed."
   },
   "/art/scenes/stars.webp": {
     "width": 1536,
@@ -1511,5 +906,573 @@
     "kind": "scene",
     "focus": { "x": 50, "y": 55 },
     "note": "The study's quiet page (#quiet): cave.webp. Made for the study. Only 920 × 613 px: a larger original is needed."
+  },
+  "/art/prints/vraj-2.webp": {
+    "width": 1254,
+    "height": 1254,
+    "alt": "A peacock sits in a tree above a winding river, the sun low behind it. Print.",
+    "kind": "print",
+    "focus": { "x": 48, "y": 42 },
+    "note": "Painted for this site with an image model on 26 December 2026, after the print of the design study. Not an old print. Building and landscape need a check against real pictures before publication."
+  },
+  "/art/prints/morgaon-2.webp": {
+    "width": 1254,
+    "height": 1254,
+    "alt": "A white temple with orange flags behind a field of ripe wheat. Print.",
+    "kind": "print",
+    "focus": { "x": 58, "y": 50 },
+    "note": "Painted for this site with an image model on 26 December 2026, after the print of the design study. Not an old print. Building and landscape need a check against real pictures before publication."
+  },
+  "/art/prints/dakshineswar-in-2.webp": {
+    "width": 1254,
+    "height": 1254,
+    "alt": "The Kali temple of Dakshineswar with its nine red-tipped towers above the Ganges. A covered boat passes in front. Print.",
+    "kind": "print",
+    "focus": { "x": 62, "y": 42 },
+    "note": "Painted for this site with an image model on 26 December 2026, after the print of the design study. Not an old print. Building and landscape need a check against real pictures before publication."
+  },
+  "/art/prints/shirdi-2.webp": {
+    "width": 1254,
+    "height": 1254,
+    "alt": "Seen from behind, a person in orange walks up steps to a white gate under a large tree. Print.",
+    "kind": "print",
+    "focus": { "x": 48, "y": 65 },
+    "note": "Painted for this site with an image model on 26 December 2026, after the print of the design study. Not an old print. Building and landscape need a check against real pictures before publication."
+  },
+  "/art/prints/puri-2.webp": {
+    "width": 1254,
+    "height": 1254,
+    "alt": "The tall tower of the temple in Puri with a long red flag, palms around it. Print.",
+    "kind": "print",
+    "focus": { "x": 42, "y": 45 },
+    "note": "Painted for this site with an image model on 26 December 2026, after the print of the design study. Not an old print. Building and landscape need a check against real pictures before publication."
+  },
+  "/art/prints/belur-math-2.webp": {
+    "width": 1254,
+    "height": 1254,
+    "alt": "The pale temple of Belur Math with its dome and gatehouse behind trees, on the bank of the Ganges. Print.",
+    "kind": "print",
+    "focus": { "x": 52, "y": 48 },
+    "note": "Painted for this site with an image model on 26 December 2026, after the print of the design study. Not an old print. Building and landscape need a check against real pictures before publication."
+  },
+  "/art/prints/amarnath-2.webp": {
+    "width": 1254,
+    "height": 1254,
+    "alt": "View out of a cave onto snow-covered peaks. Print.",
+    "kind": "print",
+    "focus": { "x": 50, "y": 50 },
+    "note": "Painted for this site with an image model on 26 December 2026, after the print of the design study. Not an old print. Building and landscape need a check against real pictures before publication."
+  },
+  "/art/prints/arunachala-2.webp": {
+    "width": 1254,
+    "height": 1254,
+    "alt": "The red mountain Arunachala. At its foot stands the gate tower of the temple. Print.",
+    "kind": "print",
+    "focus": { "x": 55, "y": 45 },
+    "note": "Painted for this site with an image model on 26 December 2026, after the print of the design study. Not an old print. Building and landscape need a check against real pictures before publication."
+  },
+  "/art/prints/thiruvananthapuram-2.webp": {
+    "width": 1254,
+    "height": 1254,
+    "alt": "The gate tower of a temple between palms, mirrored in the temple pond. Print.",
+    "kind": "print",
+    "focus": { "x": 50, "y": 40 },
+    "note": "Painted for this site with an image model on 26 December 2026, after the print of the design study. Not an old print. Building and landscape need a check against real pictures before publication."
+  },
+  "/art/prints/gondavale-2.webp": {
+    "width": 1254,
+    "height": 1254,
+    "alt": "Farmhouses and a large tree among wheat fields, a flat-topped mountain behind them. Print.",
+    "kind": "print",
+    "focus": { "x": 45, "y": 50 },
+    "note": "Painted for this site with an image model on 26 December 2026, after the print of the design study. Not an old print. Building and landscape need a check against real pictures before publication."
+  },
+  "/art/prints/kedgaon-bet-in-2.webp": {
+    "width": 1254,
+    "height": 1254,
+    "alt": "A small island with a large tree and a stone pavilion. Print.",
+    "kind": "print",
+    "focus": { "x": 50, "y": 45 },
+    "note": "Painted for this site with an image model on 26 December 2026, after the print of the design study. Not an old print. Building and landscape need a check against real pictures before publication."
+  },
+  "/art/prints/nareshwar-2.webp": {
+    "width": 1254,
+    "height": 1254,
+    "alt": "A large red sun sets over a wide river. A person paddles a small boat. Print.",
+    "kind": "print",
+    "focus": { "x": 62, "y": 45 },
+    "note": "Painted for this site with an image model on 26 December 2026, after the print of the design study. Not an old print. Building and landscape need a check against real pictures before publication."
+  },
+  "/art/prints/amritsar-2.webp": {
+    "width": 1254,
+    "height": 1254,
+    "alt": "The Golden Temple in Amritsar, mirrored in the water around it. Print.",
+    "kind": "print",
+    "focus": { "x": 66, "y": 45 },
+    "note": "Painted for this site with an image model on 26 December 2026, after the print of the design study. Not an old print. Building and landscape need a check against real pictures before publication."
+  },
+  "/art/prints/haridwar-2.webp": {
+    "width": 1254,
+    "height": 1254,
+    "alt": "Evening on the steps by the river in Haridwar. People stand at the water, and many small lamps float on it. Print.",
+    "kind": "print",
+    "focus": { "x": 45, "y": 55 },
+    "note": "Painted for this site with an image model on 26 December 2026, after the print of the design study. Not an old print. Building and landscape need a check against real pictures before publication."
+  },
+  "/art/prints/varanasi-2.webp": {
+    "width": 1254,
+    "height": 1254,
+    "alt": "Temple towers and broad steps on the bank of the Ganges in Varanasi, a boat in front. Print.",
+    "kind": "print",
+    "focus": { "x": 45, "y": 45 },
+    "note": "Painted for this site with an image model on 26 December 2026, after the print of the design study. Not an old print. Building and landscape need a check against real pictures before publication."
+  },
+  "/art/prints/vrindavan.webp": {
+    "width": 1254,
+    "height": 1254,
+    "alt": "A tall red sandstone temple above broad steps on the Yamuna. Two white cows graze under a kadamba tree in blossom. Print.",
+    "kind": "print",
+    "focus": { "x": 68, "y": 40 },
+    "note": "Painted for this site with an image model on 26 December 2026, in the manner of the study's prints. Not an old print. Building and landscape need a check against real pictures before publication."
+  },
+  "/art/prints/pune.webp": {
+    "width": 1254,
+    "height": 1254,
+    "alt": "The temple on Parvati Hill in Pune. A long flight of steps leads up to it between trees. Print.",
+    "kind": "print",
+    "focus": { "x": 74, "y": 30 },
+    "note": "Painted for this site with an image model on 26 December 2026, in the manner of the study's prints. Not an old print. Building and landscape need a check against real pictures before publication."
+  },
+  "/art/prints/navadwip.webp": {
+    "width": 1254,
+    "height": 1254,
+    "alt": "A small red temple with a curved roof under palm trees in Navadwip. Beside it people in white sing with drums on the riverbank, and a covered boat passes. Print.",
+    "kind": "print",
+    "focus": { "x": 42, "y": 48 },
+    "note": "Painted for this site with an image model on 26 December 2026, in the manner of the study's prints. Not an old print. Building and landscape need a check against real pictures before publication."
+  },
+  "/art/prints/calcutta.webp": {
+    "width": 1254,
+    "height": 1254,
+    "alt": "The white temple of Kalighat with its curved double roof, between old houses with green shutters. Steps lead down to the water, where two boats lie. Print.",
+    "kind": "print",
+    "focus": { "x": 50, "y": 45 },
+    "note": "Painted for this site with an image model on 26 December 2026, in the manner of the study's prints. Not an old print. Building and landscape need a check against real pictures before publication."
+  },
+  "/art/prints/kolhapur.webp": {
+    "width": 1254,
+    "height": 1254,
+    "alt": "The Mahalakshmi temple in Kolhapur with its five pale towers under a red evening sky. Lamps burn on two tall stone lamp towers in front. Print.",
+    "kind": "print",
+    "focus": { "x": 50, "y": 58 },
+    "note": "Painted for this site with an image model on 26 December 2026, in the manner of the study's prints. Not an old print. Building and landscape need a check against real pictures before publication."
+  },
+  "/art/prints/pandharpur.webp": {
+    "width": 1254,
+    "height": 1254,
+    "alt": "Pandharpur at sunrise: the temple tower with its orange flag above the steps on the river. A line of pilgrims in white wades through the water. Print.",
+    "kind": "print",
+    "focus": { "x": 62, "y": 40 },
+    "note": "Painted for this site with an image model on 26 December 2026, in the manner of the study's prints. Not an old print. Building and landscape need a check against real pictures before publication."
+  },
+  "/art/prints/mayapur.webp": {
+    "width": 1254,
+    "height": 1254,
+    "alt": "A slender white temple tower beside an old tree and a thatched hut. In front, a pond full of pink lotuses. Print.",
+    "kind": "print",
+    "focus": { "x": 35, "y": 45 },
+    "note": "Painted for this site with an image model on 26 December 2026, in the manner of the study's prints. Not an old print. Building and landscape need a check against real pictures before publication."
+  },
+  "/art/prints/burdwan.webp": {
+    "width": 1254,
+    "height": 1254,
+    "alt": "Long rows of small white Shiva temples on both sides of a pool that runs towards the setting sun. Print.",
+    "kind": "print",
+    "focus": { "x": 50, "y": 58 },
+    "note": "Painted for this site with an image model on 26 December 2026, in the manner of the study's prints. Not an old print. Building and landscape need a check against real pictures before publication."
+  },
+  "/art/prints/badrinath.webp": {
+    "width": 1254,
+    "height": 1254,
+    "alt": "The colourful front of the temple in Badrinath below a snow-covered peak. Steps lead up from the rushing river. Print.",
+    "kind": "print",
+    "focus": { "x": 50, "y": 50 },
+    "note": "Painted for this site with an image model on 26 December 2026, in the manner of the study's prints. Not an old print. Building and landscape need a check against real pictures before publication."
+  },
+  "/art/prints/rishikesh.webp": {
+    "width": 1254,
+    "height": 1254,
+    "alt": "A narrow hanging bridge over the green Ganges in Rishikesh, a tall temple with many floors in the forest behind it. Print.",
+    "kind": "print",
+    "focus": { "x": 60, "y": 48 },
+    "note": "Painted for this site with an image model on 26 December 2026, in the manner of the study's prints. Not an old print. Building and landscape need a check against real pictures before publication."
+  },
+  "/art/prints/tradition-varkari.webp": {
+    "width": 1254,
+    "height": 1254,
+    "alt": "An endless line of pilgrims in white with orange flags walks through green hills under rain clouds, towards a distant temple. Print.",
+    "kind": "print",
+    "focus": { "x": 45, "y": 50 },
+    "note": "Painted for this site with an image model on 26 December 2026, in the manner of the study's prints. Not an old print. Building and landscape need a check against real pictures before publication."
+  },
+  "/art/prints/tradition-advaita-vedanta.webp": {
+    "width": 1254,
+    "height": 1254,
+    "alt": "One red sun above a river, and nine clay pots of water on the sand. In each of them stands the same small sun. Print.",
+    "kind": "print",
+    "focus": { "x": 50, "y": 50 },
+    "note": "Painted for this site with an image model on 26 December 2026, in the manner of the study's prints. Not an old print. Building and landscape need a check against real pictures before publication."
+  },
+  "/art/prints/tradition-nath-sampradaya.webp": {
+    "width": 1254,
+    "height": 1254,
+    "alt": "A cave in the mountains at night. In front of it a fire, a trident, a water gourd and iron tongs. Print.",
+    "kind": "print",
+    "focus": { "x": 55, "y": 60 },
+    "note": "Painted for this site with an image model on 26 December 2026, in the manner of the study's prints. Not an old print. Building and landscape need a check against real pictures before publication."
+  },
+  "/art/prints/tradition-vaishnava.webp": {
+    "width": 1254,
+    "height": 1254,
+    "alt": "A tulasi plant on its white altar in a courtyard, lamps burning in front of it and a lotus drawn on the ground. Print.",
+    "kind": "print",
+    "focus": { "x": 50, "y": 62 },
+    "note": "Painted for this site with an image model on 26 December 2026, in the manner of the study's prints. Not an old print. Building and landscape need a check against real pictures before publication."
+  },
+  "/art/prints/tradition-ramanandi-sampradaya.webp": {
+    "width": 1254,
+    "height": 1254,
+    "alt": "Wooden sandals with a garland of marigolds on the steps of a river. The temples of Ayodhya stand on the other bank. Print.",
+    "kind": "print",
+    "focus": { "x": 45, "y": 60 },
+    "note": "Painted for this site with an image model on 26 December 2026, in the manner of the study's prints. Not an old print. Building and landscape need a check against real pictures before publication."
+  },
+  "/art/prints/tradition-sri-vaishnava.webp": {
+    "width": 1254,
+    "height": 1254,
+    "alt": "The tall gateway tower of Srirangam, three smaller ones behind it. A round basket boat floats on the water in front. Print.",
+    "kind": "print",
+    "focus": { "x": 35, "y": 40 },
+    "note": "Painted for this site with an image model on 26 December 2026, in the manner of the study's prints. Not an old print. Building and landscape need a check against real pictures before publication."
+  },
+  "/art/prints/tradition-swaminarayan.webp": {
+    "width": 1254,
+    "height": 1254,
+    "alt": "A pale stone temple with three spires, beside a carved wooden house. White doves in the courtyard. Print.",
+    "kind": "print",
+    "focus": { "x": 62, "y": 45 },
+    "note": "Painted for this site with an image model on 26 December 2026, in the manner of the study's prints. Not an old print. Building and landscape need a check against real pictures before publication."
+  },
+  "/art/collections/divine-partnerships-2.webp": {
+    "width": 1254,
+    "height": 1254,
+    "alt": "Two garlands, one of white jasmine and one of marigolds, tied together with a red thread in front of a golden disc.",
+    "kind": "scene",
+    "focus": { "x": 50, "y": 8 },
+    "note": "Painted for this site with an image model on 26 December 2026. No saint is portrayed."
+  },
+  "/art/collections/the-ramakrishna-order.webp": {
+    "width": 1254,
+    "height": 1254,
+    "alt": "The temple of Dakshineswar in front of a golden sun. Eleven monks in ochre sit on its steps, seen from afar.",
+    "kind": "scene",
+    "focus": { "x": 50, "y": 8 },
+    "note": "Painted for this site with an image model on 26 December 2026. No saint is portrayed."
+  },
+  "/art/collections/avadhoots.webp": {
+    "width": 1254,
+    "height": 1254,
+    "alt": "An empty stone seat under an old tree in the mist, with a staff, a gourd and a string of rudraksha beads.",
+    "kind": "scene",
+    "focus": { "x": 50, "y": 8 },
+    "note": "Painted for this site with an image model on 26 December 2026. No saint is portrayed."
+  },
+  "/art/collections/great-encounters-with-anandamayi-ma.webp": {
+    "width": 1254,
+    "height": 1254,
+    "alt": "A low seat covered with white cloth under a tree at night, a garland on it. Four mats lie around it.",
+    "kind": "scene",
+    "focus": { "x": 50, "y": 8 },
+    "note": "Painted for this site with an image model on 26 December 2026. No saint is portrayed."
+  },
+  "/art/collections/saints-of-vraj.webp": {
+    "width": 1254,
+    "height": 1254,
+    "alt": "Two peacocks on the branch of a kadamba tree in blossom, a tanpura between them.",
+    "kind": "scene",
+    "focus": { "x": 50, "y": 8 },
+    "note": "Painted for this site with an image model on 26 December 2026. No saint is portrayed."
+  },
+  "/art/collections/the-innumerable-lilas-of-radharamana-charan-das.webp": {
+    "width": 1254,
+    "height": 1254,
+    "alt": "A clay drum and a pair of small cymbals under a garland of red, white and yellow flowers.",
+    "kind": "scene",
+    "focus": { "x": 50, "y": 8 },
+    "note": "Painted for this site with an image model on 26 December 2026. No saint is portrayed."
+  },
+  "/art/collections/the-ganapatyas.webp": {
+    "width": 1254,
+    "height": 1254,
+    "alt": "A small stone figure of Ganesha with a red hibiscus flower and sweets on a leaf.",
+    "kind": "scene",
+    "focus": { "x": 50, "y": 8 },
+    "note": "Painted for this site with an image model on 26 December 2026. No saint is portrayed."
+  },
+  "/art/collections/dattatreya-incarnate.webp": {
+    "width": 1254,
+    "height": 1254,
+    "alt": "A trident, a conch, rudraksha beads and a lotus under a flowering tree by the river. A cow and four dogs rest around them.",
+    "kind": "scene",
+    "focus": { "x": 50, "y": 8 },
+    "note": "Painted for this site with an image model on 26 December 2026. No saint is portrayed."
+  },
+  "/art/collections/the-sakhis-of-radharani.webp": {
+    "width": 1254,
+    "height": 1254,
+    "alt": "An empty swing hung with white flowers beside a moonlit river. In front of it, eight brass plates with gifts.",
+    "kind": "scene",
+    "focus": { "x": 50, "y": 8 },
+    "note": "Painted for this site with an image model on 26 December 2026. No saint is portrayed."
+  },
+  "/art/collections/the-sai-tradition-2.webp": {
+    "width": 1254,
+    "height": 1254,
+    "alt": "A folded white headcloth, a dented tin mug, a short wooden stick and a burning clay lamp on a stone.",
+    "kind": "scene",
+    "focus": { "x": 50, "y": 8 },
+    "note": "Painted for this site with an image model on 26 December 2026. No saint is portrayed."
+  },
+  "/art/collections/navaratri.webp": {
+    "width": 1254,
+    "height": 1254,
+    "alt": "A golden trident rises from a lotus in front of red mountains. Nine clay lamps burn around it.",
+    "kind": "scene",
+    "focus": { "x": 50, "y": 8 },
+    "note": "Painted for this site with an image model on 26 December 2026. No saint is portrayed."
+  },
+  "/art/collections/the-six-goswamis-of-vrindavan.webp": {
+    "width": 1254,
+    "height": 1254,
+    "alt": "Six low writing desks with palm-leaf manuscripts and mats in a half circle under a tree. Cows graze behind them, near a red temple.",
+    "kind": "scene",
+    "focus": { "x": 50, "y": 8 },
+    "note": "Painted for this site with an image model on 26 December 2026. No saint is portrayed."
+  },
+  "/art/collections/lovers-of-the-divine-name-2.webp": {
+    "width": 1254,
+    "height": 1254,
+    "alt": "A one-stringed gourd instrument, a pair of small cymbals, wooden prayer beads and a sprig of tulasi.",
+    "kind": "scene",
+    "focus": { "x": 50, "y": 8 },
+    "note": "Painted for this site with an image model on 26 December 2026. No saint is portrayed."
+  },
+  "/art/collections/the-kriya-yoga-tradition.webp": {
+    "width": 1254,
+    "height": 1254,
+    "alt": "An empty seat with a folded blanket under a great banyan tree at night. A fine line of light points rises above it.",
+    "kind": "scene",
+    "focus": { "x": 50, "y": 8 },
+    "note": "Painted for this site with an image model on 26 December 2026. No saint is portrayed."
+  },
+  "/art/collections/servant-of-the-servant.webp": {
+    "width": 1254,
+    "height": 1254,
+    "alt": "Two pairs of hands under a peepal tree: young ones offer a bowl of rice, old ones receive it.",
+    "kind": "scene",
+    "focus": { "x": 50, "y": 8 },
+    "note": "Painted for this site with an image model on 26 December 2026. No saint is portrayed."
+  },
+  "/art/posters/the-blindfolded-goldsmith.webp": {
+    "width": 1254,
+    "height": 1254,
+    "alt": "A golden waistband set with rubies and emeralds on a goldsmith's block, beside a small hammer and a dark folded cloth.",
+    "kind": "scene",
+    "focus": { "x": 50, "y": 8 },
+    "note": "Painted for this site with an image model on 26 December 2026. No saint is portrayed."
+  },
+  "/art/posters/karmabais-khichari.webp": {
+    "width": 1254,
+    "height": 1254,
+    "alt": "A clay bowl of steaming khichari, beside it a small brass plate with a portion of it and a peacock feather.",
+    "kind": "scene",
+    "focus": { "x": 50, "y": 8 },
+    "note": "Painted for this site with an image model on 26 December 2026. No saint is portrayed."
+  },
+  "/art/posters/learn-to-type-and-make-tea.webp": {
+    "width": 1254,
+    "height": 1254,
+    "alt": "An old black typewriter with an empty page, a glass of tea and a dented tin kettle.",
+    "kind": "scene",
+    "focus": { "x": 50, "y": 8 },
+    "note": "Painted for this site with an image model on 26 December 2026. No saint is portrayed."
+  },
+  "/art/posters/two-rupees-from-akkalkot.webp": {
+    "width": 1254,
+    "height": 1254,
+    "alt": "Two old silver coins on a red cloth under a burning brass lamp. Three more coins lie apart from them.",
+    "kind": "scene",
+    "focus": { "x": 50, "y": 8 },
+    "note": "Painted for this site with an image model on 26 December 2026. No saint is portrayed."
+  },
+  "/art/posters/the-washermans-daughter.webp": {
+    "width": 1254,
+    "height": 1254,
+    "alt": "A white shirt spread on a rock by the river. Golden light runs out of a stain on it and drips into the water.",
+    "kind": "scene",
+    "focus": { "x": 50, "y": 8 },
+    "note": "Painted for this site with an image model on 26 December 2026. No saint is portrayed."
+  },
+  "/art/posters/the-serpents-after-the-fire.webp": {
+    "width": 1254,
+    "height": 1254,
+    "alt": "A cobra sits upright on a stone between burnt trees and fresh green shoots. In front of it, a bowl of milk and a fan of palm leaf.",
+    "kind": "scene",
+    "focus": { "x": 50, "y": 8 },
+    "note": "Painted for this site with an image model on 26 December 2026. No saint is portrayed."
+  },
+  "/art/posters/the-garland-of-my-neck.webp": {
+    "width": 1254,
+    "height": 1254,
+    "alt": "Seen from behind, a man in a white turban carries a small boy on his back along a country road towards the setting sun.",
+    "kind": "scene",
+    "focus": { "x": 50, "y": 8 },
+    "note": "Painted for this site with an image model on 26 December 2026. No saint is portrayed."
+  },
+  "/art/posters/where-is-the-harm.webp": {
+    "width": 1254,
+    "height": 1254,
+    "alt": "A golden crown with a peacock feather, a golden flute and two anklets on dark blue cloth.",
+    "kind": "scene",
+    "focus": { "x": 50, "y": 8 },
+    "note": "Painted for this site with an image model on 26 December 2026. No saint is portrayed."
+  },
+  "/art/posters/the-secret-he-shouted.webp": {
+    "width": 1254,
+    "height": 1254,
+    "alt": "A tall temple tower under a red evening sky, a small crowd of people at its foot.",
+    "kind": "scene",
+    "focus": { "x": 50, "y": 8 },
+    "note": "Painted for this site with an image model on 26 December 2026. No saint is portrayed."
+  },
+  "/art/posters/amjad-her-son.webp": {
+    "width": 1254,
+    "height": 1254,
+    "alt": "Old hands with thin golden bangles set a bowl of dal on a banana leaf with rice and vegetables.",
+    "kind": "scene",
+    "focus": { "x": 50, "y": 8 },
+    "note": "Painted for this site with an image model on 26 December 2026. No saint is portrayed."
+  },
+  "/art/posters/the-potters-test.webp": {
+    "width": 1254,
+    "height": 1254,
+    "alt": "Five clay pots in a row in front of a potter's wheel, the last one darker than the others. Before them lies a wooden paddle.",
+    "kind": "scene",
+    "focus": { "x": 50, "y": 8 },
+    "note": "Painted for this site with an image model on 26 December 2026. No saint is portrayed."
+  },
+  "/art/posters/the-jug-of-fragrant-oil.webp": {
+    "width": 1254,
+    "height": 1254,
+    "alt": "A broken clay jug on stone slabs. Golden oil runs out of it, around pieces of sandalwood and two white flowers.",
+    "kind": "scene",
+    "focus": { "x": 50, "y": 8 },
+    "note": "Painted for this site with an image model on 26 December 2026. No saint is portrayed."
+  },
+  "/art/posters/two-peacocks.webp": {
+    "width": 1254,
+    "height": 1254,
+    "alt": "Two peacocks fly in a dark sky among light clouds. Far away between them, a small golden spear.",
+    "kind": "scene",
+    "focus": { "x": 50, "y": 8 },
+    "note": "Painted for this site with an image model on 26 December 2026. No saint is portrayed."
+  },
+  "/art/posters/the-calf-at-the-kirtan.webp": {
+    "width": 1254,
+    "height": 1254,
+    "alt": "A light brown calf with a garland of marigolds lies behind a pair of brass cymbals and a burning lamp.",
+    "kind": "scene",
+    "focus": { "x": 50, "y": 8 },
+    "note": "Painted for this site with an image model on 26 December 2026. No saint is portrayed."
+  },
+  "/art/posters/the-birds-that-flew-again.webp": {
+    "width": 1254,
+    "height": 1254,
+    "alt": "Sparrows, a dove and two partridges fly up into the light out of an open cloth bag. A few feathers drift between them.",
+    "kind": "scene",
+    "focus": { "x": 50, "y": 8 },
+    "note": "Painted for this site with an image model on 26 December 2026. No saint is portrayed."
+  },
+  "/art/posters/the-songs-from-the-cell.webp": {
+    "width": 1254,
+    "height": 1254,
+    "alt": "A tanpura and a bundle of palm leaves in a dark stone cell. Light falls on them through a small barred window.",
+    "kind": "scene",
+    "focus": { "x": 50, "y": 8 },
+    "note": "Painted for this site with an image model on 26 December 2026. No saint is portrayed."
+  },
+  "/art/posters/twenty-five-questions.webp": {
+    "width": 1254,
+    "height": 1254,
+    "alt": "An open manuscript on a carved book stand, a reed pen lying on it. Beside it, an ink pot and a tulasi plant.",
+    "kind": "scene",
+    "focus": { "x": 50, "y": 8 },
+    "note": "Painted for this site with an image model on 26 December 2026. No saint is portrayed."
+  },
+  "/art/posters/four-and-a-half-hours.webp": {
+    "width": 1254,
+    "height": 1254,
+    "alt": "An open book on a stand between two empty mats on a veranda at night. Incense smoke rises in front of a garden.",
+    "kind": "scene",
+    "focus": { "x": 50, "y": 8 },
+    "note": "Painted for this site with an image model on 26 December 2026. No saint is portrayed."
+  },
+  "/art/posters/the-feast-of-the-dogs.webp": {
+    "width": 1254,
+    "height": 1254,
+    "alt": "Eight street dogs sit in a row along a wall, each in front of a leaf plate with rice.",
+    "kind": "scene",
+    "focus": { "x": 50, "y": 8 },
+    "note": "Painted for this site with an image model on 26 December 2026. No saint is portrayed."
+  },
+  "/art/posters/the-anklet-in-the-well.webp": {
+    "width": 1254,
+    "height": 1254,
+    "alt": "A golden anklet with little bells on the stone rim of a well. The moon lies on the water below.",
+    "kind": "scene",
+    "focus": { "x": 50, "y": 8 },
+    "note": "Painted for this site with an image model on 26 December 2026. No saint is portrayed."
+  },
+  "/art/journal/when-the-disciple-is-far-away-3.webp": {
+    "width": 1254,
+    "height": 1254,
+    "alt": "Wooden sandals with three white flowers on a stone at the edge of a path. Far off, somebody in white walks away through the fields towards the rising sun.",
+    "kind": "scene",
+    "focus": { "x": 50, "y": 50 },
+    "note": "Painted for this site with an image model on 26 December 2026. No saint is portrayed."
+  },
+  "/art/journal/what-love-needs-in-the-moment-3.webp": {
+    "width": 1254,
+    "height": 1254,
+    "alt": "A carved low table under a flowering tree by a river: a half-strung garland, sandalwood paste, a mirror, a yellow cloth and a peacock feather. Two anklets lie in the grass, and a boat hung with flowers waits at the bank.",
+    "kind": "scene",
+    "focus": { "x": 50, "y": 50 },
+    "note": "Painted for this site with an image model on 26 December 2026. No saint is portrayed."
+  },
+  "/art/prints/night-2.webp": {
+    "width": 1254,
+    "height": 1254,
+    "alt": "A red sun above dark waves, with leaves and stars in the night sky. Print.",
+    "kind": "print",
+    "focus": { "x": 49, "y": 42 },
+    "note": "Painted for this site with an image model on 26 December 2026, after the print of the design study. Not an old print. Building and landscape need a check against real pictures before publication."
+  },
+  "/art/scenes/arch-constellation-2.webp": {
+    "width": 980,
+    "height": 1175,
+    "alt": "A red sun above dark waves, with leaves and stars in the night sky. Print.",
+    "kind": "print",
+    "focus": { "x": 50, "y": 42 },
+    "note": "Paper Theatre, third arch: the middle of /art/prints/night-2.webp."
   }
 }

@@ -2,12 +2,12 @@
 status: draft
 title: "What love needs *in the moment*"
 opening: The sakhis are not merely companions in Vraja.
-picture: /art/journal/what-love-needs-in-the-moment.webp
+picture: /art/journal/what-love-needs-in-the-moment-3.webp
 posted: 2026-10-03
 saints: [rupa-goswami]
 places: [vraj]
 traditions: [gaudiya-vaishnava]
-echoes: [/stories/on-the-swing]
+echoes: [/collections/the-sakhis-of-radharani]
 source:
   title: Hindu Saints, 3 October 2026
   href: "https://www.instagram.com/p/DeCg00UDaLO/"

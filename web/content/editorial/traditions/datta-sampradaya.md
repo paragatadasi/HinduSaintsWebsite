@@ -2,7 +2,7 @@
 status: draft
 name: Dattatreya tradition
 over: Gujarat
-picture: /art/prints/tradition-datta-sampradaya.webp
+picture: /art/prints/nareshwar-2.webp
 ground: night
 summary: Sri Rang Avadhoot was a saint-poet belonging to the Dattatreya tradition and is credited with greatly expanding its influence in the state of Gujarat.
 saints: [sri-rang-avadhoot]
