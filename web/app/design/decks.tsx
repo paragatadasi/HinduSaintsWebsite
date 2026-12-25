@@ -3,6 +3,8 @@
 import { Action } from "@/components/actions/action";
 import { Finder } from "@/components/actions/finder";
 import { Chosen } from "@/components/frame/chosen";
+import type { PaperMapView } from "@/components/map/arrange";
+import { PaperMap } from "@/components/map/paper-map";
 import { Deck } from "@/components/movement/deck";
 import { DeckControls } from "@/components/movement/deck-controls";
 import { Encounter } from "@/components/movement/encounter";
@@ -11,6 +13,7 @@ import { Way } from "@/components/movement/way";
 import { Cover, type CoverSaint } from "@/components/pictures/cover";
 import { Medallion } from "@/components/pictures/medallion";
 import { Picture } from "@/components/pictures/picture";
+import { SmallCovers } from "@/components/shelves/small-covers";
 import type { Place } from "@/lib/library/records";
 import styles from "./design.module.css";
 
@@ -42,6 +45,18 @@ export function Choosing({ places }: { places: Array<Pick<Place, "slug" | "name"
       <Chosen deck={deck} one="place" title={name} over={region} picture={<Picture of={picture} sizes="20rem" />} actions={<><Action href={href} arrow="right" tone="accent">Visit {name}</Action><Action href="/map">On the map</Action></>}>
         {summary && <p className="type-body">{summary}</p>}
       </Chosen>
+    </div>
+  );
+}
+
+/** Some places on the paper map. Those that lie close together share one finger, and the arrow keys go through them. */
+export function OnTheMap({ view, saints }: { view: PaperMapView; saints: Array<CoverSaint & { slug: string }> }) {
+  const deck = useDeck(view.places.length);
+  const { slug, name } = view.places[deck.index];
+  return (
+    <div className="beside">
+      <PaperMap view={view} chosen={slug} onChoose={(place) => deck.turnTo(view.places.findIndex((other) => other.slug === place))} />
+      <Chosen deck={deck} one="place" title={name}><SmallCovers saints={saints} label={`Saints of ${name}`} /></Chosen>
     </div>
   );
 }

@@ -19,7 +19,7 @@ their last line. `lib/design/names.ts` and `titles.ts` decide where a name break
 
 ## Grounds
 
-A ground is a colour with everything that is written on it. Eight of them, in `styles/tokens.css`:
+A ground is a colour with everything that is written on it. They are in `styles/tokens.css`:
 
 | Ground | For |
 | --- | --- |
@@ -27,6 +27,7 @@ A ground is a colour with everything that is written on it. Eight of them, in `s
 | `parchment` | Openings of light portraits, light covers |
 | `sand` | The band of quotations. Never a cover |
 | `oxblood` `ochre` `teal` `forest` `night` | Covers, posters, prints, and one dark band on a page |
+| `terracotta` `madder` `celadon` | Only where a painting goes on into the page: Ashtavinayak, the Twelve Forests, the Lotus Pond |
 
 Each defines `--surface`, `--raised`, `--text`, `--quiet`, `--accent`, `--line` and `--marked`. The check measures that all
 words on all grounds have a contrast of 4.5 or more. The red sun has the same colour everywhere.
@@ -38,6 +39,9 @@ portrait without colour is printed in one ink of its ground, a portrait in colou
 
 `--space-1` to `--space-10`. Between the parts of a page only `<Band>` decides. Text keeps `--gutter` to the edge of the
 screen, rows of things may go to `--gutter-wide`. Text is never wider than `--width-reading`.
+
+Things that stand side by side stand on a wall (`styles/layout.css`): `wall` for covers, `wall-posters` for posters and
+prints, `wall-prints` for small prints, `row` for quiet lines. The width decides how many there are in a line.
 
 ## Pictures
 
@@ -63,30 +67,44 @@ With reduced motion nothing travels, and everything still works.
 | to open a page with words alone | `PageOpening` |
 | words in a landscape from edge to edge | `Scene` |
 | one part of a page | `Band` |
+| the thin line above a page that can be looked at in more than one way | `Bar`, with `Choices` and one tool |
 | the name of a part, with a tool at the other end | `SectionHead` |
 | parts of a record at their own addresses | `Ribbon` |
 | a wall of saints below a title | `SaintShelf` |
+| the people of a place or a tradition | `People`. One or two are introduced, more stand as a wall |
+| what is told about a place or a tradition | `Stories`. One or two begin with their first words, more stand as a wall |
+| the end of a place or a tradition: its pilgrimage, its collections | `Further` |
 | stories, films, essays, collections below a title | `ReadingShelf` |
 | places and traditions below a title | `PrintShelf` |
+| places and traditions without a picture | `Names`, with the faces of their saints |
 | further reading that stays quiet | `LineShelf`, with `getLines(records)` |
-| one saint | `Cover`, small and in a sentence: `Medallion` |
+| the end of a story or an essay: what answers it, its people, its places | `Around` |
+| one saint | `Cover`, small and in a sentence: `Medallion`, among hundreds: `Face` |
+| one saint to sit with, large and round on the water | `Afloat` |
 | one story, film, essay or collection | `Poster`, an essay with its first lines: `EssayPrint` |
+| a post from Instagram with its first lines | `Post` |
 | one place or tradition, as a link or as a choice | `Print` |
+| a small print as the picture of a `Hero` | `Mounted` |
 | the door to an experience | `Arch`, only on Experiences |
 | a few saints and the sun, as on Home and Saints | `Encounter` |
 | cards of which one lies in front | `Deck` with `useDeck` and `DeckControls`. `useNamedDeck` where what was chosen should stand in the address (`/map#puri`). `fan` for faces, `turning` for collections, `row` for stories |
 | a shelf that runs on beyond the edge | `Rail` |
 | a way with its stops | `Way`, `named` when there are only a few |
 | to choose on a map, a timeline or in the sky | the class `beside`: the picture first, then `Chosen` with the one that was chosen |
+| the people of what was chosen, inside of `Chosen` | `SmallCovers` |
+| how lives are connected | `Lives`, in a world of its own (`components/sky/worlds.ts`) |
+| India with places on it | `IndiaMap`. For the places of one life `PaperMap`, for the opening of a place `PlaceMap`, beside its print `Locator` |
 | all pictures of somebody | `Gallery` |
 | a film | `Film` |
 | words that do something | `Action`. With an arrow when it leads on, in the accent colour when it is the one thing to do |
+| a card or a drawing that leads somewhere | `PageLink` around it. `later` if it stands on every page |
 | a drawing that does something | `IconButton` |
 | one of a few: All, Read, Watch | `Choices` |
 | everything of one kind, to look through | `FindableWall` |
-| to bring one of many forward by name | `Finder`: a face in the sky, a place on the map |
+| to bring one of many forward by name | `Finder`: a face in the sky, a place on the map. `tucked` where a phone has only room for its sign |
 | any other field to search with | `SearchField` |
 | to keep something for later | `Save`, and `Passages` around a text for single sentences |
+| to remember that somebody was here | `Remember`, once on every page of a saint and of a text |
 | a long text | `Prose` in `Passages`, with `Outline` beside it when it has chapters |
 | words a saint really said | `PullQuote` |
 | where a text comes from | `Sources` |

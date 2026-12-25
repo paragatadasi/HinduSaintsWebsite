@@ -39,6 +39,18 @@
   font-size: 1.8em;
 }
 
+.stamp {
+  width: 2.5em;
+}
+
+.water {
+  --ring: var(--text);
+  --glow: var(--marked);
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-7);
+}
+
 .decks {
   display: grid;
   gap: var(--space-8);

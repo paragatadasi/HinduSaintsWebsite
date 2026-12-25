@@ -8,17 +8,25 @@ import { Save } from "@/components/actions/save";
 import { SearchField } from "@/components/actions/search-field";
 import { SunButton } from "@/components/actions/sun-button";
 import { Band } from "@/components/frame/band";
+import { Bar } from "@/components/frame/bar";
 import { Hero } from "@/components/frame/hero";
 import { Scene } from "@/components/frame/scene";
 import { Icon, type IconName } from "@/components/icon";
+import { arrangePaperMap } from "@/components/map/arrange";
+import { spotOfPlace } from "@/components/map/drawn";
+import { Locator } from "@/components/map/locator";
+import { PlaceMap } from "@/components/map/place-map";
 import { Rail } from "@/components/movement/rail";
 import { Arch } from "@/components/pictures/arch";
 import { Cover } from "@/components/pictures/cover";
 import { Crop } from "@/components/pictures/crop";
 import { EssayPrint } from "@/components/pictures/essay-print";
+import { Face } from "@/components/pictures/face";
 import { Film } from "@/components/pictures/film";
 import { Gallery } from "@/components/pictures/gallery";
 import { Medallion } from "@/components/pictures/medallion";
+import { Mounted } from "@/components/pictures/mounted";
+import { Post } from "@/components/pictures/post";
 import { Poster } from "@/components/pictures/poster";
 import { Outline } from "@/components/reading/outline";
 import { Passages } from "@/components/reading/passages";
@@ -26,17 +34,22 @@ import { Prose } from "@/components/reading/prose";
 import { PullQuote } from "@/components/reading/pull-quote";
 import { Sources } from "@/components/reading/sources";
 import { FindableWall } from "@/components/shelves/findable-wall";
+import { Around } from "@/components/shelves/around";
+import { Names } from "@/components/shelves/names";
+import { People } from "@/components/shelves/people";
 import { LineShelf, PrintShelf, ReadingShelf, SaintShelf } from "@/components/shelves/shelf";
+import { Stories } from "@/components/shelves/stories";
 import { Empty } from "@/components/states/empty";
 import { Lean } from "@/components/type/lean";
 import { LifeDates } from "@/components/type/life-dates";
 import { PageOpening } from "@/components/type/page-opening";
 import { SectionHead } from "@/components/type/section-head";
+import { Afloat } from "@/components/water/afloat";
 import { leaningName } from "@/lib/design/names";
 import { firstWords } from "@/lib/library/text";
 import { getArt, getCollections, getEssays, getGreeting, getLines, getPlaces, getSaint, getSaints, getStories, getTraditions, pickSaints, type Saint } from "@/lib/library";
 import { isPreview } from "@/lib/stage";
-import { Choosing, Decks } from "./decks";
+import { Choosing, Decks, OnTheMap } from "./decks";
 import styles from "./design.module.css";
 
 export const metadata: Metadata = { title: "Design system", robots: { index: false } };
@@ -46,11 +59,14 @@ const VOICES = {
   name: "A name in a list", lead: "The sentence below a title says what waits here.", reading: "Anything longer than a paragraph is set in this size, in lines of about seventy letters.",
   body: "Descriptions and captions.", action: "What can be touched", small: "15 October 1918", caps: "Story · Shirdi"
 };
-const GROUNDS = ["paper", "parchment", "sand", "oxblood", "ochre", "teal", "forest", "night"];
+const GROUNDS = ["paper", "parchment", "sand", "oxblood", "ochre", "teal", "forest", "night", "terracotta", "madder", "celadon"];
 const ICONS: IconName[] = ["arrow-left", "arrow-right", "arrow-down", "arrow-out", "search", "bookmark", "bookmark-filled", "play", "close", "again", "plus", "life", "connections", "places", "stories", "experiences", "lotus"];
 
 /** Covers that are hard to set: the longest name, the shortest, no face found, no portrait at all. */
 const HARD = ["sri-shirdi-sai-baba", "sri-yogiji-maharajbaps-4th-guru-after-swaminarayn", "sri-sri-108-parampujya-mahant-sri-lakshman-dasji-maharaj", "sri-bhakta-ramadasu", "sri-anandamoyi-ma", "sri-ramana-maharishi"];
+
+/** Places that are hard to draw: three with prints that lie close together, and two without. */
+const MAPPED = ["shirdi", "morgaon", "kedgaon-bet-in", "pune-india", "kolhapur"];
 
 /** Every component in its states, with real records. Only on the preview stage. */
 export default async function DesignPage() {
@@ -78,7 +94,7 @@ export default async function DesignPage() {
       </Band>
 
       <Band>
-        <SectionHead title="Eight *grounds*" />
+        <SectionHead title="All *grounds*" />
         <div className={styles.grounds}>
           {GROUNDS.map((ground) => (
             <div key={ground} data-ground={ground} className={styles.ground}>
@@ -103,6 +119,11 @@ export default async function DesignPage() {
         <Row>{ICONS.map((name) => <span key={name} className={styles.icon} title={name}><Icon name={name} /></span>)}</Row>
       </Band>
 
+      <Bar>
+        <Choices label="Ways to see this page" chosen="/design" options={[{ label: "Portraits", value: "/design" }, { label: "Timeline", value: "/timeline" }]} />
+        <Action href="#covers" arrow="down" tone="quiet">Find a saint</Action>
+      </Bar>
+
       <FindableWall
         id="covers"
         title="A wall to *search*"
@@ -125,15 +146,30 @@ export default async function DesignPage() {
       </Band>
 
       <Band>
+        <SectionHead title="Places on a *map*" />
+        <OnTheMap view={arrangePaperMap(places.filter(({ slug }) => MAPPED.includes(slug)))} saints={wall.slice(0, 6)} />
+      </Band>
+
+      <Band>
         <SectionHead title="Faces and *lines*" />
         <Row>{wall.slice(0, 6).map((saint) => <Medallion key={saint.slug} name={saint.name} portrait={saint.portrait} />)}<Medallion name={blank.name} ground="teal" /><Medallion name={baba.name} portrait={baba.portrait} size="var(--size-sun)" printed /></Row>
+        <Row>{[...wall.slice(0, 11), blank].map((saint) => <span key={saint.slug} className={styles.stamp}><Face name={saint.name} portrait={saint.portrait} /></span>)}</Row>
+      </Band>
+
+      <Band ground="teal">
+        <SectionHead title="On the *water*" />
+        <div className={styles.water}>{[hard[4], hard[2], blank].map((saint) => <Afloat key={saint.slug} saint={saint} size="var(--size-sun)" />)}</div>
       </Band>
 
       <SaintShelf title="A shelf of *saints*" saints={wall.slice(0, 6)} tool={<Action href="/saints" arrow="right">All saints</Action>} />
       <ReadingShelf title="A shelf of *readings*" readings={[...stories.slice(0, 2), ...essays.slice(0, 1), ...collections.slice(0, 1)]} />
       <PrintShelf title="Places and *traditions*" places={[...places.slice(0, 5), places.at(-1)!]} traditions={traditions.slice(0, 2)} />
       <LineShelf title="A shelf of *lines*" lines={await getLines([baba, stories[0], essays[0], places[0], traditions[0], collections[0]])} />
+      <Around of={stories.find(({ echoes, collections: weeks }) => echoes.length && weeks.length) ?? stories[0]} people="In this *story*" />
       <SaintShelf title="An empty shelf is not there" saints={[]} />
+      <Band><SectionHead title="Without a *picture*" /><Names of={traditions.slice(6, 12).map(({ href, name, saints: people }) => ({ href, name, note: people[0]?.name, saints: people }))} /></Band>
+      <Stories readings={stories.slice(0, 1)} />
+      <People saints={hard.slice(4, 6)} />
 
       <Band>
         <SectionHead title="From the *Journal*" />
@@ -151,6 +187,11 @@ export default async function DesignPage() {
         </div>
       </Band>
 
+      <Band>
+        <SectionHead title="From *Instagram*" />
+        {life?.posts.slice(0, 1).map((post) => <Post key={post.id} post={post} />)}
+      </Band>
+
       <Band width="full" label="A landscape">
         <Scene ground="paper" picture={await getArt("/art/scenes/river.webp")}>
           <p className="type-hero"><Lean>Words in a *landscape*</Lean></p>
@@ -158,13 +199,25 @@ export default async function DesignPage() {
         </Scene>
       </Band>
 
+      {places.filter(({ slug }) => slug === "shirdi" || slug === "alandi").map(({ slug, name, region, ground, picture, ...place }) => (
+        <Hero
+          key={slug}
+          title={name}
+          ground={ground}
+          over={region}
+          picture={picture ? <Mounted of={picture} /> : <PlaceMap slug={slug} spot={spotOfPlace({ slug, ...place })} others={[]} />}
+        >
+          {picture && <Locator slug={slug} spot={spotOfPlace({ slug, ...place })!} />}
+        </Hero>
+      ))}
+
       {[baba, hard[2], blank].map((saint) => (
         <Hero
           key={saint.slug}
           title={leaningName(saint.name)}
           ground={saint.ground}
           picture={saint.portrait && <Crop of={saint.portrait} framing="opening" sizes="(width < 720px) 100vw, 50vw" print={saint.portrait} />}
-          over={<LifeDates born={saint.born?.text} samadhi={saint.samadhi?.text} dates={saint.dates} />}
+          over={<LifeDates born={saint.born?.text} samadhi={saint.samadhi?.text} />}
           lead={saint.summary && firstWords(saint.summary)}
           facts={[{ label: "Place", value: saint.places[0]?.name }, { label: "Tradition", value: saint.traditions[0]?.name }].filter((fact) => fact.value)}
         >
