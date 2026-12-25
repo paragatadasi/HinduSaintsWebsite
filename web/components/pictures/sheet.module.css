@@ -130,16 +130,26 @@
   margin-right: 0.2em;
 }
 
-/* Only the cover in front of a deck shows where it leads. */
 .arrow {
   display: grid;
   font-size: 9cqw;
+}
+
+/* What only the cover in front of a deck shows. */
+.ahead {
   opacity: 0;
   transition: opacity var(--calm);
 }
 
-[data-front="true"] .arrow {
+[data-front="true"] .ahead {
   opacity: 1;
+}
+
+/* The covers on the right of a fan lie half under the one before them. Their words move out from there. */
+[data-front] .words {
+  transform-origin: 0 100%;
+  translate: calc(var(--aside, 0) * 8cqw);
+  scale: calc(1 - 0.1 * var(--aside, 0));
 }
 
 /* Somebody without a portrait gets a cover, too. */

@@ -20,7 +20,7 @@ import styles from "./design.module.css";
 export function Decks({ greeting, saints }: Record<"greeting" | "saints", Array<CoverSaint & { slug: string }>>) {
   const turning = useDeck(7);
   const row = useDeck(saints.length);
-  const cards = saints.map((saint) => ({ key: saint.slug, name: saint.name, card: <Cover saint={saint} sizes="20rem" /> }));
+  const cards = saints.map((saint) => ({ key: saint.slug, name: saint.name, card: <Cover saint={saint} inDeck sizes="20rem" /> }));
   return (
     <div className={styles.decks}>
       <Encounter saints={greeting}><Action href="/saints" arrow="right">All saints</Action></Encounter>

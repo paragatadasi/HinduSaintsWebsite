@@ -56,6 +56,8 @@
 
 .fan .card {
   --near: clamp(-1, var(--offset), 1);
+  /* 1 for a cover whose left edge lies under another one (.words in sheet.module.css). */
+  --aside: max(0, var(--near));
 
   z-index: round(80 - 16 * var(--distance));
   translate: calc(var(--near) * var(--first-step) + (var(--offset) - var(--near)) * 82%) calc(min(var(--distance), 3) * 5.7%);

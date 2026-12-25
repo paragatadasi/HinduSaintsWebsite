@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { existsSync, readFileSync } from "node:fs";
 import { test } from "node:test";
-import { endOfFace, FRAMINGS, framePicture, liftOf } from "./framing";
+import { endOfFace, FRAMINGS, framePicture, hasRoomFor, liftOf } from "./framing";
 import { GROUND_COLOURS, GROUNDS, inkMatrix, PAPER, toneMatrix } from "./grounds";
 import { arrangeName, leaningName } from "./names";
 import { arrangeTitle, plain } from "./titles";
@@ -53,6 +53,16 @@ test("a title breaks where its two voices meet", () => {
   assert.deepEqual(lines("At the Holy Mother’s table"), ["At the Holy", "Mother’s table"]);
   assert.deepEqual(lines("Why does Ganesha create obstacles?"), ["Why does", "Ganesha create", "obstacles?"]);
   assert.equal(plain("Keep Shama *with you*"), "Keep Shama with you");
+});
+
+test("a label stands beside a head or above it, never on it", () => {
+  const someone = (face?: [number, number, number, number]) => ({ width: 1000, height: 1250, face });
+  // Far away, with sky above the head.
+  assert.ok(hasRoomFor("Shirdi", someone([0.5, 0.5, 0.06, 0.05])));
+  // Close: a short word fits beside the head, a long one does not.
+  assert.ok(hasRoomFor("Puri", someone([0.7, 0.2, 0.3, 0.24])));
+  assert.ok(!hasRoomFor("Dakshineswar", someone([0.7, 0.2, 0.3, 0.24])));
+  assert.ok(!hasRoomFor("Puri", someone()));
 });
 
 test("a window never leaves the picture and keeps its proportions", () => {

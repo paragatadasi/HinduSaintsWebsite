@@ -10,7 +10,7 @@ export default async function JourneyPage() {
   const readings = [...stories, ...essays, ...collections];
   const [lines, [begin]] = await Promise.all([getLines(readings), getLines(stories.filter(({ slug }) => slug === "the-parable-of-the-homa-bird"))]);
   // Some people have no profile, but stand between two who have one.
-  const people = [...saints, ...network.saints].map(({ slug, name, shortName, href, ground, portrait, over, dates }): [string, Person] => [slug, { slug, name, shortName, href, ground, portrait, over, dates }]);
+  const people = [...saints, ...network.saints].map(({ slug, name, shortName, href, ground, portrait, dates }): [string, Person] => [slug, { slug, name, shortName, href, ground, portrait, dates }]);
   return (
     <>
       <PageOpening title="My *Journey*" lead="What you save and whom you meet stays here until you close this tab." />

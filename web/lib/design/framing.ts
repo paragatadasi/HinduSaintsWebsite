@@ -5,6 +5,7 @@
  * The measurements are the museum app's (kiosk/content/build-pack.mts), so both cut a portrait alike.
  */
 import type { Picture } from "@/lib/library/schema";
+import { lineWidth } from "./names";
 
 /** A window onto the picture, as fractions of its width and height. */
 export type Window = { x: number; y: number; w: number; h: number };
@@ -68,6 +69,20 @@ export function endOfFace(picture: Pick<Picture, "width" | "height" | "face" | "
   if (!picture.face) return 0;
   const { y, h } = framePicture(picture, framing);
   return round((picture.face[1] + picture.face[3] / 2 - y) / h);
+}
+
+/**
+ * Whether the small line above fits on a cover without touching anybody. The measured face ends at the brow, and a high
+ * turban reaches as far again. Where no face was found nobody knows, so it does not fit.
+ */
+export function hasRoomFor(line: string, picture: Pick<Picture, "width" | "height" | "face" | "focus">) {
+  if (!picture.face) return false;
+  const { x, y, w, h } = framePicture(picture, FRAMINGS.cover);
+  const size = Math.max(picture.face[2], (picture.face[3] * picture.height) / picture.width) / w;
+  const head = { left: (picture.face[0] - x) / w - 0.8 * size, top: (picture.face[1] - y) / h / FRAMINGS.cover.ratio - liftOf(picture) - 1.4 * size };
+  // As the stylesheet sets it, in widths of the cover (.over in sheet.module.css).
+  const end = 0.088 + 0.045 * (lineWidth(line.toUpperCase(), false) + 0.13 * line.length);
+  return end < head.left || 0.124 < head.top;
 }
 
 /** Whether a portrait has enough pixels for a cover or an opening. One that has not is still good as a small round face. */

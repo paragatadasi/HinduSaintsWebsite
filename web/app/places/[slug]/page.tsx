@@ -45,7 +45,7 @@ export default async function PlacePage({ params }: PageProps<"/places/[slug]">)
       <Opening place={place} places={places} />
       {text && <Band width="reading"><Passages page={{ href, title, kind: "Place" }}><Prose text={{ ...text, markdown: textAfter(summary, text.markdown) }} /></Passages></Band>}
       <Stories readings={readings.filter(({ kind }) => kind !== "Collection")} />
-      <People saints={saints.map((saint) => (saint.over === title ? { ...saint, over: undefined } : saint))} first={!place.picture} />
+      <People saints={saints} first={!place.picture} />
       <PrintShelf title={own.length ? "Places and *traditions*" : "More *places*"} traditions={own} places={printsNear(place, places).slice(0, ROW - own.length)} />
       <Further what="places" slug={slug} />
       {source && summary && <Band width="reading"><Sources sources={[source]} /></Band>}
