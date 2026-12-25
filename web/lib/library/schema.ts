@@ -218,6 +218,8 @@ export const TraditionNote = Origin.extend({
 });
 
 /**
+  /** What its own page opens with, if that is not the print. */
+  banner: ArtPath.optional(),
  * What connects two saints. `kind` decides how the line is drawn, and the words always say it too:
  *   teacher         guru and disciple, or a saint and a devotee
  *   meeting         an encounter somebody recorded

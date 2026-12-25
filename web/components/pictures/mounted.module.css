@@ -3,11 +3,12 @@
   position: absolute;
   inset: var(--space-5) 0 auto;
   display: grid;
-  justify-content: center;
-  grid-template-columns: 66%;
 }
 
+/* A tall picture is as high as a square one, and narrower. */
 .sheet {
+  justify-self: center;
+  width: calc(66vw * min(1, var(--shape)));
   padding: 4.5%;
   background-color: var(--raised);
   box-shadow: var(--shadow-float);
@@ -17,8 +18,12 @@
 @media (width >= 720px) {
   .mounted {
     inset: 0 var(--gutter) 0 38%;
-    grid-template-columns: min(100%, 1.12 * var(--width-cover));
-    justify-content: end;
     align-content: center;
+    container-type: size;
+  }
+
+  .sheet {
+    justify-self: end;
+    width: min(100cqw, 1.12 * var(--width-cover), 84cqh * var(--shape));
   }
 }

@@ -46,7 +46,7 @@ export default async function TraditionPage({ params }: PageProps<"/traditions/[
       <Opening tradition={tradition} />
       {text && <Band width="reading"><Passages page={{ href, title: name, kind: "Tradition" }}><Prose text={text} /></Passages></Band>}
       <Stories readings={readings.filter(({ kind }) => kind !== "Collection")} />
-      <People saints={saints} first={!tradition.picture} />
+      <People saints={saints} first={!tradition.banner} />
       <PrintShelf title={places.length ? "Places and *traditions*" : "More *traditions*"} places={places} traditions={others} />
       <Further what="traditions" slug={slug} />
       {source && <Band width="reading"><Sources sources={[source]} /></Band>}
@@ -55,10 +55,10 @@ export default async function TraditionPage({ params }: PageProps<"/traditions/[
   );
 }
 
-/** With a print, a coloured ground. Without one, words are enough. */
-function Opening({ tradition: { slug, href, name, over, ground, picture, summary, saints } }: { tradition: Tradition }) {
+/** With a picture, a coloured ground. Without one, words are enough. */
+function Opening({ tradition: { slug, href, name, over, ground, banner, summary, saints } }: { tradition: Tradition }) {
   const save = <Save item={{ href, title: name, kind: "Tradition" }} />;
-  return picture
-    ? <Hero title={name} ground={ground} over={over} lead={summary} picture={<Mounted of={picture} slug={slug} />}>{save}</Hero>
+  return banner
+    ? <Hero title={name} ground={ground} over={over} lead={summary} picture={<Mounted of={banner} slug={slug} />}>{save}</Hero>
     : <PageOpening title={name} over={over ?? (saints.length === 1 ? "1 saint" : `${saints.length} saints`)} lead={summary}>{save}</PageOpening>;
 }

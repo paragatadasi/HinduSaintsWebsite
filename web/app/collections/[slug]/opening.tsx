@@ -8,11 +8,13 @@ import type { Collection } from "@/lib/library";
 import styles from "./opening.module.css";
 
 /**
- * A picture with enough pixels fills the opening and sinks into its ground. Without one, the small picture of the
- * poster lies on the ground as a print, at the size it really has. So no picture is ever shown larger than it is sharp.
+ * A picture with enough pixels fills the opening and sinks into its ground. A smaller one lies on the ground as a print,
+ * at the size it really has, and the smallest leave this to the picture of the poster. So none is ever shown larger than
+ * it is sharp.
  */
 export function Opening({ collection: { slug, href, title, kind, opening, ground, picture, banner } }: { collection: Collection }) {
   const large = banner.width >= FRAMINGS.opening.sharp;
+  const print = banner.width >= 300 ? banner : picture;
   const hero = (
     <Hero
       title={title}
@@ -32,7 +34,7 @@ export function Opening({ collection: { slug, href, title, kind, opening, ground
   return (
     <div className={styles.opening} data-ground={ground}>
       {hero}
-      <Morph of="reading" slug={slug}><div className={styles.print}><Picture of={picture} sizes="16rem" first /></div></Morph>
+      <Morph of="reading" slug={slug}><div className={styles.print}><Picture of={print} sizes="16rem" first /></div></Morph>
     </div>
   );
 }

@@ -132,6 +132,8 @@ export type Tradition = Ref & {
   ground: Ground;
   summary?: string;
   text?: Text;
+  /** What its own page opens with. */
+  banner?: Picture;
   saints: Saint[];
   places: Ref[];
   source?: Source;

@@ -104,12 +104,14 @@ export function buildLibrary(drafts = isPreview, { archive, editorial, art: desc
 
   const traditions = new Map([...names.traditions].map(([slug, name]): Tradition => {
     const [record, note] = [archive.traditions.find((tradition) => tradition.slug === slug), traditionNotes.get(slug)];
+    const banner = note?.banner ?? note?.picture;
     return {
       slug,
       name,
       href: `/traditions/${slug}` as Route,
       over: note?.over,
       picture: note?.picture ? art(note.picture) : undefined,
+      banner: banner ? art(banner) : undefined,
       ground: note?.ground ?? lot(slug),
       summary: note?.summary,
       text: note?.body && saysMore(note.body, note.summary) ? text(note.body) : undefined,
