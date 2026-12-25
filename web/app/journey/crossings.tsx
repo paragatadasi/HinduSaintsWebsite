@@ -36,7 +36,7 @@ export function Crossings({ crossings, people, lines }: Known & { crossings: Cro
           {kind === "reading" && reading && <p className="type-lead">You find both of them in <PageLink href={reading.href} className="accent"><Lean>{reading.title}</Lean></PageLink>.</p>}
           {kind === "readings" && person && <p className="type-lead">{person.shortName} is in both of them.</p>}
           {person?.href && <Action href={person.href} arrow="right" tone="accent">Meet {person.shortName}</Action>}
-          {kind === "relation" && <Action href={`/lives-intertwined#${ends[0]}`} arrow="right" tone="accent">Follow the thread</Action>}
+          {kind === "relation" && <Action href={`/lives-intertwined#${ends[1]}:${ends[0]}`} arrow="right" tone="accent">Follow the thread</Action>}
         </figcaption>
       </figure>
     </Band>

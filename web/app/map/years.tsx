@@ -21,7 +21,10 @@ export function Years({ years, stop, onStop, places }: Props) {
       <div className={styles.line} style={vars({ "--at": stop / years.length })}>
         <input type="range" min={0} max={years.length} value={stop} aria-label="Alive in the year" aria-valuetext={year ?? "All eras"} onChange={(event) => onStop(Number(event.target.value))} />
         {year && <span className={`type-name ${styles.year}`} aria-hidden="true">{year}</span>}
-        {marksFor(years).map(({ name, at }) => <span key={name} className={`type-small ${styles.mark}`} style={vars({ "--at": at })} aria-hidden="true">{name}</span>)}
+        {marksFor(years).map((mark) => (
+          // The keyboard has the slider for this.
+          <button key={mark.century} type="button" tabIndex={-1} className={`type-small ${styles.mark}`} style={vars({ "--at": mark.stop / years.length })} onClick={() => onStop(mark.stop)}>{mark.century}</button>
+        ))}
       </div>
       <output className={`type-small quiet ${styles.note}`}>
         {year && `Saints of ${places === 1 ? "one place" : `${places} places`} were alive in ${year}, though perhaps elsewhere.`}
@@ -32,10 +35,10 @@ export function Years({ years, stop, onStop, places }: Props) {
 
 /** The centuries below the line, as far apart as many or few lived in them. Of two that would touch, the later one stays. */
 function marksFor(years: number[]) {
-  const marks: Array<{ name: string; at: number }> = [];
+  const marks: Array<{ century: number; stop: number }> = [];
   for (let century = 2000; century >= 1000; century -= 100) {
-    const at = (years.filter((year) => year < century).length + 1) / years.length;
-    if (at < (marks.at(-1)?.at ?? 1.1) - 0.13) marks.push({ name: String(century), at });
+    const stop = years.filter((year) => year < century).length + 1;
+    if (stop < (marks.at(-1)?.stop ?? Infinity) - 0.13 * years.length && stop <= years.length) marks.push({ century, stop });
   }
   return marks;
 }

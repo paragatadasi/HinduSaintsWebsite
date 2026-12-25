@@ -71,12 +71,12 @@
   left: calc(var(--at) * (100% - var(--sun-wide)) + var(--sun-wide) / 2);
   translate: -50%;
   white-space: nowrap;
-  pointer-events: none;
 }
 
 /* The year travels above the sun. */
 .year {
   bottom: 100%;
+  pointer-events: none;
   margin-bottom: -0.45em;
   color: var(--accent);
   font-style: italic;
@@ -85,6 +85,19 @@
 .mark {
   top: calc(var(--size-touch) - 0.55em);
   color: var(--quiet);
+}
+
+/* A finger needs more room than four digits. Above them runs the line. */
+.mark::after {
+  content: "";
+  position: absolute;
+  inset: 0 -0.5em calc(-0.6 * var(--size-touch));
+}
+
+@media (hover: hover) {
+  .mark:hover {
+    color: var(--accent);
+  }
 }
 
 /* Its room is always there, so nothing moves when a year is chosen. On a phone the sentence takes two lines. */

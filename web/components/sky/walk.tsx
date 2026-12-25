@@ -50,15 +50,21 @@ export function Walk({ title, world, people, relations, circles, chart, start, p
   const list = useRef<HTMLDivElement>(null);
   const known = useMemo(() => new Map(people.map((person) => [person.slug, person])), [people]);
   const slugs = useMemo(() => [...known.keys()], [known]);
-  const deck = useNamedDeck(slugs, slugs.indexOf(start));
+  const [steps, setSteps] = useState<Step[]>([]);
+  const last = steps.at(-1);
+  // An address can say whom somebody came from. What connects the two is then told at once.
+  const deck = useNamedDeck(slugs, slugs.indexOf(start), {
+    beside: (name) => (last?.to === name ? last.from : undefined),
+    onAsked: (from, to) => {
+      if (from && known.has(from) && (last?.from !== from || last.to !== to)) setSteps([{ from, to }]);
+    }
+  });
   const middle = slugs[deck.index];
 
-  const [steps, setSteps] = useState<Step[]>([]);
   const [entered, setEntered] = useState<string>();
   // An address can lead out of a circle.
   const circle = circles.find(({ slug, saints }) => slug === entered && saints.includes(middle));
-  const last = steps.at(-1);
-  // Whoever follows an address with a name in it did not come from anybody.
+  // Whoever follows an address with one name in it did not come from anybody.
   const before = last?.to === middle ? last.from : undefined;
 
   const allTies = useMemo(() => tiesOf(relations), [relations]);

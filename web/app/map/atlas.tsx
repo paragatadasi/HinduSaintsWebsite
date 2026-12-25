@@ -53,10 +53,13 @@ const startOf = (places: AtlasPlace[]) => {
 /** The map, what was chosen on it, and the list of all places. One choice and one year hold for all three. */
 export function Atlas({ places, saints, years, sizes }: Props) {
   const map = useRef<HTMLDivElement>(null);
-  const deck = useNamedDeck(places.map(({ slug }) => slug), startOf(places));
   /** 0 is all eras, 1 the first of the years. */
   const [stop, setStop] = useState(0);
   const year = stop ? years[stop - 1] : undefined;
+  const deck = useNamedDeck(places.map(({ slug }) => slug), startOf(places), {
+    beside: () => year?.toString(),
+    onAsked: (asked) => setStop(years.indexOf(Number(asked)) + 1)
+  });
 
   // Some names occur twice, and the region tells them apart.
   const names = useMemo(() => places.map(({ slug, title, region }) => ({ key: slug, title: region ? `${title}, ${region}` : title })), [places]);
