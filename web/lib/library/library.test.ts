@@ -48,6 +48,13 @@ test("a saint with nothing but a name still has a profile", () => {
   assert.equal(profile.lead, undefined);
 });
 
+test("whoever is published gets a profile, even if a note says that they have none", () => {
+  const { slug, name } = editorial.saints.find(({ page }) => !page)!;
+  assert.equal(buildLibrary(true).saints.get(slug)!.href, undefined);
+  const record = ArchiveSaint.parse({ slug, name, sortName: name });
+  assert.ok(profileOf(buildLibrary(true, { archive: { ...archive, saints: [...archive.saints, record] }, art, editorial }), slug));
+});
+
 test("an opening does not say what the life says right below it", () => {
   for (const { slug } of live.saints.values()) {
     const { lead, life } = profileOf(live, slug)!;

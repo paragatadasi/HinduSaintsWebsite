@@ -55,7 +55,8 @@ export function buildLibrary(drafts = isPreview, { archive, editorial, art: desc
       shortName: note?.shortName ?? name,
       sortName: record?.sortName ?? name.replace(/^(?:Sri|Swami|Sant)\s+/i, ""),
       alsoKnownAs: [...new Set([...(record?.alsoKnownAs ?? []), ...(note?.alsoKnownAs ?? [])])],
-      href: note?.page === false ? undefined : (`/saints/${slug}` as Route),
+      // Whoever is published has a profile, even if a note was written about them when they had none.
+      href: !record && note?.page === false ? undefined : (`/saints/${slug}` as Route),
       ground: portrait?.ground ?? note?.ground ?? lot(slug),
       portrait,
       over: places[0]?.name.split(",")[0] ?? traditions[0]?.name,

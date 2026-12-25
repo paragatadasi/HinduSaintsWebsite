@@ -118,7 +118,7 @@ export const SaintNote = Origin.extend({
   status: Status,
   /** Required only when the archive has no record under this slug. */
   name: z.string().optional(),
-  /** False for somebody who appears in stories and in the network, but has no profile: a devotee, a child, a guest. */
+  /** False for somebody who appears in stories and in the network, but has no profile: a devotee, a child, a guest. Counts only while the archive has no record of them. */
   page: z.boolean().default(true),
   /** The name a sentence or a small label uses: "Shirdi Sai Baba", "Baba". */
   shortName: z.string().optional(),
