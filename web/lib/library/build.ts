@@ -236,10 +236,12 @@ export function profileOf({ records, notes, saints, stories, collections, essays
   // A life written for this site comes first, then the long account of the archive, then the short ones.
   const life = note?.body || record?.life || record?.summary || note?.summary;
   const names = (reading: Story | Essay | Collection) => reading.saints.some((other) => other.slug === slug);
+  const chapters = note?.body ? chaptersOf(note.body) : [];
   return {
     ...saint,
     lead: leadFrom(note?.summary ?? record?.summary, life),
     life: life ? { ...text(life), title: note?.lifeTitle ?? "The *life*" } : undefined,
+    moments: Object.fromEntries((note?.moments ?? []).map((moment) => [moment.place, { text: moment.text, chapters: chapters.filter(({ title }) => moment.chapters.includes(title)) }])),
     words: note?.words ?? [],
     gallery: record?.gallery ?? [],
     sources: uniqueSources([note?.source, ...(note?.sources ?? []), ...(record?.sources ?? [])]),

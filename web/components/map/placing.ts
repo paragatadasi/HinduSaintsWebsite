@@ -12,12 +12,14 @@ type Options = {
   room: Frame;
   /** Points a picture should not cover, if there is any other way. */
   points?: Spot[];
+  /** How far it stays away from them, and from its own place. Without a number, a little. */
+  clear?: number;
   /** Parts of the map that belong to something else: a title, a smaller map. */
   taken?: Frame[];
 };
 
 /** The middle of every picture, in the order of the places. */
-export function placePictures(places: Spot[], { size, room, points = [], taken = [] }: Options): Spot[] {
+export function placePictures(places: Spot[], { size, room, points = [], clear, taken = [] }: Options): Spot[] {
   const gap = size * 0.12;
   const positions = Array.from({ length: 24 * 14 }, (_, index) => {
     const angle = ((index % 24) * Math.PI) / 12;
@@ -31,8 +33,8 @@ export function placePictures(places: Spot[], { size, room, points = [], taken =
     let cost = distance(at, place) / size;
     cost += 60 * outside(own, room);
     for (const frame of taken) cost += 60 * shared(own, frame, gap);
-    if (holds(own, place, gap)) cost += 20;
-    for (const point of points) if (point !== place && holds(own, point, gap / 2)) cost += 1.6;
+    if (holds(own, place, clear ?? gap)) cost += 20;
+    for (const point of points) if (point !== place && holds(own, point, clear ?? gap / 2)) cost += 1.6;
     places.forEach((other, position) => {
       if (position === index) return;
       const theirs = square(placed[position], size);

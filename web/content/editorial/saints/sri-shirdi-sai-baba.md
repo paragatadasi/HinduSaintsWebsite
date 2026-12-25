@@ -7,6 +7,13 @@ born:
   year: 1838
   uncertain: true
 summary: Shirdi Sai Baba is one of the most revered spiritual masters in India, venerated by devotees from all different religions.
+moments:
+  - place: pathri
+    text: The biography begins in Pathri. Other accounts of Baba’s birthplace differ.
+    chapters: [The village of Pathri]
+  - place: shirdi
+    text: In 1858 he returned to Shirdi permanently. Here he would tend the sacred fire at Dwarkamai.
+    chapters: [Under the neem tree, Dwarkamai]
 words:
   - text: I am also the same Me who resides in the hearts of all beings.
     source:

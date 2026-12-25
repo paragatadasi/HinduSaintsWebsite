@@ -31,7 +31,7 @@ export function arrangePaperMap(places: Place[]): PaperMapView {
   const taken = corner ? [corner] : [];
 
   const pictured = drawn.flatMap(({ place }, index) => (place.picture ? [{ slug: place.slug, picture: place.picture, spot: points[index] }] : []));
-  const beside = placePictures(pictured.map(({ spot }) => spot), { size: SIZES.print, room: inside(room, 40), points, taken });
+  const beside = placePictures(pictured.map(({ spot }) => spot), { size: SIZES.print, room: inside(room, 40), points, clear: 0.6 * SIZES.sun, taken });
   const prints = new Map(pictured.map(({ slug, picture }, index) => [slug, { picture, at: beside[index] }]));
   const names = drawn.map(({ place }, index) => {
     const print = prints.get(place.slug);

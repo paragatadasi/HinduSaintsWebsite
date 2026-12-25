@@ -26,11 +26,14 @@ export default async function PlacesPage({ params }: PageProps<"/saints/[slug]/p
     slug: place.slug,
     href: place.href,
     ...nameOfPlace(place),
-    summary: tellsOf(saint, place) ? place.summary : undefined,
+    told: saint.moments[place.slug]?.text ?? (tellsOf(saint, place) ? place.summary : undefined),
     shape: shapeOfPlace(place),
     drawn: isDrawn(place),
     others: others(place).map(({ slug, name, href, ground, portrait, dates }) => ({ slug, name, href, ground, portrait, dates })),
-    readings: (await getReadingsAbout("places", place.slug)).filter((reading) => readings.some(({ href }) => href === reading.href)).map(linkTo)
+    readings: [
+      ...(saint.moments[place.slug]?.chapters ?? []).map(({ id, title }) => ({ href: `${saint.href}#${id}`, label: `Read: ${title}` })),
+      ...(await getReadingsAbout("places", place.slug)).filter((reading) => readings.some(({ href }) => href === reading.href)).map(linkTo)
+    ]
   })));
   return (
     <Band>

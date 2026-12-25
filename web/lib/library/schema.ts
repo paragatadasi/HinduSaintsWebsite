@@ -130,6 +130,8 @@ export const SaintNote = Origin.extend({
   traditions: z.array(Slug).optional(),
   words: z.array(Words).optional(),
   sources: z.array(Source).optional(),
+  /** What happened at a place in this life, and the headings of the chapters that tell of it. Shown beside the map. */
+  moments: z.array(z.object({ place: Slug, text: z.string().min(1), chapters: z.array(z.string()).default([]) })).default([]),
   /** The question or sentence that opens *Sit with me*. Original writing, never presented as the saint's words. */
   invitation: z.string().optional(),
   /** What the profile calls its first chapter: "His *life*", "Her *life*". Without it, "The *life*": nobody guesses. */

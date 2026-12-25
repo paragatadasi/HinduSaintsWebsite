@@ -59,6 +59,8 @@ export type Profile = Saint & {
   /** One or two sentences for the opening. */
   lead?: string;
   life?: Text & { title: string };
+  /** What happened at a place, by its slug, and the chapters of the life that tell of it. */
+  moments: Record<string, { text: string; chapters: Chapter[] }>;
   words: Words[];
   gallery: Picture[];
   sources: Source[];

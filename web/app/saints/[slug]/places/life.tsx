@@ -14,20 +14,21 @@ export type LifePlace = {
   href: string;
   title: string;
   region?: string;
-  summary?: string;
+  /** What happened there in this life, or else what is known about the place. */
+  told?: string;
   /** The shape of a whole state on the map. */
   shape?: string;
   drawn: boolean;
   /** Everybody else who belongs to it. */
   others: Array<CoverSaint & { slug: string }>;
-  /** Stories and essays that name this person and this place. */
+  /** The chapters of the life that tell of it, then stories and essays that name this person and this place. */
   readings: Array<{ href: string; label: string }>;
 };
 
 /** The map of a life, and beside it the place that was chosen. */
 export function Life({ places, view }: { places: LifePlace[]; view: PaperMapView }) {
   const deck = useNamedDeck(places.map(({ slug }) => slug));
-  const { slug, href, title, region, summary, shape, drawn, others, readings } = places[deck.index];
+  const { slug, href, title, region, told, shape, drawn, others, readings } = places[deck.index];
   const more = others.length && `${others.length} more ${others.length === 1 ? "saint" : "saints"}`;
   return (
     <div className="beside">
@@ -45,7 +46,7 @@ export function Life({ places, view }: { places: LifePlace[]; view: PaperMapView
           </>
         }
       >
-        {summary && <p className="type-body"><Lean>{summary}</Lean></p>}
+        {told && <p className="type-body"><Lean>{told}</Lean></p>}
         {!drawn && <p className="type-small quiet">Not on the map yet.</p>}
         <SmallCovers saints={others} label={`More saints of ${title}`} />
       </Chosen>

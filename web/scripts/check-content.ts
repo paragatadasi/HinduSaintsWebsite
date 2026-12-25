@@ -5,6 +5,7 @@
 import { existsSync } from "node:fs";
 import path from "node:path";
 import sharp from "sharp";
+import { chaptersOf } from "../lib/design/anchors";
 import { buildLibrary } from "../lib/library/build";
 import { readShelves } from "../lib/library/files";
 
@@ -80,6 +81,8 @@ for (const note of editorial.saints) {
   const file = `editorial/saints/${note.slug}.md`;
   if (!published.has(note.slug) && !note.name) problems.push(`${file}: the archive has no such saint, so the note needs a name`);
   people(file, note); picture(file, note.portrait); text(file, note.body, note.status);
+  known(`${file}: moments`, note.moments.map(({ place }) => place), places, "place");
+  known(`${file}: moments`, note.moments.flatMap(({ chapters }) => chapters), new Set(chaptersOf(note.body).map(({ title }) => title)), "chapter");
 }
 for (const [folder, notes] of [["stories", editorial.stories], ["collections", editorial.collections], ["journal", editorial.journal], ["places", editorial.places], ["traditions", editorial.traditions], ["pilgrimages", editorial.pilgrimages]] as const) {
   for (const note of notes) {
