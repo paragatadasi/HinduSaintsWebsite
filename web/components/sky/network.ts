@@ -23,8 +23,12 @@ export function stepsFrom(ties: Ties, start: string): Map<string, number> {
   return steps;
 }
 
-/** The shortest way from one life to another, both included. Undefined where no relation leads there. */
+/**
+ * The shortest way from one life to another, both included. Undefined where no relation leads there. Of several it is
+ * the same one from either end, so a face and the words beside the sky never tell two different ways.
+ */
 export function wayBetween(ties: Ties, from: string, to: string): string[] | undefined {
+  if (from > to) return wayBetween(ties, to, from)?.toReversed();
   const steps = stepsFrom(ties, to);
   if (!steps.has(from)) return undefined;
   const way = [from];

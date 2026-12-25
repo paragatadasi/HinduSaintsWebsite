@@ -89,6 +89,8 @@ test("the way between two lives goes from one to the next", () => {
   const way = wayBetween(ties, "sri-shirdi-sai-baba", "sri-hazrat-babajan")!;
   assert.deepEqual(way, ["sri-shirdi-sai-baba", "sri-meher-baba", "sri-hazrat-babajan"]);
   assert.equal(wayBetween(ties, "sri-shirdi-sai-baba", "sri-ramana-maharishi"), undefined);
+  // Two ways lead to Godavari Mata, through Upasani Maharaj and through Meher Baba. Both ends tell the same.
+  assert.deepEqual(wayBetween(ties, "sri-shirdi-sai-baba", "sri-godavari-mata"), wayBetween(ties, "sri-godavari-mata", "sri-shirdi-sai-baba")!.toReversed());
 });
 
 test("words about a relation say what is recorded, and no more", () => {
