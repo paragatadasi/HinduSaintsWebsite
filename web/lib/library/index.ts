@@ -6,7 +6,9 @@
  * any page.
  */
 import "server-only";
+import type { Route } from "next";
 import { buildLibrary, profileOf, type Library } from "./build";
+import { EXPERIENCES, type Experience } from "./experiences";
 import { contentVersion } from "./files";
 import { plain } from "@/lib/design/titles";
 import type { Circle, Line, Picture, Reading, Relation, Saint } from "./records";
@@ -14,6 +16,7 @@ import { find, prepare, type Findable } from "./search";
 import { plainText } from "./text";
 
 export type * from "./records";
+export type { Experience };
 
 /** Everybody the published archive holds, and on the preview stage everybody the drafts add, in the order of the alphabet. */
 export const getSaints = async () => [...library().saints.values()].filter((saint) => saint.href);
@@ -40,6 +43,18 @@ export const getTradition = async (slug: string) => library().traditions.get(slu
 
 export const getPilgrimages = async () => [...library().pilgrimages.values()];
 export const getPilgrimage = async (slug: string) => library().pilgrimages.get(slug);
+
+/** What can be entered: the published pilgrimages, the constellation and the pond, in the order of a day. */
+export async function getExperiences(): Promise<Experience[]> {
+  const { pilgrimages, art } = library();
+  return EXPERIENCES.filter(({ slug, pilgrimage }) => !pilgrimage || pilgrimages.has(slug)).map((experience) => ({
+    ...experience,
+    href: `/experiences/${experience.slug}` as Route,
+    scene: art(experience.scene),
+    print: art(experience.print),
+    arch: art(experience.arch)
+  }));
+}
 
 /** Who is connected with whom. */
 export const getNetwork = async (): Promise<{ saints: Saint[]; relations: Relation[]; circles: Circle[] }> => {
