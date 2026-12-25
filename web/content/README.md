@@ -56,6 +56,15 @@ In the text:
 | `![Haridas Thakur](saint:sri-haridas-thakur)` on its own line | A small portrait that leads to that saint |
 | `![](/art/journal/a-branch-for-each-soul-2.webp)` on its own line | A picture between two paragraphs, described in `art.json` |
 
+## What leads from one thing to another
+
+| In the note of | Write | For |
+| --- | --- | --- |
+| a saint | `moments`: a `place`, a sentence, and the `chapters` of the life that tell of it | What stands beside the map of this life |
+| a collection | `pilgrimage: twelve-forests` | Its stops at the end of the collection, each of them a way in |
+| a story to watch | `film.still` | One picture out of the film, seen before it plays |
+| a tradition | `banner` | The picture its own page opens with, where that is not its print |
+
 ## A picture
 
 Put it in `public/art/` as WebP, twice as large as anybody sees it: 800 px wide for posters, prints and arches, 2400 px for
