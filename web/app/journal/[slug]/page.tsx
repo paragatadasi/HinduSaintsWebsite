@@ -41,7 +41,7 @@ export default async function EssayPage({ params }: PageProps<"/journal/[slug]">
   return (
     <>
       <PageOpening title={title} over={`${text.minutes} min read`}>
-        <Morph name={`reading-${slug}`}>
+        <Morph of="reading" slug={slug}>
           <div className={styles.picture} style={vars({ "--own": `${picture.width}px`, "--ratio": picture.width / picture.height })}><Picture of={picture} sizes="(width < 720px) 90vw, 41rem" first /></div>
         </Morph>
         {saint && <Action href={`/sit/${saint.slug}`} tone="accent">Sit with <em>{saint.shortName}</em></Action>}

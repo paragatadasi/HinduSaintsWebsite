@@ -37,7 +37,7 @@ export default async function SitPage({ params }: PageProps<"/sit/[slug]">) {
       ratio={pictures[0].width / pictures[0].height}
       scenes={scenes.map((scene, place) => ({ ...scene, picture: <Picture of={pictures[place]} fill sizes="100vw" first={place === 0} /> }))}
       open={!present && !words.length && !invitation}
-      face={!present && <Morph name={`saint-${slug}`}><Afloat saint={saint} size="var(--face)" first /></Morph>}
+      face={!present && <Morph of="saint" slug={slug}><Afloat saint={saint} size="var(--face)" first /></Morph>}
     >
       <h1 className="type-title"><Lean>{leaningName(shortName)}</Lean></h1>
       {invitation && <p className="type-heading">{invitation}</p>}

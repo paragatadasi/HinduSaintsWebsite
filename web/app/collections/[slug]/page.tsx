@@ -48,7 +48,7 @@ export default async function CollectionPage({ params }: PageProps<"/collections
             {readings.length > 0 && (
               <section className={`page ${styles.begin}`}>
                 <h2 className="type-title"><Lean>Where to *begin*</Lean></h2>
-                <ul>{readings.map((reading) => <li key={reading.href}><Morph name={`reading-${reading.slug}`}><Poster reading={reading} /></Morph></li>)}</ul>
+                <ul>{readings.map((reading) => <li key={reading.href}><Morph of="reading" slug={reading.slug}><Poster reading={reading} /></Morph></li>)}</ul>
               </section>
             )}
             {parts.map((part) => (

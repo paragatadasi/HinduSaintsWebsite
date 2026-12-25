@@ -28,7 +28,7 @@ export function ToRead({ story }: { story: Story }) {
         over={[over, `${text.minutes} min read`].filter(Boolean).join(" · ")}
         lead={opening === firstWords(text.markdown) ? undefined : opening}
       >
-        <Morph name={`reading-${slug}`}>
+        <Morph of="reading" slug={slug}>
           {opensWide
             ? <div className={styles.painting} style={vars({ "--own": `${picture.width}px` })}><Picture of={picture} sizes="(width < 720px) 90vw, 50rem" first /></div>
             : <div className={styles.portrait}>{portrait ? <Crop of={portrait} framing="circle" sizes="16rem" first /> : <Picture of={picture} fill sizes="16rem" first />}</div>}

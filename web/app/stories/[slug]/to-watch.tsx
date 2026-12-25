@@ -17,7 +17,7 @@ export async function ToWatch({ story, film }: { story: Story; film: FilmRecord 
   return (
     <>
       <div className={`page ${styles.watch}`}>
-        <Morph name={`reading-${slug}`}><div className={styles.film}><Film film={film} title={plain(title)} poster={picture} /></div></Morph>
+        <Morph of="reading" slug={slug}><div className={styles.film}><Film film={film} title={plain(title)} poster={picture} /></div></Morph>
         <div className={styles.caption}>
           <p className="type-caps quiet">{promise}</p>
           <h1 className="type-hero"><Lean>{title}</Lean></h1>

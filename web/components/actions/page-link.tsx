@@ -3,8 +3,9 @@
 import type { Route } from "next";
 import Link from "next/link";
 import { useState, type ComponentProps } from "react";
+import { slugOf } from "@/lib/params";
 
-type Props = Omit<ComponentProps<typeof Link>, "href" | "prefetch"> & {
+type Props = Omit<ComponentProps<typeof Link>, "href" | "prefetch" | "transitionTypes"> & {
   href: string;
   /** For the links around every page. Whatever they lead to is not fetched before somebody reaches for it. */
   later?: boolean;
@@ -17,11 +18,21 @@ type Props = Omit<ComponentProps<typeof Link>, "href" | "prefetch"> & {
 export function PageLink({ href, later, ...props }: Props) {
   const [reached, setReached] = useState(false);
   if (href.startsWith("#")) {
-    const { children, onClick, replace: _, scroll: __, transitionTypes: ___, ...link } = props;
+    const { children, onClick, replace: _, scroll: __, ...link } = props;
     return <a {...link} href={href} onClick={(event) => { tellNext(); onClick?.(event); }}>{children}</a>;
   }
   const reach = () => setReached(true);
-  return <Link {...props} href={href as Route} prefetch={reached || (later ? false : "auto")} onPointerEnter={reach} onFocus={reach} />;
+  const whose = slugOf(href);
+  return (
+    <Link
+      {...props}
+      href={href as Route}
+      prefetch={reached || (later ? false : "auto")}
+      transitionTypes={whose ? [whose] : undefined}
+      onPointerEnter={reach}
+      onFocus={reach}
+    />
+  );
 }
 
 /**

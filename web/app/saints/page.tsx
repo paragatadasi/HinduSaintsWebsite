@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Action } from "@/components/actions/action";
 import { Band } from "@/components/frame/band";
 import { Cover } from "@/components/pictures/cover";
+import { Morph } from "@/components/pictures/morph";
 import { FindableWall } from "@/components/shelves/findable-wall";
 import { getGreeting, getSaints } from "@/lib/library";
 import { Portraits } from "./portraits";
@@ -30,8 +31,10 @@ export default async function SaintsPage() {
           title: saint.name,
           names: [saint.shortName, ...saint.alsoKnownAs].filter((name) => name !== saint.name),
           about: [...saint.places, ...saint.traditions].map(({ name }) => name),
-          // Somebody who is in the fan already is found there (portraits.tsx).
-          card: <div id={greeting.includes(saint) ? undefined : saint.slug} tabIndex={-1} className={styles.saint}><Cover saint={saint} /></div>
+          // Somebody who is in the fan already is found there (portraits.tsx), and grows into their page from there.
+          card: greeting.includes(saint)
+            ? <div className={styles.saint}><Cover saint={saint} /></div>
+            : <Morph of="saint" slug={saint.slug}><div id={saint.slug} tabIndex={-1} className={styles.saint}><Cover saint={saint} /></div></Morph>
         }))}
       />
       <Band>

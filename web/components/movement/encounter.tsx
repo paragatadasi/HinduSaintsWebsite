@@ -7,6 +7,7 @@ import { SunButton } from "@/components/actions/sun-button";
 import { Cover, type CoverSaint } from "@/components/pictures/cover";
 import { Morph } from "@/components/pictures/morph";
 import { useJourney } from "@/lib/journey";
+import { slugOf } from "@/lib/params";
 import { Deck } from "./deck";
 import { Counter, DeckControls } from "./deck-controls";
 import styles from "./encounter.module.css";
@@ -36,7 +37,7 @@ export function Encounter({ saints, children, deck: shared }: Props) {
 
   useEffect(() => {
     if (!towards) return;
-    const leave = setTimeout(() => router.push(towards), matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : GLANCE);
+    const leave = setTimeout(() => router.push(towards, { transitionTypes: [slugOf(towards)!] }), matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : GLANCE);
     // Also when somebody left another way: the page stays in memory, and the sun has to rise again.
     return () => {
       clearTimeout(leave);
@@ -60,7 +61,7 @@ export function Encounter({ saints, children, deck: shared }: Props) {
         shape="fan"
         label="Saints"
         deck={deck}
-        cards={saints.map((saint, index) => ({ key: saint.slug, name: saint.name, card: <Morph name={`saint-${saint.slug}`}><Cover saint={saint} sizes="20rem" first={index < 2 || index === saints.length - 1} /></Morph> }))}
+        cards={saints.map((saint, index) => ({ key: saint.slug, name: saint.name, card: <Morph of="saint" slug={saint.slug}><Cover saint={saint} sizes="20rem" first={index < 2 || index === saints.length - 1} /></Morph> }))}
       />
       <div className={`page type-action ${styles.foot}`}>
         <Counter deck={deck} />

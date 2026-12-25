@@ -80,7 +80,7 @@ export default async function HomePage() {
         <Band>
           <SectionHead title="From the *Journal*"><Action href="/journal" tone="accent">All essays</Action></SectionHead>
           <ul className={`row ${styles.essays}`}>
-            {essays.slice(0, 3).map(({ slug, title, href, text, opening = "", picture }) => <li key={slug}><EssayPrint title={title} href={href} over={`${text.minutes} min read`} opening={opening} picture={picture} name={`reading-${slug}`} /></li>)}
+            {essays.slice(0, 3).map(({ slug, title, href, text, opening = "", picture }) => <li key={slug}><EssayPrint title={title} href={href} over={`${text.minutes} min read`} opening={opening} picture={picture} /></li>)}
           </ul>
         </Band>
       )}
@@ -98,7 +98,7 @@ export default async function HomePage() {
 const MOST = 24;
 const newestFirst = (left: Story, right: Story) => (right.posted ?? "").localeCompare(left.posted ?? "");
 
-const cardOf = (reading: Reading) => ({ key: reading.slug, name: plain(reading.title), card: <Morph name={`reading-${reading.slug}`}><Poster reading={reading} /></Morph> });
+const cardOf = (reading: Reading) => ({ key: reading.slug, name: plain(reading.title), card: <Morph of="reading" slug={reading.slug}><Poster reading={reading} /></Morph> });
 
 /** People whose own words are in the library. The wheel has four places, and the last names step in for drafts. */
 const PLACES = 4;

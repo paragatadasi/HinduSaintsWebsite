@@ -50,7 +50,7 @@ export default async function SaintLayout({ params, children }: LayoutProps<"/sa
         title={leaningName(name)}
         ground={ground}
         picture={portrait && fillsCover(portrait)
-          ? <Morph name={`saint-${slug}`}><Crop of={portrait} framing="opening" sizes="(width < 720px) 100vw, 50vw" print={portrait} first /></Morph>
+          ? <Morph of="saint" slug={slug}><Crop of={portrait} framing="opening" sizes="(width < 720px) 100vw, 50vw" print={portrait} first /></Morph>
           : <span className={styles.blank}>{portrait ? <Medallion portrait={portrait} name={name} ground={ground} size="var(--size-sun)" printed /> : <Icon name="lotus" />}</span>}
         over={(born || samadhi) && <LifeDates born={born?.text} samadhi={samadhi?.text} />}
         lead={lead}

@@ -52,7 +52,7 @@ export default async function LotusPondPage() {
 /** The one somebody sits beside. Their words only if the library has some. */
 const Companion = ({ saint, words, first }: { saint: Saint; words?: Profile["words"][number]; first: boolean }) => (
   <>
-    <Morph name={`saint-${saint.slug}`}><Afloat saint={saint} size="100%" first={first} /></Morph>
+    <Morph of="saint" slug={saint.slug}><Afloat saint={saint} size="100%" first={first} /></Morph>
     <h2 className="type-chapter">{saint.shortName}</h2>
     {words && <p className="type-body"><em>“{words.text}”</em></p>}
     <Action href={`/sit/${saint.slug}`} line>Sit with {saint.shortName}</Action>

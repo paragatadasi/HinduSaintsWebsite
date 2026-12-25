@@ -56,9 +56,9 @@ export default async function TraditionPage({ params }: PageProps<"/traditions/[
 }
 
 /** With a print, a coloured ground. Without one, words are enough. */
-function Opening({ tradition: { href, name, over, ground, picture, summary, saints } }: { tradition: Tradition }) {
+function Opening({ tradition: { slug, href, name, over, ground, picture, summary, saints } }: { tradition: Tradition }) {
   const save = <Save item={{ href, title: name, kind: "Tradition" }} />;
   return picture
-    ? <Hero title={name} ground={ground} over={over} lead={summary} picture={<Mounted of={picture} />}>{save}</Hero>
+    ? <Hero title={name} ground={ground} over={over} lead={summary} picture={<Mounted of={picture} slug={slug} />}>{save}</Hero>
     : <PageOpening title={name} over={over ?? (saints.length === 1 ? "1 saint" : `${saints.length} saints`)} lead={summary}>{save}</PageOpening>;
 }

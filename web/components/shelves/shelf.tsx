@@ -2,6 +2,7 @@ import type { ReactElement, ReactNode } from "react";
 import { Band } from "@/components/frame/band";
 import { Cover } from "@/components/pictures/cover";
 import { Entry } from "@/components/pictures/entry";
+import { Morph } from "@/components/pictures/morph";
 import { Poster } from "@/components/pictures/poster";
 import { Print } from "@/components/pictures/print";
 import { SectionHead } from "@/components/type/section-head";
@@ -27,7 +28,7 @@ function Shelf({ title, tool, id, layout, children }: Props & { layout: "wall" |
 
 /** People, as covers. */
 export const SaintShelf = ({ saints, ...shelf }: Props & { saints: Saint[] }) =>
-  <Shelf {...shelf} layout="wall">{saints.map((saint) => <Cover key={saint.slug} saint={saint} />)}</Shelf>;
+  <Shelf {...shelf} layout="wall">{saints.map((saint) => <Morph key={saint.slug} of="saint" slug={saint.slug}><Cover saint={saint} /></Morph>)}</Shelf>;
 
 /** Stories, films, essays and collections, as posters. */
 export const ReadingShelf = ({ readings, ...shelf }: Props & { readings: Reading[] }) =>

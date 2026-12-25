@@ -161,7 +161,7 @@ export default async function DesignPage() {
         <div className={styles.water}>{[hard[4], hard[2], blank].map((saint) => <Afloat key={saint.slug} saint={saint} size="var(--size-sun)" />)}</div>
       </Band>
 
-      <SaintShelf title="A shelf of *saints*" saints={wall.slice(0, 6)} tool={<Action href="/saints" arrow="right">All saints</Action>} />
+      <SaintShelf title="A shelf of *saints*" saints={wall.slice(5, 11)} tool={<Action href="/saints" arrow="right">All saints</Action>} />
       <ReadingShelf title="A shelf of *readings*" readings={[...stories.slice(0, 2), ...essays.slice(0, 1), ...collections.slice(0, 1)]} />
       <PrintShelf title="Places and *traditions*" places={[...places.slice(0, 5), places.at(-1)!]} traditions={traditions.slice(0, 2)} />
       <LineShelf title="A shelf of *lines*" lines={await getLines([baba, stories[0], essays[0], places[0], traditions[0], collections[0]])} />
@@ -199,13 +199,13 @@ export default async function DesignPage() {
         </Scene>
       </Band>
 
-      {places.filter(({ slug }) => slug === "shirdi" || slug === "alandi").map(({ slug, name, region, ground, picture, ...place }) => (
+      {places.filter(({ slug }) => slug === "arunachala" || slug === "alandi").map(({ slug, name, region, ground, picture, ...place }) => (
         <Hero
           key={slug}
           title={name}
           ground={ground}
           over={region}
-          picture={picture ? <Mounted of={picture} /> : <PlaceMap slug={slug} spot={spotOfPlace({ slug, ...place })} others={[]} />}
+          picture={picture ? <Mounted of={picture} slug={slug} /> : <PlaceMap slug={slug} spot={spotOfPlace({ slug, ...place })} others={[]} />}
         >
           {picture && <Locator slug={slug} spot={spotOfPlace({ slug, ...place })!} />}
         </Hero>

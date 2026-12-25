@@ -69,7 +69,7 @@ function Opening({ place, places }: { place: Place; places: Place[] }) {
       ground={ground}
       over={over}
       lead={summary}
-      picture={picture ? <Mounted of={picture} /> : <PlaceMap slug={slug} spot={spot} shape={shape} others={spotsOf(places.filter((other) => other !== place))} />}
+      picture={picture ? <Mounted of={picture} slug={slug} /> : <PlaceMap slug={slug} spot={spot} shape={shape} others={spotsOf(places.filter((other) => other !== place))} />}
     >
       {picture && spot && <Locator slug={slug} spot={spot} />}
       {save}

@@ -22,7 +22,7 @@ export function People({ saints, first }: Props) {
       {saints.map((saint, index) => (
         <Introduction
           key={saint.slug}
-          sheet={<Morph name={`saint-${saint.slug}`}><Cover saint={saint} sizes="(width < 720px) 66vw, 20rem" first={first && index === 0} /></Morph>}
+          sheet={<Morph of="saint" slug={saint.slug}><Cover saint={saint} sizes="(width < 720px) 66vw, 20rem" first={first && index === 0} /></Morph>}
           words={saint.summary ? <Lean>{sentences(saint.summary, saints.length > 1 ? 240 : 340)}</Lean> : undefined}
           action={saint.href ? <Action href={saint.href} arrow="right" tone="accent">Meet {saint.shortName}</Action> : undefined}
         />

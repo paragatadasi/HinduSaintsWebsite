@@ -30,7 +30,7 @@ export default async function StoriesPage() {
           {essays.length > 0 && <JournalLine essays={essays} />}
         </Band>
       )}
-      {stories.length > 0 && <StoryWall stories={stories.toSorted(newestFirst).map((story) => ({ ...findable(story), key: story.slug, film: story.kind === "Film", card: <Morph name={`reading-${story.slug}`}><Poster reading={story} sizes="(width < 720px) 50vw, 22rem" /></Morph> }))} />}
+      {stories.length > 0 && <StoryWall stories={stories.toSorted(newestFirst).map((story) => ({ ...findable(story), key: story.slug, film: story.kind === "Film", card: <Morph of="reading" slug={story.slug}><Poster reading={story} sizes="(width < 720px) 50vw, 22rem" /></Morph> }))} />}
     </>
   );
 }

@@ -95,7 +95,7 @@ export function Timeline({ people, rows, first }: { people: Person[]; rows: Row[
             title={leaningName(name)}
             over={dates ?? "No dates recorded"}
             picture={portrait && fillsCover(portrait)
-              ? <Morph name={`saint-${slug}`}><Crop of={portrait} framing="cover" sizes="(width < 1080px) 8rem, 16rem" print={portrait} decorative /></Morph>
+              ? <Morph of="saint" slug={slug}><Crop of={portrait} framing="cover" sizes="(width < 1080px) 8rem, 16rem" print={portrait} decorative /></Morph>
               : <Medallion portrait={portrait} name={name} ground={ground} size="min(100%, var(--size-sun))" />}
             actions={(
               <>

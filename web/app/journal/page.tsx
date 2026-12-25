@@ -22,7 +22,7 @@ export default async function JournalPage() {
       <Band>
         <ul className="row">
           {essays.map(({ slug, href, title, opening = "", picture, text }, index) => (
-            <li key={slug}><EssayPrint title={title} href={href} over={`${text.minutes} min read`} opening={opening} picture={picture} name={`reading-${slug}`} first={index < 4} /></li>
+            <li key={slug}><EssayPrint title={title} href={href} over={`${text.minutes} min read`} opening={opening} picture={picture} first={index < 4} /></li>
           ))}
         </ul>
       </Band>
