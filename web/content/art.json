@@ -584,6 +584,16 @@
     "toned": true,
     "note": "The photograph of sri-shirdi-sai-baba.webp, closer and sharper. Published post of 15 October 2025: hindusaints.org/media/instagram-media/2026-06-17/dp0t9acdpip-10-ed0e4051-4bee-42e0-881d-fa43515e0ce9.jpg, rows 0–871 of 1800. A quotation begins below. 1440 × 871 px: a larger original is needed for anything wider."
   },
+  "/art/portraits/sri-paramahansa-ramakrishna-2.webp": {
+    "width": 384,
+    "height": 616,
+    "alt": "Sri Ramakrishna sits cross-legged, bare-chested, with a cloth over his shoulder and his fingers laid together. Old photograph.",
+    "kind": "photograph",
+    "face": [0.5365, 0.185, 0.2656, 0.1786],
+    "ground": "teal",
+    "toned": true,
+    "note": "Study: cover-ram.jpg (a slide of his published profile), columns 30–414, rows 516–1132 of 1350. The corners of the photograph are rounded there, so the crop stays inside them. Only 384 × 616 px: a larger original is needed. The archive's own portrait shows him standing, with a small face. It stays among his pictures."
+  },
   "/art/portraits/sri-sarada-devi.webp": {
     "width": 516,
     "height": 666,

@@ -243,7 +243,8 @@ export function profileOf({ records, notes, saints, stories, collections, essays
     life: life ? { ...text(life), title: note?.lifeTitle ?? "The *life*" } : undefined,
     moments: Object.fromEntries((note?.moments ?? []).map((moment) => [moment.place, { text: moment.text, chapters: chapters.filter(({ title }) => moment.chapters.includes(title)) }])),
     words: note?.words ?? [],
-    gallery: record?.gallery ?? [],
+    // An editor may have chosen another portrait. The one of the archive is then among the pictures.
+    gallery: [...(note?.portrait && record?.portrait ? [record.portrait] : []), ...(record?.gallery ?? [])],
     sources: uniqueSources([note?.source, ...(note?.sources ?? []), ...(record?.sources ?? [])]),
     connections: relations.flatMap(({ between: [one, other], kind, account, source }) => {
       const them = saints.get(one === slug ? other : one);
