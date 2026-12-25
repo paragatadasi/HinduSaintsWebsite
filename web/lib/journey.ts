@@ -22,12 +22,14 @@ export type Journey = {
   kept: Kept[];
   /** Slugs of the saints whose pages were opened, newest first. */
   met: string[];
+  /** Addresses of the stories, essays and collections that were opened, newest first. */
+  read: string[];
   /** The stop each pilgrimage was left at. */
   paused: Record<string, string>;
 };
 
 const KEY = "my-journey";
-const EMPTY: Journey = { kept: [], met: [], paused: {} };
+const EMPTY: Journey = { kept: [], met: [], read: [], paused: {} };
 
 const listeners = new Set<() => void>();
 let current: Journey | undefined;
@@ -51,12 +53,17 @@ function write(change: Partial<Journey>) {
   for (const listener of listeners) listener();
 }
 
+const newest = (one: string, all: string[]) => [one, ...all.filter((other) => other !== one)];
 const same = (left: Pick<Kept, "href" | "words">) => (right: Kept) => left.href === right.href && left.words === right.words;
 
 export const keep = (item: Kept) => write({ kept: [item, ...read().kept.filter((other) => !same(item)(other))] });
 export const letGo = (item: Pick<Kept, "href" | "words">) => write({ kept: read().kept.filter((other) => !same(item)(other)) });
-export const meet = (slug: string) => read().met[0] !== slug && write({ met: [slug, ...read().met.filter((other) => other !== slug)] });
+export const meet = (slug: string) => write({ met: newest(slug, read().met) });
+export const visit = (href: string) => write({ read: newest(href, read().read) });
 export const pauseAt = (pilgrimage: string, stop: string) => write({ paused: { ...read().paused, [pilgrimage]: stop } });
+
+/** The journey at this moment, for a page that should not change under somebody's hands. */
+export const journeyNow = () => read();
 
 export const isKept = (journey: Journey, item: Pick<Kept, "href" | "words">) => journey.kept.some(same(item));
 
