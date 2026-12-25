@@ -39,7 +39,8 @@ export function Rail({ title, id, children }: Props) {
           <IconButton ring icon="arrow-right" label="Further" disabled={ends.end} onClick={() => move(1)} />
         </span>
       </SectionHead>
-      <ul ref={rail} className={styles.rail}>{children.map((child, index) => <li key={index}>{child}</li>)}</ul>
+      {/* Pictures alone cannot be reached with a keyboard, so the rail itself can. */}
+      <ul ref={rail} className={styles.rail} tabIndex={ends.start && ends.end ? undefined : 0}>{children.map((child, index) => <li key={index}>{child}</li>)}</ul>
     </section>
   );
 }

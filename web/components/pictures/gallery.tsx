@@ -20,7 +20,7 @@ export function Gallery({ title, name, pictures }: Props) {
         const ratio = picture.width / picture.height;
         return (
           <figure key={picture.src} className={styles.picture} style={vars({ "--ratio": ratio })}>
-            <Picture of={picture} sizes={`(width < 720px) 78vw, ${Math.ceil(24 * ratio)}rem`} />
+            <Picture of={picture} sizes={`(width < 720px) 78vw, ${Math.ceil(24 * ratio)}rem`} decorative={Boolean(caption)} />
             {(caption || picture.credit) && (
               <figcaption className="type-small quiet">
                 {caption}{picture.credit && <span className={styles.credit}>{picture.credit}</span>}
