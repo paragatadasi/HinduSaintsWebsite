@@ -19,7 +19,8 @@
     -webkit-text-size-adjust: 100%;
   }
 
-  html:has([data-ribbon]) {
+  /* Pages somebody visited before are still in the document, hidden. Their ribbon does not count. */
+  html:has([data-ribbon]:not([style*="display: none"], [style*="display: none"] *)) {
     --clear: calc(var(--height-header) + var(--height-ribbon) + var(--space-6));
   }
 

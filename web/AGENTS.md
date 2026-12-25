@@ -75,6 +75,8 @@ somebody else's words, and never write "coming soon".
   an effect, stop films there, and use `useId` for ids.
 - **A hidden page still hears the address.** `useSearchParams` and `usePathname` change in it while somebody is elsewhere.
   Never copy them into state: take what the address says from the props of your page (`app/search/`).
+- **A hidden page is still a neighbour in the document**, behind the page that is shown. `:last-child` and `:has(+ …)`
+  can meet it, and so can `:has()` on `html`. Let a part of a page look back at the one before it (`band.module.css`).
 - `next dev` loads nothing ahead. Judge speed and the growing covers only with `npm run build && npm start`.
 - `searchParams`, `cookies()` and anything random need `<Suspense>` around them. Everything else is built once.
 - There are no route options such as `dynamic` or `revalidate` in this setup. They break the build.

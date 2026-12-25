@@ -93,11 +93,7 @@
     /* What was chosen stays in sight while a long list scrolls by. */
     .beside > :last-child {
       position: sticky;
-      top: calc(var(--height-header) + var(--space-6));
-    }
-
-    html:has([data-ribbon]) .beside > :last-child {
-      top: calc(var(--height-header) + var(--height-ribbon) + var(--space-6));
+      top: var(--clear);
     }
   }
 }

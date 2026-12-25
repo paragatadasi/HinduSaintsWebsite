@@ -1,12 +1,13 @@
 .band {
-  padding-top: var(--space-9);
+  padding-block: var(--space-9);
 }
 
-/* Bands on the same ground share the air between them. Where the ground changes, both keep their own. */
-.band[data-ground],
-.band:last-child,
-.band:has(+ [data-ground]) {
-  padding-bottom: var(--space-9);
+/*
+ * Bands on the same ground share the air between them. Where the ground changes, both keep their own. The rule looks
+ * back and never ahead: behind the page that is shown, the pages somebody visited before are still in the document.
+ */
+.band:not([data-ground]) + .band:not([data-ground]) {
+  padding-top: 0;
 }
 
 .inside {
