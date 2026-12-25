@@ -124,3 +124,7 @@ Nothing in a portrait is generated, retouched or cut out.
 - **24 December, morning.** First version finished and tested on Android 7.1, 11 and
   15, still in the old look: [picture](app/first-version.jpg),
   [film](app/first-version.mp4). Started on the new one.
+
+**The plan on a saint's page is chosen.** Eighteen versions were compared side by side on up to
+fourteen saints, very long names included. The choice is a square panel of glass in the colour of
+the cover, attached to the right side of the screen, with the plan in one colour.

@@ -20,9 +20,8 @@ import org.hindusaints.kiosk.core.withAlpha
 import org.hindusaints.kiosk.image.Cover
 
 /**
- * Where to find a saint. On the right side of the screen the cover steps down into the paper, and there it holds the
- * rooms as a small plan with the way from the tablet, and the number of the vitrine. It has the colour of the
- * cover, without an edge, and grows lighter on its way down over the paper.
+ * Where to find a saint: a panel of tinted glass that comes in from the right side of the screen, over the edge between
+ * cover and paper. It holds the rooms as a small plan with the way from the tablet, and the number of the vitrine.
  * Everything is measured from the edge between cover and paper, so up is less than 0.
  */
 class Finder(private val museum: Museum, private val vitrine: Vitrine, cover: Cover) {
@@ -50,12 +49,11 @@ class Finder(private val museum: Museum, private val vitrine: Vitrine, cover: Co
     private val going = Anim(0f)
     private val paint = Paint(Paint.ANTI_ALIAS_FLAG)
 
-    /** The colour of the cover for as long as the cover goes on, so no edge shows there, then slowly a lighter one. */
+    /** Tinted glass. The lower edge of the cover is straight, so a gradient is all the blur it takes. */
     private val pane = Paint(Paint.DITHER_FLAG).apply {
-        val light = blend(Palette.PAPER, ground.color, if (ground.dark) 0.82f else 0.62f)
-        val steps = 8
-        val colors = IntArray(steps + 1) { step -> (step / steps.toFloat()).let { blend(ground.color, light, it * it * (3f - 2f * it)) } }
-        shader = LinearGradient(0f, 0f, 0f, below, colors, null, Shader.TileMode.CLAMP)
+        val over = blend(ground.color, ground.words, if (ground.dark) 0.09f else 0.05f)
+        val under = blend(Palette.PAPER, ground.color, if (ground.dark) 0.84f else 0.66f)
+        shader = LinearGradient(0f, -SOFT, 0f, SOFT, over, under, Shader.TileMode.CLAMP)
     }
     private val line = Paint(Paint.ANTI_ALIAS_FLAG).apply {
         style = Paint.Style.STROKE
@@ -112,6 +110,9 @@ class Finder(private val museum: Museum, private val vitrine: Vitrine, cover: Co
         const val COLUMN = 130f
         const val QUIET = 0.8f
         const val SEAM = 0.9f
+
+        /** The edge of the cover is seen through the panel without its sharpness. */
+        const val SOFT = 46f
 
         fun blend(one: Int, other: Int, part: Float): Int {
             fun channel(at: Int) = ((one ushr at and 0xFF) * (1f - part) + (other ushr at and 0xFF) * part).toInt() shl at
