@@ -56,6 +56,17 @@ In the text:
 | `![Haridas Thakur](saint:sri-haridas-thakur)` on its own line | A small portrait that leads to that saint |
 | `![](/art/journal/a-branch-for-each-soul-2.webp)` on its own line | A picture between two paragraphs, described in `art.json` |
 
+## A picture
+
+Put it in `public/art/` as WebP, twice as large as anybody sees it: 800 px wide for posters, prints and arches, 2400 px for
+scenes and banners. Many of today's pictures come from the study and are much smaller. `art.json` notes which ones.
+
+Describe it in `art.json`: its size, `alt` for people who cannot see it, its `kind`, and who made it (`credit`). Where a face
+or another heart of the picture has to stay in sight, `focus` says where it is, in percent from the left and from the top.
+
+**A better version gets a new name**, such as `keep-shama-with-you-2.webp`, and the text gets the new name, too. Under the
+old one, browsers go on showing the old picture for a month.
+
 ## What must stay true
 
 - A quotation is given with its source, in its original language where we have it, and never invented or completed.
