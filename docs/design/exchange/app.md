@@ -98,6 +98,10 @@ Nothing in a portrait is generated, retouched or cut out.
 
 ## Log
 
+- **25 December, plan chosen.** Eighteen versions of the small plan on a saint's page were
+  compared side by side on up to fourteen saints, very long names included. The choice: a
+  square glass panel in the colour of the cover, attached to the right side of the screen,
+  with the plan in one colour.
 - **25 December, late.** A saint's page shows their vitrine on a faint plan
   printed on the cover and leads there. The plan then draws the shelf, counted from the top.
   Any vitrine shows the shortest way from the tablet, and the pilgrimage passes them all.
@@ -124,7 +128,3 @@ Nothing in a portrait is generated, retouched or cut out.
 - **24 December, morning.** First version finished and tested on Android 7.1, 11 and
   15, still in the old look: [picture](app/first-version.jpg),
   [film](app/first-version.mp4). Started on the new one.
-
-**The plan on a saint's page is chosen.** Eighteen versions were compared side by side on up to
-fourteen saints, very long names included. The choice is a square panel of glass in the colour of
-the cover, attached to the right side of the screen, with the plan in one colour.
