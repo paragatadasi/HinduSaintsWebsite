@@ -1,5 +1,5 @@
 ---
-status: draft
+status: published
 name: Paramānanda Dāsa
 summary: Surabhi Kund is also believed to be the site of the samadhi of Paramānanda Dāsa, one of the Ashtachap poets.
 places: [vraj]

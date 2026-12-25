@@ -1,5 +1,5 @@
 ---
-status: draft
+status: published
 name: Guru Tegh Bahadur
 page: false
 alsoKnownAs: [Tyag Mal]

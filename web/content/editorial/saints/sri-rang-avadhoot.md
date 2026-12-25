@@ -1,5 +1,5 @@
 ---
-status: draft
+status: published
 shortName: Rang Avadhoot
 alsoKnownAs: [Ranga Avadhuta]
 words:

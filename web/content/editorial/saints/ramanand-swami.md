@@ -1,5 +1,5 @@
 ---
-status: draft
+status: published
 name: Ramanand Swami
 page: false
 alsoKnownAs: [Rama Sharma]

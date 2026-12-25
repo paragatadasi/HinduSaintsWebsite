@@ -1,5 +1,5 @@
 ---
-status: draft
+status: published
 name: Adi Shankaracharya
 page: false
 alsoKnownAs: [Adi Shankara, Shankara]

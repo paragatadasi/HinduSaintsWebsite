@@ -1,5 +1,5 @@
 ---
-status: draft
+status: published
 name: Arunagirinathar
 page: false
 born:

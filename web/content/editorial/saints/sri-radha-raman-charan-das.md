@@ -1,5 +1,5 @@
 ---
-status: draft
+status: published
 alsoKnownAs: [Śrī Rādhāramaṇa Caraṇa Dāsa Deva, Raicharan, Radharaman Charan Das, Baba Mahashaya]
 summary: |-
   Śrī Rādhāramaṇa Caraṇa Dāsa Deva, known as Raicharan when he was young, had searched intensely for his guru.

@@ -1,5 +1,5 @@
 ---
-status: draft
+status: published
 shortName: Mahavatar Babaji
 alsoKnownAs: [Kriya Babaji]
 summary: Babaji made a promise that he will remain in the world, in physical form, until every soul has attained liberation.

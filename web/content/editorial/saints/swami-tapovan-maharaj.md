@@ -1,5 +1,5 @@
 ---
-status: draft
+status: published
 name: Swami Tapovan Maharaj
 page: false
 alsoKnownAs: [Swami Tapovanam]

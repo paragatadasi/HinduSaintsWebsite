@@ -1,5 +1,5 @@
 ---
-status: draft
+status: published
 name: Visoba Khechar
 page: false
 alsoKnownAs: [Visoba Khechara, Visoba Saraf]

@@ -1,5 +1,5 @@
 ---
-status: draft
+status: published
 name: Vasudevananda Saraswati
 page: false
 alsoKnownAs: [Tembe Swami, Vasudevanand Saraswati]

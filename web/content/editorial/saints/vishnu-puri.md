@@ -1,5 +1,5 @@
 ---
-status: draft
+status: published
 name: Vishnu Puri
 page: false
 alsoKnownAs: [Vishnupuri Sannyasi]

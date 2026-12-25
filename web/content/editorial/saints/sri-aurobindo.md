@@ -1,5 +1,5 @@
 ---
-status: draft
+status: published
 name: Sri Aurobindo
 page: false
 alsoKnownAs: [Aurobindo Ghose]

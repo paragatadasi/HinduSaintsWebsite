@@ -1,5 +1,5 @@
 ---
-status: draft
+status: published
 name: Veda Vyasa
 summary: It is believed that Veda Vyasa performed tapas at the temple of Siddhivinayak.
 portrait: /art/portraits/veda-vyasa.webp

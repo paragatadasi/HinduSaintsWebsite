@@ -1,5 +1,5 @@
 ---
-status: draft
+status: published
 name: Bhaiji
 page: false
 alsoKnownAs: [Jyotish Chandra Roy]

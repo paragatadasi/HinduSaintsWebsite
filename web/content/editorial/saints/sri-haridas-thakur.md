@@ -1,5 +1,5 @@
 ---
-status: draft
+status: published
 shortName: Haridasa Thakur
 summary: |-
   No account of the lovers of the Divine Name is complete without Haridasa Thakur. Chaitanya Mahaprabhu himself recognized him as Namacharya — Teacher of the Name.

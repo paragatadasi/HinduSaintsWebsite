@@ -1,5 +1,5 @@
 ---
-status: draft
+status: published
 shortName: Shirdi Sai Baba
 ground: night
 born:

@@ -1,5 +1,5 @@
 ---
-status: draft
+status: published
 name: Mule Maharaj
 page: false
 alsoKnownAs: [Balkrishna Mule, Mulye Maharaj]

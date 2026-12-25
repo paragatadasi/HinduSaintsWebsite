@@ -1,5 +1,5 @@
 ---
-status: draft
+status: published
 shortName: Balappa Maharaj
 lifeTitle: "His *life*"
 ---

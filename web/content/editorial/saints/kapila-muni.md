@@ -1,5 +1,5 @@
 ---
-status: draft
+status: published
 name: Kapila Muni
 summary: Once a greedy king visited Kapila Muni, who fed the king with the wish-fulfilling stone Chintamani. The king promptly stole the jewel for himself.
 portrait: /art/portraits/kapila-muni.webp

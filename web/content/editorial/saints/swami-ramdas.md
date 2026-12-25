@@ -1,5 +1,5 @@
 ---
-status: draft
+status: published
 name: Swami Ramdas
 alsoKnownAs: [Papa Ramdas]
 born:

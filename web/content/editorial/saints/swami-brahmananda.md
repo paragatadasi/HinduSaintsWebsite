@@ -1,5 +1,5 @@
 ---
-status: draft
+status: published
 name: Swami Brahmananda
 alsoKnownAs: [Rakhal]
 born:

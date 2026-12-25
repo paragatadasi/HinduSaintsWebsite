@@ -57,7 +57,7 @@ About, and the way through the pilgrimages.
 - **Words on covers, prints and dates are larger** than in the study wherever they were below 12 px.
 - **Pune is not among the places of Baba's life.** The study showed it there because Hazrat Babajan lived there. On this
   site a place belongs to a saint only if it is part of that life.
-- **Nothing filters the wall of saints.** For 162 of 260 no tradition is recorded, so a filter would hide most of them.
+- **Nothing filters the wall of saints.** For 164 of 265 no tradition is recorded, so a filter would hide most of them.
   Search finds everybody, also by their other names.
 
 ## Technology

@@ -1,5 +1,5 @@
 ---
-status: draft
+status: published
 name: Sri Sarada Devi
 alsoKnownAs: [Holy Mother]
 born:

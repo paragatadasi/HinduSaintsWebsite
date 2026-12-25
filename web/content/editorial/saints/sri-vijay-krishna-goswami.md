@@ -1,5 +1,5 @@
 ---
-status: draft
+status: published
 shortName: Bijoy Krishna Goswami
 alsoKnownAs: [Gosaiji]
 summary: |-

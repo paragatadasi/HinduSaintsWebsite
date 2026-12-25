@@ -1,5 +1,5 @@
 ---
-status: draft
+status: published
 name: Dhruv Maharaj
 summary: Madhuvana is the site of Dhruv Maharaj’s penance and blessing.
 portrait: /art/portraits/dhruv-maharaj.webp

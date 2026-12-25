@@ -1,5 +1,5 @@
 ---
-status: draft
+status: published
 name: Bayajibai
 page: false
 summary: Bayajibai would search the woods for Baba so that she could bring him a meal. Her son Tatya grew up beside him.

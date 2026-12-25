@@ -1,5 +1,5 @@
 ---
-status: draft
+status: published
 name: Tulsi Amma
 page: false
 alsoKnownAs: [Tulsiamma]

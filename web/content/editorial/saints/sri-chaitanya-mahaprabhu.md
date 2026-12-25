@@ -1,5 +1,5 @@
 ---
-status: draft
+status: published
 shortName: Chaitanya Mahaprabhu
 lifeTitle: "His *life*"
 ---

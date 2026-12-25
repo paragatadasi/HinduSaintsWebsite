@@ -1,5 +1,5 @@
 ---
-status: draft
+status: published
 shortName: Anandamayi Ma
 alsoKnownAs: [Anandamoyi Ma]
 summary: Sri Anandamayi Ma, lovingly called the Bliss-Permeated Mother, transcended boundaries of caste, creed, and religion. Saints, seekers, and even world leaders were drawn to her gentle radiance and her simple message of universal love.

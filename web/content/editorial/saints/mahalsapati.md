@@ -1,5 +1,5 @@
 ---
-status: draft
+status: published
 name: Mahalsapati
 page: false
 summary: When the young fakir returned to Shirdi, Mahalsapati greeted him as “Sai”. The name stayed.

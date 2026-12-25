@@ -1,5 +1,5 @@
 ---
-status: draft
+status: published
 name: Mirabai
 page: false
 alsoKnownAs: [Mira, Meera]

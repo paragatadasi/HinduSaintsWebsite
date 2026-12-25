@@ -1,5 +1,5 @@
 ---
-status: draft
+status: published
 name: Gopinath Kaviraj
 page: false
 alsoKnownAs: [Mahamahopadhyaya Gopinath Kaviraj]

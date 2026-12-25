@@ -1,5 +1,5 @@
 ---
-status: draft
+status: published
 name: Kakasaheb Dixit
 page: false
 shortName: Kakasaheb

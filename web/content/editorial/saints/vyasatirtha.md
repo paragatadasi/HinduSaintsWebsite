@@ -1,5 +1,5 @@
 ---
-status: draft
+status: published
 name: Vyasatirtha
 page: false
 alsoKnownAs: [Vyasaraja]

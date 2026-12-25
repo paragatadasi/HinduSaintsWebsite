@@ -7,9 +7,9 @@ What came up while building, for the people who can answer it. A slug leads to i
 
 ### Before a draft is published
 
-Everything written for this site is a draft: 162 texts, 347 relations and 3 circles. Of the texts, 20 only shorten a name
-and 30 introduce somebody without a page. Subtitles, introductions and the sentences below collections were written while
-building, so they need your eye most.
+The team approved the profiles and the connections on 25 December 2026: 107 texts about saints, 361 relations and 4
+circles. What is still a draft are 57 texts: 22 stories, 7 collections, 4 essays, 2 pilgrimages, 16 places and 6 traditions.
+Subtitles, introductions and the sentences below collections were written while building, so they need your eye most.
 
 - **35 quotations have no source below them.** A few name it in the sentence before. `guru-and-disciple` has 17 of them.
   The others are in `when-the-disciple-is-far-away`, `around-sri-ramakrishna`, `lovers-of-the-divine-name`,
@@ -27,12 +27,12 @@ building, so they need your eye most.
 - **Names in more than one spelling.** Titles come from the archive, and its own texts often spell them differently: Haridas
   and Haridasa, Vijay and Bijoy Krishna, Maharishi and Maharshi, SriYukteshwar and Yukteswar, "Annamacharua" and
   Annamacharya, Dharmaraj and Dharamraj, Chakrabarti and Chakravorty. The short names here follow the texts.
-- **Only 14 of 260 saints have words of their own**, so most rooms of *Sit with me* are silent: a name, a face, the water.
+- **Only 14 of 265 saints have words of their own**, so most rooms of *Sit with me* are silent: a name, a face, the water.
 
 ### The relations
 
-308 of the 347 were looked up on 25 December 2026. Each has a link to where it is told, and a second reader compared all of
-them with their sources. This is left for a curator:
+322 of the 361 were looked up on 25 December 2026. Each has a link to where it is told, and a second reader compared nearly
+all of them with their sources. They are published. This is left for a curator:
 
 - **Tradition and history differ,** and the words say so. Is the tone right? Samarth Ramdas and Shivaji, Ramananda with
   Kabir and Ravidas, Guru Nanak with Kabir and Ravidas, Mirabai and Ravidas, Dnyaneshwar and Namdev, Surdas and
@@ -41,6 +41,9 @@ them with their sources. This is left for a curator:
   a train. Sombari Baba, Baba Hari Dass and Neem Karoli Baba are linked with `sri-haidakhan-babaji` through the earlier
   Haidakhan Baba, whom devotees see returned in him.
 - **39 have only our own post as their source.** The link below them leads to Instagram.
+- **One side only.** Swami Rama's meetings with Swami Brahmananda Saraswati, Ramana Maharshi and Sri Aurobindo are known from
+  his own memoirs, and the words say so. Sathya Sai Baba's visit to Swami Shivananda is told by his biographer Kasturi.
+- **Taken as the same person:** the "Deohara Baba" of Swami Kriyananda's preface as Devraha Baba.
 - **Alone, or nearly.** For `sri-sindhu-tai-sapkal` nothing sound was found. One person each: `sri-ballu-mama`,
   `sri-jalaram-babaji`, `sri-pamban-swamigal`, `sri-ramalinga-swami`, `sri-shiva-bala-yogi-maharaj`, `shyama-shastri`,
   `sri-siyaram-baba-of-khargone-madhya-pradesh`, `sri-srinivasa-ramanujan-iyengar`.
@@ -51,8 +54,9 @@ them with their sources. This is left for a curator:
 
 - **Shirdi Sai Baba.** Born "c. 1838" here, as the team decided, while the archive gives no year. 1851, a year of
   wandering and the return in 1858 do not add up. His long life here takes the place of the published one.
-- **Three relations are told in two ways.** Haridasa Thakur as a friend or a disciple, Sai Leela Amma as a disciple or as
-  somebody of the same faith, Meher Baba as a "young man" or a "teenager".
+- **Four relations are told in two ways.** Haridasa Thakur as a friend or a disciple, Sai Leela Amma as a disciple or as
+  somebody of the same faith, Meher Baba as a "young man" or a "teenager", Swami Kaleshwar as a disciple of Shirdi Sai Baba
+  who lived long after him.
 - **Rang Avadhoot's line** "With every breath, he chants God's name" comes from a song about a yogi. Beside his face it
   seems to describe him.
 - **The circle around Dattatreya** speaks of "a second ring", which only the study's drawing had.
@@ -85,10 +89,10 @@ These need a change in the database of the live site, not here.
   wandering monk", "Calcutta or Master Mahasaya", "Addya Peth/ Chittagong OR Calcutta?".
 - **Places listed more than once,** which divides their saints: Puri five times, Pune, Navadwip, Bangalore and Bengaluru,
   Burdwan and Bardwan. "Puri/Navadwip" and "Rajkot / Virpur" are two towns each.
-- **205 of 266 places have no position,** so the map cannot show them. 250 have no region.
-- **Lives:** 217 of the 245 saints have a full biography and 27 only a short account. `sri-surendra-prashad-pandey` has
+- **211 of 272 places have no position,** so the map cannot show them. 256 have no region.
+- **Lives:** 217 of the 250 saints have a full biography and 32 only a short account. `sri-surendra-prashad-pandey` has
   neither.
-- **Links:** 9 of 45 sources answer "not found", and four more could not be reached.
+- **Links:** 9 of 46 sources answer "not found", and four more could not be reached.
 
 ### Portraits and galleries
 

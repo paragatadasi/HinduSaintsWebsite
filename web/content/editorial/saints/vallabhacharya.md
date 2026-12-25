@@ -1,5 +1,5 @@
 ---
-status: draft
+status: published
 name: Vallabhacharya
 born:
   text: "1479"

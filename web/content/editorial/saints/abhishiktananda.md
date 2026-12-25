@@ -1,5 +1,5 @@
 ---
-status: draft
+status: published
 name: Abhishiktananda
 page: false
 alsoKnownAs: [Henri Le Saux]

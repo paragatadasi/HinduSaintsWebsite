@@ -1,5 +1,5 @@
 ---
-status: draft
+status: published
 name: Baba Hari Dass
 page: false
 alsoKnownAs: [Haridas Baba]

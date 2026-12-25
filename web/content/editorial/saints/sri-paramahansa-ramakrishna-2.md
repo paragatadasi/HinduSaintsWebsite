@@ -1,5 +1,5 @@
 ---
-status: draft
+status: published
 shortName: Sri Ramakrishna
 alsoKnownAs: [Ramakrishna Paramahamsa]
 portrait: /art/portraits/sri-paramahansa-ramakrishna-2.webp

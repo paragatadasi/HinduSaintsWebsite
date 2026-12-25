@@ -1,5 +1,5 @@
 ---
-status: draft
+status: published
 name: Ramananda
 page: false
 alsoKnownAs: [Ramanand, Ramanandacharya]

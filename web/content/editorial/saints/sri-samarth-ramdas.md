@@ -1,5 +1,5 @@
 ---
-status: draft
+status: published
 shortName: Samarth Ramdas
 words:
   - text: Serve the Lord in this manner; serve the Sadguru in the very same way. And if such service cannot be performed outwardly, continue to offer it through worship in the mind.

@@ -1,5 +1,5 @@
 ---
-status: draft
+status: published
 name: Guru Ram Das
 page: false
 alsoKnownAs: [Bhai Jetha]

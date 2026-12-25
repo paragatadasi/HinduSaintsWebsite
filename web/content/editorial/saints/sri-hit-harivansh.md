@@ -1,5 +1,5 @@
 ---
-status: draft
+status: published
 name: Sri Hit Harivansh
 alsoKnownAs: [Sri Harivansh, Hit Sajani]
 summary: In pada 35, Sri Harivansh, in his female form as Hit Sajani, whilst spreading the border of her garment, praises and blesses the divine couple.

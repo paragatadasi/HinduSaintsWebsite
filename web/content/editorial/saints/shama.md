@@ -1,5 +1,5 @@
 ---
-status: draft
+status: published
 name: Shama
 page: false
 alsoKnownAs: [Madhavrao Deshpande]

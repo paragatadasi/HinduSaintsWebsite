@@ -8,6 +8,8 @@ import { ArchiveSaint } from "./schema";
 const { archive, editorial, art } = readShelves();
 const live = buildLibrary(false);
 const isPublic = ({ status }: { status: string }) => status === "published";
+/** The archive as if nobody had written about its relations. */
+const archiveAlone = buildLibrary(false, { archive, art, editorial: { ...editorial, relations: [] } });
 
 test("the live stage holds what is published, and nothing else", () => {
   assert.deepEqual([...live.saints.keys()].toSorted(), [...new Set([...archive.saints, ...editorial.saints.filter(isPublic)].map(({ slug }) => slug))].toSorted());
@@ -26,14 +28,16 @@ test("whatever editors publish first, nobody stands on the live stage as a draft
   for (const { slug, saints } of circles) assert.ok(saints.every((saint) => connected.has(saint)), slug);
 });
 
-test("not one word of a draft is on the live stage", () => {
+test("not one word of a draft is on the live stage, unless something published says the same", () => {
   const everything = JSON.stringify([...live.saints.keys()].map((slug) => profileOf(live, slug)));
+  const published = JSON.stringify([archive, Object.values(editorial).flatMap((shelf) => shelf.filter(isPublic))]);
+  const isLeaked = (words: string) => everything.includes(words) && !published.includes(words);
   const drafts = [...editorial.saints, ...editorial.stories, ...editorial.journal, ...editorial.collections, ...editorial.pilgrimages].filter((note) => !isPublic(note) && note.body.length > 80);
   for (const { slug, body } of drafts) {
     const words = JSON.stringify(body.split("\n")[0].slice(0, 80)).slice(1, -1);
-    assert.ok(!everything.includes(words), `${slug} is a draft, and the live stage shows it`);
+    assert.ok(!isLeaked(words), `${slug} is a draft, and the live stage shows it`);
   }
-  for (const { between, account, status } of editorial.relations) if (status === "draft" && account) assert.ok(!everything.includes(JSON.stringify(account).slice(1, -1)), `the account of ${between.join(" and ")} is a draft`);
+  for (const { between, account, status } of editorial.relations) if (status === "draft" && account) assert.ok(!isLeaked(JSON.stringify(account).slice(1, -1)), `the account of ${between.join(" and ")} is a draft`);
 });
 
 test("every address the library hands out leads to one of its own records", () => {
@@ -57,7 +61,7 @@ test("whoever is published gets a profile, even if a note says that they have no
 
 test("an opening does not say what the life says right below it", () => {
   for (const { slug } of live.saints.values()) {
-    const { lead, life } = profileOf(live, slug)!;
+    const { lead, life } = profileOf(live, slug) ?? {};
     if (lead && life) assert.ok(!life.markdown.startsWith(lead.slice(0, 60)), slug);
   }
 });
@@ -80,7 +84,7 @@ test("dates noted for a machine are written out, and a doubt between two years s
 });
 
 test("a relation without an account says what the archive records, and no more", () => {
-  const relationOf = (one: string, other: string) => live.relations.find(({ between }) => between.includes(one) && between.includes(other))!;
+  const relationOf = (one: string, other: string) => archiveAlone.relations.find(({ between }) => between.includes(one) && between.includes(other))!;
   const marriage = relationOf("sri-yogmaya-devi", "sri-vijay-krishna-goswami");
   assert.deepEqual([marriage.kind, marriage.as], ["family", { "sri-yogmaya-devi": "Wife", "sri-vijay-krishna-goswami": "Husband" }]);
   assert.equal(relationOf("sri-meher-baba", "sri-hazrat-babajan").as?.["sri-hazrat-babajan"], "Guru");

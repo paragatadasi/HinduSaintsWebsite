@@ -1,5 +1,5 @@
 ---
-status: draft
+status: published
 name: Nivruttinath
 page: false
 alsoKnownAs: [Nivrutti, Nivrittinath]

@@ -1,5 +1,5 @@
 ---
-status: draft
+status: published
 shortName: Guru Arjan Dev Ji
 summary: It is said that Guru Arjan Dev Ji composed the shabad Terā Kiyā Mitha Lāge — Your Actions Feel So Sweet to Me — as he was being cruelly tortured to death.
 words:

@@ -1,5 +1,5 @@
 ---
-status: draft
+status: published
 name: Janardan Swami
 page: false
 alsoKnownAs: [Janardanpant]

@@ -1,5 +1,5 @@
 ---
-status: draft
+status: published
 name: Tyagaraja
 page: false
 alsoKnownAs: [Tyagayya]

@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { lineWidth } from "@/lib/design/names";
 import { buildLibrary } from "@/lib/library/build";
+import { readShelves } from "@/lib/library/files";
 import type { Relation } from "@/lib/library/records";
 import { arrange, chartOf, COMPACT, LARGER, LINE, nextIn, TO_NAME, WIDE, type Arranged, type Place, type Shape } from "./arrange";
 import { among, heartOf, stepsFrom, tiesOf, wayBetween } from "./network";
@@ -126,7 +127,10 @@ test("the way between two lives goes from one to the next", () => {
 });
 
 test("words about a relation say what is recorded, and no more", () => {
-  const relationOf = (one: string, other: string) => live.ties.get(one)!.get(other)!;
+  // The archive as if nobody had written about its relations.
+  const { archive, art, editorial } = readShelves();
+  const ties = tiesOf(buildLibrary(false, { archive, art, editorial: { ...editorial, relations: [] } }).relations);
+  const relationOf = (one: string, other: string) => ties.get(one)!.get(other)!;
   const guru = relationOf("sri-meher-baba", "sri-hazrat-babajan");
   assert.equal(bondWith(guru, "sri-meher-baba", "Hazrat Babajan"), "Disciple of Hazrat Babajan");
   assert.equal(bondOf(guru, "sri-hazrat-babajan"), "Guru");

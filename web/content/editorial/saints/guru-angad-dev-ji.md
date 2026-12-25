@@ -1,5 +1,5 @@
 ---
-status: draft
+status: published
 name: Guru Angad Dev
 page: false
 alsoKnownAs: [Bhai Lehna, Lahina]

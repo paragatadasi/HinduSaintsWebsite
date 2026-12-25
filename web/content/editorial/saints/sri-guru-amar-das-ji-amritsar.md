@@ -1,4 +1,4 @@
 ---
-status: draft
+status: published
 shortName: Guru Amar Das Ji
 ---

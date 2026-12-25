@@ -1,5 +1,5 @@
 ---
-status: draft
+status: published
 name: Tulsidas
 page: false
 alsoKnownAs: [Goswami Tulsidas]

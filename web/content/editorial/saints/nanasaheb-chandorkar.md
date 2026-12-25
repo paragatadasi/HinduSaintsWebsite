@@ -1,5 +1,5 @@
 ---
-status: draft
+status: published
 name: Nanasaheb Chandorkar
 page: false
 shortName: Nana

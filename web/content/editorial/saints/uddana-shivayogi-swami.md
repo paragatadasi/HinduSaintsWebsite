@@ -1,5 +1,5 @@
 ---
-status: draft
+status: published
 name: Uddana Shivayogi Swami
 page: false
 samadhi:

@@ -1,5 +1,5 @@
 ---
-status: draft
+status: published
 name: Laxmibai Shinde
 page: false
 shortName: Laxmibai

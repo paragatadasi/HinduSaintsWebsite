@@ -1,5 +1,5 @@
 ---
-status: draft
+status: published
 shortName: Sitaramdas Omkarnath
 summary: |-
   Sitaramdas Omkarnath was touched early by the Divine Name. As a child, he would sit by the Ganges, absorbed in chanting the Name to himself.

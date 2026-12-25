@@ -1,5 +1,5 @@
 ---
-status: draft
+status: published
 name: Tukamai
 page: false
 alsoKnownAs: [Tukaram Chaitanya]

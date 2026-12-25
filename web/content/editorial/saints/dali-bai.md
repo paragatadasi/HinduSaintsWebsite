@@ -1,5 +1,5 @@
 ---
-status: draft
+status: published
 name: Dali Bai
 page: false
 alsoKnownAs: [Dalibai]

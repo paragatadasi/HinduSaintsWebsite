@@ -1,5 +1,5 @@
 ---
-status: draft
+status: published
 name: Muktabai
 page: false
 alsoKnownAs: [Muktai]

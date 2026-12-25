@@ -1,5 +1,5 @@
 ---
-status: draft
+status: published
 name: Shastriji Maharaj
 page: false
 alsoKnownAs: [Shastri Yagnapurushdas, Dungar Patel]

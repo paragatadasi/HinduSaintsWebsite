@@ -1,5 +1,5 @@
 ---
-status: draft
+status: published
 name: Purandara Dasa
 page: false
 born:

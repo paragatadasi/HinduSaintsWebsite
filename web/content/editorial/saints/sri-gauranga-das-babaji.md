@@ -1,5 +1,5 @@
 ---
-status: draft
+status: published
 name: Gauranga Das Babaji
 summary: "From childhood, Sri Gauranga Das Babaji’s life was characterized by one thing: longing for God. Although he fulfilled his worldly duties and came from a wealthy family, his mind remained fixed on the Divine."
 portrait: /art/portraits/sri-gauranga-das-babaji.webp

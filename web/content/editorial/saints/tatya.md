@@ -1,5 +1,5 @@
 ---
-status: draft
+status: published
 name: Tatya
 page: false
 summary: Tatya grew up close to Baba. The affection between them was that of a nephew and his uncle.

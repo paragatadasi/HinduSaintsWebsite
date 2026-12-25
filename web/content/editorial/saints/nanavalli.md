@@ -1,5 +1,5 @@
 ---
-status: draft
+status: published
 name: Nanavalli
 page: false
 summary: When Nanavalli asked to sit in Baba’s place, Baba quietly stepped aside.

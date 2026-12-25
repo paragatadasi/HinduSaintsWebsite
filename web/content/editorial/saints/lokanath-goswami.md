@@ -1,5 +1,5 @@
 ---
-status: draft
+status: published
 name: Lokanath Goswami
 summary: When Lokanath Goswami came to Vrindavan to rediscover lost sites, he spent a lot of time performing bhajan in Khadiravana. One day, Krishna Himself appeared to give him the deities of Sri Sri Radha Vinoda, who spoke to him, saying, “I have been living in Khadiravana for a very, very long time waiting for you.”
 portrait: /art/portraits/lokanath-goswami.webp

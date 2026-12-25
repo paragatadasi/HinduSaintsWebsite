@@ -1,5 +1,5 @@
 ---
-status: draft
+status: published
 name: Sri Gondavalekar Maharaj
 alsoKnownAs: [Brahmachaitanya Gondavalekar]
 born:

@@ -1,5 +1,5 @@
 ---
-status: draft
+status: published
 shortName: Lahiri Mahasaya
 summary: |-
   In the 19th century, Mahavatar Babaji chose to make Kriya Yoga more widely known through His disciples, most famously Lahiri Mahasaya.
