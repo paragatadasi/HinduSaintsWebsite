@@ -69,7 +69,7 @@ About, and the way through the pilgrimages.
 
 ## Before this can replace the live site
 
-1. An editor reads the drafts and sets each to `published`. Without that the live stage shows the archive only.
+1. An editor reads the drafts and sets each to `published` ([to-review.md](to-review.md)). Without that the live stage shows the archive only.
    Texts of drafts never reach the live stage. Their pictures do: `public/art/` is part of every build, and whoever knows
    a name can open one. Take out what has not been approved.
 2. The team answers the open questions above.

@@ -17,6 +17,7 @@ npm run content:pictures   # once, if the network is slow: keeps the archive's 3
 | [AGENTS.md](AGENTS.md) | How to work here, for people and for agents |
 | [docs/design-system.md](docs/design-system.md) | The look, its rules, and which component does what. Live at `/design` |
 | [docs/decisions.md](docs/decisions.md) | What the team has settled, what is open and where to change it |
+| [docs/to-review.md](docs/to-review.md) | What editors, the designer and Legal still have to look at |
 | [content/README.md](content/README.md) | Writing for the site |
 
 ## Two stages
