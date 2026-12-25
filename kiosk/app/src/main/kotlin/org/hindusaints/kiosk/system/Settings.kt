@@ -14,6 +14,11 @@ class Settings(context: Context) {
         get() = store.getString("server", null) ?: SERVER
         set(value) = store.edit().putString("server", value.trim().trimEnd('/')).apply()
 
+    /** Opens the website's list of who stands in which vitrine. It is sent there and shown to nobody. */
+    var museumKey: String
+        get() = store.getString("museumKey", null).orEmpty()
+        set(value) = store.edit().putString("museumKey", value.trim()).apply()
+
     /** Looks for new content by itself. */
     var automatic: Boolean
         get() = store.getBoolean("automatic", true)
