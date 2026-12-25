@@ -135,7 +135,7 @@ class StaffActivity : Activity() {
 
         list.section("Screen")
         list.addView(stepper("Start over after", { "${settings.patience} seconds" }) { settings.patience = (settings.patience + it * 15).coerceIn(30, 600) })
-        list.addView(stepper("Language at the start", { settings.language.title }) { settings.language = Language.entries[(settings.language.ordinal + it).mod(Language.entries.size)] })
+        list.addView(stepper("Language at the start", { settings.language.title }) { settings.language = Language.offered[(Language.offered.indexOf(settings.language) + it).mod(Language.offered.size)] })
         list.addView(stepper("Height of the lower panel", { "${(settings.lift / LIFT_STEP)}" }) { settings.lift = (settings.lift + it * LIFT_STEP).coerceIn(LIFT_STEP, 480) })
         list.addView(switch("Sound of reels", settings.sound) { settings.sound = it })
         list.addView(switch("Dark at night", settings.night) {

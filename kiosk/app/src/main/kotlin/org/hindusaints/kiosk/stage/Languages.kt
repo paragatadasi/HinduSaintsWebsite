@@ -37,7 +37,7 @@ class Languages(private val stage: Stage) {
         return true
     }
 
-    private val rows = Language.entries.size / 2
+    private val rows = Language.offered.count { !it.indic }
     private val pitch get() = min(130f, (Screen.dockTop - TOP - 20f) / rows)
 
     private fun lay(index: Int) {
@@ -55,7 +55,7 @@ class Languages(private val stage: Stage) {
         canvas.drawRect(0f, 0f, Screen.WIDTH, Screen.dockTop, paint)
         canvas.translate(0f, (1f - alpha) * 46f)
         title.draw(canvas, Screen.EDGE, 142f, alpha)
-        for (language in Language.entries) {
+        for (language in Language.offered) {
             lay(language.ordinal)
             val left = area.left + if (language.ordinal < rows) Screen.EDGE else 24f
             val right = area.right - if (language.ordinal < rows) 24f else Screen.EDGE
@@ -73,12 +73,13 @@ class Languages(private val stage: Stage) {
 
     fun grip(x: Float, y: Float): Grip {
         val index = ((y - TOP) / pitch).toInt()
-        if (y < TOP || index >= rows) return object : Grip() {
+        val outside = object : Grip() {
             override fun tap(x: Float, y: Float) {
                 hide()
             }
         }
-        val language = Language.entries[index + if (x < Screen.WIDTH / 2) 0 else rows]
+        if (y < TOP || index >= rows) return outside
+        val language = Language.offered.getOrNull(index + if (x < Screen.WIDTH / 2) 0 else rows) ?: return outside
         lay(language.ordinal)
         return stage.ripples.on(area, x, y, grip = object : Grip() {
             override fun tap(x: Float, y: Float) {

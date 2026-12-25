@@ -98,6 +98,8 @@ Nothing in a portrait is generated, retouched or cut out.
 
 ## Log
 
+- **25 December.** All translations had a second reading and about 170 texts changed. The
+  app offers 18 languages; Punjabi and Odia wait until somebody who speaks them has read them.
 - **24 December, night.** The app speaks 20 languages: ten of Europe, ten of India. Only
   its own words so far. Texts about the saints, names, traditions and places come from the
   website, so their translations belong there, with a review before they are published.

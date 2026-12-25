@@ -18,7 +18,7 @@ import kotlin.properties.ReadOnlyProperty
  * The languages a visitor can choose, each called what its speakers call it. The texts are in
  * res/values-<code>/words.xml. A new language needs that file and a line here.
  */
-enum class Language(val code: String, val title: String, tag: String = code, val indic: Boolean = false) {
+enum class Language(val code: String, val title: String, tag: String = code, val indic: Boolean = false, private val ready: Boolean = true) {
     ENGLISH("en", "English", "en-GB"),
     GERMAN("de", "Deutsch"),
     FRENCH("fr", "Français"),
@@ -37,8 +37,9 @@ enum class Language(val code: String, val title: String, tag: String = code, val
     GUJARATI("gu", "ગુજરાતી", indic = true),
     KANNADA("kn", "ಕನ್ನಡ", indic = true),
     MALAYALAM("ml", "മലയാളം", indic = true),
-    PUNJABI("pa", "ਪੰਜਾਬੀ", indic = true),
-    ODIA("or", "ଓଡ଼ିଆ", indic = true);
+    // Translated, but nobody who speaks them has read them yet. Without "ready = false" visitors can choose them.
+    PUNJABI("pa", "ਪੰਜਾਬੀ", indic = true, ready = false),
+    ODIA("or", "ଓଡ଼ିଆ", indic = true, ready = false);
 
     val locale: Locale = Locale.forLanguageTag(tag)
 
@@ -46,7 +47,10 @@ enum class Language(val code: String, val title: String, tag: String = code, val
     val dates: Locale = Locale.forLanguageTag("$tag-u-nu-latn")
 
     companion object {
-        fun of(code: String?) = entries.firstOrNull { it.code == code } ?: ENGLISH
+        /** Those that visitors and staff can choose. */
+        val offered = entries.filter { it.ready }
+
+        fun of(code: String?) = offered.firstOrNull { it.code == code } ?: ENGLISH
     }
 }
 
@@ -80,7 +84,7 @@ object Words {
     private fun texts(language: Language) = context.createConfigurationContext(Configuration(context.resources.configuration).apply { setLocale(language.locale) }).resources
 
     /** One text in every language, in the order of [Language]. */
-    fun everywhere(id: Int): List<String> = Language.entries.map { texts(it).getText(id).toString() }
+    fun everywhere(id: Int): List<String> = Language.offered.map { texts(it).getText(id).toString() }
 
     // Filled in here and not by Android, which would write Marathi and Bengali numbers in other digits.
     operator fun get(id: Int, vararg with: Any): String = book.texts.getText(id).toString().let { if (with.isEmpty()) it else it.format(Locale.ROOT, *with) }

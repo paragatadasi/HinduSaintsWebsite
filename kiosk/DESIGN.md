@@ -68,14 +68,15 @@ explains the rule and what each side takes from the other.
 
 Android has no Georgia. Gelasio is free and made to the same widths.
 
-**Twenty languages, one touch away.** The globe in the dock opens a sheet with every
+**Eighteen languages, one touch away.** The globe in the dock opens a sheet with every
 language in its own letters. Choosing one changes the words and nothing else: the
 visitor stays on the same page, at the same place. The next visitor starts in the
 language staff have set. While nobody is there, every other cover invites in another
 language. Titles shrink before they are cut, and digits are the same everywhere, because
 the vitrines carry them too. Names, the texts about the saints, traditions, places and
 the regions of the museum come from the archive and are still in English: they need a
-translation somebody has read, not one the app makes up.
+translation somebody has read, not one the app makes up. Punjabi and Odia are translated
+too, but not offered until somebody who speaks them has read them (`ready` in `Words.kt`).
 
 **The museum is a plan, not a list.** The rooms are seen from above, with the names of
 the regions on the free floor beside them. A finger on a vitrine or a region brings its
