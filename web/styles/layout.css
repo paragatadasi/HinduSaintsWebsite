@@ -1,0 +1,66 @@
+/*
+ * How pages are laid out. Two widths change the layout, and only these two:
+ *
+ *   below 720 px        a phone. One column, two where covers stand side by side
+ *   from 1080 px        a laptop. Everything side by side
+ *
+ * Between them everything shrinks smoothly, because type and space do (tokens.css).
+ */
+@layer layout {
+  /* Keeps the text of a page away from its edges, and lines short enough on a very wide screen. */
+  .page {
+    width: min(100% - 2 * var(--gutter), var(--width-page));
+    margin-inline: auto;
+  }
+
+  .page-wide {
+    width: min(100% - 2 * var(--gutter-wide), var(--width-page) + 2 * var(--gutter) - 2 * var(--gutter-wide));
+    margin-inline: auto;
+  }
+
+  /* One column to read in. */
+  .page-reading {
+    width: min(100% - 2 * var(--gutter), var(--width-reading));
+    margin-inline: auto;
+  }
+
+  /* Covers: six beside each other on a laptop, two on a phone. In between as many as fit. */
+  .wall {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--gap-wall);
+  }
+
+  /* Posters and prints: four, and two. They are larger, because a title is longer than a name. */
+  .wall-posters {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-5) var(--gap-wall);
+  }
+
+  /* Essays and lines of further reading: three, and one below the other on a phone. */
+  .row {
+    display: grid;
+    gap: var(--space-7) var(--gap-cards);
+  }
+
+  /* In a list everything is as high as its neighbours. */
+  :is(.wall, .wall-posters, .row) > li {
+    display: grid;
+  }
+
+  @media (width >= 720px) {
+    .wall {
+      grid-template-columns: repeat(auto-fill, minmax(max(var(--width-tile), 15%), 1fr));
+    }
+
+    .wall-posters {
+      grid-template-columns: repeat(auto-fill, minmax(max(var(--width-tile), 21%), 1fr));
+      gap: var(--space-5);
+    }
+
+    .row {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+}

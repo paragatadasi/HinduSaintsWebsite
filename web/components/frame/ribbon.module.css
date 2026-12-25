@@ -1,0 +1,57 @@
+.ribbon {
+  position: sticky;
+  top: var(--height-header);
+  z-index: var(--layer-ribbon);
+  height: var(--height-ribbon);
+  border-bottom: var(--hairline) solid var(--line);
+  background-color: var(--surface);
+}
+
+.parts {
+  display: flex;
+  justify-content: space-between;
+  height: 100%;
+  padding-inline: var(--gutter-wide);
+  /* All five fit on the narrowest phone. */
+  font-size: min(1em, 3.9vw);
+}
+
+.part {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25em;
+  height: 100%;
+  min-width: var(--size-touch);
+  transition: color var(--quick);
+}
+
+.part svg {
+  height: 1.7em;
+}
+
+.part:is(:hover, [aria-current]) {
+  color: var(--accent);
+}
+
+.part[aria-current]::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 calc(-1 * var(--hairline));
+  border-bottom: var(--stroke) solid var(--accent);
+}
+
+@media (width >= 720px) {
+  .parts {
+    justify-content: center;
+    gap: var(--space-8);
+    font-size: inherit;
+  }
+
+  .part {
+    flex-direction: row;
+    gap: 0.75em;
+  }
+}

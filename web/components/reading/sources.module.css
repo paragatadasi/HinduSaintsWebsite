@@ -1,0 +1,15 @@
+.sources {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.link {
+  text-decoration: underline;
+  text-decoration-color: var(--accent);
+  text-decoration-thickness: var(--hairline);
+  text-underline-offset: 0.2em;
+}
+
+.link:hover {
+  color: var(--accent);
+}

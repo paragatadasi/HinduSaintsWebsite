@@ -1,0 +1,34 @@
+.field {
+  display: flex;
+  align-items: center;
+  gap: 0.6em;
+  width: 100%;
+  min-height: var(--size-touch);
+  border-bottom: var(--hairline) solid var(--quiet);
+  color: var(--quiet);
+  transition: border-color var(--quick), color var(--quick);
+}
+
+.field:focus-within {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.field svg {
+  height: 1em;
+}
+
+.input {
+  flex: 1;
+  min-width: 0;
+  min-height: inherit;
+  color: var(--text);
+  font-size: max(1em, var(--least-field));
+  outline: none;
+  appearance: none;
+}
+
+.input::placeholder {
+  color: var(--quiet);
+  opacity: 1;
+}

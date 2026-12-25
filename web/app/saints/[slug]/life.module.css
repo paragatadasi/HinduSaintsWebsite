@@ -1,0 +1,29 @@
+.life,
+.text {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-6);
+}
+
+.life {
+  width: min(100%, var(--width-reading));
+  margin-inline: auto;
+}
+
+.parts {
+  display: grid;
+  gap: var(--space-7);
+}
+
+/* The outline stands beside the text, and the text stays in the middle of the page. */
+@media (width >= 1080px) {
+  .life:has(nav) {
+    grid-template-columns: 1fr minmax(0, var(--width-reading)) 1fr;
+    gap: var(--space-8);
+    width: 100%;
+  }
+}
+
+.outline:not(:has(nav)) {
+  display: none;
+}

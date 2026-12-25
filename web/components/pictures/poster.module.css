@@ -1,0 +1,16 @@
+/* Artwork is square and reaches further down than a portrait. */
+.poster {
+  --fade-from: 47cqw;
+  --fade-over: 44cqw;
+  --veil: 0.62;
+}
+
+.picture {
+  aspect-ratio: 1;
+}
+
+.promise {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35em;
+}

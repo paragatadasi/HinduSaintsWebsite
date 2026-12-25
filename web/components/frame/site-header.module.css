@@ -1,0 +1,103 @@
+.header {
+  position: sticky;
+  top: 0;
+  z-index: var(--layer-header);
+  height: var(--height-header);
+  border-bottom: var(--hairline) solid var(--line);
+}
+
+/* Two rows until there is room for one: who we are and the tools, then the five ways in. */
+.inside {
+  display: grid;
+  grid-template: 1fr 1fr / 1fr auto;
+  align-items: center;
+  height: 100%;
+  padding-inline: var(--gutter-wide);
+}
+
+.brand {
+  width: fit-content;
+  font: var(--type-heading);
+  letter-spacing: -0.045em;
+}
+
+.nav {
+  grid-row: 2;
+  grid-column: 1 / -1;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 100%;
+  border-top: var(--hairline) solid var(--line);
+  /* All five fit on the narrowest phone. */
+  font-size: min(1em, 3.95vw);
+}
+
+.way,
+.tool {
+  display: inline-grid;
+  align-content: center;
+  min-height: var(--size-touch);
+  transition: color var(--quick);
+}
+
+/* Leaning words have another width. This invisible copy keeps the others where they are. */
+.way::after {
+  content: attr(data-words) / "";
+  height: 0;
+  overflow: hidden;
+  visibility: hidden;
+  font-style: italic;
+}
+
+.way[aria-current] {
+  color: var(--accent);
+  font-style: italic;
+}
+
+.way:hover,
+.tool:hover {
+  color: var(--accent);
+}
+
+.tools {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--space-5);
+}
+
+.tool {
+  grid-auto-flow: column;
+  align-items: center;
+  gap: 0.45em;
+}
+
+.tool:first-child {
+  min-width: var(--size-touch);
+  justify-content: end;
+}
+
+@media (width >= 720px) {
+  .inside {
+    padding-inline: var(--gutter);
+  }
+
+  .nav {
+    justify-content: flex-start;
+    gap: var(--space-7);
+    font-size: inherit;
+  }
+}
+
+@media (width >= 1080px) {
+  .inside {
+    grid-template: 1fr / 1fr auto 1fr;
+    gap: var(--space-5);
+  }
+
+  .nav {
+    grid-area: auto;
+    gap: var(--space-6);
+    border-top: 0;
+  }
+}

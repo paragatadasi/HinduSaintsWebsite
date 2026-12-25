@@ -1,0 +1,16 @@
+.band {
+  padding-top: var(--space-9);
+}
+
+/* Bands on the same ground share the air between them. Where the ground changes, both keep their own. */
+.band[data-ground],
+.band:last-child,
+.band:has(+ [data-ground]) {
+  padding-bottom: var(--space-9);
+}
+
+.inside {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-6);
+}

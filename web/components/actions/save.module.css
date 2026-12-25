@@ -1,0 +1,15 @@
+.save {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55em;
+  min-width: var(--size-touch);
+  min-height: var(--size-touch);
+  color: var(--quiet);
+  transition: color var(--quick);
+}
+
+.save:hover,
+.kept {
+  color: var(--accent);
+}

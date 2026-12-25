@@ -1,0 +1,10 @@
+.mark {
+  position: fixed;
+  bottom: var(--space-4);
+  left: var(--space-4);
+  z-index: var(--layer-notice);
+  padding: var(--space-2) var(--space-4);
+  box-shadow: var(--shadow-float);
+  /* It says something about the page, and must never be in the way of it. */
+  pointer-events: none;
+}

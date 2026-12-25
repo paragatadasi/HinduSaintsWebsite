@@ -1,0 +1,12 @@
+/* All are equally high, so a row of very different pictures is still a row. */
+.picture {
+  display: grid;
+  gap: var(--space-3);
+  width: min(var(--height-gallery) * var(--ratio), 78vw);
+  margin: 0;
+}
+
+.credit {
+  display: block;
+  font-style: italic;
+}

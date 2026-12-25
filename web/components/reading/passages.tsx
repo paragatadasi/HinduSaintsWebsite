@@ -1,0 +1,152 @@
+"use client";
+
+import { useEffect, useRef, useState, type MouseEvent, type ReactNode } from "react";
+import { IconButton } from "@/components/actions/icon-button";
+import { Icon } from "@/components/icon";
+import { vars } from "@/lib/design/vars";
+import { isKept, keep, letGo, useJourney, type Kept } from "@/lib/journey";
+import styles from "./passages.module.css";
+
+/** What can be saved with one touch. Anything else is a selection. */
+const PASSAGE = "p, blockquote, li";
+
+/** Milliseconds the answer to a touch stays, with its way back. */
+const ANSWER = 5200;
+
+/** `done` says what the last touch did, and offers to undo it. */
+type Offer = { words: string; range: Range; left: number; top: number; done?: "Saved to My Journey" | "Removed from My Journey" };
+
+/**
+ * Lets people save words from a text. A touch on a paragraph offers the whole of it, a selection offers exactly that.
+ * Nothing in the text shows this beforehand. Saved words keep a soft colour, and My Journey leads back to them.
+ */
+export function Passages({ page, children }: { page: Omit<Kept, "words">; children: ReactNode }) {
+  const text = useRef<HTMLDivElement>(null);
+  const journey = useJourney();
+  const [offer, setOffer] = useState<Offer>();
+
+  const offerRange = (range: Range) => {
+    const words = range.toString().replace(/\s+/g, " ").trim();
+    const area = text.current!.getBoundingClientRect();
+    const end = Array.from(range.getClientRects()).at(-1);
+    if (words.length < 3 || !end) return setOffer(undefined);
+    setOffer({ words, range, left: (end.left + end.right) / 2 - area.left, top: end.bottom - area.top });
+  };
+
+  // A selection can come from a mouse, a finger or the keyboard. All three end here.
+  useEffect(() => {
+    let wait: ReturnType<typeof setTimeout>;
+    const onSelection = () => {
+      clearTimeout(wait);
+      wait = setTimeout(() => {
+        const selection = document.getSelection();
+        const range = selection?.rangeCount ? selection.getRangeAt(0) : undefined;
+        if (range && !range.collapsed && text.current?.contains(range.commonAncestorContainer)) offerRange(range.cloneRange());
+      }, 220);
+    };
+    document.addEventListener("selectionchange", onSelection);
+    return () => {
+      clearTimeout(wait);
+      document.removeEventListener("selectionchange", onSelection);
+    };
+  }, []);
+
+  const onClick = ({ target }: MouseEvent) => {
+    if (!(target instanceof Element) || target.closest("a, button, summary") || !document.getSelection()?.isCollapsed) return;
+    const passage = target.closest(PASSAGE);
+    if (!passage || (offer && !offer.done)) return setOffer(undefined);
+    const range = document.createRange();
+    range.selectNodeContents(passage);
+    offerRange(range);
+  };
+
+  const offered = Boolean(offer);
+  useEffect(() => {
+    if (!offered) return;
+    const onKeyDown = ({ key }: KeyboardEvent) => key === "Escape" && setOffer(undefined);
+    document.addEventListener("keydown", onKeyDown);
+    return () => document.removeEventListener("keydown", onKeyDown);
+  }, [offered]);
+
+  const kept = journey.kept.filter((item) => item.words && item.href.startsWith(`${page.href}#`));
+  useHighlight("kept", () => kept.flatMap(({ words }) => rangeOf(text.current, words!) ?? []), JSON.stringify(kept));
+  useHighlight("offered", () => (offer ? [offer.range] : []), offer?.words);
+
+  // My Journey leads back to the words themselves.
+  useEffect(() => {
+    const item = journey.kept.find(({ href, words }) => words && href === `${page.href}${location.hash}`);
+    const range = item && rangeOf(text.current, item.words!);
+    if (range) scrollTo({ top: range.getBoundingClientRect().top + scrollY - innerHeight / 3 });
+    // Only on arrival. Saving something else must not move the page.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [page.href]);
+
+  useEffect(() => {
+    if (!offer?.done) return;
+    const leave = setTimeout(() => setOffer(undefined), ANSWER);
+    return () => clearTimeout(leave);
+  }, [offer]);
+
+  const item = offer && { ...page, href: `${page.href}#words-${numberOf(offer.words)}`, words: offer.words };
+  const already = item && isKept(journey, item);
+  const save = () => {
+    if (already) letGo(item!);
+    else keep(item!);
+    document.getSelection()?.removeAllRanges();
+    // Undoing needs no answer of its own: the colour of the words says it.
+    setOffer(offer!.done ? undefined : { ...offer!, done: already ? "Removed from My Journey" : "Saved to My Journey" });
+  };
+
+  return (
+    <div className={styles.passages}>
+      {/* oxlint-disable-next-line jsx-a11y/click-events-have-key-events, jsx-a11y/no-static-element-interactions -- keyboards select words instead */}
+      <div ref={text} onClick={onClick}>{children}</div>
+      {offer && (
+        <div className={styles.offer} style={vars({ "--left": `${offer.left}px`, "--top": `${offer.top}px` })}>
+          {offer.done && <p className={`type-action ${styles.done}`}>{offer.done}</p>}
+          <button type="button" className={`type-action ${styles.save}`} onClick={save}>
+            {offer.done ? "Undo" : <><Icon name={already ? "bookmark-filled" : "bookmark"} />{already ? "Remove from My Journey" : "Save these words"}</>}
+          </button>
+          <IconButton icon="close" label="Close" onClick={() => setOffer(undefined)} />
+        </div>
+      )}
+      <output className="unseen">{offer?.done}</output>
+    </div>
+  );
+}
+
+/** Colours words without touching the text (CSS Custom Highlight API). Where it is missing, saving still works. */
+function useHighlight(name: string, ranges: () => Range[], when: string | undefined) {
+  useEffect(() => {
+    if (typeof Highlight === "undefined") return;
+    CSS.highlights.set(name, new Highlight(...ranges()));
+    return () => void CSS.highlights.delete(name);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [name, when]);
+}
+
+/** Finds words in a text again, wherever its paragraphs and links divide them. */
+function rangeOf(root: Node | null, words: string) {
+  if (!root) return undefined;
+  const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+  const letters: Array<{ node: Node; offset: number }> = [];
+  const wanted = words.replace(/\s+/g, "");
+  let text = "";
+  while (walker.nextNode()) {
+    const value = walker.currentNode.nodeValue!;
+    for (let offset = 0; offset < value.length; offset += 1) {
+      if (/\s/.test(value[offset])) continue;
+      text += value[offset];
+      letters.push({ node: walker.currentNode, offset });
+    }
+  }
+  const start = text.indexOf(wanted);
+  if (start < 0) return undefined;
+  const range = document.createRange();
+  range.setStart(letters[start].node, letters[start].offset);
+  range.setEnd(letters[start + wanted.length - 1].node, letters[start + wanted.length - 1].offset + 1);
+  return range;
+}
+
+/** A short number for some words, always the same one, for the address that leads back to them. */
+const numberOf = (words: string) => [...words].reduce((sum, letter) => (sum * 31 + letter.codePointAt(0)!) >>> 0, 7).toString(36);

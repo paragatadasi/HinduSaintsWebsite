@@ -1,0 +1,45 @@
+.voices {
+  display: grid;
+  gap: var(--space-5);
+}
+
+.voices > div {
+  display: grid;
+  grid-template-columns: 6em 1fr;
+  align-items: baseline;
+}
+
+.voices dd {
+  margin: 0;
+}
+
+.grounds {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(14em, 1fr));
+}
+
+.ground {
+  display: grid;
+  gap: var(--space-2);
+  padding: var(--space-5);
+}
+
+.line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-6);
+}
+
+.narrow {
+  max-width: 20em;
+}
+
+.icon {
+  font-size: 1.8em;
+}
+
+.decks {
+  display: grid;
+  gap: var(--space-8);
+}

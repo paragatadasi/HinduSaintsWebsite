@@ -1,0 +1,38 @@
+import clsx from "clsx";
+import { PageLink } from "@/components/actions/page-link";
+import { Lean } from "@/components/type/lean";
+import { arrangeTitle, plain } from "@/lib/design/titles";
+import { vars } from "@/lib/design/vars";
+import type { Ground, Picture as PictureRecord } from "@/lib/library/schema";
+import { Picture } from "./picture";
+import styles from "./print.module.css";
+
+type Props = {
+  title: string;
+  ground: Ground;
+  picture?: PictureRecord;
+  /** The leaning line above the name: a region, or what a tradition is devoted to. */
+  over?: string;
+  /** What a touch does: "Visit", "Explore", "On the map". */
+  action: string;
+  chosen?: boolean;
+  sizes?: string;
+} & ({ href: string; onChoose?: undefined } | { href?: undefined; onChoose: () => void });
+
+/** A place or a tradition: a square print above a field of colour. The same for both, so the next step looks familiar. */
+export function Print({ title, ground, picture, over, action, chosen, href, onChoose, sizes = "(width < 720px) 50vw, 21rem" }: Props) {
+  const content = (
+    <>
+      <span className={styles.picture}>{picture && <Picture of={picture} fill sizes={sizes} decorative />}</span>
+      <span className={styles.field}>
+        {over && <em className={styles.over}>{over}</em>}
+        <strong className={styles.title} style={vars({ "--size": Math.min(0.104, 0.98 * arrangeTitle(plain(title)).size) })}><Lean>{title}</Lean></strong>
+        <span className={styles.action}>{action}</span>
+      </span>
+    </>
+  );
+  const props = { className: clsx(styles.print, chosen && styles.chosen), "data-ground": ground };
+  return href === undefined
+    ? <button type="button" {...props} aria-pressed={chosen} onClick={onChoose}>{content}</button>
+    : <PageLink href={href} {...props}>{content}</PageLink>;
+}

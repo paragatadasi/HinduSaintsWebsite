@@ -1,0 +1,33 @@
+.button {
+  display: inline-grid;
+  place-items: center;
+  min-width: var(--size-touch);
+  height: var(--size-touch);
+  font: var(--type-action);
+  color: var(--text);
+  transition: color var(--quick), opacity var(--quick);
+}
+
+.button svg:is([data-name="arrow-right"], [data-name="arrow-left"]) {
+  height: 0.8em;
+}
+
+.button:hover {
+  color: var(--accent);
+}
+
+.button:disabled {
+  opacity: 0.3;
+  color: inherit;
+}
+
+.ring {
+  width: var(--size-touch);
+  border: var(--hairline) solid var(--line);
+  border-radius: var(--round);
+  background-color: var(--surface);
+}
+
+.ring svg:is([data-name="arrow-right"], [data-name="arrow-left"]) {
+  height: 0.55em;
+}

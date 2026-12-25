@@ -1,0 +1,16 @@
+.empty {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-4);
+  padding: var(--space-8) var(--gutter);
+  text-align: center;
+}
+
+.empty > p {
+  max-width: var(--width-lead);
+}
+
+.lotus {
+  color: var(--accent);
+  font-size: 2.2em;
+}

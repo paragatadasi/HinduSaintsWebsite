@@ -1,0 +1,37 @@
+.chapters {
+  display: grid;
+}
+
+.chapters a {
+  display: block;
+  padding-block: 0.55em;
+  color: var(--quiet);
+  transition: color var(--quick);
+}
+
+.chapters a:is(:hover, [aria-current]) {
+  color: var(--accent);
+}
+
+.chapters a[aria-current] {
+  font-style: italic;
+}
+
+.beside {
+  display: none;
+}
+
+@media (width >= 1080px) {
+  .folded {
+    display: none;
+  }
+
+  .beside {
+    display: grid;
+    gap: var(--space-4);
+    position: sticky;
+    top: calc(var(--height-header) + var(--height-ribbon) + var(--space-6));
+    max-height: calc(100svh - var(--height-header) - var(--height-ribbon) - 2 * var(--space-6));
+    overflow-y: auto;
+  }
+}

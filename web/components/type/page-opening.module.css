@@ -1,0 +1,12 @@
+.opening {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-5);
+  padding: var(--space-9) var(--gutter) var(--space-8);
+  text-align: center;
+}
+
+.lead {
+  max-width: var(--width-lead);
+  text-wrap: balance;
+}

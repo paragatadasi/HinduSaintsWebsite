@@ -1,0 +1,12 @@
+/*
+ * The global styles, from general to specific. Component styles are CSS modules outside these layers, so a component
+ * always wins over them, whatever order the files load in.
+ */
+@layer tokens, base, type, layout;
+
+@import "./fonts.css";
+@import "./tokens.css";
+@import "./base.css";
+@import "./type.css";
+@import "./layout.css";
+@import "./motion.css";

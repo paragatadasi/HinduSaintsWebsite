@@ -1,0 +1,37 @@
+/**
+ * All drawings the interface uses. They are one line thick at every size and take the colour of the text around them.
+ * Georgia has no arrows, so arrows are drawn too. Never write one as a character.
+ */
+import type { ReactNode } from "react";
+import styles from "./icon.module.css";
+
+type Drawing = { box: string; draw: ReactNode; filled?: boolean };
+
+const DRAWINGS = {
+  "arrow-right": { box: "0 0 42 18", draw: <path d="M1 9H40M31 1l9 8-9 8" /> },
+  "arrow-left": { box: "0 0 42 18", draw: <path d="M41 9H2M11 1L2 9l9 8" /> },
+  "arrow-down": { box: "0 0 14 20", draw: <path d="M7 1v17M1.5 12.5L7 18l5.5-5.5" /> },
+  "arrow-out": { box: "0 0 16 16", draw: <path d="M3 13L13 3M5 3h8v8" /> },
+  search: { box: "0 0 24 24", draw: <><circle cx="10.5" cy="10.5" r="7.5" /><path d="M16 16l6 6" /></> },
+  bookmark: { box: "0 0 24 24", draw: <path d="M5 4a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v17l-7-4.5L5 21Z" /> },
+  "bookmark-filled": { box: "0 0 24 24", filled: true, draw: <path d="M5 4a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v17l-7-4.5L5 21Z" /> },
+  play: { box: "0 0 16 16", filled: true, draw: <path d="M3 1l12 7-12 7Z" /> },
+  close: { box: "0 0 16 16", draw: <path d="M2 2l12 12M14 2L2 14" /> },
+  again: { box: "0 0 24 24", draw: <path d="M4 4v6h6M4.6 9.6A8.5 8.5 0 1 1 3.5 14" /> },
+  plus: { box: "0 0 16 16", draw: <path d="M8 2v12M2 8h12" /> },
+  life: { box: "0 0 48 48", draw: <path d="M24 7C15 16 15 26 24 33C33 26 33 16 24 7ZM17 18L9 14C8 27 16 32 24 33M31 18L39 14C40 27 32 32 24 33M10 24L3 22Q5 37 24 36Q43 37 45 22L38 24M15 40Q24 38 33 40M24 16V31" /> },
+  connections: { box: "0 0 48 48", draw: <><circle cx="24" cy="24" r="6" /><circle cx="24" cy="6" r="3.3" /><circle cx="8" cy="18" r="3.3" /><circle cx="13" cy="38" r="3.3" /><circle cx="35" cy="38" r="3.3" /><circle cx="40" cy="18" r="3.3" /><path d="M24 10v8M11 19l7 3M15 35l5-6M33 35l-5-6M37 19l-7 3M27 7q9 2 12 8M40 22q0 7-4 12M32 40q-8 3-16 0M11 34q-3-4-3-12M10 15q2-6 11-8" /></> },
+  places: { box: "0 0 48 48", draw: <><circle cx="24" cy="24" r="17" /><path d="M7 24h34M11 14q13 5 26 0M11 34q13-5 26 0M24 7c-12 6-12 28 0 34M24 7c12 6 12 28 0 34M24 7v34" /></> },
+  stories: { box: "0 0 48 48", draw: <path d="M24 16C17 12 12 10 5 10V33Q16 32 24 38Q32 32 43 33V10Q33 10 24 16V38M10 16L19 19M10 21L19 24M10 26L19 29M38 16L29 19M38 21L29 24M38 26L29 29M24 9V4M18 10L16 7M30 10L32 7" /> },
+  experiences: { box: "0 0 48 48", draw: <>{Array.from({ length: 9 }, (_, index) => <circle key={index} cx="24" cy="8" r="4" transform={`rotate(${index * 40} 24 24)`} />)}<path d="M24 16Q25 23 32 24Q25 25 24 32Q23 25 16 24Q23 23 24 16Z" /></> },
+  /** The ornament above words somebody said, and on a cover without a portrait. */
+  lotus: { box: "-54 -29 108 57", draw: <><path d="M0 16V-21M0 16Q-15 -1 0 -25Q15 -1 0 16ZM0 16Q-2 1 -21 -7Q-21 7 0 16ZM0 16Q2 1 21 -7Q21 7 0 16ZM0 16Q15 6 30 9Q14 20 0 16ZM0 16Q-15 6 -30 9Q-14 20 0 16ZM34 14h18m-86 0h-18" /><circle cy="23" r="1.5" fill="currentColor" /></> }
+} satisfies Record<string, Drawing>;
+
+export type IconName = keyof typeof DRAWINGS;
+
+/** A drawing never speaks for itself. What it means stands beside it, or in the label of the button around it. */
+export function Icon({ name }: { name: IconName }) {
+  const { box, draw, filled }: Drawing = DRAWINGS[name];
+  return <svg className={styles.icon} data-name={name} data-filled={filled} viewBox={box} aria-hidden="true">{draw}</svg>;
+}

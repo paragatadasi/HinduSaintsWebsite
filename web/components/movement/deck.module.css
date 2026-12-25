@@ -1,0 +1,89 @@
+/*
+ * One number moves the whole deck. --at says which card is in front, and between two cards it has a value between.
+ * Every card works out its own place from that: --offset is 0 in front, 1 for the next, −1 for the one before.
+ */
+@property --at {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+
+.stage {
+  display: grid;
+  justify-content: center;
+  /* A finger that moves sideways turns the deck, one that moves up scrolls the page. */
+  touch-action: pan-y;
+  user-select: none;
+  transition: --at var(--slow) var(--turn);
+}
+
+.stage[data-held] {
+  cursor: grabbing;
+  transition: none;
+}
+
+.card {
+  --offset: calc(mod(var(--i) - var(--at) + var(--count) / 2, var(--count)) - var(--count) / 2);
+  --distance: max(var(--offset), -1 * var(--offset));
+
+  grid-area: 1 / 1;
+  position: relative;
+  width: var(--width-cover);
+  box-shadow: var(--shadow-print);
+}
+
+.forward {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+}
+
+/* A hand of covers: each one further out lies lower, turned, and a little smaller. */
+.fan {
+  --first-step: 78%;
+  --tilt: 6.6deg;
+  --reach: 1.65;
+
+  padding-bottom: var(--space-7);
+}
+
+.fan .card {
+  --near: clamp(-1, var(--offset), 1);
+
+  z-index: round(80 - 16 * var(--distance));
+  translate: calc(var(--near) * var(--first-step) + (var(--offset) - var(--near)) * 82%) calc(min(var(--distance), 3) * 5.7%);
+  rotate: calc(var(--offset) * var(--tilt));
+  scale: calc(1 - 0.07 * min(var(--distance), 3));
+  opacity: clamp(0, (var(--reach) + 0.25 - var(--distance)) * 4, 1);
+}
+
+@media (width >= 720px) {
+  .fan {
+    --first-step: 91%;
+    --tilt: 5deg;
+    --reach: 2.75;
+  }
+}
+
+/* A turntable: cards at the back are smaller, and turned away. */
+.turning {
+  padding-bottom: var(--space-6);
+}
+
+.turning .card {
+  --angle: calc(var(--offset) * 360deg / var(--count));
+  --depth: calc(1 - cos(var(--angle)));
+
+  width: calc(0.89 * var(--width-cover));
+  z-index: round(100 + 90 * cos(var(--angle)));
+  transform: translate(calc(sin(var(--angle)) * (53% + 14% * sin(1.5 * var(--angle)) * sin(1.5 * var(--angle)))), calc(var(--depth) * 4.8%))
+    perspective(72em) rotateZ(calc(12deg * sin(var(--angle)))) rotateY(calc(-29deg * sin(var(--angle)))) scale(calc(1 - 0.24 * var(--depth)));
+  opacity: clamp(0, (2.25 - var(--distance)) * 1.5, 1);
+}
+
+/* Posters on a wall, straight and parallel to the screen. */
+.row .card {
+  width: var(--width-poster);
+  translate: calc(var(--offset) * 106%);
+  opacity: clamp(0, 4 - var(--distance), 1);
+}

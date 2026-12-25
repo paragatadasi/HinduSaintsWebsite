@@ -1,0 +1,101 @@
+/*
+ * The rhythm of a long text. It is written once, here: a text never carries its own spacing.
+ */
+.prose > * + * {
+  margin-top: 1.05em;
+}
+
+.prose > :is(h2, h3) {
+  max-width: 14em;
+  margin-top: 1.7em;
+  padding-top: 0.2em;
+  outline: none;
+}
+
+.prose > :is(h2, h3, h4, h5) + * {
+  margin-top: 0.7em;
+}
+
+.prose > :is(h4, h5) {
+  margin-top: 1.6em;
+}
+
+.prose > :first-child {
+  margin-top: 0;
+}
+
+/* The first letter of a life. */
+.initial > p:first-child::first-letter {
+  float: left;
+  margin: 0.045em 0.09em 0 -0.04em;
+  color: var(--accent);
+  font-size: 3.3em;
+  line-height: 0.82;
+}
+
+.link {
+  text-decoration: underline;
+  text-decoration-color: var(--accent);
+  text-decoration-thickness: var(--hairline);
+  text-underline-offset: 0.2em;
+  transition: color var(--quick);
+}
+
+.link:hover {
+  color: var(--accent);
+}
+
+/* Words somebody said. The last line says who. */
+.quote {
+  margin-block: 1.5em;
+  padding-left: var(--space-5);
+  border-left: var(--hairline) solid var(--accent);
+}
+
+.quote > p + p {
+  margin-top: 0.6em;
+}
+
+.quote > p:last-child:not(:only-child) {
+  color: var(--quiet);
+  font: var(--type-small);
+  font-style: italic;
+}
+
+.figure {
+  display: grid;
+  gap: var(--space-2);
+  margin-block: 2em;
+}
+
+.person {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  width: fit-content;
+  margin-block: 1.6em;
+}
+
+a.person:hover {
+  color: var(--accent);
+}
+
+.prose :is(ul, ol) {
+  padding-left: 1.3em;
+}
+
+.prose ul {
+  list-style: "–  ";
+}
+
+.prose ol {
+  list-style: decimal;
+}
+
+.prose li + li {
+  margin-top: 0.4em;
+}
+
+.prose strong {
+  font-weight: 700;
+}

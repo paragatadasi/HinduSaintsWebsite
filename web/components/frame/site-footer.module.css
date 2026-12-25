@@ -1,0 +1,15 @@
+.footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0 var(--space-5);
+  padding: var(--space-5) var(--gutter-wide) var(--space-8);
+  border-top: var(--hairline) solid var(--line);
+}
+
+/* On the same line as the header. */
+@media (width >= 720px) {
+  .footer {
+    padding-inline: var(--gutter);
+  }
+}

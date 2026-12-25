@@ -1,0 +1,33 @@
+.disclosure {
+  border-block: var(--hairline) solid var(--line);
+}
+
+/* Two in a row share the line between them. */
+.disclosure + .disclosure {
+  border-top: 0;
+}
+
+.title {
+  display: flex;
+  align-items: center;
+  gap: 0.75em;
+  min-height: calc(1.25 * var(--size-touch));
+  color: var(--quiet);
+  transition: color var(--quick);
+}
+
+.title:hover {
+  color: var(--accent);
+}
+
+.title svg {
+  transition: rotate var(--calm) var(--settle);
+}
+
+.disclosure[open] .title svg {
+  rotate: 45deg;
+}
+
+.content {
+  padding-bottom: var(--space-5);
+}
