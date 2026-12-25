@@ -168,6 +168,8 @@ class Cover(val saint: Saint, val print: Print, face: FloatArray?) {
     }
 
     private val over = (saint.places.firstOrNull()?.name ?: saint.traditions.firstOrNull()?.name).orEmpty().substringBefore(',').uppercase()
+    /** Where the dates end on the sheet. */
+    val datesEnd get() = SIDE + Tools.mine.small.measureText(dates)
     val dates get() = Words.dates(saint.dates.orEmpty())
     private val lines: List<String>
     private val size: Float

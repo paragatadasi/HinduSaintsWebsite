@@ -57,6 +57,9 @@ class Rooms(gallery: Gallery, private val museum: Museum) : Arrangement(gallery)
     private var name: TextBlock? = null
     private var caption = ""
 
+    /** The shelf of somebody whose page led here. */
+    private var shelf: String? = null
+
     /** Who else is in the vitrine, shortened to a column. They have no page, so they are words and not covers. */
     private var others = emptyList<String>()
     private val also = Type.italic(25f)
@@ -170,6 +173,7 @@ class Rooms(gallery: Gallery, private val museum: Museum) : Arrangement(gallery)
         this.region = region
         this.vitrine = vitrine
         val shown = listOfNotNull(first) + (vitrine?.saints ?: region?.saints.orEmpty())
+        shelf = first?.let { vitrine?.shelves?.get(it) }
         lead(vitrine.takeIf { !walking || aside })
         others = vitrine?.others.orEmpty().map { TextUtils.ellipsize(it, person, COLUMN - 30f, TextUtils.TruncateAt.END).toString() }
         val columns = (others.size + LINES - 1) / LINES
@@ -335,6 +339,12 @@ class Rooms(gallery: Gallery, private val museum: Museum) : Arrangement(gallery)
             canvas.drawRect(left, middle - 8f, left + 16f, middle + 8f, paint)
             canvas.drawText(each.name, left + 34f, middle + 9.5f, (if (on) leaning else upright).apply { color = (if (on) Palette.CLAY else Palette.INK).withAlpha(alpha) })
         }
+        shelf?.let {
+            val said = Words[R.string.shelf, it]
+            canvas.drawText(said, SHELVES_LEFT, legendTop + 30f, note.fit(said, Screen.WIDTH - 20f - SHELVES_LEFT, 31f).apply { color = Palette.CLAY.withAlpha(alpha) })
+            area.set(SHELVES_LEFT, legendTop + 52f, SHELVES_LEFT + 128f, legendTop + 262f)
+            Shelves.draw(canvas, area, it, alpha)
+        }
         name?.let {
             it.draw(canvas, Screen.EDGE, tray.top - 24f - it.height, alpha)
             canvas.drawText(caption, Screen.EDGE + 2f, tray.top - 38f - it.height, note.fit(caption, Screen.WIDTH - 2 * Screen.EDGE, 31f).apply { color = Palette.CLAY.withAlpha(alpha) })
@@ -485,6 +495,7 @@ class Rooms(gallery: Gallery, private val museum: Museum) : Arrangement(gallery)
             })
         }
         if (x > MAP_LEFT - 20f) {
+            if (shelf != null && x > SHELVES_LEFT - 10f) return null
             if (y < legendTop || y > legendTop + pitch * museum.regions.size) return null
             val touched = museum.regions[((y - legendTop) / pitch).toInt().coerceIn(museum.regions.indices)]
             area.set(LEGEND_LEFT - 14f, legendTop + touched.index * pitch, Screen.WIDTH, legendTop + (touched.index + 1) * pitch)
@@ -528,6 +539,7 @@ class Rooms(gallery: Gallery, private val museum: Museum) : Arrangement(gallery)
         const val MAP_LEFT = 578f
         const val MAP = 470f
         const val LEGEND_LEFT = 612f
+        const val SHELVES_LEFT = 884f
 
         /** Room for the name of what is chosen, between the plan and the covers. */
         const val WORDS = 184f

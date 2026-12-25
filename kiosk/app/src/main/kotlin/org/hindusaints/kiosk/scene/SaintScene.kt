@@ -26,7 +26,6 @@ import org.hindusaints.kiosk.image.Cover
 import org.hindusaints.kiosk.image.Look
 import org.hindusaints.kiosk.image.Qr
 import org.hindusaints.kiosk.stage.Cinema
-import org.hindusaints.kiosk.stage.Icon
 import org.hindusaints.kiosk.stage.Origin
 import org.hindusaints.kiosk.stage.Scene
 import org.hindusaints.kiosk.stage.Stage
@@ -56,13 +55,12 @@ class SaintScene(stage: Stage, private val person: Stop.Person, from: Origin?) :
     private val pages = Scroll(stage.context, sideways = true)
     private val others = Scroll(stage.context, sideways = true)
 
-    /** "Virpur" says nothing new beside "Rajkot / Virpur". */
-    private val facts = (saint.places.map { it.name } + saint.traditions.map { it.name }).let { all -> all.filterIndexed { index, name -> all.withIndex().none { (other, longer) -> other != index && name in longer && (longer != name || other < index) } } }.joinToString("  ·  ").takeIf { it.isNotEmpty() }?.let { TextBlock(it, Type.italic(33f, Palette.CLAY), COLUMN, 2, lineSpacing = 1.16f) }
+    // It lies beside the dates and places. Long dates keep their line to themselves.
+    private val finderTop = (if (cover.datesEnd - Cover.SIDE + Screen.EDGE > FINDER_LEFT - 24f) Cover.DATES + 30f else Cover.TITLE + 48f) - Cover.HIGH
+    private val finder = stage.archive?.museum?.let { museum -> museum.home(saint)?.let { Finder(museum, it, cover.ground, -finderTop) } }
 
-    /** Where to find the saint in the museum, and the way there. */
-    private val home = stage.archive?.museum?.home(saint)
-    private val whereabouts = home?.let { vitrine -> listOfNotNull(Words[R.string.vitrine, vitrine.number], vitrine.shelves[saint]?.let { Words[R.string.shelf, it] }).joinToString("  ·  ") }.orEmpty()
-    private val where = Type.serif(35f)
+    /** "Virpur" says nothing new beside "Rajkot / Virpur". */
+    private val facts = (saint.places.map { it.name } + saint.traditions.map { it.name }).let { all -> all.filterIndexed { index, name -> all.withIndex().none { (other, longer) -> other != index && name in longer && (longer != name || other < index) } } }.joinToString("  ·  ").takeIf { it.isNotEmpty() }?.let { TextBlock(it, Type.italic(33f, Palette.CLAY), if (finder != null) FINDER_LEFT - 30f - Screen.EDGE else COLUMN, if (finder != null) 5 else 2, lineSpacing = 1.16f) }
     private val about = saint.about?.let { TextBlock(set(it), Type.serif(38f), COLUMN, lineSpacing = 1.36f) }
     private val reading = Words.heading(if (post == null && reels.isNotEmpty()) R.string.the_reels else R.string.the_post, 58f, 560f)
     private val meeting = Words.heading(R.string.meet_next, 58f)
@@ -74,8 +72,7 @@ class SaintScene(stage: Stage, private val person: Stop.Person, from: Origin?) :
 
     // Everything on the paper, from top to bottom. The paper begins where the cover ends.
     private val factsTop = 46f
-    private val homeTop = factsTop + (facts?.let { it.height + 22f } ?: 0f)
-    private val postTop = if (home != null) homeTop + HOME + 40f else factsTop + (facts?.let { it.height + 44f } ?: 0f)
+    private val postTop = max(factsTop + (facts?.let { it.height + 44f } ?: 0f), if (finder != null) finderTop + Finder.HIGH + 14f else 0f)
     private val pagesTop = postTop + 88f
     private val aboutTop = if (cells.isNotEmpty()) pagesTop + PAGE_HIGH + 64f else postTop + 6f
     private val kinTop = aboutTop + (about?.let { it.height + 74f } ?: 0f)
@@ -147,6 +144,7 @@ class SaintScene(stage: Stage, private val person: Stop.Person, from: Origin?) :
                 own.save()
                 own.translate(0f, paperTop)
                 drawPaper(own, Screen.dockTop - paperTop)
+                drawFinder(own, 1f)
                 own.restore()
             }
             return
@@ -158,6 +156,7 @@ class SaintScene(stage: Stage, private val person: Stop.Person, from: Origin?) :
             if (high > top) {
                 canvas.translate(0f, top)
                 paper.draw(canvas, Screen.WIDTH, Screen.height - top) { drawPaper(it, Screen.height - top) }
+                drawFinder(canvas, ramp(part, 0.6f, 1f))
             }
         }
     }
@@ -191,7 +190,7 @@ class SaintScene(stage: Stage, private val person: Stop.Person, from: Origin?) :
         canvas.restore()
         cover.drawArrow(canvas, words * (1f - ramp(part, 0f, 0.6f)))
         // With the lower panel raised, the cover can hide that there is more to see.
-        if (Cover.HIGH > Screen.dockTop - 100f) cover.drawMore(canvas, ramp(part, 0.6f, 1f) * (1f - ramp(scroll.position, 20f, 160f)))
+        if (finder == null && Cover.HIGH > Screen.dockTop - 100f) cover.drawMore(canvas, ramp(part, 0.6f, 1f) * (1f - ramp(scroll.position, 20f, 160f)))
         if (from != null && from.tint != 0 && part < 0.5f) {
             paint.color = from.tint.withAlpha(1f - ramp(part, 0f, 0.4f))
             canvas.drawRect(0f, 0f, Screen.WIDTH, Cover.HIGH, paint)
@@ -205,12 +204,6 @@ class SaintScene(stage: Stage, private val person: Stop.Person, from: Origin?) :
         paint.color = Palette.PAPER
         canvas.drawRect(0f, max(0f, above), Screen.WIDTH, high, paint)
         facts?.draw(canvas, Screen.EDGE, factsTop)
-        if (home != null) {
-            val middle = homeTop + HOME / 2
-            Icon.MUSEUM.draw(canvas, Screen.EDGE + 21f, middle, 42f, Palette.CLAY, 1f, 2.1f)
-            canvas.drawText(whereabouts, Screen.EDGE + 60f, middle + 12f, where)
-            Cover.drawArrow(canvas, homeEnd, middle, 34f, Palette.CLAY, 2.4f)
-        }
         if (cells.isNotEmpty() && pagesTop + PAGE_HIGH > above) drawPost(canvas)
         if (aboutTop < high) about?.draw(canvas, Screen.EDGE, aboutTop)
         if (kinTop < high && saint.kin.isNotEmpty()) drawKin(canvas)
@@ -225,7 +218,9 @@ class SaintScene(stage: Stage, private val person: Stop.Person, from: Origin?) :
         }
     }
 
-    private val homeEnd by lazy { Screen.EDGE + 60f + where.measureText(whereabouts) + 60f }
+    private fun drawFinder(canvas: Canvas, alpha: Float) {
+        if (paperTop + finderTop + Finder.HIGH > 0f) finder?.draw(canvas, FINDER_LEFT, finderTop, alpha)
+    }
 
     private fun drawPost(canvas: Canvas) {
         reading.draw(canvas, Screen.EDGE, postTop + 44f, 1f)
@@ -285,7 +280,7 @@ class SaintScene(stage: Stage, private val person: Stop.Person, from: Origin?) :
         }
         // The heading of the post opens it as well.
         val heading = cells.isNotEmpty() && calm && at in postTop - 20f..pagesTop - 10f
-        val visit = home != null && calm && at in homeTop - 8f..homeTop + HOME + 8f && x < homeEnd + 40f
+        val visit = finder != null && calm && at in finderTop..finderTop + Finder.HIGH && x in FINDER_LEFT..FINDER_LEFT + Finder.WIDE
         scroll.hold()
         val grip = object : Grip() {
             private var decided = false
@@ -341,7 +336,7 @@ class SaintScene(stage: Stage, private val person: Stop.Person, from: Origin?) :
             }
         }
         if (visit) {
-            area.set(Screen.EDGE - 20f, paperTop + homeTop - 4f, homeEnd + 24f, paperTop + homeTop + HOME + 4f)
+            area.set(FINDER_LEFT, paperTop + finderTop, FINDER_LEFT + Finder.WIDE, paperTop + finderTop + Finder.HIGH)
             return stage.ripples.on(area, x, y, grip = grip)
         }
         val touched = if (page >= 0) pageAt(page) else if (kin != null) kinAt(saint.kin.indexOf(kin)) else return grip
@@ -378,7 +373,7 @@ class SaintScene(stage: Stage, private val person: Stop.Person, from: Origin?) :
         private const val VERSE = 80
 
         private const val COLUMN = Screen.WIDTH - 2 * Screen.EDGE
-        private const val HOME = 64f
+        private const val FINDER_LEFT = Screen.WIDTH - 36f - Finder.WIDE
         private const val PAGE_WIDE = 232f
         private const val PAGE_HIGH = 290f
         private const val PAGE_GAP = 18f
