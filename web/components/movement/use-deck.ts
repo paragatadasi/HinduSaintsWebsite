@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 
 /** Which card of a deck is in front, and how to turn to another one. Share it between <Deck>, its controls and a list of names. */
 export type DeckState = {
@@ -29,6 +29,15 @@ export function useNamedDeck(slugs: readonly string[], start = 0): DeckState {
   const { index, turnTo } = deck;
   const named = slugs.join(" ");
   const written = useRef(index);
+
+  // Next scrolls to the element with the name from the address. Finding none, it would leave the new page as far down as
+  // the last one was. So the whole page carries that name while it arrives, and a link begins at its top.
+  useLayoutEffect(() => {
+    const asked = location.hash.slice(1);
+    if (!named.split(" ").includes(asked) || document.getElementById(asked)) return;
+    document.body.id = asked;
+    queueMicrotask(() => document.body.removeAttribute("id"));
+  }, [named]);
 
   useEffect(() => {
     const look = () => {

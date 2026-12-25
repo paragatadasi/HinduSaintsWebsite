@@ -10,12 +10,14 @@ import { useJourney } from "@/lib/journey";
 import { Deck } from "./deck";
 import { Counter, DeckControls } from "./deck-controls";
 import styles from "./encounter.module.css";
-import { useDeck } from "./use-deck";
+import { useDeck, type DeckState } from "./use-deck";
 
 type Props = {
   saints: Array<CoverSaint & { slug: string }>;
   /** The way to everybody, at the end of the line below. */
   children: ReactNode;
+  /** For a page that has to know who is in front. Without it the fan has a deck of its own. */
+  deck?: DeckState;
 };
 
 /** Long enough to see who came to the front, and short enough not to wait. */
@@ -25,9 +27,10 @@ const GLANCE = 680;
  * A few saints in a fan, and the sun that leads to one nobody looked for. Whoever was met already is not met again, and
  * after the last one it leads to anybody in the library. Home and Saints open with it.
  */
-export function Encounter({ saints, children }: Props) {
+export function Encounter({ saints, children, deck: shared }: Props) {
   const router = useRouter();
-  const deck = useDeck(saints.length);
+  const own = useDeck(saints.length);
+  const deck = shared ?? own;
   const { met } = useJourney();
   const [towards, setTowards] = useState<Route>();
 

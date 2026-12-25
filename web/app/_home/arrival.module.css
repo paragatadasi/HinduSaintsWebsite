@@ -1,0 +1,92 @@
+/* In front of everything, and nothing waits for it. */
+.arrival {
+  position: fixed;
+  inset: 0;
+  z-index: var(--layer-notice);
+  overflow: clip;
+  perspective: 100vmax;
+}
+
+/* The doors swing away from somebody who takes a step forward, until they are left and right of the window. */
+.doorway {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  animation: step var(--slow) var(--turn) var(--calm) both;
+}
+
+/* A sun is on them from the first moment. The painting has the same one, and joins it as soon as it is there. */
+.door {
+  --sun-at: right;
+
+  position: absolute;
+  inset: 0 50% 0 0;
+  overflow: clip;
+  background-image: radial-gradient(circle calc(0.1 * max(100vw, 178vh)) at var(--sun-at) 33.3%, var(--accent) 49%, transparent 50% 84%, var(--accent) 85% 86%, transparent 87%);
+  transform-origin: left;
+  animation: swing-left var(--slow) var(--turn) var(--calm) both;
+}
+
+.door + .door {
+  --sun-at: left;
+
+  inset: 0 0 0 50%;
+  transform-origin: right;
+  animation-name: swing-right;
+}
+
+/* Each of them shows its half of one painting. */
+.painting {
+  position: absolute;
+  inset: 0 -100% 0 0;
+  opacity: 0;
+  transition: opacity var(--quick);
+}
+
+.door + .door > .painting {
+  inset: 0 0 0 -100%;
+}
+
+[data-painted] .painting {
+  opacity: 1;
+}
+
+/* The light comes from the river, so they grow darker as they turn away. */
+.door::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-color: color-mix(in srgb, var(--surface), black);
+  opacity: 0;
+  animation: darken var(--slow) var(--turn) var(--calm) both;
+}
+
+@keyframes step {
+  to {
+    transform: translateZ(50vw);
+  }
+}
+
+@keyframes swing-left {
+  to {
+    transform: rotateY(90deg);
+  }
+}
+
+@keyframes swing-right {
+  to {
+    transform: rotateY(-90deg);
+  }
+}
+
+@keyframes darken {
+  to {
+    opacity: 0.6;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .arrival {
+    display: none;
+  }
+}

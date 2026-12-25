@@ -84,6 +84,9 @@ somebody else's words, and never write "coming soon".
   and calls it when the page is left, and the page breaks. TypeScript doesn't notice, `npm run design:check` does.
 - `getComputedStyle` of a hidden page is empty. Measure in the effect of a page that can be seen.
 - CSS modules rename more than classes: keyframes, grid areas and highlights too. A script takes the name from `styles`.
+- **Never override a property that a shared component sets itself.** The order of the stylesheets isn't fixed, so either
+  of the two may win. A component offers what may change as a custom property, with its default in `:where()`
+  (`sheet.module.css`), or it gets a prop.
 - An absolutely positioned child of a grid is measured against its grid area. Set `grid-area: auto` on it.
 - While you work, a page that answers `notFound()` reports an "Invariant … static shell". It is Next's own mistake, and
   the built site answers 404.

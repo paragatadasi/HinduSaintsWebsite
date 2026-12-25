@@ -19,15 +19,15 @@
 .foot > :last-child {
   justify-self: end;
   text-align: end;
+  white-space: nowrap;
 }
 
 @media (width < 720px) {
-  .foot {
-    font-size: min(1em, 4vw);
-  }
-
-  .foot > :first-child {
+  /* As large as everywhere, until they would not fit beside the arrows any more. */
+  .foot > :first-child,
+  .foot > :last-child {
     min-width: 0;
+    font-size: min(1em, 3.9vw);
   }
 
   /* There is no room for one more arrow. */

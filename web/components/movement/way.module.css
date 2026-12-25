@@ -64,20 +64,23 @@
   outline-color: var(--accent);
 }
 
-/* A few names fit below their pictures on a phone, and beside them on a laptop. */
-.named {
-  font-size: min(1em, 3.3vw);
-}
-
-.named em {
-  display: none;
-}
-
-@media (width >= 720px) {
+/* A few names fit below their pictures, where the line may run above them, and beside them on a laptop. */
+@media (width < 1080px) {
   .named {
-    font-size: inherit;
+    font-size: min(1em, 3.3vw);
   }
 
+  .named > li::after {
+    min-width: 0;
+    margin-inline: calc(-1 * var(--space-2));
+  }
+
+  .named em {
+    display: none;
+  }
+}
+
+@media (width >= 1080px) {
   .named .stop {
     grid-auto-flow: column;
     align-items: center;

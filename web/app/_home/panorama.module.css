@@ -1,0 +1,192 @@
+.panorama {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-4);
+}
+
+.way {
+  margin-inline: var(--gutter-wide);
+}
+
+.strip {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 100%;
+  overflow: auto hidden;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+.world {
+  position: relative;
+  display: grid;
+  grid-template-rows: auto 1fr;
+  overflow: clip;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+}
+
+/* The skies of the pictures themselves, so each landscape goes on beyond its edge. */
+.dawn {
+  --surface: color-mix(in srgb, var(--star) 62%, var(--raised));
+}
+
+.dusk {
+  --surface: color-mix(in srgb, var(--star) 74%, var(--raised));
+}
+
+.words {
+  z-index: var(--layer-raised);
+  display: grid;
+  justify-items: start;
+  align-content: start;
+  gap: var(--space-3);
+  padding: var(--space-5) var(--gutter) var(--space-4);
+}
+
+.over {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  min-height: var(--size-touch);
+}
+
+/* The leaning words of a title stay together: "The Twelve Forests / of Vraj". */
+.title {
+  text-wrap: wrap;
+}
+
+.title em {
+  display: inline-block;
+}
+
+.lines {
+  max-width: var(--width-lead);
+  text-wrap: balance;
+}
+
+.picture {
+  position: relative;
+  grid-row: 2;
+  align-self: end;
+  aspect-ratio: 1;
+  margin-top: -8%;
+  mask-image: linear-gradient(to bottom, transparent, black 32%);
+}
+
+/* The lamp on the steps, and not the empty shore. */
+.moonrise .picture img {
+  object-position: 80% 50%;
+}
+
+.next {
+  position: absolute;
+  z-index: var(--layer-raised);
+  top: var(--space-5);
+  right: var(--gutter);
+  display: flex;
+  align-items: center;
+  gap: 0.6em;
+  min-height: var(--size-touch);
+  transition: color var(--quick);
+}
+
+.next:hover {
+  color: var(--accent);
+}
+
+.name {
+  display: none;
+}
+
+@media (width >= 720px) {
+  .way {
+    margin-inline: max(var(--gutter), (100vw - var(--width-page)) / 2);
+  }
+
+  .world {
+    grid-template-rows: 1fr;
+    align-items: center;
+    min-height: min(50vw, 82svh);
+  }
+
+  .words {
+    width: 56%;
+    gap: var(--space-5);
+    padding: var(--space-8) 0 var(--space-8) max(var(--gutter), (100vw - var(--width-page)) / 2);
+  }
+
+  /* Between the two widths there is less sky, and lines as long as these would lie on the picture. */
+  .lines {
+    max-width: min(var(--width-lead), 88%);
+  }
+
+  .picture {
+    position: absolute;
+    grid-row: auto;
+    align-self: auto;
+    inset: 0 0 0 auto;
+    width: 63%;
+    aspect-ratio: auto;
+    margin: 0;
+    mask-image: linear-gradient(to right, transparent, 24%, black 36%);
+  }
+
+  /* Its title reaches the feathers of the peacock, so they appear a little later. */
+  .dusk .picture {
+    width: 69%;
+    mask-image: linear-gradient(to right, transparent, 32%, black 46%);
+  }
+
+  .night .picture {
+    width: 62%;
+  }
+
+  /* This one is as wide as the window. All of it is there, and the moon stands above the words. */
+  .moonrise .picture {
+    width: auto;
+    aspect-ratio: 2;
+    mask-image: radial-gradient(circle at 25.6% 10.4%, black 3%, transparent 8%), linear-gradient(to right, transparent 8%, 40%, black 52%);
+  }
+
+  .next {
+    top: var(--space-6);
+    right: var(--gutter-wide);
+    padding-inline: var(--space-5);
+    border-radius: var(--round);
+    background-color: var(--raised);
+  }
+
+  .name {
+    display: inline;
+  }
+}
+
+/* While the window moves on, the landscape stays behind a little, as it does from a train. */
+@keyframes linger {
+  50% {
+    translate: 0;
+  }
+
+  to {
+    translate: 16%;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .strip {
+    scroll-behavior: smooth;
+  }
+
+  @supports (view-timeline: --world inline) {
+    .world {
+      view-timeline: --world inline;
+    }
+
+    .picture {
+      animation: linger linear both;
+      animation-timeline: --world;
+    }
+  }
+}

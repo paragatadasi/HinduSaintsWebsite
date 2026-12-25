@@ -1,0 +1,76 @@
+/* ---------------------------------------------------------------- the river */
+
+/* Wherever the picture has to be cut, the sun keeps away from the words. */
+.river img {
+  object-position: 20% 55%;
+}
+
+@media (width < 720px) {
+  /* The words stand in the sky of the picture, and the boat and the temples are both in it. */
+  .river > * {
+    --surface: color-mix(in srgb, var(--star) 50%, var(--raised));
+  }
+
+  .river img {
+    object-position: 81% 55%;
+  }
+}
+
+/* "of the saints" is a line of its own at every size. */
+.title em {
+  display: block;
+}
+
+.first {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0 var(--space-6);
+}
+
+/* The fan belongs to the river, so it stands closer to it than another part of the page would. */
+.fan {
+  padding-top: var(--space-7);
+}
+
+/* ---------------------------------------------------------------- the ways on */
+
+.further {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-2);
+  margin-top: var(--space-7);
+  padding-block: var(--space-4);
+  border-block: var(--hairline) solid var(--line);
+}
+
+.ways {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0 min(var(--space-6), 4vw);
+}
+
+@media (width >= 720px) {
+  .further {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+}
+
+/* ---------------------------------------------------------------- stories */
+
+.stories {
+  display: grid;
+  gap: var(--space-6);
+}
+
+/* ---------------------------------------------------------------- the journal */
+
+/* Where only two of them fit beside each other, the third would be alone. */
+@media (720px <= width < 1080px) {
+  .essays > :nth-child(3) {
+    display: none;
+  }
+}

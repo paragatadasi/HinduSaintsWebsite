@@ -11,6 +11,8 @@
 .stage {
   display: grid;
   justify-content: center;
+  /* The cards lie above each other, and never above the header. */
+  isolation: isolate;
   /* A finger that moves sideways turns the deck, one that moves up scrolls the page. */
   touch-action: pan-y;
   user-select: none;
@@ -85,5 +87,5 @@
 .row .card {
   width: var(--width-poster);
   translate: calc(var(--offset) * 106%);
-  opacity: clamp(0, 4 - var(--distance), 1);
+  opacity: clamp(0, 3 - var(--distance), 1);
 }

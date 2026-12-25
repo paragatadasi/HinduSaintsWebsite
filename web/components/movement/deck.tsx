@@ -19,7 +19,7 @@ type Props = {
 };
 
 /** How many cards beside the front one can be seen. The others are not there for anybody. */
-const REACH = { fan: 2, turning: 2, row: 3 };
+const REACH = 2;
 
 /** Parts of a card: a finger that moves less than the first only touched it, more than the second turns the deck. */
 const TOUCHED = 0.03;
@@ -144,8 +144,8 @@ export function Deck({ deck, label, shape, cards }: Props) {
           const front = position === index;
           return (
             <li key={key} className={styles.card} style={vars({ "--i": position })} data-front={front}>
-              <div inert={shape === "row" ? offset > REACH.row : !front}>{card}</div>
-              {shape !== "row" && !front && offset <= REACH[shape] && (
+              <div inert={shape === "row" ? offset > REACH : !front}>{card}</div>
+              {shape !== "row" && !front && offset <= REACH && (
                 <button type="button" className={styles.forward} tabIndex={-1} aria-label={`Bring ${name} forward`} onClick={() => turnTo(position)} onPointerMove={onHover(position)} />
               )}
             </li>
