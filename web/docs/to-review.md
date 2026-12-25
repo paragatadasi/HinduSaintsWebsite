@@ -51,11 +51,40 @@ These need a change in the database of the live site, not here.
 - **Places listed more than once,** which divides their saints: Puri five times, Pune, Navadwip, Bangalore and Bengaluru,
   Burdwan and Bardwan. "Puri/Navadwip" and "Rajkot / Virpur" are two towns each.
 - **213 of 275 places have no position,** so the map cannot show them. 259 have no region.
-- **No life is written** for Durga Prasanna Deva Saraswati, Motilal Mukhabadhyay, Shiva Bala Yogi and Surendra Prashad
-  Pandey.
-- **Pictures:** the portrait of `sri-padmanabhacharya-ji-phalhari` shows a pair of wooden sandals. Wrong or repeated
-  pictures are in the galleries of `sri-darbesh-nabi-khepa`, `sant-sri-morar-saheb` and `sri-siddheshwar-maharaj`.
+- **Lives:** 217 of the 254 saints have a full biography and 36 only a short account. `sri-surendra-prashad-pandey` has
+  neither.
 - **Links:** 9 of 48 sources answer "not found".
+
+### Portraits and galleries
+
+On a desktop the opening shows a portrait 700 to 870 px wide. Real people are never generated or altered, so a missing
+picture has to be found.
+
+- **Small copies of large files.** The import took Airtable's 512 px preview and not the original
+  (`lib/airtable-saint-import.ts`, `scripts/cache-airtable-media.ts` in the root app). A larger original is there for 21
+  portraits, up to 4,288 px, and for 121 gallery pictures of 88 saints. Importing those again sharpens 142 pictures at once.
+- **A better picture is already in the gallery:** `sri-kuladananda-brahmachari` (his photograph instead of a book cover),
+  `shree-shree-pathak-baba-brajeswarananda`, `sri-mahendranath-gupta` (a painting), `sri-srinivasa-ramanujan-iyengar` (his
+  photograph. Today's portrait looks computer-made, its formulas are garbled).
+- **A better picture is in our own posts,** so whoever made them has it without the words: `sri-shirdi-sai-baba`,
+  `sri-upasani-maharaj`, `sri-bhagavan-nityananda`, `sri-gajanan-maharaj` (a painting).
+- **To be found,** width today in brackets. The posts show these too, but only the same small file enlarged:
+  `sri-rang-avadhoot` (324), `sri-godavari-mata` (348), `sri-mekan-dada` (366), `swarupa-damodara-goswami` (371),
+  `baba-loknath-brahmachari` (389), `sri-dadu-dayal-ji` (400), `sri-ram-maruti-maharaj-2` (423),
+  `mai-desan-mata-sahib-devan-punjab` (454), `sri-baba-harbhajan-singh` (457), `sri-mai-swarup-mai-markand` (462),
+  `sri-sri-jagabandhu-moitra` (467), `sri-tajuddin-baba-auliya` (477), `sri-hazrat-babajan` (480), `sri-narsinh-mehta`
+  (619, wider than high).
+- **Words printed on the picture:** `sri-avadhoot-yogi-dala-bapa`, `sri-baba-ramdev-pir-ji`, `sri-narasimha-saraswati`,
+  `sri-sri-1008-ramgulam-das-maharaj`, `sri-yogiraj-dr-ramnath-aghori-baba`, `sri-param-pujya-sri-mangal-nath-bapu`,
+  `sri-dadu-dayal-ji`, `sri-kuladananda-brahmachari`, `sri-godavari-mata`, `sri-eknath-maharaj`.
+- **Several people in one portrait:** `sri-haridas-thakur`, `sri-radha-raman-charan-das`, `sri-janabai`,
+  `mai-desan-mata-sahib-devan-punjab`.
+- **Perhaps not a true likeness:** `sri-sadguru-dattatreya-shit-sagar-maharaj-yewati`, `mai-desan-mata-sahib-devan-punjab`
+  and `sri-narahari-sonar-maharaj` look computer-made, `sant-sri-morar-saheb` is a painting put onto a photograph.
+- **Wrong picture:** the portrait of `sri-padmanabhacharya-ji-phalhari` shows a pair of wooden sandals. The galleries of
+  `sri-darbesh-nabi-khepa`, `sant-sri-morar-saheb` and `sri-siddheshwar-maharaj` hold wrong or repeated pictures.
+- **Only on the new site:** `sri-hit-harivansh` and `paramananda-dasa` have no portrait. Those of `swami-ramdas`,
+  `swami-brahmananda` and `sri-gauranga-das-babaji` are 41, 86 and 104 px wide.
 
 ## For the designer
 
