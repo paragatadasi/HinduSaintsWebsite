@@ -168,5 +168,13 @@ export type Pilgrimage = Around & {
   draft: boolean;
 };
 
-export type Relation = { between: [string, string]; kind: RelationKind; account?: string; source?: Source };
+export type Relation = {
+  between: [string, string];
+  kind: RelationKind;
+  /** What the archive calls each of the two for the other: `{ "sri-meher-baba": "Disciple", "sri-hazrat-babajan": "Guru" }`. */
+  as?: Record<string, string>;
+  /** The answer to "What connects these two?" */
+  account?: string;
+  source?: Source;
+};
 export type Circle = { slug: string; title: string; note?: string; saints: string[] };

@@ -9,7 +9,7 @@ import { leaningName } from "@/lib/design/names";
 import { isPreview } from "@/lib/stage";
 import { readShelves } from "./files";
 import type { Around, Collection, Essay, Line, Pilgrimage, Place, Profile, Reading, Ref, Relation, Saint, Story, Text, Tradition } from "./records";
-import type { DateOf, Ground, Picture, Source } from "./schema";
+import type { DateOf, Ground, Picture, RelationKind, Source } from "./schema";
 import { clock, firstWords, minutesFor, named, plainText, sentences } from "./text";
 
 export type Library = ReturnType<typeof buildLibrary>;
@@ -49,7 +49,7 @@ export function buildLibrary(drafts = isPreview) {
     const portrait = seen && { ...seen, ground: note?.ground ?? seen.ground };
     const places = refs("places", [...(record?.places ?? []).map((place) => place.slug), ...(note?.places ?? []), ...namedBy("places", slug)]);
     const traditions = refs("traditions", [...(record?.traditions ?? []), ...(note?.traditions ?? []), ...namedBy("traditions", slug)]);
-    const [born, samadhi] = [record?.born ?? note?.born, record?.samadhi ?? note?.samadhi];
+    const [born, samadhi] = [inWords(record?.born ?? note?.born), inWords(record?.samadhi ?? note?.samadhi)];
     return {
       slug,
       name,
@@ -60,7 +60,7 @@ export function buildLibrary(drafts = isPreview) {
       ground: portrait?.ground ?? note?.ground ?? lot(slug),
       portrait,
       over: places[0]?.name.split(",")[0] ?? traditions[0]?.name,
-      dates: born && samadhi ? lifespan(born, samadhi) : (record?.dates ?? (samadhi ? `Samadhi ${samadhi.year ?? samadhi.text}` : born && `Born ${born.year ?? born.text}`)),
+      dates: born && samadhi ? lifespan(born, samadhi) : (record?.dates ?? (samadhi ? `Samadhi ${yearOf(samadhi)}` : born && `Born ${yearOf(born)}`)),
       born,
       samadhi,
       summary: record?.summary ?? note?.summary,
@@ -256,11 +256,20 @@ export function profileOf({ records, notes, saints, stories, collections, essays
 function relationsOf(saints: Map<string, Saint>, records: Array<{ slug: string; related: Array<{ slug: string; as: string }> }>, written: Array<Relation>): Relation[] {
   const pair = (one: string, other: string) => [one, other].toSorted().join(" ");
   const relations = new Map<string, Relation>();
+  const words = (one: string, other: string) => relations.get(pair(one, other))?.as;
   for (const { slug, related } of records) {
-    for (const { slug: other, as } of related) relations.set(pair(slug, other), { between: [slug, other], kind: /disciple|guru|teacher|devotee/i.test(as) ? "teacher" : "association" });
+    for (const { slug: other, as } of related) relations.set(pair(slug, other), { between: [slug, other], kind: kindOf(as), as: { ...words(slug, other), [other]: as } });
   }
-  for (const { between, kind, account, source } of written) relations.set(pair(...between), { between, kind, account, source });
+  for (const { between, kind, account, source } of written) relations.set(pair(...between), { between, kind, as: words(...between), account, source });
   return [...relations.values()].filter(({ between }) => between.every((slug) => saints.has(slug)));
+}
+
+/** What the archive's word stands for. Where the word leaves it open, it stays open. */
+function kindOf(word: string): RelationKind {
+  if (/\b(guru|disciple|teacher|devotee)\b/i.test(word)) return "teacher";
+  if (/\b(husband|wife|father|mother|parent|child|son|daughter|brother|sister|family)\b/i.test(word)) return "family";
+  if (/\bincarnation\b/i.test(word)) return "identification";
+  return /\blineage\b/i.test(word) ? "lineage" : "association";
 }
 
 /** A record without a colour of its own always gets the same one. */
@@ -269,7 +278,20 @@ function lot(slug: string): Ground {
   return grounds[[...slug].reduce((sum, letter) => (sum * 31 + letter.charCodeAt(0)) % 9973, 7) % grounds.length];
 }
 
-const lifespan = (born: DateOf, samadhi: DateOf) => `${born.uncertain && born.year ? `c. ${born.year}` : (born.year ?? born.text)}–${samadhi.uncertain && samadhi.year ? `c. ${samadhi.year}` : (samadhi.year ?? samadhi.text)}`;
+/** A few dates were noted for a machine: 1945-09, 2014/11/30, 18.02.1836. People read them like all others: 18 February 1836. */
+const inWords = (date?: DateOf): DateOf | undefined => date && {
+  ...date,
+  text: date.text
+    .replace(/\b(\d{4})-(\d\d)(?:-(\d\d))?\b/, (_, year, month, day) => dayIn(year, month, day))
+    .replace(/\b(\d{4})\/(\d\d)\/(\d\d)\b/, (_, year, month, day) => dayIn(year, month, day))
+    .replace(/\b(\d\d)\.(\d\d)\.(\d{4})\b/, (_, day, month, year) => dayIn(year, month, day))
+};
+const dayIn = (year: string, month: string, day?: string) =>
+  `${new Date(Date.UTC(2000, Number(month) - 1, Number(day ?? 1))).toLocaleString("en-GB", { day: day ? "numeric" : undefined, month: "long", timeZone: "UTC" })} ${year}`;
+
+/** "1898–1968", "c. 1838–1918", "c. 563 BCE–c. 483 BCE", and only "15th Century" when that is all somebody knows. */
+const lifespan = (born: DateOf, samadhi: DateOf) => [...new Set([yearOf(born), yearOf(samadhi)])].join("–");
+const yearOf = ({ text, year, uncertain }: DateOf) => (year === undefined ? text : `${uncertain ? "c. " : ""}${Math.abs(year)}${year < 0 ? " BCE" : ""}`);
 
 /** The first sentences of the short account. Where the life begins with the same words, the opening leaves them to it. */
 function leadFrom(summary = "", life = "") {

@@ -46,3 +46,28 @@ test("an opening does not say what the life says right below it", () => {
     if (lead && life) assert.ok(!life.markdown.startsWith(lead.slice(0, 60)), slug);
   }
 });
+
+test("dates are printed as they are known", () => {
+  const datesOf = (slug: string) => live.saints.get(slug)?.dates;
+  assert.equal(datesOf("sant-sri-gora-kumbhar"), "c. 1267–1317");
+  assert.equal(datesOf("sri-gauthama-buddha"), "c. 563 BCE–c. 483 BCE");
+  assert.equal(datesOf("sri-kanhopatra-of-pandharpur"), "15th Century");
+  assert.equal(datesOf("sri-madhu-pandit-goswami"), "Born c. 1480");
+});
+
+test("dates noted for a machine are written out, and a doubt between two years stays", () => {
+  const textOf = (slug: string, date: "born" | "samadhi") => live.saints.get(slug)?.[date]?.text;
+  assert.equal(textOf("sri-swami-keshavanandji", "samadhi"), "October 1942");
+  assert.equal(textOf("sri-pant-maharaj", "born"), "3 September 1855 (Gokulashtami)");
+  assert.equal(textOf("sri-surendra-prashad-pandey", "samadhi"), "30 November 2014");
+  assert.equal(textOf("sri-paramahansa-ramakrishna-2", "born"), "18 February 1836, Kamarpukur, Bengal, India");
+  assert.equal(textOf("sri-jiva-goswami", "born"), "1511/13");
+});
+
+test("a relation without an account says what the archive records, and no more", () => {
+  const relationOf = (one: string, other: string) => live.relations.find(({ between }) => between.includes(one) && between.includes(other))!;
+  const marriage = relationOf("sri-yogmaya-devi", "sri-vijay-krishna-goswami");
+  assert.deepEqual([marriage.kind, marriage.as], ["family", { "sri-yogmaya-devi": "Wife", "sri-vijay-krishna-goswami": "Husband" }]);
+  assert.equal(relationOf("sri-meher-baba", "sri-hazrat-babajan").as?.["sri-hazrat-babajan"], "Guru");
+  assert.equal(relationOf("sri-janabai", "sri-namdev-maharaj").kind, "association");
+});
