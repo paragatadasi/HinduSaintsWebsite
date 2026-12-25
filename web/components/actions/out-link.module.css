@@ -1,0 +1,4 @@
+/* The arrow never begins a line alone. */
+.last {
+  white-space: nowrap;
+}
