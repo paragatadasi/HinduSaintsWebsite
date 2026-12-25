@@ -73,6 +73,8 @@ somebody else's words, and never write "coming soon".
 
 - **Pages stay in memory after somebody leaves them**, hidden, with their state. Close what is open in the cleanup of
   an effect, stop films there, and use `useId` for ids.
+- **A hidden page still hears the address.** `useSearchParams` and `usePathname` change in it while somebody is elsewhere.
+  Never copy them into state: take what the address says from the props of your page (`app/search/`).
 - `next dev` loads nothing ahead. Judge speed and the growing covers only with `npm run build && npm start`.
 - `searchParams`, `cookies()` and anything random need `<Suspense>` around them. Everything else is built once.
 - There are no route options such as `dynamic` or `revalidate` in this setup. They break the build.
