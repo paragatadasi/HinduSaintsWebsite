@@ -15,12 +15,14 @@
     <string name="space">"స్పేస్"</string>
     <string name="delete">"తొలగించండి"</string>
     <string name="vitrine">"షోకేస్ %s"</string>
+    <string name="shelf">"అర %s"</string>
     <string name="time_title">"శతాబ్దాల|ప్రయాణం"</string>
     <string name="time_hint">"ముఖాలపై వేలు జరపండి"</string>
     <string name="places_title">"భారతదేశం|అంతటా"</string>
     <string name="places_hint">"మ్యాప్‌పై వేలు జరపండి"</string>
     <string name="museum_title">"మన|మ్యూజియం"</string>
     <string name="pilgrimage">"తీర్థయాత్ర మార్గం"</string>
+    <string name="pilgrimage_stops">"తీర్థయాత్ర మజిలీలు"</string>
     <string name="also_here">"ఈ షోకేస్‌లో వీరు కూడా"</string>
     <string name="only_here">"ఈ షోకేస్‌లో"</string>
     <string name="posts">"పోస్టులు"</string>

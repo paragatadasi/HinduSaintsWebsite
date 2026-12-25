@@ -15,12 +15,14 @@
     <string name="space">"Spatie"</string>
     <string name="delete">"Verwijderen"</string>
     <string name="vitrine">"Vitrine %s"</string>
+    <string name="shelf">"Plank %s"</string>
     <string name="time_title">"Door|de eeuwen"</string>
     <string name="time_hint">"Veeg met een vinger over de portretten"</string>
     <string name="places_title">"Door heel|India"</string>
     <string name="places_hint">"Veeg met een vinger over de kaart"</string>
     <string name="museum_title">"Het|museum"</string>
     <string name="pilgrimage">"Pelgrimsroute"</string>
+    <string name="pilgrimage_stops">"pelgrimshaltes"</string>
     <string name="also_here">"Ook in deze vitrine"</string>
     <string name="only_here">"In deze vitrine"</string>
     <string name="posts">"Berichten"</string>

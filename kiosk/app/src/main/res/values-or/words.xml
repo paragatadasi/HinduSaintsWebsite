@@ -15,12 +15,14 @@
     <string name="space">"ସ୍ପେସ୍"</string>
     <string name="delete">"ହଟାନ୍ତୁ"</string>
     <string name="vitrine">"ଶୋକେସ୍ %s"</string>
+    <string name="shelf">"ସେଲ୍ଫ %s"</string>
     <string name="time_title">"ଶତାବ୍ଦୀରୁ|ଶତାବ୍ଦୀ"</string>
     <string name="time_hint">"ମୁହଁଗୁଡ଼ିକ ଉପରେ ଆଙ୍ଗୁଠି ଚଲାନ୍ତୁ"</string>
     <string name="places_title">"ସାରା|ଭାରତରେ"</string>
     <string name="places_hint">"ମାନଚିତ୍ର ଉପରେ ଆଙ୍ଗୁଠି ଚଲାନ୍ତୁ"</string>
     <string name="museum_title">"ଆମ|ସଂଗ୍ରହାଳୟ"</string>
     <string name="pilgrimage">"ତୀର୍ଥଯାତ୍ରା ପଥ"</string>
+    <string name="pilgrimage_stops">"ତୀର୍ଥଯାତ୍ରା ରହଣି"</string>
     <string name="also_here">"ଏହି ଶୋକେସ୍‌ରେ ଏମାନେ ମଧ୍ୟ"</string>
     <string name="only_here">"ଏହି ଶୋକେସ୍‌ରେ"</string>
     <string name="posts">"ପୋଷ୍ଟ"</string>

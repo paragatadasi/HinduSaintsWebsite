@@ -144,6 +144,7 @@ class Stage(context: Context, val images: Images, val art: Art, val cinema: Cine
         dock.follow()
         if (stop is Stop.Gallery) {
             gallery.arrange(stop.view)
+            stop.saint?.let(gallery::point)
             clear()
             return
         }
@@ -158,12 +159,19 @@ class Stage(context: Context, val images: Images, val art: Art, val cinema: Cine
         dock.follow()
         val leaving = front
         if (stop is Stop.Gallery) {
-            gallery.arrange(stop.view)
+            lookAgain(stop)
             clear()
             return
         }
         val behind = behind(stop)
         leaving?.leave(behind.place(leaving.stop))
+    }
+
+    /** Back in the same arrangement, everything is as the visitor left it. */
+    private fun lookAgain(stop: Stop.Gallery, instantly: Boolean = false) {
+        val left = gallery.view != stop.view
+        gallery.arrange(stop.view, instantly)
+        if (left) stop.saint?.let(gallery::point)
     }
 
     /** What the visitor returns to is already there when the page in front of it leaves. */
@@ -179,7 +187,7 @@ class Stage(context: Context, val images: Images, val art: Art, val cinema: Cine
     fun peek() {
         when (val stop = trail.previous) {
             null -> Unit
-            is Stop.Gallery -> gallery.arrange(stop.view, instantly = true)
+            is Stop.Gallery -> lookAgain(stop, instantly = true)
             else -> behind(stop)
         }
     }

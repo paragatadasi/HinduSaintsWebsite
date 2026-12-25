@@ -26,10 +26,12 @@ import org.hindusaints.kiosk.image.Cover
 import org.hindusaints.kiosk.image.Look
 import org.hindusaints.kiosk.image.Qr
 import org.hindusaints.kiosk.stage.Cinema
+import org.hindusaints.kiosk.stage.Icon
 import org.hindusaints.kiosk.stage.Origin
 import org.hindusaints.kiosk.stage.Scene
 import org.hindusaints.kiosk.stage.Stage
 import org.hindusaints.kiosk.stage.Stop
+import org.hindusaints.kiosk.stage.View
 import kotlin.math.abs
 import kotlin.math.max
 
@@ -56,6 +58,11 @@ class SaintScene(stage: Stage, private val person: Stop.Person, from: Origin?) :
 
     /** "Virpur" says nothing new beside "Rajkot / Virpur". */
     private val facts = (saint.places.map { it.name } + saint.traditions.map { it.name }).let { all -> all.filterIndexed { index, name -> all.withIndex().none { (other, longer) -> other != index && name in longer && (longer != name || other < index) } } }.joinToString("  ·  ").takeIf { it.isNotEmpty() }?.let { TextBlock(it, Type.italic(33f, Palette.CLAY), COLUMN, 2, lineSpacing = 1.16f) }
+
+    /** Where to find the saint in the museum, and the way there. */
+    private val home = stage.archive?.museum?.home(saint)
+    private val whereabouts = home?.let { vitrine -> listOfNotNull(Words[R.string.vitrine, vitrine.number], vitrine.shelves[saint]?.let { Words[R.string.shelf, it] }).joinToString("  ·  ") }.orEmpty()
+    private val where = Type.serif(35f)
     private val about = saint.about?.let { TextBlock(set(it), Type.serif(38f), COLUMN, lineSpacing = 1.36f) }
     private val reading = Words.heading(if (post == null && reels.isNotEmpty()) R.string.the_reels else R.string.the_post, 58f, 560f)
     private val meeting = Words.heading(R.string.meet_next, 58f)
@@ -67,7 +74,8 @@ class SaintScene(stage: Stage, private val person: Stop.Person, from: Origin?) :
 
     // Everything on the paper, from top to bottom. The paper begins where the cover ends.
     private val factsTop = 46f
-    private val postTop = factsTop + (facts?.let { it.height + 44f } ?: 0f)
+    private val homeTop = factsTop + (facts?.let { it.height + 22f } ?: 0f)
+    private val postTop = if (home != null) homeTop + HOME + 40f else factsTop + (facts?.let { it.height + 44f } ?: 0f)
     private val pagesTop = postTop + 88f
     private val aboutTop = if (cells.isNotEmpty()) pagesTop + PAGE_HIGH + 64f else postTop + 6f
     private val kinTop = aboutTop + (about?.let { it.height + 74f } ?: 0f)
@@ -197,6 +205,12 @@ class SaintScene(stage: Stage, private val person: Stop.Person, from: Origin?) :
         paint.color = Palette.PAPER
         canvas.drawRect(0f, max(0f, above), Screen.WIDTH, high, paint)
         facts?.draw(canvas, Screen.EDGE, factsTop)
+        if (home != null) {
+            val middle = homeTop + HOME / 2
+            Icon.MUSEUM.draw(canvas, Screen.EDGE + 21f, middle, 42f, Palette.CLAY, 1f, 2.1f)
+            canvas.drawText(whereabouts, Screen.EDGE + 60f, middle + 12f, where)
+            Cover.drawArrow(canvas, homeEnd, middle, 34f, Palette.CLAY, 2.4f)
+        }
         if (cells.isNotEmpty() && pagesTop + PAGE_HIGH > above) drawPost(canvas)
         if (aboutTop < high) about?.draw(canvas, Screen.EDGE, aboutTop)
         if (kinTop < high && saint.kin.isNotEmpty()) drawKin(canvas)
@@ -210,6 +224,8 @@ class SaintScene(stage: Stage, private val person: Stop.Person, from: Origin?) :
             hint.draw(canvas, x, top + take.height + 14f)
         }
     }
+
+    private val homeEnd by lazy { Screen.EDGE + 60f + where.measureText(whereabouts) + 60f }
 
     private fun drawPost(canvas: Canvas) {
         reading.draw(canvas, Screen.EDGE, postTop + 44f, 1f)
@@ -269,6 +285,7 @@ class SaintScene(stage: Stage, private val person: Stop.Person, from: Origin?) :
         }
         // The heading of the post opens it as well.
         val heading = cells.isNotEmpty() && calm && at in postTop - 20f..pagesTop - 10f
+        val visit = home != null && calm && at in homeTop - 8f..homeTop + HOME + 8f && x < homeEnd + 40f
         scroll.hold()
         val grip = object : Grip() {
             private var decided = false
@@ -308,6 +325,7 @@ class SaintScene(stage: Stage, private val person: Stop.Person, from: Origin?) :
 
             override fun tap(x: Float, y: Float) {
                 when {
+                    visit -> stage.open(Stop.Gallery(View.MUSEUM, saint))
                     page >= 0 -> cells[page].let { stage.open(Stop.Reading(it.post, it.page), pageAt(page), page = it.page) }
                     heading -> cells[if (post == null) 0 else reels.size].let { stage.open(Stop.Reading(it.post), pageAt(cells.indexOf(it)).takeIf { place -> place.inSight }) }
                     kin != null -> stage.open(Stop.Person(kin.saint), kinAt(saint.kin.indexOf(kin)))
@@ -321,6 +339,10 @@ class SaintScene(stage: Stage, private val person: Stop.Person, from: Origin?) :
                 }
                 Frame.wake()
             }
+        }
+        if (visit) {
+            area.set(Screen.EDGE - 20f, paperTop + homeTop - 4f, homeEnd + 24f, paperTop + homeTop + HOME + 4f)
+            return stage.ripples.on(area, x, y, grip = grip)
         }
         val touched = if (page >= 0) pageAt(page) else if (kin != null) kinAt(saint.kin.indexOf(kin)) else return grip
         area.set(touched.left, touched.top, touched.right, touched.bottom)
@@ -356,6 +378,7 @@ class SaintScene(stage: Stage, private val person: Stop.Person, from: Origin?) :
         private const val VERSE = 80
 
         private const val COLUMN = Screen.WIDTH - 2 * Screen.EDGE
+        private const val HOME = 64f
         private const val PAGE_WIDE = 232f
         private const val PAGE_HIGH = 290f
         private const val PAGE_GAP = 18f

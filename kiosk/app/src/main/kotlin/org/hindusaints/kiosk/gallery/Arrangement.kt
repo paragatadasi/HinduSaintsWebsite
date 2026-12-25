@@ -51,6 +51,9 @@ abstract class Arrangement(protected val gallery: Gallery) {
     open fun begin() {}
     open fun step() {}
 
+    /** Somebody wants to know where this saint is. */
+    open fun point(saint: Saint) {}
+
     /** The language has changed. Whatever is `spoken` changes by itself. */
     open fun speak() {}
 

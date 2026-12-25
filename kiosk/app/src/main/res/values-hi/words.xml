@@ -15,12 +15,14 @@
     <string name="space">"स्पेस"</string>
     <string name="delete">"हटाएँ"</string>
     <string name="vitrine">"शोकेस %s"</string>
+    <string name="shelf">"शेल्फ़ %s"</string>
     <string name="time_title">"सदियों|के पार"</string>
     <string name="time_hint">"चेहरों पर उँगली फिराएँ"</string>
     <string name="places_title">"पूरे|भारत में"</string>
     <string name="places_hint">"नक्शे पर उँगली फिराएँ"</string>
     <string name="museum_title">"हमारा|संग्रहालय"</string>
     <string name="pilgrimage">"तीर्थयात्रा मार्ग"</string>
+    <string name="pilgrimage_stops">"तीर्थयात्रा के पड़ाव"</string>
     <string name="also_here">"इस शोकेस में ये भी हैं"</string>
     <string name="only_here">"इस शोकेस में"</string>
     <string name="posts">"पोस्ट"</string>

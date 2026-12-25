@@ -15,12 +15,14 @@
     <string name="space">"Пробел"</string>
     <string name="delete">"Удалить"</string>
     <string name="vitrine">"Витрина %s"</string>
+    <string name="shelf">"Полка %s"</string>
     <string name="time_title">"Сквозь|века"</string>
     <string name="time_hint">"Проведите пальцем по портретам"</string>
     <string name="places_title">"По всей|Индии"</string>
     <string name="places_hint">"Проведите пальцем по карте"</string>
     <string name="museum_title">"План|музея"</string>
     <string name="pilgrimage">"Путь паломника"</string>
+    <string name="pilgrimage_stops">"остановок паломничества"</string>
     <string name="also_here">"Также в этой витрине"</string>
     <string name="only_here">"В этой витрине"</string>
     <string name="posts">"Публикации"</string>

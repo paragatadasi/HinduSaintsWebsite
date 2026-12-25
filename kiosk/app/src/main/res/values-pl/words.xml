@@ -15,12 +15,14 @@
     <string name="space">"Spacja"</string>
     <string name="delete">"Usuń"</string>
     <string name="vitrine">"Gablota %s"</string>
+    <string name="shelf">"Półka %s"</string>
     <string name="time_title">"Przez|stulecia"</string>
     <string name="time_hint">"Przesuń palcem po portretach"</string>
     <string name="places_title">"Przez całe|Indie"</string>
     <string name="places_hint">"Przesuń palcem po mapie"</string>
     <string name="museum_title">"Plan|muzeum"</string>
     <string name="pilgrimage">"Szlak pielgrzymkowy"</string>
+    <string name="pilgrimage_stops">"przystanków pielgrzymki"</string>
     <string name="also_here">"Także w tej gablocie"</string>
     <string name="only_here">"W tej gablocie"</string>
     <string name="posts">"Posty"</string>

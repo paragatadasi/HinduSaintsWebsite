@@ -11,6 +11,7 @@ import org.hindusaints.kiosk.content.Area
 import org.hindusaints.kiosk.content.Landmark
 import org.hindusaints.kiosk.content.Museum
 import org.hindusaints.kiosk.content.Region
+import org.hindusaints.kiosk.content.Saint
 import org.hindusaints.kiosk.content.Site
 import org.hindusaints.kiosk.content.Vitrine
 import org.hindusaints.kiosk.core.Frame
@@ -74,7 +75,7 @@ class Rooms(gallery: Gallery, private val museum: Museum) : Arrangement(gallery)
     private var walking = false
     private var stop = -1
     private var walked = -1f
-    private val aisles by lazy { Trail(museum.route.map { it.way }, 0f) }
+    private val aisles by lazy { Trail(museum.route.map { it.way }, 0f, museum.routeEnd) }
     private val journey by lazy { Trail(museum.route.map { listOf(x(it.site), y(it.site)) }, 0.13f) }
     private val part = Path()
     private val head = FloatArray(2)
@@ -83,10 +84,14 @@ class Rooms(gallery: Gallery, private val museum: Museum) : Arrangement(gallery)
         strokeCap = Paint.Cap.ROUND
         strokeJoin = Paint.Join.ROUND
     }
+
+    /** The shortest way from the tablet to the chosen vitrine. */
+    private val direct = PathMeasure()
+    private var directed = false
     private val invitation = Type.italic(31f)
 
-    /** A line through all stops, and how long it is at each of them. [bend] curves the legs a little. */
-    private class Trail(stops: List<List<Float>>, bend: Float) {
+    /** A line through all stops, and how long it is at each of them. [bend] curves the legs a little, and [end] goes on behind the last one. */
+    private class Trail(stops: List<List<Float>>, bend: Float, end: List<Float> = emptyList()) {
         private val whole = Path()
         private val marks = FloatArray(stops.size)
         private val measure = PathMeasure()
@@ -105,6 +110,8 @@ class Rooms(gallery: Gallery, private val museum: Museum) : Arrangement(gallery)
                 measure.setPath(whole, false)
                 marks[index] = measure.length
             }
+            for ((toX, toY) in end.chunked(2)) whole.lineTo(toX, toY)
+            measure.setPath(whole, false)
         }
 
         private fun length(at: Float): Float {
@@ -116,6 +123,11 @@ class Rooms(gallery: Gallery, private val museum: Museum) : Arrangement(gallery)
         fun cut(from: Float, to: Float, into: Path) {
             into.rewind()
             measure.getSegment(length(from), length(to), into, true)
+        }
+
+        fun all(into: Path) {
+            into.rewind()
+            measure.getSegment(0f, measure.length, into, true)
         }
 
         fun point(at: Float, into: FloatArray) = measure.getPosTan(length(at), into, null)
@@ -153,11 +165,12 @@ class Rooms(gallery: Gallery, private val museum: Museum) : Arrangement(gallery)
 
     override fun speak() = describe()
 
-    private fun choose(region: Region?, vitrine: Vitrine?, animate: Boolean = true) {
+    private fun choose(region: Region?, vitrine: Vitrine?, animate: Boolean = true, first: Saint? = null) {
         if (region === this.region && vitrine === this.vitrine) return
         this.region = region
         this.vitrine = vitrine
-        val shown = vitrine?.saints ?: region?.saints.orEmpty()
+        val shown = listOfNotNull(first) + (vitrine?.saints ?: region?.saints.orEmpty())
+        lead(vitrine.takeIf { !walking || aside })
         others = vitrine?.others.orEmpty().map { TextUtils.ellipsize(it, person, COLUMN - 30f, TextUtils.TruncateAt.END).toString() }
         val columns = (others.size + LINES - 1) / LINES
         tray.show(shown.map { it.index }.distinct(), animate, if (columns == 0) 0f else columns * COLUMN + if (shown.isEmpty()) 0f else 30f)
@@ -166,6 +179,24 @@ class Rooms(gallery: Gallery, private val museum: Museum) : Arrangement(gallery)
         describe()
         if (animate) gallery.stage.tick(vitrine?.index ?: (museum.vitrines.size + (region?.index ?: 0)))
         Frame.wake()
+    }
+
+    /** Shows a saint in their vitrine, and the way there. */
+    override fun point(saint: Saint) {
+        val home = homes[saint.index] ?: return
+        leave()
+        vitrine = null
+        choose(home.region, home, first = saint)
+    }
+
+    private fun lead(to: Vitrine?) {
+        val corners = to?.let(museum::way).orEmpty()
+        directed = corners.size >= 4
+        if (!directed) return
+        val way = Path()
+        way.moveTo(corners[0], corners[1])
+        for ((x, y) in corners.drop(2).chunked(2)) way.lineTo(x, y)
+        direct.setPath(way, false)
     }
 
     private fun leave() {
@@ -294,7 +325,8 @@ class Rooms(gallery: Gallery, private val museum: Museum) : Arrangement(gallery)
             number.color = (if (strong > 0.5f) Palette.CREAM else Palette.INK).withAlpha(alpha * if (strong > 0.5f) 1f else 0.62f)
             canvas.drawTextCentred(each.number, area.centerX(), area.centerY() + 7f, number)
         }
-        if (walking) drawAisles(canvas, alpha)
+        if (walking) drawAisles(canvas, if (aside) alpha * 0.4f else alpha)
+        if (directed) drawWay(canvas, alpha)
         val left = LEGEND_LEFT
         for (each in museum.regions) {
             val middle = legendTop + (each.index + 0.5f) * pitch
@@ -316,11 +348,26 @@ class Rooms(gallery: Gallery, private val museum: Museum) : Arrangement(gallery)
         canvas.save()
         canvas.translate(Screen.EDGE, TOP)
         canvas.scale(cell, cell)
-        aisles.cut(-1f, museum.route.size - 1f, part)
+        aisles.all(part)
         canvas.drawPath(part, line.apply { strokeWidth = 2f / cell; color = Palette.CLAY.withAlpha(alpha * 0.3f) })
         aisles.cut(-1f, walked, part)
         canvas.drawPath(part, line.apply { strokeWidth = 3.4f / cell; color = Palette.SUN.withAlpha(alpha) })
         aisles.point(walked, head)
+        paint.color = Palette.SUN.withAlpha(alpha)
+        canvas.drawCircle(head[0], head[1], 7f / cell, paint)
+        canvas.restore()
+    }
+
+    /** Grows from the tablet to the vitrine. */
+    private fun drawWay(canvas: Canvas, alpha: Float) {
+        val far = direct.length * named.coerceIn(0f, 1f)
+        part.rewind()
+        direct.getSegment(0f, far, part, true)
+        direct.getPosTan(far, head, null)
+        canvas.save()
+        canvas.translate(Screen.EDGE, TOP)
+        canvas.scale(cell, cell)
+        canvas.drawPath(part, line.apply { strokeWidth = 3.4f / cell; color = Palette.SUN.withAlpha(alpha) })
         paint.color = Palette.SUN.withAlpha(alpha)
         canvas.drawCircle(head[0], head[1], 7f / cell, paint)
         canvas.restore()
@@ -340,7 +387,10 @@ class Rooms(gallery: Gallery, private val museum: Museum) : Arrangement(gallery)
         }
         Cover.drawArrow(canvas, right - STEPS + 34f, y, -40f, Palette.CLAY.withAlpha(alpha * if (back >= 0) 1f else 0.25f), 2.8f)
         Cover.drawArrow(canvas, right - 10f, y, 40f, Palette.CLAY.withAlpha(alpha * if (stop < museum.route.size - 1) 1f else 0.25f), 2.8f)
-        canvas.drawTextCentred("${stop + 1} / ${museum.route.size}", right - STEPS / 2 + 12f, y + 10f, invitation.apply { textSize = 31f; color = Palette.INK.withAlpha(alpha) })
+        val middle = right - STEPS / 2 + 12f
+        canvas.drawTextCentred("${stop + 1} / ${museum.route.size}", middle, y - 1f, invitation.apply { textSize = 31f; color = Palette.INK.withAlpha(alpha) })
+        val stops = Words[R.string.pilgrimage_stops]
+        canvas.drawTextCentred(stops, middle, y + 28f, invitation.fit(stops, STEPS - 126f, 24f).apply { color = Palette.CLAY.withAlpha(alpha) })
     }
 
     private val stepsY get() = tray.top - 62f
@@ -406,7 +456,7 @@ class Rooms(gallery: Gallery, private val museum: Museum) : Arrangement(gallery)
         if (mark.here) {
             val name = Words[R.string.you_are_here]
             paint.color = Palette.SUN.withAlpha(alpha)
-            canvas.drawCircle(area.left + 8f, area.centerY(), 8f, paint)
+            canvas.drawCircle(area.left + Museum.HERE * cell, area.centerY(), 8f, paint)
             canvas.drawText(name, area.left + 26f, area.centerY() + 8f, small.fit(name, area.width() - 26f, 24f).apply { color = Palette.CLAY.withAlpha(alpha) })
             return
         }

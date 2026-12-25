@@ -79,12 +79,17 @@ translation somebody has read, not one the app makes up. Punjabi and Odia are tr
 too, but not offered until somebody who speaks them has read them (`ready` in `Words.kt`).
 
 **The pilgrimage route is one line.** It leaves from the tablet and follows the aisles from
-the south to the Himalaya without crossing a vitrine. Every step draws the same leg on the plan
+the south to the Himalaya, past every vitrine and through none. The ends of the rows, where
+the main displays stand, are its stops before others. Every step draws the same leg on the plan
 and on the map of India. The visitor walks it with two arrows at hand height, never by
 itself. Touching another stop continues from there, touching any other vitrine is a look
 aside, and touching a region ends the walk. It has about fifteen stops, each with saints
 whose pages can be opened: nobody at an entrance taps through every vitrine.
 The order of the stops is in the private `museum.json`.
+
+**Every vitrine has a way to it.** Whoever touches one sees the shortest way from the tablet,
+worked out from the plan itself (`content/Aisles.kt`), so it stays right when the plan changes.
+The page of a saint says the vitrine, and the shelf where one is recorded, and leads there.
 
 **The museum is a plan, not a list.** The rooms are seen from above, as small squares
 with narrow aisles, and the free paper goes around them. Beside the plan stand the map of

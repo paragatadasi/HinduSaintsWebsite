@@ -15,12 +15,14 @@
     <string name="space">"இடைவெளி"</string>
     <string name="delete">"நீக்கு"</string>
     <string name="vitrine">"காட்சிப்பேழை %s"</string>
+    <string name="shelf">"அடுக்கு %s"</string>
     <string name="time_title">"நூற்றாண்டுகளின்|ஊடாக"</string>
     <string name="time_hint">"முகங்களின் மீது விரலை நகர்த்துங்கள்"</string>
     <string name="places_title">"இந்தியா|முழுவதும்"</string>
     <string name="places_hint">"வரைபடத்தின் மீது விரலை நகர்த்துங்கள்"</string>
     <string name="museum_title">"நமது|மியூசியம்"</string>
     <string name="pilgrimage">"யாத்திரைப் பாதை"</string>
+    <string name="pilgrimage_stops">"யாத்திரை நிறுத்தங்கள்"</string>
     <string name="also_here">"இப்பேழையில் இவர்களும்"</string>
     <string name="only_here">"இப்பேழையில்"</string>
     <string name="posts">"பதிவுகள்"</string>

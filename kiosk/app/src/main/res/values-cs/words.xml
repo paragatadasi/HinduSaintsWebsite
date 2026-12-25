@@ -15,12 +15,14 @@
     <string name="space">"Mezera"</string>
     <string name="delete">"Smazat"</string>
     <string name="vitrine">"Vitrína %s"</string>
+    <string name="shelf">"Police %s"</string>
     <string name="time_title">"Napříč|staletími"</string>
     <string name="time_hint">"Přejeď prstem po portrétech"</string>
     <string name="places_title">"Napříč|Indií"</string>
     <string name="places_hint">"Přejeď prstem po mapě"</string>
     <string name="museum_title">"Plán|muzea"</string>
     <string name="pilgrimage">"Poutní cesta"</string>
+    <string name="pilgrimage_stops">"zastávek poutě"</string>
     <string name="also_here">"Také v této vitríně"</string>
     <string name="only_here">"V této vitríně"</string>
     <string name="posts">"Příspěvky"</string>

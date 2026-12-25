@@ -50,6 +50,30 @@ class MuseumTest {
     }
 
     @Test
+    fun leadsAroundAVitrineToTheOneBehind() {
+        // Three in a row across the room, one behind them, and a wall that closes the left side.
+        val row = listOf(Area(0f, 2f, 1f, 1f), Area(1f, 2f, 1f, 1f), Area(2f, 2f, 1f, 1f))
+        val behind = Area(1f, 0f, 1f, 1f)
+        val aisles = Aisles(row + behind + Area(-1f, 0f, 1f, 5f) + Area(4f, 0f, 1f, 5f), 1.5f, 4f)
+        val way = aisles.to(behind).chunked(2)
+        assertEquals(listOf(1.5f, 4f), way.first())
+        assertTrue(way.maxOf { it[0] } in 3.2f..3.8f)
+        assertTrue(way.zipWithNext().all { (one, other) -> one[0] == other[0] || one[1] == other[1] })
+        assertEquals(listOf(1.5f, 4f, 1.5f), aisles.to(row[1]).take(3))
+        assertTrue(aisles.to(Area(8f, 8f, 1f, 1f)).isEmpty())
+    }
+
+    @Test
+    fun knowsTheShelfUntilTheSaintMoves() {
+        val rooms = ROOMS.replaceFirst("\"name\": \"Mira\"", "\"name\": \"Mira\", \"shelf\": \"B\"")
+        fun shelf(positions: String?) = Museum.read(rooms, saints, positions)!!.let { it.home(saints.first { saint -> saint.id == "mira" })!! }.let { it.number to it.shelves.values.singleOrNull() }
+        assertEquals("A" to "B", shelf(null))
+        assertEquals("A" to "B", shelf("""{"vitrines": [{"number": "A", "saints": [{"id": "mira", "name": "Mira"}]}]}"""))
+        assertEquals("A" to "C", shelf("""{"vitrines": [{"number": "A", "saints": [{"id": "mira", "name": "Mira", "shelf": "C"}]}]}"""))
+        assertEquals("B" to null, shelf("""{"vitrines": [{"number": "B", "saints": [{"id": "mira", "name": "Mira"}]}]}"""))
+    }
+
+    @Test
     fun withoutVitrinesThereIsNoPage() {
         assertNull(Museum.read("""{"columns": 4, "rows": 4, "regions": [], "vitrines": []}""", saints))
     }

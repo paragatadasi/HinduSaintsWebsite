@@ -15,8 +15,9 @@ class Site(val index: Int, val name: String, val longitude: Float, val latitude:
 /**
  * [saints] have a page to open. [others] are here as well, by name only. [sites] are the towns that decided
  * what stands in this vitrine. That can be the home of a teacher or a family, where a saint never lived.
+ * [shelves] are only known for some.
  */
-class Vitrine(val index: Int, val number: String, val title: String?, val region: Region?, val area: Area, val saints: List<Saint>, val others: List<String>, val sites: List<Site>) {
+class Vitrine(val index: Int, val number: String, val title: String?, val region: Region?, val area: Area, val saints: List<Saint>, val others: List<String>, val sites: List<Site>, val shelves: Map<Saint, String> = emptyMap()) {
     val everybody get() = saints.size + others.size
 }
 
@@ -38,8 +39,20 @@ class Stop(val vitrine: Vitrine, val site: Site, val way: List<Float>)
  * of the archive, the app or the repository. Without the file there is no such page. Who stands where can
  * also come from the website, which knows about today's moves.
  */
-class Museum(val columns: Float, val rows: Float, val regions: List<Region>, val vitrines: List<Vitrine>, val landmarks: List<Landmark>, val sites: List<Site>, val route: List<Stop>) {
+class Museum(val columns: Float, val rows: Float, val regions: List<Region>, val vitrines: List<Vitrine>, val landmarks: List<Landmark>, val sites: List<Site>, val route: List<Stop>, val routeEnd: List<Float>, walls: List<Area>) {
+    // Worked out while the archive is read, away from the main thread.
+    private val aisles = landmarks.firstOrNull { it.here }?.area?.let { Aisles(vitrines.map { vitrine -> vitrine.area } + walls, it.left + HERE, it.top + it.high / 2) }
+
+    /** The shortest way from the tablet to a vitrine, as corners on the plan. */
+    fun way(vitrine: Vitrine): List<Float> = aisles?.to(vitrine.area).orEmpty()
+
+    /** Where a saint is, if anybody has recorded it. */
+    fun home(saint: Saint): Vitrine? = vitrines.firstOrNull { saint in it.saints }
+
     companion object {
+        /** The dot of the tablet stands this far inside its landmark. */
+        const val HERE = 0.2f
+
         /** Null when nothing could be shown. [positions] is the website's answer, and wins over what the file says. */
         fun read(text: String, saints: List<Saint>, positions: String? = null): Museum? {
             val root = Json.parse(text).asMap()
@@ -61,21 +74,26 @@ class Museum(val columns: Float, val rows: Float, val regions: List<Region>, val
                     val people = (if (moved != null) moved[number] else row["saints"]).asList().map { it.asMap() }
                     val known = people.mapNotNull { byId[it["id"].asText()] }.distinct()
                     val others = people.filter { byId[it["id"].asText()] == null }.mapNotNull { it["name"].asText() }
-                    Vitrine(index, number, row["title"].asText(), regions.firstOrNull { it.id == row["region"].asText() }, area, known, others, row["sites"].asList().mapNotNull { name -> sites.firstOrNull { it.name == name.asText() } }.distinct())
+                    // The website may not say yet which shelf it is. The file does, as long as the saint has not moved.
+                    val filed = row["saints"].asList().map { it.asMap() }.associate { it["id"].asText() to it["shelf"].asText() }
+                    val shelves = people.mapNotNull { person -> (byId[person["id"].asText()] ?: return@mapNotNull null) to (person["shelf"].asText() ?: filed[person["id"].asText()] ?: return@mapNotNull null) }.toMap()
+                    Vitrine(index, number, row["title"].asText(), regions.firstOrNull { it.id == row["region"].asText() }, area, known, others, row["sites"].asList().mapNotNull { name -> sites.firstOrNull { it.name == name.asText() } }.distinct(), shelves)
                 }
             regions.forEach { region -> region.vitrines = vitrines.filter { it.region === region } }
             val landmarks = root["landmarks"].asList().map { it.asMap() }
                 .mapNotNull { Landmark(it["name"].asText() ?: return@mapNotNull null, area(it["area"]) ?: return@mapNotNull null, it["here"] == true, it["cave"] == true) }
             // One stop that cannot be found would tear the line, so then there is no walk.
             val stops = root["route"].asList().map { it.asMap() }.map { row ->
-                val way = row["way"].asList().flatMap { point -> point.asList().mapNotNull { it.asNumber() } }
+                val way = points(row["way"])
                 val vitrine = vitrines.firstOrNull { it.number == row["vitrine"].asText() }
                 val site = sites.firstOrNull { it.name == row["site"].asText() }
                 if (vitrine == null || site == null || way.isEmpty() || way.size % 2 != 0) null else Stop(vitrine, site, way)
             }
             val route = if (null in stops) emptyList() else stops.filterNotNull()
-            return if (vitrines.isEmpty() || regions.isEmpty()) null else Museum(columns, rows, regions, vitrines, landmarks, sites, route)
+            return if (vitrines.isEmpty() || regions.isEmpty()) null else Museum(columns, rows, regions, vitrines, landmarks, sites, route, points(root["routeEnd"]), root["walls"].asList().mapNotNull(::area))
         }
+
+        private fun points(value: Any?): List<Float> = value.asList().flatMap { point -> point.asList().mapNotNull { it.asNumber() } }
 
         /** Left, top, width and height. */
         private fun area(value: Any?): Area? = value.asList().mapNotNull { it.asNumber() }.takeIf { it.size == 4 }?.let { Area(it[0], it[1], it[2], it[3]) }

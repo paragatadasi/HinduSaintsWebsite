@@ -98,6 +98,8 @@ Nothing in a portrait is generated, retouched or cut out.
 
 ## Log
 
+- **25 December, late.** A saint's page names their vitrine and shelf and leads to it on the plan.
+  Any vitrine shows the shortest way from the tablet, and the pilgrimage passes them all.
 - **25 December, night.** Scrolling follows the hand: a flick keeps its full speed, pages
   glide further, and the portrait of a saint no longer moves at half pace.
 - **25 December, evening.** The kiosk is called **Saints of India**. The website and

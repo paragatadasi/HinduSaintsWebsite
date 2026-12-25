@@ -8,8 +8,9 @@ sealed class Stop {
     /** Two stops with the same key are the same place. */
     abstract val key: String
 
-    class Gallery(val view: View) : Stop() {
-        override val key = "gallery:$view"
+    /** [saint] is somebody to point out there. */
+    class Gallery(val view: View, val saint: Saint? = null) : Stop() {
+        override val key = "gallery:$view" + saint?.let { ":${it.id}" }.orEmpty()
     }
 
     class Person(val saint: Saint) : Stop() {

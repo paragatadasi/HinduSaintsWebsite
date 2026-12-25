@@ -98,6 +98,10 @@ class Gallery(val stage: Stage) {
         under = -1
     }
 
+    fun point(saint: Saint) {
+        current?.point(saint)
+    }
+
     /** Everything stays where it is and says the same in another language. */
     fun speak() {
         arrangements.values.forEach { it.speak() }

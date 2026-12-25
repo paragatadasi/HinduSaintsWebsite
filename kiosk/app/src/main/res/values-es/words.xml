@@ -15,12 +15,14 @@
     <string name="space">"Espacio"</string>
     <string name="delete">"Borrar"</string>
     <string name="vitrine">"Vitrina %s"</string>
+    <string name="shelf">"Estante %s"</string>
     <string name="time_title">"A través de|los siglos"</string>
     <string name="time_hint">"Desliza un dedo sobre los rostros"</string>
     <string name="places_title">"Por toda|la India"</string>
     <string name="places_hint">"Desliza un dedo sobre el mapa"</string>
     <string name="museum_title">"El|museo"</string>
     <string name="pilgrimage">"Ruta de peregrinación"</string>
+    <string name="pilgrimage_stops">"paradas del peregrinaje"</string>
     <string name="also_here">"También en esta vitrina"</string>
     <string name="only_here">"En esta vitrina"</string>
     <string name="posts">"Publicaciones"</string>

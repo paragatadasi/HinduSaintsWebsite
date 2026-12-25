@@ -15,12 +15,14 @@
     <string name="space">"ਸਪੇਸ"</string>
     <string name="delete">"ਹਟਾਓ"</string>
     <string name="vitrine">"ਸ਼ੋਕੇਸ %s"</string>
+    <string name="shelf">"ਸ਼ੈਲਫ਼ %s"</string>
     <string name="time_title">"ਸਦੀਆਂ|ਦਾ ਸਫ਼ਰ"</string>
     <string name="time_hint">"ਚਿਹਰਿਆਂ ਉੱਤੇ ਉਂਗਲ ਫੇਰੋ"</string>
     <string name="places_title">"ਪੂਰੇ|ਭਾਰਤ ਵਿੱਚ"</string>
     <string name="places_hint">"ਨਕਸ਼ੇ ਉੱਤੇ ਉਂਗਲ ਫੇਰੋ"</string>
     <string name="museum_title">"ਸਾਡਾ|ਅਜਾਇਬ ਘਰ"</string>
     <string name="pilgrimage">"ਤੀਰਥ ਯਾਤਰਾ ਦਾ ਰਾਹ"</string>
+    <string name="pilgrimage_stops">"ਤੀਰਥ ਯਾਤਰਾ ਦੇ ਪੜਾਅ"</string>
     <string name="also_here">"ਇਸ ਸ਼ੋਕੇਸ ਵਿੱਚ ਇਹ ਵੀ ਹਨ"</string>
     <string name="only_here">"ਇਸ ਸ਼ੋਕੇਸ ਵਿੱਚ"</string>
     <string name="posts">"ਪੋਸਟਾਂ"</string>
