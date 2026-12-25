@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { buildLibrary, profileOf } from "./build";
 import { readShelves } from "./files";
+import { ArchiveSaint } from "./schema";
 
 const { archive, editorial, art } = readShelves();
 const live = buildLibrary(false);
@@ -41,9 +42,8 @@ test("every address the library hands out leads to one of its own records", () =
 });
 
 test("a saint with nothing but a name still has a profile", () => {
-  const sparse = [...live.saints.values()].find(({ summary, places }) => !summary && !places.length) ?? [...live.saints.values()].find(({ summary }) => !summary);
-  assert.ok(sparse, "the archive has saints without an account");
-  const profile = profileOf(live, sparse.slug)!;
+  const nobody = ArchiveSaint.parse({ slug: "nobody", name: "Nobody", sortName: "Nobody" });
+  const profile = profileOf(buildLibrary(false, { archive: { ...archive, saints: [...archive.saints, nobody] }, art, editorial }), "nobody")!;
   assert.equal(profile.life, undefined);
   assert.equal(profile.lead, undefined);
 });
