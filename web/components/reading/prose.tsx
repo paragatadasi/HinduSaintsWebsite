@@ -44,7 +44,12 @@ function elementsFor({ saints, pictures, level }: Pick<Text, "saints" | "picture
     h3: ({ children }) => <Part className="type-heading">{children}</Part>,
     h4: ({ children }) => <Step className="type-name">{children}</Step>,
     a: ({ href = "", children }) => <TextLink href={href}>{children}</TextLink>,
-    blockquote: ({ children }) => <blockquote className={clsx("type-lead", styles.quote)}>{children}</blockquote>,
+    // A song or half a page is said a little more quietly than a sentence or two.
+    blockquote: ({ children }) => {
+      const long = textOf(children).length > 180;
+      return <blockquote className={clsx(long ? "type-lead" : "type-heading", styles.quote, long && styles.long)}>{children}</blockquote>;
+    },
+    br: () => <span className={styles.line} />,
     // A picture always stands on a line of its own, so its paragraph becomes a figure.
     p: ({ node, children }) => {
       const only = node?.children.length === 1 ? node.children[0] : undefined;

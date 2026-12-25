@@ -33,11 +33,19 @@
   line-height: 0.82;
 }
 
-/* Words somebody said. The last line says who. */
+/* Words somebody said, in the leaning voice and with room around them. The last line says who. */
 .quote {
-  margin-block: 1.5em;
-  padding-left: var(--space-5);
-  border-left: var(--hairline) solid var(--accent);
+  margin: 1.6em auto;
+  padding-inline: var(--space-3);
+  font-style: italic;
+  line-height: 1.38;
+  text-align: center;
+  text-wrap: balance;
+}
+
+.long {
+  line-height: 1.5;
+  text-wrap: pretty;
 }
 
 .quote > p + p {
@@ -47,7 +55,13 @@
 .quote > p:last-child:not(:only-child) {
   color: var(--quiet);
   font: var(--type-small);
-  font-style: italic;
+  letter-spacing: normal;
+}
+
+/* Between the lines of a verse there is a little air. A line that is too long for a phone then still looks like one. */
+.line {
+  display: block;
+  height: 0.35em;
 }
 
 /* As wide as the text, but never much wider than the picture itself (--own): a small one would only show its dots. */
