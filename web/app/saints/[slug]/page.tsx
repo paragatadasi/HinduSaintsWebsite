@@ -1,3 +1,4 @@
+import clsx from "clsx";
 import { notFound } from "next/navigation";
 import { Action } from "@/components/actions/action";
 import { Band } from "@/components/frame/band";
@@ -18,13 +19,21 @@ export default async function LifePage({ params }: PageProps<"/saints/[slug]">) 
   if (!saint) notFound();
   return (
     <>
-      {saint.life ? <Life saint={saint} life={saint.life} /> : <Untold name={saint.name} />}
-      {saint.gallery.length > 0 && <Band><Gallery title="In *pictures*" name={saint.name} pictures={saint.gallery} /></Band>}
+      <span className="page-top" />
+      {saint.life ? <Life saint={saint} life={saint.life} /> : <Untold saint={saint} />}
+      {saint.gallery.length > 0 && (
+        // One or two stand in the column of the text. Further out they would look lost.
+        <Band width={saint.gallery.length > 2 ? "page" : "reading"}><Gallery title="In *pictures*" name={saint.name} pictures={saint.gallery} /></Band>
+      )}
     </>
   );
 }
 
 function Life({ saint: { href, name, shortName, words, sources }, life }: { saint: Profile; life: NonNullable<Profile["life"]> }) {
+  // Two or three sentences are not a chapter. They are said larger, and without a large first letter.
+  const short = life.markdown.length < 280;
+  // A saying that the life itself quotes is not repeated.
+  const sayings = words.filter(({ text }) => !life.markdown.includes(text));
   return (
     <Band label={`The life of ${name}`} id="life">
       <div className={styles.life}>
@@ -32,10 +41,10 @@ function Life({ saint: { href, name, shortName, words, sources }, life }: { sain
         <div className={styles.text}>
           <SectionHead title={life.title} />
           <Passages page={{ href: href!, title: name, kind: "Saint" }}>
-            <div className={styles.parts}>
-              {spread(life.markdown, words).map((part, index) => (
+            <div className={clsx(styles.parts, short && styles.short)}>
+              {spread(life.markdown, sayings).map((part, index) => (
                 typeof part === "string"
-                  ? <Prose key={index} text={{ ...life, markdown: part }} initial={index === 0} level={3} />
+                  ? <Prose key={index} text={{ ...life, markdown: part }} initial={index === 0 && !short} level={3} />
                   : <PullQuote key={index} words={part} by={shortName} />
               ))}
             </div>
@@ -47,10 +56,13 @@ function Life({ saint: { href, name, shortName, words, sources }, life }: { sain
   );
 }
 
-const Untold = ({ name }: { name: string }) => (
+/** Often there is a post already, before anybody has written the life. */
+const Untold = ({ saint: { href, name, shortName, posts } }: { saint: Profile }) => (
   <Empty title="A life *still to be told*">
-    <p>We know {name} by name and portrait. The story is still being gathered.</p>
-    <Action href="/saints" arrow="right" tone="accent">Meet other saints</Action>
+    <p>The story of {name} is still being gathered.</p>
+    {posts.length > 0
+      ? <Action href={`${href!}/stories`} arrow="right" tone="accent">Read a post about {shortName}</Action>
+      : <Action href="/saints" arrow="right" tone="accent">Meet other saints</Action>}
   </Empty>
 );
 

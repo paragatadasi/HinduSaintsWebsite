@@ -1,0 +1,66 @@
+.group {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-7);
+}
+
+.ways {
+  display: grid;
+  gap: var(--space-7);
+  width: min(100%, calc(2.6 * var(--width-poster)));
+}
+
+.sitting {
+  isolation: isolate;
+  position: relative;
+  display: grid;
+  aspect-ratio: 3 / 2;
+  overflow: hidden;
+  outline-offset: 0.25em;
+}
+
+.sitting img {
+  transition: scale var(--slow) var(--settle);
+}
+
+.sitting:hover img {
+  scale: 1.025;
+}
+
+/* The night grows a little darker towards the ground, and the words can be read everywhere. */
+.words {
+  z-index: 1;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: var(--space-3);
+  padding: var(--space-5);
+  text-align: center;
+  background: linear-gradient(color-mix(in srgb, var(--surface) 25%, transparent), color-mix(in srgb, var(--surface) 58%, transparent));
+}
+
+.more {
+  display: grid;
+  align-content: center;
+}
+
+.walks {
+  display: grid;
+  gap: var(--space-5);
+}
+
+/* The first pilgrimage brings the line below the saying. */
+.more > figure:has(+ .walks) {
+  border-bottom: 0;
+}
+
+@media (width >= 720px) {
+  .ways {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: var(--space-8);
+  }
+
+  .sitting {
+    aspect-ratio: 25 / 24;
+  }
+}

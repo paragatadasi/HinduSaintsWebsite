@@ -3,19 +3,25 @@ import { notFound } from "next/navigation";
 import { Action } from "@/components/actions/action";
 import { Save } from "@/components/actions/save";
 import { Hero } from "@/components/frame/hero";
-import { Ribbon, type RibbonPart } from "@/components/frame/ribbon";
+import { Remember } from "@/components/frame/remember";
+import { Ribbon } from "@/components/frame/ribbon";
+import { Icon } from "@/components/icon";
 import { Crop } from "@/components/pictures/crop";
+import { Medallion } from "@/components/pictures/medallion";
 import { Morph } from "@/components/pictures/morph";
 import { DraftMark } from "@/components/states/draft-mark";
 import { LifeDates } from "@/components/type/life-dates";
 import { fillsCover } from "@/lib/design/framing";
 import { leaningName } from "@/lib/design/names";
 import { plain } from "@/lib/design/titles";
-import { getSaint, getSaints, type Profile } from "@/lib/library";
+import { getSaint, getSaints } from "@/lib/library";
 import { firstWords } from "@/lib/library/text";
 import { paramsOf } from "@/lib/params";
+import { shared } from "@/lib/share";
 import { SITE } from "@/lib/site";
-import { Met } from "./met";
+import { BackToLife } from "./back-to-life";
+import styles from "./layout.module.css";
+import { partsOf } from "./parts";
 
 export const ensureStatic = "navigation";
 export const generateStaticParams = async () => paramsOf(await getSaints());
@@ -26,7 +32,7 @@ export async function generateMetadata({ params }: LayoutProps<"/saints/[slug]">
   return {
     title: { default: saint.name, template: `%s · ${saint.name}` },
     description: firstWords(saint.lead ?? saint.summary ?? SITE.description),
-    openGraph: { images: saint.portrait && [{ url: saint.portrait.src, width: saint.portrait.width, height: saint.portrait.height, alt: saint.portrait.alt }] }
+    openGraph: shared(saint.portrait)
   };
 }
 
@@ -34,40 +40,34 @@ export async function generateMetadata({ params }: LayoutProps<"/saints/[slug]">
 export default async function SaintLayout({ params, children }: LayoutProps<"/saints/[slug]">) {
   const saint = await getSaint((await params).slug);
   if (!saint) notFound();
-  const { slug, name, ground, portrait, born, samadhi, dates, lead, life, places, traditions, draft } = saint;
+  const { slug, name, shortName, ground, portrait, born, samadhi, lead, life, places, traditions, draft } = saint;
   const href = `/saints/${slug}`;
+  // "his life", "her life", or "the life" where nobody has said which.
+  const theLife = life && { href: `${href}#life`, words: plain(life.title).toLowerCase() };
   return (
     <>
       <Hero
         title={leaningName(name)}
         ground={ground}
-        picture={portrait && fillsCover(portrait) && <Morph name={`saint-${slug}`}><Crop of={portrait} framing="opening" sizes="(width < 720px) 100vw, 50vw" print={portrait} first /></Morph>}
-        over={<LifeDates born={born?.text} samadhi={samadhi?.text} dates={dates} />}
+        picture={portrait && fillsCover(portrait)
+          ? <Morph name={`saint-${slug}`}><Crop of={portrait} framing="opening" sizes="(width < 720px) 100vw, 50vw" print={portrait} first /></Morph>
+          : <span className={styles.blank}>{portrait ? <Medallion portrait={portrait} name={name} ground={ground} size="var(--size-sun)" printed /> : <Icon name="lotus" />}</span>}
+        over={(born || samadhi) && <LifeDates born={born?.text} samadhi={samadhi?.text} />}
         lead={lead}
         facts={[
           { label: "Place", value: places[0] && <Action href={places[0].href}>{places[0].name}</Action> },
           { label: "Tradition", value: traditions[0] && <Action href={traditions[0].href}>{traditions[0].name}</Action> }
         ].filter(({ value }) => value)}
       >
-        {life && <Action href={`${href}#life`} arrow="down">Read {plain(life.title).toLowerCase()}</Action>}
+        {theLife && <Action href={theLife.href} arrow="down">Read {theLife.words}</Action>}
         <Action href={`/sit/${slug}`}>Sit with me</Action>
         <Save bare item={{ href, title: name, kind: "Saint" }} />
       </Hero>
       <Ribbon base={href} label={`About ${name}`} parts={partsOf(saint)} />
       {children}
-      <Met slug={slug} />
+      <BackToLife href={theLife?.href ?? href}>Back to {theLife?.words ?? shortName}</BackToLife>
+      <Remember saint={slug} />
       {draft && <DraftMark />}
     </>
   );
-}
-
-/** Only what has something in it. */
-function partsOf({ connections, places, stories, posts, pilgrimages, invitation, words }: Profile): RibbonPart[] {
-  return [
-    { segment: null, label: "Life", icon: "life" },
-    ...(connections.length ? [{ segment: "connections", label: "Connections", icon: "connections" } as const] : []),
-    ...(places.length ? [{ segment: "places", label: "Places", icon: "places" } as const] : []),
-    ...(stories.length || posts.length ? [{ segment: "stories", label: "Stories", icon: "stories" } as const] : []),
-    ...(pilgrimages.length || invitation || words.length ? [{ segment: "experiences", label: "Experiences", icon: "experiences" } as const] : [])
-  ];
 }

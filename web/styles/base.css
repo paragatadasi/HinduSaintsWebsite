@@ -144,9 +144,17 @@
     color: inherit;
   }
 
-  /* Everybody who moves with the keyboard always sees where they are. */
+  /*
+   * Everybody who moves with the keyboard always sees where they are. The line lies around a cover and not on it, so it
+   * has the accent of the ground outside.
+   */
+  :root > *,
+  [data-ground] > * {
+    --around: var(--accent);
+  }
+
   :focus-visible {
-    outline: var(--stroke) solid var(--accent);
+    outline: var(--stroke) solid var(--around);
     outline-offset: 0.2em;
   }
 

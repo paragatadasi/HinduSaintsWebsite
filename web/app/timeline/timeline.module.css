@@ -1,0 +1,106 @@
+/* On a phone: the title, whoever was chosen, and below them the centuries. */
+.view {
+  /* Where whoever was chosen stops. Only the arrows above them go under the header, to save room. */
+  --stop: calc(var(--height-header) - var(--size-touch) - var(--space-2) - var(--space-5));
+  /* Their height, which the page measures. */
+  --panel: 0%;
+
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  padding-block: var(--space-6) var(--space-9);
+}
+
+.chosen {
+  order: 1;
+  padding-block: var(--space-4) var(--space-2);
+}
+
+.lives {
+  order: 2;
+  display: grid;
+  gap: var(--space-6);
+}
+
+/* A phone has room for the name of the place. Whoever listens hears the rest as well. */
+@media (width < 720px) {
+  .chosen {
+    /* Two lines of a name, so the faces below stay where they are when somebody else is chosen. */
+    min-height: calc(5 * var(--size-touch) + var(--space-3));
+  }
+
+  .where {
+    position: absolute;
+    clip-path: inset(50%);
+  }
+}
+
+/* They stay in sight while the centuries pass below. */
+@media (width < 1080px) and (orientation: portrait) {
+  .chosen {
+    position: sticky;
+    top: var(--stop);
+    z-index: var(--layer-raised);
+    border-bottom: var(--hairline) solid var(--line);
+    background-color: var(--surface);
+  }
+}
+
+/* A sentence would make them too high for that. */
+.about {
+  display: none;
+  flex-basis: 100%;
+  max-width: var(--width-lead);
+  padding-bottom: var(--space-4);
+}
+
+.help {
+  display: grid;
+  gap: var(--space-3);
+  max-width: var(--width-lead);
+}
+
+.finder {
+  flex: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: end;
+  min-width: 0;
+}
+
+/* On a phone the field takes the whole line as soon as somebody writes into it. */
+@media (width < 720px) {
+  .finder:focus-within {
+    position: absolute;
+    inset: var(--space-1) 0 auto;
+    background-color: var(--surface);
+  }
+
+  .finder:focus-within > * {
+    width: 100%;
+  }
+}
+
+/* Beside each other on a laptop, and on everything else that is wider than high. */
+@media (width >= 1080px), (width >= 720px) and (orientation: landscape) {
+  .view {
+    display: grid;
+    grid-template: auto 1fr / minmax(0, 1.25fr) minmax(0, 1fr);
+    align-items: start;
+    gap: var(--space-6) var(--space-8);
+  }
+
+  .chosen {
+    grid-area: 1 / 2 / span 2;
+    position: sticky;
+    /* On a low screen their end stays in sight, because it leads on from here. */
+    top: min(var(--height-header) + var(--space-6), 100svh - var(--panel) - var(--space-5));
+    padding-block: 0;
+  }
+}
+
+@media (width >= 1080px) {
+  .about {
+    display: block;
+  }
+}

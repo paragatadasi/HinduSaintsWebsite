@@ -6,6 +6,11 @@
   margin: 0;
 }
 
+/* On a phone each leaves a little of the next one to be seen. A single one has nobody to make room for. */
+:only-child > .picture {
+  width: min(var(--height-gallery) * var(--ratio), 100vw - 2 * var(--gutter), var(--width-reading));
+}
+
 .credit {
   display: block;
   font-style: italic;

@@ -15,6 +15,16 @@
   gap: var(--space-7);
 }
 
+.short > div {
+  font: var(--type-lead);
+}
+
+/* A saying at the end leaves the line below it to the sources. */
+.parts > figure:last-child {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
 /* The outline stands beside the text, and the text stays in the middle of the page. */
 @media (width >= 1080px) {
   .life:has(nav) {

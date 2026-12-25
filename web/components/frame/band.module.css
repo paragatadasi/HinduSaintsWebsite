@@ -1,5 +1,7 @@
 .band {
   padding-block: var(--space-9);
+  /* The band brings its own air. A jump to it needs no more, and would show the end of the part before. */
+  scroll-margin-top: calc(-1 * (var(--space-6) + var(--hairline)));
 }
 
 /*
@@ -8,6 +10,7 @@
  */
 .band:not([data-ground]) + .band:not([data-ground]) {
   padding-top: 0;
+  scroll-margin-top: 0;
 }
 
 .inside {

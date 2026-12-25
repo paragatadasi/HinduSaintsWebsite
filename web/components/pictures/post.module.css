@@ -1,0 +1,52 @@
+.post,
+.words,
+.lines {
+  display: grid;
+  align-content: start;
+}
+
+.post {
+  position: relative;
+  gap: var(--space-6);
+}
+
+/* Every post begins with a card that is four wide and five high. */
+.picture {
+  position: relative;
+  display: block;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  box-shadow: var(--shadow-print);
+}
+
+.picture img {
+  transition: scale var(--slow) var(--settle);
+}
+
+.post:hover .picture img {
+  scale: 1.025;
+}
+
+.words {
+  gap: var(--space-3);
+}
+
+.lines {
+  gap: var(--space-4);
+  white-space: pre-line;
+}
+
+/* The picture and the words lead to Instagram as well, not only the last line. */
+.words a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+@media (width >= 720px) {
+  .post {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+    align-items: center;
+    gap: var(--space-8);
+  }
+}

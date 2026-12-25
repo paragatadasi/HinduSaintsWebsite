@@ -1,0 +1,10 @@
+/* Somebody without a portrait. */
+.letter {
+  container-type: inline-size;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  background-color: var(--line);
+  color: var(--quiet);
+}
