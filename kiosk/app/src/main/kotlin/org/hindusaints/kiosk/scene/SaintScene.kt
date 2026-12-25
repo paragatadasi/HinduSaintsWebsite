@@ -55,9 +55,7 @@ class SaintScene(stage: Stage, private val person: Stop.Person, from: Origin?) :
     private val pages = Scroll(stage.context, sideways = true)
     private val others = Scroll(stage.context, sideways = true)
 
-    // In the corner of the portrait, below the line in capitals when that is long, and never on an eye.
-    private val finderTop = cover.clearOfEyes(FINDER_LEFT, FINDER_LEFT + Finder.WIDE, if (cover.overEnd - Cover.SIDE + Screen.EDGE > FINDER_LEFT - 24f) 160f else 36f, Finder.HIGH) - Cover.HIGH
-    private val finder = stage.archive?.museum?.let { museum -> museum.home(saint)?.let { Finder(museum, it, cover.ground) } }
+    private val finder = stage.archive?.museum?.let { museum -> museum.home(saint)?.let { Finder(museum, it, cover) } }
 
     /** "Virpur" says nothing new beside "Rajkot / Virpur". */
     private val facts = (saint.places.map { it.name } + saint.traditions.map { it.name }).let { all -> all.filterIndexed { index, name -> all.withIndex().none { (other, longer) -> other != index && name in longer && (longer != name || other < index) } } }.joinToString("  ·  ").takeIf { it.isNotEmpty() }?.let { TextBlock(it, Type.italic(33f, Palette.CLAY), COLUMN, 2, lineSpacing = 1.16f) }
@@ -190,7 +188,7 @@ class SaintScene(stage: Stage, private val person: Stop.Person, from: Origin?) :
         canvas.restore()
         cover.drawArrow(canvas, words * (1f - ramp(part, 0f, 0.6f)))
         // With the lower panel raised, the cover can hide that there is more to see.
-        if (Cover.HIGH > Screen.dockTop - 100f) cover.drawMore(canvas, ramp(part, 0.6f, 1f) * (1f - ramp(scroll.position, 20f, 160f)))
+        if (finder == null && Cover.HIGH > Screen.dockTop - 100f) cover.drawMore(canvas, ramp(part, 0.6f, 1f) * (1f - ramp(scroll.position, 20f, 160f)))
         if (from != null && from.tint != 0 && part < 0.5f) {
             paint.color = from.tint.withAlpha(1f - ramp(part, 0f, 0.4f))
             canvas.drawRect(0f, 0f, Screen.WIDTH, Cover.HIGH, paint)
@@ -219,10 +217,7 @@ class SaintScene(stage: Stage, private val person: Stop.Person, from: Origin?) :
     }
 
     private fun drawFinder(canvas: Canvas, alpha: Float) {
-        if (paperTop + finderTop + Finder.HIGH > 0f) finder?.draw(canvas, FINDER_LEFT, finderTop, alpha) { behind ->
-            behind.translate(0f, -Cover.HIGH)
-            cover.drawPicture(behind, stage.images.get(Look.MIST, saint.portrait, urgent = true), Cover.HIGH, alpha = alpha)
-        }
+        if (paperTop > 0f) finder?.draw(canvas, alpha)
     }
 
     private fun drawPost(canvas: Canvas) {
@@ -283,7 +278,7 @@ class SaintScene(stage: Stage, private val person: Stop.Person, from: Origin?) :
         }
         // The heading of the post opens it as well.
         val heading = cells.isNotEmpty() && calm && at in postTop - 20f..pagesTop - 10f
-        val visit = finder != null && calm && at in finderTop..finderTop + Finder.HIGH && x in FINDER_LEFT..FINDER_LEFT + Finder.WIDE
+        val visit = finder != null && calm && x > finder.left && at in finder.above..0f
         scroll.hold()
         val grip = object : Grip() {
             private var decided = false
@@ -339,8 +334,8 @@ class SaintScene(stage: Stage, private val person: Stop.Person, from: Origin?) :
             }
         }
         if (visit) {
-            area.set(FINDER_LEFT, paperTop + finderTop, FINDER_LEFT + Finder.WIDE, paperTop + finderTop + Finder.HIGH)
-            return stage.ripples.on(area, x, y, grip = grip)
+            area.set(finder!!.plan, paperTop + finder.above, Screen.WIDTH, paperTop)
+            return stage.ripples.on(area, x, y, dark = cover.ground.dark, grip = grip)
         }
         val touched = if (page >= 0) pageAt(page) else if (kin != null) kinAt(saint.kin.indexOf(kin)) else return grip
         area.set(touched.left, touched.top, touched.right, touched.bottom)
@@ -376,7 +371,6 @@ class SaintScene(stage: Stage, private val person: Stop.Person, from: Origin?) :
         private const val VERSE = 80
 
         private const val COLUMN = Screen.WIDTH - 2 * Screen.EDGE
-        private const val FINDER_LEFT = Screen.WIDTH - 36f - Finder.WIDE
         private const val PAGE_WIDE = 232f
         private const val PAGE_HIGH = 290f
         private const val PAGE_GAP = 18f

@@ -3,99 +3,106 @@ package org.hindusaints.kiosk.scene
 import android.graphics.Canvas
 import android.graphics.Paint
 import android.graphics.Path
-import android.graphics.RectF
+import android.graphics.PathMeasure
 import org.hindusaints.kiosk.R
 import org.hindusaints.kiosk.content.Museum
 import org.hindusaints.kiosk.content.Vitrine
+import org.hindusaints.kiosk.core.Anim
 import org.hindusaints.kiosk.core.Palette
+import org.hindusaints.kiosk.core.Screen
 import org.hindusaints.kiosk.core.Type
 import org.hindusaints.kiosk.core.Words
-import org.hindusaints.kiosk.core.drawTextCentred
+import org.hindusaints.kiosk.core.drawTextRight
 import org.hindusaints.kiosk.core.fit
+import org.hindusaints.kiosk.core.ramp
 import org.hindusaints.kiosk.core.withAlpha
-import org.hindusaints.kiosk.image.Ground
+import org.hindusaints.kiosk.image.Cover
 import kotlin.math.min
 
 /**
- * Where to find a saint, at a glance: the rooms as a small plan with the way from the tablet, and the number of
- * the vitrine. It lies on the portrait like tinted glass, small enough to leave the face alone. That was counted:
- * a map twice as wide would cover nearly every face.
+ * Where to find a saint, printed on the foot of the cover. The number of the vitrine ends the line of the dates,
+ * and the rooms stand behind it in the cover's own colour, so faint that only the way from the tablet is seen.
+ * It has no box, no colours of its own, and never touches the edge between cover and paper. Drawn from there: up is less than 0.
  */
-class Finder(private val museum: Museum, private val vitrine: Vitrine, private val ground: Ground) {
+class Finder(private val museum: Museum, private val vitrine: Vitrine, cover: Cover) {
+    private val ground = cover.ground
     private val top = museum.vitrines.minOf { it.area.top }
-    private val cell = min(PLAN / museum.vitrines.maxOf { it.area.left + it.area.wide }, (HIGH - 2 * RIM - NAME) / (museum.rows - top))
-    private val way = Path()
     private val here = museum.landmarks.firstOrNull { it.here }?.area
+    private val rows = (here?.let { it.top + it.high / 2 } ?: museum.rows) - top
+    private val columns = museum.vitrines.maxOf { it.area.left + it.area.wide }
+
+    /** A long name comes first: the plan stays below it. */
+    private val high = min(HIGH, Cover.HIGH - FOOT - cover.nameFoot(Screen.WIDTH - Screen.EDGE - columns * HIGH / rows - 24f - (Screen.EDGE - Cover.SIDE)))
+    private val cell = high / rows
+    private val planTop = -FOOT - high
+    private val planLeft = Screen.WIDTH - Screen.EDGE - columns * cell
+
     private val name = Words[R.string.vitrine, vitrine.number]
-    private val leaning = Type.italic(SIZE)
-    private val edge = Path().apply { addRoundRect(RectF(0f, 0f, WIDE, HIGH), ROUND, ROUND, Path.Direction.CW) }
+    private val nameEnd = planLeft - GAP - ARROW - 22f
+    private val type = Type.serif(SIZE).fit(name, nameEnd - (cover.datesEnd + Screen.EDGE - Cover.SIDE) - 36f, SIZE)
+
+    /** What can be touched. */
+    val left = nameEnd - type.measureText(name) - 24f
+    val above = planTop - 14f
+
+    /** The plan alone. */
+    val plan get() = planLeft - GAP - ARROW
+
+    private val way = PathMeasure()
+    private val walked = Path()
+    private val going = Anim(0f)
     private val paint = Paint(Paint.ANTI_ALIAS_FLAG)
-    private val area = RectF()
     private val line = Paint(Paint.ANTI_ALIAS_FLAG).apply {
         style = Paint.Style.STROKE
         strokeCap = Paint.Cap.ROUND
         strokeJoin = Paint.Join.ROUND
-    }
-
-    /** The colours of the regions, light enough for a dark cover. */
-    private val tints = museum.vitrines.map { each ->
-        val own = each.region?.let { Palette.REGIONS[it.index % Palette.REGIONS.size] } ?: Palette.SOFT
-        if (ground.dark) blend(own, Palette.CREAM, 0.5f) else own
+        strokeWidth = if (high < HIGH / 2) 2.8f else 3.4f
     }
 
     init {
-        museum.way(vitrine).chunked(2).forEachIndexed { index, (x, y) -> if (index == 0) way.moveTo(x * cell, (y - top) * cell) else way.lineTo(x * cell, (y - top) * cell) }
+        val path = Path()
+        museum.way(vitrine).chunked(2).forEachIndexed { index, (x, y) -> if (index == 0) path.moveTo(x * cell, (y - top) * cell) else path.lineTo(x * cell, (y - top) * cell) }
+        way.setPath(path, false)
     }
 
-    /** [behind] draws what the glass lies on, without its sharpness. */
-    fun draw(canvas: Canvas, left: Float, above: Float, alpha: Float, behind: (Canvas) -> Unit) {
+    fun draw(canvas: Canvas, alpha: Float) {
         if (alpha <= 0.004f) return
-        val words = ground.words
-        val bright = if (ground.dark) Palette.CREAM else Palette.SUN
+        // The way is walked once, when the page has opened.
+        if (alpha >= 1f && going.target == 0f) going.to(1f, 900f)
+        val gone = going.value
+        val strong = if (ground.dark) Palette.CREAM else Palette.SUN
+        canvas.drawTextRight(name, nameEnd, Cover.DATES - Cover.HIGH, type.apply { color = ground.words.withAlpha(alpha) })
+        Cover.drawArrow(canvas, planLeft - GAP, Cover.DATES - Cover.HIGH - 15f, ARROW, ground.words.withAlpha(alpha), 3.2f)
         canvas.save()
-        canvas.translate(left, above)
-        canvas.save()
-        canvas.clipPath(edge)
-        canvas.save()
-        canvas.translate(-left, -above)
-        behind(canvas)
-        canvas.restore()
-        canvas.drawColor(ground.color.withAlpha(alpha * if (ground.dark) 0.5f else 0.56f))
-        canvas.restore()
-        canvas.drawPath(edge, line.apply { strokeWidth = 2f; color = words.withAlpha(alpha * 0.22f) })
-        canvas.translate(RIM, RIM)
-        for (each in museum.vitrines) {
-            val on = each === vitrine
-            area.set(each.area.left * cell, (each.area.top - top) * cell, (each.area.left + each.area.wide) * cell, (each.area.top + each.area.high - top) * cell)
-            area.inset(if (on) -4f else 1f, if (on) -4f else 1f)
-            paint.color = (if (on) bright else tints[each.index]).withAlpha(alpha * if (on) 1f else 0.62f)
-            canvas.drawRoundRect(area, 3f, 3f, paint)
-            if (!on || !ground.dark) continue
-            area.inset(4f, 4f)
-            paint.color = Palette.SUN.withAlpha(alpha)
-            canvas.drawRoundRect(area, 2f, 2f, paint)
-        }
-        canvas.drawPath(way, line.apply { strokeWidth = 3.6f; color = bright.withAlpha(alpha) })
+        canvas.translate(planLeft, planTop)
+        paint.color = ground.words.withAlpha(alpha * if (ground.dark) 0.17f else 0.11f)
+        for (each in museum.vitrines) drawVitrine(canvas, each)
+        paint.color = strong.withAlpha(alpha * ramp(gone, 0.75f, 1f))
+        drawVitrine(canvas, vitrine)
+        walked.rewind()
+        way.getSegment(0f, way.length * ramp(gone, 0f, 0.85f), walked, true)
+        canvas.drawPath(walked, line.apply { color = strong.withAlpha(alpha) })
         if (here != null) {
-            paint.color = bright.withAlpha(alpha)
-            canvas.drawCircle((here.left + Museum.HERE) * cell, (here.top + here.high / 2 - top) * cell, 7f, paint)
+            paint.color = strong.withAlpha(alpha)
+            canvas.drawCircle((here.left + Museum.HERE) * cell, rows * cell, line.strokeWidth * 2.1f, paint)
         }
-        canvas.drawTextCentred(name, WIDE / 2 - RIM, HIGH - 2 * RIM + 2f, leaning.fit(name, WIDE - 24f, SIZE).apply { color = words.withAlpha(alpha) })
         canvas.restore()
     }
 
-    companion object {
-        const val WIDE = 164f
-        const val HIGH = 306f
-        private const val RIM = 19f
-        private const val ROUND = 26f
-        private const val PLAN = 128f
-        private const val NAME = 36f
-        private const val SIZE = 29f
+    private fun drawVitrine(canvas: Canvas, each: Vitrine) {
+        val x = each.area.left * cell
+        val y = (each.area.top - top) * cell
+        canvas.drawRect(x + SEAM, y + SEAM, x + each.area.wide * cell - SEAM, y + each.area.high * cell - SEAM, paint)
+    }
 
-        private fun blend(one: Int, other: Int, part: Float): Int {
-            fun channel(at: Int) = ((one ushr at and 0xFF) * (1f - part) + (other ushr at and 0xFF) * part).toInt() shl at
-            return 0xFF shl 24 or channel(16) or channel(8) or channel(0)
-        }
+    private companion object {
+        const val HIGH = 350f
+
+        /** The plan ends this far above the edge of the cover. */
+        const val FOOT = 30f
+        const val SIZE = 54f
+        const val GAP = 32f
+        const val ARROW = 52f
+        const val SEAM = 0.9f
     }
 }
