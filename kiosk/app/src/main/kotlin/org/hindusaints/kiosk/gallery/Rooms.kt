@@ -174,6 +174,10 @@ class Rooms(gallery: Gallery, private val museum: Museum) : Arrangement(gallery)
         walked = -1f
     }
 
+    /** Somebody looks into a vitrine beside the way. The first step back leads to the stop they left. */
+    private val aside get() = walking && vitrine !== museum.route[stop].vitrine
+    private val back get() = if (aside) stop else stop - 1
+
     /** Walks on to a stop, or back to one. Whoever touches a vitrine on the way continues from there. */
     private fun walk(to: Int) {
         val next = museum.route.getOrNull(to) ?: return
@@ -186,7 +190,6 @@ class Rooms(gallery: Gallery, private val museum: Museum) : Arrangement(gallery)
     private fun touch(vitrine: Vitrine) {
         val on = if (walking) museum.route.indexOfFirst { it.vitrine === vitrine } else -1
         if (on >= 0) return walk(on)
-        leave()
         choose(vitrine.region, vitrine)
     }
 
@@ -335,7 +338,7 @@ class Rooms(gallery: Gallery, private val museum: Museum) : Arrangement(gallery)
             Cover.drawArrow(canvas, right, y, 36f, Palette.CLAY.withAlpha(alpha), 2.6f)
             return
         }
-        Cover.drawArrow(canvas, right - STEPS + 34f, y, -40f, Palette.CLAY.withAlpha(alpha * if (stop > 0) 1f else 0.25f), 2.8f)
+        Cover.drawArrow(canvas, right - STEPS + 34f, y, -40f, Palette.CLAY.withAlpha(alpha * if (back >= 0) 1f else 0.25f), 2.8f)
         Cover.drawArrow(canvas, right - 10f, y, 40f, Palette.CLAY.withAlpha(alpha * if (stop < museum.route.size - 1) 1f else 0.25f), 2.8f)
         canvas.drawTextCentred("${stop + 1} / ${museum.route.size}", right - STEPS / 2 + 12f, y + 10f, invitation.apply { textSize = 31f; color = Palette.INK.withAlpha(alpha) })
     }
@@ -428,7 +431,7 @@ class Rooms(gallery: Gallery, private val museum: Museum) : Arrangement(gallery)
             else if (forward) area.set(steps + STEPS - 100f, stepsY - 42f, Screen.WIDTH - 20f, stepsY + 42f)
             else area.set(steps - 20f, stepsY - 42f, steps + 90f, stepsY + 42f)
             return gallery.stage.ripples.on(area, x, y, grip = object : Grip() {
-                override fun tap(x: Float, y: Float) = walk(if (!walking) 0 else if (forward) stop + 1 else stop - 1)
+                override fun tap(x: Float, y: Float) = walk(if (!walking) 0 else if (forward) stop + 1 else back)
             })
         }
         if (x > MAP_LEFT - 20f) {
@@ -484,7 +487,7 @@ class Rooms(gallery: Gallery, private val museum: Museum) : Arrangement(gallery)
         const val STEPS = 330f
 
         /** How many stops back a trace on the map reaches, and how strong it is. */
-        val TRACES = listOf(100f to 0.16f, 12f to 0.16f, 5f to 0.2f)
+        val TRACES = listOf(100f to 0.3f, 4f to 0.2f)
 
         /** Two towns share a line up to this width. */
         const val PAIR = 226f

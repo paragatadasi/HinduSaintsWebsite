@@ -81,7 +81,9 @@ too, but not offered until somebody who speaks them has read them (`ready` in `W
 **The pilgrimage route is one line.** It leaves from the tablet and follows the aisles from
 the south to the Himalaya without crossing a vitrine. Every step draws the same leg on the plan
 and on the map of India. The visitor walks it with two arrows at hand height, never by
-itself; touching a vitrine continues from there, and touching a region ends the walk.
+itself. Touching another stop continues from there, touching any other vitrine is a look
+aside, and touching a region ends the walk. It has about fifteen stops, each with saints
+whose pages can be opened: nobody at an entrance taps through every vitrine.
 The order of the stops is in the private `museum.json`.
 
 **The museum is a plan, not a list.** The rooms are seen from above, as small squares
