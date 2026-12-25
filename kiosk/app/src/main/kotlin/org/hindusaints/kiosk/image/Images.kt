@@ -17,6 +17,8 @@ import java.util.concurrent.TimeUnit
 /** How a picture is prepared, and how many of each stay in memory. */
 enum class Look(val role: Role?, val kept: Int) {
     HERO(Role.HERO, 4),
+    /** The same in a few dots. Drawn large, they are the portrait behind frosted glass. */
+    MIST(Role.HERO, 6),
     SLIDE(Role.SLIDE, 8),
     COVER(Role.COVER, 72),
     /** A slide at a quarter of its size, for the strip of pages. */
@@ -142,6 +144,7 @@ class Images(private val library: Library) {
         val role = look.role ?: return if (look == Look.CODE) Qr.print(src) else covers?.print(look, src)?.let(::settle)
         val options = BitmapFactory.Options()
         if (look == Look.PAGE) options.inSampleSize = 4
+        if (look == Look.MIST) options.inSampleSize = 32
         if (HARDWARE) options.inPreferredConfig = Bitmap.Config.HARDWARE
         return library.open(fileOf(role, src))?.use { BitmapFactory.decodeStream(it, null, options) }?.also { it.prepareToDraw() }
     }

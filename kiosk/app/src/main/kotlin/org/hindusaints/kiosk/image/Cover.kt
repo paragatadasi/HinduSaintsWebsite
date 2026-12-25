@@ -159,17 +159,34 @@ class Cover(val saint: Saint, val print: Print, face: FloatArray?) {
     /** A close portrait moves up, so the name never lies on a mouth. */
     private val lift: Float
 
+    /** The middle of the face on the sheet, a little below the eyes, and how wide the face is. */
+    private val faceX: Float
+    private val faceY: Float
+    private val faceWide: Float
+
     init {
         val size = this.face[2] / 2.1f * WIDE
         val middle = (this.face[1] + this.face[3] / 2) * PICTURE - 0.05f * size
         val chin = middle + 0.62f * size
         val highest = max(0f, middle - 0.1f * size - 0.24f * WIDE)
         lift = min(chin - 0.67f * WIDE, highest).coerceIn(0f, 0.24f * WIDE)
+        faceX = (this.face[0] + this.face[2] / 2) * WIDE
+        faceY = middle - lift
+        faceWide = size
+    }
+
+    /** Where something in the right corner can begin without lying on an eye. Only very close portraits push it down from [top]. */
+    fun clearOfEyes(left: Float, right: Float, top: Float, high: Float): Float {
+        if (saint.portrait == null) return top
+        val x = (faceX.coerceIn(left, right) - faceX) / (0.5f * faceWide)
+        val y = (faceY.coerceIn(top, top + high) - faceY) / (0.62f * faceWide)
+        // A little more than the face itself: with this, none of the portraits of December 2026 has a face under it.
+        return if (x * x + y * y > 1.05f) top else max(top, faceY + 0.06f * faceWide).coerceAtMost(nameTop - high - 40f)
     }
 
     private val over = (saint.places.firstOrNull()?.name ?: saint.traditions.firstOrNull()?.name).orEmpty().substringBefore(',').uppercase()
-    /** Where the dates end on the sheet. */
-    val datesEnd get() = SIDE + Tools.mine.small.measureText(dates)
+    /** Where the line in capitals ends on the sheet. */
+    val overEnd get() = SIDE + Tools.mine.caps.measureText(over)
     val dates get() = Words.dates(saint.dates.orEmpty())
     private val lines: List<String>
     private val size: Float

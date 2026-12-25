@@ -55,12 +55,12 @@ class SaintScene(stage: Stage, private val person: Stop.Person, from: Origin?) :
     private val pages = Scroll(stage.context, sideways = true)
     private val others = Scroll(stage.context, sideways = true)
 
-    // It lies beside the dates and places. Long dates keep their line to themselves.
-    private val finderTop = (if (cover.datesEnd - Cover.SIDE + Screen.EDGE > FINDER_LEFT - 24f) Cover.DATES + 30f else Cover.TITLE + 48f) - Cover.HIGH
-    private val finder = stage.archive?.museum?.let { museum -> museum.home(saint)?.let { Finder(museum, it, cover.ground, -finderTop) } }
+    // In the corner of the portrait, below the line in capitals when that is long, and never on an eye.
+    private val finderTop = cover.clearOfEyes(FINDER_LEFT, FINDER_LEFT + Finder.WIDE, if (cover.overEnd - Cover.SIDE + Screen.EDGE > FINDER_LEFT - 24f) 160f else 36f, Finder.HIGH) - Cover.HIGH
+    private val finder = stage.archive?.museum?.let { museum -> museum.home(saint)?.let { Finder(museum, it, cover.ground) } }
 
     /** "Virpur" says nothing new beside "Rajkot / Virpur". */
-    private val facts = (saint.places.map { it.name } + saint.traditions.map { it.name }).let { all -> all.filterIndexed { index, name -> all.withIndex().none { (other, longer) -> other != index && name in longer && (longer != name || other < index) } } }.joinToString("  ·  ").takeIf { it.isNotEmpty() }?.let { TextBlock(it, Type.italic(33f, Palette.CLAY), if (finder != null) FINDER_LEFT - 30f - Screen.EDGE else COLUMN, if (finder != null) 5 else 2, lineSpacing = 1.16f) }
+    private val facts = (saint.places.map { it.name } + saint.traditions.map { it.name }).let { all -> all.filterIndexed { index, name -> all.withIndex().none { (other, longer) -> other != index && name in longer && (longer != name || other < index) } } }.joinToString("  ·  ").takeIf { it.isNotEmpty() }?.let { TextBlock(it, Type.italic(33f, Palette.CLAY), COLUMN, 2, lineSpacing = 1.16f) }
     private val about = saint.about?.let { TextBlock(set(it), Type.serif(38f), COLUMN, lineSpacing = 1.36f) }
     private val reading = Words.heading(if (post == null && reels.isNotEmpty()) R.string.the_reels else R.string.the_post, 58f, 560f)
     private val meeting = Words.heading(R.string.meet_next, 58f)
@@ -72,7 +72,7 @@ class SaintScene(stage: Stage, private val person: Stop.Person, from: Origin?) :
 
     // Everything on the paper, from top to bottom. The paper begins where the cover ends.
     private val factsTop = 46f
-    private val postTop = max(factsTop + (facts?.let { it.height + 44f } ?: 0f), if (finder != null) finderTop + Finder.HIGH + 14f else 0f)
+    private val postTop = factsTop + (facts?.let { it.height + 44f } ?: 0f)
     private val pagesTop = postTop + 88f
     private val aboutTop = if (cells.isNotEmpty()) pagesTop + PAGE_HIGH + 64f else postTop + 6f
     private val kinTop = aboutTop + (about?.let { it.height + 74f } ?: 0f)
@@ -190,7 +190,7 @@ class SaintScene(stage: Stage, private val person: Stop.Person, from: Origin?) :
         canvas.restore()
         cover.drawArrow(canvas, words * (1f - ramp(part, 0f, 0.6f)))
         // With the lower panel raised, the cover can hide that there is more to see.
-        if (finder == null && Cover.HIGH > Screen.dockTop - 100f) cover.drawMore(canvas, ramp(part, 0.6f, 1f) * (1f - ramp(scroll.position, 20f, 160f)))
+        if (Cover.HIGH > Screen.dockTop - 100f) cover.drawMore(canvas, ramp(part, 0.6f, 1f) * (1f - ramp(scroll.position, 20f, 160f)))
         if (from != null && from.tint != 0 && part < 0.5f) {
             paint.color = from.tint.withAlpha(1f - ramp(part, 0f, 0.4f))
             canvas.drawRect(0f, 0f, Screen.WIDTH, Cover.HIGH, paint)
@@ -219,7 +219,10 @@ class SaintScene(stage: Stage, private val person: Stop.Person, from: Origin?) :
     }
 
     private fun drawFinder(canvas: Canvas, alpha: Float) {
-        if (paperTop + finderTop + Finder.HIGH > 0f) finder?.draw(canvas, FINDER_LEFT, finderTop, alpha)
+        if (paperTop + finderTop + Finder.HIGH > 0f) finder?.draw(canvas, FINDER_LEFT, finderTop, alpha) { behind ->
+            behind.translate(0f, -Cover.HIGH)
+            cover.drawPicture(behind, stage.images.get(Look.MIST, saint.portrait, urgent = true), Cover.HIGH, alpha = alpha)
+        }
     }
 
     private fun drawPost(canvas: Canvas) {
