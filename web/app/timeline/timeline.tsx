@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useRef } from "react";
+import { useEffect, useLayoutEffect, useMemo, useRef } from "react";
 import { Action } from "@/components/actions/action";
 import { Choices } from "@/components/actions/choices";
 import { Finder } from "@/components/actions/finder";
@@ -56,7 +56,7 @@ export function Timeline({ people, rows, first }: { people: Person[]; rows: Row[
   // On a phone the numbers of the centuries stop below whoever was chosen, however long that name is.
   const view = useRef<HTMLDivElement>(null);
   const panel = useRef<HTMLDivElement>(null);
-  useEffect(() => {
+  useLayoutEffect(() => {
     let begin = 0;
     const size = new ResizeObserver(() => {
       const before = begin;

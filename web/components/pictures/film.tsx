@@ -26,7 +26,8 @@ export function Film({ film: { src, captions }, title, poster }: Props) {
 
   const play = () => {
     setBegun(true);
-    void video.current?.play();
+    // A browser may refuse, and leaving interrupts it. The controls are there by now.
+    video.current?.play().catch(() => {});
     video.current?.focus();
   };
   return (

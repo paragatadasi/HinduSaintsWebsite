@@ -22,7 +22,7 @@ Pictures of the archive come from the live website. Before you open pages again 
 | Folder | What is in it |
 | --- | --- |
 | `app/` | One folder for each address. A page asks the library for a record and arranges components |
-| `components/` | `actions` to touch · `pictures` to see · `movement` decks, rails, ways · `reading` texts · `shelves` sections of records · `frame` what a page is made of · `type` titles · `states` empty and draft |
+| `components/` | `actions` to touch · `pictures` to see · `movement` decks, rails, ways · `reading` texts · `shelves` sections of records · `frame` what a page is made of · `type` titles · `states` empty and draft · `map` India on paper · `sky` lives and their threads · `water` who floats on it |
 | `styles/` | `tokens.css` every raw value · `type.css` twelve voices · `layout.css` widths and walls · `motion.css` from page to page |
 | `lib/library/` | Content, ready to show. `index.ts` lists every question a page may ask, `records.ts` what it gets back |
 | `lib/design/` | Rules that need arithmetic: where a name breaks, how a portrait is cropped, which ink it is printed in |
@@ -39,8 +39,10 @@ Pictures of the archive come from the live website. Before you open pages again 
 4. Fill them with components. For lists of records there are shelves (`components/shelves/shelf.tsx`), and an empty
    shelf is not there at all.
 5. Write a stylesheet beside the page only for how *this* page arranges things.
-6. Give it `metadata`. Where the address has a slug, also `generateStaticParams` with `paramsOf()` and
+6. Give it `metadata`, and `openGraph: shared(picture)` if it has a picture: what a page says there replaces all that the
+   layout says. Where the address has a slug, also `generateStaticParams` with `paramsOf()` and
    `ensureStatic = "navigation"`. Without them the build stops.
+7. Say `first` for the pictures that are in sight when the page opens. All others wait until somebody comes near.
 
 Every record goes through the same template. Leave out what is not known, together with its link. Never fill a gap with
 somebody else's words, and never write "coming soon".
@@ -83,6 +85,8 @@ somebody else's words, and never write "coming soon".
 - **Give every effect braces.** In Chrome `scrollTo()` returns a Promise. Without braces React takes it for the cleanup
   and calls it when the page is left, and the page breaks. TypeScript doesn't notice, `npm run design:check` does.
 - `getComputedStyle` of a hidden page is empty. Measure in the effect of a page that can be seen.
+- **An observer that measures belongs into `useLayoutEffect`.** The cleanup of `useEffect` comes only after the page is
+  hidden, so its observer still meets a page without sizes and refs without elements (`app/timeline/timeline.tsx`).
 - CSS modules rename more than classes: keyframes, grid areas and highlights too. A script takes the name from `styles`.
 - **Never override a property that a shared component sets itself.** The order of the stylesheets isn't fixed, so either
   of the two may win. A component offers what may change as a custom property, with its default in `:where()`
