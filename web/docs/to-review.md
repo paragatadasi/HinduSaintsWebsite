@@ -7,7 +7,7 @@ What came up while building, for the people who can answer it. A slug leads to i
 
 ### Before a draft is published
 
-Everything written for this site is a draft: 164 texts, 349 relations and 4 circles. Of the texts, 20 only shorten a name
+Everything written for this site is a draft: 162 texts, 347 relations and 3 circles. Of the texts, 20 only shorten a name
 and 30 introduce somebody without a page. Subtitles, introductions and the sentences below collections were written while
 building, so they need your eye most.
 
@@ -27,11 +27,11 @@ building, so they need your eye most.
 - **Names in more than one spelling.** Titles come from the archive, and its own texts often spell them differently: Haridas
   and Haridasa, Vijay and Bijoy Krishna, Maharishi and Maharshi, SriYukteshwar and Yukteswar, "Annamacharua" and
   Annamacharya, Dharmaraj and Dharamraj, Chakrabarti and Chakravorty. The short names here follow the texts.
-- **Only 14 of 269 saints have words of their own**, so most rooms of *Sit with me* are silent: a name, a face, the water.
+- **Only 14 of 260 saints have words of their own**, so most rooms of *Sit with me* are silent: a name, a face, the water.
 
 ### The relations
 
-308 of the 349 were looked up on 25 December 2026. Each has a link to where it is told, and a second reader compared all of
+308 of the 347 were looked up on 25 December 2026. Each has a link to where it is told, and a second reader compared all of
 them with their sources. This is left for a curator:
 
 - **Tradition and history differ,** and the words say so. Is the tone right? Samarth Ramdas and Shivaji, Ramananda with
@@ -51,8 +51,8 @@ them with their sources. This is left for a curator:
 
 - **Shirdi Sai Baba.** Born "c. 1838" here, as the team decided, while the archive gives no year. 1851, a year of
   wandering and the return in 1858 do not add up. His long life here takes the place of the published one.
-- **Three relations are told in two ways.** Haridasa Thakur as a friend or a disciple, Sai Leela Amma and Swami Kaleshwar
-  as disciples or as people of the same faith, Meher Baba as a "young man" or a "teenager".
+- **Three relations are told in two ways.** Haridasa Thakur as a friend or a disciple, Sai Leela Amma as a disciple or as
+  somebody of the same faith, Meher Baba as a "young man" or a "teenager".
 - **Rang Avadhoot's line** "With every breath, he chants God's name" comes from a song about a yogi. Beside his face it
   seems to describe him.
 - **The circle around Dattatreya** speaks of "a second ring", which only the study's drawing had.
@@ -85,10 +85,10 @@ These need a change in the database of the live site, not here.
   wandering monk", "Calcutta or Master Mahasaya", "Addya Peth/ Chittagong OR Calcutta?".
 - **Places listed more than once,** which divides their saints: Puri five times, Pune, Navadwip, Bangalore and Bengaluru,
   Burdwan and Bardwan. "Puri/Navadwip" and "Rajkot / Virpur" are two towns each.
-- **213 of 275 places have no position,** so the map cannot show them. 259 have no region.
-- **Lives:** 217 of the 254 saints have a full biography and 36 only a short account. `sri-surendra-prashad-pandey` has
+- **205 of 266 places have no position,** so the map cannot show them. 250 have no region.
+- **Lives:** 217 of the 245 saints have a full biography and 27 only a short account. `sri-surendra-prashad-pandey` has
   neither.
-- **Links:** 9 of 48 sources answer "not found".
+- **Links:** 9 of 45 sources answer "not found", and four more could not be reached.
 
 ### Portraits and galleries
 
@@ -96,8 +96,8 @@ On a desktop the opening shows a portrait 700 to 870 px wide. Real people are ne
 picture has to be found.
 
 - **Small copies of large files.** The import took Airtable's 512 px preview and not the original
-  (`lib/airtable-saint-import.ts`, `scripts/cache-airtable-media.ts` in the root app). A larger original is there for 21
-  portraits, up to 4,288 px, and for 121 gallery pictures of 88 saints. Importing those again sharpens 142 pictures at once.
+  (`lib/airtable-saint-import.ts`, `scripts/cache-airtable-media.ts` in the root app). A larger original is there for 20
+  portraits, up to 4,288 px, and for 116 gallery pictures of 84 saints. Importing those again sharpens 136 pictures at once.
 - **A better picture is already in the gallery:** `sri-kuladananda-brahmachari` (his photograph instead of a book cover),
   `shree-shree-pathak-baba-brajeswarananda`, `sri-mahendranath-gupta` (a painting), `sri-srinivasa-ramanujan-iyengar` (his
   photograph. Today's portrait looks computer-made, its formulas are garbled).

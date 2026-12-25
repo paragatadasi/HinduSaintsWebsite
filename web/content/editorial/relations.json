@@ -237,32 +237,6 @@
     "status": "draft",
     "between": [
       "sri-shirdi-sai-baba",
-      "sri-sathya-sai-baba"
-    ],
-    "kind": "identification",
-    "account": "Some devotees believe that Shirdi Sai Baba returned as Sathya Sai Baba, whose teaching centred on selfless service and love.",
-    "source": {
-      "title": "Hindu Saints, Sathya Sai Baba",
-      "href": "https://hindusaints.org/saints/sri-sathya-sai-baba"
-    }
-  },
-  {
-    "status": "draft",
-    "between": [
-      "sri-shirdi-sai-baba",
-      "sri-swami-kaleshwar"
-    ],
-    "kind": "association",
-    "account": "Swami Kaleshwar’s biography describes Baba guiding him as a boy, many years after Baba’s samadhi.",
-    "source": {
-      "title": "Hindu Saints, Swami Kaleshwar",
-      "href": "https://hindusaints.org/saints/sri-swami-kaleshwar"
-    }
-  },
-  {
-    "status": "draft",
-    "between": [
-      "sri-shirdi-sai-baba",
       "shama"
     ],
     "kind": "teacher",

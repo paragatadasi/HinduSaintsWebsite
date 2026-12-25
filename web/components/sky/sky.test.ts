@@ -87,7 +87,7 @@ test("a circle shows everybody who belongs to it", () => {
     }
     return middle;
   });
-  assert.deepEqual(hearts, ["sri-meher-baba", "dattatreya-girnar", "sri-shirdi-sai-baba", "sri-shirdi-sai-baba"]);
+  assert.deepEqual(hearts, ["sri-meher-baba", "dattatreya-girnar", "sri-shirdi-sai-baba"]);
 });
 
 test("everybody has one place around the same life, whichever way somebody came", () => {

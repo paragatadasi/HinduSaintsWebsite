@@ -2970,97 +2970,6 @@
   ]
  },
  {
-  "slug": "sri-chinmoy-kumar-ghose",
-  "name": "Sri Chinmoy (Kumar Ghose)",
-  "sortName": "Chinmoy Kumar Ghose",
-  "alsoKnownAs": [],
-  "dates": "1931–2007",
-  "born": {
-   "text": "27 August 1931",
-   "year": 1931
-  },
-  "samadhi": {
-   "text": "11 October 2007",
-   "year": 2007
-  },
-  "summary": "Sri Chinmoy was an Indian spiritual teacher who spent 20 years at the Sri Aurobindo Ashram before moving to New York in 1964 to share his teachings. He emphasised meditation, love, devotion, and inner peace, founding over 350 meditation centres and leading Peace Meditations at the United Nations. A prolific author, musician, artist, and athlete, he also founded the Oneness-Home Peace Run to promote global harmony. Sri Chinmoy passed away in New York on 11 October 2007.",
-  "portrait": {
-   "src": "/media/airtable-media/2026-07-26/2019-10-24-11-32-02-80174ba3-9313-4bbc-81c7-18916ab0305b.jpg",
-   "width": 512,
-   "height": 683,
-   "alt": "Portrait of Sri Chinmoy (Kumar Ghose)",
-   "kind": "portrait",
-   "focus": {
-    "x": 47.84313725490196,
-    "y": 15.53699078460081
-   },
-   "face": [
-    0.4643,
-    0.3381,
-    0.5563,
-    0.417
-   ],
-   "ground": "forest",
-   "toned": false
-  },
-  "gallery": [
-   {
-    "src": "/media/media/2026-08-01/sri-chinmoy-kumar-ghose-portrait-da25ef0e-255e-48a4-9dad-182dd10aff92.jpg",
-    "width": 447,
-    "height": 582,
-    "alt": "Sri Chinmoy (Kumar Ghose) portrait",
-    "kind": "portrait",
-    "focus": {
-     "x": 0,
-     "y": 0
-    }
-   },
-   {
-    "src": "/media/media/2026-08-01/sri-chinmoy-kumar-ghose-portrait-ccb5dbd3-0259-49c0-b689-c192275df5d1.jpg",
-    "width": 436,
-    "height": 425,
-    "alt": "Sri Chinmoy (Kumar Ghose) portrait",
-    "kind": "portrait",
-    "focus": {
-     "x": 50.752772872225535,
-     "y": 0
-    }
-   },
-   {
-    "src": "/media/media/2026-08-01/sri-chinmoy-kumar-ghose-portrait-943dd992-b218-4983-acc0-5f0e3c43c9be.jpg",
-    "width": 405,
-    "height": 299,
-    "alt": "Sri Chinmoy (Kumar Ghose) portrait",
-    "kind": "portrait",
-    "focus": {
-     "x": 67.34176261997017,
-     "y": 0
-    }
-   }
-  ],
-  "places": [
-   {
-    "slug": "chittagong",
-    "name": "Chittagong"
-   },
-   {
-    "slug": "east-bengal",
-    "name": "East Bengal"
-   },
-   {
-    "slug": "bengal",
-    "name": "Bengal"
-   },
-   {
-    "slug": "bangladesh",
-    "name": "Bangladesh"
-   }
-  ],
-  "traditions": [],
-  "related": [],
-  "sources": []
- },
- {
   "slug": "sri-chinnakunji-amma-avadhoota-siddhar",
   "name": "Sri Chinnakunji Amma Avadhoota Siddhar",
   "sortName": "Chinnakunji Amma Avadhoota Siddhar",
@@ -6094,77 +6003,6 @@
   "sources": []
  },
  {
-  "slug": "sri-swami-kaleshwar",
-  "name": "Sri Swami Kaleshwar",
-  "sortName": "Kaleshwar",
-  "alsoKnownAs": [],
-  "dates": "1973–2012",
-  "born": {
-   "text": "8 January 1973",
-   "year": 1973
-  },
-  "samadhi": {
-   "text": "15 March 2012",
-   "year": 2012
-  },
-  "summary": "Sri Swami Kaleshwar arrived as the fulfillment of a centuries-old prophecy: a young man who would come like a diamond from stone to shine extraordinary light from the sacred space of Penukonda. Born in a small Andhra village, he moved through childhood wrapped in signs and silences, until Shirdi Sai Baba stepped into his life and turned a boy into a bearer of lineage. What followed was not retreat, but testing—ancient palm-leaf wisdom verified through practice, healing, and service. From Penukonda, he taught seekers from around the world that enlightenment was not distant or abstract, but workable, embodied, and urgent.",
-  "portrait": {
-   "src": "/media/airtable-media/2026-07-25/sri-swami-kaleshwar-of-penukonda-andhra-pradesh-72619d28-505f-4ca8-986c-640d3ce63d86.png",
-   "width": 220,
-   "height": 157,
-   "alt": "Portrait of Sri Swami Kaleshwar",
-   "kind": "portrait",
-   "focus": {
-    "x": 50,
-    "y": 30
-   },
-   "face": [
-    0.5105,
-    0.5525,
-    0.2373,
-    0.3325
-   ],
-   "ground": "oxblood",
-   "toned": false
-  },
-  "gallery": [
-   {
-    "src": "/media/airtable-media/2026-07-25/sri-swami-kaleshwar-of-penukonda-andhra-pradesh-42c0932b-8175-49d5-add7-1e688fbe2638.jpg",
-    "width": 391,
-    "height": 511,
-    "alt": "Sri Swami Kaleshwar",
-    "kind": "portrait",
-    "focus": {
-     "x": 50,
-     "y": 30
-    }
-   }
-  ],
-  "places": [
-   {
-    "slug": "andhra-pradesh",
-    "name": "Andhra Pradesh"
-   },
-   {
-    "slug": "penukonda",
-    "name": "Penukonda"
-   }
-  ],
-  "traditions": [],
-  "related": [
-   {
-    "slug": "sri-shirdi-sai-baba",
-    "as": "Guru"
-   }
-  ],
-  "sources": [
-   {
-    "title": "Sai Kaleshwar — Translate",
-    "href": "https://de-m-wikipedia-org.translate.goog/wiki/Sai_Kaleshwar?_x_tr_sl=de&_x_tr_tl=en&_x_tr_hl=en&_x_tr_pto=sc"
-   }
-  ]
- },
- {
   "slug": "sri-kanhopatra-of-pandharpur",
   "name": "Sri Kanhopatra of Pandharpur",
   "sortName": "Kanhopatra of Pandharpur",
@@ -6549,87 +6387,6 @@
   "sources": []
  },
  {
-  "slug": "sri-kripalu-maharaj",
-  "name": "Sri Kripalu Maharaj",
-  "sortName": "Kripalu Maharaj",
-  "alsoKnownAs": [],
-  "summary": "Jagadguru Shri Kripalu Ji Maharaj spent his life building a bridge between scholarship and devotion. Born into a traditional Brahmin family, he mastered the scriptures at a young age before withdrawing into years of contemplation in the sacred forests of Chitrakoot and Vrindavan. His learning eventually earned him recognition as a Jagadguru, but his real work was just beginning. For more than fifty years, he traveled across India teaching a simple yet demanding truth: that the highest goal of life is pure love for God.",
-  "portrait": {
-   "src": "/media/media/2026-07-28/sri-kripalu-maharaj-portrait-1c076743-a183-45ed-bb2a-8ee5db1c2d30.jpg",
-   "width": 1200,
-   "height": 913,
-   "alt": "Portrait of Sri Kripalu Maharaj",
-   "kind": "portrait",
-   "focus": {
-    "x": 50.15567630740131,
-    "y": 49.38439246697699
-   },
-   "face": [
-    0.5021,
-    0.2936,
-    0.2,
-    0.2629
-   ],
-   "ground": "night",
-   "toned": false
-  },
-  "gallery": [
-   {
-    "src": "/media/airtable-media/2026-07-25/2019-07-25-03-45-45-9302a26f-474e-48e1-afcd-2538c7f63a37.jpg",
-    "width": 512,
-    "height": 683,
-    "alt": "Sri Kripalu Maharaj",
-    "kind": "portrait",
-    "focus": {
-     "x": 50,
-     "y": 30
-    }
-   },
-   {
-    "src": "/media/media/2026-07-28/sri-kripalu-maharaj-portrait-a0b5dbe3-4c27-4bd9-864e-dbabe95a7297.jpg",
-    "width": 960,
-    "height": 1200,
-    "alt": "Sri Kripalu Maharaj portrait",
-    "kind": "portrait",
-    "focus": {
-     "x": 50,
-     "y": 30
-    }
-   },
-   {
-    "src": "/media/media/2026-07-28/sri-kripalu-maharaj-portrait-9e20b0c0-f44a-47ce-ab51-2c276133b442.jpg",
-    "width": 960,
-    "height": 1200,
-    "alt": "Sri Kripalu Maharaj portrait",
-    "kind": "portrait",
-    "focus": {
-     "x": 50,
-     "y": 30
-    }
-   },
-   {
-    "src": "/media/media/2026-07-28/sri-kripalu-maharaj-portrait-6694c733-de24-4e47-bd0f-dffc9e306a28.jpg",
-    "width": 1152,
-    "height": 782,
-    "alt": "Sri Kripalu Maharaj portrait",
-    "kind": "portrait",
-    "focus": {
-     "x": 37.5,
-     "y": 69.06826417716118
-    }
-   }
-  ],
-  "places": [
-   {
-    "slug": "vrindavan",
-    "name": "Vrindavan"
-   }
-  ],
-  "traditions": [],
-  "related": [],
-  "sources": []
- },
- {
   "slug": "sri-krishna-saraswati-datt-maharaj",
   "name": "Sri Krishna Saraswati Datt Maharaj",
   "sortName": "Krishna Saraswati Datt Maharaj",
@@ -6725,65 +6482,6 @@
   ],
   "traditions": [
    "gaudiya-vaishnava"
-  ],
-  "related": [],
-  "sources": []
- },
- {
-  "slug": "sri-swami-kriyananda",
-  "name": "Sri Swami Kriyananda",
-  "sortName": "Kriyananda",
-  "alsoKnownAs": [],
-  "dates": "1926–2013",
-  "born": {
-   "text": "19 May 1926",
-   "year": 1926
-  },
-  "samadhi": {
-   "text": "21 April 2013",
-   "year": 2013
-  },
-  "summary": "Swami Kriyananda, a direct disciple of Paramahansa Yogananda, dedicated his life to sharing the path of Kriya Yoga with the world. After his guru's passing, he was asked to leave Yogananda's Self Realization Fellowship, and so he founded the Ananda Church of Self-Realization and the Nayaswami Order as alternate vehicles of Yogananda's grace. From a young seeker searching for meaning to a spiritual teacher who inspired thousands, his journey reminds us of the power of faith, discipline, and love for the Divine.",
-  "portrait": {
-   "src": "/media/media/2026-08-07/sri-swami-kriyananda-portrait-eb0106d0-622c-4ec4-b68d-3af14d2d76ca.jpg",
-   "width": 661,
-   "height": 820,
-   "alt": "Portrait of Sri Swami Kriyananda",
-   "kind": "portrait",
-   "focus": {
-    "x": 48.93707634839003,
-    "y": 49.365781602591376
-   },
-   "face": [
-    0.6181,
-    0.3515,
-    0.3225,
-    0.26
-   ],
-   "ground": "parchment",
-   "toned": false
-  },
-  "gallery": [],
-  "places": [
-   {
-    "slug": "azuga-romania",
-    "name": "Azuga, Romania"
-   },
-   {
-    "slug": "assisi-italy",
-    "name": "Assisi, Italy"
-   },
-   {
-    "slug": "azuga",
-    "name": "Azuga"
-   },
-   {
-    "slug": "romania",
-    "name": "Romania"
-   }
-  ],
-  "traditions": [
-   "kriya-yoga"
   ],
   "related": [],
   "sources": []
@@ -7545,68 +7243,6 @@
    }
   ],
   "sources": []
- },
- {
-  "slug": "maharishi-mahesh-yogi",
-  "name": "Maharishi Mahesh Yogi",
-  "sortName": "Maharishi Mahesh Yogi",
-  "alsoKnownAs": [],
-  "dates": "1918–2008",
-  "born": {
-   "text": "12 January 1918",
-   "year": 1918
-  },
-  "samadhi": {
-   "text": "5 February 2008",
-   "year": 2008
-  },
-  "summary": "Some teachers do more than share knowledge — they awaken the soul. Maharishi Mahesh Yogi was one such luminous guide, whose life radiated the profound truth that peace, happiness, and clarity are not distant goals, but our natural birthright. With gentle grace and unwavering devotion to his Gurudev, he revealed to the world the simple yet transformative practice of Transcendental Meditation, showing that the stillness within holds infinite wisdom. From the quiet corners of India to the farthest reaches of the world, he planted seeds of inner silence, love, and awareness — a living legacy that continues to inspire seekers, scholars, and spiritual aspirants alike, reminding us that the kingdom of heaven is not somewhere to seek, but a reality to experience within ourselves.",
-  "portrait": {
-   "src": "/media/airtable-media/2026-07-25/image-ab45f5f6-3eed-4b21-9f55-e672a521d466.png",
-   "width": 646,
-   "height": 512,
-   "alt": "Portrait of Maharishi Mahesh Yogi",
-   "kind": "portrait",
-   "focus": {
-    "x": 50,
-    "y": 30
-   },
-   "face": [
-    0.5513,
-    0.3838,
-    0.2861,
-    0.361
-   ],
-   "ground": "forest",
-   "toned": false
-  },
-  "gallery": [
-   {
-    "src": "/media/airtable-media/2026-07-25/2018-11-26-11-34-03-155343bb-5dcc-4699-ac9f-89ccc7449494.jpg",
-    "width": 512,
-    "height": 683,
-    "alt": "Maharishi Mahesh Yogi",
-    "kind": "portrait",
-    "focus": {
-     "x": 50,
-     "y": 30
-    }
-   }
-  ],
-  "places": [
-   {
-    "slug": "jabalpur",
-    "name": "Jabalpur"
-   }
-  ],
-  "traditions": [],
-  "related": [],
-  "sources": [
-   {
-    "title": "Maharishi Mahesh Yogi — Wikipedia",
-    "href": "https://en.wikipedia.org/wiki/Maharishi_Mahesh_Yogi"
-   }
-  ]
  },
  {
   "slug": "mahavatar-kriya-babaji",
@@ -9984,51 +9620,6 @@
   "sources": []
  },
  {
-  "slug": "sri-swami-premananda",
-  "name": "Sri Swami Premananda",
-  "sortName": "Premananda",
-  "alsoKnownAs": [],
-  "dates": "1951–2011",
-  "born": {
-   "text": "17 November 1951",
-   "year": 1951
-  },
-  "samadhi": {
-   "text": "21 February 2011",
-   "year": 2011
-  },
-  "summary": "Born with a smile that earned him the name “Ravi” — the sun — Sri Swami Premananda grew into a life fully dedicated to God and to the upliftment of humanity. His journey carried him from Sri Lanka to India, from humble beginnings to the founding of an ashram that sheltered, fed, and guided thousands. Even in the face of great trials, his message remained steady: surrender to the Divine, still the mind, and let bliss arise from within.",
-  "portrait": {
-   "src": "/media/media/2026-07-30/sri-swami-premananda-portrait-6128c140-e055-4b1e-9545-d5f1853690c8.jpg",
-   "width": 832,
-   "height": 833,
-   "alt": "Portrait of Sri Swami Premananda",
-   "kind": "portrait",
-   "focus": {
-    "x": 49.75692739959369,
-    "y": 48.61508134134399
-   },
-   "face": [
-    0.5024,
-    0.5192,
-    0.4234,
-    0.4229
-   ],
-   "ground": "oxblood",
-   "toned": false
-  },
-  "gallery": [],
-  "places": [
-   {
-    "slug": "sri-lanka",
-    "name": "Sri Lanka"
-   }
-  ],
-  "traditions": [],
-  "related": [],
-  "sources": []
- },
- {
   "slug": "sri-pritam-das-swami",
   "name": "Sri Pritam Das Swami",
   "sortName": "Pritam Das Swami",
@@ -10605,72 +10196,6 @@
   "sources": []
  },
  {
-  "slug": "sri-acharya-rajneesh-osho",
-  "name": "Sri Acharya Rajneesh (Osho)",
-  "sortName": "Rajneesh Osho",
-  "alsoKnownAs": [],
-  "dates": "1931–1990",
-  "born": {
-   "text": "11 December 1931",
-   "year": 1931
-  },
-  "samadhi": {
-   "text": "19 January 1990",
-   "year": 1990
-  },
-  "summary": "Sri Acharya Rajneesh, known to the world as Osho, was a mystic who refused to offer comfort through belief and instead invited humanity into direct experience of truth. His life was a living rebellion against borrowed ideas, rigid traditions, and unconscious living. Through meditation, awareness, love, and celebration, he reminded seekers that spirituality is not an escape from life, but a deeper embrace of it. Osho did not ask for followers—he asked for courage: the courage to look within, to drop conditioning, and to live authentically. His presence continues to inspire millions to walk the path of awareness, freedom, and inner transformation.",
-  "portrait": {
-   "src": "/media/media/2026-07-31/sri-acharya-rajneesh-osho-portrait-f8ef93ec-416b-47cd-880c-b58ce76aef83.jpg",
-   "width": 864,
-   "height": 812,
-   "alt": "Portrait of Sri Acharya Rajneesh (Osho)",
-   "kind": "portrait",
-   "focus": {
-    "x": 50,
-    "y": 49.88058682879461
-   },
-   "face": [
-    0.5138,
-    0.4274,
-    0.5702,
-    0.6068
-   ],
-   "ground": "forest",
-   "toned": false
-  },
-  "gallery": [
-   {
-    "src": "/media/airtable-media/2026-07-25/2021-10-26-14-34-57-1292727d-1f29-449c-b4db-2c047b450dfd.jpg",
-    "width": 275,
-    "height": 183,
-    "alt": "Sri Acharya Rajneesh (Osho)",
-    "kind": "portrait",
-    "focus": {
-     "x": 50,
-     "y": 30
-    }
-   }
-  ],
-  "places": [
-   {
-    "slug": "pune-india",
-    "name": "Pune, India"
-   },
-   {
-    "slug": "pune",
-    "name": "Pune"
-   }
-  ],
-  "traditions": [],
-  "related": [],
-  "sources": [
-   {
-    "title": "Rajneesh — Wikipedia",
-    "href": "https://en.wikipedia.org/wiki/Rajneesh"
-   }
-  ]
- },
- {
   "slug": "sri-rajyalakshmi-devi",
   "name": "Sri Rajyalakshmi Devi",
   "sortName": "Rajyalakshmi Devi",
@@ -10876,54 +10401,6 @@
    }
   ],
   "traditions": [],
-  "related": [],
-  "sources": []
- },
- {
-  "slug": "sri-swami-rama",
-  "name": "Sri Swami Rama",
-  "sortName": "Rama",
-  "alsoKnownAs": [],
-  "dates": "1925–1996",
-  "born": {
-   "text": "1925",
-   "year": 1925
-  },
-  "samadhi": {
-   "text": "13 November 1996",
-   "year": 1996
-  },
-  "summary": "Swami Rama was a prodigy raised from early childhood by his Guru in the foothills of the Himalayas. At the young age of 24, he was given one of the highest spiritual positions in India, but he renounced even this to dive deeper into his practice. After almost a year in isolated meditation, he was prepared for his true mission: to unite science and spirituality, bridging East and West. He gave lectures throughout the world and became one of the first yogis to participate in scientific experiments demonstrating the incredible capacity of the human mind with yogic training. He even appeared in the New York Times and Good Morning America to spread his message.",
-  "portrait": {
-   "src": "/media/media/2026-07-31/sri-swami-rama-portrait-5cae0168-3b17-4d64-acb0-c243ebff7800.jpg",
-   "width": 1152,
-   "height": 1152,
-   "alt": "Portrait of Sri Swami Rama",
-   "kind": "portrait",
-   "focus": {
-    "x": 50,
-    "y": 46.875
-   },
-   "face": [
-    0.3905,
-    0.4471,
-    1.054,
-    1.054
-   ],
-   "ground": "oxblood",
-   "toned": false
-  },
-  "gallery": [],
-  "places": [
-   {
-    "slug": "rishikesh",
-    "name": "Rishikesh"
-   }
-  ],
-  "traditions": [
-   "bharati-lineage-himalayan-sages",
-   "advaita-vedanta"
-  ],
   "related": [],
   "sources": []
  },
@@ -12227,53 +11704,6 @@
   ]
  },
  {
-  "slug": "sri-sathya-sai-baba",
-  "name": "Sri Sathya Sai Baba",
-  "sortName": "Sathya Sai Baba",
-  "alsoKnownAs": [],
-  "dates": "1926–2011",
-  "born": {
-   "text": "23 November 1926",
-   "year": 1926
-  },
-  "samadhi": {
-   "text": "24 April 2011",
-   "year": 2011
-  },
-  "summary": "Sathya Sai Baba was one of the greatest saints of the past century. Believed to be a reincarnation of Shirdi Sai Baba, he preached a path of unconditional love and selfless service to realize the One God behind all religions.",
-  "portrait": {
-   "src": "/media/media/2026-08-03/sri-sathya-sai-baba-portrait-a56fcf58-d2ff-4877-bc84-ab54f4b183cd.jpg",
-   "width": 1200,
-   "height": 1154,
-   "alt": "Portrait of Sri Sathya Sai Baba",
-   "kind": "portrait",
-   "focus": {
-    "x": 40.18026319177225,
-    "y": 46.624552721420756
-   },
-   "face": [
-    0.3624,
-    0.5394,
-    0.4726,
-    0.4914
-   ],
-   "ground": "teal",
-   "toned": false
-  },
-  "gallery": [],
-  "places": [
-   {
-    "slug": "puttaparthi",
-    "name": "Puttaparthi"
-   }
-  ],
-  "traditions": [
-   "sai-tradition-2"
-  ],
-  "related": [],
-  "sources": []
- },
- {
   "slug": "sri-swami-satyamitranand-giri-ji",
   "name": "Sri Swami Satyamitranand Giri ji",
   "sortName": "Satyamitranand Giri ji",
@@ -12486,10 +11916,6 @@
   "related": [
    {
     "slug": "sri-sai-leela-amma",
-    "as": "Disciple"
-   },
-   {
-    "slug": "sri-swami-kaleshwar",
     "as": "Disciple"
    },
    {

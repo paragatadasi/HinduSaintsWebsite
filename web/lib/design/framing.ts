@@ -1,5 +1,5 @@
 /**
- * Where a portrait is cut. The archive's 254 portraits come in every size and distance. Framed around the face, their
+ * Where a portrait is cut. The archive's portraits come in every size and distance. Framed around the face, their
  * eyes meet the visitor's at the same height on every cover. Nothing in a picture is altered: it is only cropped.
  *
  * The measurements are the museum app's (kiosk/content/build-pack.mts), so both cut a portrait alike.

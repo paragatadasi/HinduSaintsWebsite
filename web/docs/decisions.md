@@ -52,12 +52,12 @@ About, and the way through the pilgrimages.
 - **It is written from scratch.** The study was one page of scripts for trying ideas. Its measurements, colours and words are
   here, its code is not.
 - **Every part of a profile has an address**, so it can be shared and the way back works.
-- **All 254 saints have covers**, not a chosen few. Their colours follow the rule the museum's app uses.
+- **All saints have covers**, not a chosen few. Their colours follow the rule the museum's app uses.
 - **The footer stands on the line of the header.** In the study they were 36 px apart.
 - **Words on covers, prints and dates are larger** than in the study wherever they were below 12 px.
 - **Pune is not among the places of Baba's life.** The study showed it there because Hazrat Babajan lived there. On this
   site a place belongs to a saint only if it is part of that life.
-- **Nothing filters the wall of saints.** For 168 of 269 no tradition is recorded, so a filter would hide most of them.
+- **Nothing filters the wall of saints.** For 162 of 260 no tradition is recorded, so a filter would hide most of them.
   Search finds everybody, also by their other names.
 
 ## Technology

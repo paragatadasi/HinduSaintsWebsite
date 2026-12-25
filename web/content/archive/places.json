@@ -129,7 +129,6 @@
    "sri-avadhuta-pitchamma",
    "sri-sri-sri-avatar-digambar-bhagavan-ramakrishnananda",
    "sri-bhagawan-sri-satyananda-maharshula-vaaru",
-   "sri-swami-kaleshwar",
    "sri-avadoota-swami-pranavananda",
    "sri-rachakonda-venkata-narasimha-sharma",
    "sri-ragam-rama-pitchaiah-garu",
@@ -177,13 +176,6 @@
   ]
  },
  {
-  "slug": "assisi-italy",
-  "name": "Assisi, Italy",
-  "saints": [
-   "sri-swami-kriyananda"
-  ]
- },
- {
   "slug": "attalla-chungi",
   "name": "Attalla Chungi",
   "saints": [
@@ -202,20 +194,6 @@
   "name": "Ayodhya",
   "saints": [
    "sri-ram-harshan-dasji-maharaj"
-  ]
- },
- {
-  "slug": "azuga",
-  "name": "Azuga",
-  "saints": [
-   "sri-swami-kriyananda"
-  ]
- },
- {
-  "slug": "azuga-romania",
-  "name": "Azuga, Romania",
-  "saints": [
-   "sri-swami-kriyananda"
   ]
  },
  {
@@ -291,7 +269,6 @@
   "name": "Bangladesh",
   "saints": [
    "sri-anandamoyi-ma",
-   "sri-chinmoy-kumar-ghose",
    "sri-jagad-bandhu-sundar",
    "sri-mahanambrata-brahmachari",
    "sri-radha-raman-charan-das",
@@ -364,7 +341,6 @@
   },
   "saints": [
    "sri-baya-baba-sri-srimad-108-sachinandan-das-baba",
-   "sri-chinmoy-kumar-ghose",
    "sri-srimad-swami-lakshman-ramanuj",
    "sri-radha-raman-charan-das",
    "sri-ramdas-babaji-maharaj"
@@ -544,13 +520,6 @@
   ]
  },
  {
-  "slug": "chittagong",
-  "name": "Chittagong",
-  "saints": [
-   "sri-chinmoy-kumar-ghose"
-  ]
- },
- {
   "slug": "choti-goofa",
   "name": "Choti Goofa",
   "saints": [
@@ -667,13 +636,6 @@
   "name": "Duvva",
   "saints": [
    "sri-rachakonda-venkata-narasimha-sharma"
-  ]
- },
- {
-  "slug": "east-bengal",
-  "name": "East Bengal",
-  "saints": [
-   "sri-chinmoy-kumar-ghose"
   ]
  },
  {
@@ -881,18 +843,6 @@
   "name": "Iron Mountain",
   "saints": [
    "sri-durga-mata"
-  ]
- },
- {
-  "slug": "jabalpur",
-  "name": "Jabalpur",
-  "scope": "place",
-  "at": {
-   "latitude": 23.181,
-   "longitude": 79.986
-  },
-  "saints": [
-   "maharishi-mahesh-yogi"
   ]
  },
  {
@@ -1519,13 +1469,6 @@
   ]
  },
  {
-  "slug": "penukonda",
-  "name": "Penukonda",
-  "saints": [
-   "sri-swami-kaleshwar"
-  ]
- },
- {
   "slug": "perambalur",
   "name": "Perambalur",
   "saints": [
@@ -1578,7 +1521,6 @@
    "sri-indira-devi",
    "sri-jaganade-maharaj",
    "sri-meher-baba",
-   "sri-acharya-rajneesh-osho",
    "sri-shankar-maharaj",
    "sri-sindhu-tai-sapkal"
   ]
@@ -1600,7 +1542,6 @@
    "sri-jaganade-maharaj",
    "sri-meher-baba",
    "sri-narayan-maharaj-2",
-   "sri-acharya-rajneesh-osho",
    "sri-samarth-ramdas",
    "sri-shankar-maharaj",
    "sri-sindhu-tai-sapkal",
@@ -1684,13 +1625,6 @@
   "name": "Pusegaon",
   "saints": [
    "sri-sevagiri-maharaj"
-  ]
- },
- {
-  "slug": "puttaparthi",
-  "name": "Puttaparthi",
-  "saints": [
-   "sri-sathya-sai-baba"
   ]
  },
  {
@@ -1803,15 +1737,7 @@
   },
   "saints": [
    "sri-swami-chidananda-saraswati",
-   "sri-swami-rama",
    "sri-swami-shivananda-saraswati"
-  ]
- },
- {
-  "slug": "romania",
-  "name": "Romania",
-  "saints": [
-   "sri-swami-kriyananda"
   ]
  },
  {
@@ -1953,7 +1879,6 @@
   "slug": "sri-lanka",
   "name": "Sri Lanka",
   "saints": [
-   "sri-swami-premananda",
    "sri-swami-raman-kalimuthu-murugesu"
   ]
  },
@@ -2268,7 +2193,6 @@
    "sri-jiva-goswami",
    "sri-swami-keshavanandji",
    "sri-sri-108-kishor-das-maharaj",
-   "sri-kripalu-maharaj",
    "sri-mahendra-das-baba",
    "mahant-sri-mukunda-acharya-swami",
    "sri-murari-das-babaji",
