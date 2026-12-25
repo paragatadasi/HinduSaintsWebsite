@@ -3,6 +3,7 @@
 import { useEffect, useState, type ReactNode } from "react";
 import { Choices } from "@/components/actions/choices";
 import { FindableWall } from "@/components/shelves/findable-wall";
+import { keepInAddress } from "@/lib/address";
 import type { Findable } from "@/lib/library/search";
 
 /** Each has an address, so a film can lead to all films, and somebody who comes back finds what they had chosen. */
@@ -30,7 +31,7 @@ export function StoryWall({ stories }: { stories: Array<Findable & { key: string
 
   const choose = (next: View) => {
     setView(next);
-    history.replaceState(null, "", `#${next}`);
+    keepInAddress(next);
   };
 
   return (

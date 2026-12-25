@@ -11,15 +11,19 @@ type Props = Omit<ComponentProps<typeof Link>, "href" | "prefetch" | "transition
   later?: boolean;
 };
 
+/** Leads to somebody else every time (app/encounter/). Next would remember whom it was the first time. */
+const SURPRISE = "/encounter";
+
 /**
  * A link to a page of this site. The page is fetched when somebody reaches for the link, so it is there when they
  * touch it, and a cover can grow into it (components/pictures/morph.tsx). Everything that opens a record uses it.
  */
 export function PageLink({ href, later, ...props }: Props) {
   const [reached, setReached] = useState(false);
-  if (href.startsWith("#")) {
+  // These two are left to the browser.
+  if (href.startsWith("#") || href === SURPRISE) {
     const { children, onClick, replace: _, scroll: __, ...link } = props;
-    return <a {...link} href={href} onClick={(event) => { tellNext(); onClick?.(event); }}>{children}</a>;
+    return <a {...link} href={href} onClick={(event) => { if (href !== SURPRISE) tellNext(); onClick?.(event); }}>{children}</a>;
   }
   const reach = () => setReached(true);
   const whose = slugOf(href);

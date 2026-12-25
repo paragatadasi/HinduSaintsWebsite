@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { IconButton } from "@/components/actions/icon-button";
 import { SectionHead } from "@/components/type/section-head";
 import styles from "./rail.module.css";
@@ -17,7 +17,7 @@ export function Rail({ title, id, children }: Props) {
   const rail = useRef<HTMLUListElement>(null);
   const [ends, setEnds] = useState({ start: true, end: false });
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     const element = rail.current;
     if (!element) return;
     const look = () => setEnds({ start: element.scrollLeft < 2, end: element.scrollLeft + element.clientWidth > element.scrollWidth - 2 });

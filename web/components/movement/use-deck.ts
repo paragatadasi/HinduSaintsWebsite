@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
+import { keepInAddress } from "@/lib/address";
 
 /** Which card of a deck is in front, and how to turn to another one. Share it between <Deck>, its controls and a list of names. */
 export type DeckState = {
@@ -56,7 +57,7 @@ export function useNamedDeck(slugs: readonly string[], start = 0): DeckState {
     // Only once somebody has settled: Safari refuses the hundredth change within half a minute.
     const settled = setTimeout(() => {
       written.current = index;
-      history.replaceState(null, "", `#${named.split(" ")[index]}`);
+      keepInAddress(named.split(" ")[index]);
     }, 400);
     return () => clearTimeout(settled);
   }, [index, named]);

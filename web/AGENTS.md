@@ -92,6 +92,12 @@ somebody else's words, and never write "coming soon".
   of the two may win. A component offers what may change as a custom property, with its default in `:where()`
   (`sheet.module.css`), or it gets a prop.
 - An absolutely positioned child of a grid is measured against its grid area. Set `grid-area: auto` on it.
+- **Safari gives no focus to a link or button somebody touched.** What a touch should do belongs into the click itself.
+  `onFocus` is only for the keyboard (`app/_home/collection-deck.tsx`).
+- **A choice goes into the address with `keepInAddress()`** (`lib/address.ts`). `history.replaceState(null, …)` makes Next
+  give up a page that is on its way, so on a slow line the next touch is lost.
+- **Everything works on an iPhone with iOS 16.4**, which some people cannot update. TypeScript knows only the language of
+  that time here. It says nothing about newer functions of the browser: ask whether they are there.
 - An iPhone paints the strips above and below the page in the colour of `<body>`. A page that fills the whole screen puts
   its ground on `<body>` while it is open (`app/sit/[slug]/room.tsx`).
 - While you work, a page that answers `notFound()` reports an "Invariant … static shell". It is Next's own mistake, and

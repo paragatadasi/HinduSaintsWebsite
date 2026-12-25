@@ -48,8 +48,8 @@ export function Encounter({ saints, children, deck: shared }: Props) {
   const encounter = () => {
     const strangers = saints.filter(({ slug }, index) => index !== deck.index && !met.includes(slug));
     const somebody = strangers[Math.floor(Math.random() * strangers.length)];
-    const href = (somebody ? `/saints/${somebody.slug}` : "/encounter") as Route;
-    if (!somebody) return router.push(href);
+    if (!somebody) return location.assign("/encounter");
+    const href = `/saints/${somebody.slug}` as Route;
     router.prefetch(href);
     deck.turnTo(saints.indexOf(somebody));
     setTowards(href);

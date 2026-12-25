@@ -60,7 +60,9 @@ export function Deck({ deck, label, shape, cards }: Props) {
     const card = currentTarget.firstElementChild!.clientWidth * (shape === "turning" ? 0.72 : 1);
     hand.current = { x, y, card, moved: 0, speed: 0, last: { x, time }, held: false };
   };
-  const onPointerMove = ({ clientX: x, clientY: y, timeStamp: time, currentTarget, pointerId }: PointerEvent<HTMLElement>) => {
+  const onPointerMove = ({ buttons, clientX: x, clientY: y, timeStamp: time, currentTarget, pointerId }: PointerEvent<HTMLElement>) => {
+    // Whoever let go outside of the deck, before it moved, does not hold it any more.
+    if (!buttons) hand.current = null;
     const now = hand.current;
     if (!now) return;
     now.moved = (now.x - x) / now.card;

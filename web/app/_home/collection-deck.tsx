@@ -37,8 +37,11 @@ export function CollectionDeck({ collections }: Props) {
             onPointerDown={({ pointerType }) => (peeking.current = pointerType !== "mouse" && position !== deck.index)}
             onFocusCapture={() => deck.turnTo(position)}
             onClickCapture={(event) => {
-              if (peeking.current) event.preventDefault();
+              if (!peeking.current) return;
               peeking.current = false;
+              event.preventDefault();
+              // In Safari a link that was touched is not in focus, so nothing has turned the deck yet.
+              deck.turnTo(position);
             }}
           >
             <PageLink href={href} className={styles.name} aria-current={position === deck.index || undefined}>
