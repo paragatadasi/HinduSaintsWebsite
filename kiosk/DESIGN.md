@@ -117,6 +117,10 @@ is getting. Names of files and fields made earlier may still say it.
   one picture.
 - Pictures load on other threads, starting when a finger touches down, before it
   lifts. Until one is there, its small version stands in.
+- What is dragged stays exactly under the finger. A picture that lagged behind for
+  depth made the whole page feel slow, at a full 60 pictures a second.
+- A thrown page glides as far on every screen. Android reckons with the pixels of a
+  phone, and on a tall panel the same hand passes far fewer of them.
 - When nothing moves, the screen draws less often, and black hours draw nothing.
 - Nothing is fetched while somebody waits. The network is only for the import.
 

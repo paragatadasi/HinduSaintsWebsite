@@ -35,7 +35,7 @@ import kotlin.math.max
 
 /**
  * Meeting a saint. The cover that was touched grows until it fills the width of the screen. Below it, on
- * paper that slides over the picture, wait the post, a few words, and others to meet next.
+ * paper, wait the post, a few words, and others to meet next.
  */
 class SaintScene(stage: Stage, private val person: Stop.Person, from: Origin?) : Scene(stage, person, from) {
     private val saint = person.saint
@@ -160,10 +160,10 @@ class SaintScene(stage: Stage, private val person: Stop.Person, from: Origin?) :
         val from = origin
         val close = if (from?.close == true && part < 1f) 1f - ramp(part, 0f, 0.86f) else 0f
         val bitmap = stage.images.get(Look.HERO, saint.portrait, urgent = true)
-        // The picture is moved at half the pace of the paper, which seems to slide over it.
+        // The picture stays under the finger. Moving at half its pace, it made the whole page feel slow.
         canvas.save()
         canvas.clipRect(0f, 0f, Screen.WIDTH, low)
-        canvas.translate(0f, -scroll.position / 2)
+        canvas.translate(0f, -scroll.position)
         if (bitmap != null && portrait.target == 0f) if (part > 0.05f && part < 1f || from == null) portrait.to(1f, 220f) else portrait.set(1f)
         val seen = if (saint.portrait == null) 1f else portrait.value
         val small = if (from?.close == true) 1f - ramp(part, 0.1f, 0.6f) * seen else 1f - seen

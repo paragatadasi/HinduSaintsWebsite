@@ -98,6 +98,8 @@ Nothing in a portrait is generated, retouched or cut out.
 
 ## Log
 
+- **25 December, night.** Scrolling follows the hand: a flick keeps its full speed, pages
+  glide further, and the portrait of a saint no longer moves at half pace.
 - **25 December, evening.** The kiosk is called **Saints of India**. The website and
   the Instagram account keep their names. The museum page has a pilgrimage route: one
   line through the aisles from south to north, drawn on the map of India as well. It has 15 stops.
