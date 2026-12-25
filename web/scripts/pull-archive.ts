@@ -83,7 +83,7 @@ async function pull() {
     places: check("places", ArchivePlace, places.toSorted(byName)),
     posts: check("posts", ArchivePost, feed.stories
       .map((post) => ({
-        id: post.id, href: post.url, postedAt: post.postedAt, caption: post.caption ?? "",
+        id: post.id, href: post.url, postedAt: post.postedAt, caption: withoutOurRelics(post.caption ?? ""),
         slides: post.slides, film: post.video, saints: post.saints
       }))
       .toSorted((left, right) => right.postedAt.localeCompare(left.postedAt) || compare(left.id, right.id)))
@@ -136,6 +136,10 @@ async function describePortrait({ src, focus }: { src: string; focus?: Focus }, 
 /** Some accounts end with whom to call at a temple. That is somebody's private number, and has no place in this repository. */
 export const withoutContacts = (text: string) =>
   text.split("\n").filter((line) => !/^\W*(?:contact|phone|tel|mobile|whats\s?app|e-?mail)\b[^:\n]*:/i.test(line)).join("\n").replace(/\n{3,}/g, "\n\n").trim();
+
+/** What the museum keeps is for its own staff. A post may tell it, this repository is public and does not. */
+export const withoutOurRelics = (text: string) =>
+  text.replace(/[^.!?\n]*\brelics?\b[^.!?\n]*(?:Saints of India Museum|@theashram_spn)[^.!?\n]*[.!?][ \t]*/gi, "").replace(/\n{3,}/g, "\n\n").trim();
 
 /** The site prints "Unknown" where it has no date. "ca", a century or "1511/13" say that nobody knows it exactly. */
 export function dateOf(given: string | undefined, year: number | undefined): DateOf | undefined {

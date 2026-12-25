@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import sharp from "sharp";
-import { altInGallery, altOfPortrait, dateOf, faceSquare, mainFace, pickPixels, readPlacePage, readSaintPage, saysMore, toMarkdown, withoutContacts } from "./pull-archive";
+import { altInGallery, altOfPortrait, dateOf, faceSquare, mainFace, pickPixels, readPlacePage, readSaintPage, saysMore, toMarkdown, withoutContacts, withoutOurRelics } from "./pull-archive";
 
 const fact = (label: string, value: string) => `<div class="fact"><strong>${label}</strong><div class="fact__value">${value}</div></div>`;
 /** Next.js sends its data in pieces, and may cut them anywhere. */
@@ -53,6 +53,11 @@ test("a date keeps its words, and is uncertain where they say so", () => {
 test("nobody's private number comes along with a biography", () => {
   assert.equal(withoutContacts("He served the cows.\n\nContact Person: Somebody, priest\nPhone: 000 000\nBirth: 1908"), "He served the cows.\n\nBirth: 1908");
   assert.equal(withoutContacts("His first contact with the guru came late."), "His first contact with the guru came late.");
+});
+
+test("what the museum keeps does not come along with a post", () => {
+  assert.equal(withoutOurRelics("He left his body in 1950. Today, his relics are in the Saints of India Museum at @theashram_spn, a reminder.\n\nHe is remembered."), "He left his body in 1950.\n\nHe is remembered.");
+  assert.equal(withoutOurRelics("He built temples for sacred relics.\n\n@theashram_spn"), "He built temples for sacred relics.\n\n@theashram_spn");
 });
 
 test("an alt says as much as the site knows", () => {
