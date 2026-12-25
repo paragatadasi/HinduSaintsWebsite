@@ -8,6 +8,7 @@
 
 .empty > p {
   max-width: var(--width-lead);
+  text-wrap: balance;
 }
 
 .lotus {

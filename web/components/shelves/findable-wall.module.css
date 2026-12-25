@@ -1,3 +1,8 @@
+/* It stands where the wall begins, and takes no room. */
+.mark {
+  position: absolute;
+}
+
 .search {
   width: min(100%, 16em);
 }

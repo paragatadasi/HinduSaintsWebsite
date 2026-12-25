@@ -20,16 +20,19 @@ type Props = {
   /** When nothing fits: "No saint by that name." */
   none: string;
   id?: string;
+  /** Other addresses that lead here, too: "read" and "watch" for the wall of all stories. */
+  also?: string[];
 };
 
 /** Everybody and everything of one kind, in one wall that can be searched by name, however somebody spells it. */
-export function FindableWall({ title, label, items, wall, tool, none, id }: Props) {
+export function FindableWall({ title, label, items, wall, tool, none, id, also = [] }: Props) {
   const [question, setQuestion] = useState("");
   const asked = useDeferredValue(question.trim());
   const shelf = useMemo(() => prepare(items), [items]);
   const shown = asked ? find(shelf, asked, Infinity) : items;
   return (
-    <Band id={id}>
+    <Band id={id} width={wall === "wall-posters" ? "wide" : "page"}>
+      {also.map((other) => <span key={other} id={other} className={styles.mark} />)}
       <SectionHead title={title}>
         <search className={styles.search}><SearchField label={label} value={question} onChange={(event) => setQuestion(event.target.value)} /></search>
       </SectionHead>

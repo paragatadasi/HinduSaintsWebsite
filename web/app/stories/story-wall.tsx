@@ -35,19 +35,15 @@ export function StoryWall({ stories }: { stories: Array<Findable & { key: string
   };
 
   return (
-    // All three addresses lead to the same wall.
-    <div id="read">
-      <div id="watch">
-        <FindableWall
-          id="all-stories"
-          title="All *stories*"
-          label="Search stories"
-          items={stories.filter(({ film }) => view === "all-stories" || film === (view === "watch"))}
-          wall="wall-posters"
-          tool={stories.some(({ film }) => film) && <Choices label="Stories to show" options={VIEWS} chosen={view} onChoose={choose} />}
-          none="No story by that name."
-        />
-      </div>
-    </div>
+    <FindableWall
+      id="all-stories"
+      also={["read", "watch"]}
+      title="All *stories*"
+      label="Search stories"
+      items={stories.filter(({ film }) => view === "all-stories" || film === (view === "watch"))}
+      wall="wall-posters"
+      tool={stories.some(({ film }) => film) && <Choices label="Stories to show" options={VIEWS} chosen={view} onChoose={choose} />}
+      none="No story by that name."
+    />
   );
 }

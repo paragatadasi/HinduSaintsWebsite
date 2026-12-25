@@ -2,7 +2,7 @@
   position: relative;
   display: grid;
   align-items: end;
-  width: var(--width-poster);
+  width: calc(1.14 * var(--width-poster));
   aspect-ratio: 10 / 7;
   overflow: hidden;
 }

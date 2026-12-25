@@ -25,7 +25,7 @@ export default async function StoriesPage() {
         {stories.length > 0 && <Action href="#all-stories" arrow="down" tone="accent">Browse all stories</Action>}
       </PageOpening>
       {(collections.length > 0 || essays.length > 0) && (
-        <Band>
+        <Band width="wide">
           {collections.length > 0 && <Rail title="Collections">{collections.map((collection, index) => <CollectionPlate key={collection.slug} collection={collection} first={index < 4} />)}</Rail>}
           {essays.length > 0 && <JournalLine essays={essays} />}
         </Band>
