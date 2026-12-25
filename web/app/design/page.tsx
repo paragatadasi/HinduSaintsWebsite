@@ -183,7 +183,7 @@ export default async function DesignPage() {
         <div className={styles.doors}>
           <Arch title="Eight *temples*" href="/experiences/ashtavinayak" picture={await getArt("/art/scenes/arch-ashtavinayak.webp")} action="Walk to eight temples" />
           <Arch title="Twelve *forests*" href="/experiences/twelve-forests" picture={await getArt("/art/scenes/arch-twelve-forests.webp")} action="Wander through twelve forests" />
-          {film && <div><Film film={film.film!} title={film.title} poster={film.picture} /></div>}
+          {film && <div><Film film={film.film!} title={film.title} /></div>}
         </div>
       </Band>
 

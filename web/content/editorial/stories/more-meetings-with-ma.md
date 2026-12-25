@@ -6,6 +6,7 @@ ground: night
 picture: /art/posters/more-meetings-with-ma.webp
 film:
   src: /films/more-meetings-with-ma.mp4
+  still: /art/posters/more-meetings-with-ma-still.webp
   seconds: 40.1
 saints: [sri-anandamoyi-ma]
 posted: 2026-08-26

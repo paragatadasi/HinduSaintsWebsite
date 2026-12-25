@@ -136,7 +136,7 @@ export function buildLibrary(drafts = isPreview, { archive, editorial, art: desc
     picture: art(note.picture),
     draft: note.status === "draft",
     text: text(note.body),
-    film: note.film,
+    film: note.film && { ...note.film, still: art(note.film.still) },
     echoes: [],
     collections: [],
     source: note.source,

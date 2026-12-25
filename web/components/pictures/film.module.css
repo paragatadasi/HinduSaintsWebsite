@@ -2,6 +2,8 @@
   position: relative;
   aspect-ratio: 9 / 16;
   overflow: hidden;
+  /* A link to the film shows its page from the top. */
+  scroll-margin-top: 100vh;
 }
 
 .film video {

@@ -3,6 +3,7 @@ import { Morph } from "@/components/pictures/morph";
 import { Poster } from "@/components/pictures/poster";
 import { Lean } from "@/components/type/lean";
 import type { Reading } from "@/lib/library/records";
+import { toWatch } from "@/lib/params";
 import { Introduced, Introduction } from "./introduced";
 import { ReadingShelf } from "./shelf";
 
@@ -19,7 +20,7 @@ export function Stories({ readings }: { readings: Reading[] }) {
           key={reading.href}
           sheet={<Morph of="reading" slug={reading.slug}><Poster reading={reading} /></Morph>}
           words={reading.opening ? <Lean>{reading.opening}</Lean> : undefined}
-          action={<Action href={reading.href} arrow="right" tone="accent">{GO_ON[reading.kind]}</Action>}
+          action={<Action href={reading.kind === "Film" ? toWatch(reading.href) : reading.href} arrow="right" tone="accent">{GO_ON[reading.kind]}</Action>}
         />
       ))}
     </Introduced>

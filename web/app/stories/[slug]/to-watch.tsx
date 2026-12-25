@@ -12,12 +12,12 @@ import styles from "./to-watch.module.css";
 
 /** The film first, and what there is to know about it beside it. */
 export async function ToWatch({ story, film }: { story: Story; film: FilmRecord }) {
-  const { slug, href, title, kind, promise, text, picture, saints, source } = story;
+  const { slug, href, title, kind, promise, text, saints, source } = story;
   const others = (await getStories()).filter((other) => other.film && other.slug !== slug);
   return (
     <>
       <div className={`page ${styles.watch}`}>
-        <Morph of="reading" slug={slug}><div className={styles.film}><Film film={film} title={plain(title)} poster={picture} /></div></Morph>
+        <Morph of="reading" slug={slug}><div className={styles.film}><Film film={film} title={plain(title)} /></div></Morph>
         <div className={styles.caption}>
           <p className="type-caps quiet">{promise}</p>
           <h1 className="type-hero"><Lean>{title}</Lean></h1>

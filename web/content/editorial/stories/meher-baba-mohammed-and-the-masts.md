@@ -6,6 +6,7 @@ ground: teal
 picture: /art/posters/meher-baba-mohammed-and-the-masts.webp
 film:
   src: /films/meher-baba-mohammed-and-the-masts.mp4
+  still: /art/posters/meher-baba-mohammed-and-the-masts-still.webp
   seconds: 65.53
 saints: [sri-meher-baba]
 posted: 2026-08-24

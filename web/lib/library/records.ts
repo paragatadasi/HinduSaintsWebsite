@@ -4,9 +4,9 @@
  */
 import type { Route } from "next";
 import type { Chapter } from "@/lib/design/anchors";
-import type { ArchivePost, DateOf, Film, Ground, Picture, Portrait, RelationKind, Source, Words } from "./schema";
+import type { ArchivePost, DateOf, Film as FilmNote, Ground, Picture, Portrait, RelationKind, Source, Words } from "./schema";
 
-export type { ArchivePost as Post, DateOf, Film, Ground, Picture, Portrait, RelationKind, Source, Words };
+export type { ArchivePost as Post, DateOf, Ground, Picture, Portrait, RelationKind, Source, Words };
 
 /** Something another record names. */
 export type Ref = { slug: string; name: string; href: Route };
@@ -104,6 +104,8 @@ export type Around = { saints: Saint[]; places: Place[]; traditions: Tradition[]
 
 export type Story = Reading & Around & { text: Text; film?: Film; echoes: Line[]; collections: Reading[]; source?: Source; posted?: string };
 export type Essay = Reading & Around & { text: Text; echoes: Line[]; source?: Source; posted?: string };
+export type Film = Omit<FilmNote, "still"> & { still: Picture };
+
 export type Collection = Reading & Around & { text: Text; banner: Picture; stories: Reading[]; readings: Line[]; source?: Source };
 
 export type Place = Ref & {

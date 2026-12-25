@@ -4,6 +4,7 @@ import { Icon } from "@/components/icon";
 import { arrangeTitle } from "@/lib/design/titles";
 import { vars } from "@/lib/design/vars";
 import type { Reading } from "@/lib/library/records";
+import { toWatch } from "@/lib/params";
 import { Picture } from "./picture";
 import styles from "./poster.module.css";
 import sheet from "./sheet.module.css";
@@ -18,7 +19,7 @@ type Props = {
 export function Poster({ reading: { title, href, ground, picture, over, promise, kind }, sizes = "(width < 720px) 65vw, 22rem" }: Props) {
   const { lines, size } = arrangeTitle(title);
   return (
-    <PageLink href={href} className={clsx(sheet.sheet, styles.poster, over && styles.headed)} data-ground={ground} style={vars({ "--lines": lines.length })}>
+    <PageLink href={kind === "Film" ? toWatch(href) : href} className={clsx(sheet.sheet, styles.poster, over && styles.headed)} data-ground={ground} style={vars({ "--lines": lines.length })}>
       <span className={`${sheet.picture} ${styles.picture}`}><Picture of={picture} fill sizes={sizes} decorative /></span>
       {over && <span className={sheet.over}>{over}</span>}
       <span className={sheet.words}>

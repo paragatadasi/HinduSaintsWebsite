@@ -143,6 +143,8 @@ export const Film = z.object({
   captions: z.string().startsWith("/films/").optional()
 });
 
+  /** What is seen before it plays: one picture out of the film. */
+  still: ArtPath,
 const People = z.object({
   saints: z.array(Slug).default([]),
   places: z.array(Slug).default([]),
