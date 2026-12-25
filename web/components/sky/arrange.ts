@@ -19,7 +19,7 @@ export type Shape = {
   type: number;
   /** Nothing to touch is smaller. */
   touch: number;
-  /** How many people it holds. */
+  /** How many people it holds. Only somebody with more connections than that has more around them. */
   most: number;
 };
 
@@ -79,22 +79,105 @@ export function arrange(scene: Scene, shape: Shape): Place[] {
   const steps = stepsFrom(ties, middle);
   for (const slug of circle ?? []) if (!steps.has(slug)) steps.set(slug, 2);
   const count = (slug: string) => ties.get(slug)?.size ?? 0;
+  const most = Math.max(shape.most, count(middle) + 1 + BEHIND);
   const people = [...steps.keys()]
     .filter((slug) => steps.get(slug)! < 4)
     .toSorted((one, other) => steps.get(one)! - steps.get(other)! || count(other) - count(one) || (one < other ? -1 : 1))
-    .filter((slug, index) => index < shape.most || slug === before);
+    .slice(0, most);
 
-  // Where it becomes too narrow, the last ones wait outside. Whoever is connected with the middle always stays.
-  for (;;) {
-    const boxes = place(people, steps, scene, shape);
-    const last = people.findLastIndex((slug) => !circle && steps.get(slug)! > 1 && slug !== before);
-    // Whoever carries no name says it when somebody comes near, towards the middle of the stage.
-    if (last < 0 || !isCrowded(boxes, shape)) return boxes.map(({ slug, step, x, y, size, reach, ring, name, above }) => ({ slug, step, x: round(x), y: round(y), size: round(size), reach: round(reach), ring, name, above: name ? above : y > shape.height / 2 }));
-    people.splice(last, 1);
+  let boxes = place(people, steps, scene, shape);
+  if (isCrowded(boxes, shape)) {
+    // Whoever is connected with the middle stands first. The others come into the places that are left.
+    const isFirst = (slug: string) => circle || steps.get(slug)! < 2;
+    boxes = seated(place(people.filter(isFirst), steps, scene, shape), people.filter((slug) => !isFirst(slug)), steps, scene, shape);
   }
+  // Whoever stood in the middle before stays in sight. If there is no place for them, the last one leaves.
+  if (before && (steps.get(before) ?? 4) < 4 && boxes.every(({ slug }) => slug !== before)) {
+    let found = placeBeside(before, boxes, steps, scene, shape);
+    while (!found && boxes.at(-1)!.step > 1) {
+      boxes = boxes.slice(0, -1);
+      found = placeBeside(before, boxes, steps, scene, shape);
+    }
+    if (found) boxes = [...boxes, found.box];
+  }
+  // Whoever carries no name says it when somebody comes near, towards the middle of the stage.
+  return boxes.map(({ slug, step, x, y, size, reach, ring, name, above }) => ({ slug, step, x: round(x), y: round(y), size: round(size), reach: round(reach), ring, name, above: name ? above : y > shape.height / 2 }));
 }
 
-function place(who: string[], steps: Map<string, number>, { middle, ties, chart, nameOf, circle }: Scene, shape: Shape): Box[] {
+/**
+ * Where it is too narrow to move everybody at once, one after the other looks for a free place: whoever touches somebody
+ * near where they stand, and then those who are still waiting near the people they belong to.
+ */
+function seated(standing: Box[], waiting: string[], steps: Map<string, number>, scene: Scene, shape: Shape): Box[] {
+  const { ties, nameOf } = scene;
+  // Whoever needs the most room chooses first, and stays where they are if nobody else is there.
+  const [middle, ...around] = standing;
+  const room = ({ half, up, down }: Box) => half * (up + down);
+  const all = [middle];
+  for (const box of around.toSorted((one, other) => room(other) - room(one))) {
+    if (all.some((other) => touches(box, other))) {
+      // A name may also stand on the other side of the face, or in fewer or more lines.
+      const forms = [box.name!, ...waysToWrite(nameOf(box.slug))].flatMap((name) => [box.above, !box.above].map((above) => turned({ ...box, name, half: halfOf(box, name, shape) }, above, shape)));
+      all.push(freePlace(forms, [box], all, scene, shape)?.box ?? box);
+    } else all.push(box);
+  }
+  for (const slug of waiting) {
+    const found = all.some((other) => ties.get(slug)!.has(other.slug)) ? placeBeside(slug, all, steps, scene, shape) : undefined;
+    if (found && (all.length < standing.length + BEHIND || found.lack < CLEAR)) all.push(found.box);
+  }
+  return all;
+}
+
+/** A place for somebody without a name, near those they are connected with. */
+function placeBeside(slug: string, all: Box[], steps: Map<string, number>, scene: Scene, shape: Shape) {
+  const friends = all.filter((other) => scene.ties.get(slug)!.has(other.slug));
+  return freePlace([boxOf(slug, steps.get(slug)!, 1, scene, shape)], friends.length ? friends : all.slice(0, 1), all, scene, shape);
+}
+
+/** The free place nearest to these people. No thread runs through a face or a name, unless the way would be much longer. */
+function freePlace(forms: Box[], near: Box[], all: Box[], { ties, chart }: Scene, shape: Shape): { box: Box; lack: number } | undefined {
+  const isTied = (one: Box, other: Box) => ties.get(one.slug)!.has(other.slug);
+  // From left to right in the chart, as they are drawn.
+  const thread = (one: Box, other: Box) => (chart[one.slug][0] < chart[other.slug][0] ? ([one, other] as const) : ([other, one] as const));
+  const threads = all.flatMap((one, index) => all.slice(index + 1).flatMap((other) => (isTied(one, other) ? [thread(one, other)] : [])));
+  let best: { box: Box; lack: number; cost: number } | undefined;
+  for (const form of forms) {
+    for (let x = EDGE + form.half; x <= 100 - EDGE - form.half; x += STRIDE) {
+      for (let y = EDGE + form.up; y <= shape.height - EDGE - form.down; y += STRIDE) {
+        const box = { ...form, x, y };
+        const way = near.reduce((sum, other) => sum + Math.hypot(x - other.x, y - other.y), 0) / near.length;
+        if ((best && way >= best.cost) || all.some((other) => touches(box, other))) continue;
+        const own = all.filter((other) => isTied(box, other)).map((other) => thread(box, other));
+        const lacks = [...threads.map(([from, to]) => wayOut(from, to, box)), ...own.flatMap(([from, to]) => [...all, box].map((other) => wayOut(from, to, other)))];
+        const lack = lacks.reduce((sum, one) => sum + Math.hypot(...one), 0);
+        if (!best || way + THROUGH * lack < best.cost) best = { box, lack, cost: way + THROUGH * lack };
+      }
+    }
+  }
+  return best;
+}
+
+/** However many stand around the middle, so many of those behind them come in. More only where their threads stay clear. */
+const BEHIND = 4;
+/** How finely a free place is looked for, what a thread through a name is worth in length, and how little of it is clear. */
+const [STRIDE, THROUGH, CLEAR] = [1.5, 8, 0.5];
+
+/** A face with its name, before it has a place. */
+function boxOf(slug: string, step: number, larger: number, { middle, ties, nameOf, circle }: Scene, shape: Shape): Box {
+  const isNamed = step < 2 || !!circle;
+  const size = shape.faces[step] * (isNamed ? larger : 1);
+  const name = isNamed ? linesOf(nameOf(slug)) : undefined;
+  const type = shape.type * (step ? 1 : LARGER);
+  const ring = step === 1 && ties.get(middle)!.get(slug)!.kind === "identification";
+  const reach = (size / 2) * (step ? (ring ? RING : 1) : LIGHT);
+  return turned({ slug, step, x: 0, y: 0, size, reach, ring, name, above: false, type, half: halfOf({ step, reach, type }, name, shape), up: 0, down: 0 }, false, shape);
+}
+
+/** How far a face or its name reaches to the sides. */
+const halfOf = ({ step, reach, type }: Pick<Box, "step" | "reach" | "type">, name: string[] | undefined, { touch }: Shape) => Math.max(2 * reach, touch, ...(name ?? []).map((line) => lineWidth(line, !step) * type)) / 2;
+
+function place(who: string[], steps: Map<string, number>, scene: Scene, shape: Shape): Box[] {
+  const { middle, ties, chart } = scene;
   const from = who.map((slug) => stepsFrom(ties, slug));
   const distance = (one: number, other: number) => (from[one].get(who[other]) ?? 2) ** 0.62;
   // Directions come from the chart, distances from the steps. Then those who belong together find each other.
@@ -108,19 +191,9 @@ function place(who: string[], steps: Map<string, number>, { middle, ties, chart,
   const lines = who.flatMap((slug, one) => who.flatMap((next, other) => (chart[slug][0] < chart[next][0] && from[one].get(next) === 1 ? [[one, other] as const] : [])));
   besideName(points, who.map((slug) => steps.get(slug) === 1), lines);
 
-  // The fewer they are, the larger everybody can be. Where a dozen stand around the middle, they are a little smaller.
-  const least = who.filter((slug) => steps.get(slug) === 1).length > 11 ? 0.9 : 1;
-  const larger = Math.min(GROWN, Math.max(least, 1.36 - 0.03 * who.length));
-  const boxes = who.map((slug): Box => {
-    const step = steps.get(slug)!;
-    const size = shape.faces[step] * (step < 2 || circle ? larger : 1);
-    const name = step < 2 || circle ? linesOf(nameOf(slug)) : undefined;
-    const type = shape.type * (step ? 1 : LARGER);
-    const width = name ? Math.max(...name.map((line) => lineWidth(line, !step))) * type : 0;
-    const ring = step === 1 && ties.get(middle)!.get(slug)!.kind === "identification";
-    const reach = (size / 2) * (step ? (ring ? RING : 1) : LIGHT);
-    return turned({ slug, step, x: 0, y: 0, size, reach, ring, name, above: false, type, half: Math.max(2 * reach, shape.touch, width) / 2, up: 0, down: 0 }, false, shape);
-  });
+  // The fewer they are, the larger everybody can be. Where many stand around the middle, they are a little smaller.
+  const larger = Math.min(GROWN, Math.max(who.filter((slug) => steps.get(slug) === 1).length > 11 ? 0.9 : 1, 1.36 - 0.03 * who.length));
+  const boxes = who.map((slug) => boxOf(slug, steps.get(slug)!, larger, scene, shape));
 
   const apart = boxes[0].reach + shape.faces[1] / 2 + 5;
   const draw = () => {
@@ -172,13 +245,16 @@ type Lines = Array<readonly [one: number, other: number]>;
 const round = (value: number) => Math.round(value * 100) / 100;
 const between = (least: number, value: number, most: number) => Math.max(least, Math.min(most, value));
 
-/** A short name stands in one line, a long one in two or three. Initials and "Sri" stay with the name they belong to. */
-function linesOf(name: string): string[] {
+const widest = (lines: string[]) => Math.max(...lines.map((line) => lineWidth(line, false)));
+
+/** A short name stands in one line, a long one in two or three. */
+const linesOf = (name: string) => waysToWrite(name).find((lines, index, { length }) => index === length - 1 || widest(lines) < [4.7, 9][index])!;
+
+/** A name in one line, in two and in three. Initials and "Sri" stay with the name they belong to. */
+function waysToWrite(name: string): string[][] {
   const words = name.match(/(?:(?:\S+\.|sri|of|and)\s+)*\S+/gi)!;
-  const widest = (lines: string[]) => Math.max(...lines.map((line) => lineWidth(line, false)));
   const inLines = (rest: string[], count: number): string[][] => (count === 1 ? [[rest.join(" ")]] : rest.slice(count - 1).flatMap((_, index) => inLines(rest.slice(index + 1), count - 1).map((lines) => [rest.slice(0, index + 1).join(" "), ...lines])));
-  const best = [1, 2, 3].slice(0, words.length).map((count) => inLines(words, count).reduce((one, other) => (widest(other) < widest(one) ? other : one)));
-  return best.find((lines, index) => widest(lines) < [4.7, 9][index]) ?? best.at(-1)!;
+  return [1, 2, 3].slice(0, words.length).map((count) => inLines(words, count).reduce((one, other) => (widest(other) < widest(one) ? other : one)));
 }
 
 /** Draws one axis out over the stage. The middle moves a little towards the side where fewer people are. */
@@ -194,6 +270,8 @@ function fit(offsets: number[], low: number[], high: number[], length: number): 
 /** Pushes faces and names apart until nothing touches, and lets every line pass beside the faces it does not belong to. */
 function makeRoom(boxes: Box[], lines: Lines, { height }: Shape) {
   const home = boxes.map(({ x, y }) => [x, y]);
+  /** How far a box can still move to one side. */
+  const room = ({ x, y, half, up, down }: Box, way: "x" | "y", side: number) => Math.max(0, way === "x" ? (side > 0 ? 100 - EDGE - half - x : x - EDGE - half) : side > 0 ? height - EDGE - down - y : y - EDGE - up);
   const rounds = 260;
   for (let turn = 0; turn < rounds; turn += 1) {
     const warmth = Math.max(0, 1 - turn / (0.7 * rounds));
@@ -220,7 +298,9 @@ function makeRoom(boxes: Box[], lines: Lines, { height }: Shape) {
         if (tightX <= 0 || tightY <= 0) continue;
         // Whoever stands in the middle stays there.
         const [mine, theirs] = index ? [0.5, 0.5] : [0, 1];
-        const axis = tightX < tightY ? "x" : "y";
+        // The shorter way, or the other one where the edge of the stage is in the way.
+        const cost = (way: "x" | "y", lack: number, side: number) => lack + 9 * Math.max(0, lack - (index ? room(one, way, -side) : 0) - room(other, way, side));
+        const axis = cost("x", tightX, Math.sign(dx) || 1) < cost("y", tightY, Math.sign(dy) || 1) ? "x" : "y";
         const by = axis === "x" ? (Math.sign(dx) || 1) * tightX : (Math.sign(dy) || 1) * tightY;
         one[axis] -= by * mine;
         other[axis] += by * theirs;
@@ -269,9 +349,10 @@ function overlap(one: Box, other: Box) {
   return [dx, dy, one.half + other.half + GAP - Math.abs(dx), (one.up + one.down + other.up + other.down) / 2 + GAP - Math.abs(dy)];
 }
 
+const touches = (one: Box, other: Box) => Math.min(...overlap(one, other).slice(2)) > GAP / 2;
+
 function isCrowded(boxes: Box[], { height }: Shape) {
-  const touches = boxes.some((one, index) => boxes.slice(index + 1).some((other) => Math.min(...overlap(one, other).slice(2)) > GAP / 2));
-  return touches || boxes.some(({ x, y, half, up, down }) => x < half || x > 100 - half || y < up || y > height - down);
+  return boxes.some((one, index) => boxes.slice(index + 1).some((other) => touches(one, other))) || boxes.some(({ x, y, half, up, down }) => x < half || x > 100 - half || y < up || y > height - down);
 }
 
 /**

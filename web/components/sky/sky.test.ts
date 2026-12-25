@@ -50,6 +50,18 @@ test("around everybody there is room for all connections with their names", () =
   }
 });
 
+test("behind the people around somebody, some of those they lead on to can be seen", () => {
+  for (const { ties, chart, nameOf } of [live, preview]) {
+    for (const shape of [COMPACT, WIDE]) {
+      for (const middle of ties.keys()) {
+        const behind = [...stepsFrom(ties, middle).values()].filter((step) => step === 2).length;
+        const seen = arrange({ middle, ties, chart, nameOf }, shape).filter(({ step }) => step === 2).length;
+        assert.ok(seen >= Math.min(3, behind), `only ${seen} of ${behind} behind ${middle}`);
+      }
+    }
+  }
+});
+
 test("a circle shows everybody who belongs to it", () => {
   const hearts = preview.circles.map((circle) => {
     const middle = heartOf(circle, preview.relations);
@@ -71,6 +83,14 @@ test("everybody has one place around the same life, whichever way somebody came"
   // From far away, too, whoever was in the middle before stays in sight.
   const far = [...stepsFrom(ties, "sri-meher-baba")].filter(([, step]) => step === 3).map(([slug]) => slug);
   for (const before of far) assert.ok(arrange({ ...preview, middle: "sri-meher-baba", before }, COMPACT).some(({ slug }) => slug === before), before);
+  // Where it is crowded, somebody may leave for them, but nobody stands anywhere else.
+  const usual = arrange({ ...preview, middle: "sri-shirdi-sai-baba" }, COMPACT);
+  for (const [before, step] of stepsFrom(ties, "sri-shirdi-sai-baba")) {
+    if (step !== 2) continue;
+    const places = arrange({ ...preview, middle: "sri-shirdi-sai-baba", before }, COMPACT);
+    assert.ok(places.some(({ slug, name }) => slug === before && !name), before);
+    for (const place of places) if (place.slug !== before) assert.ok(usual.some((other) => other.slug === place.slug && other.x === place.x && other.y === place.y), `${place.slug} moves for ${before}`);
+  }
 });
 
 test("the arrow keys reach every face", () => {
