@@ -20,8 +20,8 @@ import org.hindusaints.kiosk.image.Cover
 import kotlin.math.min
 
 /**
- * Where to find a saint, printed on the foot of the cover. The number of the vitrine ends the line of the dates,
- * and the rooms stand behind it in the cover's own colour, so faint that only the way from the tablet is seen.
+ * Where to find a saint, printed on the foot of the cover. A small caption on the line of the dates says the
+ * vitrine, and the rooms stand beside it in the cover's own colour, so faint that only the way from the tablet is seen.
  * It has no box, no colours of its own, and never touches the edge between cover and paper. Drawn from there: up is less than 0.
  */
 class Finder(private val museum: Museum, private val vitrine: Vitrine, cover: Cover) {
@@ -38,15 +38,15 @@ class Finder(private val museum: Museum, private val vitrine: Vitrine, cover: Co
     private val planLeft = Screen.WIDTH - Screen.EDGE - columns * cell
 
     private val name = Words[R.string.vitrine, vitrine.number]
-    private val nameEnd = planLeft - GAP - ARROW - 22f
-    private val type = Type.serif(SIZE).fit(name, nameEnd - (cover.datesEnd + Screen.EDGE - Cover.SIDE) - 36f, SIZE)
+    private val nameEnd = planLeft - GAP
+    private val type = Type.italic(SIZE).fit(name, nameEnd - (cover.datesEnd + Screen.EDGE - Cover.SIDE) - 36f, SIZE)
 
     /** What can be touched. */
     val left = nameEnd - type.measureText(name) - 24f
     val above = planTop - 14f
 
     /** The plan alone. */
-    val plan get() = planLeft - GAP - ARROW
+    val plan get() = planLeft - GAP
 
     private val way = PathMeasure()
     private val walked = Path()
@@ -71,8 +71,7 @@ class Finder(private val museum: Museum, private val vitrine: Vitrine, cover: Co
         if (alpha >= 1f && going.target == 0f) going.to(1f, 900f)
         val gone = going.value
         val strong = if (ground.dark) Palette.CREAM else Palette.SUN
-        canvas.drawTextRight(name, nameEnd, Cover.DATES - Cover.HIGH, type.apply { color = ground.words.withAlpha(alpha) })
-        Cover.drawArrow(canvas, planLeft - GAP, Cover.DATES - Cover.HIGH - 15f, ARROW, ground.words.withAlpha(alpha), 3.2f)
+        canvas.drawTextRight(name, nameEnd, Cover.DATES - Cover.HIGH, type.apply { color = ground.words.withAlpha(alpha * QUIET) })
         canvas.save()
         canvas.translate(planLeft, planTop)
         paint.color = ground.words.withAlpha(alpha * if (ground.dark) 0.17f else 0.11f)
@@ -100,9 +99,11 @@ class Finder(private val museum: Museum, private val vitrine: Vitrine, cover: Co
 
         /** The plan ends this far above the edge of the cover. */
         const val FOOT = 30f
-        const val SIZE = 54f
-        const val GAP = 32f
-        const val ARROW = 52f
+        const val SIZE = 34f
+
+        /** The caption stays behind the name and the dates. */
+        const val QUIET = 0.72f
+        const val GAP = 26f
         const val SEAM = 0.9f
     }
 }
