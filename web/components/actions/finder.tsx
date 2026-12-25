@@ -1,5 +1,6 @@
 "use client";
 
+import clsx from "clsx";
 import { useId, useMemo, useState, type FocusEvent, type KeyboardEvent, type ReactNode } from "react";
 import { find, prepare, type Findable } from "@/lib/library/search";
 import styles from "./finder.module.css";
@@ -11,6 +12,10 @@ type Props = {
   /** `picture` stands beside the name: a small <Medallion>. */
   items: Array<Findable & { key: string; picture?: ReactNode }>;
   onChoose: (key: string) => void;
+  /** When nothing fits. */
+  none?: string;
+  /** In a narrow bar: on a phone it is only its sign until somebody writes in it. */
+  tucked?: boolean;
 };
 
 /** How many names it offers. Whoever wants another one writes another letter. */
@@ -20,7 +25,7 @@ const MOST = 7;
  * Finds one of many by name and brings it forward: a face in the sky, a saint on the timeline, a place on the map. It is
  * also the way for everybody who cannot point at a picture. To look through everything there is <FindableWall>.
  */
-export function Finder({ label, items, onChoose }: Props) {
+export function Finder({ label, items, onChoose, none = "Nobody by that name here.", tucked }: Props) {
   const id = useId();
   const [question, setQuestion] = useState("");
   const [open, setOpen] = useState(false);
@@ -53,9 +58,10 @@ export function Finder({ label, items, onChoose }: Props) {
   // A <datalist> looks different everywhere and has no room for faces.
   /* oxlint-disable jsx-a11y/prefer-tag-over-role */
   return (
-    <search className={styles.finder} onBlur={({ relatedTarget, currentTarget }: FocusEvent) => currentTarget.contains(relatedTarget) || setOpen(false)}>
+    <search className={clsx(styles.finder, tucked && styles.tucked)} onBlur={({ relatedTarget, currentTarget }: FocusEvent) => currentTarget.contains(relatedTarget) || setOpen(false)}>
       <SearchField
         label={label}
+        tucked={tucked}
         value={question}
         role="combobox"
         aria-autocomplete="list"
@@ -76,7 +82,7 @@ export function Finder({ label, items, onChoose }: Props) {
             {picture}{title}
           </button>
         ))}
-        {!found.length && <p className={`type-small quiet ${styles.none}`}>Nobody by that name here.</p>}
+        {!found.length && <p className={`type-small quiet ${styles.none}`}>{none}</p>}
       </div>
     </search>
   );

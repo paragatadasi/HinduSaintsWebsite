@@ -43,6 +43,13 @@
   border-bottom: var(--stroke) solid var(--accent);
 }
 
+/* Two or three stay together in the middle of a phone. */
+@media (width < 720px) {
+  .parts:not(:has(> :nth-child(4))) {
+    justify-content: space-evenly;
+  }
+}
+
 @media (width >= 720px) {
   .parts {
     justify-content: center;

@@ -38,7 +38,37 @@
   cursor: pointer;
 }
 
+/* Before anything is written there is nothing to clear, and a narrow line needs all its room for the words. */
+.input:placeholder-shown::-webkit-search-cancel-button {
+  display: none;
+}
+
 .input::placeholder {
   color: var(--quiet);
   opacity: 1;
+}
+
+/*
+ * On a phone it is only its sign. As soon as somebody writes in it, it lies over the whole bar around it, which has to be
+ * `position: relative`.
+ */
+@media (width < 720px) {
+  .tucked:not(:focus-within) {
+    justify-content: center;
+    gap: 0;
+    width: var(--size-touch);
+    border-color: transparent;
+  }
+
+  .tucked:not(:focus-within) .input {
+    flex: 0 0 0%;
+  }
+
+  .tucked:focus-within {
+    position: absolute;
+    inset: var(--space-1) var(--gutter-wide);
+    z-index: var(--layer-raised);
+    width: auto;
+    background-color: var(--surface);
+  }
 }

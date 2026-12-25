@@ -3,6 +3,14 @@
   width: min(100%, 17em);
 }
 
+/* On a phone the names hang below the bar, too. */
+@media (width < 720px) {
+  .tucked {
+    position: static;
+    width: auto;
+  }
+}
+
 .names {
   position: absolute;
   inset: 100% 0 auto;
