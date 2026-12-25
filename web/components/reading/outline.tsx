@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { PageLink } from "@/components/actions/page-link";
 import type { Chapter } from "@/lib/design/anchors";
 import { Disclosure } from "./disclosure";
 import styles from "./outline.module.css";
@@ -11,7 +12,7 @@ export function Outline({ chapters, title = "On this page" }: { chapters: Chapte
   if (chapters.length < 2) return null;
   const list = (
     <ol className={`type-action ${styles.chapters}`}>
-      {chapters.map((chapter) => <li key={chapter.id}><a href={`#${chapter.id}`} aria-current={chapter.id === reading ? "location" : undefined}>{chapter.title}</a></li>)}
+      {chapters.map((chapter) => <li key={chapter.id}><PageLink href={`#${chapter.id}`} aria-current={chapter.id === reading ? "location" : undefined}>{chapter.title}</PageLink></li>)}
     </ol>
   );
   return (

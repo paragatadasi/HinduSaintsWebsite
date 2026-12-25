@@ -1,6 +1,6 @@
 ---
 status: draft
-title: "On the swing *· Pada 35*"
+title: "On the swing · *Pada 35*"
 subtitle: On a swing in Vraj, even a bangle and a garland conspire to keep Radha and Krishna together.
 form: read
 over: Sri Hit Harivansh

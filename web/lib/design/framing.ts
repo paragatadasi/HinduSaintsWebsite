@@ -25,8 +25,12 @@ export const FRAMINGS = {
   cover: { ratio: 4 / 5, reach: 3.4, eyes: 0.36, sharp: 490 },
   /** A round or square face. */
   face: { ratio: 1, reach: 2.1, eyes: 0.476, sharp: 0 },
+  /** Head and shoulders in a circle, as large as a hand and still sharp. */
+  circle: { ratio: 1, reach: 3, eyes: 0.44, sharp: 300 },
   /** The opening of a profile: the person, with room around them. */
-  opening: { ratio: 8 / 7, reach: 5, eyes: 0.4, sharp: 700 }
+  opening: { ratio: 8 / 7, reach: 5, eyes: 0.4, sharp: 700 },
+  /** Somebody to sit beside, on the water: round, and more of the person than the face. */
+  beside: { ratio: 1, reach: 3, eyes: 0.42, sharp: 260 }
 } as const satisfies Record<string, Framing>;
 
 export function framePicture({ width, height, face, focus }: Pick<Picture, "width" | "height" | "face" | "focus">, { ratio, reach, eyes, sharp }: Framing): Window {
@@ -54,6 +58,16 @@ export function liftOf(picture: Pick<Picture, "width" | "height" | "face" | "foc
   const chin = middle + 0.62 * size;
   const highest = Math.max(0, middle - 0.1 * size - 0.24);
   return round(Math.min(Math.max(Math.min(chin - 0.67, highest), 0), 0.24));
+}
+
+/**
+ * How far down its crop a face ends: 1 is the lower edge. A close portrait reaches to there, and so does one that was
+ * taken with much room above the head.
+ */
+export function endOfFace(picture: Pick<Picture, "width" | "height" | "face" | "focus">, framing: Framing) {
+  if (!picture.face) return 0;
+  const { y, h } = framePicture(picture, framing);
+  return round((picture.face[1] + picture.face[3] / 2 - y) / h);
 }
 
 /** Whether a portrait has enough pixels for a cover or an opening. One that has not is still good as a small round face. */

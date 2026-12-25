@@ -1,5 +1,7 @@
 import type { ReactNode } from "react";
 import { Lean } from "@/components/type/lean";
+import { widestWord } from "@/lib/design/titles";
+import { vars } from "@/lib/design/vars";
 import type { Ground } from "@/lib/library/schema";
 import styles from "./hero.module.css";
 
@@ -24,7 +26,7 @@ export function Hero({ title, ground, picture, over, lead, facts = [], children 
       {picture && <div className={styles.picture}>{picture}</div>}
       <div className={`page ${styles.words}`}>
         {over && <p className={`type-body ${styles.over}`}>{over}</p>}
-        <h1 className="type-display"><Lean>{title}</Lean></h1>
+        <h1 className={`type-display ${styles.title}`}><span style={vars({ "--widest": widestWord(title) })}><Lean>{title}</Lean></span></h1>
         {lead && <p className="type-body"><Lean>{lead}</Lean></p>}
         {facts.length > 0 && (
           <dl className={styles.facts}>

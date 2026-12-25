@@ -1,0 +1,39 @@
+.watch {
+  display: grid;
+  gap: var(--space-6);
+  padding-top: var(--space-7);
+}
+
+/* The whole film is always in sight, together with its name on a phone. */
+.film {
+  justify-self: center;
+  width: min(100%, 38svh);
+}
+
+.caption {
+  display: grid;
+  gap: var(--space-5);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--space-5);
+}
+
+@media (width >= 720px) {
+  .watch {
+    grid-template-columns: 1fr 1.12fr;
+    gap: var(--space-9);
+  }
+
+  .film {
+    justify-self: end;
+    width: min(100%, 46svh, 1.5 * var(--width-cover));
+  }
+
+  .caption {
+    align-self: center;
+    max-width: var(--width-lead);
+  }
+}

@@ -1,0 +1,33 @@
+.readings {
+  border-top: var(--hairline) solid var(--line);
+}
+
+.readings > details {
+  border-bottom: var(--hairline) solid var(--line);
+}
+
+.title {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  align-items: center;
+  gap: var(--space-4);
+  padding-block: var(--space-5);
+  transition: color var(--quick);
+}
+
+.title:hover {
+  color: var(--accent);
+}
+
+.title svg {
+  color: var(--accent);
+  transition: rotate var(--calm) var(--settle);
+}
+
+details[open] > .title svg {
+  rotate: 45deg;
+}
+
+.text {
+  padding-block: var(--space-2) var(--space-7);
+}

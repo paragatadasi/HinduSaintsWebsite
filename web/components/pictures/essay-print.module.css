@@ -2,6 +2,7 @@
   display: grid;
   align-content: start;
   gap: var(--space-2);
+  text-wrap: pretty;
 }
 
 .picture {
@@ -21,6 +22,7 @@
 }
 
 .essay strong {
+  text-wrap: balance;
   transition: color var(--quick);
 }
 

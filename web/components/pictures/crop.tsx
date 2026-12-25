@@ -1,6 +1,6 @@
 import clsx from "clsx";
 import Image from "next/image";
-import { FRAMINGS, framePicture } from "@/lib/design/framing";
+import { endOfFace, FRAMINGS, framePicture } from "@/lib/design/framing";
 import { vars } from "@/lib/design/vars";
 import type { Ground, Picture } from "@/lib/library/schema";
 import styles from "./crop.module.css";
@@ -29,7 +29,7 @@ export function Crop({ of: picture, framing, sizes, print, round, first, decorat
     "--print": print && `url(#${print.toned ? "tone" : "ink"}-${print.ground})`
   });
   return (
-    <span className={clsx(styles.crop, round && styles.round)} style={measures}>
+    <span className={clsx(styles.crop, round && styles.round)} style={measures} data-low={endOfFace(picture, FRAMINGS[framing]) > 0.62 || undefined}>
       <Image src={picture.src} alt={decorative ? "" : picture.alt} width={picture.width} height={picture.height} sizes={widen(sizes, 1 / w)} preload={first} className={styles.picture} />
     </span>
   );

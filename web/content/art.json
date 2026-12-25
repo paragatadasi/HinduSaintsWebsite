@@ -13,6 +13,7 @@
     "alt": "Drawing of Sarada Devi looking up, a white cloth over her dark hair, a red sun behind her.",
     "kind": "painting",
     "focus": { "x": 54, "y": 33 },
+    "face": [0.545, 0.33, 0.33, 0.32],
     "note": "Drawn for the design study. Study: posters-a.webp, row 1, column 1. A new likeness, not a photograph: somebody who knows her pictures should look at it. Only 196 × 196 px: a larger original is needed."
   },
   "/art/posters/a-song-of-rang-avadhoot.webp": {
@@ -37,6 +38,7 @@
     "alt": "Drawing of Shirdi Sai Baba looking up, in a white headcloth, a broad orange brushstroke behind him.",
     "kind": "painting",
     "focus": { "x": 55, "y": 32 },
+    "face": [0.56, 0.305, 0.4, 0.39],
     "note": "Drawn for the design study. Study: posters-a.webp, row 2, column 1. A new likeness, not a photograph: somebody who knows his pictures should look at it. Only 196 × 196 px: a larger original is needed."
   },
   "/art/posters/on-the-swing.webp": {
@@ -77,6 +79,7 @@
     "alt": "Drawing of a bearded man with long dark hair. His eyes are closed and his face is turned up into the rain.",
     "kind": "painting",
     "focus": { "x": 47, "y": 25 },
+    "face": [0.49, 0.21, 0.34, 0.34],
     "note": "Drawn for the design study. Study: posters-a.webp, row 3, column 3. The face is invented. The story is about Maheshwarnath Babaji, who did not allow his likeness to be kept: the team should decide whether this picture may stand for him. Only 196 × 196 px: a larger original is needed."
   },
   "/art/posters/fourteen-years-with-a-guru.webp": {
@@ -164,7 +167,7 @@
     "height": 672,
     "alt": "The mast Mohammed, a man with short hair and a short beard, smiles. Black and white film still.",
     "kind": "still",
-    "focus": { "x": 58, "y": 45 },
+    "focus": { "x": 58, "y": 100 },
     "note": "Study: reel17.jpg, rows 0–672 of 960. The title of the film begins below. Whole picture: meher-baba-mohammed-and-the-masts-still.webp. The caption of the post says who he is. Only 540 × 672 px: a larger original is needed."
   },
   "/art/posters/meher-baba-mohammed-and-the-masts-still.webp": {
@@ -350,7 +353,7 @@
     "height": 309,
     "alt": "A large red sun sets over a wide river. A person paddles a small boat. Print.",
     "kind": "print",
-    "focus": { "x": 62, "y": 45 },
+    "focus": { "x": 62, "y": 58 },
     "note": "Study: place-prints.png, row 3, column 4, the card in the journal. The same picture as /art/prints/nareshwar.webp. Only 309 × 309 px: a larger original is needed."
   },
   "/art/journal/when-the-disciple-is-far-away-2.webp": {

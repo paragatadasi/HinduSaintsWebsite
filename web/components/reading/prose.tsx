@@ -7,6 +7,7 @@ import { PageLink } from "@/components/actions/page-link";
 import { Medallion } from "@/components/pictures/medallion";
 import { Picture } from "@/components/pictures/picture";
 import { anchorOf } from "@/lib/design/anchors";
+import { vars } from "@/lib/design/vars";
 import type { Text } from "@/lib/library/records";
 import styles from "./prose.module.css";
 
@@ -59,7 +60,7 @@ function elementsFor({ saints, pictures, level }: Pick<Text, "saints" | "picture
       }
       const picture = pictures[src];
       return picture ? (
-        <figure className={styles.figure}>
+        <figure className={styles.figure} style={vars({ "--own": `${picture.width}px` })}>
           <Picture of={picture} sizes="(width < 720px) 90vw, 41rem" />
           {picture.credit && <figcaption className="type-small quiet">{picture.credit}</figcaption>}
         </figure>

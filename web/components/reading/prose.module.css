@@ -24,8 +24,8 @@
   margin-top: 0;
 }
 
-/* The first letter of a life. */
-.initial > p:first-child::first-letter {
+/* The first letter of a life, also when a heading or a quotation stands before it. */
+.initial > :is(p:first-child, :is(h2, h3, blockquote):first-child + p)::first-letter {
   float: left;
   margin: 0.045em 0.09em 0 -0.04em;
   color: var(--accent);
@@ -62,10 +62,12 @@
   font-style: italic;
 }
 
+/* As wide as the text, but never much wider than the picture itself (--own): a small one would only show its dots. */
 .figure {
   display: grid;
   gap: var(--space-2);
-  margin-block: 2em;
+  width: min(100%, 1.25 * var(--own));
+  margin: 2em auto;
 }
 
 .person {

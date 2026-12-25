@@ -7,11 +7,16 @@ import { lineWidth } from "./names";
 export type Part = { text: string; leans: boolean };
 
 export function partsOf(title: string): Part[] {
-  return title.split(/(\*[^*]+\*)/).filter(Boolean).map((text) => (text.startsWith("*") ? { text: text.slice(1, -1), leans: true } : { text, leans: false }));
+  // A dot between two phrases stays with the first one: no line begins with it.
+  return title.replaceAll(" ·", "\u00a0·").split(/(\*[^*]+\*)/).filter(Boolean).map((text) => (text.startsWith("*") ? { text: text.slice(1, -1), leans: true } : { text, leans: false }));
 }
 
 /** For metadata, alternative texts and search: "Keep Shama with you". */
 export const plain = (title: string) => title.replaceAll("*", "");
+
+/** How wide the widest word of a page's title is, as a part of its type size. An opening needs that much room (<Hero>). */
+export const widestWord = (title: string) =>
+  Math.max(...partsOf(title).flatMap(({ text, leans }) => text.split(/\s+/).map((word) => lineWidth(word, leans) - 0.05 * word.length)));
 
 /** Fractions of the poster's width. */
 const ROOM = 0.81;

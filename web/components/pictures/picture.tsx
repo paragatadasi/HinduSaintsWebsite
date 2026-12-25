@@ -26,6 +26,7 @@ export function Picture({ of: { src, width, height, alt, focus }, sizes, fill, f
       {...(fill ? { fill } : { width, height })}
       className={fill ? styles.fill : styles.whole}
       style={fill && focus ? vars({ "--x": `${focus.x}%`, "--y": `${focus.y}%` }) : undefined}
+      data-low={(fill && focus && focus.y > 55) || undefined}
     />
   );
 }

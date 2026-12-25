@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { existsSync, readFileSync } from "node:fs";
 import { test } from "node:test";
-import { FRAMINGS, framePicture, liftOf } from "./framing";
+import { endOfFace, FRAMINGS, framePicture, liftOf } from "./framing";
 import { GROUND_COLOURS, GROUNDS, inkMatrix, PAPER, toneMatrix } from "./grounds";
 import { arrangeName, leaningName } from "./names";
 import { arrangeTitle, plain } from "./titles";
@@ -70,6 +70,12 @@ test("a window never leaves the picture and keeps its proportions", () => {
 test("only a very close portrait moves up", () => {
   assert.equal(liftOf({ width: 1080, height: 1350, face: [0.5, 0.36, 0.29, 0.23] }), 0);
   assert.ok(liftOf({ width: 1080, height: 1350, face: [0.5, 0.5, 0.75, 0.6] }) > 0.1);
+});
+
+test("words begin below a face that reaches far down", () => {
+  assert.ok(endOfFace({ width: 330, height: 474, face: [0.5, 0.38, 0.16, 0.11] }, FRAMINGS.opening) < 0.62);
+  assert.ok(endOfFace({ width: 1440, height: 871, face: [0.51, 0.72, 0.16, 0.26] }, FRAMINGS.opening) > 0.8);
+  assert.equal(endOfFace({ width: 330, height: 474 }, FRAMINGS.opening), 0);
 });
 
 test("the inks print on the colours of the tokens", () => {

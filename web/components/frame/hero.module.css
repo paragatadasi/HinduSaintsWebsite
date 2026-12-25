@@ -1,9 +1,17 @@
 /* On a phone the picture lies above, and the words begin on its lower part, where it has almost gone. */
 .hero {
+  --words: 62vw;
+  --fade: 36%, transparent 78%;
   position: relative;
   display: grid;
   align-items: end;
   overflow: clip;
+}
+
+/* A face that reaches far down, or a scene that happens low in its picture, is not covered: the words begin below it. */
+.hero:has([data-low]) {
+  --words: 90vw;
+  --fade: 84%, transparent;
 }
 
 .picture {
@@ -12,7 +20,7 @@
   align-self: start;
   width: 100%;
   aspect-ratio: 8 / 7;
-  mask-image: linear-gradient(to bottom, black 36%, transparent 78%);
+  mask-image: linear-gradient(to bottom, black var(--fade));
 }
 
 .words {
@@ -25,12 +33,23 @@
 
 /* Low enough that even on a white beard there is more ground than picture behind the first line. */
 .picture + .words {
-  padding-top: 62vw;
+  padding-top: var(--words);
 }
 
 .over {
   margin-bottom: calc(-0.5 * var(--space-4));
   font-style: italic;
+}
+
+/* A long word makes the whole title smaller. No name breaks in its middle. */
+.title {
+  container-type: inline-size;
+}
+
+.title > span {
+  display: block;
+  font-size: min(1em, 100cqw / var(--widest));
+  letter-spacing: -0.053em;
 }
 
 .facts {

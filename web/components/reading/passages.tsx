@@ -76,7 +76,10 @@ export function Passages({ page, children }: { page: Omit<Kept, "words">; childr
   useEffect(() => {
     const item = journey.kept.find(({ href, words }) => words && href === `${page.href}${location.hash}`);
     const range = item && rangeOf(text.current, item.words!);
-    if (range) scrollTo({ top: range.getBoundingClientRect().top + scrollY - innerHeight / 3 });
+    if (!range) return;
+    // They may lie in a part that is folded.
+    range.startContainer.parentElement?.closest("details")?.setAttribute("open", "");
+    scrollTo({ top: range.getBoundingClientRect().top + scrollY - innerHeight / 3 });
     // Only on arrival. Saving something else must not move the page.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [page.href]);
