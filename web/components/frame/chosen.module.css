@@ -1,0 +1,68 @@
+.chosen,
+.what,
+.words,
+.more {
+  display: grid;
+  align-content: start;
+}
+
+.chosen {
+  gap: var(--space-5);
+}
+
+.steps {
+  padding-bottom: var(--space-2);
+  border-bottom: var(--hairline) solid var(--line);
+}
+
+.steps > div {
+  justify-content: space-between;
+}
+
+.what {
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-4) var(--space-5);
+  animation: arrive var(--calm) var(--settle);
+}
+
+.what:has(> .picture) {
+  grid-template-columns: 26% minmax(0, 1fr);
+}
+
+/* Everything but the name goes below, over the whole width. */
+.more,
+.actions {
+  grid-column: 1 / -1;
+}
+
+.words {
+  align-content: center;
+  gap: var(--space-1);
+}
+
+.more {
+  gap: var(--space-4);
+  max-width: var(--width-lead);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--space-6);
+}
+
+@media (width >= 1080px) {
+  .what:has(> .picture) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .picture {
+    width: 46%;
+  }
+}
+
+@keyframes arrive {
+  from {
+    opacity: 0.2;
+  }
+}

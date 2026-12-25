@@ -2,7 +2,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: var(--space-5);
+  gap: min(var(--space-5), 2.6vw);
 }
 
 .counter {

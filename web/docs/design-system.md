@@ -73,15 +73,19 @@ With reduced motion nothing travels, and everything still works.
 | one story, film, essay or collection | `Poster`, an essay with its first lines: `EssayPrint` |
 | one place or tradition, as a link or as a choice | `Print` |
 | the door to an experience | `Arch`, only on Experiences |
-| cards of which one lies in front | `Deck` with `useDeck` and `DeckControls`. `fan` for faces, `turning` for collections, `row` for stories |
+| a few saints and the sun, as on Home and Saints | `Encounter` |
+| cards of which one lies in front | `Deck` with `useDeck` and `DeckControls`. `useNamedDeck` where what was chosen should stand in the address (`/map#puri`). `fan` for faces, `turning` for collections, `row` for stories |
 | a shelf that runs on beyond the edge | `Rail` |
+| a way with its stops | `Way`, `named` when there are only a few |
+| to choose on a map, a timeline or in the sky | the class `beside`: the picture first, then `Chosen` with the one that was chosen |
 | all pictures of somebody | `Gallery` |
 | a film | `Film` |
 | words that do something | `Action`. With an arrow when it leads on, in the accent colour when it is the one thing to do |
 | a drawing that does something | `IconButton` |
-| the one surprise on a page | `SunButton` |
 | one of a few: All, Read, Watch | `Choices` |
-| to find by name | `SearchField` |
+| everything of one kind, to look through | `FindableWall` |
+| to bring one of many forward by name | `Finder`: a face in the sky, a place on the map |
+| any other field to search with | `SearchField` |
 | to keep something for later | `Save`, and `Passages` around a text for single sentences |
 | a long text | `Prose` in `Passages`, with `Outline` beside it when it has chapters |
 | words a saint really said | `PullQuote` |

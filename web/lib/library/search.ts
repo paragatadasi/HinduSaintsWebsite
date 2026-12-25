@@ -2,11 +2,7 @@
  * Finds people, places and texts by the words somebody remembers. Names of saints are written in many ways, so
  * "Anandamai", "Rāmakṛṣṇa" and "ramkrishna" have to lead to the same people as the spelling of the archive.
  */
-import type { Route } from "next";
-
 export type Findable = {
-  href: Route;
-  kind: string;
   title: string;
   /** Other names, spellings and titles. They count almost as much as the name. */
   names?: string[];

@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
 /** Which card of a deck is in front, and how to turn to another one. Share it between <Deck>, its controls and a list of names. */
 export type DeckState = {
@@ -18,6 +18,41 @@ export function useDeck(count: number, start = 0): DeckState {
   const turn = useCallback((by: number) => setAt((now) => now + by), []);
   const turnTo = useCallback((index: number) => setAt((now) => now + offsetOf(index, now, count)), [count]);
   return useMemo(() => ({ count, at, index: around(at, count), turn, turnTo }), [count, at, turn, turnTo]);
+}
+
+/**
+ * The same for things that have a page or a place of their own: whichever was chosen stands in the address (/map#puri).
+ * It can be linked to, and is still chosen when somebody comes back. It never adds a step to the way back.
+ */
+export function useNamedDeck(slugs: readonly string[], start = 0): DeckState {
+  const deck = useDeck(slugs.length, start);
+  const { index, turnTo } = deck;
+  const named = slugs.join(" ");
+  const written = useRef(index);
+
+  useEffect(() => {
+    const look = () => {
+      const asked = named.split(" ").indexOf(location.hash.slice(1));
+      if (asked < 0) return;
+      written.current = asked;
+      turnTo(asked);
+    };
+    look();
+    addEventListener("hashchange", look);
+    return () => removeEventListener("hashchange", look);
+  }, [named, turnTo]);
+
+  useEffect(() => {
+    if (index === written.current) return;
+    // Only once somebody has settled: Safari refuses the hundredth change within half a minute.
+    const settled = setTimeout(() => {
+      written.current = index;
+      history.replaceState(null, "", `#${named.split(" ")[index]}`);
+    }, 400);
+    return () => clearTimeout(settled);
+  }, [index, named]);
+
+  return deck;
 }
 
 /** The shortest way from the card in front to another one: −2 is two to the left. */

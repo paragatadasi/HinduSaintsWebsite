@@ -43,8 +43,10 @@ export function buildLibrary(drafts = isPreview) {
   const everybody = [...new Set([...records.keys(), ...notes.keys()])].map((slug): Saint => {
     const [record, note] = [records.get(slug), notes.get(slug)];
     const name = record?.name ?? note!.name!;
-    const drawn = note?.portrait ? { ...art(note.portrait), ground: note.ground ?? described[note.portrait]?.ground ?? lot(slug), toned: described[note.portrait]?.toned ?? false } : undefined;
-    const portrait = drawn ?? record?.portrait;
+    const drawn = note?.portrait ? { ...art(note.portrait), ground: described[note.portrait]?.ground ?? lot(slug), toned: described[note.portrait]?.toned ?? false } : undefined;
+    const seen = drawn ?? record?.portrait;
+    // An editor may choose another ground than the portrait suggests. It is then printed in that ink everywhere.
+    const portrait = seen && { ...seen, ground: note?.ground ?? seen.ground };
     const places = refs("places", [...(record?.places ?? []).map((place) => place.slug), ...(note?.places ?? []), ...namedBy("places", slug)]);
     const traditions = refs("traditions", [...(record?.traditions ?? []), ...(note?.traditions ?? []), ...namedBy("traditions", slug)]);
     const [born, samadhi] = [record?.born ?? note?.born, record?.samadhi ?? note?.samadhi];
@@ -55,7 +57,7 @@ export function buildLibrary(drafts = isPreview) {
       sortName: record?.sortName ?? name.replace(/^(?:Sri|Swami|Sant)\s+/i, ""),
       alsoKnownAs: [...new Set([...(record?.alsoKnownAs ?? []), ...(note?.alsoKnownAs ?? [])])],
       href: note?.page === false ? undefined : (`/saints/${slug}` as Route),
-      ground: note?.ground ?? portrait?.ground ?? lot(slug),
+      ground: portrait?.ground ?? note?.ground ?? lot(slug),
       portrait,
       over: places[0]?.name.split(",")[0] ?? traditions[0]?.name,
       dates: born && samadhi ? lifespan(born, samadhi) : (record?.dates ?? (samadhi ? `Samadhi ${samadhi.year ?? samadhi.text}` : born && `Born ${born.year ?? born.text}`)),

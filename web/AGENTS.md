@@ -22,7 +22,7 @@ Pictures of the archive come from the live website. Before you open pages again 
 | Folder | What is in it |
 | --- | --- |
 | `app/` | One folder for each address. A page asks the library for a record and arranges components |
-| `components/` | `actions` to touch · `pictures` to see · `movement` decks and rails · `reading` texts · `shelves` sections of records · `frame` what a page is made of · `type` titles · `states` empty and draft |
+| `components/` | `actions` to touch · `pictures` to see · `movement` decks, rails, ways · `reading` texts · `shelves` sections of records · `frame` what a page is made of · `type` titles · `states` empty and draft |
 | `styles/` | `tokens.css` every raw value · `type.css` twelve voices · `layout.css` widths and walls · `motion.css` from page to page |
 | `lib/library/` | Content, ready to show. `index.ts` lists every question a page may ask, `records.ts` what it gets back |
 | `lib/design/` | Rules that need arithmetic: where a name breaks, how a portrait is cropped, which ink it is printed in |

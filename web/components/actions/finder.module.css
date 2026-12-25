@@ -1,0 +1,36 @@
+.finder {
+  position: relative;
+  width: min(100%, 17em);
+}
+
+.names {
+  position: absolute;
+  inset: 100% 0 auto;
+  z-index: var(--layer-notice);
+  max-height: 60svh;
+  margin-top: var(--space-1);
+  padding-block: var(--space-2);
+  overflow-y: auto;
+  color: var(--text);
+  background-color: var(--raised);
+  box-shadow: var(--shadow-float);
+}
+
+.name {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  width: 100%;
+  min-height: var(--size-touch);
+  padding: var(--space-1) var(--space-4);
+  text-align: start;
+}
+
+.name:is(:hover, [aria-selected="true"]) {
+  color: var(--accent);
+  background-color: var(--surface);
+}
+
+.none {
+  padding: var(--space-2) var(--space-4);
+}

@@ -1,0 +1,98 @@
+/* A long way scrolls inside the room it is given, and never makes that room wider. */
+.room {
+  min-width: 0;
+}
+
+.way {
+  position: relative;
+  display: flex;
+  overflow-x: auto;
+  /* Room for the ring around the chosen one. */
+  padding: var(--space-2);
+  scrollbar-width: none;
+}
+
+.way > li {
+  flex: 1;
+  display: flex;
+}
+
+/* The way itself, from one picture to the next. */
+.way > li::after {
+  content: "";
+  flex: 1;
+  min-width: var(--space-4);
+  height: 0;
+  margin: calc(var(--size-medallion) / 2) var(--space-2) 0;
+  border-top: var(--hairline) solid var(--line);
+}
+
+.way > li:last-child {
+  flex: none;
+}
+
+.way > li:last-child::after {
+  content: none;
+}
+
+.stop {
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  gap: var(--space-2);
+  min-width: var(--size-medallion);
+  white-space: nowrap;
+  transition: color var(--quick);
+}
+
+.stop:is(:hover, [aria-current]) {
+  color: var(--accent);
+}
+
+.picture {
+  position: relative;
+  width: var(--size-medallion);
+  aspect-ratio: 1;
+  border-radius: var(--round);
+  overflow: clip;
+  outline: var(--stroke) solid transparent;
+  outline-offset: var(--space-1);
+  transition: outline-color var(--calm);
+}
+
+.stop[aria-current] .picture {
+  outline-color: var(--accent);
+}
+
+/* A few names fit below their pictures on a phone, and beside them on a laptop. */
+.named {
+  font-size: min(1em, 3.3vw);
+}
+
+.named em {
+  display: none;
+}
+
+@media (width >= 720px) {
+  .named {
+    font-size: inherit;
+  }
+
+  .named .stop {
+    grid-auto-flow: column;
+    align-items: center;
+    gap: var(--space-4);
+    text-align: start;
+  }
+
+  .named em {
+    display: block;
+    color: var(--accent);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .way {
+    scroll-behavior: smooth;
+  }
+}

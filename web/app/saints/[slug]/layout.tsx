@@ -62,12 +62,12 @@ export default async function SaintLayout({ params, children }: LayoutProps<"/sa
 }
 
 /** Only what has something in it. */
-function partsOf({ connections, places, stories, posts, pilgrimages, invitation }: Profile): RibbonPart[] {
+function partsOf({ connections, places, stories, posts, pilgrimages, invitation, words }: Profile): RibbonPart[] {
   return [
     { segment: null, label: "Life", icon: "life" },
     ...(connections.length ? [{ segment: "connections", label: "Connections", icon: "connections" } as const] : []),
     ...(places.length ? [{ segment: "places", label: "Places", icon: "places" } as const] : []),
     ...(stories.length || posts.length ? [{ segment: "stories", label: "Stories", icon: "stories" } as const] : []),
-    ...(pilgrimages.length || invitation ? [{ segment: "experiences", label: "Experiences", icon: "experiences" } as const] : [])
+    ...(pilgrimages.length || invitation || words.length ? [{ segment: "experiences", label: "Experiences", icon: "experiences" } as const] : [])
   ];
 }

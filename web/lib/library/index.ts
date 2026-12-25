@@ -22,6 +22,10 @@ export const getSaint = async (slug: string) => profileOf(library(), slug);
 /** Some saints in the order asked for. Whoever cannot be shown is left out. */
 export const pickSaints = async (slugs: readonly string[]) => slugs.flatMap((slug) => library().saints.get(slug) ?? []);
 
+/** The six in the fan on Home and Saints. The last names step in while others are still drafts. */
+export const getGreeting = async () => (await pickSaints(GREETING)).slice(0, 6);
+const GREETING = ["sri-shirdi-sai-baba", "sri-sarada-devi", "sri-swami-vivekananda", "sri-gondavalekar-maharaj", "sri-paramahansa-ramakrishna-2", "sri-anandamoyi-ma", "sri-ramana-maharishi", "sri-neem-karoli-baba"];
+
 export const getStories = async () => [...library().stories.values()];
 export const getStory = async (slug: string) => library().stories.get(slug);
 export const getEssays = async () => [...library().essays.values()];
@@ -83,7 +87,7 @@ function indexOf({ lines, saints, records, notes, stories, essays, collections, 
   const names = (named: Array<{ name: string }>) => named.map(({ name }) => name);
   const add = (href: string | undefined, more: Pick<Findable, "names" | "about" | "text">): Entry[] => {
     const line = href && lines.get(href);
-    return line ? [{ href: line.href, kind: line.over, title: plain(line.title), line, ...more }] : [];
+    return line ? [{ title: plain(line.title), line, ...more }] : [];
   };
   return prepare([
     ...[...saints.values()].flatMap((saint) => add(saint.href, {

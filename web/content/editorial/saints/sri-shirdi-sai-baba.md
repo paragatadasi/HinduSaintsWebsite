@@ -1,6 +1,7 @@
 ---
 status: draft
 shortName: Shirdi Sai Baba
+ground: night
 born:
   text: c. 1838
   year: 1838

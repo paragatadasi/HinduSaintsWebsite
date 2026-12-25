@@ -1,25 +1,47 @@
 "use client";
 
-import { SunButton } from "@/components/actions/sun-button";
+import { Action } from "@/components/actions/action";
+import { Finder } from "@/components/actions/finder";
+import { Chosen } from "@/components/frame/chosen";
 import { Deck } from "@/components/movement/deck";
 import { DeckControls } from "@/components/movement/deck-controls";
-import { useDeck } from "@/components/movement/use-deck";
+import { Encounter } from "@/components/movement/encounter";
+import { useDeck, useNamedDeck } from "@/components/movement/use-deck";
+import { Way } from "@/components/movement/way";
 import { Cover, type CoverSaint } from "@/components/pictures/cover";
-import { Morph } from "@/components/pictures/morph";
+import { Medallion } from "@/components/pictures/medallion";
+import { Picture } from "@/components/pictures/picture";
+import type { Place } from "@/lib/library/records";
 import styles from "./design.module.css";
 
-export function Decks({ saints }: { saints: Array<CoverSaint & { slug: string }> }) {
-  const fan = useDeck(saints.length);
+export function Decks({ greeting, saints }: Record<"greeting" | "saints", Array<CoverSaint & { slug: string }>>) {
   const turning = useDeck(7);
   const row = useDeck(saints.length);
   const cards = saints.map((saint) => ({ key: saint.slug, name: saint.name, card: <Cover saint={saint} sizes="20rem" /> }));
-  // A name can be on a page once, so only the first deck has covers that grow into the profile they open.
-  const growing = saints.map((saint, index) => ({ ...cards[index], card: <Morph name={`saint-${saint.slug}`}>{cards[index].card}</Morph> }));
   return (
     <div className={styles.decks}>
-      <div><Deck shape="fan" label="Saints" deck={fan} cards={growing} /><DeckControls deck={fan} one="saint"><SunButton onClick={() => fan.turn(4)}><span>Encounter <em>a saint</em></span></SunButton></DeckControls></div>
+      <Encounter saints={greeting}><Action href="/saints" arrow="right">All saints</Action></Encounter>
       <div><Deck shape="turning" label="Collections" deck={turning} cards={cards.slice(0, 7)} /><DeckControls deck={turning} one="collection" /></div>
       <div><Deck shape="row" label="Stories" deck={row} cards={cards} /><DeckControls deck={row} one="story" /></div>
+    </div>
+  );
+}
+
+/** A way, and beside it what was chosen on it. A name leads there as well. */
+export function Choosing({ places }: { places: Array<Pick<Place, "slug" | "name" | "href" | "region" | "summary"> & { picture: NonNullable<Place["picture"]> }> }) {
+  const deck = useNamedDeck(places.map(({ slug }) => slug));
+  const { name, href, region, summary, picture } = places[deck.index];
+  const stops = places.map((place, index) => ({ key: place.slug, name: place.name, sign: String(index + 1), picture: place.picture }));
+  return (
+    <div className="beside">
+      <div className={styles.decks}>
+        <Finder label="Find a place" items={places.map((place) => ({ key: place.slug, title: place.name, about: [place.region ?? ""], picture: <Medallion name={place.name} size="2.2em" /> }))} onChoose={(key) => deck.turnTo(places.findIndex(({ slug }) => slug === key))} />
+        <Way deck={deck} label="Some places" stops={stops} />
+        <Way deck={{ ...deck, index: deck.index % 4 }} label="The first four" stops={stops.slice(0, 4).map((stop, index) => ({ ...stop, sign: ["Dawn", "Dusk", "Night", "Moonrise"][index] }))} named />
+      </div>
+      <Chosen deck={deck} one="place" title={name} over={region} picture={<Picture of={picture} sizes="20rem" />} actions={<><Action href={href} arrow="right" tone="accent">Visit {name}</Action><Action href="/map">On the map</Action></>}>
+        {summary && <p className="type-body">{summary}</p>}
+      </Chosen>
     </div>
   );
 }

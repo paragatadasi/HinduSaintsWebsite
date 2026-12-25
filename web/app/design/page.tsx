@@ -25,6 +25,7 @@ import { Passages } from "@/components/reading/passages";
 import { Prose } from "@/components/reading/prose";
 import { PullQuote } from "@/components/reading/pull-quote";
 import { Sources } from "@/components/reading/sources";
+import { FindableWall } from "@/components/shelves/findable-wall";
 import { LineShelf, PrintShelf, ReadingShelf, SaintShelf } from "@/components/shelves/shelf";
 import { Empty } from "@/components/states/empty";
 import { Lean } from "@/components/type/lean";
@@ -33,9 +34,9 @@ import { PageOpening } from "@/components/type/page-opening";
 import { SectionHead } from "@/components/type/section-head";
 import { leaningName } from "@/lib/design/names";
 import { firstWords } from "@/lib/library/text";
-import { getArt, getCollections, getEssays, getLines, getPlaces, getSaint, getSaints, getStories, getTraditions, pickSaints, type Saint } from "@/lib/library";
+import { getArt, getCollections, getEssays, getGreeting, getLines, getPlaces, getSaint, getSaints, getStories, getTraditions, pickSaints, type Saint } from "@/lib/library";
 import { isPreview } from "@/lib/stage";
-import { Decks } from "./decks";
+import { Choosing, Decks } from "./decks";
 import styles from "./design.module.css";
 
 export const metadata: Metadata = { title: "Design system", robots: { index: false } };
@@ -49,7 +50,7 @@ const GROUNDS = ["paper", "parchment", "sand", "oxblood", "ochre", "teal", "fore
 const ICONS: IconName[] = ["arrow-left", "arrow-right", "arrow-down", "arrow-out", "search", "bookmark", "bookmark-filled", "play", "close", "again", "plus", "life", "connections", "places", "stories", "experiences", "lotus"];
 
 /** Covers that are hard to set: the longest name, the shortest, no face found, no portrait at all. */
-const HARD = ["sri-shirdi-sai-baba", "sri-yogiji-maharajbaps-4th-guru-after-swaminarayn", "sri-sri-108-parampujya-mahant-sri-lakshman-dasji-maharaj", "sri-bhakta-ramadasu", "sri-anandamayi-ma", "sri-ramana-maharishi"];
+const HARD = ["sri-shirdi-sai-baba", "sri-yogiji-maharajbaps-4th-guru-after-swaminarayn", "sri-sri-108-parampujya-mahant-sri-lakshman-dasji-maharaj", "sri-bhakta-ramadasu", "sri-anandamoyi-ma", "sri-ramana-maharishi"];
 
 /** Every component in its states, with real records. Only on the preview stage. */
 export default async function DesignPage() {
@@ -102,17 +103,26 @@ export default async function DesignPage() {
         <Row>{ICONS.map((name) => <span key={name} className={styles.icon} title={name}><Icon name={name} /></span>)}</Row>
       </Band>
 
-      <Band width="wide" id="covers">
-        <SectionHead title="A wall of *covers*" />
-        <div className="wall">{[...wall.slice(0, 6), blank, ...wall.slice(6)].map((saint) => <Cover key={saint.slug} saint={saint} />)}</div>
-      </Band>
+      <FindableWall
+        id="covers"
+        title="A wall to *search*"
+        label="Search saints"
+        none="No saint by that name on this wall."
+        wall="wall"
+        items={[...wall.slice(0, 6), blank, ...wall.slice(6)].map((saint) => ({ key: saint.slug, title: saint.name, names: saint.alsoKnownAs, card: <Cover saint={saint} /> }))}
+      />
 
       <Band width="wide">
         <SectionHead title="Every *poster*" />
         <ul className="wall-posters">{[...stories, ...collections].map((reading) => <li key={reading.href}><Poster reading={reading} /></li>)}</ul>
       </Band>
 
-      <Band width="full" label="Decks"><Decks saints={wall} /></Band>
+      <Band width="full" label="Decks"><Decks greeting={await getGreeting()} saints={wall} /></Band>
+
+      <Band>
+        <SectionHead title="Something to *choose*" />
+        <Choosing places={places.slice(0, 8).flatMap(({ slug, name, href, region, summary, picture }) => (picture ? [{ slug, name, href, region, summary, picture }] : []))} />
+      </Band>
 
       <Band>
         <SectionHead title="Faces and *lines*" />
