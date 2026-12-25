@@ -14,7 +14,7 @@ are for the team alone until somebody approves them.
 
 1. **Exact colours and sizes.** `web/styles/tokens.css` is the only file with raw values. The type is in
    `web/styles/type.css`, the reasons are in `web/docs/design-system.md`, and `/design` shows every part alive.
-2. **Cover art as files.** `web/public/art/`, 183 pictures without words. `web/content/art.json` has the size of each,
+2. **Cover art as files.** `web/public/art/`, 182 pictures without words. `web/content/art.json` has the size of each,
    what is on it, and where the face is. The ground colour stands in the text it belongs to (`ground:` in
    `web/content/editorial/`). None is ready for your screen. The story posters are 196 px wide, the largest paintings
    1440 × 1800. Larger originals are on the list for the designer, and both of us need them.
