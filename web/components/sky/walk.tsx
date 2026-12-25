@@ -11,6 +11,8 @@ import { Medallion } from "@/components/pictures/medallion";
 import { Picture } from "@/components/pictures/picture";
 import { Lean } from "@/components/type/lean";
 import { SectionHead } from "@/components/type/section-head";
+import { plain } from "@/lib/design/titles";
+import { vars } from "@/lib/design/vars";
 import type { Circle, Picture as PictureRecord, Relation } from "@/lib/library/records";
 import type { PageGround } from "@/lib/library/schema";
 import { COMPACT, WIDE, type Chart, type Place, type Scene } from "./arrange";
@@ -129,7 +131,7 @@ export function Walk({ title, world, people, relations, circles, chart, start, p
         <div className={styles.bar}>
           <div>
             {profile && <p className="type-small accent"><em>{known.get(start)!.label}</em></p>}
-            <Title className="type-heading"><Lean>{title}</Lean></Title>
+            <Title className="type-heading"><span className={styles.title} style={vars({ "--letters": plain(title).length })}><Lean>{title}</Lean></span></Title>
           </div>
           <p id={hint} className={`type-small quiet ${styles.hint}`}>The arrow keys lead from face to face.</p>
           <div className={styles.tools}>

@@ -19,7 +19,11 @@
   padding-inline: var(--gutter-wide);
 }
 
-.bar > :first-child {
+/* In one line, however narrow the phone is: what the edges and two tools leave, divided by the letters. */
+.title {
+  --free: calc(100vw - 2 * var(--gutter-wide) - 2 * var(--size-touch) - 2 * var(--space-4));
+
+  font-size: min(1em, var(--free) / (0.42 * var(--letters)));
   white-space: nowrap;
 }
 
