@@ -1,3 +1,4 @@
+import { TextLink } from "@/components/actions/text-link";
 import type { Source } from "@/lib/library/schema";
 import { Disclosure } from "./disclosure";
 import styles from "./sources.module.css";
@@ -10,7 +11,7 @@ export function Sources({ sources }: { sources: Source[] }) {
       <ul className={`type-body ${styles.sources}`}>
         {sources.map(({ title, href, note }) => (
           <li key={title + href}>
-            {href ? <a href={href} target="_blank" rel="noreferrer" className={styles.link}>{title}</a> : title}
+            {href ? <TextLink href={href}>{title}</TextLink> : title}
             {note && <p className="type-small quiet">{note}</p>}
           </li>
         ))}

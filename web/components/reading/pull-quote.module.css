@@ -27,9 +27,3 @@
   color: var(--accent);
   font-size: 1.75em;
 }
-
-.source {
-  text-decoration: underline;
-  text-decoration-thickness: var(--hairline);
-  text-underline-offset: 0.2em;
-}

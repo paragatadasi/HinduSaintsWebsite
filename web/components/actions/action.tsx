@@ -2,6 +2,7 @@ import clsx from "clsx";
 import type { ComponentProps, ReactNode } from "react";
 import { Icon } from "@/components/icon";
 import styles from "./action.module.css";
+import { isElsewhere, OutLink } from "./out-link";
 import { PageLink } from "./page-link";
 
 type Look = {
@@ -30,7 +31,6 @@ export function Action({ children, arrow, tone = "plain", line, ...props }: Link
   );
   if (props.href === undefined) return <button type="button" {...props} className={className}>{content}</button>;
   const { href, ...rest } = props;
-  // Other websites open beside this one, so nobody loses their place, and the drawing says so beforehand.
-  if (/^https?:/.test(href)) return <a href={href} target="_blank" rel="noreferrer" className={className}>{content}<Icon name="arrow-out" /><span className="unseen"> (opens in a new tab)</span></a>;
+  if (isElsewhere(href)) return <OutLink href={href} className={className}>{content}</OutLink>;
   return <PageLink href={href} {...rest} className={className}>{content}</PageLink>;
 }

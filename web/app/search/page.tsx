@@ -4,6 +4,7 @@ import { Action } from "@/components/actions/action";
 import { Band } from "@/components/frame/band";
 import { Cover } from "@/components/pictures/cover";
 import { Entry } from "@/components/pictures/entry";
+import { Morph } from "@/components/pictures/morph";
 import { Empty } from "@/components/states/empty";
 import { PageOpening } from "@/components/type/page-opening";
 import { SectionHead } from "@/components/type/section-head";
@@ -74,7 +75,7 @@ async function Beginning() {
   const [saints, suggestions] = await Promise.all([getGreeting(), getLines(SUGGESTIONS.map((href) => ({ href })))]);
   return (
     <div className={styles.answer}>
-      <ul className="wall">{saints.map((saint) => <li key={saint.slug}><Cover saint={saint} first /></li>)}</ul>
+      <ul className="wall">{saints.map((saint) => <li key={saint.slug}><Morph of="saint" slug={saint.slug}><Cover saint={saint} first /></Morph></li>)}</ul>
       <Ways />
       <SectionHead title="Suggestions" />
       <ul className="row">{suggestions.map((line) => <li key={line.href}><Entry {...line} /></li>)}</ul>

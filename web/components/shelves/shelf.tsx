@@ -32,7 +32,7 @@ export const SaintShelf = ({ saints, ...shelf }: Props & { saints: Saint[] }) =>
 
 /** Stories, films, essays and collections, as posters. */
 export const ReadingShelf = ({ readings, ...shelf }: Props & { readings: Reading[] }) =>
-  <Shelf {...shelf} layout="wall-posters">{readings.map((reading) => <Poster key={reading.href} reading={reading} />)}</Shelf>;
+  <Shelf {...shelf} layout="wall-posters">{readings.map((reading) => <Morph key={reading.href} of="reading" slug={reading.slug}><Poster reading={reading} /></Morph>)}</Shelf>;
 
 /** Places and traditions, as prints. */
 export const PrintShelf = ({ places = [], traditions = [], ...shelf }: Props & { places?: Place[]; traditions?: Tradition[] }) => (

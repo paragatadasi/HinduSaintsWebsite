@@ -4,6 +4,7 @@ import Markdown, { defaultUrlTransform, type Components } from "react-markdown";
 import rehypeSanitize, { defaultSchema } from "rehype-sanitize";
 import remarkGfm from "remark-gfm";
 import { PageLink } from "@/components/actions/page-link";
+import { TextLink } from "@/components/actions/text-link";
 import { Medallion } from "@/components/pictures/medallion";
 import { Picture } from "@/components/pictures/picture";
 import { anchorOf } from "@/lib/design/anchors";
@@ -42,9 +43,7 @@ function elementsFor({ saints, pictures, level }: Pick<Text, "saints" | "picture
     h2: ({ children }) => <Chapter id={anchorOf(textOf(children))} tabIndex={-1} className="type-chapter">{children}</Chapter>,
     h3: ({ children }) => <Part className="type-heading">{children}</Part>,
     h4: ({ children }) => <Step className="type-name">{children}</Step>,
-    a: ({ href = "", children }) => (href.startsWith("/") || href.startsWith("#")
-      ? <PageLink href={href} className={styles.link}>{children}</PageLink>
-      : <a href={href} target="_blank" rel="noreferrer" className={styles.link}>{children}</a>),
+    a: ({ href = "", children }) => <TextLink href={href}>{children}</TextLink>,
     blockquote: ({ children }) => <blockquote className={clsx("type-lead", styles.quote)}>{children}</blockquote>,
     // A picture always stands on a line of its own, so its paragraph becomes a figure.
     p: ({ node, children }) => {

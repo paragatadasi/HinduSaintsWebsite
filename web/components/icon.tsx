@@ -30,8 +30,11 @@ const DRAWINGS = {
 
 export type IconName = keyof typeof DRAWINGS;
 
-/** A drawing never speaks for itself. What it means stands beside it, or in the label of the button around it. */
-export function Icon({ name }: { name: IconName }) {
+/**
+ * A drawing rarely speaks for itself. What it means stands beside it, or in the label of the button around it. Only where
+ * it adds something to the words, it has a `label` of its own.
+ */
+export function Icon({ name, label }: { name: IconName; label?: string }) {
   const { box, draw, filled }: Drawing = DRAWINGS[name];
-  return <svg className={styles.icon} data-name={name} data-filled={filled} viewBox={box} aria-hidden="true">{draw}</svg>;
+  return <svg className={styles.icon} data-name={name} data-filled={filled} viewBox={box} {...(label ? { role: "img", "aria-label": label } : { "aria-hidden": true })}>{draw}</svg>;
 }

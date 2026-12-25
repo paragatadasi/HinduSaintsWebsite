@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { TextLink } from "@/components/actions/text-link";
 import { Icon } from "@/components/icon";
 import { Lean } from "@/components/type/lean";
 import type { Words } from "@/lib/library/schema";
@@ -13,7 +14,7 @@ export function PullQuote({ words: { text, original, source }, by, children }: {
       {original && <p className="type-body quiet"><em>{original}</em></p>}
       <figcaption className="type-small quiet">
         {by && <><em>{by}</em>, </>}
-        {source.href ? <a href={source.href} target="_blank" rel="noreferrer" className={styles.source}>{source.title}</a> : source.title}
+        {source.href ? <TextLink href={source.href}>{source.title}</TextLink> : source.title}
       </figcaption>
       {children}
     </figure>

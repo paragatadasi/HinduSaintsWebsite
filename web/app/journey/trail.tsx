@@ -8,6 +8,7 @@ import { Save } from "@/components/actions/save";
 import { Band } from "@/components/frame/band";
 import { Cover, type CoverSaint } from "@/components/pictures/cover";
 import { Entry } from "@/components/pictures/entry";
+import { Morph } from "@/components/pictures/morph";
 import { LineShelf } from "@/components/shelves/shelf";
 import { Empty } from "@/components/states/empty";
 import { Lean } from "@/components/type/lean";
@@ -85,7 +86,7 @@ export function Trail({ people, lines, web, walks, begin }: Props) {
       {met.length > 0 && (
         <Band>
           <SectionHead title="People you have *met*" />
-          <ul className="wall">{met.map((person) => <li key={person.slug}><Cover saint={person} /></li>)}</ul>
+          <ul className="wall">{met.map((person) => <li key={person.slug}><Morph of="saint" slug={person.slug}><Cover saint={person} /></Morph></li>)}</ul>
         </Band>
       )}
       <LineShelf title="What you *read*" lines={read} />

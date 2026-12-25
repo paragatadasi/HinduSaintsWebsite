@@ -10,6 +10,7 @@ import { PageLink } from "@/components/actions/page-link";
 import { Save } from "@/components/actions/save";
 import { Icon } from "@/components/icon";
 import { useNamedDeck } from "@/components/movement/use-deck";
+import { SourceLine } from "@/components/reading/source-line";
 import { vars } from "@/lib/design/vars";
 import type { Ground, Words } from "@/lib/library/schema";
 import styles from "./room.module.css";
@@ -114,7 +115,7 @@ export function Room({ saint: { slug, name, href }, words, ground, ratio, rest, 
               <>
                 <blockquote className={voiceOf(said.text)}>{`“${said.text}”`.split("\n").map((line) => <p key={line}>{line}</p>)}</blockquote>
                 <h1 className="type-name accent">{name}</h1>
-                {said.source.href ? <Action href={said.source.href} tone="quiet">{said.source.title}</Action> : <p className="type-action quiet">{said.source.title}</p>}
+                <SourceLine source={said.source} />
                 <div className={styles.actions}>
                   <Save item={{ href: `/sit/${slug}#words-${index + 1}`, title: name, kind: "Words", words: said.text }} />
                   {words.length > 1 && <Action arrow="right" onClick={() => turn(1)}>Another saying</Action>}

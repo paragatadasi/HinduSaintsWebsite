@@ -1,4 +1,5 @@
 import { Action } from "@/components/actions/action";
+import { Morph } from "@/components/pictures/morph";
 import { Poster } from "@/components/pictures/poster";
 import { Lean } from "@/components/type/lean";
 import type { Reading } from "@/lib/library/records";
@@ -16,7 +17,7 @@ export function Stories({ readings }: { readings: Reading[] }) {
       {readings.map((reading) => (
         <Introduction
           key={reading.href}
-          sheet={<Poster reading={reading} />}
+          sheet={<Morph of="reading" slug={reading.slug}><Poster reading={reading} /></Morph>}
           words={reading.opening ? <Lean>{reading.opening}</Lean> : undefined}
           action={<Action href={reading.href} arrow="right" tone="accent">{GO_ON[reading.kind]}</Action>}
         />

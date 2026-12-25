@@ -33,18 +33,6 @@
   line-height: 0.82;
 }
 
-.link {
-  text-decoration: underline;
-  text-decoration-color: var(--accent);
-  text-decoration-thickness: var(--hairline);
-  text-underline-offset: 0.2em;
-  transition: color var(--quick);
-}
-
-.link:hover {
-  color: var(--accent);
-}
-
 /* Words somebody said. The last line says who. */
 .quote {
   margin-block: 1.5em;

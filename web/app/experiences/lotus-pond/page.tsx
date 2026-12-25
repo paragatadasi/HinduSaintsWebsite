@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Action } from "@/components/actions/action";
 import { Medallion } from "@/components/pictures/medallion";
 import { Morph } from "@/components/pictures/morph";
+import { SourceLine } from "@/components/reading/source-line";
 import { Afloat } from "@/components/water/afloat";
 import { getArt, getSaint, pickSaints } from "@/lib/library";
 import type { Profile, Saint } from "@/lib/library";
@@ -54,7 +55,7 @@ const Companion = ({ saint, words, first }: { saint: Saint; words?: Profile["wor
   <>
     <Morph of="saint" slug={saint.slug}><Afloat saint={saint} size="100%" first={first} /></Morph>
     <h2 className="type-chapter">{saint.shortName}</h2>
-    {words && <p className="type-body"><em>“{words.text}”</em></p>}
+    {words && <blockquote><p className="type-body"><em>“{words.text}”</em></p><SourceLine source={words.source} /></blockquote>}
     <Action href={`/sit/${saint.slug}`} line>Sit with {saint.shortName}</Action>
   </>
 );
