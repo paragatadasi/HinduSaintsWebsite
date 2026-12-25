@@ -21,19 +21,26 @@ export default function SearchPage({ searchParams }: PageProps<"/search">) {
     <>
       <PageOpening title="Search" />
       <Band>
-        {/* The question stands in the address, so both parts wait for it. The page around them does not. */}
+        {/* The question stands in the address. What depends on it waits, the page around it does not. */}
         <Suspense fallback={<div className={styles.waiting} />}>
-          <Asking />
-          <Answer params={searchParams} />
+          <Conversation params={searchParams} />
         </Suspense>
       </Band>
     </>
   );
 }
 
-async function Answer({ params }: { params: PageProps<"/search">["searchParams"] }) {
-  const question = [(await params).q].flat()[0]?.trim();
-  if (!question) return <Beginning />;
+async function Conversation({ params }: { params: PageProps<"/search">["searchParams"] }) {
+  const question = [(await params).q].flat()[0]?.trim() ?? "";
+  return (
+    <>
+      <Asking asked={question} />
+      {question ? <Answer question={question} /> : <Beginning />}
+    </>
+  );
+}
+
+async function Answer({ question }: { question: string }) {
   const found = await searchLibrary(question);
   return (
     <div className={styles.answer}>

@@ -1,7 +1,7 @@
 "use client";
 
 import type { Route } from "next";
-import { useRouter, useSearchParams } from "next/navigation";
+import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState, useTransition } from "react";
 import { SearchField } from "@/components/actions/search-field";
 import styles from "./search.module.css";
@@ -9,20 +9,20 @@ import styles from "./search.module.css";
 /** Between two letters somebody types. Only a pause asks the library. */
 const PAUSE = 160;
 
-/** The question. It answers while somebody writes, and Enter puts the keyboard of a phone away. */
-export function Asking() {
+/** The question. It is answered while somebody writes, and Enter puts the keyboard of a phone away. */
+export function Asking({ asked }: { /** What the answers below are about. */ asked: string }) {
   const router = useRouter();
-  const asked = useSearchParams().get("q") ?? "";
   const [question, setQuestion] = useState(asked);
   const [searching, startSearch] = useTransition();
   const field = useRef<HTMLFormElement>(null);
   const pause = useRef<ReturnType<typeof setTimeout>>(undefined);
 
-  // A link can bring another question here while this page still remembers the last one.
-  const [known, setKnown] = useState({ asked, sent: asked });
-  if (asked !== known.asked) {
-    setKnown({ ...known, asked });
-    if (asked !== known.sent) setQuestion(asked);
+  // The answer to a question from here must not change what somebody is still writing. A link brings a question of its own.
+  const [way, setWay] = useState<{ asked: string; sent: string[] }>({ asked, sent: [] });
+  if (asked !== way.asked) {
+    const arrived = way.sent.indexOf(asked);
+    setWay({ asked, sent: arrived < 0 ? [] : way.sent.slice(arrived + 1) });
+    if (arrived < 0) setQuestion(asked);
   }
 
   // Ready to write in, also when the page comes back from memory. A phone would open its keyboard over the answers.
@@ -33,8 +33,9 @@ export function Asking() {
 
   const search = (words: string) => {
     clearTimeout(pause.current);
-    setKnown((now) => ({ ...now, sent: words.trim() }));
-    startSearch(() => router.replace((words.trim() ? `/search?q=${encodeURIComponent(words.trim())}` : "/search") as Route, { scroll: false }));
+    const asks = words.trim();
+    setWay((now) => ({ ...now, sent: [...now.sent, asks] }));
+    startSearch(() => router.replace((asks ? `/search?q=${encodeURIComponent(asks)}` : "/search") as Route, { scroll: false }));
   };
 
   return (
