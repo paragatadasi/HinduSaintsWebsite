@@ -1,3 +1,4 @@
+import clsx from "clsx";
 import type { ReactNode } from "react";
 import { DeckControls } from "@/components/movement/deck-controls";
 import type { DeckState } from "@/components/movement/use-deck";
@@ -29,7 +30,7 @@ export function Chosen({ title, over, picture, children, actions, deck, one = ""
   return (
     <section className={styles.chosen} aria-label="Chosen" {...rest}>
       {deck && <div className={styles.steps}><DeckControls deck={deck} one={one} /></div>}
-      <div key={title} className={styles.what}>
+      <div key={title} className={clsx(styles.what, picture && !children && styles.brief)}>
         {picture && <div className={styles.picture}>{picture}</div>}
         <div className={styles.words}>
           {over && <p className="type-small quiet">{over}</p>}

@@ -1,0 +1,18 @@
+/* The prints are not wider than they are sharp, so three of them stand in the middle. */
+.prints {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-5) var(--gap-wall);
+}
+
+.prints > li {
+  display: grid;
+}
+
+@media (width >= 720px) {
+  .prints {
+    grid-template-columns: repeat(3, minmax(0, var(--width-poster)));
+    justify-content: center;
+    gap: var(--space-6) var(--space-5);
+  }
+}

@@ -51,9 +51,10 @@
   color: var(--quiet);
 }
 
+/* Large enough to read on a phone, but one long word becomes smaller instead of breaking: Thiruvananthapuram. */
 .title {
   margin-top: 1.4cqw;
-  font-size: max(calc(var(--size) * 100cqw), 1.15em);
+  font-size: min(max(calc(var(--size) * 100cqw), 1.15em), 83cqw / var(--widest));
   line-height: 1.12;
   letter-spacing: -0.03em;
   text-wrap: balance;

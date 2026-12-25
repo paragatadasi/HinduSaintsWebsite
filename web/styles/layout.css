@@ -31,7 +31,14 @@
     gap: var(--gap-wall);
   }
 
-  /* Posters and prints: four, and two. They are larger, because a title is longer than a name. */
+  /* Prints of places: five, and two. */
+  .wall-prints {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--gap-wall);
+  }
+
+  /* Posters: four, and two. They are larger, because a title is longer than a name. */
   .wall-posters {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -61,13 +68,17 @@
   }
 
   /* In a list everything is as high as its neighbours. */
-  :is(.wall, .wall-posters, .row) > li {
+  :is(.wall, .wall-prints, .wall-posters, .row) > li {
     display: grid;
   }
 
   @media (width >= 720px) {
     .wall {
       grid-template-columns: repeat(auto-fill, minmax(max(var(--width-tile), 15%), 1fr));
+    }
+
+    .wall-prints {
+      grid-template-columns: repeat(auto-fill, minmax(max(var(--width-tile), 18%), 1fr));
     }
 
     .wall-posters {

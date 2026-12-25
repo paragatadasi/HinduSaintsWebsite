@@ -1,0 +1,26 @@
+import { Action } from "@/components/actions/action";
+import { Poster } from "@/components/pictures/poster";
+import { Lean } from "@/components/type/lean";
+import type { Reading } from "@/lib/library/records";
+import { Introduced, Introduction } from "./introduced";
+import { ReadingShelf } from "./shelf";
+
+const GO_ON = { Story: "Read the story", Film: "Watch the film", Journal: "Read the essay", Collection: "Open the collection" };
+
+/** What is told about a place or a tradition. One or two begin here with their first words, more stand as a wall. */
+export function Stories({ readings }: { readings: Reading[] }) {
+  if (readings.length > 2) return <ReadingShelf title="*Stories*" readings={readings} />;
+  if (!readings.length) return null;
+  return (
+    <Introduced label="Stories">
+      {readings.map((reading) => (
+        <Introduction
+          key={reading.href}
+          sheet={<Poster reading={reading} />}
+          words={reading.opening ? <Lean>{reading.opening}</Lean> : undefined}
+          action={<Action href={reading.href} arrow="right" tone="accent">{GO_ON[reading.kind]}</Action>}
+        />
+      ))}
+    </Introduced>
+  );
+}

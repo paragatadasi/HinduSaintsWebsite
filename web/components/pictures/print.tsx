@@ -2,7 +2,7 @@ import clsx from "clsx";
 import { PageLink } from "@/components/actions/page-link";
 import { Icon } from "@/components/icon";
 import { Lean } from "@/components/type/lean";
-import { arrangeTitle, plain } from "@/lib/design/titles";
+import { arrangeTitle, plain, widestWord } from "@/lib/design/titles";
 import { vars } from "@/lib/design/vars";
 import type { Ground, Picture as PictureRecord } from "@/lib/library/schema";
 import { Picture } from "./picture";
@@ -29,7 +29,7 @@ export function Print({ title, ground, picture, over, action, chosen, href, onCh
         : <span className={styles.blank}><Icon name="lotus" /></span>}
       <span className={styles.field}>
         {over && <em className={styles.over}>{over}</em>}
-        <strong className={styles.title} style={vars({ "--size": Math.min(0.104, 0.98 * arrangeTitle(plain(title)).size) })}><Lean>{title}</Lean></strong>
+        <strong className={styles.title} style={vars({ "--size": Math.min(0.104, 0.98 * arrangeTitle(plain(title)).size), "--widest": widestWord(title) })}><Lean>{title}</Lean></strong>
         <span className={styles.action}>{action}</span>
       </span>
     </>

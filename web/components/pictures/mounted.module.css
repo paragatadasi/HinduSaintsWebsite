@@ -1,0 +1,24 @@
+/* In the part of the opening where nothing fades: at the top on a phone, at the right on a laptop (hero.module.css). */
+.mounted {
+  position: absolute;
+  inset: var(--space-5) 0 auto;
+  display: grid;
+  justify-content: center;
+  grid-template-columns: 66%;
+}
+
+.sheet {
+  padding: 4.5%;
+  background-color: var(--raised);
+  box-shadow: var(--shadow-float);
+  rotate: -1.5deg;
+}
+
+@media (width >= 720px) {
+  .mounted {
+    inset: 0 var(--gutter) 0 38%;
+    grid-template-columns: min(100%, 1.12 * var(--width-cover));
+    justify-content: end;
+    align-content: center;
+  }
+}

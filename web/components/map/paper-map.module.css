@@ -1,0 +1,13 @@
+.paper {
+  container-type: inline-size;
+  position: relative;
+}
+
+/* In the units of the map (projection.ts). */
+.corner {
+  position: absolute;
+  left: calc(var(--x) / 900 * 100cqw);
+  top: calc(var(--y) / 900 * 100cqw);
+  width: calc(var(--wide) / 900 * 100cqw);
+  pointer-events: none;
+}

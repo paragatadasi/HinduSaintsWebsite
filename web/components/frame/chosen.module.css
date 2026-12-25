@@ -51,6 +51,28 @@
   gap: 0 var(--space-6);
 }
 
+/* With nothing more to say, the way on stands below the name, and the picture beside both. */
+@media (width < 1080px) {
+  .brief:has(> .picture) {
+    grid-template-columns: min(26%, 8em) minmax(0, 1fr);
+    row-gap: 0;
+  }
+
+  .brief > .picture {
+    grid-row: span 2;
+  }
+
+  .brief > .words {
+    align-content: end;
+  }
+
+  .brief > .actions {
+    grid-column: 2;
+    align-content: start;
+    column-gap: var(--space-5);
+  }
+}
+
 @media (width >= 1080px) {
   .what:has(> .picture) {
     grid-template-columns: minmax(0, 1fr);

@@ -1,0 +1,14 @@
+.locator {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.8em;
+  transition: color var(--quick);
+}
+
+.locator:hover {
+  color: var(--accent);
+}
+
+.india {
+  width: 3.4em;
+}

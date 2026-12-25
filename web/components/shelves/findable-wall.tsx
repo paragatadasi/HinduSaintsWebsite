@@ -34,13 +34,16 @@ export function FindableWall({ title, label, items, wall, tool, none, id }: Prop
         <search className={styles.search}><SearchField label={label} value={question} onChange={(event) => setQuestion(event.target.value)} /></search>
       </SectionHead>
       {tool}
-      <ul className={wall}>{shown.map(({ key, card }) => <li key={key}>{card}</li>)}</ul>
-      {!shown.length && (
-        <div className={styles.none}>
-          <p className="type-lead">{none}</p>
-          <Action href={`/search?q=${encodeURIComponent(asked)}`} arrow="right" tone="accent">Search everything for “{asked}”</Action>
-        </div>
-      )}
+      <div className={asked && styles.found}>
+        {shown.length
+          ? <ul className={wall}>{shown.map(({ key, card }) => <li key={key}>{card}</li>)}</ul>
+          : (
+            <div className={styles.none}>
+              <p className="type-lead">{none}</p>
+              <Action href={`/search?q=${encodeURIComponent(asked)}`} arrow="right" tone="accent">Search everything for “{asked}”</Action>
+            </div>
+          )}
+      </div>
       <p className="unseen" aria-live="polite">{asked && `${shown.length} found`}</p>
     </Band>
   );

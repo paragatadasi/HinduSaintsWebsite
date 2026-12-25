@@ -1,0 +1,198 @@
+/* Everything on the map is measured in its own units (projection.ts), so it is one composition at every size. */
+.map {
+  --unit: calc(100cqw / 900);
+
+  container-type: inline-size;
+  position: relative;
+  aspect-ratio: var(--ratio);
+  cursor: pointer;
+}
+
+.land,
+.lines {
+  position: absolute;
+  inset: 0;
+}
+
+/* A part of the country ends like a map that somebody has torn out: softly. */
+.cut {
+  overflow: hidden;
+  mask-image: linear-gradient(to right, transparent, black 12% 88%, transparent), linear-gradient(to bottom, transparent, black 12% 88%, transparent);
+  mask-composite: intersect;
+}
+
+.lines {
+  overflow: visible;
+  stroke: var(--quiet);
+  transition: stroke var(--quick);
+}
+
+.lines line {
+  vector-effect: non-scaling-stroke;
+  transition: opacity var(--calm);
+}
+
+.lines .chosen {
+  stroke: var(--accent);
+  stroke-width: 1.5;
+}
+
+.lines .resting {
+  opacity: 0;
+}
+
+.place {
+  position: absolute;
+  left: calc(var(--x) * var(--unit));
+  top: calc(var(--y) * var(--unit));
+  outline: none;
+  /* The whole map answers a touch and finds the nearest place. */
+  pointer-events: none;
+}
+
+.dot,
+.print,
+.name {
+  position: absolute;
+  translate: -50% -50%;
+}
+
+/* A dot is drawn as large as it can become, and shrinks to the number of saints. */
+.dot {
+  width: calc(32 * var(--unit));
+  aspect-ratio: 1;
+  border-radius: var(--round);
+  background-color: var(--quiet);
+  /* Dots that lie on each other stay two. */
+  outline: var(--hairline) solid color-mix(in srgb, var(--star) 27%, var(--surface));
+  scale: calc(var(--dot) / 32);
+  transition: scale var(--calm) var(--settle), background-color var(--quick), opacity var(--calm);
+}
+
+/* The sun rises around the chosen place. */
+.place::before {
+  content: "";
+  position: absolute;
+  width: calc(var(--sun-size) * var(--unit));
+  aspect-ratio: 1;
+  border: var(--hairline) solid var(--accent);
+  border-radius: var(--round);
+  background-color: color-mix(in srgb, var(--accent) 13%, transparent);
+  translate: -50% -50%;
+  scale: 0;
+  transition: scale var(--calm) var(--settle);
+}
+
+.place.chosen::before {
+  scale: 1;
+}
+
+.chosen .dot,
+.near .dot {
+  background-color: var(--accent);
+}
+
+/* The print and the name of a place. Without a print, the name hangs on the dot. */
+.sign {
+  position: absolute;
+  left: calc(var(--x) * var(--unit));
+  top: calc(var(--y) * var(--unit));
+  font: var(--type-small);
+}
+
+.print {
+  width: calc(var(--print) * var(--unit));
+  aspect-ratio: 1;
+  overflow: hidden;
+  border: calc(0.055 * var(--print) * var(--unit)) solid var(--raised);
+  outline: var(--hairline) solid var(--line);
+  box-shadow: 0 0.2em 0.6em color-mix(in srgb, var(--text) 24%, transparent);
+  rotate: var(--turn);
+  transition: rotate var(--calm) var(--settle), scale var(--calm) var(--settle), opacity var(--calm), outline-color var(--quick);
+}
+
+.near .print {
+  scale: 1.06;
+}
+
+.chosen .print {
+  outline: var(--stroke) solid var(--accent);
+  rotate: 0deg;
+  scale: 1.1;
+}
+
+/* A name hangs on one side of its print, or of the sun around its dot. */
+.name {
+  --edge: calc((var(--sun-size) / 2 + 3) * var(--unit));
+
+  padding: 0 0.45em;
+  background-color: color-mix(in srgb, var(--surface) 86%, transparent);
+  /* On the narrowest phones it shrinks with the map, so it does not reach over the edge. */
+  font-size: max(var(--least), min(1em, 4.4cqw));
+  font-style: italic;
+  white-space: nowrap;
+  color: var(--quiet);
+  translate: var(--across, -50%) var(--down, -50%);
+  transition: opacity var(--quick), color var(--quick), translate var(--calm) var(--settle);
+}
+
+.print + .name {
+  --edge: calc((0.55 * var(--print) + 5) * var(--unit));
+}
+
+/* Among many places a name stands closer, and moves aside when the sun rises. */
+.close:not(.chosen) .name {
+  --edge: calc((var(--dot) / 2 + 3) * var(--unit));
+}
+
+.chosen .name {
+  color: var(--accent);
+}
+
+.name[data-side^="above"] {
+  --down: calc(-100% - var(--edge));
+}
+
+.name[data-side^="below"] {
+  --down: var(--edge);
+}
+
+.name[data-side$="-right"] {
+  --across: calc(-1 * var(--edge));
+}
+
+.name[data-side$="-left"] {
+  --across: calc(var(--edge) - 100%);
+}
+
+.name[data-side="right"] {
+  --across: var(--edge);
+}
+
+.name[data-side="left"] {
+  --across: calc(-100% - var(--edge));
+}
+
+/* Among many places the others show their name when they are chosen or pointed at. A screen reader hears them all. */
+.place:not(.close, .clear, .chosen, .near, :focus-visible) .name,
+.resting .name {
+  opacity: 0;
+}
+
+.place:is(.chosen, .near, :focus-visible) {
+  z-index: var(--layer-raised);
+}
+
+.place:focus-visible .name {
+  outline: var(--stroke) solid var(--accent);
+}
+
+.place.resting .dot {
+  opacity: 0.28;
+  scale: 0.3;
+}
+
+.place.resting .print {
+  opacity: 0;
+  scale: 0.8;
+}
