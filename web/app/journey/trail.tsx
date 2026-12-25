@@ -54,7 +54,7 @@ export function Trail({ people, lines, web, walks, begin }: Props) {
       <Band width="reading">
         <Empty title="It begins *with one*">
           {begin
-            ? <><p>Begin with a story</p><Action href={begin.href} arrow="right" tone="accent"><Lean>{begin.title}</Lean></Action></>
+            ? <><p>Begin with a story. Choose any paragraph to save its words.</p><Action href={begin.href} arrow="right" tone="accent"><Lean>{begin.title}</Lean></Action></>
             : <><p>Meet somebody you have never heard of.</p><Action href="/encounter" arrow="right" tone="accent">Encounter a saint</Action></>}
         </Empty>
       </Band>
@@ -70,13 +70,11 @@ export function Trail({ people, lines, web, walks, begin }: Props) {
           <ul className={styles.kept}>
             {kept.map((item) => (
               <li key={item.href + item.words}>
-                <div>
+                <PageLink href={item.href} className={styles.saved}>
                   {item.words && <blockquote className="type-lead">“{item.words}”</blockquote>}
-                  <p>
-                    <PageLink href={item.href} className={item.words ? "type-action accent" : "type-name"}><Lean>{item.title}</Lean></PageLink>
-                    <span className="type-small quiet">{item.kind}</span>
-                  </p>
-                </div>
+                  <span className={item.words ? "type-action accent" : "type-name"}><Lean>{item.title}</Lean></span>
+                  <span className="type-small quiet">{item.kind}</span>
+                </PageLink>
                 <Save bare item={item} />
               </li>
             ))}

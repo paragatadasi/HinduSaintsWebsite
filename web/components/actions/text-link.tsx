@@ -6,6 +6,7 @@ import styles from "./text-link.module.css";
 /** A link inside a sentence. Words that stand for themselves and do something are an <Action>. */
 export function TextLink({ href, children }: { href: string; children: ReactNode }) {
   return isElsewhere(href)
-    ? <OutLink href={href} className={styles.link}>{children}</OutLink>
+    // The joiner keeps the arrow beside the last word.
+    ? <OutLink href={href} className={styles.link}>{children}{"\u2060"}</OutLink>
     : <PageLink href={href} className={styles.link}>{children}</PageLink>;
 }

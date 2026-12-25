@@ -10,12 +10,48 @@
   background-color: color-mix(in srgb, var(--marked) 60%, transparent);
 }
 
+/* A paragraph says quietly that it can be touched. The rim does not move the words. */
+.text :is(p, blockquote, li) {
+  --rim: 0 0 0 0.35em;
+  transition: background-color var(--quick), box-shadow var(--quick);
+}
+
+@media (hover: hover) {
+  .text :is(p, blockquote, li):hover:not(:has(:is(p, blockquote, li, a):hover)) {
+    background-color: color-mix(in srgb, var(--marked) 26%, transparent);
+    box-shadow: var(--rim) color-mix(in srgb, var(--marked) 26%, transparent);
+  }
+}
+
+.text :is(p, blockquote, li):focus-visible {
+  outline-offset: 0.35em;
+}
+
+/* Only the Tab key finds it, right before the text. */
+.enter {
+  position: absolute;
+  bottom: 100%;
+  right: 0;
+  z-index: var(--layer-raised);
+  min-height: var(--size-touch);
+  padding-inline: var(--space-4);
+  background-color: var(--raised);
+  box-shadow: var(--shadow-float);
+}
+
+.enter:not(:focus-visible) {
+  opacity: 0;
+  pointer-events: none;
+}
+
 .offer {
   position: absolute;
   top: calc(var(--top) + 0.6em);
   /* Under the end of the words, but never outside the text. */
   left: clamp(9.5em, var(--left), 100% - 9.5em);
   z-index: var(--layer-raised);
+  width: max-content;
+  max-width: 100%;
   display: flex;
   align-items: center;
   translate: -50%;
@@ -38,6 +74,8 @@
   color: var(--accent);
 }
 
-.save:hover {
-  color: var(--text);
+@media (hover: hover) {
+  .save:hover {
+    color: var(--text);
+  }
 }

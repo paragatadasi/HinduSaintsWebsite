@@ -47,8 +47,10 @@
   margin-top: clamp(0.75em, 4.5vw, 2em);
 }
 
-a.knot:hover {
-  color: var(--accent);
+@media (hover: hover) {
+  a.knot:hover {
+    color: var(--accent);
+  }
 }
 
 .print {
@@ -81,18 +83,23 @@ a.knot:hover {
   border-top: var(--hairline) solid var(--line);
 }
 
-.kept blockquote {
-  max-width: var(--width-reading);
-  margin-bottom: var(--space-3);
-}
-
-.kept p {
+/* The words themselves lead back to where they stand. */
+.saved {
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
-  gap: var(--space-1) var(--space-4);
+  gap: var(--space-3) var(--space-4);
+  min-height: var(--size-touch);
+  transition: color var(--quick);
 }
 
-.kept a:hover {
-  color: var(--accent);
+.saved blockquote {
+  flex: 1 0 100%;
+  max-width: var(--width-reading);
+}
+
+@media (hover: hover) {
+  .saved:hover {
+    color: var(--accent);
+  }
 }

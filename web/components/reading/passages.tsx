@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useRef, useState, type MouseEvent, type ReactNode } from "react";
+import { useEffect, useRef, useState, type KeyboardEvent, type MouseEvent, type ReactNode } from "react";
+import { flushSync } from "react-dom";
 import { IconButton } from "@/components/actions/icon-button";
 import { Icon } from "@/components/icon";
 import { vars } from "@/lib/design/vars";
@@ -18,10 +19,14 @@ type Offer = { words: string; range: Range; left: number; top: number; done?: "S
 
 /**
  * Lets people save words from a text. A touch on a paragraph offers the whole of it, a selection offers exactly that.
- * Nothing in the text shows this beforehand. Saved words keep a soft colour, and My Journey leads back to them.
+ * Nothing stands in the text for this: a paragraph answers when a pointer or the keyboard reaches it. Saved words keep a
+ * soft colour, and My Journey leads back to them.
  */
 export function Passages({ page, children }: { page: Omit<Kept, "words">; children: ReactNode }) {
   const text = useRef<HTMLDivElement>(null);
+  const tools = useRef<HTMLDivElement>(null);
+  /** The paragraph the keyboard chose. It goes on from there once the offer has gone. */
+  const chosen = useRef<HTMLElement>(undefined);
   const journey = useJourney();
   const [offer, setOffer] = useState<Offer>();
 
@@ -31,6 +36,15 @@ export function Passages({ page, children }: { page: Omit<Kept, "words">; childr
     const end = Array.from(range.getClientRects()).at(-1);
     if (words.length < 3 || !end) return setOffer(undefined);
     setOffer({ words, range, left: (end.left + end.right) / 2 - area.left, top: end.bottom - area.top });
+  };
+  const offerPassage = (passage: Element) => {
+    const range = document.createRange();
+    range.selectNodeContents(passage);
+    offerRange(range);
+  };
+  const close = () => {
+    if (tools.current?.contains(document.activeElement)) chosen.current?.focus({ preventScroll: true });
+    setOffer(undefined);
   };
 
   // A selection can come from a mouse, a finger or the keyboard. All three end here.
@@ -55,17 +69,33 @@ export function Passages({ page, children }: { page: Omit<Kept, "words">; childr
     if (!(target instanceof Element) || target.closest("a, button, summary") || !document.getSelection()?.isCollapsed) return;
     const passage = target.closest(PASSAGE);
     if (!passage || (offer && !offer.done)) return setOffer(undefined);
-    const range = document.createRange();
-    range.selectNodeContents(passage);
-    offerRange(range);
+    offerPassage(passage);
+  };
+
+  // The keyboard goes from one paragraph to the next. They are not on the way of the Tab key: a long life has dozens.
+  const choose = (passage: HTMLElement | undefined) => {
+    if (!passage) return;
+    chosen.current = passage;
+    passage.tabIndex = -1;
+    passage.focus();
+  };
+  const passagesNow = () => Array.from(text.current!.querySelectorAll<HTMLElement>(PASSAGE)).filter((one) => !one.querySelector(PASSAGE) && one.getClientRects().length > 0);
+  const onKeyDown = (event: KeyboardEvent) => {
+    const passages = passagesNow();
+    const here = passages.indexOf(event.target as HTMLElement);
+    if (here < 0 || !["ArrowDown", "ArrowUp", "Enter"].includes(event.key)) return;
+    event.preventDefault();
+    if (event.key !== "Enter") return choose(passages[here + (event.key === "ArrowDown" ? 1 : -1)]);
+    flushSync(() => offerPassage(passages[here]));
+    tools.current?.querySelector("button")!.focus();
   };
 
   const offered = Boolean(offer);
   useEffect(() => {
     if (!offered) return;
-    const onKeyDown = ({ key }: KeyboardEvent) => key === "Escape" && setOffer(undefined);
-    document.addEventListener("keydown", onKeyDown);
-    return () => document.removeEventListener("keydown", onKeyDown);
+    const onEscape = ({ key }: globalThis.KeyboardEvent) => key === "Escape" && close();
+    document.addEventListener("keydown", onEscape);
+    return () => document.removeEventListener("keydown", onEscape);
   }, [offered]);
 
   const kept = journey.kept.filter((item) => item.words && item.href.startsWith(`${page.href}#`));
@@ -86,7 +116,7 @@ export function Passages({ page, children }: { page: Omit<Kept, "words">; childr
 
   useEffect(() => {
     if (!offer?.done) return;
-    const leave = setTimeout(() => setOffer(undefined), ANSWER);
+    const leave = setTimeout(close, ANSWER);
     return () => clearTimeout(leave);
   }, [offer]);
 
@@ -102,15 +132,16 @@ export function Passages({ page, children }: { page: Omit<Kept, "words">; childr
 
   return (
     <div className={styles.passages}>
-      {/* oxlint-disable-next-line jsx-a11y/click-events-have-key-events, jsx-a11y/no-static-element-interactions -- keyboards select words instead */}
-      <div ref={text} onClick={onClick}>{children}</div>
+      <button type="button" className={`type-action ${styles.enter}`} onClick={() => choose(passagesNow()[0])}>Save words with the arrow keys and Enter</button>
+      {/* oxlint-disable-next-line jsx-a11y/no-static-element-interactions -- the button above leads the keyboard into the text */}
+      <div ref={text} className={styles.text} onClick={onClick} onKeyDown={onKeyDown}>{children}</div>
       {offer && (
-        <div className={styles.offer} style={vars({ "--left": `${offer.left}px`, "--top": `${offer.top}px` })}>
+        <div ref={tools} className={styles.offer} style={vars({ "--left": `${offer.left}px`, "--top": `${offer.top}px` })}>
           {offer.done && <p className={`type-action ${styles.done}`}>{offer.done}</p>}
           <button type="button" className={`type-action ${styles.save}`} onClick={save}>
             {offer.done ? "Undo" : <><Icon name={already ? "bookmark-filled" : "bookmark"} />{already ? "Remove from My Journey" : "Save these words"}</>}
           </button>
-          <IconButton icon="close" label="Close" onClick={() => setOffer(undefined)} />
+          <IconButton icon="close" label="Close" onClick={close} />
         </div>
       )}
       <output className="unseen">{offer?.done}</output>
