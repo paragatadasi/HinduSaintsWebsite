@@ -43,3 +43,18 @@
   display: grid;
   gap: var(--space-8);
 }
+
+.onRail {
+  width: var(--width-cover);
+}
+
+.doors {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--space-7);
+}
+
+.doors > * {
+  width: var(--width-cover);
+}

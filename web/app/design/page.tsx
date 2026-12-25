@@ -9,21 +9,31 @@ import { SearchField } from "@/components/actions/search-field";
 import { SunButton } from "@/components/actions/sun-button";
 import { Band } from "@/components/frame/band";
 import { Hero } from "@/components/frame/hero";
+import { Scene } from "@/components/frame/scene";
 import { Icon, type IconName } from "@/components/icon";
+import { Rail } from "@/components/movement/rail";
+import { Arch } from "@/components/pictures/arch";
 import { Cover } from "@/components/pictures/cover";
 import { Crop } from "@/components/pictures/crop";
-import { Entry } from "@/components/pictures/entry";
+import { EssayPrint } from "@/components/pictures/essay-print";
+import { Film } from "@/components/pictures/film";
+import { Gallery } from "@/components/pictures/gallery";
 import { Medallion } from "@/components/pictures/medallion";
+import { Poster } from "@/components/pictures/poster";
+import { Outline } from "@/components/reading/outline";
 import { Passages } from "@/components/reading/passages";
 import { Prose } from "@/components/reading/prose";
 import { PullQuote } from "@/components/reading/pull-quote";
 import { Sources } from "@/components/reading/sources";
+import { LineShelf, PrintShelf, ReadingShelf, SaintShelf } from "@/components/shelves/shelf";
 import { Empty } from "@/components/states/empty";
+import { Lean } from "@/components/type/lean";
 import { LifeDates } from "@/components/type/life-dates";
 import { PageOpening } from "@/components/type/page-opening";
 import { SectionHead } from "@/components/type/section-head";
 import { leaningName } from "@/lib/design/names";
-import { getSaints, pickSaints, type Saint } from "@/lib/library";
+import { firstWords } from "@/lib/library/text";
+import { getArt, getCollections, getEssays, getLines, getPlaces, getSaint, getSaints, getStories, getTraditions, pickSaints, type Saint } from "@/lib/library";
 import { isPreview } from "@/lib/stage";
 import { Decks } from "./decks";
 import styles from "./design.module.css";
@@ -49,6 +59,10 @@ export default async function DesignPage() {
   const wall = [...hard, ...saints.filter(({ slug }) => !HARD.includes(slug)).slice(0, 12)];
   const baba = hard[0];
   const blank: Saint = { ...saints[4], slug: "blank", portrait: undefined };
+  const [stories, collections, essays, places, traditions] = await Promise.all([getStories(), getCollections(), getEssays(), getPlaces(), getTraditions()]);
+  const film = stories.find((story) => story.film);
+  const life = await getSaint("sri-shirdi-sai-baba");
+  const many = await getSaint("sri-chaitanya-mahaprabhu");
   return (
     <>
       <PageOpening title="Design *system*" over="Only on the preview stage" lead="Every part of the site, once, in all its states. Look here before you build something new.">
@@ -93,12 +107,45 @@ export default async function DesignPage() {
         <div className="wall">{[...wall.slice(0, 6), blank, ...wall.slice(6)].map((saint) => <Cover key={saint.slug} saint={saint} />)}</div>
       </Band>
 
+      <Band width="wide">
+        <SectionHead title="Every *poster*" />
+        <ul className="wall-posters">{[...stories, ...collections].map((reading) => <li key={reading.href}><Poster reading={reading} /></li>)}</ul>
+      </Band>
+
       <Band width="full" label="Decks"><Decks saints={wall} /></Band>
 
       <Band>
         <SectionHead title="Faces and *lines*" />
         <Row>{wall.slice(0, 6).map((saint) => <Medallion key={saint.slug} name={saint.name} portrait={saint.portrait} />)}<Medallion name={blank.name} ground="teal" /><Medallion name={baba.name} portrait={baba.portrait} size="var(--size-sun)" printed /></Row>
-        <div className="row">{wall.slice(0, 3).map((saint) => <Entry key={saint.slug} title={leaningName(saint.name)} over="Saint" href="/design" ground={saint.ground} portrait={saint.portrait} />)}</div>
+      </Band>
+
+      <SaintShelf title="A shelf of *saints*" saints={wall.slice(0, 6)} tool={<Action href="/saints" arrow="right">All saints</Action>} />
+      <ReadingShelf title="A shelf of *readings*" readings={[...stories.slice(0, 2), ...essays.slice(0, 1), ...collections.slice(0, 1)]} />
+      <PrintShelf title="Places and *traditions*" places={[...places.slice(0, 5), places.at(-1)!]} traditions={traditions.slice(0, 2)} />
+      <LineShelf title="A shelf of *lines*" lines={await getLines([baba, stories[0], essays[0], places[0], traditions[0], collections[0]])} />
+      <SaintShelf title="An empty shelf is not there" saints={[]} />
+
+      <Band>
+        <SectionHead title="From the *Journal*" />
+        <div className="row">{essays.slice(0, 3).map((essay) => <EssayPrint key={essay.slug} title={essay.title} href={essay.href} over={essay.promise} opening={essay.opening ?? ""} picture={essay.picture} />)}</div>
+      </Band>
+      <Band width="wide"><Rail title="A *rail*">{stories.slice(0, 7).map((story) => <div key={story.slug} className={styles.onRail}><Poster reading={story} /></div>)}</Rail></Band>
+      {many && <Band><Gallery title="A *gallery*" name={many.name} pictures={many.gallery} /></Band>}
+
+      <Band>
+        <SectionHead title="Doors and *films*" />
+        <div className={styles.doors}>
+          <Arch title="Eight *temples*" href="/experiences/ashtavinayak" picture={await getArt("/art/scenes/arch-ashtavinayak.webp")} action="Walk to eight temples" />
+          <Arch title="Twelve *forests*" href="/experiences/twelve-forests" picture={await getArt("/art/scenes/arch-twelve-forests.webp")} action="Wander through twelve forests" />
+          {film && <div><Film film={film.film!} title={film.title} poster={film.picture} /></div>}
+        </div>
+      </Band>
+
+      <Band width="full" label="A landscape">
+        <Scene ground="paper" picture={await getArt("/art/scenes/river.webp")}>
+          <p className="type-hero"><Lean>Words in a *landscape*</Lean></p>
+          <Action href="/saints" arrow="right">Meet the saints</Action>
+        </Scene>
       </Band>
 
       {[baba, hard[2], blank].map((saint) => (
@@ -108,7 +155,7 @@ export default async function DesignPage() {
           ground={saint.ground}
           picture={saint.portrait && <Crop of={saint.portrait} framing="opening" sizes="(width < 720px) 100vw, 50vw" print={saint.portrait} />}
           over={<LifeDates born={saint.born?.text} samadhi={saint.samadhi?.text} dates={saint.dates} />}
-          lead={saint.summary?.slice(0, 180)}
+          lead={saint.summary && firstWords(saint.summary)}
           facts={[{ label: "Place", value: saint.places[0]?.name }, { label: "Tradition", value: saint.traditions[0]?.name }].filter((fact) => fact.value)}
         >
           <Action href="#text" arrow="down">Read his life</Action><Action href="/design">Sit with me</Action><Save bare item={{ href: `/design#${saint.slug}`, title: saint.name, kind: "Saint" }} />
@@ -116,6 +163,7 @@ export default async function DesignPage() {
       ))}
 
       <Band width="reading" id="text">
+        {life?.life && <Outline chapters={life.life.chapters} />}
         <Passages page={{ href: "/design", title: "Design system", kind: "Page" }}>
           <Prose initial text={{ markdown: SAMPLE, saints: Object.fromEntries(hard.map((saint) => [saint.slug, saint])) }} />
         </Passages>
