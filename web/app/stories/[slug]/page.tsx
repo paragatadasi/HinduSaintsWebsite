@@ -6,6 +6,7 @@ import { DraftMark } from "@/components/states/draft-mark";
 import { plain } from "@/lib/design/titles";
 import { getStories, getStory } from "@/lib/library";
 import { paramsOf } from "@/lib/params";
+import { shared } from "@/lib/share";
 import { ToRead } from "./to-read";
 import { ToWatch } from "./to-watch";
 
@@ -15,8 +16,8 @@ export const generateStaticParams = async () => paramsOf(await getStories());
 export async function generateMetadata({ params }: PageProps<"/stories/[slug]">): Promise<Metadata> {
   const story = await getStory((await params).slug);
   if (!story) return {};
-  const { title, opening, picture: { src, width, height, alt } } = story;
-  return { title: plain(title), description: opening, openGraph: { images: [{ url: src, width, height, alt }] } };
+  const { title, opening, picture } = story;
+  return { title: plain(title), description: opening, openGraph: shared(picture) };
 }
 
 /** A poster promises "Read" or "Watch", and this is where the promise is kept. */

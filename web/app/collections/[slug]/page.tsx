@@ -14,6 +14,7 @@ import { SectionHead } from "@/components/type/section-head";
 import { plain } from "@/lib/design/titles";
 import { getCollection, getCollections, getEssays, getStories, type Collection } from "@/lib/library";
 import { paramsOf } from "@/lib/params";
+import { shared } from "@/lib/share";
 import { arrangeWeek } from "@/lib/week";
 import { Opening } from "./opening";
 import { Readings } from "./readings";
@@ -25,8 +26,8 @@ export const generateStaticParams = async () => paramsOf(await getCollections())
 export async function generateMetadata({ params }: PageProps<"/collections/[slug]">): Promise<Metadata> {
   const collection = await getCollection((await params).slug);
   if (!collection) return {};
-  const { title, opening, banner: { src, width, height, alt } } = collection;
-  return { title: plain(title), description: opening, openGraph: { images: [{ url: src, width, height, alt }] } };
+  const { title, opening, banner } = collection;
+  return { title: plain(title), description: opening, openGraph: shared(banner) };
 }
 
 /** A week of posts: its introduction, the stories and essays that came out of it, and everything else it told. */

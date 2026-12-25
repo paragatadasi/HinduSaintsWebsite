@@ -12,6 +12,7 @@ import { Lean } from "@/components/type/lean";
 import { SectionHead } from "@/components/type/section-head";
 import { plain } from "@/lib/design/titles";
 import { getArt, getCollections, getEssays, getExperiences, getGreeting, getSaint, getStories, type Reading, type Story } from "@/lib/library";
+import { shared } from "@/lib/share";
 import { Arrival } from "./_home/arrival";
 import { CollectionDeck } from "./_home/collection-deck";
 import { Panorama } from "./_home/panorama";
@@ -21,8 +22,7 @@ import { Voices } from "./_home/voices";
 import styles from "./_home/home.module.css";
 
 export async function generateMetadata(): Promise<Metadata> {
-  const { src, width, height, alt } = await getArt("/art/scenes/river.webp");
-  return { openGraph: { images: [{ url: src, width, height, alt }] } };
+  return { openGraph: shared(await getArt("/art/scenes/river.webp")) };
 }
 
 /** Where most people begin. Every part is there only while the library has something for it. */
@@ -80,7 +80,7 @@ export default async function HomePage() {
         <Band>
           <SectionHead title="From the *Journal*"><Action href="/journal" tone="accent">All essays</Action></SectionHead>
           <ul className={`row ${styles.essays}`}>
-            {essays.slice(0, 3).map(({ slug, title, href, text, opening = "", picture }) => <li key={slug}><EssayPrint title={title} href={href} over={`${text.minutes} min read`} opening={opening} picture={picture} /></li>)}
+            {essays.slice(0, 3).map(({ slug, title, href, text, opening = "", picture }) => <li key={slug}><EssayPrint title={title} href={href} over={`${text.minutes} min read`} opening={opening} picture={picture} name={`reading-${slug}`} /></li>)}
           </ul>
         </Band>
       )}

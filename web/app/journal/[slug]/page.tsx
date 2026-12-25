@@ -17,6 +17,7 @@ import { plain } from "@/lib/design/titles";
 import { vars } from "@/lib/design/vars";
 import { getCollections, getEssay, getEssays } from "@/lib/library";
 import { paramsOf } from "@/lib/params";
+import { shared } from "@/lib/share";
 import styles from "./essay.module.css";
 
 export const ensureStatic = "navigation";
@@ -25,8 +26,8 @@ export const generateStaticParams = async () => paramsOf(await getEssays());
 export async function generateMetadata({ params }: PageProps<"/journal/[slug]">): Promise<Metadata> {
   const essay = await getEssay((await params).slug);
   if (!essay) return {};
-  const { title, opening, picture: { src, width, height, alt } } = essay;
-  return { title: plain(title), description: opening, openGraph: { images: [{ url: src, width, height, alt }] } };
+  const { title, opening, picture } = essay;
+  return { title: plain(title), description: opening, openGraph: shared(picture) };
 }
 
 /** An essay opens like a page of a magazine: how long it takes, its title, its picture. Then nothing disturbs the text. */

@@ -16,6 +16,7 @@ import { PageOpening } from "@/components/type/page-opening";
 import { getPlaces, getReadingsAbout, getTradition, getTraditions, type Tradition } from "@/lib/library";
 import { firstWords } from "@/lib/library/text";
 import { paramsOf } from "@/lib/params";
+import { shared } from "@/lib/share";
 
 export const ensureStatic = "navigation";
 export const generateStaticParams = async () => paramsOf(await getTraditions());
@@ -24,7 +25,7 @@ export async function generateMetadata({ params }: PageProps<"/traditions/[slug]
   const tradition = await getTradition((await params).slug);
   if (!tradition) return {};
   const { name, summary, picture } = tradition;
-  return { title: name, description: summary && firstWords(summary), openGraph: { images: picture && [{ url: picture.src, width: picture.width, height: picture.height, alt: picture.alt }] } };
+  return { title: name, description: summary && firstWords(summary), openGraph: shared(picture) };
 }
 
 /** Prints in a row on a laptop. */

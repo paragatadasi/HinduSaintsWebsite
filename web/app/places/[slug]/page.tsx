@@ -20,6 +20,7 @@ import { PageOpening } from "@/components/type/page-opening";
 import { getPlace, getPlaces, getReadingsAbout, getTraditions, type Place } from "@/lib/library";
 import { firstWords } from "@/lib/library/text";
 import { paramsOf } from "@/lib/params";
+import { shared } from "@/lib/share";
 
 export const ensureStatic = "navigation";
 export const generateStaticParams = async () => paramsOf(await getPlaces());
@@ -28,7 +29,7 @@ export async function generateMetadata({ params }: PageProps<"/places/[slug]">):
   const place = await getPlace((await params).slug);
   if (!place) return {};
   const { name, summary, picture } = place;
-  return { title: name, description: summary && firstWords(summary), openGraph: { images: picture && [{ url: picture.src, width: picture.width, height: picture.height, alt: picture.alt }] } };
+  return { title: name, description: summary && firstWords(summary), openGraph: shared(picture) };
 }
 
 /** A place: where it lies, who belongs to it, and what is told about it. Most have a name and one person, and end there. */
