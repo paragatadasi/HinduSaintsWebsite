@@ -63,8 +63,11 @@ export function useNamedDeck(slugs: readonly string[], start = 0, second?: Secon
 
   useEffect(() => {
     if (choice === written.current) return;
+    const page = location.pathname;
     // Only once somebody has settled: Safari refuses the hundredth change within half a minute.
     const settled = setTimeout(() => {
+      // They may have gone on to the next page, whose address this would change.
+      if (location.pathname !== page) return;
       written.current = choice;
       keepInAddress(choice);
     }, 400);
