@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <bool name="roman_centuries">false</bool>
-    <string name="title">"হিন্দু|সাধক-সাধিকা"</string>
+    <string name="title">"ভারতের|সাধক-সাধিকা"</string>
     <string name="encounter">"একজন সাধকের|দর্শন"</string>
     <string name="time">"সময়"</string>
     <string name="places">"স্থান"</string>
@@ -20,6 +20,7 @@
     <string name="places_title">"সারা|ভারতে"</string>
     <string name="places_hint">"মানচিত্রে আঙুল বোলান"</string>
     <string name="museum_title">"আমাদের|সংগ্রহশালা"</string>
+    <string name="pilgrimage">"তীর্থযাত্রার পথ"</string>
     <string name="also_here">"এই শোকেসে আরও আছেন"</string>
     <string name="only_here">"এই শোকেসে"</string>
     <string name="posts">"পোস্ট"</string>

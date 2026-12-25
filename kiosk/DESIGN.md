@@ -78,6 +78,12 @@ the regions of the museum come from the archive and are still in English: they n
 translation somebody has read, not one the app makes up. Punjabi and Odia are translated
 too, but not offered until somebody who speaks them has read them (`ready` in `Words.kt`).
 
+**The pilgrimage route is one line.** It leaves from the tablet and follows the aisles from
+the south to the Himalaya without crossing a vitrine. Every step draws the same leg on the plan
+and on the map of India. The visitor walks it with two arrows at hand height, never by
+itself; touching a vitrine continues from there, and touching a region ends the walk.
+The order of the stops is in the private `museum.json`.
+
 **The museum is a plan, not a list.** The rooms are seen from above, as small squares
 with narrow aisles, and the free paper goes around them. Beside the plan stand the map of
 India and the names of the regions. A finger on a vitrine or a region brings its saints

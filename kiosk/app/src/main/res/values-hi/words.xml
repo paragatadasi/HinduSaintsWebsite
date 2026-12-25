@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <bool name="roman_centuries">false</bool>
-    <string name="title">"हिंदू|संत"</string>
+    <string name="title">"भारत के|संत"</string>
     <string name="encounter">"एक संत से|मिलें"</string>
     <string name="time">"समय"</string>
     <string name="places">"स्थान"</string>
@@ -20,6 +20,7 @@
     <string name="places_title">"पूरे|भारत में"</string>
     <string name="places_hint">"नक्शे पर उँगली फिराएँ"</string>
     <string name="museum_title">"हमारा|संग्रहालय"</string>
+    <string name="pilgrimage">"तीर्थयात्रा मार्ग"</string>
     <string name="also_here">"इस शोकेस में ये भी हैं"</string>
     <string name="only_here">"इस शोकेस में"</string>
     <string name="posts">"पोस्ट"</string>

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <bool name="roman_centuries">false</bool>
-    <string name="title">"இந்து|அருளாளர்கள்"</string>
+    <string name="title">"இந்திய|அருளாளர்கள்"</string>
     <string name="encounter">"அருளாளரைச்|சந்தியுங்கள்"</string>
     <string name="time">"காலம்"</string>
     <string name="places">"இடங்கள்"</string>
@@ -20,6 +20,7 @@
     <string name="places_title">"இந்தியா|முழுவதும்"</string>
     <string name="places_hint">"வரைபடத்தின் மீது விரலை நகர்த்துங்கள்"</string>
     <string name="museum_title">"நமது|மியூசியம்"</string>
+    <string name="pilgrimage">"யாத்திரைப் பாதை"</string>
     <string name="also_here">"இப்பேழையில் இவர்களும்"</string>
     <string name="only_here">"இப்பேழையில்"</string>
     <string name="posts">"பதிவுகள்"</string>

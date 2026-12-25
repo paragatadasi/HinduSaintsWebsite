@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <bool name="roman_centuries">false</bool>
-    <string name="title">"ହିନ୍ଦୁ|ସନ୍ଥଗଣ"</string>
+    <string name="title">"ଭାରତର|ସନ୍ଥଗଣ"</string>
     <string name="encounter">"ଜଣେ ସନ୍ଥଙ୍କୁ|ଭେଟନ୍ତୁ"</string>
     <string name="time">"ସମୟ"</string>
     <string name="places">"ସ୍ଥାନ"</string>
@@ -20,6 +20,7 @@
     <string name="places_title">"ସାରା|ଭାରତରେ"</string>
     <string name="places_hint">"ମାନଚିତ୍ର ଉପରେ ଆଙ୍ଗୁଠି ଚଲାନ୍ତୁ"</string>
     <string name="museum_title">"ଆମ|ସଂଗ୍ରହାଳୟ"</string>
+    <string name="pilgrimage">"ତୀର୍ଥଯାତ୍ରା ପଥ"</string>
     <string name="also_here">"ଏହି ଶୋକେସ୍‌ରେ ଏମାନେ ମଧ୍ୟ"</string>
     <string name="only_here">"ଏହି ଶୋକେସ୍‌ରେ"</string>
     <string name="posts">"ପୋଷ୍ଟ"</string>

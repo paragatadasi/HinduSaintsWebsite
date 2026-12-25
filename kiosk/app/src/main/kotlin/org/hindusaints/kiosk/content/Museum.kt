@@ -30,12 +30,15 @@ class Region(val index: Int, val id: String, val name: String) {
 /** Something to find one's way by. [here] marks the place where the tablet hangs, [cave] is drawn as one. */
 class Landmark(val name: String, val area: Area, val here: Boolean, val cave: Boolean)
 
+/** A stop on the walk. [site] is its town on the map. [way] leads here from the stop before: across, down, across, down. */
+class Stop(val vitrine: Vitrine, val site: Site, val way: List<Float>)
+
 /**
  * The rooms around the tablet, read from museum.json. The website does not publish this, so it is not part
  * of the archive, the app or the repository. Without the file there is no such page. Who stands where can
  * also come from the website, which knows about today's moves.
  */
-class Museum(val columns: Float, val rows: Float, val regions: List<Region>, val vitrines: List<Vitrine>, val landmarks: List<Landmark>, val sites: List<Site>) {
+class Museum(val columns: Float, val rows: Float, val regions: List<Region>, val vitrines: List<Vitrine>, val landmarks: List<Landmark>, val sites: List<Site>, val route: List<Stop>) {
     companion object {
         /** Null when nothing could be shown. [positions] is the website's answer, and wins over what the file says. */
         fun read(text: String, saints: List<Saint>, positions: String? = null): Museum? {
@@ -63,7 +66,15 @@ class Museum(val columns: Float, val rows: Float, val regions: List<Region>, val
             regions.forEach { region -> region.vitrines = vitrines.filter { it.region === region } }
             val landmarks = root["landmarks"].asList().map { it.asMap() }
                 .mapNotNull { Landmark(it["name"].asText() ?: return@mapNotNull null, area(it["area"]) ?: return@mapNotNull null, it["here"] == true, it["cave"] == true) }
-            return if (vitrines.isEmpty() || regions.isEmpty()) null else Museum(columns, rows, regions, vitrines, landmarks, sites)
+            // One stop that cannot be found would tear the line, so then there is no walk.
+            val stops = root["route"].asList().map { it.asMap() }.map { row ->
+                val way = row["way"].asList().flatMap { point -> point.asList().mapNotNull { it.asNumber() } }
+                val vitrine = vitrines.firstOrNull { it.number == row["vitrine"].asText() }
+                val site = sites.firstOrNull { it.name == row["site"].asText() }
+                if (vitrine == null || site == null || way.isEmpty() || way.size % 2 != 0) null else Stop(vitrine, site, way)
+            }
+            val route = if (null in stops) emptyList() else stops.filterNotNull()
+            return if (vitrines.isEmpty() || regions.isEmpty()) null else Museum(columns, rows, regions, vitrines, landmarks, sites, route)
         }
 
         /** Left, top, width and height. */

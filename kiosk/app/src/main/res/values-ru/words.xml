@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <bool name="roman_centuries">true</bool>
-    <string name="title">"Святые|индуизма"</string>
+    <string name="title">"Святые|Индии"</string>
     <string name="encounter">"Встретить|святых"</string>
     <string name="time">"Время"</string>
     <string name="places">"Места"</string>
@@ -20,6 +20,7 @@
     <string name="places_title">"По всей|Индии"</string>
     <string name="places_hint">"Проведите пальцем по карте"</string>
     <string name="museum_title">"План|музея"</string>
+    <string name="pilgrimage">"Путь паломника"</string>
     <string name="also_here">"Также в этой витрине"</string>
     <string name="only_here">"В этой витрине"</string>
     <string name="posts">"Публикации"</string>

@@ -56,7 +56,7 @@ crash, and Home and Back do not leave it. Run the script again to update the
 app; settings and content stay.
 
 If the tablet cannot be locked, the app still runs full screen. Turn on "Open by
-itself after a restart" in the staff panel, press Home, and choose Hindu Saints.
+itself after a restart" in the staff panel, press Home, and choose Saints of India.
 
 ## Staff panel
 

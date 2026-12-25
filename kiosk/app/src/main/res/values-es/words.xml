@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <bool name="roman_centuries">true</bool>
-    <string name="title">"Santos|hindúes"</string>
+    <string name="title">"Santos|de la India"</string>
     <string name="encounter">"Conoce|a un santo"</string>
     <string name="time">"Épocas"</string>
     <string name="places">"Lugares"</string>
@@ -20,6 +20,7 @@
     <string name="places_title">"Por toda|la India"</string>
     <string name="places_hint">"Desliza un dedo sobre el mapa"</string>
     <string name="museum_title">"El|museo"</string>
+    <string name="pilgrimage">"Ruta de peregrinación"</string>
     <string name="also_here">"También en esta vitrina"</string>
     <string name="only_here">"En esta vitrina"</string>
     <string name="posts">"Publicaciones"</string>

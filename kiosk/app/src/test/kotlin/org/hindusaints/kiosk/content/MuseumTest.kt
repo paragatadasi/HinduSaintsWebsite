@@ -41,6 +41,15 @@ class MuseumTest {
     }
 
     @Test
+    fun walksFromStopToStop() {
+        val stop = """{"vitrine": "A", "site": "Village", "way": [[0.5, 3], [0.5, 1.2]]}"""
+        fun walk(stops: String) = Museum.read(ROOMS.replaceFirst("{", """{"route": [$stops], """), saints)!!.route
+        assertEquals(listOf(0.5f, 3f, 0.5f, 1.2f), walk(stop).single().way)
+        assertTrue(walk("""$stop, {"vitrine": "Z", "site": "Village", "way": [[1, 1]]}""").isEmpty())
+        assertTrue(Museum.read(ROOMS, saints)!!.route.isEmpty())
+    }
+
+    @Test
     fun withoutVitrinesThereIsNoPage() {
         assertNull(Museum.read("""{"columns": 4, "rows": 4, "regions": [], "vitrines": []}""", saints))
     }

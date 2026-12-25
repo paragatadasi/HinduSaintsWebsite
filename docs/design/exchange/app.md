@@ -98,6 +98,9 @@ Nothing in a portrait is generated, retouched or cut out.
 
 ## Log
 
+- **25 December, evening.** The kiosk is called **Saints of India**. The website and
+  the Instagram account keep their names. The museum page has a pilgrimage route: one
+  line through the aisles from south to north, drawn on the map of India as well.
 - **25 December, later.** The museum page has a map beside a smaller plan. A touched
   vitrine lights up the towns that decided it, with their names.
 - **25 December.** All translations had a second reading and about 170 texts changed. The

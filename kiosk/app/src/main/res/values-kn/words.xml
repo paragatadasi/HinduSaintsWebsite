@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <bool name="roman_centuries">false</bool>
-    <string name="title">"ಹಿಂದೂ|ಸಂತರು"</string>
+    <string name="title">"ಭಾರತದ|ಸಂತರು"</string>
     <string name="encounter">"ಸಂತರೊಬ್ಬರನ್ನು|ಭೇಟಿಯಾಗಿ"</string>
     <string name="time">"ಕಾಲ"</string>
     <string name="places">"ಸ್ಥಳಗಳು"</string>
@@ -20,6 +20,7 @@
     <string name="places_title">"ಭಾರತದ|ಉದ್ದಗಲಕ್ಕೂ"</string>
     <string name="places_hint">"ನಕ್ಷೆಯ ಮೇಲೆ ಬೆರಳನ್ನು ಸರಿಸಿ"</string>
     <string name="museum_title">"ನಮ್ಮ|ಮ್ಯೂಸಿಯಂ"</string>
+    <string name="pilgrimage">"ತೀರ್ಥಯಾತ್ರೆಯ ಹಾದಿ"</string>
     <string name="also_here">"ಈ ಶೋಕೇಸ್‌ನಲ್ಲಿ ಇವರೂ ಇದ್ದಾರೆ"</string>
     <string name="only_here">"ಈ ಶೋಕೇಸ್‌ನಲ್ಲಿ"</string>
     <string name="posts">"ಪೋಸ್ಟ್‌ಗಳು"</string>

@@ -2,7 +2,7 @@
 <!-- What visitors read. "|" parts the two voices of a title, or a number from the words around it. -->
 <resources>
     <bool name="roman_centuries">false</bool>
-    <string name="title">"Hindu|saints"</string>
+    <string name="title">"Saints of|India"</string>
     <string name="encounter">"Encounter|a saint"</string>
     <string name="time">"Time"</string>
     <string name="places">"Places"</string>
@@ -21,6 +21,7 @@
     <string name="places_title">"Across|India"</string>
     <string name="places_hint">"Slide a finger over the map"</string>
     <string name="museum_title">"The|museum"</string>
+    <string name="pilgrimage">"Pilgrimage route"</string>
     <string name="also_here">"Also in this vitrine"</string>
     <string name="only_here">"In this vitrine"</string>
     <string name="posts">"Posts"</string>

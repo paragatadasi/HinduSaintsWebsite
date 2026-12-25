@@ -2,6 +2,8 @@ package org.hindusaints.kiosk.gallery
 
 import android.graphics.Canvas
 import android.graphics.Paint
+import android.graphics.Path
+import android.graphics.PathMeasure
 import android.graphics.RectF
 import android.text.TextUtils
 import org.hindusaints.kiosk.R
@@ -19,11 +21,13 @@ import org.hindusaints.kiosk.core.TextBlock
 import org.hindusaints.kiosk.core.Type
 import org.hindusaints.kiosk.core.Words
 import org.hindusaints.kiosk.core.drawTextCentred
+import org.hindusaints.kiosk.core.drawTextRight
 import org.hindusaints.kiosk.core.fit
 import org.hindusaints.kiosk.core.fittingText
 import org.hindusaints.kiosk.core.follow
 import org.hindusaints.kiosk.core.spoken
 import org.hindusaints.kiosk.core.withAlpha
+import org.hindusaints.kiosk.image.Cover
 import kotlin.math.abs
 import kotlin.math.hypot
 import kotlin.math.max
@@ -32,7 +36,8 @@ import kotlin.math.min
 /**
  * The rooms around the tablet, seen from above, and beside them the map of India. A finger on the plan opens
  * the nearest vitrine, a finger on a name a whole region. Their saints come out of the vitrines as covers at
- * hand height, and the towns behind them light up on the map.
+ * hand height, and the towns behind them light up on the map. The pilgrimage route leads through the aisles
+ * from south to north, and draws the same way across India.
  */
 class Rooms(gallery: Gallery, private val museum: Museum) : Arrangement(gallery) {
     private val tray = Tray(gallery)
@@ -65,6 +70,57 @@ class Rooms(gallery: Gallery, private val museum: Museum) : Arrangement(gallery)
     private var labels = emptyList<Label>()
     private var named = 1f
 
+    /** How far the walk has come, counted in stops. At -1 it stands at the tablet, and [walking] is false. */
+    private var walking = false
+    private var stop = -1
+    private var walked = -1f
+    private val aisles by lazy { Trail(museum.route.map { it.way }, 0f) }
+    private val journey by lazy { Trail(museum.route.map { listOf(x(it.site), y(it.site)) }, 0.13f) }
+    private val part = Path()
+    private val head = FloatArray(2)
+    private val line = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+        style = Paint.Style.STROKE
+        strokeCap = Paint.Cap.ROUND
+        strokeJoin = Paint.Join.ROUND
+    }
+    private val invitation = Type.italic(31f)
+
+    /** A line through all stops, and how long it is at each of them. [bend] curves the legs a little. */
+    private class Trail(stops: List<List<Float>>, bend: Float) {
+        private val whole = Path()
+        private val marks = FloatArray(stops.size)
+        private val measure = PathMeasure()
+
+        init {
+            var x = stops[0][0]
+            var y = stops[0][1]
+            whole.moveTo(x, y)
+            stops.forEachIndexed { index, points ->
+                for ((toX, toY) in points.chunked(2)) {
+                    if (toX == x && toY == y) continue
+                    whole.quadTo((x + toX) / 2 + (toY - y) * bend, (y + toY) / 2 - (toX - x) * bend, toX, toY)
+                    x = toX
+                    y = toY
+                }
+                measure.setPath(whole, false)
+                marks[index] = measure.length
+            }
+        }
+
+        private fun length(at: Float): Float {
+            if (at <= 0f) return marks[0] * (at + 1f).coerceAtLeast(0f)
+            val before = at.toInt().coerceAtMost(marks.size - 1)
+            return marks[before] + (marks[min(before + 1, marks.size - 1)] - marks[before]) * (at - before)
+        }
+
+        fun cut(from: Float, to: Float, into: Path) {
+            into.rewind()
+            measure.getSegment(length(from), length(to), into, true)
+        }
+
+        fun point(at: Float, into: FloatArray) = measure.getPosTan(length(at), into, null)
+    }
+
     private class Label(val text: String, val x: Float, val y: Float, val fromX: Float, val fromY: Float, val toX: Float)
 
     private val title by spoken { Words.heading(R.string.museum_title) }
@@ -86,6 +142,7 @@ class Rooms(gallery: Gallery, private val museum: Museum) : Arrangement(gallery)
     override fun begin() {
         vitrine = null
         region = null
+        leave()
         choose(museum.regions.first(), null, animate = false)
         for (each in museum.vitrines) {
             strength[each.index] = wanted(each)
@@ -111,11 +168,33 @@ class Rooms(gallery: Gallery, private val museum: Museum) : Arrangement(gallery)
         Frame.wake()
     }
 
+    private fun leave() {
+        walking = false
+        stop = -1
+        walked = -1f
+    }
+
+    /** Walks on to a stop, or back to one. Whoever touches a vitrine on the way continues from there. */
+    private fun walk(to: Int) {
+        val next = museum.route.getOrNull(to) ?: return
+        walking = true
+        stop = to
+        choose(next.vitrine.region, next.vitrine)
+        Frame.wake()
+    }
+
+    private fun touch(vitrine: Vitrine) {
+        val on = if (walking) museum.route.indexOfFirst { it.vitrine === vitrine } else -1
+        if (on >= 0) return walk(on)
+        leave()
+        choose(vitrine.region, vitrine)
+    }
+
     private fun describe() {
         val vitrine = vitrine
         val region = region
         val numbered = vitrine?.let { Words[R.string.vitrine, it.number] }
-        name = fittingText(vitrine?.title ?: region?.name ?: numbered.orEmpty(), Screen.WIDTH - 2 * Screen.EDGE, 58f, 38f, 2, spacing = 1.04f) { Type.serif(it) }
+        name = fittingText(vitrine?.title ?: region?.name ?: numbered.orEmpty(), wordsWide, 58f, 30f, 1, spacing = 1.04f) { Type.serif(it) }
         val count = vitrine?.everybody ?: region?.vitrines.orEmpty().sumOf { it.everybody }
         caption = listOfNotNull(
             numbered ?: region?.let { Words.count(R.plurals.vitrines, it.vitrines.size) },
@@ -136,6 +215,11 @@ class Rooms(gallery: Gallery, private val museum: Museum) : Arrangement(gallery)
             busy = near(glow, each.index, if (each === vitrine) 1f else 0f) or busy
         }
         for (site in museum.sites) busy = near(light, site.index, wanted(site)) or busy
+        if (walking && walked != stop.toFloat()) {
+            val left = stop - walked
+            walked = if (abs(left) < 0.004f) stop.toFloat() else walked + left * follow(5f)
+            busy = true
+        }
         if (named < 1f) {
             named = min(1f, named + (1.02f - named) * follow(11f))
             busy = true
@@ -207,6 +291,7 @@ class Rooms(gallery: Gallery, private val museum: Museum) : Arrangement(gallery)
             number.color = (if (strong > 0.5f) Palette.CREAM else Palette.INK).withAlpha(alpha * if (strong > 0.5f) 1f else 0.62f)
             canvas.drawTextCentred(each.number, area.centerX(), area.centerY() + 7f, number)
         }
+        if (walking) drawAisles(canvas, alpha)
         val left = LEGEND_LEFT
         for (each in museum.regions) {
             val middle = legendTop + (each.index + 0.5f) * pitch
@@ -220,7 +305,43 @@ class Rooms(gallery: Gallery, private val museum: Museum) : Arrangement(gallery)
             canvas.drawText(caption, Screen.EDGE + 2f, tray.top - 38f - it.height, note.fit(caption, Screen.WIDTH - 2 * Screen.EDGE, 31f).apply { color = Palette.CLAY.withAlpha(alpha) })
         }
         drawOthers(canvas, alpha)
+        drawSteps(canvas, alpha)
     }
+
+    /** The whole way stands there faintly, and turns red as far as it has been walked. */
+    private fun drawAisles(canvas: Canvas, alpha: Float) {
+        canvas.save()
+        canvas.translate(Screen.EDGE, TOP)
+        canvas.scale(cell, cell)
+        aisles.cut(-1f, museum.route.size - 1f, part)
+        canvas.drawPath(part, line.apply { strokeWidth = 2f / cell; color = Palette.CLAY.withAlpha(alpha * 0.3f) })
+        aisles.cut(-1f, walked, part)
+        canvas.drawPath(part, line.apply { strokeWidth = 3.4f / cell; color = Palette.SUN.withAlpha(alpha) })
+        aisles.point(walked, head)
+        paint.color = Palette.SUN.withAlpha(alpha)
+        canvas.drawCircle(head[0], head[1], 7f / cell, paint)
+        canvas.restore()
+    }
+
+    /** At hand height, at the end of the line with the name. */
+    private fun drawSteps(canvas: Canvas, alpha: Float) {
+        if (museum.route.isEmpty()) return
+        val right = Screen.WIDTH - Screen.EDGE
+        val y = stepsY
+        if (!walking) {
+            val text = Words[R.string.pilgrimage]
+            invitation.fit(text, STEPS - 62f, 31f).color = Palette.CLAY.withAlpha(alpha)
+            canvas.drawTextRight(text, right - 52f, y + 10f, invitation)
+            Cover.drawArrow(canvas, right, y, 36f, Palette.CLAY.withAlpha(alpha), 2.6f)
+            return
+        }
+        Cover.drawArrow(canvas, right - STEPS + 34f, y, -40f, Palette.CLAY.withAlpha(alpha * if (stop > 0) 1f else 0.25f), 2.8f)
+        Cover.drawArrow(canvas, right - 10f, y, 40f, Palette.CLAY.withAlpha(alpha * if (stop < museum.route.size - 1) 1f else 0.25f), 2.8f)
+        canvas.drawTextCentred("${stop + 1} / ${museum.route.size}", right - STEPS / 2 + 12f, y + 10f, invitation.apply { textSize = 31f; color = Palette.INK.withAlpha(alpha) })
+    }
+
+    private val stepsY get() = tray.top - 62f
+    private val wordsWide get() = Screen.WIDTH - 2 * Screen.EDGE - if (museum.route.isEmpty()) 0f else STEPS + 30f
 
     private fun drawOthers(canvas: Canvas, alpha: Float) {
         if (others.isEmpty()) return
@@ -257,6 +378,15 @@ class Rooms(gallery: Gallery, private val museum: Museum) : Arrangement(gallery)
             paint.color = color.withAlpha(alpha * on)
             canvas.drawCircle(x(site), y(site), 5.4f * on, paint)
         }
+        if (walking) {
+            // What lies far behind fades, or the many legs would cover the map.
+            for ((back, strong) in TRACES) {
+                journey.cut(max(0f, walked - back), walked, part)
+                canvas.drawPath(part, line.apply { strokeWidth = 1.8f; color = Palette.CLAY.withAlpha(alpha * strong) })
+            }
+            journey.cut(max(0f, walked - 1f), walked, part)
+            canvas.drawPath(part, line.apply { strokeWidth = 3f; color = Palette.SUN.withAlpha(alpha) })
+        }
         val seen = alpha * named.coerceIn(0f, 1f)
         for (label in labels) {
             if (abs(label.y - 8f - label.fromY) > 14f) {
@@ -291,12 +421,25 @@ class Rooms(gallery: Gallery, private val museum: Museum) : Arrangement(gallery)
     override fun grip(x: Float, y: Float): Grip? {
         if (y > Screen.waysTop) return null
         if (y > tray.top - 20f) return tray.grip(x)
+        val steps = Screen.WIDTH - Screen.EDGE - STEPS
+        if (museum.route.isNotEmpty() && x > steps - 20f && abs(y - stepsY) < 46f) {
+            val forward = !walking || x > steps + STEPS / 2
+            if (!walking) area.set(steps - 14f, stepsY - 42f, Screen.WIDTH - 20f, stepsY + 42f)
+            else if (forward) area.set(steps + STEPS - 100f, stepsY - 42f, Screen.WIDTH - 20f, stepsY + 42f)
+            else area.set(steps - 20f, stepsY - 42f, steps + 90f, stepsY + 42f)
+            return gallery.stage.ripples.on(area, x, y, grip = object : Grip() {
+                override fun tap(x: Float, y: Float) = walk(if (!walking) 0 else if (forward) stop + 1 else stop - 1)
+            })
+        }
         if (x > MAP_LEFT - 20f) {
             if (y < legendTop || y > legendTop + pitch * museum.regions.size) return null
             val touched = museum.regions[((y - legendTop) / pitch).toInt().coerceIn(museum.regions.indices)]
             area.set(LEGEND_LEFT - 14f, legendTop + touched.index * pitch, Screen.WIDTH, legendTop + (touched.index + 1) * pitch)
             return gallery.stage.ripples.on(area, x, y, grip = object : Grip() {
-                override fun tap(x: Float, y: Float) = choose(touched, null)
+                override fun tap(x: Float, y: Float) {
+                    leave()
+                    choose(touched, null)
+                }
             })
         }
         if (y < TOP - 20f || y > TOP + museum.rows * cell + 20f) return null
@@ -321,7 +464,7 @@ class Rooms(gallery: Gallery, private val museum: Museum) : Arrangement(gallery)
                 found = each
             }
         }
-        found?.let { choose(it.region, it) }
+        found?.let { touch(it) }
     }
 
     private companion object {
@@ -336,6 +479,12 @@ class Rooms(gallery: Gallery, private val museum: Museum) : Arrangement(gallery)
         /** Room for the name of what is chosen, between the plan and the covers. */
         const val WORDS = 184f
         const val REACH = 34f
+
+        /** How wide the way into the walk is, and later its arrows. */
+        const val STEPS = 330f
+
+        /** How many stops back a trace on the map reaches, and how strong it is. */
+        val TRACES = listOf(100f to 0.16f, 12f to 0.16f, 5f to 0.2f)
 
         /** Two towns share a line up to this width. */
         const val PAIR = 226f

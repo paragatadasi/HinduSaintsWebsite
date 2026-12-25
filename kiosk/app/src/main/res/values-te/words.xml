@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <bool name="roman_centuries">false</bool>
-    <string name="title">"హిందూ|మహనీయులు"</string>
+    <string name="title">"భారతదేశ|మహనీయులు"</string>
     <string name="encounter">"మహనీయులను|దర్శించండి"</string>
     <string name="time">"కాలం"</string>
     <string name="places">"ప్రదేశాలు"</string>
@@ -20,6 +20,7 @@
     <string name="places_title">"భారతదేశం|అంతటా"</string>
     <string name="places_hint">"మ్యాప్‌పై వేలు జరపండి"</string>
     <string name="museum_title">"మన|మ్యూజియం"</string>
+    <string name="pilgrimage">"తీర్థయాత్ర మార్గం"</string>
     <string name="also_here">"ఈ షోకేస్‌లో వీరు కూడా"</string>
     <string name="only_here">"ఈ షోకేస్‌లో"</string>
     <string name="posts">"పోస్టులు"</string>

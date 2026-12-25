@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <bool name="roman_centuries">false</bool>
-    <string name="title">"Hinduističtí|světci"</string>
+    <string name="title">"Světci|Indie"</string>
     <string name="encounter">"Poznej|světce"</string>
     <string name="time">"Čas"</string>
     <string name="places">"Místa"</string>
@@ -20,6 +20,7 @@
     <string name="places_title">"Napříč|Indií"</string>
     <string name="places_hint">"Přejeď prstem po mapě"</string>
     <string name="museum_title">"Plán|muzea"</string>
+    <string name="pilgrimage">"Poutní cesta"</string>
     <string name="also_here">"Také v této vitríně"</string>
     <string name="only_here">"V této vitríně"</string>
     <string name="posts">"Příspěvky"</string>
