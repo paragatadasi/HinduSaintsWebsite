@@ -68,6 +68,8 @@ About, and the way through the pilgrimages.
 ## Before this can replace the live site
 
 1. An editor reads the drafts and sets each to `published`. Without that the live stage shows the archive only.
+   Texts of drafts never reach the live stage. Their pictures do: `public/art/` is part of every build, and whoever knows
+   a name can open one. Take out what has not been approved.
 2. The team answers the open questions above.
 3. Somebody decides how editors will work: files as today, or the live site's admin and database behind `lib/library/`.
 4. **What the law asks for.** The live footer has the imprint, the privacy policy, cookie settings and a contact form for
