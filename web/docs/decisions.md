@@ -53,5 +53,7 @@ A decision that is made moves up in this file. Rejected answers are not kept in 
 3. Somebody decides how editors will work: files as today, or the live site's admin and database behind `lib/library/`.
 4. The live site has a contact form for corrections (`/contact`). The study has none, so this site has none yet.
 5. Old addresses: `/saints/…`, `/places/…`, `/traditions/…`, `/map` and `/about` are the same here, and `next.config.ts`
-   redirects the ones that changed. Pictures still come from `hindusaints.org/media`, which has to stay.
-6. Hosting: a Node server with `npm run build && npm start`, or a container.
+   redirects the ones that changed.
+6. Pictures of the archive (`/media/…`) are files of the live site, which this site passes on. Before it takes over the
+   address, `MEDIA_ORIGIN` has to say where those files are then, or they have to lie in `public/media/`.
+7. Hosting: a Node server with `npm run build && npm start`, or a container.

@@ -16,7 +16,8 @@
     "test": "tsx --conditions=react-server --test 'lib/**/*.test.ts' 'components/**/*.test.ts' 'scripts/**/*.test.ts'",
     "design:check": "tsx scripts/check-design.ts",
     "content:check": "tsx --conditions=react-server scripts/check-content.ts",
-    "content:pull": "tsx --conditions=react-server scripts/pull-archive.ts"
+    "content:pull": "tsx --conditions=react-server scripts/pull-archive.ts",
+    "content:pictures": "tsx scripts/copy-pictures.ts"
   },
   "dependencies": {
     "clsx": "2.1.1",

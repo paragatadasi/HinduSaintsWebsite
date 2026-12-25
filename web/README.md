@@ -8,6 +8,8 @@ tell about them. It is built from the design study of December 2026 (`saints-tes
 npm install
 npm run dev      # http://localhost:3100
 npm run check    # types, lint, design, content and tests
+
+npm run content:pictures   # once, if the network is slow: keeps the archive's 3,600 pictures on this computer
 ```
 
 | Read | For |

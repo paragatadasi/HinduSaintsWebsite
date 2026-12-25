@@ -12,6 +12,9 @@ npm run check    # types, lint, design, content, tests. Run it before you say th
 npm run build    # only what is published. SITE_STAGE=preview adds the drafts
 ```
 
+Pictures of the archive come from the live website. Before you open pages again and again, keep them on this computer
+(`npm run content:pictures`): it is faster, and the live website is spared.
+
 `/design` shows every component in all its states, with real records.
 
 ## Where things are

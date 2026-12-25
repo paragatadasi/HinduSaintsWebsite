@@ -84,7 +84,7 @@ async function pull() {
     posts: check("posts", ArchivePost, feed.stories
       .map((post) => ({
         id: post.id, href: post.url, postedAt: post.postedAt, caption: post.caption ?? "",
-        slides: post.slides.map(absolute), film: post.video && absolute(post.video), saints: post.saints
+        slides: post.slides, film: post.video, saints: post.saints
       }))
       .toSorted((left, right) => right.postedAt.localeCompare(left.postedAt) || compare(left.id, right.id)))
   };
@@ -105,7 +105,7 @@ async function describeSaint(saint: FeedSaint, cache: Cache, faces: FaceReport):
   const gallery: Picture[] = [];
   for (const image of page.images.filter((other) => other !== onPage)) {
     const size = await sizeOf(await cache.picture(image.url));
-    gallery.push({ src: absolute(image.url), ...size, alt: altInGallery(image), kind: "portrait", credit: image.credit, focus: image.focalPoint });
+    gallery.push({ src: image.url, ...size, alt: altInGallery(image), kind: "portrait", credit: image.credit, focus: image.focalPoint });
   }
   return {
     slug: saint.id,
@@ -129,7 +129,7 @@ async function describePortrait({ src, focus }: { src: string; focus?: Focus }, 
   const file = await cache.picture(src);
   const size = await sizeOf(file);
   const face = mainFace(faces[src.slice(1)].faces, size, focus);
-  const picture: Picture = { src: absolute(src), ...size, alt, kind: "portrait", focus, face: face && [face[0], face[1], face[2], face[3]] };
+  const picture: Picture = { src, ...size, alt, kind: "portrait", focus, face: face && [face[0], face[1], face[2], face[3]] };
   return { ...picture, ...await coverOf(file, picture, src) };
 }
 
@@ -325,7 +325,7 @@ function openCache(given?: string) {
 }
 
 async function fetchFile(address: string) {
-  const response = await fetch(absolute(address), { headers: { "User-Agent": "hindu-saints-web-builder" } });
+  const response = await fetch(new URL(address, SITE), { headers: { "User-Agent": "hindu-saints-web-builder" } });
   if (!response.ok) throw new Error(`${address} answered ${response.status}`);
   return Buffer.from(await response.arrayBuffer());
 }
@@ -354,7 +354,6 @@ function countFields(records: object[]) {
 }
 
 const readJson = (file: string) => existsSync(file) ? JSON.parse(readFileSync(file, "utf8")) : {};
-const absolute = (address: string) => new URL(address, SITE).href;
 const compare = (left: string, right: string) => left.localeCompare(right, "en", { sensitivity: "base" });
 const byName = (left: { name: string; slug: string }, right: { name: string; slug: string }) => compare(left.name, right.name) || compare(left.slug, right.slug);
 

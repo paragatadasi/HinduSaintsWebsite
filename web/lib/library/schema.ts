@@ -19,6 +19,9 @@ const Title = z.string().min(1).regex(/^[^*]*(?:\*[^*\s][^*]*\*[^*]*)?$/, "at mo
 /** The colours a cover, a poster or a print is set on. Values and pairings live in styles/tokens.css. */
 export const Ground = z.enum(["parchment", "oxblood", "ochre", "teal", "forest", "night"]);
 
+/** What a part of a page can lie on: the page itself, the warm band of quotations, or a cover colour. */
+export type PageGround = z.infer<typeof Ground> | "paper" | "sand";
+
 /** Percent of the picture's width and height. */
 const Point = z.object({ x: z.number().min(0).max(100), y: z.number().min(0).max(100) });
 
@@ -29,8 +32,8 @@ const Point = z.object({ x: z.number().min(0).max(100), y: z.number().min(0).max
 export const PictureKind = z.enum(["photograph", "portrait", "painting", "print", "scene", "slide", "still"]);
 
 export const Picture = z.object({
-  /** A file in public/ ("/art/…") or an absolute address below https://hindusaints.org/media/. */
-  src: z.string().regex(/^(?:\/art\/|https:\/\/hindusaints\.org\/media\/)/),
+  /** A file in public/ ("/art/…") or a picture of the archive ("/media/…"; next.config.ts knows where those are). */
+  src: z.string().regex(/^\/(?:art|media)\//),
   width: z.number().int().positive(),
   height: z.number().int().positive(),
   /** What somebody who cannot see it should know. Empty only when the words beside it already say it. */
@@ -94,8 +97,8 @@ export const ArchivePost = z.object({
   href: z.url(),
   postedAt: z.iso.datetime(),
   caption: z.string(),
-  slides: z.array(z.string().startsWith("https://hindusaints.org/media/")).min(1),
-  film: z.string().startsWith("https://hindusaints.org/media/").optional(),
+  slides: z.array(z.string().startsWith("/media/")).min(1),
+  film: z.string().startsWith("/media/").optional(),
   saints: z.array(Slug)
 });
 
@@ -134,7 +137,7 @@ export const SaintNote = Origin.extend({
 });
 
 export const Film = z.object({
-  src: z.string().regex(/^(?:\/films\/|https:\/\/hindusaints\.org\/media\/)/),
+  src: z.string().regex(/^\/(?:films|media)\//),
   seconds: z.number().positive(),
   /** WebVTT. A film with speech needs it before it can be published. */
   captions: z.string().startsWith("/films/").optional()

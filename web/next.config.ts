@@ -1,6 +1,9 @@
 import type { NextConfig } from "next";
 import { stage } from "./lib/stage";
 
+/** Set MEDIA_ORIGIN before this site takes over the address, or it would ask itself for the pictures. */
+const mediaOrigin = process.env.MEDIA_ORIGIN ?? "https://hindusaints.org";
+
 const config: NextConfig = {
   // Every page is built once and served from there. Next 17 works this way without these two lines.
   cacheComponents: true,
@@ -17,14 +20,15 @@ const config: NextConfig = {
     { source: "/sampradayas/:slug*", destination: "/traditions/:slug*", permanent: true },
     { source: "/saints/random", destination: "/encounter", permanent: true }
   ],
+  // The archive's pictures are files of the live website. A copy in public/media/ (npm run content:pictures) comes first.
+  rewrites: async () => ({ fallback: [{ source: "/media/:path*", destination: `${mediaOrigin}/media/:path*` }] }),
   // The stage is fixed when the site is built. A build with drafts can never forget to ask for the password (proxy.ts).
   env: { SITE_STAGE: stage },
   // This folder is a project of its own inside the repository.
   turbopack: { root: import.meta.dirname },
   outputFileTracingRoot: import.meta.dirname,
   images: {
-    localPatterns: [{ pathname: "/art/**", search: "" }],
-    remotePatterns: [new URL("https://hindusaints.org/media/**")],
+    localPatterns: [{ pathname: "/art/**", search: "" }, { pathname: "/media/**", search: "" }],
     // The archive never changes a picture under the same name.
     minimumCacheTTL: 31 * 24 * 60 * 60
   }
