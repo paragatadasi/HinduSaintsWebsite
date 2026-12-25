@@ -7,8 +7,9 @@ What came up while building, for the people who can answer it. A slug leads to i
 
 ### Before a draft is published
 
-Everything written for this site is a draft: 114 texts, 41 relations and 4 circles. Subtitles, introductions and the
-sentences below collections were written while building, so they need your eye most.
+Everything written for this site is a draft: 164 texts, 349 relations and 4 circles. Of the texts, 20 only shorten a name
+and 30 introduce somebody without a page. Subtitles, introductions and the sentences below collections were written while
+building, so they need your eye most.
 
 - **35 quotations have no source below them.** A few name it in the sentence before. `guru-and-disciple` has 17 of them.
   The others are in `when-the-disciple-is-far-away`, `around-sri-ramakrishna`, `lovers-of-the-divine-name`,
@@ -23,9 +24,28 @@ sentences below collections were written while building, so they need your eye m
   Malayalam. The verse in `what-love-needs-in-the-moment` lacks its last quarter.
 - **Texts that do not describe their subject:** the places Puri, Dakshineswar and Kedgaon Bet, the traditions Gaudiya
   Vaishnavism and Dattatreya. In `haridwar` the sentence about the Kumbha of 1938 has no source.
-- **Names in more than one spelling:** Dharmaraj and Dharamraj, Haridasa and Haridas, Bijoy and Vijay Krishna, Chakravorty
-  and Chakrabarti, Annamacharya and "Annamacharua".
+- **Names in more than one spelling.** Titles come from the archive, and its own texts often spell them differently: Haridas
+  and Haridasa, Vijay and Bijoy Krishna, Maharishi and Maharshi, SriYukteshwar and Yukteswar, "Annamacharua" and
+  Annamacharya, Dharmaraj and Dharamraj, Chakrabarti and Chakravorty. The short names here follow the texts.
 - **Only 14 of 269 saints have words of their own**, so most rooms of *Sit with me* are silent: a name, a face, the water.
+
+### The relations
+
+308 of the 349 were looked up on 25 December 2026. Each has a link to where it is told, and a second reader compared all of
+them with their sources. This is left for a curator:
+
+- **Tradition and history differ,** and the words say so. Is the tone right? Samarth Ramdas and Shivaji, Ramananda with
+  Kabir and Ravidas, Guru Nanak with Kabir and Ravidas, Mirabai and Ravidas, Dnyaneshwar and Namdev, Surdas and
+  Vallabhacharya, Chaitanya Mahaprabhu and Vishnu Puri, and the line of teachers from Vyasatirtha to Chaitanya.
+- **The loosest ones.** Srinivasa Ramanujan and Ramanuja share a name, Neem Karoli Baba and Bhagavan Nityananda the story of
+  a train. Sombari Baba, Baba Hari Dass and Neem Karoli Baba are linked with `sri-haidakhan-babaji` through the earlier
+  Haidakhan Baba, whom devotees see returned in him.
+- **39 have only our own post as their source.** The link below them leads to Instagram.
+- **Alone, or nearly.** For `sri-sindhu-tai-sapkal` nothing sound was found. One person each: `sri-ballu-mama`,
+  `sri-jalaram-babaji`, `sri-pamban-swamigal`, `sri-ramalinga-swami`, `sri-shiva-bala-yogi-maharaj`, `shyama-shastri`,
+  `sri-siyaram-baba-of-khargone-madhya-pradesh`, `sri-srinivasa-ramanujan-iyengar`.
+- **People who might deserve a page,** because several saints meet in them: Gopinath Kaviraj (6 relations), Vasudevananda
+  Saraswati, Purandara Dasa and Tyagaraja (4 each). Yogi Ramsuratkumar and Siddhi Ma are not here at all yet.
 
 ### What does not fit together
 
@@ -43,9 +63,24 @@ These need a change in the database of the live site, not here.
 
 - **The same person twice:** `sri-ragam-rama-picchaya-garu` and `sri-ragam-rama-pitchaiah-garu`,
   `sri-ramdas-babaji-maharaj` and `sri-ramdas-babaji-maharaj-of-bengal`.
+- **Links between saints that look wrong:**
+  - `sri-pant-maharaj` as a disciple of `sri-ballapa-maharaj`. His guru was Balmukund, whom his life also calls Balappa and
+    who left in 1877. Balappa of Akkalkot lived until 1910. It is the only relation here without words.
+  - `swami-asimananda-saraswati-thakur`, born in 1904, as a disciple of `sri-vijay-krishna-goswami`, who died in 1899. Here
+    they are of one lineage.
+  - `sri-ishwar-tota-puri-baba` as the guru of Ramakrishna, which a note in his own life calls disputed. Here it is a
+    connection that tells both views.
 - **Dates that contradict the text:** `sri-swami-narayan-tirth-maharaj` (1915–2001, in the text 1870–1935),
   `sri-jagannath-das-babaji` (1897 and 1895), Bholanath (his "1909" is the year of his marriage), Sombari Baba (1916, on
-  his card 1919), `sri-shiva-prabhakar` (1263–1986).
+  his card 1919), `sri-shiva-prabhakar` (1263–1986), `sri-annada-thakur` (1928 and January 1929), `sri-anandi-bai` (c. 1930
+  and 1936), `sri-bahina-bai` (1629 and 1628).
+- **Dates that only the text gives:** `sri-ramalinga-swami` (passed away on 30 January 1874), `sri-dadaji-dilip-kumar-roy`
+  (6 January 1980). `sri-bhagavan-sri-swaminarayan` has none at all. Elsewhere: 1781–1830.
+- **A place that looks wrong:** `sri-neem-karoli-baba` is listed in Shirdi, which his life does not mention.
+- **A post about somebody else:** `sri-siddheshwar-maharaj` of Kolhapur (1733–1801) has the post on Siddharama of Solapur,
+  who lived in the 12th century (instagram.com/p/DX53tjJjLmk).
+- **Sentences to look at:** `sri-mahendranath-gupta` counts Yogananda among the pupils of his school, while Yogananda tells
+  only of visits. `sri-devraha-baba` is called the eleventh teacher after Ramanuja, who lived some 900 years before him.
 - **Notes inside names:** "Sri Yogiji Maharaj(BAPS-4th Guru after Swaminarayn)", and as places "Punjap/ or Puri/ -
   wandering monk", "Calcutta or Master Mahasaya", "Addya Peth/ Chittagong OR Calcutta?".
 - **Places listed more than once,** which divides their saints: Puri five times, Pune, Navadwip, Bangalore and Bengaluru,
