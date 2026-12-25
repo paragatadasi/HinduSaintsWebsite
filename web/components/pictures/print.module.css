@@ -19,6 +19,16 @@
   overflow: hidden;
 }
 
+/* Most places have no artwork yet. The same quiet lotus stands on a cover without a portrait. */
+.blank {
+  display: grid;
+  place-content: center;
+  aspect-ratio: 1;
+  font-size: 24cqw;
+  color: var(--accent);
+  opacity: 0.55;
+}
+
 .picture img {
   transition: scale var(--slow) var(--settle);
 }

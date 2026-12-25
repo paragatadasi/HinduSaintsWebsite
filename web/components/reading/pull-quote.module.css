@@ -7,6 +7,16 @@
   text-align: center;
 }
 
+/* Between two of them there is one line. */
+.quote:has(+ .quote) {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
+.quote figcaption {
+  text-wrap: balance;
+}
+
 .quote blockquote {
   line-height: 1.38;
   text-wrap: balance;

@@ -25,7 +25,7 @@ export function Hero({ title, ground, picture, over, lead, facts = [], children 
       <div className={`page ${styles.words}`}>
         {over && <p className={`type-body ${styles.over}`}>{over}</p>}
         <h1 className="type-display"><Lean>{title}</Lean></h1>
-        {lead && <p className="type-body">{lead}</p>}
+        {lead && <p className="type-body"><Lean>{lead}</Lean></p>}
         {facts.length > 0 && (
           <dl className={styles.facts}>
             {facts.map(({ label, value }) => <div key={label}><dt className="type-small">{label}</dt><dd className="type-action">{value}</dd></div>)}

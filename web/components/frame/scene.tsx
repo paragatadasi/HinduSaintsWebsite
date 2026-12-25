@@ -1,13 +1,13 @@
 import clsx from "clsx";
 import type { ReactNode } from "react";
 import { Picture } from "@/components/pictures/picture";
-import type { Ground, Picture as PictureRecord } from "@/lib/library/schema";
+import type { PageGround, Picture as PictureRecord } from "@/lib/library/schema";
 import styles from "./scene.module.css";
 
 type Props = {
   picture: PictureRecord;
   /** The ground whose words can be read on the calm part of the picture. */
-  ground: Ground;
+  ground: PageGround;
   /** Where that part is on a laptop. On a phone the words always stand above the picture. */
   words?: "left" | "middle";
   first?: boolean;

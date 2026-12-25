@@ -28,9 +28,9 @@ function useChapterInView(chapters: Chapter[]) {
   useEffect(() => {
     const headings = chapters.map(({ id }) => document.getElementById(id)).filter((heading) => heading !== null);
     const look = () => setCurrent(headings.findLast((heading) => heading.getBoundingClientRect().top < innerHeight / 3)?.id);
-    const observer = new IntersectionObserver(look, { rootMargin: "0px 0px -66% 0px" });
-    for (const heading of headings) observer.observe(heading);
-    return () => observer.disconnect();
+    look();
+    document.addEventListener("scroll", look, { passive: true });
+    return () => document.removeEventListener("scroll", look);
   }, [chapters]);
   return current;
 }

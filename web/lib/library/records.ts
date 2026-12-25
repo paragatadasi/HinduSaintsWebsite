@@ -115,17 +115,24 @@ export type Place = Ref & {
   picture?: Picture;
   ground: Ground;
   summary?: string;
+  /** Only where there is more to say than the summary. */
+  text?: Text;
   saints: Saint[];
+  traditions: Ref[];
+  source?: Source;
   draft: boolean;
 };
 
 export type Tradition = Ref & {
+  /** What it is devoted to, in a few words. */
   over?: string;
   picture?: Picture;
   ground: Ground;
   summary?: string;
+  text?: Text;
   saints: Saint[];
   places: Ref[];
+  source?: Source;
   draft: boolean;
 };
 

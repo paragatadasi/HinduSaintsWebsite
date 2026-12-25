@@ -1,11 +1,11 @@
 import clsx from "clsx";
 import type { ReactNode } from "react";
-import type { Ground } from "@/lib/library/schema";
+import type { PageGround } from "@/lib/library/schema";
 import styles from "./band.module.css";
 
 type Props = {
   children: ReactNode;
-  ground?: Ground | "sand";
+  ground?: PageGround;
   /**
    * page     as wide as the text of the site
    * wide     for rows that want to run on

@@ -29,6 +29,8 @@
 
   .picture {
     position: absolute;
+    /* Without this, "inset" would mean the second row, which is empty now. */
+    grid-row: auto;
     inset: 0;
     aspect-ratio: auto;
     mask-image: none;

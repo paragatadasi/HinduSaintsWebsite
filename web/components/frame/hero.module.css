@@ -65,8 +65,19 @@
     position: absolute;
     inset: 0 0 0 auto;
     width: auto;
+    /* A long text makes the opening high. The picture then shows less of its sides instead of coming closer. */
+    max-width: 58%;
     height: 100%;
+    overflow: clip;
     mask-image: linear-gradient(to right, transparent, black 38%);
+  }
+
+  .picture > span {
+    position: relative;
+    left: 50%;
+    width: auto;
+    height: 100%;
+    translate: -50%;
   }
 
   .words,

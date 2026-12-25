@@ -17,7 +17,7 @@ export function PageOpening({ title, over, lead, children }: Props) {
     <header className={styles.opening}>
       {over && <p className="type-caps quiet">{over}</p>}
       <h1 className="type-display"><Lean>{title}</Lean></h1>
-      {lead && <p className={`type-lead ${styles.lead}`}>{lead}</p>}
+      {lead && <p className={`type-lead ${styles.lead}`}><Lean>{lead}</Lean></p>}
       {children}
     </header>
   );

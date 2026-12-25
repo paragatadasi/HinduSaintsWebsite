@@ -1,5 +1,6 @@
 import clsx from "clsx";
 import { PageLink } from "@/components/actions/page-link";
+import { Icon } from "@/components/icon";
 import { Lean } from "@/components/type/lean";
 import { arrangeTitle, plain } from "@/lib/design/titles";
 import { vars } from "@/lib/design/vars";
@@ -23,7 +24,9 @@ type Props = {
 export function Print({ title, ground, picture, over, action, chosen, href, onChoose, sizes = "(width < 720px) 50vw, 21rem" }: Props) {
   const content = (
     <>
-      <span className={styles.picture}>{picture && <Picture of={picture} fill sizes={sizes} decorative />}</span>
+      {picture
+        ? <span className={styles.picture}><Picture of={picture} fill sizes={sizes} decorative /></span>
+        : <span className={styles.blank}><Icon name="lotus" /></span>}
       <span className={styles.field}>
         {over && <em className={styles.over}>{over}</em>}
         <strong className={styles.title} style={vars({ "--size": Math.min(0.104, 0.98 * arrangeTitle(plain(title)).size) })}><Lean>{title}</Lean></strong>
