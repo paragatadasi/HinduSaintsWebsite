@@ -3,90 +3,85 @@
   position: fixed;
   inset: 0;
   z-index: var(--layer-notice);
-  overflow: clip;
-  perspective: 100vmax;
+  background-color: var(--surface);
+  animation: clear var(--calm) var(--turn) calc(1.25 * var(--slow)) both;
 }
 
-/* The doors swing away from somebody who takes a step forward, until they are left and right of the window. */
-.doorway {
-  position: absolute;
-  inset: 0;
-  transform-style: preserve-3d;
-  animation: step var(--slow) var(--turn) var(--calm) both;
+.arrival:not([hidden]) {
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: var(--space-5);
 }
 
-/* A sun is on them from the first moment. The painting has the same one, and joins it as soon as it is there. */
-.door {
-  --sun-at: right;
-
-  position: absolute;
-  inset: 0 50% 0 0;
-  overflow: clip;
-  background-image: radial-gradient(circle calc(0.1 * max(100vw, 178vh)) at var(--sun-at) 33.3%, var(--accent) 49%, transparent 50% 84%, var(--accent) 85% 86%, transparent 87%);
-  transform-origin: left;
-  animation: swing-left var(--slow) var(--turn) var(--calm) both;
+/* It comes up from behind the name, and its light goes out in two rings. */
+.sun {
+  position: relative;
+  width: calc(0.3 * var(--size-sun));
+  aspect-ratio: 1;
+  border-radius: var(--round);
+  background-color: var(--sun);
+  animation: rise var(--slow) var(--settle) both;
 }
 
-.door + .door {
-  --sun-at: left;
-
-  inset: 0 0 0 50%;
-  transform-origin: right;
-  animation-name: swing-right;
-}
-
-/* Each of them shows its half of one painting. */
-.painting {
-  position: absolute;
-  inset: 0 -100% 0 0;
-  opacity: 0;
-  transition: opacity var(--quick);
-}
-
-.door + .door > .painting {
-  inset: 0 0 0 -100%;
-}
-
-[data-painted] .painting {
-  opacity: 1;
-}
-
-/* The light comes from the river, so they grow darker as they turn away. */
-.door::after {
+.sun::before,
+.sun::after {
   content: "";
   position: absolute;
-  inset: 0;
-  background-color: color-mix(in srgb, var(--surface), black);
-  opacity: 0;
-  animation: darken var(--slow) var(--turn) var(--calm) both;
+  inset: -25%;
+  border: var(--hairline) solid var(--sun);
+  border-radius: inherit;
+  animation: shine calc(1.5 * var(--slow)) ease-out both;
 }
 
-@keyframes step {
+.sun::after {
+  animation-delay: calc(0.4 * var(--calm));
+}
+
+.name {
+  animation: appear calc(0.6 * var(--slow)) ease-in-out both;
+}
+
+.skip {
+  position: absolute;
+  right: var(--gutter);
+  bottom: var(--space-6);
+}
+
+@keyframes clear {
   to {
-    transform: translateZ(50vw);
+    opacity: 0;
   }
 }
 
-@keyframes swing-left {
-  to {
-    transform: rotateY(90deg);
+@keyframes rise {
+  from {
+    translate: 0 160%;
+    scale: 0.12;
   }
 }
 
-@keyframes swing-right {
+@keyframes shine {
+  from {
+    opacity: 0.5;
+    scale: 0.63;
+  }
+
   to {
-    transform: rotateY(-90deg);
+    opacity: 0;
+    scale: 3.4;
   }
 }
 
-@keyframes darken {
-  to {
-    opacity: 0.6;
+@keyframes appear {
+  from {
+    opacity: 0;
+    translate: 0 0.1em;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .arrival {
+  .arrival:not([hidden]) {
     display: none;
   }
 }

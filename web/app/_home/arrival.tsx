@@ -1,31 +1,27 @@
-import { Picture } from "@/components/pictures/picture";
-import { getArt } from "@/lib/library";
+import { Lean } from "@/components/type/lean";
 import styles from "./arrival.module.css";
 
 /**
- * Two painted doors open onto the river, once per visit, for somebody who comes straight to Home. The whole page lies
- * behind them, and any key, touch or scroll takes them away.
+ * A small sun rises over the name, once per visit, for somebody who comes straight to Home. Then the paper clears, and
+ * they are at the river. The whole page lies behind it, and any key, touch or scroll takes it away.
  *
- * They are hidden, and only their script shows them. The browser runs a script that is part of the page's HTML before
- * it paints anything, and never one that React inserts later. So nobody sees the page first and the doors afterwards,
- * and nobody meets them on the way back to Home from another page.
+ * It is hidden, and only its script shows it. The browser runs a script that is part of the page's HTML before it paints
+ * anything, and never one that React inserts later. So nobody sees the page first and the sun afterwards, and nobody
+ * meets it on the way back to Home from another page.
  */
-export async function Arrival() {
-  const doors = await getArt("/art/scenes/doors.webp");
-  const painting = <div className={styles.painting}><Picture of={doors} fill sizes="(width < 720px) 60vw, 75vw" decorative /></div>;
+export function Arrival() {
   return (
     <div className={styles.arrival} aria-hidden="true" hidden suppressHydrationWarning>
-      <div className={styles.doorway}>
-        <div className={styles.door} data-ground="night">{painting}</div>
-        <div className={styles.door} data-ground="night">{painting}</div>
-      </div>
+      <span className={styles.sun} />
+      <p className={`type-display ${styles.name}`}><Lean>Hindu *saints*</Lean></p>
+      <p className={`type-small ${styles.skip}`}><Lean>*Skip intro*</Lean></p>
       <div dangerouslySetInnerHTML={{ __html: `<script>${ARRIVE}</script>` }} />
     </div>
   );
 }
 
-/** A finger makes them invisible at once, and takes them away when it is lifted: so it opens nothing behind them. */
-const ARRIVE = `(doors => {
+/** A finger makes it invisible at once, and takes it away when it is lifted: so it opens nothing behind it. */
+const ARRIVE = `(arrival => {
   try {
     if (sessionStorage.arrived) return;
     sessionStorage.arrived = "yes";
@@ -34,12 +30,11 @@ const ARRIVE = `(doors => {
   }
   const ways = ["keydown", "wheel", "touchmove", "scroll", "click"];
   const leave = () => {
-    doors.hidden = true;
+    arrival.hidden = true;
     ways.forEach(way => removeEventListener(way, leave));
   };
   ways.forEach(way => addEventListener(way, leave, { passive: true }));
-  doors.addEventListener("pointerdown", () => doors.style.opacity = 0);
-  doors.addEventListener("animationend", leave);
-  doors.addEventListener("load", () => doors.dataset.painted = "", true);
-  doors.hidden = false;
+  arrival.addEventListener("pointerdown", () => arrival.style.opacity = 0);
+  arrival.addEventListener("animationend", ({ target }) => target === arrival && leave());
+  arrival.hidden = false;
 })(document.currentScript.closest("[hidden]"))`;

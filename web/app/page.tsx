@@ -36,7 +36,7 @@ export default async function HomePage() {
 
       <div className={styles.river}>
         <Scene picture={river} ground="paper" first>
-          <h1 className={`type-hero ${styles.title}`}><Lean>Step into the world *of the saints*</Lean></h1>
+          <h1 className={`type-hero ${styles.title}`}><Lean>{"Step into the world\u00a0of *the saints*"}</Lean></h1>
           <div className={styles.first}>
             <Action href="/lives-intertwined" tone="accent" line>Lives intertwined</Action>
             <Action href="/saints" line>Meet the saints</Action>

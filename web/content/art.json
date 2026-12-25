@@ -1197,14 +1197,6 @@
     "focus": { "x": 62, "y": 55 },
     "note": "Opens Home. Study: blockprint.png (2172 × 724), whole width, no filter. Made for the study: no real place. 2000 × 667 px: a larger original is needed for anything wider."
   },
-  "/art/scenes/doors.webp": {
-    "width": 1672,
-    "height": 941,
-    "alt": "Two golden peacocks face each other across a sun, among flowers and leaves on dark blue.",
-    "kind": "scene",
-    "focus": { "x": 50, "y": 35 },
-    "note": "The study's intro at sunrise: threshold.webp, opened along the middle like two doors."
-  },
   "/art/scenes/panorama-morgaon.webp": {
     "width": 308,
     "height": 308,
