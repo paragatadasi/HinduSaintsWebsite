@@ -53,6 +53,7 @@ else await develop();
 async function develop() {
   env.JAVA_HOME = findJava();
   await Promise.all([preparePack(), options.device ? undefined : startTablet()]);
+  if (!existsSync(path.join(pack, "museum.json"))) say(`The museum plan is missing, so the app shows no vitrines. It is private: ask the team for museum.json and put it into ${pack}`);
   const works = await buildAndStart();
   if (options.once) process.exit(works ? 0 : 1);
   await follow();

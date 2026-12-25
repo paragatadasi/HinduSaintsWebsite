@@ -48,6 +48,13 @@ android {
 
     // -Ppack puts the whole archive (about 415 MB) inside the APK. Everyday builds leave it out.
     if (providers.gradleProperty("pack").isPresent) {
+        // This one goes into the museum. Better no app than one that only works, or can only be updated, from this computer.
+        for (name in listOf("content.json", "faces.json", "museum.json")) {
+            if (!file("src/pack/assets/pack/$name").isFile) throw GradleException("$name is missing in kiosk/app/src/pack/assets/pack. See \"Build it\" in kiosk/README.md.")
+        }
+        if (signing == null && !providers.gradleProperty("trial").isPresent) {
+            throw GradleException("kiosk/signing.properties is missing, so only this computer could ever update the app. See \"Build it\" in kiosk/README.md, or add -Ptrial for a test.")
+        }
         sourceSets.getByName("main").assets.directories.add("src/pack/assets")
     }
 }

@@ -38,3 +38,7 @@ people, and no passwords, neither in code nor in issues or pictures.
 Read [DESIGN.md](DESIGN.md), and `docs/design/exchange/` for what the website's
 agent is doing. Only existing pictures of the saints are used: cropped, toned or
 faded, never generated, altered or cut out.
+The nine mosaics of the resting screen, which the team chose, are the one exception:
+there the figure stands on paper instead of its own background.
+
+The design is locked since 25 December 2026. Fix problems; new ideas need the team's yes.

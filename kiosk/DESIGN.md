@@ -1,5 +1,8 @@
 # Why the entrance screen works as it does
 
+The design is locked for the test in the museum (25 December 2026). Until the team asks for
+more, only problems are fixed.
+
 The screen stands at the entrance of the museum. It is taller than most people,
 its processor is slow, and visitors come alone or in groups, with a minute to
 spare. Some know many of these saints, others meet them here. Nobody has read
@@ -41,6 +44,15 @@ differs, so staff can raise the lower panel.
 "Still looking?" while a sun goes down, and twelve seconds later it rests: one
 saint after another fills the whole screen and invites the next person. Any touch
 keeps the place.
+
+**One of many.** On the resting screen a saint's cover turns into ink, and the view draws back
+until that saint is one small portrait among all of them. Together they are a picture of
+Paramahamsa Vishwananda or of a deity, in two inks on paper, and "Saints of India *Museum*" appears
+above it. A touch at any moment leads to the card of the saint it began with. There are nine
+pictures, shown in turn, in `app/src/main/assets/mosaic`; `places.json` says where each saint
+stands in them. They are photographs, set on paper and coloured but never distorted. Vitthal is
+always shown with Rukmini. A saint added to the website later has no place in them until they
+are made again; their cover is then simply followed by the next one.
 
 **Nobody gets lost outside.** Links to Instagram and the website are QR codes,
 so people take what they read with them on their own phone. No sign-in, no address

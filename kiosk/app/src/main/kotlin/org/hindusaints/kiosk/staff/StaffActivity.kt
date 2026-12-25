@@ -132,6 +132,7 @@ class StaffActivity : Activity() {
         list.addView(button("Import new data now", strong = true) { app.sync.now() })
         list.addView(switch("Import new data automatically", settings.automatic) { settings.automatic = it })
         list.addView(address())
+        list.addView(museumKey())
 
         list.section("Screen")
         list.addView(stepper("Start over after", { "${settings.patience} seconds" }) { settings.patience = (settings.patience + it * 15).coerceIn(30, 600) })
@@ -199,6 +200,10 @@ class StaffActivity : Activity() {
             } + skipped(state)
             Sync.Step.CURRENT -> "Up to date, checked ${moment(settings.checkedAt)}." + skipped(state)
             Sync.Step.IDLE -> if (settings.checkedAt == 0L) "Not checked yet." else "Last checked ${moment(settings.checkedAt)}."
+        } + when {
+            !app.library.hasPlan() -> "\nThis app was built without the museum plan, so it shows no vitrines."
+            app.sync.refused -> "\nThe website does not say who moved to another vitrine: the museum key is ${if (settings.museumKey.isEmpty()) "missing" else "wrong"}."
+            else -> ""
         }
     }
 
@@ -239,6 +244,35 @@ class StaffActivity : Activity() {
                     app.sync.now()
                 } else {
                     content?.text = "The address has to start with https://"
+                }
+                window.fillScreen()
+            }, LinearLayout.LayoutParams(190.units, WRAP_CONTENT).apply { leftMargin = 18.units })
+        }
+    }
+
+    private fun museumKey(): View {
+        val field = EditText(this).apply {
+            hint = if (settings.museumKey.isEmpty()) "Not set" else "Set. Type a new one to replace it"
+            typeface = plain
+            setTextSize(android.util.TypedValue.COMPLEX_UNIT_PX, 32f.units)
+            setTextColor(Palette.INK)
+            setHintTextColor(Palette.SOFT)
+            background = shape(Palette.SHADE, Palette.LINE)
+            setPadding(30.units, 24.units, 30.units, 24.units)
+            inputType = InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_PASSWORD
+            isSingleLine = true
+        }
+        return LinearLayout(this).apply {
+            gravity = Gravity.CENTER_VERTICAL
+            setPadding(0, 8.units, 0, 8.units)
+            addView(text("Museum key", 34f, Palette.INK), LinearLayout.LayoutParams(190.units, WRAP_CONTENT))
+            addView(field, LinearLayout.LayoutParams(0, WRAP_CONTENT, 1f))
+            addView(button("Save") {
+                if (field.text.isNotBlank()) {
+                    settings.museumKey = field.text.toString()
+                    field.text.clear()
+                    field.hint = "Set. Type a new one to replace it"
+                    app.sync.now()
                 }
                 window.fillScreen()
             }, LinearLayout.LayoutParams(190.units, WRAP_CONTENT).apply { leftMargin = 18.units })

@@ -53,7 +53,7 @@ class Poster(private val stage: Stage) {
         val bright = ramp(rest, 0.5f, 1f)
         if (bright > 0f) {
             val color = cover.ground.words.withAlpha(bright)
-            canvas.drawText("HINDU SAINTS", Cover.SIDE, 104f, brand.apply { this.color = color })
+            canvas.drawText("SAINTS OF INDIA", Cover.SIDE, 104f, brand.apply { this.color = color })
             val words = invite(saint)
             canvas.drawText(words, Cover.SIDE, sheet - 150f, invitation.fit(words, 760f, 50f).apply { this.color = color })
             Cover.drawArrow(canvas, mix(0.86f, 0.935f, bright) * Cover.WIDE, sheet - 165f, 92f, color, 3.4f)

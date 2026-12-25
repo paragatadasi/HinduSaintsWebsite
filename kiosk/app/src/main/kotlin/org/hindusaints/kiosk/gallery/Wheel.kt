@@ -25,7 +25,7 @@ import kotlin.math.hypot
 
 /**
  * Home. Everybody's cover in one hand of cards, and a sun that introduces somebody by chance. When
- * nobody is there the front card fills the whole screen, and every few seconds the next one takes its place.
+ * nobody is there the front card fills the whole screen, becomes one of many in a [Mosaic], and the next one takes its place.
  */
 class Wheel(gallery: Gallery) : Arrangement(gallery) {
     private val fan = Fan(gallery.stage)
@@ -51,6 +51,7 @@ class Wheel(gallery: Gallery) : Arrangement(gallery) {
     private val sun get() = SUN * Screen.fit
 
     private val poster = Poster(gallery.stage)
+    private val mosaic = Mosaic(gallery.stage)
 
     init {
         fan.poster = { canvas, saint, left, top, wide, high, stays -> poster.draw(canvas, saint, left, top, wide, high, gallery.rest.value, if (stays) since / STAY else 1f) }
@@ -110,15 +111,31 @@ class Wheel(gallery: Gallery) : Arrangement(gallery) {
         fan.update()
         // The picture keeps the size it has when somebody touches the screen, and forgets it on the way to the card.
         if (gallery.rest.target < 1f) {
-            if (gallery.rest.still) since = 0f
+            if (gallery.rest.still) {
+                since = 0f
+                mosaic.end()
+            }
             if (bound) meet() else if (!fan.moving && fan.front != chosenAt) choose()
             return
         }
         bound = false
+        if (mosaic.running) {
+            // The next cover takes its place where nobody sees it.
+            if (mosaic.step()) {
+                since = 0f
+                fan.step(1)
+                fan.arrive()
+            }
+            return
+        }
         since += Frame.step
         Frame.drift()
-        if (since > 1f) fan.following?.let(poster::prepare)
-        if (since > STAY) {
+        val saint = fan.members.getOrNull(fan.front)
+        if (since > 1f) {
+            fan.following?.let(poster::prepare)
+            if (!fan.moving) saint?.let(mosaic::prepare)
+        }
+        if (since > STAY && !(saint != null && mosaic.begin(saint))) {
             since = 0f
             fan.drift(1500f)
         }
@@ -133,7 +150,11 @@ class Wheel(gallery: Gallery) : Arrangement(gallery) {
         for (side in intArrayOf(-1, 1)) Cover.drawArrow(canvas, 540f + side * (ARROW + 38f), sunY, 76f * side, Palette.CLAY.withAlpha(alpha), 3.2f)
     }
 
-    override fun over(canvas: Canvas) = fan.draw(canvas, shown.value, gallery.rest.value)
+    override fun over(canvas: Canvas) {
+        val rest = gallery.rest.value
+        if (!mosaic.covers || rest < 1f) fan.draw(canvas, shown.value, rest)
+        mosaic.draw(canvas, shown.value * ramp(rest, 0.5f, 1f))
+    }
 
     /** "12 / 254", the place in the row in ink. */
     private fun drawCount(canvas: Canvas, alpha: Float) {
