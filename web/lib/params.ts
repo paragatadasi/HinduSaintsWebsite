@@ -1,0 +1,5 @@
+/**
+ * What `generateStaticParams` returns for a shelf of records. Next wants at least one address, also on a day when nothing
+ * is published yet. That one does not exist, and says so like every other unknown address.
+ */
+export const paramsOf = (records: Array<{ slug: string }>) => (records.length ? records.map(({ slug }) => ({ slug })) : [{ slug: "nothing-yet" }]);

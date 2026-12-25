@@ -1,0 +1,66 @@
+# Content
+
+Two shelves, and a list of pictures.
+
+| Where | What | Who writes it |
+| --- | --- | --- |
+| `archive/` | Everything hindusaints.org publishes today: saints, places, traditions, posts | `npm run content:pull`. Never edit it by hand |
+| `editorial/` | New writing for this site: stories, collections, essays, pilgrimages, notes on saints, relationships | People, one Markdown file each |
+| `art.json` | Every picture in `public/art`: size, what it shows, what kind of picture it is, credit | Whoever adds a picture |
+
+`lib/library/schema.ts` says exactly which fields each record has, and `npm run content:check` checks every file,
+every link between them and every picture.
+
+## Draft and published
+
+Every editorial file has a `status`.
+
+- `draft`: visible only in the preview stage, with a mark. The live site behaves as if the file did not exist.
+- `published`: an editor has read it, checked its sources and credits, and approved it.
+
+Everything that came from the design study is a draft. Moving it here did not review it.
+
+## A Markdown file
+
+The file's name is its address: `editorial/stories/keep-shama-with-you.md` is `/stories/keep-shama-with-you`.
+
+```markdown
+---
+status: draft
+title: "Keep Shama *with you*"
+subtitle: In Shirdi, the way to Baba often led through one of his closest devotees.
+form: read
+over: Shirdi
+ground: parchment
+picture: /art/posters/keep-shama-with-you.webp
+saints: [sri-shirdi-sai-baba, shama]
+places: [shirdi]
+source:
+  title: Hindu Saints, 8 October 2026
+  href: https://www.instagram.com/p/DeOpYK7DQm1/
+  note: Excerpt from the caption
+---
+
+There is another sweet form of blurred identity.
+```
+
+In the text:
+
+| Write | For |
+| --- | --- |
+| `## Under the neem tree` | A chapter. Long texts get an outline from these |
+| `*swayambhu*` | A word in another language, or a title |
+| `[Baba](/saints/sri-shirdi-sai-baba)` | A link inside the site. `content:check` finds the ones that lead nowhere |
+| `> The name of the Lord is your sole refuge.`, then an empty `>` line, then `> Swami Sivananda` | Words somebody said, with who said them. Without the empty line the name runs into the words |
+| `>` with a `\` at the end of each line | A verse. The lines stay as they are |
+| `![Haridas Thakur](saint:sri-haridas-thakur)` on its own line | A small portrait that leads to that saint |
+| `![](/art/journal/a-branch-for-each-soul-2.webp)` on its own line | A picture between two paragraphs, described in `art.json` |
+
+## What must stay true
+
+- A quotation is given with its source, in its original language where we have it, and never invented or completed.
+- Diacritics, names and credits stay as they are.
+- What somebody recorded, what devotees believe and what an editor wrote stay distinguishable, in words.
+- Belonging to the same group is never written as a meeting.
+- Nothing about the museum's rooms, vitrines or relics belongs here.
+- No picture of Guruji. The dedication on About is text until the team supplies its own artwork.

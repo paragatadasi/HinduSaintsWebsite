@@ -1,0 +1,2322 @@
+[
+ {
+  "slug": "adamapur-in",
+  "name": "Adamapur",
+  "saints": [
+   "sri-ballu-mama"
+  ]
+ },
+ {
+  "slug": "addya-peth-chittagong-or-calcutta",
+  "name": "Addya Peth/ Chittagong OR Calcutta?",
+  "saints": [
+   "sri-annada-thakur"
+  ]
+ },
+ {
+  "slug": "admapur",
+  "name": "Admapur",
+  "saints": [
+   "sri-ballu-mama"
+  ]
+ },
+ {
+  "slug": "admapur-kolhapur-maharashtra",
+  "name": "Admapur, Kolhapur, Maharashtra",
+  "saints": [
+   "sri-ballu-mama"
+  ]
+ },
+ {
+  "slug": "akkalkot",
+  "name": "Akkalkot",
+  "scope": "place",
+  "at": {
+   "latitude": 17.525,
+   "longitude": 76.206
+  },
+  "saints": [
+   "swami-samarth-maharaj",
+   "sri-ballapa-maharaj"
+  ]
+ },
+ {
+  "slug": "akkol-in",
+  "name": "Akkol",
+  "saints": [
+   "sri-ballu-mama"
+  ]
+ },
+ {
+  "slug": "akkol-belgaum",
+  "name": "Akkol, Belgaum",
+  "saints": [
+   "sri-ballu-mama"
+  ]
+ },
+ {
+  "slug": "alandi",
+  "name": "Alandi",
+  "scope": "place",
+  "at": {
+   "latitude": 18.677,
+   "longitude": 73.898
+  },
+  "saints": [
+   "sri-gyaneshwar"
+  ]
+ },
+ {
+  "slug": "almora",
+  "name": "Almora",
+  "saints": [
+   "sri-sombari-baba"
+  ]
+ },
+ {
+  "slug": "amravati",
+  "name": "Amravati",
+  "scope": "place",
+  "at": {
+   "latitude": 20.932,
+   "longitude": 77.752
+  },
+  "saints": [
+   "sri-gulabrao-baba",
+   "sri-khapti-baba-maharaj"
+  ]
+ },
+ {
+  "slug": "amreli",
+  "name": "Amreli",
+  "saints": [
+   "sant-sri-bhoja-bhagat"
+  ]
+ },
+ {
+  "slug": "amritsar",
+  "name": "Amritsar",
+  "saints": [
+   "sri-guru-amar-das-ji-amritsar",
+   "sri-guru-arjan-dev-ji",
+   "sri-guru-hargobind-ji-amritsar"
+  ]
+ },
+ {
+  "slug": "amritsar-2",
+  "name": "Amritsar",
+  "saints": [
+   "sri-anandi-bai"
+  ]
+ },
+ {
+  "slug": "anand",
+  "name": "Anand",
+  "saints": [
+   "sri-pritam-das-swami"
+  ]
+ },
+ {
+  "slug": "andhra-pradesh",
+  "name": "Andhra Pradesh",
+  "scope": "state",
+  "at": {
+   "latitude": 15.912,
+   "longitude": 79.74
+  },
+  "saints": [
+   "sri-avadhoota-sri-agni-baba-garu",
+   "sri-avadhuta-pitchamma",
+   "sri-sri-sri-avatar-digambar-bhagavan-ramakrishnananda",
+   "sri-bhagawan-sri-satyananda-maharshula-vaaru",
+   "sri-swami-kaleshwar",
+   "sri-avadoota-swami-pranavananda",
+   "sri-rachakonda-venkata-narasimha-sharma",
+   "sri-ragam-rama-pitchaiah-garu",
+   "sri-sai-leela-amma",
+   "sri-sorakaya-swami"
+  ]
+ },
+ {
+  "slug": "arilo",
+  "name": "Arilo",
+  "saints": [
+   "paramahamsa-sri-srimat-baba-balia-ji-maharaj"
+  ]
+ },
+ {
+  "slug": "arilo-tirtol-in",
+  "name": "Arilo, Tirtol",
+  "saints": [
+   "paramahamsa-sri-srimat-baba-balia-ji-maharaj"
+  ]
+ },
+ {
+  "slug": "arunachala",
+  "name": "Arunachala",
+  "scope": "place",
+  "at": {
+   "latitude": 12.225,
+   "longitude": 79.074
+  },
+  "saints": [
+   "sri-ramana-maharishi"
+  ]
+ },
+ {
+  "slug": "assam",
+  "name": "Assam",
+  "scope": "state",
+  "at": {
+   "latitude": 26.2,
+   "longitude": 92.937
+  },
+  "saints": [
+   "sri-mahapurusha-madhavdev",
+   "sri-mahapurusha-sankardev"
+  ]
+ },
+ {
+  "slug": "assisi-italy",
+  "name": "Assisi, Italy",
+  "saints": [
+   "sri-swami-kriyananda"
+  ]
+ },
+ {
+  "slug": "attalla-chungi",
+  "name": "Attalla Chungi",
+  "saints": [
+   "sri-hit-kinkar-sewak-sharanji-maharaj"
+  ]
+ },
+ {
+  "slug": "auroville",
+  "name": "Auroville",
+  "saints": [
+   "sri-mirra-alfassa"
+  ]
+ },
+ {
+  "slug": "ayodhya",
+  "name": "Ayodhya",
+  "saints": [
+   "sri-ram-harshan-dasji-maharaj"
+  ]
+ },
+ {
+  "slug": "azuga",
+  "name": "Azuga",
+  "saints": [
+   "sri-swami-kriyananda"
+  ]
+ },
+ {
+  "slug": "azuga-romania",
+  "name": "Azuga, Romania",
+  "saints": [
+   "sri-swami-kriyananda"
+  ]
+ },
+ {
+  "slug": "badrinath",
+  "name": "Badrinath",
+  "scope": "place",
+  "at": {
+   "latitude": 30.744,
+   "longitude": 79.493
+  },
+  "saints": [
+   "sri-swami-dharmaraj-bharati-mouni-baba",
+   "mahavatar-kriya-babaji",
+   "mahant-sri-mukunda-acharya-swami"
+  ]
+ },
+ {
+  "slug": "balekundri-in",
+  "name": "Balekundri",
+  "saints": [
+   "sri-pant-maharaj"
+  ]
+ },
+ {
+  "slug": "balekundri-belgaum",
+  "name": "Balekundri, Belgaum",
+  "saints": [
+   "sri-pant-maharaj"
+  ]
+ },
+ {
+  "slug": "balekundri-mungarwadi",
+  "name": "Balekundri/ Mungarwadi",
+  "saints": [
+   "sri-pant-maharaj"
+  ]
+ },
+ {
+  "slug": "balurghat-in",
+  "name": "Balurghat",
+  "saints": [
+   "sri-yogiraj-dr-ramnath-aghori-baba"
+  ]
+ },
+ {
+  "slug": "banagram-bardhaman-in",
+  "name": "Banagram, Bardhaman",
+  "saints": [
+   "sri-shrimad-swami-paramananda"
+  ]
+ },
+ {
+  "slug": "bangalore",
+  "name": "Bangalore",
+  "scope": "place",
+  "at": {
+   "latitude": 12.971,
+   "longitude": 77.594
+  },
+  "saints": [
+   "sri-cuddapah-paramahamsa-yogeeshwar-swami"
+  ]
+ },
+ {
+  "slug": "bangaluru",
+  "name": "Bangaluru",
+  "saints": [
+   "sri-shiva-bala-yogi-maharaj"
+  ]
+ },
+ {
+  "slug": "bangladesh",
+  "name": "Bangladesh",
+  "saints": [
+   "sri-anandamoyi-ma",
+   "sri-chinmoy-kumar-ghose",
+   "sri-jagad-bandhu-sundar",
+   "sri-mahanambrata-brahmachari",
+   "sri-radha-raman-charan-das",
+   "sri-ramdas-babaji-maharaj"
+  ]
+ },
+ {
+  "slug": "baradi-dhaka-division-bangladesh",
+  "name": "Baradi",
+  "saints": [
+   "baba-loknath-brahmachari"
+  ]
+ },
+ {
+  "slug": "baradi-narayanganj-bd",
+  "name": "Baradi, Narayanganj",
+  "saints": [
+   "baba-loknath-brahmachari"
+  ]
+ },
+ {
+  "slug": "bardwan",
+  "name": "Bardwan",
+  "scope": "place",
+  "at": {
+   "latitude": 23.232,
+   "longitude": 87.861
+  },
+  "saints": [
+   "sri-ram-thakur",
+   "sri-shrimad-swami-paramananda",
+   "sri-vishudhanand-paramahamsa"
+  ]
+ },
+ {
+  "slug": "barpeta-in",
+  "name": "Barpeta",
+  "saints": [
+   "sri-mahapurusha-madhavdev"
+  ]
+ },
+ {
+  "slug": "behala-kolkata-in",
+  "name": "Behala, Kolkata",
+  "saints": [
+   "sri-srimad-bhakti-kumud-santa-goswami-maharaj"
+  ]
+ },
+ {
+  "slug": "belagavi-in",
+  "name": "Belagavi",
+  "saints": [
+   "sri-pant-maharaj"
+  ]
+ },
+ {
+  "slug": "belapur",
+  "name": "Belapur",
+  "saints": [
+   "sri-vidhyanand-maharaj"
+  ]
+ },
+ {
+  "slug": "bengal",
+  "name": "Bengal",
+  "scope": "state",
+  "at": {
+   "latitude": 23.685,
+   "longitude": 87.855
+  },
+  "saints": [
+   "sri-baya-baba-sri-srimad-108-sachinandan-das-baba",
+   "sri-chinmoy-kumar-ghose",
+   "sri-srimad-swami-lakshman-ramanuj",
+   "sri-radha-raman-charan-das",
+   "sri-ramdas-babaji-maharaj"
+  ]
+ },
+ {
+  "slug": "bengaluru",
+  "name": "Bengaluru",
+  "saints": [
+   "sri-shiva-bala-yogi-maharaj"
+  ]
+ },
+ {
+  "slug": "berhampur",
+  "name": "Berhampur",
+  "saints": [
+   "sri-srimad-bhakti-vaibhav-puri-goswami-maharaj"
+  ]
+ },
+ {
+  "slug": "bhadrachalam-telangana-india",
+  "name": "Bhadrachalam, Telangana, India",
+  "saints": [
+   "sri-bhakta-ramadasu"
+  ]
+ },
+ {
+  "slug": "bhagalpur",
+  "name": "Bhagalpur",
+  "saints": [
+   "sri-khapti-baba-maharaj"
+  ]
+ },
+ {
+  "slug": "bhavnath",
+  "name": "Bhavnath",
+  "scope": "place",
+  "at": {
+   "latitude": 21.522,
+   "longitude": 70.52
+  },
+  "saints": [
+   "sri-param-pujya-sri-mangal-nath-bapu",
+   "sri-velnath-bapu"
+  ]
+ },
+ {
+  "slug": "bhubaneshwar",
+  "name": "Bhubaneshwar",
+  "saints": [
+   "paramahamsa-sri-durga-prasanna-deva-saraswati"
+  ]
+ },
+ {
+  "slug": "bihar",
+  "name": "Bihar",
+  "saints": [
+   "sri-guru-gobind-singh-ji-patna-bihar"
+  ]
+ },
+ {
+  "slug": "bodh-gaya-in",
+  "name": "Bodh Gaya",
+  "saints": [
+   "sri-gauthama-buddha"
+  ]
+ },
+ {
+  "slug": "bormer",
+  "name": "Bormer",
+  "saints": [
+   "sri-sri-1008-sri-chanchalnathji"
+  ]
+ },
+ {
+  "slug": "brammarishi-hill",
+  "name": "Brammarishi Hill",
+  "saints": [
+   "sri-annai-siddha-rajakumar-guruji"
+  ]
+ },
+ {
+  "slug": "budhaipara-in",
+  "name": "Budhaipara",
+  "saints": [
+   "sri-hemalata-thakurani"
+  ]
+ },
+ {
+  "slug": "bukkapatnam",
+  "name": "Bukkapatnam",
+  "saints": [
+   "sri-swami-nagananda"
+  ]
+ },
+ {
+  "slug": "burdwan",
+  "name": "Burdwan",
+  "scope": "place",
+  "at": {
+   "latitude": 23.232,
+   "longitude": 87.861
+  },
+  "saints": [
+   "swami-asimananda-saraswati-thakur",
+   "sri-shrimad-swami-paramananda",
+   "sri-vishudhanand-paramahamsa"
+  ]
+ },
+ {
+  "slug": "calcutta",
+  "name": "Calcutta",
+  "scope": "place",
+  "at": {
+   "latitude": 22.572,
+   "longitude": 88.364
+  },
+  "saints": [
+   "a-c-bhaktivedanta-swami-prabhupada",
+   "sri-annada-thakur",
+   "paramahamsa-sri-durga-prasanna-deva-saraswati",
+   "sri-lakshmi-mani-devi",
+   "sri-mahendranath-gupta",
+   "sri-srimad-swami-parang-kush-ramanuj",
+   "shree-shree-sailabala-devi",
+   "sri-swami-vivekananda",
+   "sri-sri-yogiraj-yogijeevan-goswami"
+  ]
+ },
+ {
+  "slug": "calcutta-or-master-mahasaya",
+  "name": "Calcutta or Master Mahasaya",
+  "saints": [
+   "sri-mahendranath-gupta"
+  ]
+ },
+ {
+  "slug": "chanchal-prag-math",
+  "name": "Chanchal Prag Math",
+  "saints": [
+   "sri-sri-1008-sri-chanchalnathji"
+  ]
+ },
+ {
+  "slug": "chellagurki",
+  "name": "Chellagurki",
+  "saints": [
+   "sri-yerriswamy"
+  ]
+ },
+ {
+  "slug": "chettinad-madurai",
+  "name": "Chettinad, Madurai",
+  "saints": [
+   "sri-yogi-s-a-a-ramaiah"
+  ]
+ },
+ {
+  "slug": "chidambaram",
+  "name": "Chidambaram",
+  "saints": [
+   "sri-ramalinga-swami"
+  ]
+ },
+ {
+  "slug": "chintaharan-mahadev",
+  "name": "Chintaharan Mahadev",
+  "saints": [
+   "sri-sri-108-kishor-das-maharaj"
+  ]
+ },
+ {
+  "slug": "chitrakoot",
+  "name": "Chitrakoot",
+  "saints": [
+   "sri-sri-1008-sri-ramdev-das-tyagi"
+  ]
+ },
+ {
+  "slug": "chittagong",
+  "name": "Chittagong",
+  "saints": [
+   "sri-chinmoy-kumar-ghose"
+  ]
+ },
+ {
+  "slug": "choti-goofa",
+  "name": "Choti Goofa",
+  "saints": [
+   "sri-sri-1008-sri-ramdev-das-tyagi"
+  ]
+ },
+ {
+  "slug": "chotonilpur",
+  "name": "Chotonilpur",
+  "saints": [
+   "sri-ram-thakur"
+  ]
+ },
+ {
+  "slug": "cuttack",
+  "name": "Cuttack",
+  "scope": "place",
+  "at": {
+   "latitude": 20.462,
+   "longitude": 85.883
+  },
+  "saints": [
+   "paramahamsa-sri-srimat-baba-balia-ji-maharaj",
+   "bhaktisiddhanta-sarasvati-thakura-goswami"
+  ]
+ },
+ {
+  "slug": "dajipur-in",
+  "name": "Dajipur",
+  "saints": [
+   "sri-gagangiri-maharaj"
+  ]
+ },
+ {
+  "slug": "dakshineswar-in",
+  "name": "Dakshineswar",
+  "saints": [
+   "sri-paramahansa-ramakrishna-2"
+  ]
+ },
+ {
+  "slug": "darjeeling",
+  "name": "Darjeeling",
+  "saints": [
+   "sri-nichidatsu-fujii-fujii-guruji"
+  ]
+ },
+ {
+  "slug": "deeg",
+  "name": "Deeg",
+  "saints": [
+   "sri-sri-1008-ramgulam-das-maharaj"
+  ]
+ },
+ {
+  "slug": "dehradun",
+  "name": "Dehradun",
+  "saints": [
+   "sri-ramani-mohan-chakrabarti-later-bholanath"
+  ]
+ },
+ {
+  "slug": "dehu",
+  "name": "Dehu",
+  "saints": [
+   "sri-tukaram"
+  ]
+ },
+ {
+  "slug": "delhi",
+  "name": "Delhi",
+  "saints": [
+   "mata-sahib-kaur-ji",
+   "sri-narayan-baba"
+  ]
+ },
+ {
+  "slug": "devipuram-andhra-pradesh-india",
+  "name": "Devipuram, Andhra Pradesh, India",
+  "saints": [
+   "sri-amritananda-natha-saraswati-2"
+  ]
+ },
+ {
+  "slug": "dhaka",
+  "name": "Dhaka",
+  "saints": [
+   "sri-vijay-krishna-goswami"
+  ]
+ },
+ {
+  "slug": "dharamshala",
+  "name": "Dharamshala",
+  "saints": [
+   "sri-swami-chinmayananda"
+  ]
+ },
+ {
+  "slug": "dhrang",
+  "name": "Dhrang",
+  "saints": [
+   "sri-mekan-dada"
+  ]
+ },
+ {
+  "slug": "dhruvasthali-kathmandu-np",
+  "name": "Dhruvasthali, Kathmandu",
+  "saints": [
+   "sri-shivpuri-baba"
+  ]
+ },
+ {
+  "slug": "duvva",
+  "name": "Duvva",
+  "saints": [
+   "sri-rachakonda-venkata-narasimha-sharma"
+  ]
+ },
+ {
+  "slug": "east-bengal",
+  "name": "East Bengal",
+  "saints": [
+   "sri-chinmoy-kumar-ghose"
+  ]
+ },
+ {
+  "slug": "ekachakra-in",
+  "name": "Ekachakra",
+  "saints": [
+   "sri-nityananda-prabhu"
+  ]
+ },
+ {
+  "slug": "elambalur",
+  "name": "Elambalur",
+  "saints": [
+   "sri-annai-siddha-rajakumar-guruji"
+  ]
+ },
+ {
+  "slug": "encinitas-us",
+  "name": "Encinitas",
+  "saints": [
+   "sri-paramahamsa-yogananda"
+  ]
+ },
+ {
+  "slug": "erode",
+  "name": "Erode",
+  "saints": [
+   "sri-srinivasa-ramanujan-iyengar"
+  ]
+ },
+ {
+  "slug": "faridpur",
+  "name": "Faridpur",
+  "saints": [
+   "sri-jagad-bandhu-sundar"
+  ]
+ },
+ {
+  "slug": "fatehgarh-in",
+  "name": "Fatehgarh",
+  "saints": [
+   "sri-ramachandra-ji-maharaj"
+  ]
+ },
+ {
+  "slug": "ganakkuchi-in",
+  "name": "Ganakkuchi",
+  "saints": [
+   "sri-mahapurusha-madhavdev"
+  ]
+ },
+ {
+  "slug": "ganeshpuri",
+  "name": "Ganeshpuri",
+  "saints": [
+   "sri-bhagavan-nityananda"
+  ]
+ },
+ {
+  "slug": "gendaria-dhaka-bd",
+  "name": "Gendaria, Dhaka",
+  "saints": [
+   "sri-sri-jagabandhu-moitra"
+  ]
+ },
+ {
+  "slug": "ghana",
+  "name": "Ghana",
+  "saints": [
+   "sri-swami-ghanananda-saraswati"
+  ]
+ },
+ {
+  "slug": "girnar",
+  "name": "Girnar",
+  "scope": "place",
+  "at": {
+   "latitude": 21.522,
+   "longitude": 70.522
+  },
+  "saints": [
+   "dattatreya-girnar",
+   "sant-sri-kashmiri-bapu"
+  ]
+ },
+ {
+  "slug": "gokul",
+  "name": "Gokul",
+  "saints": [
+   "sri-sri-108-kishor-das-maharaj"
+  ]
+ },
+ {
+  "slug": "gopalpur",
+  "name": "Gopalpur",
+  "saints": [
+   "sri-janabai"
+  ]
+ },
+ {
+  "slug": "gorakhpur",
+  "name": "Gorakhpur",
+  "saints": [
+   "sri-paramahamsa-yogananda"
+  ]
+ },
+ {
+  "slug": "govardhan-2",
+  "name": "Govardhan",
+  "saints": [
+   "mahant-sri-mukunda-acharya-swami",
+   "sri-surdasji"
+  ]
+ },
+ {
+  "slug": "gujarat",
+  "name": "Gujarat",
+  "scope": "state",
+  "at": {
+   "latitude": 22.258,
+   "longitude": 71.192
+  },
+  "saints": [
+   "sri-avadhoot-yogi-dala-bapa",
+   "sant-sri-bhoja-bhagat",
+   "sri-jalaram-babaji",
+   "sant-sri-kashmiri-bapu",
+   "sri-mai-swarup-mai-markand",
+   "sri-mekan-dada",
+   "sant-sri-morar-saheb",
+   "sri-pramukh-swami-maharaj-baps-5th-guru-after-swaminarayan",
+   "sri-pritam-das-swami",
+   "sri-rang-avadhoot"
+  ]
+ },
+ {
+  "slug": "gujranwala",
+  "name": "Gujranwala",
+  "saints": [
+   "sri-baba-harbhajan-singh"
+  ]
+ },
+ {
+  "slug": "guntur",
+  "name": "Guntur",
+  "scope": "place",
+  "at": {
+   "latitude": 16.306,
+   "longitude": 80.436
+  },
+  "saints": [
+   "sri-ragam-rama-pitchaiah-garu"
+  ]
+ },
+ {
+  "slug": "haidakhan",
+  "name": "Haidakhan",
+  "saints": [
+   "sri-haidakhan-babaji"
+  ]
+ },
+ {
+  "slug": "haridwar",
+  "name": "Haridwar",
+  "scope": "place",
+  "at": {
+   "latitude": 29.946,
+   "longitude": 78.164
+  },
+  "saints": [
+   "sri-swami-keshavanandji",
+   "sri-ramani-mohan-chakrabarti-later-bholanath",
+   "sri-swami-satyamitranand-giri-ji"
+  ]
+ },
+ {
+  "slug": "hazaribagh-in",
+  "name": "Hazaribagh",
+  "saints": [
+   "swami-asimananda-saraswati-thakur"
+  ]
+ },
+ {
+  "slug": "hubli",
+  "name": "Hubli",
+  "scope": "place",
+  "at": {
+   "latitude": 15.365,
+   "longitude": 75.124
+  },
+  "saints": [
+   "sri-chandrashekara-swami",
+   "sri-sri-sri-dattaguru-sadananda-maharaj"
+  ]
+ },
+ {
+  "slug": "hyderabad-telangana-india",
+  "name": "Hyderabad, Telangana, India",
+  "saints": [
+   "sri-bhakta-ramadasu"
+  ]
+ },
+ {
+  "slug": "iron-mountain",
+  "name": "Iron Mountain",
+  "saints": [
+   "sri-durga-mata"
+  ]
+ },
+ {
+  "slug": "jabalpur",
+  "name": "Jabalpur",
+  "scope": "place",
+  "at": {
+   "latitude": 23.181,
+   "longitude": 79.986
+  },
+  "saints": [
+   "maharishi-mahesh-yogi"
+  ]
+ },
+ {
+  "slug": "jaipur",
+  "name": "Jaipur",
+  "scope": "place",
+  "at": {
+   "latitude": 26.912,
+   "longitude": 75.787
+  },
+  "saints": [
+   "sri-madhu-pandit-goswami"
+  ]
+ },
+ {
+  "slug": "jaipur-gopinath-temple",
+  "name": "Jaipur Gopinath Temple",
+  "saints": [
+   "sri-madhu-pandit-goswami"
+  ]
+ },
+ {
+  "slug": "jajigram-in",
+  "name": "Jajigram",
+  "saints": [
+   "sri-hemalata-thakurani"
+  ]
+ },
+ {
+  "slug": "janaki-kund",
+  "name": "Janaki Kund",
+  "saints": [
+   "sri-sri-1008-sri-ramdev-das-tyagi"
+  ]
+ },
+ {
+  "slug": "jasidih-in",
+  "name": "Jasidih",
+  "saints": [
+   "baba-baldev-das-ji"
+  ]
+ },
+ {
+  "slug": "junagadh",
+  "name": "Junagadh",
+  "scope": "place",
+  "at": {
+   "latitude": 21.522,
+   "longitude": 70.457
+  },
+  "saints": [
+   "sant-sri-kashmiri-bapu"
+  ]
+ },
+ {
+  "slug": "kakri-dham-temple",
+  "name": "Kakri Dham Temple",
+  "saints": [
+   "sri-sombari-baba"
+  ]
+ },
+ {
+  "slug": "kakrighat",
+  "name": "Kakrighat",
+  "saints": [
+   "sri-sombari-baba"
+  ]
+ },
+ {
+  "slug": "kamarpukur-in",
+  "name": "Kamarpukur",
+  "saints": [
+   "sri-paramahansa-ramakrishna-2"
+  ]
+ },
+ {
+  "slug": "kanyakumari",
+  "name": "Kanyakumari",
+  "saints": [
+   "sri-mayamma"
+  ]
+ },
+ {
+  "slug": "karar-ashram",
+  "name": "Karar Ashram",
+  "saints": [
+   "sri-hariharananda-giri"
+  ]
+ },
+ {
+  "slug": "karkamb",
+  "name": "Karkamb",
+  "saints": [
+   "sri-sadguru-dattatreya-shit-sagar-maharaj-yewati"
+  ]
+ },
+ {
+  "slug": "karnataka",
+  "name": "Karnataka",
+  "scope": "state",
+  "at": {
+   "latitude": 15.317,
+   "longitude": 75.713
+  },
+  "saints": [
+   "sri-chandrashekara-swami",
+   "sri-cuddapah-paramahamsa-yogeeshwar-swami",
+   "sri-rajyalakshmi-devi",
+   "sri-shiva-bala-yogi-maharaj",
+   "sri-yerriswamy"
+  ]
+ },
+ {
+  "slug": "kasavanampatti-in",
+  "name": "Kasavanampatti",
+  "saints": [
+   "sri-jothi-mouna-swami"
+  ]
+ },
+ {
+  "slug": "kathmandu",
+  "name": "Kathmandu",
+  "saints": [
+   "sri-milk-baba",
+   "sri-shivpuri-baba",
+   "sri-yogiraj-dr-ramnath-aghori-baba"
+  ]
+ },
+ {
+  "slug": "katyayani-peeth",
+  "name": "Katyayani Peeth",
+  "saints": [
+   "sri-swami-keshavanandji"
+  ]
+ },
+ {
+  "slug": "kedgaon-bet-in",
+  "name": "Kedgaon Bet",
+  "saints": [
+   "sri-narayan-maharaj-2"
+  ]
+ },
+ {
+  "slug": "kerala",
+  "name": "Kerala",
+  "scope": "state",
+  "at": {
+   "latitude": 10.85,
+   "longitude": 76.271
+  },
+  "saints": [
+   "sri-shiva-prabhakar"
+  ]
+ },
+ {
+  "slug": "kesiary-in",
+  "name": "Kesiary",
+  "saints": [
+   "sri-srimad-bhakti-kumud-santa-goswami-maharaj"
+  ]
+ },
+ {
+  "slug": "khaki-chowk",
+  "name": "Khaki Chowk",
+  "saints": [
+   "sri-sri-1008-sri-ramdev-das-tyagi"
+  ]
+ },
+ {
+  "slug": "khambhalida",
+  "name": "Khambhalida",
+  "saints": [
+   "sant-sri-morar-saheb"
+  ]
+ },
+ {
+  "slug": "kharagpur-in",
+  "name": "Kharagpur",
+  "saints": [
+   "sri-srimad-bhakti-kumud-santa-goswami-maharaj"
+  ]
+ },
+ {
+  "slug": "khardaha-in",
+  "name": "Khardaha",
+  "saints": [
+   "sri-nityananda-prabhu"
+  ]
+ },
+ {
+  "slug": "khargone",
+  "name": "Khargone",
+  "saints": [
+   "sri-siyaram-baba-of-khargone-madhya-pradesh"
+  ]
+ },
+ {
+  "slug": "khopoli-in",
+  "name": "Khopoli",
+  "saints": [
+   "sri-gagangiri-maharaj"
+  ]
+ },
+ {
+  "slug": "kolhapur",
+  "name": "Kolhapur",
+  "scope": "place",
+  "at": {
+   "latitude": 16.705,
+   "longitude": 74.243
+  },
+  "saints": [
+   "sri-ballu-mama",
+   "sri-gagangiri-maharaj",
+   "sri-jnaneshwar-hari-katkar-maharaj",
+   "sri-krishna-saraswati-datt-maharaj",
+   "sri-madhavnath-sangwadekar-maharaj",
+   "sri-siddheshwar-maharaj",
+   "sri-vena-bai-swami"
+  ]
+ },
+ {
+  "slug": "kopargaon",
+  "name": "Kopargaon",
+  "scope": "place",
+  "at": {
+   "latitude": 19.883,
+   "longitude": 74.477
+  },
+  "saints": [
+   "sri-doondhi-ram-baba",
+   "sri-ramdasi-maharaj-2"
+  ]
+ },
+ {
+  "slug": "kuravapur-in",
+  "name": "Kuravapur",
+  "saints": [
+   "sripada-srivallabha"
+  ]
+ },
+ {
+  "slug": "kurumaddali",
+  "name": "Kurumaddali",
+  "saints": [
+   "sri-avadhuta-pitchamma"
+  ]
+ },
+ {
+  "slug": "kutabpur-west-bengal-india-3",
+  "name": "Kutabpur, West Bengal, India",
+  "saints": [
+   "paramahansa-shrimad-swami-nigamananda-saraswati-deva"
+  ]
+ },
+ {
+  "slug": "kutch-bhuj",
+  "name": "Kutch-Bhuj",
+  "saints": [
+   "sri-mekan-dada"
+  ]
+ },
+ {
+  "slug": "lad-karanja",
+  "name": "Lad-Karanja",
+  "saints": [
+   "sri-narasimha-saraswati"
+  ]
+ },
+ {
+  "slug": "lahiri-mahasaya-house",
+  "name": "Lahiri Mahasaya House",
+  "saints": [
+   "sri-surendra-prashad-pandey"
+  ]
+ },
+ {
+  "slug": "los-angeles-us",
+  "name": "Los Angeles",
+  "saints": [
+   "sri-paramahamsa-yogananda"
+  ]
+ },
+ {
+  "slug": "madhan",
+  "name": "Madhan",
+  "saints": [
+   "sri-gulabrao-baba"
+  ]
+ },
+ {
+  "slug": "madhya-pradesh",
+  "name": "Madhya Pradesh",
+  "scope": "state",
+  "at": {
+   "latitude": 22.974,
+   "longitude": 78.657
+  },
+  "saints": [
+   "sri-siyaram-baba-of-khargone-madhya-pradesh"
+  ]
+ },
+ {
+  "slug": "maharashtra",
+  "name": "Maharashtra",
+  "scope": "state",
+  "at": {
+   "latitude": 19.751,
+   "longitude": 75.714
+  },
+  "saints": [
+   "sri-ballu-mama",
+   "sant-sri-gora-kumbhar",
+   "sri-gulabrao-baba",
+   "sri-tajuddin-baba-auliya",
+   "sri-jnaneshwar-hari-katkar-maharaj",
+   "sri-khapti-baba-maharaj",
+   "sri-mai-swarup-mai-markand",
+   "sri-namdev-maharaj",
+   "sri-narasimha-saraswati",
+   "sri-pant-maharaj",
+   "paramahamsa-sri-pundalik-baba",
+   "sri-samarth-ramdas",
+   "sri-shivaji-maharaj",
+   "sri-sindhu-tai-sapkal"
+  ]
+ },
+ {
+  "slug": "majuli-assam",
+  "name": "Majuli/ Assam",
+  "scope": "place",
+  "at": {
+   "latitude": 26.949,
+   "longitude": 94.222
+  },
+  "saints": [
+   "sri-mahapurusha-madhavdev",
+   "sri-mahapurusha-sankardev"
+  ]
+ },
+ {
+  "slug": "mandrella-in",
+  "name": "Mandrella",
+  "saints": [
+   "baba-baldev-das-ji"
+  ]
+ },
+ {
+  "slug": "mangalnath-bapu-ashram",
+  "name": "Mangalnath Bapu Ashram",
+  "saints": [
+   "sri-param-pujya-sri-mangal-nath-bapu"
+  ]
+ },
+ {
+  "slug": "mayapur",
+  "name": "Mayapur",
+  "scope": "place",
+  "at": {
+   "latitude": 23.424,
+   "longitude": 88.389
+  },
+  "saints": [
+   "sri-srimad-bhakti-kumud-santa-goswami-maharaj",
+   "sri-srimad-bhaktyaloka-paramahamsa-goswami",
+   "sri-darbesh-nabi-khepa",
+   "sri-hariharananda-giri"
+  ]
+ },
+ {
+  "slug": "michigan",
+  "name": "Michigan",
+  "saints": [
+   "sri-durga-mata"
+  ]
+ },
+ {
+  "slug": "miraj",
+  "name": "Miraj",
+  "saints": [
+   "sri-vena-bai-swami"
+  ]
+ },
+ {
+  "slug": "mirchoba",
+  "name": "Mirchoba",
+  "saints": [
+   "sri-ram-thakur"
+  ]
+ },
+ {
+  "slug": "mumbai",
+  "name": "Mumbai",
+  "scope": "place",
+  "at": {
+   "latitude": 19.076,
+   "longitude": 72.878
+  },
+  "saints": [
+   "sri-sri-sri-dattaguru-sadananda-maharaj",
+   "sri-mai-swarup-mai-markand"
+  ]
+ },
+ {
+  "slug": "murgod-in",
+  "name": "Murgod",
+  "saints": [
+   "sri-chidambar-mahaswami-dixit"
+  ]
+ },
+ {
+  "slug": "murtyjapur",
+  "name": "Murtyjapur",
+  "saints": [
+   "paramahamsa-sri-pundalik-baba"
+  ]
+ },
+ {
+  "slug": "nabadwip-in",
+  "name": "Nabadwip",
+  "saints": [
+   "sri-gaura-kishor-das-babaji",
+   "sri-lalita-sakhi-dasi",
+   "sri-nityananda-prabhu",
+   "sri-vishnupriya-devi"
+  ]
+ },
+ {
+  "slug": "nadiad",
+  "name": "Nadiad",
+  "saints": [
+   "sri-avadhoot-yogi-dala-bapa"
+  ]
+ },
+ {
+  "slug": "nagpur",
+  "name": "Nagpur",
+  "scope": "place",
+  "at": {
+   "latitude": 21.146,
+   "longitude": 79.088
+  },
+  "saints": [
+   "sri-tajuddin-baba-auliya"
+  ]
+ },
+ {
+  "slug": "nainital",
+  "name": "Nainital",
+  "saints": [
+   "shri-mahant-ganesh-giriji-maharaj",
+   "sri-neem-karoli-baba"
+  ]
+ },
+ {
+  "slug": "nanovas",
+  "name": "Nanovas",
+  "saints": [
+   "sant-sri-morar-saheb"
+  ]
+ },
+ {
+  "slug": "naraina",
+  "name": "Naraina",
+  "saints": [
+   "sri-dadu-dayal-ji"
+  ]
+ },
+ {
+  "slug": "narayanavanam-in",
+  "name": "Narayanavanam",
+  "saints": [
+   "sri-sorakaya-swami"
+  ]
+ },
+ {
+  "slug": "narayanganj-bd",
+  "name": "Narayanganj",
+  "saints": [
+   "shree-shree-sailabala-devi"
+  ]
+ },
+ {
+  "slug": "nareshwar",
+  "name": "Nareshwar",
+  "saints": [
+   "sri-rang-avadhoot"
+  ]
+ },
+ {
+  "slug": "navadwip",
+  "name": "Navadwip",
+  "scope": "place",
+  "at": {
+   "latitude": 23.407,
+   "longitude": 88.367
+  },
+  "saints": [
+   "sri-chaitanya-mahaprabhu",
+   "sri-gaura-kishor-das-babaji",
+   "sri-hemalata-thakurani",
+   "sri-jagannath-das-babaji",
+   "sri-srila-krishnadas-babaji",
+   "sri-lalita-sakhi-dasi",
+   "sri-nityananda-prabhu",
+   "sri-subadra-dasi",
+   "sri-vishnupriya-devi"
+  ]
+ },
+ {
+  "slug": "navadwip-dham",
+  "name": "Navadwip Dham",
+  "saints": [
+   "sri-jagannath-das-babaji"
+  ]
+ },
+ {
+  "slug": "nellore",
+  "name": "Nellore",
+  "scope": "place",
+  "at": {
+   "latitude": 14.443,
+   "longitude": 79.986
+  },
+  "saints": [
+   "sri-sri-sri-avatar-digambar-bhagavan-ramakrishnananda",
+   "sri-bhagawan-sri-satyananda-maharshula-vaaru"
+  ]
+ },
+ {
+  "slug": "nepal",
+  "name": "Nepal",
+  "saints": [
+   "sri-milk-baba",
+   "sri-shivpuri-baba",
+   "sri-yogiraj-dr-ramnath-aghori-baba"
+  ]
+ },
+ {
+  "slug": "nuwara-eliya-lk",
+  "name": "Nuwara Eliya",
+  "saints": [
+   "sri-swami-raman-kalimuthu-murugesu"
+  ]
+ },
+ {
+  "slug": "odisha",
+  "name": "Odisha",
+  "saints": [
+   "sri-baya-baba-sri-srimad-108-sachinandan-das-baba"
+  ]
+ },
+ {
+  "slug": "orrissa",
+  "name": "Orrissa",
+  "saints": [
+   "sri-srimad-bhakti-vaibhav-puri-goswami-maharaj"
+  ]
+ },
+ {
+  "slug": "pabna-bd",
+  "name": "Pabna",
+  "saints": [
+   "sri-sri-jagabandhu-moitra"
+  ]
+ },
+ {
+  "slug": "paithan",
+  "name": "Paithan",
+  "saints": [
+   "sri-eknath-maharaj"
+  ]
+ },
+ {
+  "slug": "pakistan",
+  "name": "Pakistan",
+  "saints": [
+   "sri-baba-harbhajan-singh"
+  ]
+ },
+ {
+  "slug": "pandharpur",
+  "name": "Pandharpur",
+  "scope": "place",
+  "at": {
+   "latitude": 17.674,
+   "longitude": 75.323
+  },
+  "saints": [
+   "chokhamela",
+   "sant-sri-gora-kumbhar",
+   "sri-janabai",
+   "sri-narahari-sonar-maharaj",
+   "sri-sadguru-dattatreya-shit-sagar-maharaj-yewati",
+   "sri-tukaram"
+  ]
+ },
+ {
+  "slug": "parikrama-marg-vrindavan",
+  "name": "Parikrama Marg, Vrindavan",
+  "saints": [
+   "sri-sri-hanuman-das-babaji"
+  ]
+ },
+ {
+  "slug": "pashupatinath",
+  "name": "Pashupatinath",
+  "saints": [
+   "sri-yogiraj-dr-ramnath-aghori-baba"
+  ]
+ },
+ {
+  "slug": "patna",
+  "name": "Patna",
+  "saints": [
+   "sri-guru-gobind-singh-ji-patna-bihar"
+  ]
+ },
+ {
+  "slug": "peeth-tola",
+  "name": "Peeth Tola",
+  "saints": [
+   "sri-subadra-dasi"
+  ]
+ },
+ {
+  "slug": "penukonda",
+  "name": "Penukonda",
+  "saints": [
+   "sri-swami-kaleshwar"
+  ]
+ },
+ {
+  "slug": "perambalur",
+  "name": "Perambalur",
+  "saints": [
+   "sri-annai-siddha-rajakumar-guruji"
+  ]
+ },
+ {
+  "slug": "petlad",
+  "name": "Petlad",
+  "saints": [
+   "sri-mai-swarup-mai-markand"
+  ]
+ },
+ {
+  "slug": "phal-hari-jiyarmath",
+  "name": "Phal Hari Jiyarmath",
+  "saints": [
+   "sri-srimad-swami-lakshman-ramanuj"
+  ]
+ },
+ {
+  "slug": "pithapuram-in",
+  "name": "Pithapuram",
+  "saints": [
+   "sripada-srivallabha"
+  ]
+ },
+ {
+  "slug": "prayagraj",
+  "name": "Prayagraj",
+  "saints": [
+   "sri-sri-108-parampujya-mahant-sri-lakshman-dasji-maharaj"
+  ]
+ },
+ {
+  "slug": "puducherry",
+  "name": "Puducherry",
+  "saints": [
+   "sri-mirra-alfassa"
+  ]
+ },
+ {
+  "slug": "pune",
+  "name": "Pune",
+  "saints": [
+   "sri-d-d-rege",
+   "sri-dadaji-dilip-kumar-roy",
+   "sri-gyaneshwar",
+   "sri-hazrat-babajan",
+   "sri-indira-devi",
+   "sri-jaganade-maharaj",
+   "sri-meher-baba",
+   "sri-acharya-rajneesh-osho",
+   "sri-shankar-maharaj",
+   "sri-sindhu-tai-sapkal"
+  ]
+ },
+ {
+  "slug": "pune-india",
+  "name": "Pune, India",
+  "scope": "place",
+  "at": {
+   "latitude": 18.52,
+   "longitude": 73.856
+  },
+  "saints": [
+   "sri-d-d-rege",
+   "sri-dadaji-dilip-kumar-roy",
+   "sri-gyaneshwar",
+   "sri-hazrat-babajan",
+   "sri-indira-devi",
+   "sri-jaganade-maharaj",
+   "sri-meher-baba",
+   "sri-narayan-maharaj-2",
+   "sri-acharya-rajneesh-osho",
+   "sri-samarth-ramdas",
+   "sri-shankar-maharaj",
+   "sri-sindhu-tai-sapkal",
+   "sri-swami-sriyukteshwar-giri"
+  ]
+ },
+ {
+  "slug": "punjab",
+  "name": "Punjab",
+  "saints": [
+   "sri-guru-amar-das-ji-amritsar",
+   "bhagat-puran-singh-rajewal",
+   "sri-guru-hargobind-ji-amritsar"
+  ]
+ },
+ {
+  "slug": "punjap-or-puri-wandering-monk",
+  "name": "Punjap/ or Puri/ - wandering monk",
+  "saints": [
+   "sri-ishwar-tota-puri-baba"
+  ]
+ },
+ {
+  "slug": "puri",
+  "name": "Puri",
+  "scope": "place",
+  "at": {
+   "latitude": 19.813,
+   "longitude": 85.831
+  },
+  "saints": [
+   "sri-srimad-bhakti-vaibhav-puri-goswami-maharaj",
+   "sri-chaitanya-mahaprabhu",
+   "sri-haridas-thakur",
+   "sri-hariharananda-giri",
+   "sri-jagadananda-pandit",
+   "sri-jagannatha-das",
+   "sri-kuladananda-brahmachari",
+   "sri-lalita-sakhi-dasi",
+   "sri-vijay-krishna-goswami",
+   "sri-yogmaya-devi"
+  ]
+ },
+ {
+  "slug": "puri-orissa",
+  "name": "Puri, Orissa",
+  "saints": [
+   "sri-srimad-bhakti-kumud-santa-goswami-maharaj",
+   "bhaktisiddhanta-sarasvati-thakura-goswami",
+   "swarupa-damodara-goswami"
+  ]
+ },
+ {
+  "slug": "puri-vrindavan",
+  "name": "Puri/ Vrindavan",
+  "saints": [
+   "sri-yogmaya-devi"
+  ]
+ },
+ {
+  "slug": "puri-mayapur",
+  "name": "Puri/Mayapur",
+  "saints": [
+   "sri-srimad-bhakti-kumud-santa-goswami-maharaj"
+  ]
+ },
+ {
+  "slug": "puri-navadwip",
+  "name": "Puri/Navadwip",
+  "scope": "place",
+  "at": {
+   "latitude": 21.61,
+   "longitude": 87.1
+  },
+  "saints": [
+   "sri-sitaramdas-omkarnath"
+  ]
+ },
+ {
+  "slug": "pusegaon",
+  "name": "Pusegaon",
+  "saints": [
+   "sri-sevagiri-maharaj"
+  ]
+ },
+ {
+  "slug": "puttaparthi",
+  "name": "Puttaparthi",
+  "saints": [
+   "sri-sathya-sai-baba"
+  ]
+ },
+ {
+  "slug": "raghunathpur-purulia-in",
+  "name": "Raghunathpur, Purulia",
+  "saints": [
+   "swami-alokananda-saraswati"
+  ]
+ },
+ {
+  "slug": "raina",
+  "name": "Raina",
+  "saints": [
+   "sri-shrimad-swami-paramananda"
+  ]
+ },
+ {
+  "slug": "rajasthan",
+  "name": "Rajasthan",
+  "scope": "state",
+  "at": {
+   "latitude": 27.024,
+   "longitude": 74.217
+  },
+  "saints": [
+   "sri-baba-ramdev-pir-ji",
+   "sri-sri-1008-sri-chanchalnathji",
+   "sri-dadu-dayal-ji",
+   "sri-sri-1008-ramgulam-das-maharaj"
+  ]
+ },
+ {
+  "slug": "rajewal",
+  "name": "Rajewal",
+  "saints": [
+   "bhagat-puran-singh-rajewal"
+  ]
+ },
+ {
+  "slug": "rajgir-in",
+  "name": "Rajgir",
+  "saints": [
+   "sri-gauthama-buddha",
+   "sri-nichidatsu-fujii-fujii-guruji"
+  ]
+ },
+ {
+  "slug": "rajguru-math",
+  "name": "Rajguru Math",
+  "saints": [
+   "sri-sahajanand-saraswati"
+  ]
+ },
+ {
+  "slug": "rajkot-virpur",
+  "name": "Rajkot / Virpur",
+  "scope": "place",
+  "at": {
+   "latitude": 22.068,
+   "longitude": 70.798
+  },
+  "saints": [
+   "sri-jalaram-babaji"
+  ]
+ },
+ {
+  "slug": "ramchandrapur-purulia-in",
+  "name": "Ramchandrapur, Purulia",
+  "saints": [
+   "swami-alokananda-saraswati",
+   "swami-asimananda-saraswati-thakur",
+   "shree-shree-sailabala-devi"
+  ]
+ },
+ {
+  "slug": "ramdevrah",
+  "name": "Ramdevrah",
+  "saints": [
+   "sri-baba-ramdev-pir-ji"
+  ]
+ },
+ {
+  "slug": "rameshwaram",
+  "name": "Rameshwaram",
+  "saints": [
+   "sri-pamban-swamigal"
+  ]
+ },
+ {
+  "slug": "ranchi-in",
+  "name": "Ranchi",
+  "saints": [
+   "sri-paramahamsa-yogananda"
+  ]
+ },
+ {
+  "slug": "rayapura",
+  "name": "Rayapura",
+  "saints": [
+   "sri-sri-sri-dattaguru-sadananda-maharaj"
+  ]
+ },
+ {
+  "slug": "rishikesh",
+  "name": "Rishikesh",
+  "scope": "place",
+  "at": {
+   "latitude": 30.086,
+   "longitude": 78.267
+  },
+  "saints": [
+   "sri-swami-chidananda-saraswati",
+   "sri-swami-rama",
+   "sri-swami-shivananda-saraswati"
+  ]
+ },
+ {
+  "slug": "romania",
+  "name": "Romania",
+  "saints": [
+   "sri-swami-kriyananda"
+  ]
+ },
+ {
+  "slug": "sajjangad",
+  "name": "Sajjangad",
+  "saints": [
+   "sri-samarth-ramdas"
+  ]
+ },
+ {
+  "slug": "sakori-in",
+  "name": "Sakori",
+  "saints": [
+   "sri-godavari-mata"
+  ]
+ },
+ {
+  "slug": "sakori-maharashtra",
+  "name": "Sakori, Maharashtra",
+  "saints": [
+   "sri-upasani-maharaj"
+  ]
+ },
+ {
+  "slug": "salem",
+  "name": "Salem",
+  "saints": [
+   "sri-mayamma"
+  ]
+ },
+ {
+  "slug": "samaj-bari-ashram",
+  "name": "Samaj Bari Ashram",
+  "saints": [
+   "sri-lalita-sakhi-dasi"
+  ]
+ },
+ {
+  "slug": "sarala-bet-in",
+  "name": "Sarala Bet",
+  "saints": [
+   "sri-ganga-giri-maharaj-2"
+  ]
+ },
+ {
+  "slug": "sarla-bet-close-to-shirdi",
+  "name": "Sarla Bet Close to Shirdi",
+  "saints": [
+   "sri-ganga-giri-maharaj-2"
+  ]
+ },
+ {
+  "slug": "serampur",
+  "name": "Serampur",
+  "scope": "place",
+  "at": {
+   "latitude": 22.752,
+   "longitude": 88.342
+  },
+  "saints": [
+   "sri-motilal-mukhabadhyay-mukarji",
+   "sri-swami-sriyukteshwar-giri"
+  ]
+ },
+ {
+  "slug": "shegaon",
+  "name": "Shegaon",
+  "saints": [
+   "sri-gajanan-maharaj"
+  ]
+ },
+ {
+  "slug": "shegaon-buldhana-district-maharashtra-india",
+  "name": "Shegaon, Buldhana District, Maharashtra, India",
+  "saints": [
+   "sri-gajanan-maharaj"
+  ]
+ },
+ {
+  "slug": "shirdi",
+  "name": "Shirdi",
+  "scope": "place",
+  "at": {
+   "latitude": 19.766,
+   "longitude": 74.477
+  },
+  "saints": [
+   "sri-doondhi-ram-baba",
+   "sri-ganga-giri-maharaj-2",
+   "sri-godavari-mata",
+   "sri-neem-karoli-baba",
+   "sri-shirdi-sai-baba",
+   "sri-upasani-maharaj"
+  ]
+ },
+ {
+  "slug": "shivala-ghat",
+  "name": "Shivala ghat",
+  "saints": [
+   "sri-sahajanand-saraswati"
+  ]
+ },
+ {
+  "slug": "shivoori",
+  "name": "Shivoori",
+  "saints": [
+   "sri-bahina-bai"
+  ]
+ },
+ {
+  "slug": "shravasti-in",
+  "name": "Shravasti",
+  "saints": [
+   "sri-gauthama-buddha"
+  ]
+ },
+ {
+  "slug": "siddha-bakul-math",
+  "name": "Siddha Bakul Math",
+  "saints": [
+   "sri-haridas-thakur"
+  ]
+ },
+ {
+  "slug": "siddhayogi-ashram",
+  "name": "Siddhayogi Ashram",
+  "saints": [
+   "sri-swami-narayan-tirth-maharaj"
+  ]
+ },
+ {
+  "slug": "sri-aadi-badrinath-dham",
+  "name": "Sri Aadi Badrinath Dham",
+  "saints": [
+   "sri-sri-1008-ramgulam-das-maharaj"
+  ]
+ },
+ {
+  "slug": "sri-lanka",
+  "name": "Sri Lanka",
+  "saints": [
+   "sri-swami-premananda",
+   "sri-swami-raman-kalimuthu-murugesu"
+  ]
+ },
+ {
+  "slug": "sri-ramanama-kshetram",
+  "name": "Sri Ramanama Kshetram",
+  "saints": [
+   "sri-ragam-rama-pitchaiah-garu"
+  ]
+ },
+ {
+  "slug": "sri-rangam",
+  "name": "Sri Rangam",
+  "scope": "place",
+  "at": {
+   "latitude": 10.862,
+   "longitude": 78.692
+  },
+  "saints": [
+   "sri-srimad-swami-lakshman-ramanuj"
+  ]
+ },
+ {
+  "slug": "sultanpur",
+  "name": "Sultanpur",
+  "saints": [
+   "guru-nanak-dev-ji"
+  ]
+ },
+ {
+  "slug": "sundaridiya-in",
+  "name": "Sundaridiya",
+  "saints": [
+   "sri-mahapurusha-madhavdev"
+  ]
+ },
+ {
+  "slug": "takarkheda-arvi-wardha-in",
+  "name": "Takarkheda, Arvi, Wardha",
+  "saints": [
+   "sri-lahanuji-maharaj"
+  ]
+ },
+ {
+  "slug": "talandu-in",
+  "name": "Talandu",
+  "saints": [
+   "sri-srimad-swami-parang-kush-ramanuj"
+  ]
+ },
+ {
+  "slug": "tamil-nadu",
+  "name": "Tamil Nadu",
+  "scope": "state",
+  "at": {
+   "latitude": 11.127,
+   "longitude": 78.657
+  },
+  "saints": [
+   "sri-annai-siddha-rajakumar-guruji",
+   "sri-mirra-alfassa",
+   "sri-radhe-ma",
+   "sri-ramalinga-swami",
+   "sri-srinivasa-ramanujan-iyengar"
+  ]
+ },
+ {
+  "slug": "tanuku",
+  "name": "Tanuku",
+  "saints": [
+   "sri-rachakonda-venkata-narasimha-sharma"
+  ]
+ },
+ {
+  "slug": "tapovan-ashram",
+  "name": "Tapovan Ashram",
+  "saints": [
+   "sri-swami-chinmayananda"
+  ]
+ },
+ {
+  "slug": "tarapith",
+  "name": "Tarapith",
+  "saints": [
+   "sri-bamakhepa-baba"
+  ]
+ },
+ {
+  "slug": "tarapith-west-bengal-india",
+  "name": "Tarapith, West Bengal, India",
+  "saints": [
+   "paramahansa-shrimad-swami-nigamananda-saraswati-deva"
+  ]
+ },
+ {
+  "slug": "tarigonda",
+  "name": "Tarigonda",
+  "saints": [
+   "matrusri-tarigonda-vengamamba"
+  ]
+ },
+ {
+  "slug": "ter-dharashiv-in",
+  "name": "Ter, Dharashiv",
+  "saints": [
+   "sant-sri-gora-kumbhar"
+  ]
+ },
+ {
+  "slug": "thanjavur-in",
+  "name": "Thanjavur",
+  "saints": [
+   "shyama-shastri"
+  ]
+ },
+ {
+  "slug": "tirpuati",
+  "name": "Tirpuati",
+  "saints": [
+   "sri-sorakaya-swami"
+  ]
+ },
+ {
+  "slug": "tirumala-in",
+  "name": "Tirumala",
+  "saints": [
+   "matrusri-tarigonda-vengamamba"
+  ]
+ },
+ {
+  "slug": "tirupati",
+  "name": "Tirupati",
+  "saints": [
+   "matrusri-tarigonda-vengamamba",
+   "sri-sorakaya-swami"
+  ]
+ },
+ {
+  "slug": "tiruvanamalai",
+  "name": "Tiruvanamalai",
+  "saints": [
+   "sri-radhe-ma"
+  ]
+ },
+ {
+  "slug": "tiruvannamalai",
+  "name": "Tiruvannamalai",
+  "saints": [
+   "sri-radhe-ma"
+  ]
+ },
+ {
+  "slug": "triveni-hooghly-in",
+  "name": "Triveni, Hooghly",
+  "saints": [
+   "sri-srimad-swami-parang-kush-ramanuj"
+  ]
+ },
+ {
+  "slug": "tumakuru-in",
+  "name": "Tumakuru",
+  "saints": [
+   "sri-shiva-kumar-swami-of-siddaganga-mutt"
+  ]
+ },
+ {
+  "slug": "tumburu-kona-in",
+  "name": "Tumburu Kona",
+  "saints": [
+   "matrusri-tarigonda-vengamamba"
+  ]
+ },
+ {
+  "slug": "usa",
+  "name": "USA",
+  "saints": [
+   "sri-durga-mata"
+  ]
+ },
+ {
+  "slug": "uttar-pradesh",
+  "name": "Uttar Pradesh",
+  "scope": "state",
+  "at": {
+   "latitude": 26.846,
+   "longitude": 80.946
+  },
+  "saints": [
+   "sri-ramani-mohan-chakrabarti-later-bholanath",
+   "sri-surendra-prashad-pandey"
+  ]
+ },
+ {
+  "slug": "uttarakhand",
+  "name": "Uttarakhand",
+  "scope": "state",
+  "at": {
+   "latitude": 30.066,
+   "longitude": 79.019
+  },
+  "saints": [
+   "sri-haidakhan-babaji",
+   "sri-sombari-baba"
+  ]
+ },
+ {
+  "slug": "uttarkhand",
+  "name": "Uttarkhand",
+  "scope": "state",
+  "at": {
+   "latitude": 30.066,
+   "longitude": 79.019
+  },
+  "saints": [
+   "sri-ramani-mohan-chakrabarti-later-bholanath",
+   "sri-sombari-baba"
+  ]
+ },
+ {
+  "slug": "vadodara",
+  "name": "Vadodara",
+  "saints": [
+   "sri-rang-avadhoot"
+  ]
+ },
+ {
+  "slug": "varanasi",
+  "name": "Varanasi",
+  "scope": "place",
+  "at": {
+   "latitude": 25.318,
+   "longitude": 82.974
+  },
+  "saints": [
+   "sri-108-ganga-mataji",
+   "sri-kabir-devji",
+   "sri-sri-kiranchand-darveshji",
+   "sri-lahiri-mahasaya",
+   "sri-swami-narayan-tirth-maharaj",
+   "sri-ravidas",
+   "sri-sahajanand-saraswati",
+   "sri-surendra-prashad-pandey",
+   "sri-tailanga-swami",
+   "sri-sri-yogiraj-yogijeevan-goswami"
+  ]
+ },
+ {
+  "slug": "velampatty",
+  "name": "Velampatty",
+  "saints": [
+   "sri-chinnakunji-amma-avadhoota-siddhar"
+  ]
+ },
+ {
+  "slug": "velnath-bapu-ashram",
+  "name": "Velnath Bapu Ashram",
+  "saints": [
+   "sri-velnath-bapu"
+  ]
+ },
+ {
+  "slug": "vidarbha",
+  "name": "Vidarbha",
+  "saints": [
+   "sri-narasimha-saraswati"
+  ]
+ },
+ {
+  "slug": "vijaywada",
+  "name": "Vijaywada",
+  "saints": [
+   "sri-swami-chidananda-saraswati"
+  ]
+ },
+ {
+  "slug": "virpur",
+  "name": "Virpur",
+  "saints": [
+   "sri-jalaram-babaji"
+  ]
+ },
+ {
+  "slug": "vishwapandari-ashram",
+  "name": "Vishwapandari Ashram",
+  "saints": [
+   "sri-madhavnath-sangwadekar-maharaj"
+  ]
+ },
+ {
+  "slug": "vishwapandari-ashram-kolhapur",
+  "name": "Vishwapandari Ashram, Kolhapur",
+  "saints": [
+   "sri-madhavnath-sangwadekar-maharaj"
+  ]
+ },
+ {
+  "slug": "vrindavan",
+  "name": "Vrindavan",
+  "scope": "place",
+  "at": {
+   "latitude": 27.565,
+   "longitude": 77.659
+  },
+  "saints": [
+   "a-c-bhaktivedanta-swami-prabhupada",
+   "sri-anandi-bai",
+   "sri-swami-bon-maharaj-2",
+   "sri-devraha-baba",
+   "sri-gopala-bhatta-goswami",
+   "sri-sri-hanuman-das-babaji",
+   "sri-hit-kinkar-sewak-sharanji-maharaj",
+   "sri-jiva-goswami",
+   "sri-swami-keshavanandji",
+   "sri-sri-108-kishor-das-maharaj",
+   "sri-kripalu-maharaj",
+   "sri-mahendra-das-baba",
+   "mahant-sri-mukunda-acharya-swami",
+   "sri-murari-das-babaji",
+   "sri-srinivasa-acharya"
+  ]
+ },
+ {
+  "slug": "wardha-in",
+  "name": "Wardha",
+  "saints": [
+   "sri-nichidatsu-fujii-fujii-guruji"
+  ]
+ },
+ {
+  "slug": "washim",
+  "name": "Washim",
+  "saints": [
+   "sri-narasimha-saraswati"
+  ]
+ },
+ {
+  "slug": "west-bengal",
+  "name": "West Bengal",
+  "scope": "state",
+  "at": {
+   "latitude": 22.987,
+   "longitude": 87.855
+  },
+  "saints": [
+   "sri-annada-thakur",
+   "sri-jagannath-das-babaji",
+   "sri-nityananda-prabhu",
+   "sri-ram-thakur",
+   "sri-shrimad-swami-paramananda"
+  ]
+ },
+ {
+  "slug": "west-godavari",
+  "name": "West Godavari",
+  "saints": [
+   "sri-rachakonda-venkata-narasimha-sharma"
+  ]
+ },
+ {
+  "slug": "yogmaya-mandir",
+  "name": "Yogmaya Mandir",
+  "saints": [
+   "sri-sri-1008-ramgulam-das-maharaj"
+  ]
+ }
+]

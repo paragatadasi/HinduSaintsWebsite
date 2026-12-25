@@ -1,0 +1,90 @@
+/**
+ * Finds people, places and texts by the words somebody remembers. Names of saints are written in many ways, so
+ * "Anandamai", "Rāmakṛṣṇa" and "ramkrishna" have to lead to the same people as the spelling of the archive.
+ */
+import type { Route } from "next";
+
+export type Findable = {
+  href: Route;
+  kind: string;
+  title: string;
+  /** Other names, spellings and titles. They count almost as much as the name. */
+  names?: string[];
+  /** Places, traditions, people: what it has to do with. */
+  about?: string[];
+  /** The whole text, for a word that stands only there. */
+  text?: string;
+};
+
+export type Found<T extends Findable> = T & {
+  /** The sentence the words were found in, when the name alone does not explain the match. */
+  excerpt?: string;
+};
+
+type Prepared<T> = { item: T; title: string[]; names: string[]; about: string[]; text: string };
+
+const WORTH = { title: 100, names: 80, about: 40, text: 10 };
+
+export function prepare<T extends Findable>(items: T[]): Prepared<T>[] {
+  return items.map((item) => ({
+    item,
+    title: wordsOf(item.title),
+    names: (item.names ?? []).flatMap(wordsOf),
+    about: (item.about ?? []).flatMap(wordsOf),
+    text: ` ${wordsOf(item.text ?? "").join(" ")}`
+  }));
+}
+
+/** Everything that holds all of the words, best first. Of two equally good ones, the one that came first in `items`. */
+export function find<T extends Findable>(shelf: Prepared<T>[], question: string, most = 60): Found<T>[] {
+  const words = wordsOf(question.slice(0, 120)).slice(0, 8);
+  if (!words.length) return [];
+  return shelf
+    .flatMap((entry) => {
+      const worths = words.map((word) => worthOf(entry, word));
+      if (worths.includes(0)) return [];
+      // "Shirdi" means the village, then the saint of that name, and only then a longer title that mentions it.
+      const asked = entry.title.filter((word) => words.some((start) => word.startsWith(start))).length / (entry.title.length || 1);
+      return { entry, worth: worths.reduce((sum, worth) => sum + worth, 0) / words.length + asked * 60, onlyInText: Math.min(...worths) <= WORTH.text };
+    })
+    .toSorted((left, right) => right.worth - left.worth)
+    .slice(0, most)
+    .map(({ entry: { item }, onlyInText }) => ({ ...item, excerpt: onlyInText ? excerptOf(item.text ?? "", words) : undefined }));
+}
+
+function worthOf({ title, names, about, text }: Prepared<unknown>, word: string) {
+  for (const [field, worth] of [[title, WORTH.title], [names, WORTH.names], [about, WORTH.about]] as const) {
+    if (field.includes(word)) return worth;
+    if (field.some((other) => other.startsWith(word))) return worth * 0.8;
+    // From five letters on, one of them may be wrong.
+    if (word.length > 4 && field.some((other) => almost(other, word))) return worth * 0.5;
+  }
+  return word.length > 2 && text.includes(` ${word}`) ? WORTH.text : 0;
+}
+
+/** Words as they sound: without marks, honorifics, and the letters every spelling treats differently. */
+export function wordsOf(text: string): string[] {
+  const plain = text.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase().replace(/[’']s\b/g, "").replace(/[’']/g, "");
+  const words = plain.split(/[^\p{L}\p{N}]+/u).filter(Boolean);
+  const names = words.filter((word) => !/^(?:sri|shri|shree|sree|the|of|and|a|an|in)$/.test(word));
+  return (names.length ? names : words).map(soundOf);
+}
+
+const soundOf = (word: string) =>
+  word.replace(/sh|ś|ṣ/g, "s").replace(/w/g, "v").replace(/ee|ii/g, "i").replace(/oo|uu/g, "u").replace(/aa/g, "a").replace(/([bcdgjkpt])h/g, "$1")
+    .replace(/(.)\1/g, "$1").replace(/(?<=[a-z]{3})a$/, "").replace(/ama/g, "am").replace(/ay/g, "ai").replace(/y/g, "i");
+
+/** One letter more, one less, or another one. */
+function almost(one: string, other: string) {
+  if (Math.abs(one.length - other.length) > 1) return false;
+  let at = 0;
+  while (at < one.length && one[at] === other[at]) at += 1;
+  const [rest, asked] = [one.slice(at), other.slice(at)];
+  return rest.slice(1) === asked.slice(1) || rest === asked.slice(1) || rest.slice(1) === asked;
+}
+
+function excerptOf(text: string, words: string[]) {
+  const sentences = text.match(/[^.!?\n]+[.!?]*/g) ?? [];
+  const sentence = sentences.find((part) => wordsOf(part).some((word) => words.some((asked) => word.startsWith(asked))))?.trim();
+  return sentence && sentence.length > 180 ? `${sentence.slice(0, sentence.lastIndexOf(" ", 176))} …` : sentence;
+}
