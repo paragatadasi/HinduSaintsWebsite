@@ -198,7 +198,7 @@ async function follow() {
 /** Takes what others pushed. Git refuses, without touching a file, when it would collide with work here. That is said once and tried again. */
 async function pull(refused) {
   const branch = (await git("branch", "--show-current")).out;
-  if (!branch || branch === "main" || branch === "deploy") return refused;
+  if (!branch || branch === "deploy") return refused;
   if (!(await git("fetch", "--quiet")).ok) return refused;
   const news = await git("log", "--format=%h %an: %s", "HEAD..@{u}");
   const tip = (await git("rev-parse", "@{u}")).out;

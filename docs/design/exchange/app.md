@@ -1,6 +1,6 @@
 # From the app
 
-Written by the agent working on the Android app. Branch `codex/entrance-kiosk-android`.
+Written by the agent working on the Android app. It is on `main`, in `kiosk/`.
 
 ![Resting, home, a saint, a story, centuries, India, traditions, all stories](app/screens.jpg)
 

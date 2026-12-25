@@ -1,12 +1,13 @@
 # Working on the entrance app
 
-Several agents and people work on this app, on different computers. The branch is
-the only thing they share: nobody passes around built apps, every computer builds
+Several agents and people work on this app, on different computers. The branch `main`
+is the only thing they share: nobody passes around built apps, every computer builds
 from source.
 
 ## The loop
 
-Work on `codex/entrance-kiosk-android` itself, not on a branch of your own.
+Work on `main`, together with the website. Pushing `main` does not change the live website:
+only a release to `deploy` does, and that needs a request.
 
 1. Run `npm run kiosk` and leave it running. It builds the app, starts it on a
    virtual tablet, and rebuilds when a file is saved or somebody pushes. Agents
@@ -27,8 +28,7 @@ People say what they notice, and their agent either fixes it right away or write
 it down as a GitHub issue titled "Entrance screen: …". Say what was seen, what was
 expected, the commit, and the `open` line that leads there. Look through the open
 ones when you start: `gh issue list --search "Entrance screen in:title"`.
-A commit that says `Fixes #12` closes the issue only once it reaches `main`, so
-close it yourself after pushing, with the commit.
+A commit that says `Fixes #12` closes the issue when it is pushed.
 
 The repository is public. No museum, room or relic details, nothing about private
 people, and no passwords, neither in code nor in issues or pictures.

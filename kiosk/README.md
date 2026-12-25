@@ -10,8 +10,7 @@ asks the website for changes every ten minutes and fetches only what is new.
 ## Try it
 
 Install Node and [Android Studio](https://developer.android.com/studio), and open
-Android Studio once so that it finishes its setup. Then, in this repository on the
-branch `codex/entrance-kiosk-android`:
+Android Studio once so that it finishes its setup. Then, in this repository on `main`:
 
 ```sh
 npm run kiosk
