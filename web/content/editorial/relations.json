@@ -237,6 +237,32 @@
     "status": "draft",
     "between": [
       "sri-shirdi-sai-baba",
+      "sri-sathya-sai-baba"
+    ],
+    "kind": "identification",
+    "account": "Some devotees believe that Shirdi Sai Baba returned as Sathya Sai Baba, whose teaching centred on selfless service and love.",
+    "source": {
+      "title": "Hindu Saints, Sathya Sai Baba",
+      "href": "https://hindusaints.org/saints/sri-sathya-sai-baba"
+    }
+  },
+  {
+    "status": "draft",
+    "between": [
+      "sri-shirdi-sai-baba",
+      "sri-swami-kaleshwar"
+    ],
+    "kind": "association",
+    "account": "Swami Kaleshwar’s biography describes Baba guiding him as a boy, many years after Baba’s samadhi.",
+    "source": {
+      "title": "Hindu Saints, Swami Kaleshwar",
+      "href": "https://hindusaints.org/saints/sri-swami-kaleshwar"
+    }
+  },
+  {
+    "status": "draft",
+    "between": [
+      "sri-shirdi-sai-baba",
       "shama"
     ],
     "kind": "teacher",
@@ -4518,6 +4544,162 @@
     "source": {
       "title": "Bhagavata Purana, book 1, chapter 9",
       "href": "https://vedabase.io/en/library/sb/1/9/6-7/"
+    }
+  },
+  {
+    "status": "draft",
+    "between": [
+      "sri-sathya-sai-baba",
+      "sri-swami-shivananda-saraswati"
+    ],
+    "kind": "meeting",
+    "account": "Swami Shivananda wrote again and again until Sathya Sai Baba came to Rishikesh in July 1957. He welcomed him at his ashram, and in the six days that followed the two talked for an hour every evening.",
+    "source": {
+      "title": "Sathyam Sivam Sundaram, volume 1, N. Kasturi",
+      "href": "https://saispeaks.sathyasai.org/discourse/cape-kilanmarg"
+    }
+  },
+  {
+    "status": "draft",
+    "between": [
+      "sri-sathya-sai-baba",
+      "sri-sai-leela-amma"
+    ],
+    "kind": "meeting",
+    "account": "Sai Leela Amma visited many of the saints of her time. Her biography names two of them: Meher Baba and Sathya Sai Baba, in whom many devotees see Shirdi Sai Baba returned.",
+    "source": {
+      "title": "Hindu Saints, Sai Leela Amma",
+      "href": "https://hindusaints.org/saints/sri-sai-leela-amma"
+    }
+  },
+  {
+    "status": "draft",
+    "between": [
+      "sri-swami-kriyananda",
+      "sri-sathya-sai-baba"
+    ],
+    "kind": "meeting",
+    "account": "In 1972 Swami Kriyananda travelled through India again and wrote letters home about the saints he visited. One of the last tells of Sathya Sai Baba.",
+    "source": {
+      "title": "Visits to Saints of India, Swami Kriyananda, preface and contents",
+      "href": "https://www.exoticindiaart.com/book/details/visits-to-saints-of-india-nac751"
+    }
+  },
+  {
+    "status": "draft",
+    "between": [
+      "sri-swami-kriyananda",
+      "sri-paramahamsa-yogananda"
+    ],
+    "kind": "teacher",
+    "account": "In 1948 a young American read Paramahansa Yogananda’s autobiography and crossed the country by bus to become his disciple. Seven years later he received the name Swami Kriyananda.",
+    "source": {
+      "title": "Kriyananda, Wikipedia",
+      "href": "https://en.wikipedia.org/wiki/Kriyananda"
+    }
+  },
+  {
+    "status": "draft",
+    "between": [
+      "sri-swami-kriyananda",
+      "sri-anandamoyi-ma"
+    ],
+    "kind": "meeting",
+    "account": "Swami Kriyananda met Anandamayi Ma in 1959 and came back to her often. He called himself her “chhoto chele”, her little child, and wrote that she had been like a mother to him.",
+    "source": {
+      "title": "Visits to Saints of India, Swami Kriyananda, preface and contents",
+      "href": "https://www.exoticindiaart.com/book/details/visits-to-saints-of-india-nac751"
+    }
+  },
+  {
+    "status": "draft",
+    "between": [
+      "sri-swami-kriyananda",
+      "sri-devraha-baba"
+    ],
+    "kind": "meeting",
+    "account": "At the Kumbha Mela in Allahabad in 1960, Swami Kriyananda met Devraha Baba, who told him that he had known Lahiri Mahasaya.",
+    "source": {
+      "title": "Visits to Saints of India, Swami Kriyananda, preface and contents",
+      "href": "https://www.exoticindiaart.com/book/details/visits-to-saints-of-india-nac751"
+    }
+  },
+  {
+    "status": "draft",
+    "between": [
+      "sri-swami-rama",
+      "swami-brahmananda-saraswati"
+    ],
+    "kind": "meeting",
+    "account": "Swami Rama visited Brahmananda Saraswati, the Shankaracharya of Jyotirmath, and spoke highly of him. In his memoirs he counts him among the few who knew the path of Sri Vidya.",
+    "source": {
+      "title": "Brahmananda Saraswati, Wikipedia",
+      "href": "https://en.wikipedia.org/wiki/Brahmananda_Saraswati"
+    }
+  },
+  {
+    "status": "draft",
+    "between": [
+      "sri-swami-rama",
+      "sri-ramana-maharishi"
+    ],
+    "kind": "meeting",
+    "account": "As a young monk, Swami Rama travelled to many monasteries to learn. In his memoirs he names Ramana Maharshi among the great teachers who guided his life.",
+    "source": {
+      "title": "Living with the Himalayan Masters, Swami Rama, Himalayan Institute",
+      "href": "https://shop.himalayaninstitute.org/products/living-with-the-himalayan-masters"
+    }
+  },
+  {
+    "status": "draft",
+    "between": [
+      "sri-swami-rama",
+      "sri-aurobindo"
+    ],
+    "kind": "meeting",
+    "account": "Swami Rama tells in his memoirs of his meeting with Sri Aurobindo, a yogi who joined meditation with action.",
+    "source": {
+      "title": "Living with the Himalayan Masters, Swami Rama, Himalayan Institute",
+      "href": "https://shop.himalayaninstitute.org/products/living-with-the-himalayan-masters"
+    }
+  },
+  {
+    "status": "draft",
+    "between": [
+      "sri-kripalu-maharaj",
+      "sri-ramanujacharya"
+    ],
+    "kind": "association",
+    "account": "Prem Mandir, the temple Kripalu Maharaj built in Vrindavan, honours the four teachers who bore the title Jagadguru before him. Ramanujacharya is one of them.",
+    "source": {
+      "title": "Prem Mandir, Vrindavan, Wikipedia",
+      "href": "https://en.wikipedia.org/wiki/Prem_Mandir,_Vrindavan"
+    }
+  },
+  {
+    "status": "draft",
+    "between": [
+      "sri-kripalu-maharaj",
+      "adi-shankaracharya"
+    ],
+    "kind": "association",
+    "account": "In January 1957 the scholars of Varanasi gave Kripalu Maharaj the title Jagadguru, teacher of the world. His followers count him as the fifth to bear it, and Adi Shankaracharya as the first.",
+    "source": {
+      "title": "The Time Honoured Tradition of Jagadguru, Jagadguru Kripalu Parishat",
+      "href": "https://www.jkp.org.in/the-time-honoured-tradition-of-jagadguru/"
+    }
+  },
+  {
+    "status": "draft",
+    "between": [
+      "sri-kripalu-maharaj",
+      "sri-chaitanya-mahaprabhu"
+    ],
+    "kind": "association",
+    "account": "In the 1940s and 1950s Kripalu Maharaj led kirtans that went on through the night. In his ecstasy his followers recognised what is told of Chaitanya Mahaprabhu.",
+    "source": {
+      "title": "His Life Story, Jagadguru Kripalu Parishat",
+      "href": "https://www.jkp.org.in/life-story-jagadguruttam/"
     }
   }
 ]

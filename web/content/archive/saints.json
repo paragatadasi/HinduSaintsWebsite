@@ -6003,6 +6003,77 @@
   "sources": []
  },
  {
+  "slug": "sri-swami-kaleshwar",
+  "name": "Sri Swami Kaleshwar",
+  "sortName": "Kaleshwar",
+  "alsoKnownAs": [],
+  "dates": "1973–2012",
+  "born": {
+   "text": "8 January 1973",
+   "year": 1973
+  },
+  "samadhi": {
+   "text": "15 March 2012",
+   "year": 2012
+  },
+  "summary": "Sri Swami Kaleshwar arrived as the fulfillment of a centuries-old prophecy: a young man who would come like a diamond from stone to shine extraordinary light from the sacred space of Penukonda. Born in a small Andhra village, he moved through childhood wrapped in signs and silences, until Shirdi Sai Baba stepped into his life and turned a boy into a bearer of lineage. What followed was not retreat, but testing—ancient palm-leaf wisdom verified through practice, healing, and service. From Penukonda, he taught seekers from around the world that enlightenment was not distant or abstract, but workable, embodied, and urgent.",
+  "portrait": {
+   "src": "/media/airtable-media/2026-07-25/sri-swami-kaleshwar-of-penukonda-andhra-pradesh-72619d28-505f-4ca8-986c-640d3ce63d86.png",
+   "width": 220,
+   "height": 157,
+   "alt": "Portrait of Sri Swami Kaleshwar",
+   "kind": "portrait",
+   "focus": {
+    "x": 50,
+    "y": 30
+   },
+   "face": [
+    0.5105,
+    0.5525,
+    0.2373,
+    0.3325
+   ],
+   "ground": "oxblood",
+   "toned": false
+  },
+  "gallery": [
+   {
+    "src": "/media/airtable-media/2026-07-25/sri-swami-kaleshwar-of-penukonda-andhra-pradesh-42c0932b-8175-49d5-add7-1e688fbe2638.jpg",
+    "width": 391,
+    "height": 511,
+    "alt": "Sri Swami Kaleshwar",
+    "kind": "portrait",
+    "focus": {
+     "x": 50,
+     "y": 30
+    }
+   }
+  ],
+  "places": [
+   {
+    "slug": "andhra-pradesh",
+    "name": "Andhra Pradesh"
+   },
+   {
+    "slug": "penukonda",
+    "name": "Penukonda"
+   }
+  ],
+  "traditions": [],
+  "related": [
+   {
+    "slug": "sri-shirdi-sai-baba",
+    "as": "Guru"
+   }
+  ],
+  "sources": [
+   {
+    "title": "Sai Kaleshwar — Translate",
+    "href": "https://de-m-wikipedia-org.translate.goog/wiki/Sai_Kaleshwar?_x_tr_sl=de&_x_tr_tl=en&_x_tr_hl=en&_x_tr_pto=sc"
+   }
+  ]
+ },
+ {
   "slug": "sri-kanhopatra-of-pandharpur",
   "name": "Sri Kanhopatra of Pandharpur",
   "sortName": "Kanhopatra of Pandharpur",
@@ -6387,6 +6458,87 @@
   "sources": []
  },
  {
+  "slug": "sri-kripalu-maharaj",
+  "name": "Sri Kripalu Maharaj",
+  "sortName": "Kripalu Maharaj",
+  "alsoKnownAs": [],
+  "summary": "Jagadguru Shri Kripalu Ji Maharaj spent his life building a bridge between scholarship and devotion. Born into a traditional Brahmin family, he mastered the scriptures at a young age before withdrawing into years of contemplation in the sacred forests of Chitrakoot and Vrindavan. His learning eventually earned him recognition as a Jagadguru, but his real work was just beginning. For more than fifty years, he traveled across India teaching a simple yet demanding truth: that the highest goal of life is pure love for God.",
+  "portrait": {
+   "src": "/media/media/2026-07-28/sri-kripalu-maharaj-portrait-1c076743-a183-45ed-bb2a-8ee5db1c2d30.jpg",
+   "width": 1200,
+   "height": 913,
+   "alt": "Portrait of Sri Kripalu Maharaj",
+   "kind": "portrait",
+   "focus": {
+    "x": 50.15567630740131,
+    "y": 49.38439246697699
+   },
+   "face": [
+    0.5021,
+    0.2936,
+    0.2,
+    0.2629
+   ],
+   "ground": "night",
+   "toned": false
+  },
+  "gallery": [
+   {
+    "src": "/media/airtable-media/2026-07-25/2019-07-25-03-45-45-9302a26f-474e-48e1-afcd-2538c7f63a37.jpg",
+    "width": 512,
+    "height": 683,
+    "alt": "Sri Kripalu Maharaj",
+    "kind": "portrait",
+    "focus": {
+     "x": 50,
+     "y": 30
+    }
+   },
+   {
+    "src": "/media/media/2026-07-28/sri-kripalu-maharaj-portrait-a0b5dbe3-4c27-4bd9-864e-dbabe95a7297.jpg",
+    "width": 960,
+    "height": 1200,
+    "alt": "Sri Kripalu Maharaj portrait",
+    "kind": "portrait",
+    "focus": {
+     "x": 50,
+     "y": 30
+    }
+   },
+   {
+    "src": "/media/media/2026-07-28/sri-kripalu-maharaj-portrait-9e20b0c0-f44a-47ce-ab51-2c276133b442.jpg",
+    "width": 960,
+    "height": 1200,
+    "alt": "Sri Kripalu Maharaj portrait",
+    "kind": "portrait",
+    "focus": {
+     "x": 50,
+     "y": 30
+    }
+   },
+   {
+    "src": "/media/media/2026-07-28/sri-kripalu-maharaj-portrait-6694c733-de24-4e47-bd0f-dffc9e306a28.jpg",
+    "width": 1152,
+    "height": 782,
+    "alt": "Sri Kripalu Maharaj portrait",
+    "kind": "portrait",
+    "focus": {
+     "x": 37.5,
+     "y": 69.06826417716118
+    }
+   }
+  ],
+  "places": [
+   {
+    "slug": "vrindavan",
+    "name": "Vrindavan"
+   }
+  ],
+  "traditions": [],
+  "related": [],
+  "sources": []
+ },
+ {
   "slug": "sri-krishna-saraswati-datt-maharaj",
   "name": "Sri Krishna Saraswati Datt Maharaj",
   "sortName": "Krishna Saraswati Datt Maharaj",
@@ -6482,6 +6634,65 @@
   ],
   "traditions": [
    "gaudiya-vaishnava"
+  ],
+  "related": [],
+  "sources": []
+ },
+ {
+  "slug": "sri-swami-kriyananda",
+  "name": "Sri Swami Kriyananda",
+  "sortName": "Kriyananda",
+  "alsoKnownAs": [],
+  "dates": "1926–2013",
+  "born": {
+   "text": "19 May 1926",
+   "year": 1926
+  },
+  "samadhi": {
+   "text": "21 April 2013",
+   "year": 2013
+  },
+  "summary": "Swami Kriyananda, a direct disciple of Paramahansa Yogananda, dedicated his life to sharing the path of Kriya Yoga with the world. After his guru's passing, he was asked to leave Yogananda's Self Realization Fellowship, and so he founded the Ananda Church of Self-Realization and the Nayaswami Order as alternate vehicles of Yogananda's grace. From a young seeker searching for meaning to a spiritual teacher who inspired thousands, his journey reminds us of the power of faith, discipline, and love for the Divine.",
+  "portrait": {
+   "src": "/media/media/2026-08-07/sri-swami-kriyananda-portrait-eb0106d0-622c-4ec4-b68d-3af14d2d76ca.jpg",
+   "width": 661,
+   "height": 820,
+   "alt": "Portrait of Sri Swami Kriyananda",
+   "kind": "portrait",
+   "focus": {
+    "x": 48.93707634839003,
+    "y": 49.365781602591376
+   },
+   "face": [
+    0.6181,
+    0.3515,
+    0.3225,
+    0.26
+   ],
+   "ground": "parchment",
+   "toned": false
+  },
+  "gallery": [],
+  "places": [
+   {
+    "slug": "azuga-romania",
+    "name": "Azuga, Romania"
+   },
+   {
+    "slug": "assisi-italy",
+    "name": "Assisi, Italy"
+   },
+   {
+    "slug": "azuga",
+    "name": "Azuga"
+   },
+   {
+    "slug": "romania",
+    "name": "Romania"
+   }
+  ],
+  "traditions": [
+   "kriya-yoga"
   ],
   "related": [],
   "sources": []
@@ -10405,6 +10616,54 @@
   "sources": []
  },
  {
+  "slug": "sri-swami-rama",
+  "name": "Sri Swami Rama",
+  "sortName": "Rama",
+  "alsoKnownAs": [],
+  "dates": "1925–1996",
+  "born": {
+   "text": "1925",
+   "year": 1925
+  },
+  "samadhi": {
+   "text": "13 November 1996",
+   "year": 1996
+  },
+  "summary": "Swami Rama was a prodigy raised from early childhood by his Guru in the foothills of the Himalayas. At the young age of 24, he was given one of the highest spiritual positions in India, but he renounced even this to dive deeper into his practice. After almost a year in isolated meditation, he was prepared for his true mission: to unite science and spirituality, bridging East and West. He gave lectures throughout the world and became one of the first yogis to participate in scientific experiments demonstrating the incredible capacity of the human mind with yogic training. He even appeared in the New York Times and Good Morning America to spread his message.",
+  "portrait": {
+   "src": "/media/media/2026-07-31/sri-swami-rama-portrait-5cae0168-3b17-4d64-acb0-c243ebff7800.jpg",
+   "width": 1152,
+   "height": 1152,
+   "alt": "Portrait of Sri Swami Rama",
+   "kind": "portrait",
+   "focus": {
+    "x": 50,
+    "y": 46.875
+   },
+   "face": [
+    0.3905,
+    0.4471,
+    1.054,
+    1.054
+   ],
+   "ground": "oxblood",
+   "toned": false
+  },
+  "gallery": [],
+  "places": [
+   {
+    "slug": "rishikesh",
+    "name": "Rishikesh"
+   }
+  ],
+  "traditions": [
+   "bharati-lineage-himalayan-sages",
+   "advaita-vedanta"
+  ],
+  "related": [],
+  "sources": []
+ },
+ {
   "slug": "sri-ramachandra-ji-maharaj",
   "name": "Sri Ramachandra Ji Maharaj",
   "sortName": "Ramachandra Ji Maharaj",
@@ -11704,6 +11963,53 @@
   ]
  },
  {
+  "slug": "sri-sathya-sai-baba",
+  "name": "Sri Sathya Sai Baba",
+  "sortName": "Sathya Sai Baba",
+  "alsoKnownAs": [],
+  "dates": "1926–2011",
+  "born": {
+   "text": "23 November 1926",
+   "year": 1926
+  },
+  "samadhi": {
+   "text": "24 April 2011",
+   "year": 2011
+  },
+  "summary": "Sathya Sai Baba was one of the greatest saints of the past century. Believed to be a reincarnation of Shirdi Sai Baba, he preached a path of unconditional love and selfless service to realize the One God behind all religions.",
+  "portrait": {
+   "src": "/media/media/2026-08-03/sri-sathya-sai-baba-portrait-a56fcf58-d2ff-4877-bc84-ab54f4b183cd.jpg",
+   "width": 1200,
+   "height": 1154,
+   "alt": "Portrait of Sri Sathya Sai Baba",
+   "kind": "portrait",
+   "focus": {
+    "x": 40.18026319177225,
+    "y": 46.624552721420756
+   },
+   "face": [
+    0.3624,
+    0.5394,
+    0.4726,
+    0.4914
+   ],
+   "ground": "teal",
+   "toned": false
+  },
+  "gallery": [],
+  "places": [
+   {
+    "slug": "puttaparthi",
+    "name": "Puttaparthi"
+   }
+  ],
+  "traditions": [
+   "sai-tradition-2"
+  ],
+  "related": [],
+  "sources": []
+ },
+ {
   "slug": "sri-swami-satyamitranand-giri-ji",
   "name": "Sri Swami Satyamitranand Giri ji",
   "sortName": "Satyamitranand Giri ji",
@@ -11916,6 +12222,10 @@
   "related": [
    {
     "slug": "sri-sai-leela-amma",
+    "as": "Disciple"
+   },
+   {
+    "slug": "sri-swami-kaleshwar",
     "as": "Disciple"
    },
    {
