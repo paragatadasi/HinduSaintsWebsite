@@ -5,7 +5,7 @@ import { useEffect, useMemo, useState, type KeyboardEvent } from "react";
 import { Medallion } from "@/components/pictures/medallion";
 import { vars } from "@/lib/design/vars";
 import type { Ground, Portrait, Relation } from "@/lib/library/records";
-import { arrange, GROWN, HANG, LARGER, LINE, nextIn, TO_NAME, type Place, type Scene, type Shape } from "./arrange";
+import { arrange, GROWN, HANG, LARGER, LINE, nextIn, TO_NAME, type Arranged, type Place, type Scene, type Shape } from "./arrange";
 import { wayBetween } from "./network";
 import styles from "./sky.module.css";
 import { Strand } from "./thread";
@@ -19,7 +19,7 @@ type Props = {
   scene: Scene;
   shape: Shape;
   /** Where everybody stands in this scene, if somebody has reckoned it before. */
-  arranged?: Place[];
+  arranged?: Arranged;
   people: Map<string, Face>;
   relations: Relation[];
   /** The id of the words about the arrow keys. */
@@ -36,7 +36,7 @@ const ARROWS: Record<string, [number, number]> = { ArrowRight: [1, 0], ArrowLeft
  */
 export function Sky({ scene, shape, arranged, people, relations, hint, onChoose, className }: Props) {
   const { middle, before, ties, nameOf } = scene;
-  const places = useMemo(() => arranged ?? arrange(scene, shape), [arranged, scene, shape]);
+  const { places, height } = useMemo(() => arranged ?? arrange(scene, shape), [arranged, scene, shape]);
   const [pointed, setPointed] = useState<string>();
   const [focused, setFocused] = useState<string>();
   const { shift, leaving, hasMoved } = useTurn(places);
@@ -64,7 +64,7 @@ export function Sky({ scene, shape, arranged, people, relations, hint, onChoose,
   };
 
   return (
-    <div className={clsx(styles.sky, className)} style={vars({ "--high": shape.height, "--type": shape.type, "--largest": GROWN * shape.faces[0], "--larger": LARGER, "--line-height": LINE, "--to-name": TO_NAME })}>
+    <div className={clsx(styles.sky, className)} style={vars({ "--high": height, "--type": shape.type, "--largest": GROWN * shape.faces[0], "--larger": LARGER, "--line-height": LINE, "--to-name": TO_NAME })}>
       <div className={styles.stage} data-moved={hasMoved || undefined} style={vars({ "--shift-x": shift[0], "--shift-y": shift[1] })}>
         <svg className={styles.threads} viewBox="0 0 100 100" aria-hidden="true">
           {relations.map(({ between: [one, other], kind }) => {

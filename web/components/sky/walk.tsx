@@ -15,7 +15,7 @@ import { plain } from "@/lib/design/titles";
 import { vars } from "@/lib/design/vars";
 import type { Circle, Picture as PictureRecord, Relation } from "@/lib/library/records";
 import type { PageGround } from "@/lib/library/schema";
-import { COMPACT, WIDE, type Chart, type Place, type Scene } from "./arrange";
+import { COMPACT, WIDE, type Arranged, type Chart, type Scene } from "./arrange";
 import { among, around, heartOf, stepsFrom, tiesOf } from "./network";
 import { Panel, type Told } from "./panel";
 import { Sky } from "./sky";
@@ -34,7 +34,7 @@ type Props = {
   chart: Chart;
   start: string;
   /** Where everybody stands in the first sky, on a phone and on everything wider. */
-  places: { compact: Place[]; wide: Place[] };
+  places: { compact: Arranged; wide: Arranged };
   /** What is read before anybody was chosen. */
   opening?: string;
   profile?: boolean;

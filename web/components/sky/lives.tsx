@@ -3,6 +3,7 @@ import { plainText, sentences } from "@/lib/library/text";
 import { arrange, chartOf, COMPACT, WIDE } from "./arrange";
 import { tiesOf } from "./network";
 import { Walk, type Person } from "./walk";
+import { labelOf } from "./words";
 import { WORLDS, type World } from "./worlds";
 
 type Props = {
@@ -26,7 +27,7 @@ export async function Lives({ title, world, start = BABA, profile }: Props) {
   const chart = chartOf(ties);
   const people = saints.map(({ slug, name, shortName, alsoKnownAs, href, ground, portrait, dates, over, summary }): Person => ({
     slug,
-    label: shortName.replace(/^(?:Sri\s+)+(?=\p{L})/iu, ""),
+    label: labelOf(shortName),
     names: [name, ...alsoKnownAs],
     href,
     ground,

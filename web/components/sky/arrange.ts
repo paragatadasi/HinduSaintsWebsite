@@ -12,6 +12,7 @@ export type Chart = Record<string, Point>;
 
 /** A stage to arrange faces on. All lengths are parts of its width, which is 100. */
 export type Shape = {
+  /** Taller where so many belong to one life that they would not find room. */
   height: number;
   /** Diameters: in the middle, and one, two and three steps away. */
   faces: readonly number[];
@@ -23,7 +24,7 @@ export type Shape = {
   most: number;
 };
 
-/** A phone, and everything from 720 pixels on. sky.module.css knows the same two. */
+/** A phone, and everything from 720 pixels on. walk.module.css knows the same two. */
 export const COMPACT: Shape = { height: 106, faces: [21, 12.3, 9.4, 8.6], type: 3.2, touch: 11.3, most: 17 };
 export const WIDE: Shape = { height: 70, faces: [15, 8.9, 6, 4.8], type: 1.7, touch: 4.5, most: 23 };
 
@@ -43,6 +44,9 @@ export type Place = {
   /** The name stands above the face, so that no line runs through it. */
   above: boolean;
 };
+
+/** Everybody in their place, and how tall the stage is for them. */
+export type Arranged = { places: Place[]; height: number };
 
 export type Scene = {
   middle: string;
@@ -74,22 +78,28 @@ const UPHILL = -0.24;
 type Box = Place & { half: number; up: number; down: number; type: number };
 
 /** Everybody around the person in the middle, without two faces or names touching. The nearest and best connected come first. */
-export function arrange(scene: Scene, shape: Shape): Place[] {
+export function arrange(scene: Scene, given: Shape): Arranged {
   const { middle, ties, circle, before } = scene;
   const steps = stepsFrom(ties, middle);
   for (const slug of circle ?? []) if (!steps.has(slug)) steps.set(slug, 2);
   const count = (slug: string) => ties.get(slug)?.size ?? 0;
-  const most = Math.max(shape.most, count(middle) + 1 + BEHIND);
+  const most = Math.max(given.most, count(middle) + 1 + BEHIND);
   const people = [...steps.keys()]
     .filter((slug) => steps.get(slug)! < 4)
     .toSorted((one, other) => steps.get(one)! - steps.get(other)! || count(other) - count(one) || (one < other ? -1 : 1))
     .slice(0, most);
+  // Whoever is connected with the middle stands first. Where it is crowded, the others come into the places that are left.
+  const isFirst = (slug: string) => circle || steps.get(slug)! < 2;
+  const [first, others] = [people.filter(isFirst), people.filter((slug) => !isFirst(slug))];
+  let shape = { ...given, height: heightFor([...first, ...others.slice(0, BEHIND)], steps, scene, given) };
+  const seat = () => seated(place(first, steps, scene, shape), others, steps, scene, shape);
 
   let boxes = place(people, steps, scene, shape);
-  if (isCrowded(boxes, shape)) {
-    // Whoever is connected with the middle stands first. The others come into the places that are left.
-    const isFirst = (slug: string) => circle || steps.get(slug)! < 2;
-    boxes = seated(place(people.filter(isFirst), steps, scene, shape), people.filter((slug) => !isFirst(slug)), steps, scene, shape);
+  if (isCrowded(boxes, shape)) boxes = seat();
+  // Where all of them have long names, that may still be too low.
+  for (let tries = 0; isCrowded(boxes, shape) && tries < 8; tries += 1) {
+    shape = { ...shape, height: 1.08 * shape.height };
+    boxes = seat();
   }
   // Whoever stood in the middle before stays in sight. If there is no place for them, the last one leaves.
   if (before && (steps.get(before) ?? 4) < 4 && boxes.every(({ slug }) => slug !== before)) {
@@ -101,8 +111,18 @@ export function arrange(scene: Scene, shape: Shape): Place[] {
     if (found) boxes = [...boxes, found.box];
   }
   // Whoever carries no name says it when somebody comes near, towards the middle of the stage.
-  return boxes.map(({ slug, step, x, y, size, reach, ring, name, above }) => ({ slug, step, x: round(x), y: round(y), size: round(size), reach: round(reach), ring, name, above: name ? above : y > shape.height / 2 }));
+  const places = boxes.map(({ slug, step, x, y, size, reach, ring, name, above }) => ({ slug, step, x: round(x), y: round(y), size: round(size), reach: round(reach), ring, name, above: name ? above : y > shape.height / 2 }));
+  return { places, height: round(shape.height) };
 }
+
+/** Tall enough for these people: their faces and names never fill more of the stage than they can without touching. */
+function heightFor(who: string[], steps: Map<string, number>, scene: Scene, shape: Shape): number {
+  const boxes = who.map((slug) => boxOf(slug, steps.get(slug)!, largerFor(who, steps), scene, shape));
+  const room = boxes.reduce((sum, { half, up, down }) => sum + (2 * half + GAP) * (up + down + GAP), 0);
+  return Math.max(shape.height, room / FULL / 100);
+}
+/** Tried with every life in the library. Above it some no longer find a free place. */
+const FULL = 0.72;
 
 /**
  * Where it is too narrow to move everybody at once, one after the other looks for a free place: whoever touches somebody
@@ -191,9 +211,7 @@ function place(who: string[], steps: Map<string, number>, scene: Scene, shape: S
   const lines = who.flatMap((slug, one) => who.flatMap((next, other) => (chart[slug][0] < chart[next][0] && from[one].get(next) === 1 ? [[one, other] as const] : [])));
   besideName(points, who.map((slug) => steps.get(slug) === 1), lines);
 
-  // The fewer they are, the larger everybody can be. Where many stand around the middle, they are a little smaller.
-  const larger = Math.min(GROWN, Math.max(who.filter((slug) => steps.get(slug) === 1).length > 11 ? 0.9 : 1, 1.36 - 0.03 * who.length));
-  const boxes = who.map((slug) => boxOf(slug, steps.get(slug)!, larger, scene, shape));
+  const boxes = who.map((slug) => boxOf(slug, steps.get(slug)!, largerFor(who, steps), scene, shape));
 
   const apart = boxes[0].reach + shape.faces[1] / 2 + 5;
   const draw = () => {
@@ -213,6 +231,9 @@ function place(who: string[], steps: Map<string, number>, scene: Scene, shape: S
   makeRoom(boxes, lines, shape);
   return centred(boxes, shape);
 }
+
+/** The fewer they are, the larger everybody can be. Where many stand around the middle, they are a little smaller. */
+const largerFor = (who: string[], steps: Map<string, number>) => Math.min(GROWN, Math.max(who.filter((slug) => steps.get(slug) === 1).length > 11 ? 0.9 : 1, 1.36 - 0.03 * who.length));
 
 /** Puts the name of a face above or below it. */
 function turned(box: Box, above: boolean, { touch }: Shape): Box {
