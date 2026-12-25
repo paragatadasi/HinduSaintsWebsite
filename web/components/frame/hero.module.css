@@ -1,6 +1,9 @@
-/* On a phone the picture lies above, and the words begin on its lower part, where it has almost gone. */
+/*
+ * On a phone the picture lies above, and the words begin on its lower part, where it has almost gone. Safari's bars take
+ * a fifth of the height. There everything moves a little closer, so what comes after the opening still shows.
+ */
 .hero {
-  --words: 62vw;
+  --words: clamp(56vw, 32svh, 62vw);
   --fade: 36%, transparent 78%;
   position: relative;
   display: grid;
@@ -27,8 +30,8 @@
   grid-area: 1 / 1;
   z-index: var(--layer-raised);
   display: grid;
-  gap: var(--space-4);
-  padding-block: var(--space-8) var(--space-7);
+  gap: min(var(--space-4), 1.8svh);
+  padding-block: var(--space-8) min(var(--space-7), 3svh);
 }
 
 /* Low enough that even on a white beard there is more ground than picture behind the first line. */
