@@ -6,10 +6,10 @@ import { Lean } from "@/components/type/lean";
 import { Afloat } from "@/components/water/afloat";
 import { GROUND_COLOURS } from "@/lib/design/grounds";
 import { leaningName } from "@/lib/design/names";
+import { worldOf } from "@/lib/design/sitting";
 import { getArt, getSaint, getSaints } from "@/lib/library";
 import { paramsOf } from "@/lib/params";
 import { Room } from "./room";
-import { worldOf } from "./worlds";
 
 export const ensureStatic = "navigation";
 export const generateStaticParams = async () => paramsOf(await getSaints());

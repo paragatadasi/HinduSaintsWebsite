@@ -13,6 +13,8 @@ export type World = {
   rest: number;
   /** The saint sits in the painting. Nobody else needs a portrait there. */
   present?: true;
+  /** The painting that leads here from the profile, where it stands beside words and not behind them. */
+  door: `/art/${string}`;
 };
 
 type Scene = {
@@ -27,9 +29,11 @@ type Scene = {
 const RIVER: World = {
   ground: "teal",
   scenes: [{ name: "Night", picture: "/art/scenes/sitting-river-wash.webp", lights: [{ x: 0.256, y: 0.105 }, { x: 0.844, y: 0.46 }], shade: 0.84 }],
-  rest: 0.256
+  rest: 0.256,
+  door: "/art/scenes/sitting-river-painting.webp"
 };
 
+/** Whoever has a place of their own. Everybody else is met by the river. */
 const WORLDS: Record<string, World> = {
   "sri-shirdi-sai-baba": {
     ground: "teal",
@@ -39,7 +43,8 @@ const WORLDS: Record<string, World> = {
       { name: "Night", picture: "/art/scenes/sitting-night-wash.webp", lights: [{ x: 0.243, y: 0.126 }], shade: 0.92 }
     ],
     rest: 0.78,
-    present: true
+    present: true,
+    door: "/art/scenes/sitting-night-painting.webp"
   }
 };
 

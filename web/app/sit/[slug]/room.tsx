@@ -20,7 +20,7 @@ type Props = {
   saint: { slug: string; name: string; href: Route };
   words: Words[];
   ground: Ground;
-  /** Width of the paintings divided by their height, and what the eye rests on in them (worlds.ts). */
+  /** Width of the paintings divided by their height, and what the eye rests on in them (lib/design/sitting.ts). */
   ratio: number;
   rest: number;
   scenes: Array<{ name: string; picture: ReactNode; lights: Array<{ x: number; y: number }>; shade: number }>;

@@ -26,7 +26,7 @@ The testing edition had a control for each of these. This site has the default, 
 | Twelve Forests | folio | lotus wash | `lib/design/pilgrimages.ts` |
 | About | photographs | illustrated | `app/about/opening.tsx` |
 | Lives intertwined | starry sky | decided together with *Sit with me* | `components/sky/worlds.ts` |
-| Sit with me | lotus wash | decided together with *Lives intertwined* | `app/sit/[slug]/worlds.ts` |
+| Sit with me | lotus wash | decided together with *Lives intertwined* | `lib/design/sitting.ts` |
 
 A decision that is made moves up in this file. Rejected answers are not kept in the code.
 
