@@ -12,7 +12,7 @@
   align-self: start;
   width: 100%;
   aspect-ratio: 8 / 7;
-  mask-image: linear-gradient(to bottom, black 30%, transparent 86%);
+  mask-image: linear-gradient(to bottom, black 36%, transparent 78%);
 }
 
 .words {
@@ -23,8 +23,9 @@
   padding-block: var(--space-8) var(--space-7);
 }
 
+/* Low enough that even on a white beard there is more ground than picture behind the first line. */
 .picture + .words {
-  padding-top: 55vw;
+  padding-top: 62vw;
 }
 
 .over {

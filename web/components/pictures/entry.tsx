@@ -1,4 +1,5 @@
 import { PageLink } from "@/components/actions/page-link";
+import { Icon } from "@/components/icon";
 import { Lean } from "@/components/type/lean";
 import type { Line } from "@/lib/library/records";
 import { Crop } from "./crop";
@@ -12,6 +13,7 @@ export function Entry({ title, href, over, ground, picture, portrait }: Line) {
       <span className={styles.picture} data-ground={ground}>
         {portrait && <Crop of={portrait} framing="cover" sizes="6rem" print={portrait} decorative />}
         {picture && <Picture of={picture} fill sizes="6rem" decorative />}
+        {!portrait && !picture && <Icon name="lotus" />}
       </span>
       <span className={styles.words}>
         <span className="type-caps quiet">{over}</span>

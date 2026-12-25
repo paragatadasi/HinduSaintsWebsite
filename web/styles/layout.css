@@ -38,7 +38,7 @@
     gap: var(--space-5) var(--gap-wall);
   }
 
-  /* Essays and lines of further reading: three, and one below the other on a phone. */
+  /* Essays and lines of further reading: three, two on a tablet, and one below the other on a phone. */
   .row {
     display: grid;
     gap: var(--space-7) var(--gap-cards);
@@ -67,11 +67,15 @@
     }
 
     .row {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-template-columns: repeat(2, minmax(0, 1fr));
     }
   }
 
   @media (width >= 1080px) {
+    .row {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
     .beside {
       grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
       align-items: start;
