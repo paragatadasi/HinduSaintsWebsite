@@ -5,15 +5,32 @@ study `saints-testing` (December 2026) unless a line says otherwise.
 
 ## Settled
 
-- Five ways in: Stories, Saints, Traditions, Maps, Experiences. Search and My Journey beside them. About and the Journal in
-  the footer, the Journal also on Home and in Stories.
+- Five ways in: Stories, Saints, Traditions, Maps, Experiences. Search beside them. About and the Journal in the footer, the
+  Journal also on Home and in Stories.
 - Home's collections turn like a wheel. Rows of stories run straight.
 - Every saint has the same profile: Life, Connections, Places, Stories, Experiences. A part without content is not there,
   and neither is its link.
 - Panorama on Home, paper theatre on Experiences, prints for the Journal.
 - *Sit with me* leads straight to that saint.
-- My Journey lasts as long as the visit and never leaves the device. No accounts, no tracking.
+- No accounts, no tracking.
 - The dedication on About is text until the team supplies its own artwork.
+
+## For the launch
+
+Decided by the team on 25 December 2026.
+
+- **Profiles and connections** are approved and published.
+- **Twenty stories**, picked from the posts because they need next to no editing. The other drafts wait.
+- **One collection for each theme week**, with the text of the post that opened it. More can follow later.
+- **My Journey is off** until Legal has agreed to it: `choices.journey` in `lib/design/choices.ts`. Nothing is stored in the
+  browser meanwhile.
+- **Imprint and privacy policy** are the live site's (`lib/site.ts`). Cookie settings and the contact form are with the
+  designer.
+- **Editors keep the live site's admin.** How the two come together is decided after the launch.
+- **Pictures of the archive** come from the live site. Rights and credits are settled after the launch.
+- **Prints of places and traditions** keep their designs. Larger versions, and prints for those without one, are painted in
+  the same manner. Stories and collections get new artwork in the painted manner of the posters, never a saint's face.
+- A person without a portrait gets a traditional painting or print, about 800 px wide and with its origin.
 
 ## Open
 
@@ -37,9 +54,8 @@ they say that it is finished. This is what it would touch, so that nobody builds
 
 | The next edition | Here |
 | --- | --- |
-| My Journey is switched off until Legal has reviewed the change of the privacy policy | `app/journey/`, `lib/journey.ts`, and every `Save` |
 | About stands in the header | `components/frame/sections.ts` |
-| The footer carries what the live one has: the company, imprint, privacy policy, cookie settings, contact, Instagram | `components/frame/site-footer.tsx` |
+| The footer also carries cookie settings, contact and Instagram | `components/frame/site-footer.tsx` |
 | The Panorama is one landscape that moves from dawn to night, with the Lotus Pond as its day | `app/_home/panorama.tsx` |
 | Lives intertwined hangs above open water, and the starry sky is decided | `components/sky/worlds.ts` |
 | Both pilgrimages begin inside the picture that was pressed. Three ways of walking are compared | `app/experiences/[slug]/` |
@@ -73,11 +89,10 @@ About, and the way through the pilgrimages.
    Texts of drafts never reach the live stage. Their pictures do: `public/art/` is part of every build, and whoever knows
    a name can open one. Take out what has not been approved.
 2. The team answers the open questions above.
-3. Somebody decides how editors will work: files as today, or the live site's admin and database behind `lib/library/`.
-4. **What the law asks for.** The live footer has the imprint, the privacy policy, cookie settings and a contact form for
-   corrections (`/contact`). The study had none of them, so this site has none yet. Its next edition does.
-   This site sets no cookies and counts no visits. My Journey keeps its list in the browser until the visit ends, and
-   Legal has to agree to that first.
+3. Until the two admins come together, what editors change on the live site reaches this one with `npm run content:pull`.
+4. **What the law asks for.** The footer has the live site's imprint and privacy policy. The live site also has cookie settings
+   and a contact form for corrections (`/contact`), and the designer is working on both. This site sets no cookies, stores
+   nothing in the browser and counts no visits, so it needs a cookie notice only once that changes.
 5. Old addresses: `/saints/…`, `/places/…`, `/traditions/…`, `/map` and `/about` are the same here, and `next.config.ts`
    redirects the ones that changed.
 6. Pictures of the archive (`/media/…`) are files of the live site, which this site passes on. Before it takes over the

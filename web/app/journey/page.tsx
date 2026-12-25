@@ -1,11 +1,14 @@
 import type { Metadata } from "next";
+import { notFound } from "next/navigation";
 import { PageOpening } from "@/components/type/page-opening";
+import { choices } from "@/lib/design/choices";
 import { getCollections, getEssays, getLines, getNetwork, getPilgrimages, getSaints, getStories } from "@/lib/library";
 import { Trail, type Person } from "./trail";
 
 export const metadata: Metadata = { title: "My Journey", robots: { index: false } };
 
 export default async function JourneyPage() {
+  if (!choices.journey) notFound();
   const [saints, network, stories, essays, collections, pilgrimages] = await Promise.all([getSaints(), getNetwork(), getStories(), getEssays(), getCollections(), getPilgrimages()]);
   const readings = [...stories, ...essays, ...collections];
   const [lines, [begin]] = await Promise.all([getLines(readings), getLines(stories.filter(({ slug }) => slug === "the-parable-of-the-homa-bird"))]);

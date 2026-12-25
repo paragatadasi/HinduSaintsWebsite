@@ -150,5 +150,5 @@ picture has to be found.
 
 - **The rights** to clips and music in the first film, which come from another video, and to all pictures.
 - **The credit of the map** of India: Bharatlas, LGD_States, 2024, CC0 or CC BY 4.0. No exact address is recorded.
-- **What the law asks for, and My Journey:** see [decisions.md](decisions.md), "Before this can replace the live site".
+- **What the law asks for:** see [decisions.md](decisions.md), "Before this can replace the live site".
 - **The live site runs on Next.js 15,** which receives security fixes until 31 January 2027.

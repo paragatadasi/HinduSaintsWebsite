@@ -4,6 +4,7 @@ import { useEffect, useRef, useState, type KeyboardEvent, type MouseEvent, type 
 import { flushSync } from "react-dom";
 import { IconButton } from "@/components/actions/icon-button";
 import { Icon } from "@/components/icon";
+import { choices } from "@/lib/design/choices";
 import { vars } from "@/lib/design/vars";
 import { isKept, keep, letGo, useJourney, type Kept } from "@/lib/journey";
 import styles from "./passages.module.css";
@@ -17,12 +18,18 @@ const ANSWER = 5200;
 /** `done` says what the last touch did, and offers to undo it. */
 type Offer = { words: string; range: Range; left: number; top: number; done?: "Saved to My Journey" | "Removed from My Journey" };
 
+type Props = { page: Omit<Kept, "words">; children: ReactNode };
+
 /**
  * Lets people save words from a text. A touch on a paragraph or a quotation offers the whole of it, a selection offers exactly that.
  * Nothing stands in the text for this: a paragraph answers when a pointer or the keyboard reaches it. Saved words keep a
- * soft colour, and My Journey leads back to them.
+ * soft colour, and My Journey leads back to them. Without My Journey it is the text and nothing else.
  */
-export function Passages({ page, children }: { page: Omit<Kept, "words">; children: ReactNode }) {
+export function Passages(props: Props) {
+  return choices.journey ? <Saveable {...props} /> : <div>{props.children}</div>;
+}
+
+function Saveable({ page, children }: Props) {
   const text = useRef<HTMLDivElement>(null);
   const tools = useRef<HTMLDivElement>(null);
   /** The paragraph the keyboard chose. It goes on from there once the offer has gone. */

@@ -3,9 +3,10 @@
 /**
  * My Journey: what somebody saved, whom they met and where they left a pilgrimage. It lives in this browser tab and ends
  * with it (sessionStorage). Nothing is sent anywhere, and there is no account. Keeping it longer is a decision for the
- * team, not for a component.
+ * team, not for a component. `choices.journey` switches it on and off: while it is off, the storage is not even read.
  */
 import { useSyncExternalStore } from "react";
+import { choices } from "@/lib/design/choices";
 
 export type Kept = {
   /** The address it leads back to, with #… for a place inside a text. */
@@ -35,6 +36,7 @@ const listeners = new Set<() => void>();
 let current: Journey | undefined;
 
 function read(): Journey {
+  if (!choices.journey) return EMPTY;
   if (current) return current;
   try {
     current = { ...EMPTY, ...JSON.parse(sessionStorage.getItem(KEY) ?? "{}") };
@@ -46,6 +48,7 @@ function read(): Journey {
 }
 
 function write(change: Partial<Journey>) {
+  if (!choices.journey) return;
   current = { ...read(), ...change };
   try {
     sessionStorage.setItem(KEY, JSON.stringify(current));

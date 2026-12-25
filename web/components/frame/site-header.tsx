@@ -13,7 +13,7 @@ export function SiteHeader() {
         <SiteNav />
         <div className={`type-action ${styles.tools}`}>
           <PageLink later href="/search" className={styles.tool} aria-label="Search" title="Search"><Icon name="search" /></PageLink>
-          <PageLink later href="/journey" className={styles.tool}><Icon name="bookmark" />My Journey</PageLink>
+          {choices.journey && <PageLink later href="/journey" className={styles.tool}><Icon name="bookmark" />My Journey</PageLink>}
         </div>
       </div>
     </header>

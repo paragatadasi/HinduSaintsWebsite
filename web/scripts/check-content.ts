@@ -6,6 +6,7 @@ import { existsSync } from "node:fs";
 import path from "node:path";
 import sharp from "sharp";
 import { chaptersOf } from "../lib/design/anchors";
+import { choices } from "../lib/design/choices";
 import { buildLibrary } from "../lib/library/build";
 import { readShelves } from "../lib/library/files";
 
@@ -25,8 +26,8 @@ function addressesOn(stage: "preview" | "live") {
   const shown = <T extends { status: Status }>(notes: T[]) => notes.filter(({ status }) => stage === "preview" || status === "published");
   const withoutPage = slugs(shown(editorial.saints).filter((note) => !note.page));
   return new Set([
-    "/", "/stories", "/journal", "/saints", "/timeline", "/traditions", "/map", "/experiences", "/journey", "/about", "/search", "/lives-intertwined",
-    "/experiences/constellation", "/experiences/lotus-pond", "/encounter",
+    "/", "/stories", "/journal", "/saints", "/timeline", "/traditions", "/map", "/experiences", "/about", "/search", "/lives-intertwined",
+    ...(choices.journey ? ["/journey"] : []), "/experiences/constellation", "/experiences/lotus-pond", "/encounter",
     ...[...slugs<{ slug: string }>(archive.saints, shown(editorial.saints))].filter((slug) => !withoutPage.has(slug)).flatMap((slug) => [`/saints/${slug}`, `/sit/${slug}`]),
     ...[...slugs<{ slug: string }>(archive.places, shown(editorial.places))].map((slug) => `/places/${slug}`),
     ...[...slugs<{ slug: string }>(archive.traditions, shown(editorial.traditions))].map((slug) => `/traditions/${slug}`),

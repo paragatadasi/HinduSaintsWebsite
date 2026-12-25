@@ -77,6 +77,11 @@
   gap: 0 var(--space-5);
 }
 
+/* Some openings offer nothing but to save them, and My Journey can be switched off. */
+.actions:empty {
+  display: none;
+}
+
 /* On a laptop they stand beside each other. The picture is as high as the opening and sinks into it to the left. */
 @media (width >= 720px) {
   .hero {

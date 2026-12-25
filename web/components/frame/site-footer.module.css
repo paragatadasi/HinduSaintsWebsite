@@ -1,15 +1,32 @@
 .footer {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: 0 var(--space-5);
   padding: var(--space-5) var(--gutter-wide) var(--space-8);
   border-top: var(--hairline) solid var(--line);
+}
+
+.ways,
+.legal {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 var(--space-5);
+}
+
+.ways {
+  justify-content: space-between;
+}
+
+/* On a phone the company has a line of its own, and its two links stand below it. */
+.legal p {
+  flex-basis: 100%;
 }
 
 /* On the same line as the header. */
 @media (width >= 720px) {
   .footer {
     padding-inline: var(--gutter);
+  }
+
+  .legal p {
+    flex: 1;
   }
 }
