@@ -35,7 +35,7 @@ export function Trail({ people, lines, web, walks, begin }: Props) {
   // As it was when somebody came here. What they let go of now stays in sight, so that they can take it back.
   const [journey, setJourney] = useState<Journey>();
   // oxlint-disable-next-line react/set-state-in-effect -- asked once for each visit, also when the page comes back from memory
-  useEffect(() => setJourney(journeyNow()), []);
+  useEffect(() => { setJourney(journeyNow()); }, []);
   const crossings = useMemo(() => (journey ? crossingsOf(journey, web) : []), [journey, web]);
   if (!journey) return <div className={styles.waiting} />;
 

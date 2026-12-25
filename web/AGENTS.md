@@ -80,6 +80,8 @@ somebody else's words, and never write "coming soon".
 - `next dev` loads nothing ahead. Judge speed and the growing covers only with `npm run build && npm start`.
 - `searchParams`, `cookies()` and anything random need `<Suspense>` around them. Everything else is built once.
 - There are no route options such as `dynamic` or `revalidate` in this setup. They break the build.
+- **Give every effect braces.** In Chrome `scrollTo()` returns a Promise. Without braces React takes it for the cleanup
+  and calls it when the page is left, and the page breaks. TypeScript doesn't notice, `npm run design:check` does.
 - `getComputedStyle` of a hidden page is empty. Measure in the effect of a page that can be seen.
 - CSS modules rename more than classes: keyframes, grid areas and highlights too. A script takes the name from `styles`.
 - An absolutely positioned child of a grid is measured against its grid area. Set `grid-area: auto` on it.

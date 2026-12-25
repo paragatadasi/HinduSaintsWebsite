@@ -1,6 +1,7 @@
 /**
  * Keeps the design in one place. `npm run design:check` fails when a stylesheet has a colour, a font or a length of its
- * own, when a component styles inline, or when words on a ground are too faint to read. AGENTS.md explains the rules.
+ * own, when a component styles inline, or when words on a ground are too faint to read. It also finds an effect that
+ * could return something by accident. AGENTS.md explains the rules.
  */
 import { globSync, readFileSync } from "node:fs";
 
@@ -33,6 +34,7 @@ for (const { file, text: code } of components) {
   find(file, text, /style=\{(?![^}]*vars\(|measures\b)[^}]*/g, "styles belong in the stylesheet. style={vars({…})} hands over a measurement");
   find(file, text, /[←→↑↓↗›‹»«](?=[^"\n]*<)/g, "Georgia has no arrows. Use <Icon>");
   find(file, text, /<img\b/g, "use <Picture> or <Crop>");
+  find(file, text, /use(?:Layout)?Effect\(\(\) => (?!\{|\(\) =>)[^\n]*/g, "give the effect braces. In Chrome scrollTo() returns a Promise, and React would call that when the page is left");
   if (file.startsWith("app/")) find(file, text, /from "next\/(?:link|image)"/g, "use <Action> or <PageLink>, <Picture> or <Crop>");
 }
 
