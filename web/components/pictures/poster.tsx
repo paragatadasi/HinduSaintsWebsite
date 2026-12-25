@@ -18,7 +18,7 @@ type Props = {
 export function Poster({ reading: { title, href, ground, picture, over, promise, kind }, sizes = "(width < 720px) 65vw, 22rem" }: Props) {
   const { lines, size } = arrangeTitle(title);
   return (
-    <PageLink href={href} className={clsx(sheet.sheet, styles.poster, over && styles.headed)} data-ground={ground}>
+    <PageLink href={href} className={clsx(sheet.sheet, styles.poster, over && styles.headed)} data-ground={ground} style={vars({ "--lines": lines.length })}>
       <span className={`${sheet.picture} ${styles.picture}`}><Picture of={picture} fill sizes={sizes} decorative /></span>
       {over && <span className={sheet.over}>{over}</span>}
       <span className={sheet.words}>
