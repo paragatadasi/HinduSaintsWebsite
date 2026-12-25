@@ -1,0 +1,16 @@
+/* On a low screen it is smaller, so that all of it can be seen below the ribbon of a profile. Never narrower than a cover. */
+.paper {
+  container-type: inline-size;
+  position: relative;
+  width: min(100%, max(var(--width-cover), var(--ratio) * 55svh));
+  margin-inline: auto;
+}
+
+/* In the units of the map (projection.ts). */
+.corner {
+  position: absolute;
+  left: calc(var(--x) / 900 * 100cqw);
+  top: calc(var(--y) / 900 * 100cqw);
+  width: calc(var(--wide) / 900 * 100cqw);
+  pointer-events: none;
+}

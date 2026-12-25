@@ -1,0 +1,275 @@
+/*
+ * A folio: words on paper at the left, a painting at the right, half and half. On anything narrower than a laptop the
+ * painting follows the words. The introduction and every stop are such a folio. How somebody goes from one to the next
+ * is in walk.module.css.
+ */
+.folio {
+  /* Titles are written in the pigment their picture is painted on. */
+  --pigment: var(--surface);
+  position: relative;
+}
+
+.words {
+  --accent: var(--pigment);
+  --edge: var(--gutter);
+  position: relative;
+  display: grid;
+  align-content: center;
+  justify-items: start;
+  gap: var(--space-5);
+  padding: var(--space-7) var(--gutter) var(--space-7) var(--edge);
+}
+
+.words > * {
+  max-width: var(--width-reading);
+}
+
+/* What a title is about stands close to it. */
+.words > .type-caps + * {
+  margin-top: calc(-0.6 * var(--space-5));
+}
+
+.title {
+  outline: none;
+}
+
+.subtitle {
+  margin-top: calc(-0.75 * var(--space-5));
+}
+
+.invitation {
+  padding-top: var(--space-4);
+  border-top: var(--hairline) solid var(--line);
+}
+
+/* ---------------------------------------------------------------- the opening picture and its halos */
+
+.plate {
+  position: relative;
+  align-self: start;
+  overflow: clip;
+}
+
+.spot {
+  position: absolute;
+  top: var(--y);
+  left: var(--x);
+  width: 17.5%;
+  aspect-ratio: 1;
+  translate: -50% -50%;
+}
+
+.halo {
+  position: absolute;
+  inset: 0;
+  border-radius: var(--round);
+}
+
+.halo::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: var(--hairline) solid rgb(from var(--star) r g b / 0.9);
+  border-radius: inherit;
+  background: radial-gradient(closest-side, transparent 62%, rgb(from var(--star) r g b / 0.34));
+  box-shadow: 0 0 1.3em rgb(from var(--star) r g b / 0.5);
+  opacity: 0;
+  transition: opacity var(--calm);
+  /* Once, one after the other, they show where the way goes. */
+  animation: light calc(1.7 * var(--slow)) ease-in-out calc(1.2 * var(--slow) + var(--place) * var(--quick)) backwards;
+}
+
+.halo:focus-visible::before {
+  opacity: 1;
+  animation: none;
+}
+
+@media (hover: hover) {
+  .halo:hover::before {
+    opacity: 1;
+    animation: none;
+  }
+}
+
+/* A finger has nothing to rest on, so for a finger they never go out completely. */
+@media (hover: none) {
+  .halo::before {
+    opacity: 0.5;
+  }
+}
+
+/* The name moves inwards as far as its halo is at the edge, so it is always inside the picture. */
+.halo span {
+  position: absolute;
+  top: calc(100% + 0.4em);
+  left: 50%;
+  z-index: var(--layer-raised);
+  translate: calc(-1 * var(--x));
+  padding: 0.15em 0.8em;
+  border-radius: var(--round);
+  white-space: nowrap;
+  opacity: 0;
+  transition: opacity var(--calm);
+  pointer-events: none;
+}
+
+.halo:focus-visible span {
+  opacity: 1;
+}
+
+@media (hover: hover) {
+  .halo:hover span {
+    opacity: 1;
+  }
+}
+
+@keyframes light {
+  from {
+    opacity: 0;
+  }
+
+  50% {
+    opacity: 0.9;
+  }
+}
+
+/* ---------------------------------------------------------------- what stands between the introduction and the way */
+
+.quotation {
+  display: grid;
+  justify-self: center;
+  gap: var(--space-4);
+  max-width: calc(1.4 * var(--width-reading));
+  text-align: center;
+}
+
+.quotation p {
+  line-height: 1.34;
+  text-wrap: balance;
+}
+
+.chapter {
+  display: grid;
+  gap: var(--space-6) var(--space-8);
+  max-width: var(--width-reading);
+}
+
+.question {
+  display: grid;
+  align-content: start;
+  gap: var(--space-3);
+}
+
+/* ---------------------------------------------------------------- a stop */
+
+.panel {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.leaves,
+.verse {
+  display: none;
+}
+
+.words > blockquote,
+.verse {
+  gap: var(--space-3);
+}
+
+.words > blockquote {
+  display: grid;
+  margin-top: var(--space-3);
+}
+
+.words > blockquote p,
+.verse p {
+  text-wrap: balance;
+}
+
+/* The Return is seen through a door, like the way was entered (components/pictures/arch.tsx). */
+.arch {
+  position: relative;
+  justify-self: center;
+  align-self: end;
+  width: 76%;
+  aspect-ratio: 4 / 5;
+  margin-top: var(--space-5);
+  overflow: hidden;
+  border: var(--hairline) solid rgb(from var(--star) r g b / 0.75);
+  border-bottom: 0;
+  border-radius: 50% 50% 0 0 / 40% 40% 0 0;
+  outline: var(--hairline) solid rgb(from var(--star) r g b / 0.4);
+  outline-offset: 0.45em;
+}
+
+.arch img {
+  scale: var(--closer);
+}
+
+/* On a phone the words lie on the pigment, too, and the picture grows out of it. */
+@media (width < 1080px) {
+  .folio > .words {
+    padding-bottom: var(--space-9);
+  }
+
+  .words:has(+ .panel) {
+    --surface: inherit;
+    --raised: inherit;
+    --text: inherit;
+    --quiet: inherit;
+    --accent: inherit;
+    --line: inherit;
+    --marked: inherit;
+    padding-bottom: var(--space-5);
+  }
+}
+
+@media (width >= 1080px) {
+  .folio {
+    display: grid;
+    /* The whole picture is on the screen at once, so everything in it can be reached. */
+    grid-template-columns: minmax(0, 1fr) min(50%, 100svh * var(--ratio));
+  }
+
+  .words {
+    --edge: max(var(--gutter), (100vw - var(--width-page)) / 2);
+    padding-block: var(--space-8);
+    padding-right: var(--space-8);
+  }
+
+  .chapter {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    max-width: none;
+  }
+
+  .words:has(+ .panel) {
+    align-content: start;
+  }
+
+  .words:has(+ .panel > .arch) {
+    align-content: center;
+  }
+
+  .panel {
+    grid-template-rows: auto 1fr auto;
+    justify-items: center;
+    text-align: center;
+  }
+
+  .leaves {
+    display: block;
+    width: 42%;
+  }
+
+  .verse {
+    display: grid;
+    align-self: center;
+    max-width: 82%;
+    padding-block: var(--space-6);
+  }
+
+  .panel > :last-child {
+    grid-row: 3;
+  }
+}

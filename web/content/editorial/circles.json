@@ -1,0 +1,62 @@
+[
+  {
+    "slug": "five-perfect-masters",
+    "status": "published",
+    "title": "Five Perfect Masters",
+    "note": "Meher Baba named five Perfect Masters of his time. His own meetings with them connect these five lives.",
+    "saints": [
+      "sri-shirdi-sai-baba",
+      "sri-hazrat-babajan",
+      "sri-upasani-maharaj",
+      "sri-tajuddin-baba-auliya",
+      "sri-narayan-maharaj-2",
+      "sri-meher-baba"
+    ]
+  },
+  {
+    "slug": "dattatreya",
+    "status": "published",
+    "title": "Dattatreya",
+    "note": "The five portraits with a second ring are revered as forms of Dattatreya. Narayan Maharaj and Rang Avadhoot belong to this circle through their devotion.",
+    "saints": [
+      "sri-shirdi-sai-baba",
+      "swami-samarth-maharaj",
+      "sri-krishna-saraswati-datt-maharaj",
+      "sri-narasimha-saraswati",
+      "sripada-srivallabha",
+      "dattatreya-girnar",
+      "sri-narayan-maharaj-2",
+      "sri-rang-avadhoot"
+    ]
+  },
+  {
+    "slug": "in-shirdi",
+    "status": "published",
+    "title": "In Shirdi",
+    "note": "Nine devotees, nine portraits from the Sai Tradition week. Some brought Baba food. Some carried his stories far beyond Shirdi.",
+    "saints": [
+      "sri-shirdi-sai-baba",
+      "shama",
+      "mahalsapati",
+      "tatya",
+      "bayajibai",
+      "nanavalli",
+      "nanasaheb-chandorkar",
+      "das-ganu",
+      "kakasaheb-dixit",
+      "laxmibai-shinde"
+    ]
+  },
+  {
+    "slug": "across-time",
+    "status": "published",
+    "title": "Across time",
+    "note": "For these devotees, the bond with Shirdi continued long after Baba left his body. These are accounts of faith.",
+    "saints": [
+      "sri-shirdi-sai-baba",
+      "sri-sai-leela-amma",
+      "sri-sathya-sai-baba",
+      "sri-swami-kaleshwar"
+    ]
+  }
+]

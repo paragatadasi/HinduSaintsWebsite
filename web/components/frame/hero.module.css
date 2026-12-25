@@ -1,0 +1,124 @@
+/*
+ * On a phone the picture lies above, and the words begin on its lower part, where it has almost gone. Safari's bars take
+ * a fifth of the height. There everything moves a little closer, so what comes after the opening still shows.
+ */
+.hero {
+  --words: clamp(56vw, 32svh, 62vw);
+  --fade: 36%, transparent 78%;
+  position: relative;
+  display: grid;
+  align-items: end;
+  overflow: clip;
+}
+
+/* A face that reaches far down, or a scene that happens low in its picture, is not covered: the words begin below it. */
+.hero:has([data-low]) {
+  --words: 90vw;
+  --fade: 84%, transparent;
+}
+
+.picture {
+  position: relative;
+  grid-area: 1 / 1;
+  align-self: start;
+  width: 100%;
+  aspect-ratio: 8 / 7;
+  mask-image: linear-gradient(to bottom, black var(--fade));
+}
+
+.words {
+  grid-area: 1 / 1;
+  z-index: var(--layer-raised);
+  display: grid;
+  gap: min(var(--space-4), 1.8svh);
+  padding-block: var(--space-8) min(var(--space-7), 3svh);
+}
+
+/* Low enough that even on a white beard there is more ground than picture behind the first line. */
+.picture + .words {
+  padding-top: var(--words);
+}
+
+.over {
+  margin-bottom: calc(-0.5 * var(--space-4));
+  font-style: italic;
+}
+
+/* A long word makes the whole title smaller. No name breaks in its middle. */
+.title {
+  container-type: inline-size;
+}
+
+.title > span {
+  display: block;
+  font-size: min(1em, 100cqw / var(--widest));
+  letter-spacing: -0.053em;
+}
+
+.facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3) var(--space-6);
+}
+
+.facts dt {
+  color: var(--quiet);
+  font-style: italic;
+}
+
+.facts dd {
+  margin: 0;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 var(--space-5);
+}
+
+/* Some openings offer nothing but to save them, and My Journey can be switched off. */
+.actions:empty {
+  display: none;
+}
+
+/* On a laptop they stand beside each other. The picture is as high as the opening and sinks into it to the left. */
+@media (width >= 720px) {
+  .hero {
+    align-items: center;
+    min-height: min(42.5vw, 68svh);
+  }
+
+  .picture {
+    position: absolute;
+    inset: 0 0 0 auto;
+    width: auto;
+    /* A long text makes the opening high. The picture then shows less of its sides instead of coming closer. */
+    max-width: 58%;
+    height: 100%;
+    overflow: clip;
+    mask-image: linear-gradient(to right, transparent, black 38%);
+  }
+
+  .picture > span {
+    position: relative;
+    left: 50%;
+    width: auto;
+    height: 100%;
+    translate: -50%;
+  }
+
+  .words,
+  .picture + .words {
+    gap: var(--space-5);
+    padding-block: var(--space-8);
+  }
+
+  .words > * {
+    max-width: 46%;
+  }
+
+  .hero:not(:has(> .picture)) .words > * {
+    max-width: var(--width-reading);
+  }
+}

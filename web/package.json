@@ -1,0 +1,43 @@
+{
+  "name": "hindu-saints-web",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=20.9"
+  },
+  "scripts": {
+    "dev": "next dev --port 3100",
+    "build": "next build",
+    "start": "next start --port 3100",
+    "check": "npm run typecheck && npm run lint && npm run design:check && npm run content:check && npm test",
+    "typecheck": "next typegen && tsc --noEmit",
+    "lint": "oxlint",
+    "test": "tsx --conditions=react-server --test '*.test.ts' 'lib/**/*.test.ts' 'components/**/*.test.ts' 'scripts/**/*.test.ts'",
+    "design:check": "tsx scripts/check-design.ts",
+    "content:check": "tsx --conditions=react-server scripts/check-content.ts",
+    "content:pull": "tsx --conditions=react-server scripts/pull-archive.ts",
+    "content:pictures": "tsx scripts/copy-pictures.ts"
+  },
+  "dependencies": {
+    "clsx": "2.1.1",
+    "next": "16.5.3",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "react-markdown": "10.1.0",
+    "rehype-sanitize": "6.0.0",
+    "remark-gfm": "4.0.1",
+    "server-only": "0.0.1",
+    "sharp": "0.35.6",
+    "yaml": "2.9.1",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "26.6.12",
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "oxlint": "1.99.0",
+    "tsx": "4.23.16",
+    "typescript": "7.1.2"
+  }
+}

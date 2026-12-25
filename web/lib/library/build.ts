@@ -1,0 +1,315 @@
+/**
+ * Puts the two shelves together: published records and new writing become the records pages ask for (records.ts).
+ * This is the only place that knows about files, drafts, and which of two values wins.
+ */
+import "server-only";
+import type { Route } from "next";
+import { chaptersOf } from "@/lib/design/anchors";
+import { leaningName } from "@/lib/design/names";
+import { isPreview } from "@/lib/stage";
+import { readShelves } from "./files";
+import type { Around, Collection, Essay, Line, Pilgrimage, Place, Profile, Reading, Ref, Relation, Saint, Story, Text, Tradition } from "./records";
+import type { DateOf, Ground, Picture, RelationKind, Source } from "./schema";
+import { clock, firstWords, minutesFor, named, plainText, sentences, withNotes } from "./text";
+
+export type Library = ReturnType<typeof buildLibrary>;
+
+export function buildLibrary(drafts = isPreview, { archive, editorial, art: described } = readShelves()) {
+  const shown = <T extends { status: "draft" | "published" }>(records: T[]) => records.filter(({ status }) => drafts || status === "published");
+  const art = (src: string): Picture => {
+    if (!described[src]) {
+      // Somebody is still drawing it. In development the page shows without it, a build stops here.
+      if (process.env.NODE_ENV !== "development") throw new Error(`${src} is not described in content/art.json`);
+      return { src, width: 4, height: 5, alt: "", kind: "scene" };
+    }
+    const { note: _, ground: __, toned: ___, ...picture } = described[src];
+    return { src, ...picture };
+  };
+
+  const names = {
+    places: new Map([...archive.places, ...shown(editorial.places)].map(({ slug, name }) => [slug, name])),
+    traditions: new Map([...archive.traditions, ...shown(editorial.traditions)].map(({ slug, name }) => [slug, name]))
+  };
+  const refs = (kind: "places" | "traditions", slugs: string[]): Ref[] =>
+    [...new Set(slugs)].flatMap((slug) => (names[kind].has(slug) ? { slug, name: names[kind].get(slug)!, href: `/${kind}/${slug}` as Route } : []));
+  // A place can name a saint whose own record does not name the place. Both pages then say so.
+  const namedBy = (kind: "places" | "traditions", saint: string) =>
+    [...archive[kind], ...shown<{ slug: string; saints: string[]; status: "draft" | "published" }>(editorial[kind])].filter(({ saints }) => saints.includes(saint)).map(({ slug }) => slug);
+
+  // Published records say who somebody is. Notes add to them, and introduce people the archive does not have.
+  const notes = new Map(shown(editorial.saints).map((note) => [note.slug, note]));
+  const records = new Map(archive.saints.map((record) => [record.slug, record]));
+  const everybody = [...new Set([...records.keys(), ...notes.keys()])].map((slug): Saint => {
+    const [record, note] = [records.get(slug), notes.get(slug)];
+    const name = record?.name ?? note!.name!;
+    const drawn = note?.portrait ? { ...art(note.portrait), ground: described[note.portrait]?.ground ?? lot(slug), toned: described[note.portrait]?.toned ?? false } : undefined;
+    const seen = drawn ?? record?.portrait;
+    // An editor may choose another ground than the portrait suggests. It is then printed in that ink everywhere.
+    const portrait = seen && { ...seen, ground: note?.ground ?? seen.ground };
+    const places = refs("places", [...(record?.places ?? []).map((place) => place.slug), ...(note?.places ?? []), ...namedBy("places", slug)]);
+    const traditions = refs("traditions", [...(record?.traditions ?? []), ...(note?.traditions ?? []), ...namedBy("traditions", slug)]);
+    const [born, samadhi] = [inWords(record?.born ?? note?.born), inWords(record?.samadhi ?? note?.samadhi)];
+    return {
+      slug,
+      name,
+      shortName: note?.shortName ?? name,
+      sortName: record?.sortName ?? name.replace(/^(?:Sri|Swami|Sant)\s+/i, ""),
+      alsoKnownAs: [...new Set([...(record?.alsoKnownAs ?? []), ...(note?.alsoKnownAs ?? [])])],
+      // Whoever is published has a profile, even if a note was written about them when they had none.
+      href: !record && note?.page === false ? undefined : (`/saints/${slug}` as Route),
+      ground: portrait?.ground ?? note?.ground ?? lot(slug),
+      portrait,
+      over: places[0]?.name.split(",")[0] ?? traditions[0]?.name,
+      dates: born && samadhi ? lifespan(born, samadhi) : (record?.dates ?? (samadhi ? `Samadhi ${yearOf(samadhi)}` : born && `Born ${yearOf(born)}`)),
+      born,
+      samadhi,
+      summary: record?.summary ?? note?.summary,
+      places,
+      traditions,
+      draft: !record && note?.status === "draft"
+    };
+  });
+  const saints = new Map(everybody.toSorted((left, right) => left.sortName.localeCompare(right.sortName, "en")).map((saint) => [saint.slug, saint]));
+  const pick = <T>(shelf: Map<string, T>, slugs: string[]) => slugs.flatMap((slug) => shelf.get(slug) ?? []);
+
+  const text = (markdown: string): Text => ({
+    markdown,
+    chapters: chaptersOf(markdown),
+    minutes: minutesFor(markdown),
+    saints: Object.fromEntries(named(markdown, /\]\(saint:([^)\s]+)\)/g).flatMap((slug) => (saints.has(slug) ? [[slug, saints.get(slug)!]] : []))),
+    pictures: Object.fromEntries(named(markdown, /!\[[^\]]*\]\((\/art\/[^)\s]+)\)/g).map((src) => [src, art(src)]))
+  });
+  const associated = (kind: "places" | "traditions", slug: string) => [...saints.values()].filter((saint) => saint[kind].some((ref) => ref.slug === slug));
+
+  const placeNotes = new Map(shown(editorial.places).map((note) => [note.slug, note]));
+  const traditionNotes = new Map(shown(editorial.traditions).map((note) => [note.slug, note]));
+  const places = new Map([...names.places].map(([slug, name]): [string, Place] => {
+    const [record, note] = [archive.places.find((place) => place.slug === slug), placeNotes.get(slug)];
+    return [slug, {
+      slug,
+      name,
+      href: `/places/${slug}` as Route,
+      region: note?.region,
+      scope: record?.scope ?? "place",
+      at: record?.at ?? note?.at,
+      picture: note?.picture ? art(note.picture) : undefined,
+      ground: note?.ground ?? lot(slug),
+      summary: note?.summary,
+      text: note?.body && saysMore(note.body, note.summary) ? text(note.body) : undefined,
+      saints: associated("places", slug),
+      traditions: refs("traditions", [...(note?.traditions ?? []), ...[...traditionNotes.values()].filter((tradition) => tradition.places.includes(slug)).map((tradition) => tradition.slug)]),
+      source: note?.source,
+      draft: !record && note?.status === "draft"
+    }];
+  }).toSorted(([one, left], [other, right]) => (placeNotes.get(one)?.order ?? 999) - (placeNotes.get(other)?.order ?? 999) || left.name.localeCompare(right.name, "en")));
+
+  const traditions = new Map([...names.traditions].map(([slug, name]): Tradition => {
+    const [record, note] = [archive.traditions.find((tradition) => tradition.slug === slug), traditionNotes.get(slug)];
+    const banner = note?.banner ?? note?.picture;
+    return {
+      slug,
+      name,
+      href: `/traditions/${slug}` as Route,
+      over: note?.over,
+      picture: note?.picture ? art(note.picture) : undefined,
+      banner: banner ? art(banner) : undefined,
+      ground: note?.ground ?? lot(slug),
+      summary: note?.summary,
+      text: note?.body && saysMore(note.body, note.summary) ? text(note.body) : undefined,
+      saints: associated("traditions", slug),
+      places: refs("places", note?.places ?? []),
+      source: note?.source,
+      draft: !record && note?.status === "draft"
+    };
+  }).toSorted((left, right) => (traditionNotes.get(left.slug)?.order ?? 999) - (traditionNotes.get(right.slug)?.order ?? 999) || left.name.localeCompare(right.name, "en")).map((tradition) => [tradition.slug, tradition]));
+
+  const around = (note: { saints: string[]; places: string[]; traditions: string[] }): Around => ({ saints: pick(saints, note.saints), places: pick(places, note.places), traditions: pick(traditions, note.traditions) });
+
+  // Readings name each other, so all of them are made before they are connected.
+  const stories = new Map(shown(editorial.stories).map((note): [string, Story] => [note.slug, {
+    ...around(note),
+    slug: note.slug,
+    href: `/stories/${note.slug}` as Route,
+    kind: note.form === "watch" ? "Film" : "Story",
+    title: note.title,
+    over: note.over,
+    promise: note.form === "watch" ? `Watch · ${clock(note.film!.seconds)}` : `Read · ${minutesFor(note.body)} min`,
+    opening: note.subtitle ?? firstWords(note.body),
+    ground: note.ground,
+    picture: art(note.picture),
+    draft: note.status === "draft",
+    text: text(note.body),
+    film: note.film && { ...note.film, still: art(note.film.still) },
+    echoes: [],
+    collections: [],
+    source: note.source,
+    posted: note.posted
+  }]));
+  const essays = new Map(shown(editorial.journal).toSorted((left, right) => (right.posted ?? "").localeCompare(left.posted ?? "")).map((note): [string, Essay] => [note.slug, {
+    ...around(note),
+    slug: note.slug,
+    href: `/journal/${note.slug}` as Route,
+    kind: "Journal",
+    title: note.title,
+    promise: `Read · ${minutesFor(note.body)} min`,
+    opening: note.opening,
+    ground: "parchment",
+    picture: art(note.picture),
+    draft: note.status === "draft",
+    text: text(note.body),
+    echoes: [],
+    source: note.source,
+    posted: note.posted
+  }]));
+  const collections = new Map(shown(editorial.collections).toSorted((left, right) => left.order - right.order).map((note): [string, Collection] => [note.slug, {
+    ...around(note),
+    slug: note.slug,
+    href: `/collections/${note.slug}` as Route,
+    kind: "Collection",
+    title: note.title,
+    promise: "Open collection",
+    opening: note.tagline,
+    ground: note.ground,
+    picture: art(note.picture),
+    draft: note.status === "draft",
+    text: text(note.body),
+    banner: art(note.banner ?? note.picture),
+    stories: pick(stories, note.stories),
+    readings: [],
+    source: note.source
+  }]));
+  for (const collection of collections.values()) for (const story of collection.stories) stories.get(story.slug)!.collections.push(collection);
+
+  const pilgrimages = new Map(shown(editorial.pilgrimages).map((note): [string, Pilgrimage] => [note.slug, {
+    ...around(note),
+    slug: note.slug,
+    href: `/experiences/${note.slug}` as Route,
+    title: note.title,
+    over: note.over,
+    invitation: note.invitation,
+    picture: art(note.picture),
+    text: text(note.body),
+    stops: note.stops.map((stop, index) => ({
+      ...stop,
+      number: index < note.stops.length - 1 ? index + 1 : undefined,
+      picture: art(stop.picture),
+      text: text(stop.body),
+      saints: pick(saints, stop.saints),
+      echoes: []
+    })),
+    echoes: [],
+    source: note.source,
+    draft: note.status === "draft"
+  }]));
+
+  // Everything as one line of a list, by its address. Texts may echo any of it.
+  const lines = new Map<string, Line>([
+    ...[...saints.values()].flatMap((saint): Line[] => (saint.href ? [{ href: saint.href, title: leaningName(saint.name), over: "Saint", ground: saint.ground, portrait: saint.portrait }] : [])),
+    ...[...stories.values(), ...essays.values()].map((reading): Line => ({ ...lineOf(reading), over: reading.kind === "Film" ? `Film · ${clock((reading as Story).film!.seconds)}` : `${reading.kind} · ${reading.text.minutes} min read` })),
+    ...[...collections.values()].map(lineOf),
+    ...[...pilgrimages.values()].map((pilgrimage): Line => ({ href: pilgrimage.href, title: pilgrimage.title, over: "Pilgrimage", ground: "parchment", picture: pilgrimage.picture })),
+    ...[...places.values()].map((place): Line => ({ href: place.href, title: place.name, over: place.region ? `Place · ${place.region}` : "Place", ground: place.ground, picture: place.picture })),
+    ...[...traditions.values()].map((tradition): Line => ({ href: tradition.href, title: tradition.name, over: "Tradition", ground: tradition.ground, picture: tradition.picture }))
+  ].map((line) => [line.href, line]));
+  for (const note of shown(editorial.stories)) stories.get(note.slug)!.echoes = pick(lines, note.echoes);
+  for (const note of shown(editorial.journal)) essays.get(note.slug)!.echoes = pick(lines, note.echoes);
+  for (const note of shown(editorial.collections)) Object.assign(collections.get(note.slug)!, { readings: pick(lines, note.readings), pilgrimage: pilgrimages.get(note.pilgrimage ?? "") });
+  for (const note of shown(editorial.pilgrimages)) {
+    const pilgrimage = pilgrimages.get(note.slug)!;
+    pilgrimage.echoes = pick(lines, note.echoes);
+    note.stops.forEach((stop, index) => (pilgrimage.stops[index].echoes = pick(lines, stop.echoes)));
+  }
+
+  const relations = relationsOf(saints, archive.saints, shown(editorial.relations));
+  // Nobody stands in the sky without a thread. A circle waits until everybody in it has one on this stage.
+  const connected = new Set(relations.flatMap(({ between }) => between));
+  const circles = shown(editorial.circles).filter((circle) => circle.saints.every((slug) => connected.has(slug))).map(({ slug, title, note, saints: members }) => ({ slug, title, note, saints: members }));
+
+  return { archive, records, notes, saints, places, traditions, stories, essays, collections, pilgrimages, relations, circles, lines, art, text };
+}
+
+const lineOf = ({ href, title, kind, ground, picture }: Reading): Line => ({ href, title, over: kind, ground, picture });
+
+/** Everything one saint's pages show. */
+export function profileOf({ records, notes, saints, stories, collections, essays, pilgrimages, relations, archive, text }: Library, slug: string): Profile | undefined {
+  const [saint, record, note] = [saints.get(slug), records.get(slug), notes.get(slug)];
+  if (!saint?.href) return undefined;
+  // A life written for this site comes first, then the long account of the archive, then the short ones.
+  const written = note?.body || record?.life || record?.summary || note?.summary;
+  const life = written ? withNotes(written) : undefined;
+  const names = (reading: Story | Essay | Collection) => reading.saints.some((other) => other.slug === slug);
+  const chapters = note?.body ? chaptersOf(note.body) : [];
+  return {
+    ...saint,
+    lead: leadFrom(note?.summary ?? record?.summary, written),
+    life: life && { ...text(life.markdown), title: note?.lifeTitle ?? "The *life*", notes: life.notes },
+    moments: Object.fromEntries((note?.moments ?? []).map((moment) => [moment.place, { text: moment.text, chapters: chapters.filter(({ title }) => moment.chapters.includes(title)) }])),
+    words: note?.words ?? [],
+    // An editor may have chosen another portrait. The one of the archive is then among the pictures.
+    gallery: [...(note?.portrait && record?.portrait ? [record.portrait] : []), ...(record?.gallery ?? [])],
+    sources: uniqueSources([note?.source, ...(note?.sources ?? []), ...(record?.sources ?? [])]),
+    connections: relations.flatMap(({ between: [one, other], kind, account, source }) => {
+      const them = saints.get(one === slug ? other : one);
+      if ((one !== slug && other !== slug) || !them) return [];
+      return { saint: them, kind, account, source, as: record?.related.find((related) => related.slug === them.slug)?.as };
+    }),
+    stories: [...stories.values(), ...essays.values(), ...collections.values()].filter(names),
+    posts: archive.posts.filter((post) => post.saints.includes(slug)),
+    pilgrimages: [...pilgrimages.values()].filter((pilgrimage) => pilgrimage.saints.some((other) => other.slug === slug)),
+    invitation: note?.invitation
+  };
+}
+
+/** The relations somebody wrote about, and those the archive only names. An account always wins over a bare name. */
+function relationsOf(saints: Map<string, Saint>, records: Array<{ slug: string; related: Array<{ slug: string; as: string }> }>, written: Array<Relation>): Relation[] {
+  const pair = (one: string, other: string) => [one, other].toSorted().join(" ");
+  const relations = new Map<string, Relation>();
+  const words = (one: string, other: string) => relations.get(pair(one, other))?.as;
+  for (const { slug, related } of records) {
+    for (const { slug: other, as } of related) relations.set(pair(slug, other), { between: [slug, other], kind: kindOf(as), as: { ...words(slug, other), [other]: as } });
+  }
+  for (const { between, kind, account, source } of written) relations.set(pair(...between), { between, kind, as: words(...between), account, source });
+  return [...relations.values()].filter(({ between }) => between.every((slug) => saints.has(slug)));
+}
+
+/** What the archive's word stands for. Where the word leaves it open, it stays open. */
+function kindOf(word: string): RelationKind {
+  if (/\b(guru|disciple|teacher|devotee)\b/i.test(word)) return "teacher";
+  if (/\b(husband|wife|father|mother|parent|child|son|daughter|brother|sister|family)\b/i.test(word)) return "family";
+  if (/\bincarnation\b/i.test(word)) return "identification";
+  return /\blineage\b/i.test(word) ? "lineage" : "association";
+}
+
+/** A record without a colour of its own always gets the same one. */
+function lot(slug: string): Ground {
+  const grounds = ["oxblood", "teal", "forest", "night", "ochre"] as const;
+  return grounds[[...slug].reduce((sum, letter) => (sum * 31 + letter.charCodeAt(0)) % 9973, 7) % grounds.length];
+}
+
+/** A few dates were noted for a machine: 1945-09, 2014/11/30, 18.02.1836. People read them like all others: 18 February 1836. */
+const inWords = (date?: DateOf): DateOf | undefined => date && {
+  ...date,
+  text: date.text
+    .replace(/\b(\d{4})-(\d\d)(?:-(\d\d))?\b/, (_, year, month, day) => dayIn(year, month, day))
+    .replace(/\b(\d{4})\/(\d\d)\/(\d\d)\b/, (_, year, month, day) => dayIn(year, month, day))
+    .replace(/\b(\d\d)\.(\d\d)\.(\d{4})\b/, (_, day, month, year) => dayIn(year, month, day))
+};
+const dayIn = (year: string, month: string, day?: string) =>
+  `${new Date(Date.UTC(2000, Number(month) - 1, Number(day ?? 1))).toLocaleString("en-GB", { day: day ? "numeric" : undefined, month: "long", timeZone: "UTC" })} ${year}`;
+
+/** "1898–1968", "c. 1838–1918", "c. 563 BCE–c. 483 BCE", and only "15th Century" when that is all somebody knows. */
+const lifespan = (born: DateOf, samadhi: DateOf) => [...new Set([yearOf(born), yearOf(samadhi)])].join("–");
+const yearOf = ({ text, year, uncertain }: DateOf) => (year === undefined ? text : `${uncertain ? "c. " : ""}${Math.abs(year)}${year < 0 ? " BCE" : ""}`);
+
+/** The first sentences of the short account. Where the life begins with the same words, the opening leaves them to it. */
+function leadFrom(summary = "", life = "") {
+  const lead = sentences(plainText(summary), 220);
+  return lead && !plainText(life).startsWith(lead.slice(0, 60)) ? lead : undefined;
+}
+
+/** A text that only repeats its summary is not shown a second time. */
+const saysMore = (body: string, summary = "") => plainText(body) !== plainText(summary);
+
+function uniqueSources(sources: Array<Source | undefined>) {
+  return [...new Map(sources.filter((source) => source !== undefined).map((source) => [source.href ?? source.title, source])).values()];
+}

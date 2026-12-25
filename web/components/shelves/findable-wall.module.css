@@ -1,0 +1,21 @@
+/* It stands where the wall begins, and takes no room. */
+.mark {
+  position: absolute;
+}
+
+.search {
+  width: min(100%, 16em);
+}
+
+/* A few are left of many. The page stays long enough for the field not to move while somebody writes. */
+.found {
+  min-height: 75svh;
+}
+
+.none {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-4);
+  padding-block: var(--space-7);
+  text-align: center;
+}

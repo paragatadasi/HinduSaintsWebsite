@@ -1,0 +1,113 @@
+.years {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: start;
+  column-gap: var(--space-4);
+}
+
+/* The line of the years. Everything on it stands at --at, 0 to 1, where the middle of the sun would be. */
+.line {
+  --sun-wide: 1.5em;
+
+  position: relative;
+  height: calc(var(--size-touch) + 1.2em);
+}
+
+.line input {
+  display: block;
+  width: 100%;
+  height: var(--size-touch);
+  margin: 0;
+  background: none;
+  cursor: pointer;
+  appearance: none;
+}
+
+/* Whoever arrives with the keyboard sees a ring around the sun. */
+.line input:focus-visible {
+  outline: none;
+}
+
+.line input:focus-visible::-webkit-slider-thumb {
+  outline: var(--stroke) solid var(--accent);
+  outline-offset: 0.2em;
+}
+
+.line input:focus-visible::-moz-range-thumb {
+  outline: var(--stroke) solid var(--accent);
+  outline-offset: 0.2em;
+}
+
+.line input::-webkit-slider-runnable-track {
+  height: var(--stroke);
+  background-color: var(--line);
+}
+
+.line input::-moz-range-track {
+  height: var(--stroke);
+  background-color: var(--line);
+}
+
+.line input::-webkit-slider-thumb {
+  width: var(--sun-wide);
+  height: var(--sun-wide);
+  margin-top: calc((var(--stroke) - var(--sun-wide)) / 2);
+  border-radius: var(--round);
+  background: radial-gradient(circle at 38% 30%, var(--sun-light), var(--sun) 72%);
+  appearance: none;
+}
+
+.line input::-moz-range-thumb {
+  width: var(--sun-wide);
+  height: var(--sun-wide);
+  border: 0;
+  border-radius: var(--round);
+  background: radial-gradient(circle at 38% 30%, var(--sun-light), var(--sun) 72%);
+}
+
+.year,
+.mark {
+  position: absolute;
+  left: calc(var(--at) * (100% - var(--sun-wide)) + var(--sun-wide) / 2);
+  translate: -50%;
+  white-space: nowrap;
+}
+
+/* The year travels above the sun. */
+.year {
+  bottom: 100%;
+  pointer-events: none;
+  margin-bottom: -0.45em;
+  color: var(--accent);
+  font-style: italic;
+}
+
+.mark {
+  top: calc(var(--size-touch) - 0.55em);
+  color: var(--quiet);
+}
+
+/* A finger needs more room than four digits. Above them runs the line. */
+.mark::after {
+  content: "";
+  position: absolute;
+  inset: 0 -0.5em calc(-0.6 * var(--size-touch));
+}
+
+@media (hover: hover) {
+  .mark:hover {
+    color: var(--accent);
+  }
+}
+
+/* Its room is always there, so nothing moves when a year is chosen. On a phone the sentence takes two lines. */
+.note {
+  grid-column: 1 / -1;
+  min-height: 2lh;
+}
+
+@media (width >= 720px) {
+  .note {
+    min-height: 1lh;
+  }
+}

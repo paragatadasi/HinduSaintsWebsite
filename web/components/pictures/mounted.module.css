@@ -1,0 +1,29 @@
+/* In the part of the opening where nothing fades: at the top on a phone, at the right on a laptop (hero.module.css). */
+.mounted {
+  position: absolute;
+  inset: var(--space-5) 0 auto;
+  display: grid;
+}
+
+/* A tall picture is as high as a square one, and narrower. */
+.sheet {
+  justify-self: center;
+  width: calc(66vw * min(1, var(--shape)));
+  padding: 4.5%;
+  background-color: var(--raised);
+  box-shadow: var(--shadow-float);
+  rotate: -1.5deg;
+}
+
+@media (width >= 720px) {
+  .mounted {
+    inset: 0 var(--gutter) 0 38%;
+    align-content: center;
+    container-type: size;
+  }
+
+  .sheet {
+    justify-self: end;
+    width: min(100cqw, 1.12 * var(--width-cover), 84cqh * var(--shape));
+  }
+}

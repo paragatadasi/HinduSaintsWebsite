@@ -1,0 +1,92 @@
+/** Reads the real content, because the promise is about that: what an editor has not published never leaves the preview. */
+import assert from "node:assert/strict";
+import { test } from "node:test";
+import { buildLibrary, profileOf } from "./build";
+import { readShelves } from "./files";
+import { ArchiveSaint } from "./schema";
+
+const { archive, editorial, art } = readShelves();
+const live = buildLibrary(false);
+const isPublic = ({ status }: { status: string }) => status === "published";
+/** The archive as if nobody had written about its relations. */
+const archiveAlone = buildLibrary(false, { archive, art, editorial: { ...editorial, relations: [] } });
+
+test("the live stage holds what is published, and nothing else", () => {
+  assert.deepEqual([...live.saints.keys()].toSorted(), [...new Set([...archive.saints, ...editorial.saints.filter(isPublic)].map(({ slug }) => slug))].toSorted());
+  assert.equal(live.stories.size, editorial.stories.filter(isPublic).length);
+  assert.equal(live.essays.size, editorial.journal.filter(isPublic).length);
+  assert.equal(live.collections.size, editorial.collections.filter(isPublic).length);
+  assert.equal(live.pilgrimages.size, editorial.pilgrimages.filter(isPublic).length);
+  assert.ok([live.saints, live.places, live.traditions, live.stories, live.essays, live.collections, live.pilgrimages].every((shelf) => [...shelf.values()].every(({ draft }) => !draft)));
+});
+
+test("whatever editors publish first, nobody stands on the live stage as a draft or without a thread", () => {
+  const publish = <T>(notes: T[]) => notes.map((note) => ({ ...note, status: "published" as const }));
+  const { places, traditions, circles, relations } = buildLibrary(false, { archive, art, editorial: { ...editorial, places: publish(editorial.places), traditions: publish(editorial.traditions), circles: publish(editorial.circles) } });
+  assert.ok([...places.values(), ...traditions.values()].every(({ draft }) => !draft));
+  const connected = new Set(relations.flatMap(({ between }) => between));
+  for (const { slug, saints } of circles) assert.ok(saints.every((saint) => connected.has(saint)), slug);
+});
+
+test("not one word of a draft is on the live stage, unless something published says the same", () => {
+  const everything = JSON.stringify([...live.saints.keys()].map((slug) => profileOf(live, slug)));
+  const published = JSON.stringify([archive, Object.values(editorial).flatMap((shelf) => shelf.filter(isPublic))]);
+  const isLeaked = (words: string) => everything.includes(words) && !published.includes(words);
+  const drafts = [...editorial.saints, ...editorial.stories, ...editorial.journal, ...editorial.collections, ...editorial.pilgrimages].filter((note) => !isPublic(note) && note.body.length > 80);
+  for (const { slug, body } of drafts) {
+    const words = JSON.stringify(body.split("\n")[0].slice(0, 80)).slice(1, -1);
+    assert.ok(!isLeaked(words), `${slug} is a draft, and the live stage shows it`);
+  }
+  for (const { between, account, status } of editorial.relations) if (status === "draft" && account) assert.ok(!isLeaked(JSON.stringify(account).slice(1, -1)), `the account of ${between.join(" and ")} is a draft`);
+});
+
+test("every address the library hands out leads to one of its own records", () => {
+  for (const [address, line] of live.lines) assert.equal(address, line.href);
+  for (const saint of live.saints.values()) for (const { href } of [...saint.places, ...saint.traditions]) assert.ok(live.lines.has(href), `${saint.slug} names ${href}`);
+});
+
+test("a saint with nothing but a name still has a profile", () => {
+  const nobody = ArchiveSaint.parse({ slug: "nobody", name: "Nobody", sortName: "Nobody" });
+  const profile = profileOf(buildLibrary(false, { archive: { ...archive, saints: [...archive.saints, nobody] }, art, editorial }), "nobody")!;
+  assert.equal(profile.life, undefined);
+  assert.equal(profile.lead, undefined);
+});
+
+test("whoever is published gets a profile, even if a note says that they have none", () => {
+  const { slug, name } = editorial.saints.find(({ page }) => !page)!;
+  assert.equal(buildLibrary(true).saints.get(slug)!.href, undefined);
+  const record = ArchiveSaint.parse({ slug, name, sortName: name });
+  assert.ok(profileOf(buildLibrary(true, { archive: { ...archive, saints: [...archive.saints, record] }, art, editorial }), slug));
+});
+
+test("an opening does not say what the life says right below it", () => {
+  for (const { slug } of live.saints.values()) {
+    const { lead, life } = profileOf(live, slug) ?? {};
+    if (lead && life) assert.ok(!life.markdown.startsWith(lead.slice(0, 60)), slug);
+  }
+});
+
+test("dates are printed as they are known", () => {
+  const datesOf = (slug: string) => live.saints.get(slug)?.dates;
+  assert.equal(datesOf("sant-sri-gora-kumbhar"), "c. 1267–1317");
+  assert.equal(datesOf("sri-gauthama-buddha"), "c. 563 BCE–c. 483 BCE");
+  assert.equal(datesOf("sri-kanhopatra-of-pandharpur"), "15th Century");
+  assert.equal(datesOf("sri-madhu-pandit-goswami"), "Born c. 1480");
+});
+
+test("dates noted for a machine are written out, and a doubt between two years stays", () => {
+  const textOf = (slug: string, date: "born" | "samadhi") => live.saints.get(slug)?.[date]?.text;
+  assert.equal(textOf("sri-swami-keshavanandji", "samadhi"), "October 1942");
+  assert.equal(textOf("sri-pant-maharaj", "born"), "3 September 1855 (Gokulashtami)");
+  assert.equal(textOf("sri-surendra-prashad-pandey", "samadhi"), "30 November 2014");
+  assert.equal(textOf("sri-paramahansa-ramakrishna-2", "born"), "18 February 1836, Kamarpukur, Bengal, India");
+  assert.equal(textOf("sri-jiva-goswami", "born"), "1511/13");
+});
+
+test("a relation without an account says what the archive records, and no more", () => {
+  const relationOf = (one: string, other: string) => archiveAlone.relations.find(({ between }) => between.includes(one) && between.includes(other))!;
+  const marriage = relationOf("sri-yogmaya-devi", "sri-vijay-krishna-goswami");
+  assert.deepEqual([marriage.kind, marriage.as], ["family", { "sri-yogmaya-devi": "Wife", "sri-vijay-krishna-goswami": "Husband" }]);
+  assert.equal(relationOf("sri-meher-baba", "sri-hazrat-babajan").as?.["sri-hazrat-babajan"], "Guru");
+  assert.equal(relationOf("sri-janabai", "sri-namdev-maharaj").kind, "association");
+});

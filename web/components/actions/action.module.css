@@ -1,0 +1,66 @@
+.action {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6em;
+  min-height: var(--size-touch);
+  color: var(--text);
+  transition: color var(--quick);
+}
+
+.accent {
+  color: var(--accent);
+}
+
+.quiet {
+  color: var(--quiet);
+}
+
+@media (hover: hover) {
+  .action:hover {
+    color: var(--accent);
+  }
+
+  .accent:hover {
+    color: var(--text);
+  }
+}
+
+.action:disabled {
+  opacity: 0.45;
+  color: var(--quiet);
+}
+
+.words {
+  padding-block: 0.3em;
+  border-bottom: var(--hairline) solid transparent;
+  transition: border-color var(--quick);
+}
+
+.line .words {
+  border-color: currentColor;
+}
+
+@media (hover: hover) {
+  .action:not(:disabled):hover .words {
+    border-color: currentColor;
+  }
+}
+
+/* The arrow goes a little ahead. */
+.action svg {
+  transition: translate var(--calm) var(--settle);
+}
+
+@media (hover: hover) {
+  .action:hover svg[data-name="arrow-right"] {
+    translate: 0.25em 0;
+  }
+
+  .action:hover svg[data-name="arrow-left"] {
+    translate: -0.25em 0;
+  }
+
+  .action:hover svg[data-name="arrow-down"] {
+    translate: 0 0.2em;
+  }
+}

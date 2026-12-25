@@ -1,0 +1,20 @@
+/* Whose story it is. Without a portrait, the artwork of the poster. */
+.portrait {
+  position: relative;
+  width: calc(0.8 * var(--width-cover));
+  aspect-ratio: 1;
+  margin-block: var(--space-3);
+  overflow: hidden;
+  border-radius: var(--round);
+}
+
+/* As large as its own pixels allow. */
+.painting {
+  width: min(100%, 1.5 * var(--own));
+  margin-block: var(--space-3);
+}
+
+.picture {
+  justify-self: center;
+  width: min(100%, 1.25 * var(--own));
+}

@@ -1,0 +1,143 @@
+# Hindu saints, the new website
+
+This folder is a website of its own: its own `package.json`, no import from the rest of the repository, no database.
+The site that is live today is the app in the repository's root. `docs/decisions.md` says how the two relate, what the
+team has settled and what is still open.
+
+Read this file, then `docs/design-system.md`. To write or change content, read `content/README.md`.
+
+```sh
+npm run dev      # http://localhost:3100, drafts included
+npm run check    # types, lint, design, content, tests. Run it before you say that something is done
+npm run build    # only what is published. SITE_STAGE=preview adds the drafts
+```
+
+Pictures of the archive come from the live website. Before you open pages again and again, keep them on this computer
+(`npm run content:pictures`): it is faster, and the live website is spared.
+
+`/design` shows every component in all its states, with real records.
+
+## Where things are
+
+| Folder | What is in it |
+| --- | --- |
+| `app/` | One folder for each address. A page asks the library for a record and arranges components |
+| `components/` | `actions` to touch · `pictures` to see · `movement` decks, rails, ways · `reading` texts · `shelves` sections of records · `frame` what a page is made of · `type` titles · `states` empty and draft · `map` India on paper · `sky` lives and their threads · `water` who floats on it |
+| `styles/` | `tokens.css` every raw value · `type.css` twelve voices · `layout.css` widths and walls · `motion.css` from page to page |
+| `lib/library/` | Content, ready to show. `index.ts` lists every question a page may ask, `records.ts` what it gets back |
+| `lib/design/` | Rules that need arithmetic: where a name breaks, how a portrait is cropped, which ink it is printed in |
+| `content/` | The published archive, the new writing, and the list of pictures |
+
+## How to make a page
+
+`app/saints/[slug]/` is the example. It is a layout, two short pages and one small stylesheet.
+
+1. Ask the library: `const saint = await getSaint(slug); if (!saint) notFound();`. Nothing in `app/` or `components/`
+   reads a file or knows about drafts.
+2. Open with `<Hero>` (a record), `<PageOpening>` (words alone) or `<Scene>` (a landscape). One `h1` for each page.
+3. Stack `<Band>`s. They alone decide how much air is between the parts of a page and how wide a part is.
+4. Fill them with components. For lists of records there are shelves (`components/shelves/shelf.tsx`), and an empty
+   shelf is not there at all.
+5. Write a stylesheet beside the page only for how *this* page arranges things.
+6. Give it `metadata`, and `openGraph: shared(picture)` if it has a picture: what a page says there replaces all that the
+   layout says. Where the address has a slug, also `generateStaticParams` with `paramsOf()` and
+   `ensureStatic = "navigation"`. Without them the build stops.
+7. Say `first` for the pictures that are in sight when the page opens. All others wait until somebody comes near.
+
+Every record goes through the same template. Leave out what is not known, together with its link. Never fill a gap with
+somebody else's words, and never write "coming soon".
+
+## Rules that the checks enforce
+
+- No colour, font, px or rem outside `styles/tokens.css`. Inside a component `em`, `%`, `cqw` and `fr` are fine.
+- Two widths change the layout: `@media (width >= 720px)` and `@media (width >= 1080px)`. Write for a phone first.
+- `:hover` stands in `@media (hover: hover)`. On a touch screen it would stay after the finger has gone. Touches are
+  answered by `styles/base.css`.
+- No `style`, except `style={vars({ "--x": … })}` for a measurement only the data knows.
+- No `<img>`, no `next/image` and no `next/link` in `app/`: use `<Picture>`, `<Crop>`, `<Action>`, `<PageLink>`.
+- Every link leads somewhere. Addresses are typed, and `content:check` follows the ones in texts.
+
+## Rules that only you can keep
+
+- **Colour comes from the ground.** Put `data-ground` on an element (or `ground` on a `<Band>`) and everything inside
+  follows. A component uses `--text`, `--quiet`, `--accent`, `--line`, `--raised`, and never asks where it lies.
+- **A component has no margin and no width of its own.** Whoever places it decides both.
+- **One phrase of a title leans**, at most, and always through `<Lean>`: `"Keep Shama *with you*"`.
+- **Nothing to touch is smaller than `--size-touch`**, and everything can be reached and seen with the keyboard.
+- **Movement** uses `--quick`, `--calm`, `--slow` and `--settle`. They switch themselves off for people who asked for
+  less movement. Whatever moves by itself or by script has to ask `prefers-reduced-motion`.
+- **Films and sound** begin when somebody chooses them and stop when they leave.
+- **Words on buttons promise exactly what happens.** An action that is explained nearby is named badly.
+- **Say what something is evidence of.** A photograph, a painting and a drawn scene are different things
+  (`PictureKind`), and so are a meeting, a teacher, a devotion and a mere association (`RelationKind`).
+- **Never** generate or alter a picture of a saint: crop it, print it in one ink, or leave it. No picture of Guruji
+  (Paramahamsa Vishwananda) at all. No quotation without its source. Nothing about the museum's rooms or relics.
+
+## What is easy to get wrong here
+
+- **Pages stay in memory after somebody leaves them**, hidden, with their state. Close what is open in the cleanup of
+  an effect, stop films there, and use `useId` for ids.
+- **A hidden page still hears the address.** `useSearchParams` and `usePathname` change in it while somebody is elsewhere.
+  Never copy them into state: take what the address says from the props of your page (`app/search/`).
+- **A hidden page is still a neighbour in the document**, behind the page that is shown. `:last-child` and `:has(+ …)`
+  can meet it, and so can `:has()` on `html`. Let a part of a page look back at the one before it (`band.module.css`).
+- `next dev` loads nothing ahead. Judge speed and the growing covers only with `npm run build && npm start`.
+- `searchParams`, `cookies()` and anything random need `<Suspense>` around them. Everything else is built once.
+- There are no route options such as `dynamic` or `revalidate` in this setup. They break the build.
+- **Give every effect braces.** In Chrome `scrollTo()` returns a Promise. Without braces React takes it for the cleanup
+  and calls it when the page is left, and the page breaks. TypeScript doesn't notice, `npm run design:check` does.
+- `getComputedStyle` of a hidden page is empty. Measure in the effect of a page that can be seen.
+- **An observer that measures belongs into `useLayoutEffect`.** The cleanup of `useEffect` comes only after the page is
+  hidden, so its observer still meets a page without sizes and refs without elements (`app/timeline/timeline.tsx`).
+- CSS modules rename more than classes: keyframes, grid areas and highlights too. A script takes the name from `styles`.
+- **Never override a property that a shared component sets itself.** The order of the stylesheets isn't fixed, so either
+  of the two may win. A component offers what may change as a custom property, with its default in `:where()`
+  (`sheet.module.css`), or it gets a prop.
+- An absolutely positioned child of a grid is measured against its grid area. Set `grid-area: auto` on it.
+- **Safari gives no focus to a link or button somebody touched.** What a touch should do belongs into the click itself.
+  `onFocus` is only for the keyboard (`app/_home/collection-deck.tsx`).
+- **After a change of page the focus is looked after** (`components/frame/keeps-focus.tsx`): it goes to the beginning, and on
+  the way back to the link somebody had opened. A page that wants it elsewhere sets it in an effect of its own.
+- **A choice goes into the address with `keepInAddress()`** (`lib/address.ts`). `history.replaceState(null, …)` makes Next
+  give up a page that is on its way, so on a slow line the next touch is lost.
+- **Everything works on an iPhone with iOS 16.4**, which some people cannot update. TypeScript knows only the language of
+  that time here. It says nothing about newer functions of the browser: ask whether they are there.
+- An iPhone paints the strips above and below the page in the colour of `<body>`. A page that fills the whole screen puts
+  its ground on `<body>` while it is open (`app/sit/[slug]/room.tsx`).
+- While you work, a page that answers `notFound()` reports an "Invariant … static shell". It is Next's own mistake, and
+  the built site answers 404.
+- A `<ul>` keeps its meaning only if its children are `<li>`. The walls and rows in `layout.css` expect that.
+- Georgia has no arrows and no stars. Use `<Icon>`. A new drawing joins `components/icon.tsx` with the same stroke.
+
+## A new component
+
+Make one when a second place needs the same thing, or when a page becomes easier to read. Look at `/design` first: it
+may exist. Put it into the folder that says what it is for, write one sentence above it that says when to use it, give it
+records and not twelve props, and show it in `app/design/`. Do not add a variant for a single page: arrange, or ask.
+
+## Before you say that it is done
+
+Run `npm run check`. Then look, at 390 and at 1440 pixels and once in between, at a record with everything
+(`sri-shirdi-sai-baba`) and at one with almost nothing (`sri-bhakta-ramadasu`). Go through it with the Tab key, and once
+with reduced motion. A screenshot cannot show whether a drag, a filter or the way back works: try them.
+
+Most visitors come with an iPhone. On a Mac with Xcode, `xcrun simctl openurl booted http://localhost:3100/map` opens a page
+in the real Safari of a running simulator, and `xcrun simctl io booted screenshot map.png` photographs it.
+
+<!-- BEGIN:nextjs-agent-rules -->
+
+## This is NOT the Next.js you know
+
+This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
+
+This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
+
+<!-- END:nextjs-agent-rules -->
+
+<!-- BEGIN:nextjs-agent-upgrade -->
+
+## Next.js upgrade reminders
+
+Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
+
+<!-- END:nextjs-agent-upgrade -->

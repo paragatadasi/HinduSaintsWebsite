@@ -1,0 +1,202 @@
+/* What is above and below the sky while somebody looks at it. */
+.lives {
+  --bar: calc(var(--size-touch) + 2 * var(--space-1));
+  --taken: calc(var(--height-header) + var(--bar));
+  scroll-margin-top: calc(-1 * var(--space-6));
+}
+
+.profile {
+  --taken: calc(var(--height-header) + var(--height-ribbon) + var(--bar));
+}
+
+.bar {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  height: var(--bar);
+  padding-inline: var(--gutter-wide);
+}
+
+/* In one line, however narrow the phone is: what the edges and two tools leave, divided by the letters. */
+.title {
+  --free: calc(100vw - 2 * var(--gutter-wide) - 2 * var(--size-touch) - 2 * var(--space-4));
+
+  font-size: min(1em, var(--free) / (0.42 * var(--letters)));
+  white-space: nowrap;
+}
+
+/* Only for whoever came into the sky with the keyboard. */
+.hint {
+  display: none;
+}
+
+.tools {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+/* ------------------------------------------------------------ the world */
+
+.world {
+  gap: 0;
+}
+
+.view {
+  position: relative;
+}
+
+.picture,
+.picture::after,
+.wide {
+  position: absolute;
+  inset: 0;
+}
+
+/* On a phone the landscape is as tall as its sky, and that grows where very many belong to one life. */
+.compact {
+  aspect-ratio: 100 / var(--high);
+  transition: aspect-ratio var(--slow) var(--settle);
+}
+
+/* The whole landscape, whatever shape the screen has. It fades into the ground of the words. */
+.picture {
+  mask-image: linear-gradient(to bottom, black 90%, transparent);
+}
+
+.picture::after {
+  content: "";
+}
+
+.picture img {
+  object-fit: fill;
+}
+
+.wide {
+  display: none;
+}
+
+.circles {
+  padding: var(--space-2) var(--gutter-wide);
+  border-block: var(--hairline) solid var(--line);
+}
+
+.circles > fieldset {
+  justify-content: center;
+}
+
+/* The landscape may go on below the words. */
+.panel {
+  position: relative;
+  display: grid;
+  padding: var(--space-3) var(--gutter) var(--space-4);
+  outline: none;
+}
+
+@media (width >= 720px) {
+  .lives {
+    --bar: calc(var(--size-touch) + 2 * var(--space-3));
+  }
+
+  .bar {
+    padding-inline: var(--gutter);
+  }
+
+  .tools {
+    gap: var(--space-5);
+  }
+
+  .finder {
+    width: 13em;
+  }
+
+  .view {
+    aspect-ratio: 100 / 70;
+  }
+
+  .compact {
+    display: none;
+  }
+
+  .wide {
+    display: grid;
+  }
+}
+
+@media (width >= 1080px) {
+  .hint {
+    display: block;
+    margin-left: auto;
+    opacity: 0;
+    transition: opacity var(--quick);
+  }
+
+  .lives:has([data-slug]:focus-visible) .hint {
+    opacity: 1;
+  }
+
+  .world {
+    grid-template: auto 1fr / minmax(0, 2.15fr) minmax(0, 1fr);
+  }
+
+  .view {
+    aspect-ratio: auto;
+    height: max(30em, 100svh - var(--taken));
+  }
+
+  .view:has(+ .circles) {
+    height: max(30em, 100svh - var(--taken) - var(--size-touch) - 2 * var(--space-2));
+  }
+
+  .picture {
+    inset-inline-end: -8%;
+    mask-image: linear-gradient(to right, black 84%, transparent);
+  }
+
+  .circles {
+    grid-row: 2;
+    border-bottom: 0;
+  }
+
+  .panel {
+    grid-area: 1 / 2 / span 2 / auto;
+    align-self: stretch;
+    top: auto;
+    padding: var(--space-7) var(--gutter-wide) var(--space-4) var(--space-7);
+  }
+}
+
+/* ------------------------------------------------------------ everybody around the middle, as names */
+
+.names {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 17em), 1fr));
+  gap: var(--space-5) var(--gap-cards);
+}
+
+.name {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  width: 100%;
+  transition: color var(--quick);
+}
+
+@media (hover: hover) {
+  .name:hover {
+    color: var(--accent);
+  }
+}
+
+.words {
+  display: grid;
+  gap: var(--space-1);
+}
+
+.bond {
+  display: flex;
+  align-items: center;
+  gap: 0.7em;
+}

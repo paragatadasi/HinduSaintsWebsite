@@ -1,0 +1,56 @@
+.notes {
+  display: grid;
+  gap: var(--space-2);
+  padding-block: var(--space-4);
+  border-top: var(--hairline) solid var(--line);
+  color: var(--quiet);
+}
+
+.note {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: var(--space-1);
+  scroll-margin-top: 30vh;
+}
+
+.note:target {
+  color: var(--text);
+}
+
+.mark,
+.number {
+  position: relative;
+  color: var(--accent);
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+/* Both numbers are small, so they answer a little beyond their edge. More would take the words around them away. */
+.mark::after,
+.number::after {
+  content: "";
+  position: absolute;
+  inset: 50% auto auto 50%;
+  width: calc(0.7 * var(--size-touch));
+  height: calc(0.8 * var(--size-touch));
+  translate: -50% -50%;
+}
+
+.mark {
+  font-size: 0.68em;
+  font-style: normal;
+  line-height: 0;
+  vertical-align: 0.5em;
+  scroll-margin-top: 30vh;
+}
+
+.number {
+  min-width: 1.1em;
+}
+
+@media (hover: hover) {
+  .mark:hover,
+  .number:hover {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+}

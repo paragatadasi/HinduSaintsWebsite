@@ -1,0 +1,44 @@
+.film {
+  position: relative;
+  aspect-ratio: 9 / 16;
+  overflow: hidden;
+  /* A link to the film shows its page from the top. */
+  scroll-margin-top: 100vh;
+}
+
+.film video {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.cover {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  width: 100%;
+}
+
+.play {
+  z-index: var(--layer-raised);
+  display: grid;
+  place-items: center;
+  width: var(--size-medallion);
+  aspect-ratio: 1;
+  border-radius: var(--round);
+  background-color: var(--sun);
+  color: var(--on-sun);
+  font: var(--type-lead);
+  transition: scale var(--calm) var(--settle);
+}
+
+.play svg {
+  margin-left: 0.15em;
+}
+
+@media (hover: hover) {
+  .cover:hover .play {
+    scale: 1.08;
+  }
+}

@@ -1,0 +1,107 @@
+/*
+ * The rhythm of a long text. It is written once, here: a text never carries its own spacing.
+ */
+.prose > * + * {
+  margin-top: 1.05em;
+}
+
+.prose > :is(h2, h3) {
+  max-width: 14em;
+  margin-top: 1.7em;
+  padding-top: 0.2em;
+  outline: none;
+}
+
+.prose > :is(h2, h3, h4, h5) + * {
+  margin-top: 0.7em;
+}
+
+.prose > :is(h4, h5) {
+  margin-top: 1.6em;
+}
+
+.prose > :first-child {
+  margin-top: 0;
+}
+
+/* The first letter of a life, also when a heading or a quotation stands before it. */
+.initial > :is(p:first-child, :is(h2, h3, blockquote):first-child + p)::first-letter {
+  float: left;
+  margin: 0.045em 0.09em 0 -0.04em;
+  color: var(--accent);
+  font-size: 3.3em;
+  line-height: 0.82;
+}
+
+/* Words somebody said, in the leaning voice and with room around them. The line with a dash says who. */
+.quote {
+  margin: 1.6em auto;
+  padding-inline: var(--space-3);
+  font-style: italic;
+  line-height: 1.38;
+  text-align: center;
+  text-wrap: balance;
+}
+
+.long {
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+
+.quote > p + p {
+  margin-top: 0.6em;
+}
+
+.quote > .who {
+  color: var(--quiet);
+  font: var(--type-small);
+  letter-spacing: normal;
+}
+
+/* Between the lines of a verse there is a little air. A line that is too long for a phone then still looks like one. */
+.line {
+  display: block;
+  height: 0.35em;
+}
+
+/* As wide as the text, but never much wider than the picture itself (--own): a small one would only show its dots. */
+.figure {
+  display: grid;
+  gap: var(--space-2);
+  width: min(100%, 1.25 * var(--own));
+  margin: 2em auto;
+}
+
+.person {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  width: fit-content;
+  margin-block: 1.6em;
+}
+
+@media (hover: hover) {
+  a.person:hover {
+    color: var(--accent);
+  }
+}
+
+.prose :is(ul, ol) {
+  padding-left: 1.3em;
+}
+
+.prose ul {
+  list-style: "–  ";
+}
+
+.prose ol {
+  list-style: decimal;
+}
+
+.prose li + li {
+  margin-top: 0.4em;
+}
+
+.prose strong {
+  font-weight: 700;
+}

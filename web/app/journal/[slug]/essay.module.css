@@ -1,0 +1,30 @@
+/* As large as its own pixels allow (--own), as wide as the text, and never so high that the text is out of sight. */
+.picture {
+  width: min(100%, var(--width-reading), 1.25 * var(--own), 62svh * var(--ratio));
+  margin-block: var(--space-3);
+}
+
+.essay,
+.text {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-6);
+}
+
+.essay {
+  width: min(100%, var(--width-reading));
+  margin-inline: auto;
+}
+
+/* The outline stands beside the text, and the text stays in the middle of the page. */
+@media (width >= 1080px) {
+  .essay:has(nav) {
+    grid-template-columns: 1fr minmax(0, var(--width-reading)) 1fr;
+    gap: var(--space-8);
+    width: 100%;
+  }
+}
+
+.outline:not(:has(nav)) {
+  display: none;
+}

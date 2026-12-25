@@ -1,0 +1,80 @@
+.line {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: 0 var(--space-6);
+  padding-block: var(--space-6);
+  border-block: var(--hairline) solid var(--line);
+}
+
+.fan {
+  grid-row: span 3;
+  position: relative;
+  width: calc(1.5 * var(--size-thumb));
+  aspect-ratio: 1.45;
+}
+
+.print {
+  position: absolute;
+  top: 0;
+  left: 28%;
+  width: 44%;
+  height: 100%;
+  overflow: hidden;
+  box-shadow: var(--shadow-print);
+  transform-origin: 50% 130%;
+  rotate: var(--turned, 0deg);
+  transition: rotate var(--calm) var(--settle);
+}
+
+/* The newest lies in front, and the hand opens a little when somebody reaches for it. */
+.print:first-child {
+  z-index: 2;
+}
+
+.print:nth-child(2) {
+  --turned: -15deg;
+  z-index: 1;
+}
+
+.print:nth-child(3) {
+  --turned: 15deg;
+}
+
+@media (hover: hover) {
+  .line:hover .print:nth-child(2) {
+    --turned: -21deg;
+  }
+
+  .line:hover .print:nth-child(3) {
+    --turned: 21deg;
+  }
+}
+
+.open {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6em;
+  min-height: var(--size-touch);
+}
+
+.open svg {
+  transition: translate var(--calm) var(--settle);
+}
+
+@media (hover: hover) {
+  .line:hover .open svg {
+    translate: 0.25em 0;
+  }
+}
+
+@media (width >= 1080px) {
+  .line {
+    grid-template-columns: auto auto 1fr auto;
+    align-items: center;
+  }
+
+  .fan {
+    grid-row: auto;
+  }
+}

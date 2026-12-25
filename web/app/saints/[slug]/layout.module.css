@@ -1,0 +1,20 @@
+/* Nobody has a portrait of this saint, or only a tiny one: the quiet lotus of their cover, or a small round face. */
+.blank {
+  display: grid;
+  place-content: center;
+  color: var(--accent);
+  --ring: var(--line);
+  --ring-width: 0.5em;
+}
+
+.blank > svg {
+  font-size: calc(1.2 * var(--size-sun));
+  opacity: 0.55;
+}
+
+/* On a phone it stands half way to where the words begin (components/frame/hero.module.css). */
+@media (width < 720px) {
+  .blank {
+    height: var(--words);
+  }
+}

@@ -1,0 +1,26 @@
+.around,
+.column {
+  display: grid;
+  align-content: start;
+  gap: var(--space-7);
+}
+
+.group,
+.lines {
+  display: grid;
+  gap: var(--space-5);
+}
+
+.lines {
+  text-wrap: balance;
+}
+
+/* Three columns fill the page. One or two stand in its middle, below the text they belong to. */
+@media (width >= 720px) {
+  .around {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--width-cover)), 1fr));
+    gap: var(--space-8) var(--gap-cards);
+    width: min(100%, var(--columns) / 3 * var(--width-page));
+    margin-inline: auto;
+  }
+}

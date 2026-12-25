@@ -1,0 +1,38 @@
+/* The drawing has no colours of its own. Line widths stay the same however close the map comes. */
+.land {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.water {
+  stroke: color-mix(in srgb, var(--quiet) 20%, var(--surface));
+}
+
+.below {
+  stroke: var(--surface);
+}
+
+.ground {
+  fill: var(--land, color-mix(in srgb, var(--quiet) 7%, color-mix(in srgb, var(--star) 27%, var(--surface))));
+  stroke: color-mix(in srgb, var(--quiet) 80%, var(--surface));
+  stroke-width: 1.1;
+}
+
+.state {
+  fill: color-mix(in srgb, var(--accent) 24%, transparent);
+  animation: appear var(--calm) var(--settle);
+}
+
+.borders {
+  stroke: color-mix(in srgb, var(--quiet) 40%, var(--surface));
+  stroke-width: 0.9;
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+}

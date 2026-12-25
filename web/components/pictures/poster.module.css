@@ -1,0 +1,24 @@
+/* Artwork is square. The more lines a title has, the higher the picture begins to sink. */
+.poster {
+  --fade-from: calc(59cqw - 6cqw * var(--lines));
+  --fade-over: 44cqw;
+  --veil: 0;
+}
+
+/* A strip of the ground stays free above the picture, so the small line never lies on somebody's forehead. */
+.headed {
+  --from: 9cqw;
+  --fade-from: calc(67cqw - 6cqw * var(--lines));
+  --fade-over: 40cqw;
+  --veil: 1;
+}
+
+.picture {
+  aspect-ratio: 1;
+}
+
+.promise {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35em;
+}

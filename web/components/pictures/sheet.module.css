@@ -1,0 +1,164 @@
+/*
+ * The sheet covers and posters are printed on: five wide, six high, a picture that sinks into the ground, and words on
+ * the calm part below. Every length is a part of the sheet's own width (cqw), so one sheet works as a thumbnail and as
+ * a whole screen. The proportions are those of the museum's covers.
+ */
+
+/* What a kind of sheet may set for itself. ":where" weighs nothing, so its own values win in every order. */
+:where(.sheet) {
+  --border: 8.8cqw;
+  /* Where the picture begins, where it starts to sink into the ground, and over which length. */
+  --from: 0cqw;
+  --fade-from: 63.6cqw;
+  --fade-over: 30cqw;
+  --veil: 0.8;
+}
+
+:where(.sheet[data-ground="parchment"]) {
+  --veil: 0.9;
+}
+
+.sheet {
+  container-type: inline-size;
+  /* Picture, fades and words lie on each other in this order: 0, 1, 2. */
+  isolation: isolate;
+  position: relative;
+  display: block;
+  aspect-ratio: 5 / 6;
+  overflow: hidden;
+  /* The outline of a focused sheet stands off a little, so it shows on every picture. */
+  outline-offset: 0.25em;
+}
+
+.picture {
+  position: absolute;
+  /* A very close portrait moves up, so the name never lies on a mouth. */
+  inset: calc(var(--from) - var(--lift, 0) * 100cqw) 0 auto;
+  transition: scale var(--slow) var(--settle);
+}
+
+@media (hover: hover) {
+  .sheet:is(a, button):hover .picture {
+    scale: 1.025;
+  }
+}
+
+/* The picture sinks into the ground below, and a little above, where the small line needs a calm place. */
+.sheet::before,
+.sheet::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  --clear: transparent;
+  --thin: color-mix(in srgb, var(--surface) 15.6%, transparent);
+  --half: color-mix(in srgb, var(--surface) 50%, transparent);
+  --full: color-mix(in srgb, var(--surface) 84.4%, transparent);
+}
+
+.sheet::before {
+  top: var(--from);
+  bottom: auto;
+  height: 21cqw;
+  opacity: var(--veil);
+  background: linear-gradient(to top, var(--clear), var(--thin), var(--half), var(--full), var(--surface));
+}
+
+.sheet::after {
+  top: var(--fade-from);
+  background: linear-gradient(
+    var(--clear) 0,
+    var(--thin) calc(0.25 * var(--fade-over)),
+    var(--half) calc(0.5 * var(--fade-over)),
+    var(--full) calc(0.75 * var(--fade-over)),
+    var(--surface) var(--fade-over)
+  );
+}
+
+.over,
+.words {
+  position: absolute;
+  inset-inline: var(--border);
+  z-index: 2;
+}
+
+.over {
+  top: 7cqw;
+  font-size: max(4.5cqw, var(--least));
+  line-height: 1.2;
+  /* On a small sheet the letters move together before the line would break. */
+  letter-spacing: clamp(0.05em, 0.8cqw - 0.05em, 0.13em);
+  text-transform: uppercase;
+}
+
+.sheet .over {
+  right: 3cqw;
+}
+
+.words {
+  bottom: 7.4cqw;
+  display: grid;
+  gap: 3.6cqw;
+}
+
+.title {
+  /* --size is the largest type in which the longest line still fits, as a part of the width. */
+  font-size: max(calc(var(--size) * 100cqw), var(--least));
+  line-height: 1;
+  letter-spacing: -0.035em;
+}
+
+.title span,
+.title em {
+  white-space: nowrap;
+}
+
+.line {
+  display: block;
+}
+
+.foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5em;
+  font-size: max(5.4cqw, var(--least));
+  line-height: 1.2;
+}
+
+.foot svg[data-name="play"] {
+  margin-right: 0.2em;
+}
+
+.arrow {
+  display: grid;
+  font-size: 9cqw;
+}
+
+/* What only the cover in front of a deck shows. */
+.ahead {
+  opacity: 0;
+  transition: opacity var(--calm);
+}
+
+[data-front="true"] .ahead {
+  opacity: 1;
+}
+
+/* The covers on the right of a fan lie half under the one before them. Their words move out from there. */
+[data-front] .words {
+  transform-origin: 0 100%;
+  translate: calc(var(--aside, 0) * 8cqw);
+  scale: calc(1 - 0.1 * var(--aside, 0));
+}
+
+/* Somebody without a portrait gets a cover, too. */
+.blank {
+  position: absolute;
+  inset: 24cqw 0 auto;
+  display: grid;
+  justify-content: center;
+  font-size: 24cqw;
+  color: var(--accent);
+  opacity: 0.55;
+}

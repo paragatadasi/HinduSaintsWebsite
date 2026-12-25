@@ -1,0 +1,55 @@
+/* Two doors beside each other, four from a laptop on. Fewer of them stand in the middle and never grow. */
+.stage {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-7) var(--gap-cards);
+  /* Doors and invitations fit on the screen together. */
+  margin-top: calc(-1 * var(--space-5));
+  padding-bottom: var(--space-9);
+}
+
+/* The leaning words of a title stay together. */
+.stage em {
+  display: inline-block;
+}
+
+.stage > li {
+  position: relative;
+  container-type: inline-size;
+}
+
+/* The floor they stand on, at the foot of each arch. */
+.stage > li::before {
+  content: "";
+  position: absolute;
+  top: 117cqw;
+  left: -7cqw;
+  width: 114cqw;
+  height: 6cqw;
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--quiet) 34%, transparent), transparent);
+}
+
+/* Paper, folded flat until somebody comes. */
+.stage > li > a > :first-child {
+  transform-origin: bottom;
+  animation: rise var(--slow) var(--settle) calc(var(--place) * var(--quick) / 2) backwards;
+}
+
+@keyframes rise {
+  from {
+    transform: perspective(250cqw) rotateX(-88deg);
+  }
+}
+
+@media (width >= 720px) {
+  .stage {
+    grid-template-columns: repeat(2, minmax(0, var(--width-cover)));
+    justify-content: center;
+  }
+}
+
+@media (width >= 1080px) {
+  .stage {
+    grid-template-columns: repeat(auto-fit, calc((100% - 3 * var(--gap-cards)) / 4));
+  }
+}

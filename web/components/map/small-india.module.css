@@ -1,0 +1,18 @@
+.india {
+  display: block;
+  width: 100%;
+  overflow: visible;
+}
+
+.land {
+  fill: color-mix(in srgb, var(--quiet) 34%, var(--surface));
+}
+
+.part {
+  fill: color-mix(in srgb, var(--accent) 16%, transparent);
+  stroke: var(--accent);
+}
+
+.spot {
+  fill: var(--accent);
+}

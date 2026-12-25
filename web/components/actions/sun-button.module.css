@@ -1,0 +1,27 @@
+.sun {
+  display: grid;
+  place-content: center;
+  width: var(--size-sun);
+  aspect-ratio: 1;
+  border-radius: var(--round);
+  background: radial-gradient(circle at 38% 30%, var(--sun-light), var(--sun) 72%);
+  color: var(--on-sun);
+  font: var(--type-action);
+  line-height: 1.15;
+  text-align: center;
+  transition: scale var(--calm) var(--settle);
+}
+
+.sun em {
+  display: block;
+}
+
+@media (hover: hover) {
+  .sun:hover {
+    scale: 1.045;
+  }
+}
+
+.sun[aria-busy="true"] {
+  scale: 0.94;
+}

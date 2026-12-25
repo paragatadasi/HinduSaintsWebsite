@@ -1,0 +1,27 @@
+/* A quiet night above a temple at the water. Whoever is in the middle shines like a star in an old chart. */
+.world {
+  --thread: var(--star);
+  --edge: color-mix(in srgb, var(--star) 82%, var(--text));
+  --shade: color-mix(in srgb, var(--surface) 42%, black);
+}
+
+.world [data-picture]::after {
+  background-color: var(--surface);
+  opacity: 0.3;
+}
+
+/* A glow, a thin ring, and engraved rays around it. */
+.world [data-light] {
+  inset: -32%;
+  background: radial-gradient(closest-side, transparent 60%, color-mix(in srgb, var(--star) 42%, transparent) 61%, color-mix(in srgb, var(--star) 12%, transparent) 80%, transparent);
+}
+
+.world [data-light]::before {
+  background-color: var(--star);
+  mask-image: radial-gradient(closest-side, transparent 63.6%, black 64.2% 66.6%, transparent 67.2%);
+}
+
+.world [data-light]::after {
+  background: repeating-conic-gradient(from -0.6deg, transparent, var(--star) 0.4deg 0.8deg, transparent 1.2deg 5deg);
+  mask-image: radial-gradient(closest-side, transparent 70%, black 70.6% 78.4%, transparent 79%);
+}

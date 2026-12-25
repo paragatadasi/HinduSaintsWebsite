@@ -1,0 +1,9 @@
+.whole {
+  width: 100%;
+  height: auto;
+}
+
+.fill {
+  object-fit: cover;
+  object-position: var(--x, 50%) var(--y, 40%);
+}

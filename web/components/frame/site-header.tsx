@@ -1,0 +1,21 @@
+import { PageLink } from "@/components/actions/page-link";
+import { Icon } from "@/components/icon";
+import { choices } from "@/lib/design/choices";
+import { SiteNav } from "./site-nav";
+import styles from "./site-header.module.css";
+
+/** Stays above every page. All five ways in are always visible, on a phone too. */
+export function SiteHeader() {
+  return (
+    <header className={`site-header ${styles.header}`} data-ground={choices.frame}>
+      <div className={styles.inside}>
+        <PageLink later href="/" className={styles.brand}>Hindu <em>saints</em></PageLink>
+        <SiteNav />
+        <div className={`type-action ${styles.tools}`}>
+          <PageLink later href="/search" className={styles.tool} aria-label="Search" title="Search"><Icon name="search" /></PageLink>
+          {choices.journey && <PageLink later href="/journey" className={styles.tool}><Icon name="bookmark" />My Journey</PageLink>}
+        </div>
+      </div>
+    </header>
+  );
+}

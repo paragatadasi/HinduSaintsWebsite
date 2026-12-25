@@ -1,0 +1,253 @@
+/*
+ * Every raw value of the design. Nothing outside this file contains a colour, a font, or a length in px or rem.
+ * `npm run design:check` keeps it that way and measures the contrast of every ground.
+ *
+ * Sizes grow in a straight line from a phone 390 px wide to a laptop 1440 px wide, and stop there.
+ * The comment behind each one gives both ends.
+ */
+
+@layer tokens {
+  :root {
+    /* ---------------------------------------------------------------- type */
+
+    /* Android has no Georgia. Gelasio has the same widths, so a title breaks at the same word everywhere. */
+    --serif: Georgia, Gelasio, serif;
+
+    /* size / line height family, ready for `font:`. The classes in type.css add tracking and colour. */
+    --type-display: 400 clamp(2.875rem, 1.9rem + 4vw, 5.5rem) / 1.04 var(--serif); /*                 46 → 88 */
+    --type-hero: 400 clamp(2.4375rem, 1.625rem + 3.333vw, 4.625rem) / 1.01 var(--serif); /*           39 → 74 */
+    --type-title: 400 clamp(2rem, 1.4661rem + 2.19vw, 3.4375rem) / 1.11 var(--serif); /*              32 → 55 */
+    --type-chapter: 400 clamp(1.75rem, 1.3786rem + 1.524vw, 2.75rem) / 1.12 var(--serif); /*          28 → 44 */
+    --type-heading: 400 clamp(1.4375rem, 1.1821rem + 1.048vw, 2.125rem) / 1.14 var(--serif); /*       23 → 34 */
+    --type-name: 400 clamp(1.25rem, 1.0875rem + 0.667vw, 1.6875rem) / 1.2 var(--serif); /*            20 → 27 */
+    --type-lead: 400 clamp(1.1875rem, 1.0018rem + 0.762vw, 1.6875rem) / 1.45 var(--serif); /*         19 → 27 */
+    --type-reading: 400 clamp(1.125rem, 1.0437rem + 0.333vw, 1.3438rem) / 1.66 var(--serif); /*       18 → 21.5 */
+    --type-body: 400 clamp(1.0625rem, 0.9812rem + 0.333vw, 1.2812rem) / 1.5 var(--serif); /*          17 → 20.5 */
+    --type-action: 400 clamp(0.9688rem, 0.8875rem + 0.333vw, 1.1875rem) / 1.25 var(--serif); /*       15.5 → 19 */
+    --type-small: 400 clamp(0.9062rem, 0.8482rem + 0.238vw, 1.0625rem) / 1.45 var(--serif); /*        14.5 → 17 */
+    --type-caps: 500 clamp(0.75rem, 0.7152rem + 0.143vw, 0.8438rem) / 1.35 var(--serif); /*           12 → 13.5 */
+
+    /* Words on covers grow and shrink with the cover, but never below this. */
+    --least: 0.75rem; /*                                                                              12 */
+    /* Words somebody writes into a field. Any smaller, and an iPhone zooms into the page. */
+    --least-field: 1rem; /*                                                                           16 */
+
+    /* ---------------------------------------------------------------- space */
+
+    --space-1: 0.25rem; /*   4 */
+    --space-2: 0.5rem; /*    8 */
+    --space-3: 0.75rem; /*  12 */
+    --space-4: clamp(1rem, 0.9536rem + 0.19vw, 1.125rem); /*         16 → 18 */
+    --space-5: clamp(1.25rem, 1.1107rem + 0.571vw, 1.625rem); /*     20 → 26 */
+    --space-6: clamp(1.5625rem, 1.3071rem + 1.048vw, 2.25rem); /*    25 → 36 */
+    --space-7: clamp(2rem, 1.5821rem + 1.714vw, 3.125rem); /*        32 → 50 */
+    --space-8: clamp(2.875rem, 2.2714rem + 2.476vw, 4.5rem); /*      46 → 72 */
+    --space-9: clamp(3.5rem, 2.6179rem + 3.619vw, 5.875rem); /*      56 → 94, above and below a section */
+    --space-10: clamp(4.5rem, 3.2rem + 5.333vw, 8rem); /*            72 → 128 */
+
+    --gutter: clamp(1.5rem, 0.0143rem + 6.095vw, 5.5rem); /*         24 → 88, beside everything people read */
+    --gutter-wide: clamp(1rem, 0.1643rem + 3.429vw, 3.25rem); /*     16 → 52, beside rows that want to run on */
+    --gap-wall: clamp(0.4375rem, 0.3098rem + 0.524vw, 0.7812rem); /*  7 → 12.5, between covers on a wall */
+    --gap-cards: clamp(0.875rem, 0.4107rem + 1.905vw, 2.125rem); /*  14 → 34, between things to choose from */
+
+    --width-page: 87.5rem; /*    1400, no line of a page is longer */
+    --width-reading: 41rem; /*    656, about 70 letters */
+    --width-lead: 34rem; /*       544, a sentence under a title */
+    --width-tile: 9.5rem; /*      152, the narrowest cover on a wall */
+    --width-cover: clamp(15.875rem, 14.6446rem + 5.048vw, 19.1875rem); /*   254 → 307, the front cover of a fan */
+    --width-poster: clamp(15.875rem, 13.7625rem + 8.667vw, 21.5625rem); /*  254 → 345, a poster in a row */
+
+    --size-touch: 2.75rem; /*     44, nothing to touch is smaller */
+    --size-icon: 1.375rem; /*     22 */
+    --size-sun: clamp(5.375rem, 4.7393rem + 2.607vw, 7.1875rem); /*          86 → 115 */
+    --size-medallion: clamp(3.25rem, 2.9018rem + 1.429vw, 4.1875rem); /*     52 → 67, a face in a line of text */
+    --size-thumb: clamp(4.5rem, 3.9179rem + 2.381vw, 6.0625rem); /*          72 → 97, the picture of an entry */
+    --height-gallery: clamp(17rem, 14.4rem + 10.667vw, 24rem); /*  272 → 384, a picture in a gallery */
+    --height-header: 6.25rem; /* 100, in two rows */
+    --height-ribbon: 4.75rem; /*  76 */
+
+    /* ---------------------------------------------------------------- edges, depth */
+
+    --hairline: 1px;
+    --stroke: 2px;
+    --round: 62.5rem;
+    --shadow-print: 0 1rem 1.6875rem -0.625rem rgb(54 38 20 / 0.333), 0 0.1875rem 0.5rem rgb(44 20 15 / 0.07);
+    --shadow-float: 0 0.75rem 2.25rem -0.5rem rgb(54 38 20 / 0.3), 0 0.125rem 0.375rem rgb(44 20 15 / 0.09);
+
+    /* What lies above what. */
+    --layer-raised: 1;
+    --layer-ribbon: 20;
+    --layer-header: 30;
+    --layer-notice: 40;
+
+    /* ---------------------------------------------------------------- movement */
+
+    --quick: 180ms; /*   a colour, an underline */
+    --calm: 480ms; /*    something opens or changes place */
+    --slow: 1040ms; /*   a scene turns */
+    /* Fast at first and never past its target. The museum's entrance screen settles the same way. */
+    --settle: cubic-bezier(0.274, 0.331, 0.158, 1);
+    --turn: cubic-bezier(0.58, 0.04, 0.22, 1);
+  }
+
+  @media (width >= 1080px) {
+    :root {
+      --height-header: 5rem; /*   80 */
+    }
+  }
+
+  /* One switch for everybody who asked their device for less movement. */
+  @media (prefers-reduced-motion: reduce) {
+    :root {
+      --quick: 1ms;
+      --calm: 1ms;
+      --slow: 1ms;
+    }
+  }
+
+  /*
+   * Grounds. A ground is a colour with everything that is written on it. Put data-ground on an element and all
+   * components inside it follow, so no component needs to know what it lies on.
+   *
+   *   surface  the colour itself          text    what people read
+   *   raised   something lying on it      quiet   what can wait: dates, notes, kinds
+   *   line     hairlines                  accent  what can be touched, and what is chosen
+   *
+   * Dark grounds and parchment are shared with the museum app. lib/design/grounds.ts repeats their colours for the
+   * inks portraits are printed in, and a test keeps both equal.
+   */
+  :root,
+  [data-ground="paper"] {
+    --surface: #fbf6eb;
+    --raised: #fffdf8;
+    --text: #2c231e;
+    --quiet: #714636;
+    --accent: #ac402c;
+    --line: rgb(89 52 35 / 0.19);
+    --marked: rgb(243 190 117 / 0.42);
+    color-scheme: light;
+  }
+
+  [data-ground="parchment"] {
+    --surface: #efdcbc;
+    --raised: #f7ead2;
+    --text: #2a1d14;
+    --quiet: #6b4230;
+    --accent: #9a3522;
+    --line: rgb(89 52 35 / 0.24);
+    --marked: rgb(172 64 44 / 0.2);
+    color-scheme: light;
+  }
+
+  /* The warm band for quotations. Not a cover colour. */
+  [data-ground="sand"] {
+    --surface: #dfc59c;
+    --raised: #ecd9b8;
+    --text: #2c231e;
+    --quiet: #653c2b;
+    --accent: #872d1c;
+    --line: rgb(89 52 35 / 0.28);
+    --marked: rgb(172 64 44 / 0.2);
+    color-scheme: light;
+  }
+
+  [data-ground="oxblood"] {
+    --surface: #71271c;
+    --raised: #823224;
+    --text: #f8ecd6;
+    --quiet: #efcfb4;
+    --accent: #f6d590;
+    --line: rgb(255 230 188 / 0.24);
+    --marked: rgb(246 213 144 / 0.28);
+    color-scheme: dark;
+  }
+
+  [data-ground="ochre"] {
+    --surface: #9e4c27;
+    --raised: #8e4220;
+    --text: #fff5e0;
+    --quiet: #ffe9cc;
+    --accent: #ffe3a6;
+    --line: rgb(255 230 188 / 0.3);
+    --marked: rgb(246 213 144 / 0.28);
+    color-scheme: dark;
+  }
+
+  [data-ground="teal"] {
+    --surface: #0d3537;
+    --raised: #174547;
+    --text: #f8ecd6;
+    --quiet: #cfddd0;
+    --accent: #f3cb85;
+    --line: rgb(255 230 188 / 0.21);
+    --marked: rgb(246 213 144 / 0.24);
+    color-scheme: dark;
+  }
+
+  [data-ground="forest"] {
+    --surface: #0f392f;
+    --raised: #1a493d;
+    --text: #f8ecd6;
+    --quiet: #cfdfcb;
+    --accent: #f3cb85;
+    --line: rgb(255 230 188 / 0.21);
+    --marked: rgb(246 213 144 / 0.24);
+    color-scheme: dark;
+  }
+
+  [data-ground="night"] {
+    --surface: #122b49;
+    --raised: #1d3a5c;
+    --text: #f8ecd6;
+    --quiet: #cbd7e4;
+    --accent: #f3be75;
+    --line: rgb(255 230 188 / 0.21);
+    --marked: rgb(246 213 144 / 0.24);
+    color-scheme: dark;
+  }
+
+  /*
+   * Three grounds that belong to paintings, and to nothing else. The first two are the pigments the pictures of the
+   * pilgrimages were painted on, so a picture ends where its ground goes on. The third is the water of the lotus pond.
+   */
+  [data-ground="terracotta"] {
+    --surface: #b5552d;
+    --raised: #a34a25;
+    --text: #fffaf0;
+    --quiet: #fff5e0;
+    --accent: #fff7cc;
+    --line: rgb(255 236 204 / 0.38);
+    --marked: rgb(255 226 160 / 0.32);
+    color-scheme: dark;
+  }
+
+  [data-ground="madder"] {
+    --surface: #9b233f;
+    --raised: #87192f;
+    --text: #fbeedb;
+    --quiet: #f6d6c8;
+    --accent: #f8d68c;
+    --line: rgb(255 230 188 / 0.3);
+    --marked: rgb(246 213 144 / 0.28);
+    color-scheme: dark;
+  }
+
+  [data-ground="celadon"] {
+    --surface: #becea0;
+    --raised: #f4f1dc;
+    --text: #153d34;
+    --quiet: #2f4d38;
+    --accent: #842415;
+    --line: rgb(21 61 52 / 0.3);
+    --marked: rgb(172 64 44 / 0.2);
+    color-scheme: light;
+  }
+
+  /* The red sun is the same on every ground. It is the one thing on a page that glows. */
+  :root {
+    --sun: #ac402c;
+    --sun-light: #ce5a3d;
+    --on-sun: #fff5e0;
+    --star: #f3be75;
+  }
+}

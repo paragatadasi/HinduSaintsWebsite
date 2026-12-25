@@ -1,0 +1,40 @@
+import type { Metadata, Viewport } from "next";
+import { PageLink } from "@/components/actions/page-link";
+import { KeepsFocus } from "@/components/frame/keeps-focus";
+import { OutsideRooms } from "@/components/frame/outside-rooms";
+import { SiteFooter } from "@/components/frame/site-footer";
+import { SiteHeader } from "@/components/frame/site-header";
+import { Inks } from "@/components/pictures/inks";
+import { PAPER } from "@/lib/design/grounds";
+import { shared } from "@/lib/share";
+import { SITE } from "@/lib/site";
+import { isPreview } from "@/lib/stage";
+import "@/styles/index.css";
+
+export const metadata: Metadata = {
+  metadataBase: SITE.address,
+  title: { default: SITE.name, template: `%s · ${SITE.name}` },
+  description: SITE.description,
+  // Every page names its own address, whatever somebody has added to it.
+  alternates: { canonical: "./" },
+  openGraph: shared(),
+  twitter: { card: "summary_large_image" },
+  robots: isPreview ? { index: false, follow: false } : undefined
+};
+
+export const viewport: Viewport = { themeColor: PAPER };
+
+export default function RootLayout({ children }: LayoutProps<"/">) {
+  return (
+    <html lang="en">
+      <body>
+        <PageLink href="#content" className="type-action skip">Skip to the content</PageLink>
+        <Inks />
+        <OutsideRooms><SiteHeader /></OutsideRooms>
+        <main id="content" tabIndex={-1}>{children}</main>
+        <OutsideRooms><SiteFooter /></OutsideRooms>
+        <KeepsFocus />
+      </body>
+    </html>
+  );
+}

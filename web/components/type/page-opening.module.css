@@ -1,0 +1,17 @@
+.opening {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-4);
+  padding: var(--space-9) var(--gutter) var(--space-8);
+  text-align: center;
+}
+
+/* A band on the same ground brings the air between them. One with its own ground begins below it. */
+.opening:has(+ section:not([data-ground])) {
+  padding-bottom: 0;
+}
+
+.lead {
+  max-width: var(--width-reading);
+  text-wrap: balance;
+}

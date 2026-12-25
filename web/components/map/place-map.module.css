@@ -1,0 +1,61 @@
+/* In the part of the opening where nothing fades: at the top on a phone, at the right on a laptop (hero.module.css). */
+.map {
+  position: absolute;
+  inset: var(--space-4) 0 auto;
+  width: 64%;
+  aspect-ratio: 9 / 10;
+  margin-inline: auto;
+}
+
+.map > svg {
+  position: absolute;
+  inset: 0;
+  overflow: visible;
+}
+
+.other {
+  fill: var(--quiet);
+  opacity: 0.6;
+}
+
+.spot {
+  fill: var(--accent);
+}
+
+.sun {
+  fill: color-mix(in srgb, var(--accent) 22%, transparent);
+  stroke: var(--accent);
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: scale var(--calm) var(--settle);
+}
+
+@media (hover: hover) {
+  .map:hover .sun {
+    scale: 1.18;
+  }
+}
+
+/* Beyond the mountains the sheet is empty, and nothing of the picture fades there. */
+.words {
+  position: absolute;
+  top: 10%;
+  left: 54%;
+  white-space: nowrap;
+  transition: color var(--quick);
+}
+
+@media (hover: hover) {
+  .map:hover .words {
+    color: var(--accent);
+  }
+}
+
+@media (width >= 720px) {
+  .map {
+    inset: 50% var(--gutter) auto auto;
+    width: min(62%, 1.3 * var(--width-cover));
+    margin: 0;
+    translate: 0 -50%;
+  }
+}

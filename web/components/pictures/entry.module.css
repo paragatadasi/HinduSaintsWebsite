@@ -1,0 +1,41 @@
+.entry {
+  display: grid;
+  grid-template-columns: var(--size-thumb) minmax(0, 1fr);
+  align-items: center;
+  gap: var(--space-5);
+  padding-top: var(--space-5);
+  border-top: var(--hairline) solid var(--line);
+}
+
+.picture {
+  position: relative;
+  display: block;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+}
+
+/* The same quiet lotus as on a cover or a print without a picture. */
+.picture > svg {
+  position: absolute;
+  inset: 0;
+  width: 58%;
+  height: auto;
+  margin: auto;
+  color: var(--accent);
+  opacity: 0.7;
+}
+
+.words {
+  display: grid;
+  gap: var(--space-1);
+}
+
+.entry strong {
+  transition: color var(--quick);
+}
+
+@media (hover: hover) {
+  .entry:hover strong {
+    color: var(--accent);
+  }
+}

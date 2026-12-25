@@ -1,0 +1,20 @@
+.band {
+  padding-block: var(--space-9);
+  /* The band brings its own air. A jump to it needs no more, and would show the end of the part before. */
+  scroll-margin-top: calc(-1 * (var(--space-6) + var(--hairline)));
+}
+
+/*
+ * Bands on the same ground share the air between them. Where the ground changes, both keep their own. The rule looks
+ * back and never ahead: behind the page that is shown, the pages somebody visited before are still in the document.
+ */
+.band:not([data-ground]) + .band:not([data-ground]) {
+  padding-top: 0;
+  scroll-margin-top: 0;
+}
+
+.inside {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-6);
+}

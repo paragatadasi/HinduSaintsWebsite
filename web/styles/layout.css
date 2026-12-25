@@ -1,0 +1,110 @@
+/*
+ * How pages are laid out. Two widths change the layout, and only these two:
+ *
+ *   below 720 px        a phone. One column, two where covers stand side by side
+ *   from 1080 px        a laptop. Everything side by side
+ *
+ * Between them everything shrinks smoothly, because type and space do (tokens.css).
+ */
+@layer layout {
+  /* Keeps the text of a page away from its edges, and lines short enough on a very wide screen. */
+  .page {
+    width: min(100% - 2 * var(--gutter), var(--width-page));
+    margin-inline: auto;
+  }
+
+  .page-wide {
+    width: min(100% - 2 * var(--gutter-wide), var(--width-page) + 2 * var(--gutter) - 2 * var(--gutter-wide));
+    margin-inline: auto;
+  }
+
+  /* One column to read in. */
+  .page-reading {
+    width: min(100% - 2 * var(--gutter), var(--width-reading));
+    margin-inline: auto;
+  }
+
+  /* Covers: six beside each other on a laptop, two on a phone. In between as many as fit. */
+  .wall {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--gap-wall);
+  }
+
+  /* Prints of places: five, and two. */
+  .wall-prints {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--gap-wall);
+  }
+
+  /* Posters: four, and two. They are larger, because a title is longer than a name. */
+  .wall-posters {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-3);
+  }
+
+  /* Essays and lines of further reading: three, two on a tablet, and one below the other on a phone. */
+  .row {
+    display: grid;
+    gap: var(--space-7) var(--gap-cards);
+  }
+
+  /* Something to choose from, and beside it what was chosen (components/frame/chosen.tsx). One below the other on a phone. */
+  .beside {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-6) var(--space-8);
+  }
+
+  /*
+   * Next scrolls to the highest box of a new page, unless that can be seen from the very top. Where a layout shows
+   * something above its pages, such as the portrait of a saint, this empty box makes a visit begin there.
+   */
+  .page-top {
+    position: absolute;
+    top: calc(var(--clear) + var(--hairline));
+  }
+
+  /* In a list everything is as high as its neighbours. */
+  :is(.wall, .wall-prints, .wall-posters, .row) > li {
+    display: grid;
+  }
+
+  @media (width >= 720px) {
+    .wall {
+      grid-template-columns: repeat(auto-fill, minmax(max(var(--width-tile), 15%), 1fr));
+    }
+
+    .wall-prints {
+      grid-template-columns: repeat(auto-fill, minmax(max(var(--width-tile), 18%), 1fr));
+    }
+
+    .wall-posters {
+      grid-template-columns: repeat(auto-fill, minmax(max(var(--width-tile), 21%), 1fr));
+      gap: var(--space-5);
+    }
+
+    .row {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (width >= 1080px) {
+    .row {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .beside {
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+      align-items: start;
+    }
+
+    /* What was chosen stays in sight while a long list scrolls by. */
+    .beside > :last-child {
+      position: sticky;
+      top: var(--clear);
+    }
+  }
+}

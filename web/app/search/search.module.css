@@ -1,0 +1,39 @@
+.waiting {
+  min-height: 60svh;
+}
+
+/* On this page the field is the title of everything below it. */
+.asking label {
+  font: var(--type-lead);
+}
+
+.asking input {
+  padding-block: var(--space-3);
+}
+
+.answer {
+  display: grid;
+  gap: var(--space-6);
+}
+
+.found {
+  align-content: start;
+}
+
+/* It stands below the name, not below the picture. */
+.excerpt {
+  margin-top: var(--space-2);
+  padding-left: calc(var(--size-thumb) + var(--space-5));
+}
+
+.ways {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--space-6);
+}
+
+@media (width >= 720px) {
+  .asking label {
+    font: var(--type-heading);
+  }
+}

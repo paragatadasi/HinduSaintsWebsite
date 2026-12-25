@@ -1,0 +1,37 @@
+/* An engraved night at sea. The red sun stands behind whoever is in the middle, and goes with them above the waves. */
+.world {
+  --thread: var(--star);
+  --edge: var(--star);
+  --shade: color-mix(in srgb, var(--surface) 48%, black);
+}
+
+/* The sun that was printed there makes room for it. */
+.world [data-picture] {
+  background-color: color-mix(in srgb, var(--surface) 90%, black);
+}
+
+.world [data-picture] img {
+  mask-image: radial-gradient(21% 21% at 49% 42%, transparent 84%, black);
+}
+
+.world [data-picture]::after {
+  background: radial-gradient(54% 62% at 44% 52%, var(--shade), color-mix(in srgb, var(--shade) 70%, transparent));
+  opacity: 0.62;
+}
+
+.world [data-light] {
+  inset: -20%;
+  background: radial-gradient(circle at 30% 16%, var(--sun-light), var(--sun) 80%);
+  box-shadow: 0 0 1.5em color-mix(in srgb, var(--sun) 60%, transparent);
+}
+
+/* Fine rays engraved into the red, and a line of gold on both of its edges. */
+.world [data-light]::before {
+  background: repeating-conic-gradient(from -0.6deg, transparent, color-mix(in srgb, var(--sun) 50%, black) 0.5deg 0.7deg, transparent 1.2deg 4deg);
+  mask-image: radial-gradient(closest-side, transparent 80%, black 81% 93%, transparent 94%);
+}
+
+.world [data-light]::after {
+  background-color: var(--star);
+  mask-image: radial-gradient(closest-side, transparent 75%, black 75.6% 77%, transparent 77.6% 96.6%, black 97.4% 98.8%, transparent 99.6%);
+}

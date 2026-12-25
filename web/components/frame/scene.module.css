@@ -1,0 +1,57 @@
+.scene {
+  position: relative;
+  display: grid;
+  overflow: clip;
+}
+
+.words {
+  z-index: var(--layer-raised);
+  grid-row: 1;
+  display: grid;
+  justify-items: center;
+  gap: var(--space-4);
+  padding: var(--space-7) var(--gutter) var(--space-4);
+  text-align: center;
+}
+
+.picture {
+  position: relative;
+  grid-row: 2;
+  aspect-ratio: 5 / 4;
+  mask-image: linear-gradient(to bottom, transparent, black 24%);
+}
+
+@media (width >= 720px) {
+  .scene {
+    align-items: center;
+    min-height: min(33.4vw, 62svh);
+  }
+
+  .picture {
+    position: absolute;
+    /* Without this, "inset" would mean the second row, which is empty now. */
+    grid-row: auto;
+    inset: 0;
+    aspect-ratio: auto;
+    mask-image: none;
+  }
+
+  /* A little of the ground lies over the picture below the words, so they can be read whatever is drawn there. */
+  .left .picture::after {
+    content: "";
+    position: absolute;
+    inset: 0 42% 0 0;
+    background: linear-gradient(to right, color-mix(in srgb, var(--surface) 80%, transparent), transparent);
+  }
+
+  .left .words {
+    justify-items: start;
+    width: 56%;
+    padding: var(--space-8) 0 var(--space-8) max(var(--gutter), (100vw - var(--width-page)) / 2);
+    text-align: start;
+  }
+
+  .middle .words {
+    padding-block: var(--space-9);
+  }
+}

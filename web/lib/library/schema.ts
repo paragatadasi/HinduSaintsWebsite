@@ -1,0 +1,301 @@
+/**
+ * The shape of everything the site can show. Files in content/ are checked against these schemas, and the types the
+ * pages use are inferred from them, so a record that loads is a record that fits.
+ *
+ * Two shelves:
+ *   content/archive/    what hindusaints.org publishes today. Written by scripts/pull-archive.ts, never by hand.
+ *   content/editorial/  new writing for this site. One Markdown file each, and each one has its own `status`.
+ */
+import { z } from "zod";
+
+/** `draft` never leaves the preview stage (lib/stage.ts). Only an editor changes a draft to `published`. */
+export const Status = z.enum(["draft", "published"]);
+
+const Slug = z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/, "lower case letters, digits and single hyphens");
+
+/** A title in two voices. The words between asterisks lean: "Keep Shama *with you*". */
+const Title = z.string().min(1).regex(/^[^*]*(?:\*[^*\s][^*]*\*[^*]*)?$/, "at most one phrase between asterisks may lean");
+
+/** The colours a cover, a poster or a print is set on. Values and pairings live in styles/tokens.css. */
+export const Ground = z.enum(["parchment", "oxblood", "ochre", "teal", "forest", "night"]);
+
+/** The colours the pictures of a pilgrimage are painted on (lib/design/pilgrimages.ts). */
+export type Pigment = "terracotta" | "madder";
+
+/** What a part of a page can lie on: the page itself, the warm band of quotations, or a cover colour. */
+export type PageGround = z.infer<typeof Ground> | "paper" | "sand";
+
+/** Percent of the picture's width and height. */
+const Point = z.object({ x: z.number().min(0).max(100), y: z.number().min(0).max(100) });
+
+/**
+ * What a picture is evidence of. A photograph shows the person. A painting, a print or a scene is somebody's vision
+ * of them, and the site never lets the two pass for each other.
+ */
+export const PictureKind = z.enum(["photograph", "portrait", "painting", "print", "scene", "slide", "still"]);
+
+export const Picture = z.object({
+  /** A file in public/ ("/art/…") or a picture of the archive ("/media/…"; next.config.ts knows where those are). */
+  src: z.string().regex(/^\/(?:art|media)\//),
+  width: z.number().int().positive(),
+  height: z.number().int().positive(),
+  /** What somebody who cannot see it should know. Empty only when the words beside it already say it. */
+  alt: z.string(),
+  kind: PictureKind,
+  credit: z.string().optional(),
+  /** Where to look when the picture is cropped. */
+  focus: Point.optional(),
+  /** The face, as fractions of the picture: centre x, centre y, width, height. Lets every portrait meet the eye alike. */
+  face: z.tuple([z.number(), z.number(), z.number(), z.number()]).optional()
+});
+
+/** A portrait knows which cover it makes, decided by the same rule as in the museum (lib/design/cover-ground.ts). */
+export const Portrait = Picture.extend({ ground: Ground, toned: z.boolean() });
+
+/** `text` is what people read ("c. 1838", "12 November 1898"); `year` is what the timeline and the filters use. */
+export const DateOf = z.object({ text: z.string().min(1), year: z.number().int().optional(), uncertain: z.boolean().optional() });
+
+export const Source = z.object({ title: z.string().min(1), href: z.url().optional(), note: z.string().optional() });
+
+/** Words somebody really said or wrote. `source` is required: the site never shows a quotation it cannot trace. */
+export const Words = z.object({ text: z.string().min(1), original: z.string().optional(), source: Source });
+
+/* ------------------------------------------------------------------ the archive: published today */
+
+export const ArchiveSaint = z.object({
+  slug: Slug,
+  name: z.string().min(1),
+  sortName: z.string().min(1),
+  alsoKnownAs: z.array(z.string()).default([]),
+  /** As the live site prints them: "1898–1968", "Samadhi 1918". Absent while the dates are in review. */
+  dates: z.string().optional(),
+  born: DateOf.optional(),
+  samadhi: DateOf.optional(),
+  /** The short account, plain text. */
+  summary: z.string().optional(),
+  /** The long account in Markdown, when it says more than the summary. */
+  life: z.string().optional(),
+  portrait: Portrait.optional(),
+  gallery: z.array(Picture).default([]),
+  places: z.array(z.object({ slug: Slug, name: z.string() })).default([]),
+  traditions: z.array(Slug).default([]),
+  related: z.array(z.object({ slug: Slug, as: z.string() })).default([]),
+  sources: z.array(Source).default([])
+});
+
+export const ArchiveTradition = z.object({ slug: Slug, name: z.string().min(1), saints: z.array(Slug) });
+
+export const ArchivePlace = z.object({
+  slug: Slug,
+  name: z.string().min(1),
+  /** Whole states are listed, but never drawn as a point on the map. */
+  scope: z.enum(["place", "state"]).optional(),
+  at: z.object({ latitude: z.number(), longitude: z.number() }).optional(),
+  saints: z.array(Slug)
+});
+
+/** What comes from Instagram is a post. "Story" is kept for the stories written for this site. */
+export const ArchivePost = z.object({
+  id: z.string().min(1),
+  href: z.url(),
+  postedAt: z.iso.datetime(),
+  caption: z.string(),
+  slides: z.array(z.string().startsWith("/media/")).min(1),
+  film: z.string().startsWith("/media/").optional(),
+  saints: z.array(Slug)
+});
+
+/* ------------------------------------------------------------------ editorial: new writing */
+
+/** `picture` names a file in public/, described once in content/art.json. */
+const ArtPath = z.string().regex(/^\/art\/[a-z0-9/-]+\.(?:webp|jpg|svg)$/);
+
+/** Where a text comes from, and what was done to it. Shown at its end. */
+const Origin = z.object({ source: Source.optional() });
+
+/** Adds to a published saint, or introduces one who has no published record yet. Everything here is optional. */
+export const SaintNote = Origin.extend({
+  status: Status,
+  /** Required only when the archive has no record under this slug. */
+  name: z.string().optional(),
+  /** False for somebody who appears in stories and in the network, but has no profile: a devotee, a child, a guest. Counts only while the archive has no record of them. */
+  page: z.boolean().default(true),
+  /** The name a sentence or a small label uses: "Shirdi Sai Baba", "Baba". */
+  shortName: z.string().optional(),
+  alsoKnownAs: z.array(z.string()).optional(),
+  born: DateOf.optional(),
+  samadhi: DateOf.optional(),
+  /** One or two sentences for the opening of the profile. */
+  summary: z.string().optional(),
+  portrait: ArtPath.optional(),
+  ground: Ground.optional(),
+  places: z.array(Slug).optional(),
+  /** What happened at a place in this life, and the headings of the chapters that tell of it. Shown beside the map. */
+  moments: z.array(z.object({ place: Slug, text: z.string().min(1), chapters: z.array(z.string()).default([]) })).default([]),
+  traditions: z.array(Slug).optional(),
+  words: z.array(Words).optional(),
+  sources: z.array(Source).optional(),
+  /** The question or sentence that opens *Sit with me*. Original writing, never presented as the saint's words. */
+  invitation: z.string().optional(),
+  /** What the profile calls its first chapter: "His *life*", "Her *life*". Without it, "The *life*": nobody guesses. */
+  lifeTitle: Title.optional()
+});
+
+export const Film = z.object({
+  src: z.string().regex(/^\/(?:films|media)\//),
+  /** What is seen before it plays: one picture out of the film. */
+  still: ArtPath,
+  seconds: z.number().positive(),
+  /** WebVTT. A film with speech needs it before it can be published. */
+  captions: z.string().startsWith("/films/").optional()
+});
+
+const People = z.object({
+  saints: z.array(Slug).default([]),
+  places: z.array(Slug).default([]),
+  traditions: z.array(Slug).default([])
+});
+
+export const StoryNote = People.extend(Origin.shape).extend({
+  status: Status,
+  title: Title,
+  subtitle: z.string().optional(),
+  /** The poster promises one of the two, and the page keeps the promise. */
+  form: z.enum(["read", "watch"]),
+  /** The line in small capitals on the poster: whose story, or where. */
+  over: z.string().optional(),
+  ground: Ground,
+  picture: ArtPath,
+  film: Film.optional(),
+  /** Paths of other readings that answer this one, such as "/journal/when-the-disciple-is-far-away". */
+  echoes: z.array(z.string().startsWith("/")).default([]),
+  posted: z.iso.date().optional()
+}).refine((story) => story.form === "read" || story.film, "a story to watch needs its film");
+
+export const CollectionNote = People.extend(Origin.shape).extend({
+  status: Status,
+  title: Title,
+  tagline: z.string().optional(),
+  ground: Ground,
+  picture: ArtPath,
+  banner: ArtPath.optional(),
+  order: z.number().int(),
+  /** Each story appears once, in the order it is meant to be read. */
+  stories: z.array(Slug).default([]),
+  readings: z.array(z.string().startsWith("/")).default([]),
+  /** The pilgrimage that came out of the same week. Its stops stand at the end. */
+  pilgrimage: Slug.optional()
+});
+
+export const EssayNote = People.extend(Origin.shape).extend({
+  status: Status,
+  title: Title,
+  /** Enough of the opening to decide whether to read on. */
+  opening: z.string().min(1),
+  picture: ArtPath,
+  posted: z.iso.date().optional(),
+  echoes: z.array(z.string().startsWith("/")).default([])
+});
+
+export const PlaceNote = Origin.extend({
+  status: Status,
+  name: z.string().min(1),
+  region: z.string().optional(),
+  at: z.object({ latitude: z.number(), longitude: z.number() }).optional(),
+  picture: ArtPath.optional(),
+  ground: Ground.optional(),
+  /** One or two sentences for the map and the print. */
+  summary: z.string().optional(),
+  saints: z.array(Slug).default([]),
+  traditions: z.array(Slug).default([]),
+  order: z.number().int().optional()
+});
+
+export const TraditionNote = Origin.extend({
+  status: Status,
+  name: z.string().min(1),
+  /** The leaning line above the name: a place, or what the tradition is devoted to. */
+  over: z.string().optional(),
+  /** Its print. */
+  picture: ArtPath.optional(),
+  /** What its own page opens with, if that is not the print. */
+  banner: ArtPath.optional(),
+  ground: Ground.optional(),
+  summary: z.string().optional(),
+  saints: z.array(Slug).default([]),
+  places: z.array(Slug).default([]),
+  order: z.number().int().optional()
+});
+
+/**
+ * What connects two saints. `kind` decides how the line is drawn, and the words always say it too:
+ *   teacher         guru and disciple, or a saint and a devotee
+ *   meeting         an encounter somebody recorded
+ *   family          married, related, or of one household
+ *   identification  devotees see one in the other, or as an incarnation
+ *   lineage         one follows the other in a line of teachers
+ *   association     named together, nothing more is claimed
+ */
+export const RelationKind = z.enum(["teacher", "meeting", "family", "identification", "lineage", "association"]);
+
+export const RelationNote = z.object({
+  status: Status,
+  between: z.tuple([Slug, Slug]),
+  kind: RelationKind,
+  /** The answer to "What connects these two?", in one or two sentences. */
+  account: z.string().min(1),
+  source: Source.optional()
+});
+
+/** A way to filter the network. Membership never proves that two people met. */
+export const CircleNote = z.object({
+  slug: Slug,
+  status: Status,
+  title: z.string().min(1),
+  note: z.string().optional(),
+  saints: z.array(Slug).min(2)
+});
+
+/** A pilgrimage keeps its order, and ends with a Return that is a stop of its own. */
+export const PilgrimageNote = People.extend(Origin.shape).extend({
+  status: Status,
+  title: Title,
+  over: z.string(),
+  invitation: z.string(),
+  picture: ArtPath,
+  echoes: z.array(z.string().startsWith("/")).default([])
+});
+
+export const StopNote = z.object({
+  title: Title,
+  subtitle: z.string().optional(),
+  place: z.string().optional(),
+  /** A line from the reading or from scripture, set large beside the picture. */
+  verse: z.string().optional(),
+  verseSource: z.string().optional(),
+  picture: ArtPath,
+  /** Where this stop lies in the opening picture, so it can be chosen there. Percent. */
+  spot: Point.optional(),
+  saints: z.array(Slug).default([]),
+  echoes: z.array(z.string().startsWith("/")).default([])
+});
+
+/** content/art.json: every picture in public/art, described once. */
+export const Art = z.record(ArtPath, Picture.omit({ src: true }).extend({
+  /** Only for the people who maintain the site: where it came from, and what is still missing. */
+  note: z.string().optional(),
+  ground: Ground.optional(),
+  toned: z.boolean().optional()
+}));
+
+export type Status = z.infer<typeof Status>;
+export type Ground = z.infer<typeof Ground>;
+export type Picture = z.infer<typeof Picture>;
+export type Portrait = z.infer<typeof Portrait>;
+export type DateOf = z.infer<typeof DateOf>;
+export type Source = z.infer<typeof Source>;
+export type Words = z.infer<typeof Words>;
+export type Film = z.infer<typeof Film>;
+export type RelationKind = z.infer<typeof RelationKind>;
+export type ArchiveSaint = z.infer<typeof ArchiveSaint>;
+export type ArchivePost = z.infer<typeof ArchivePost>;

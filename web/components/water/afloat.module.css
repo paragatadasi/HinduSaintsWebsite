@@ -1,0 +1,49 @@
+/* Whoever places it gives the ring its two colours: --ring, and --glow for the light it throws on the water. */
+.afloat {
+  position: relative;
+  display: grid;
+  width: var(--size);
+  aspect-ratio: 1;
+}
+
+.face {
+  display: grid;
+  place-items: center;
+  border-radius: var(--round);
+  box-shadow: 0 0 0 0.3em var(--ring), 0 0 0 calc(0.3em + var(--hairline)) var(--star), 0 0 2.4em 0.6em var(--glow);
+}
+
+/* The lotus on the ground of a cover, for somebody without a portrait. */
+.face > svg {
+  width: 62%;
+  height: auto;
+  color: var(--accent);
+}
+
+/* The water moves a little, and the light grows and fades as slowly as somebody breathes. */
+@media (prefers-reduced-motion: no-preference) {
+  .afloat {
+    animation: drift calc(6 * var(--slow)) ease-in-out infinite alternate;
+  }
+
+  .afloat::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: var(--round);
+    box-shadow: 0 0 4em 1.4em var(--glow);
+    animation: breathe calc(4.5 * var(--slow)) ease-in-out infinite alternate;
+  }
+}
+
+@keyframes drift {
+  to {
+    translate: 0 0.35em;
+  }
+}
+
+@keyframes breathe {
+  from {
+    opacity: 0;
+  }
+}

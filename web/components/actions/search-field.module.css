@@ -1,0 +1,74 @@
+.field {
+  display: flex;
+  align-items: center;
+  gap: 0.6em;
+  width: 100%;
+  min-height: var(--size-touch);
+  border-bottom: var(--hairline) solid var(--quiet);
+  color: var(--quiet);
+  transition: border-color var(--quick), color var(--quick);
+}
+
+.field:focus-within {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.field svg {
+  height: 1em;
+}
+
+.input {
+  flex: 1;
+  min-width: 0;
+  min-height: inherit;
+  color: var(--text);
+  font-size: max(1em, var(--least-field));
+  outline: none;
+  appearance: none;
+}
+
+/* The browser's own cross is blue, or missing. This one belongs to the field. */
+.input::-webkit-search-cancel-button {
+  width: 1em;
+  height: 1em;
+  background-color: var(--quiet);
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.6'%3E%3Cpath d='M5 5l14 14M19 5L5 19'/%3E%3C/svg%3E") center / contain no-repeat;
+  appearance: none;
+  cursor: pointer;
+}
+
+/* Before anything is written there is nothing to clear, and a narrow line needs all its room for the words. */
+.input:placeholder-shown::-webkit-search-cancel-button {
+  display: none;
+}
+
+.input::placeholder {
+  color: var(--quiet);
+  opacity: 1;
+}
+
+/*
+ * On a phone it is only its sign. As soon as somebody writes in it, it lies over the whole bar around it, which has to be
+ * `position: relative`.
+ */
+@media (width < 720px) {
+  .tucked:not(:focus-within) {
+    justify-content: center;
+    gap: 0;
+    width: var(--size-touch);
+    border-color: transparent;
+  }
+
+  .tucked:not(:focus-within) .input {
+    flex: 0 0 0%;
+  }
+
+  .tucked:focus-within {
+    position: absolute;
+    inset: var(--space-1) var(--gutter-wide);
+    z-index: var(--layer-raised);
+    width: auto;
+    background-color: var(--surface);
+  }
+}

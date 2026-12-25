@@ -1,0 +1,32 @@
+/* One, two or three things stand in the middle of the page, with their title above them. */
+.group {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-7);
+}
+
+.stories {
+  display: grid;
+  grid-template-columns: repeat(min(2, var(--count)), minmax(0, var(--width-poster)));
+  justify-content: center;
+  gap: var(--space-6) var(--gap-cards);
+  width: 100%;
+}
+
+.story {
+  display: grid;
+  align-content: start;
+  gap: var(--space-4);
+}
+
+.posts {
+  display: grid;
+  gap: var(--space-8);
+  width: min(100%, calc(2.6 * var(--width-poster)));
+}
+
+@media (width >= 720px) {
+  .stories {
+    grid-template-columns: repeat(min(4, var(--count)), minmax(0, var(--width-poster)));
+  }
+}

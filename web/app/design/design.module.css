@@ -1,0 +1,72 @@
+.voices {
+  display: grid;
+  gap: var(--space-5);
+}
+
+.voices > div {
+  display: grid;
+  grid-template-columns: 6em 1fr;
+  align-items: baseline;
+}
+
+.voices dd {
+  margin: 0;
+}
+
+.grounds {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(14em, 1fr));
+}
+
+.ground {
+  display: grid;
+  gap: var(--space-2);
+  padding: var(--space-5);
+}
+
+.line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-6);
+}
+
+.narrow {
+  max-width: 20em;
+}
+
+.icon {
+  font-size: 1.8em;
+}
+
+.stamp {
+  width: 2.5em;
+}
+
+.water {
+  --ring: var(--text);
+  --glow: var(--marked);
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-7);
+}
+
+.decks {
+  display: grid;
+  gap: var(--space-8);
+}
+
+.onRail {
+  width: var(--width-cover);
+}
+
+.doors {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--space-7);
+}
+
+.doors > * {
+  width: var(--width-cover);
+}

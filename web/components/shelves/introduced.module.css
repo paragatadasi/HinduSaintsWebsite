@@ -1,0 +1,41 @@
+/* A sheet with its first words, below it on a phone and beside it on a laptop. */
+.introduced {
+  display: grid;
+  gap: var(--space-8);
+}
+
+.introduction {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: center;
+  gap: var(--space-5) var(--space-6);
+}
+
+.sheet {
+  justify-self: center;
+  width: min(100%, var(--width-cover));
+}
+
+.words {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-3);
+}
+
+@media (width >= 720px) {
+  .introduction {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  }
+
+  /* Whatever is alone stands in the middle. */
+  .introduced > li:only-child {
+    width: min(100%, 1.3 * var(--width-reading));
+    margin-inline: auto;
+  }
+}
+
+@media (width >= 1080px) {
+  .introduced:has(> li + li) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

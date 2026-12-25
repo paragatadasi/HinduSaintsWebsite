@@ -1,0 +1,194 @@
+@layer base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  /* Margins belong to whoever places something, never to the thing itself. */
+  * {
+    margin: 0;
+  }
+
+  html {
+    font-family: var(--serif);
+    /* Keeps a heading that was jumped to clear of the header, and of the ribbon where there is one. */
+    --clear: calc(var(--height-header) + var(--space-6));
+    scroll-padding-top: var(--clear);
+    text-size-adjust: 100%;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  /* Pages somebody visited before are still in the document, hidden. Their ribbon does not count. */
+  html:has([data-ribbon]:not([style*="display: none"], [style*="display: none"] *)) {
+    --clear: calc(var(--height-header) + var(--height-ribbon) + var(--space-6));
+  }
+
+  body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100svh;
+    font: var(--type-body);
+    overflow-wrap: break-word;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  main {
+    flex: 1;
+    /* Turned covers reach past the edge of a phone. They must not make the page scroll sideways. */
+    overflow-x: clip;
+  }
+
+  main:focus {
+    outline: none;
+  }
+
+  /* A ground paints itself, and everything written on it follows. */
+  body,
+  [data-ground] {
+    background-color: var(--surface);
+    color: var(--text);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  small,
+  strong,
+  b {
+    font: inherit;
+    letter-spacing: inherit;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  em,
+  i,
+  cite {
+    font-style: italic;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  /* Whatever is touched answers at once, even if the page it opens takes a moment. */
+  :is(a, button):active {
+    opacity: 0.7;
+  }
+
+  button,
+  input,
+  select {
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    letter-spacing: inherit;
+    text-align: inherit;
+  }
+
+  button,
+  summary,
+  [role="button"] {
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+
+  button:disabled {
+    cursor: default;
+  }
+
+  ul,
+  ol {
+    padding: 0;
+    list-style: none;
+  }
+
+  img,
+  svg,
+  video {
+    display: block;
+    max-width: 100%;
+  }
+
+  fieldset {
+    min-width: 0;
+    padding: 0;
+    border: 0;
+  }
+
+  hr {
+    border: 0;
+    border-top: var(--hairline) solid var(--line);
+  }
+
+  summary {
+    list-style: none;
+  }
+
+  summary::-webkit-details-marker {
+    display: none;
+  }
+
+  dialog {
+    padding: 0;
+    border: 0;
+    color: inherit;
+  }
+
+  /*
+   * Everybody who moves with the keyboard always sees where they are. The line lies around a cover and not on it, so it
+   * has the accent of the ground outside.
+   */
+  :root > *,
+  [data-ground] > * {
+    --around: var(--accent);
+  }
+
+  :focus-visible {
+    outline: var(--stroke) solid var(--around);
+    outline-offset: 0.2em;
+  }
+
+  ::selection {
+    background-color: var(--marked);
+  }
+
+  /* For screen readers only. */
+  .unseen {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  /* The first thing the Tab key finds. */
+  .skip {
+    position: fixed;
+    top: var(--space-2);
+    left: var(--space-2);
+    z-index: var(--layer-notice);
+    padding: var(--space-3) var(--space-4);
+    background-color: var(--text);
+    color: var(--surface);
+  }
+
+  .skip:not(:focus) {
+    transform: translateY(-200%);
+  }
+}

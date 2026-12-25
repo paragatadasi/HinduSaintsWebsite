@@ -1,0 +1,28 @@
+---
+status: published
+name: Sri Gondavalekar Maharaj
+alsoKnownAs: [Brahmachaitanya Gondavalekar]
+born:
+  text: "1845"
+  year: 1845
+samadhi:
+  text: "1913"
+  year: 1913
+summary: Sri Gondavalekar Maharaj was also called early. At the tender age of twelve, he left his small village of Gondavale in search of his spiritual master.
+portrait: /art/portraits/sri-gondavalekar-maharaj.webp
+places: [gondavale]
+words:
+  - text: Remember, where there is the Divine Name, there I live.
+    source:
+      title: Hindu Saints, 20 November 2026
+      href: https://www.instagram.com/p/Df9TVELlvHu/
+      note: In the shelter of the Name, slides 12 and 15. The post names no earlier source
+lifeTitle: "His *life*"
+source:
+  title: Hindu Saints, 20 November 2026
+  href: https://www.instagram.com/p/Df9TVELlvHu/
+---
+
+He found him in Sri Tukaram Chaitanya, fondly known as Sri Tukamai. After nine months of intense service, on the auspicious day of Ramnavami, Sri Tukamai blessed his young disciple with the Name—the Name of Ram.
+
+Young Gondavalekar promptly fell into a deep samadhi, and his individual identity was dissolved. At the age of sixteen, he had become a saint: Sri Brahmachaitanya Gondavalekar.

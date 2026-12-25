@@ -1,0 +1,29 @@
+.fan {
+  padding-top: var(--space-6);
+}
+
+/* Hundreds of covers. Only those near the screen are laid out and painted, and all have their height from the beginning. */
+.saint {
+  aspect-ratio: 5 / 6;
+  content-visibility: auto;
+}
+
+/* The outline of a chosen cover lies outside of it, where a cover that is spared would be cut off. */
+.saint:focus-within {
+  content-visibility: visible;
+}
+
+/* Somebody who was brought along from the timeline. */
+.saint:focus {
+  outline: var(--stroke) solid var(--accent);
+  outline-offset: 0.25em;
+}
+
+.onward {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0 var(--space-6);
+  padding-top: var(--space-6);
+  border-top: var(--hairline) solid var(--line);
+}

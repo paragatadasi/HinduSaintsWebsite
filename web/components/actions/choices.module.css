@@ -1,0 +1,34 @@
+.choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--space-5);
+}
+
+.choice {
+  display: inline-grid;
+  align-content: center;
+  min-height: var(--size-touch);
+  border-bottom: var(--hairline) solid transparent;
+  transition: color var(--quick), border-color var(--quick);
+}
+
+/* Leaning words have another width. This invisible copy keeps the row still when the choice changes. */
+.choice::after {
+  content: attr(data-words) / "";
+  height: 0;
+  overflow: hidden;
+  visibility: hidden;
+  font-style: italic;
+}
+
+@media (hover: hover) {
+  .choice:hover {
+    color: var(--accent);
+  }
+}
+
+.choice:is([aria-pressed="true"], [aria-current]) {
+  border-color: currentColor;
+  color: var(--accent);
+  font-style: italic;
+}

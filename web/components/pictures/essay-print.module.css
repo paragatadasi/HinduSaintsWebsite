@@ -1,0 +1,35 @@
+.essay {
+  display: grid;
+  align-content: start;
+  gap: var(--space-2);
+  text-wrap: pretty;
+}
+
+.picture {
+  position: relative;
+  display: block;
+  aspect-ratio: 8 / 5;
+  margin-bottom: var(--space-4);
+  overflow: hidden;
+}
+
+.picture img {
+  transition: scale var(--slow) var(--settle);
+}
+
+@media (hover: hover) {
+  .essay:hover .picture img {
+    scale: 1.025;
+  }
+}
+
+.essay strong {
+  text-wrap: balance;
+  transition: color var(--quick);
+}
+
+@media (hover: hover) {
+  .essay:hover strong {
+    color: var(--accent);
+  }
+}

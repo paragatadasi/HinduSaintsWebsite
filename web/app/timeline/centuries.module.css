@@ -1,0 +1,72 @@
+.row {
+  display: grid;
+  grid-template-columns: 3.6em minmax(0, 1fr);
+  align-items: start;
+  padding-block: var(--space-2);
+  border-top: var(--hairline) solid var(--line);
+}
+
+/* In a century with many people its number stays in sight. */
+.century {
+  position: sticky;
+  top: calc(var(--height-header) + var(--space-3));
+  padding-top: var(--space-1);
+}
+
+/* Whoever was chosen stands above the rows here. They bring the first line, and the number stops below them. */
+@media (width < 1080px) and (orientation: portrait) {
+  .row:first-child {
+    border-top: 0;
+  }
+
+  .century {
+    top: calc(var(--stop) + var(--panel) + var(--space-2));
+  }
+}
+
+/* 15th: the ending is small and stands high, and the line stays as close as it was. */
+.ending {
+  position: relative;
+  top: -0.5em;
+  margin-left: 0.06em;
+  font-size: 0.56em;
+  line-height: 0;
+}
+
+.era {
+  display: block;
+  color: var(--quiet);
+}
+
+/* The faces stand so close that every point between them belongs to one. The air is inside the buttons. */
+.faces {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(var(--size-touch), 1fr));
+}
+
+.stamp {
+  --print: grayscale(1) sepia(0.14);
+
+  display: block;
+  width: 100%;
+  padding: var(--space-1);
+}
+
+.stamp:focus-visible {
+  outline-offset: calc(-1 * var(--stroke));
+}
+
+.stamp[aria-pressed="true"] {
+  box-shadow: inset 0 0 0 var(--hairline) var(--accent);
+}
+
+@media (width >= 1080px) {
+  .row {
+    grid-template-columns: 5.4em minmax(0, 1fr);
+    padding-block: var(--space-3);
+  }
+
+  .faces {
+    grid-template-columns: repeat(auto-fill, minmax(calc(1.25 * var(--size-touch)), 1fr));
+  }
+}

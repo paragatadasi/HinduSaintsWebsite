@@ -1,0 +1,113 @@
+import assert from "node:assert/strict";
+import { existsSync, readFileSync } from "node:fs";
+import { test } from "node:test";
+import { endOfFace, FRAMINGS, framePicture, hasRoomFor, liftOf } from "./framing";
+import { GROUND_COLOURS, GROUNDS, inkMatrix, PAPER, toneMatrix } from "./grounds";
+import { arrangeName, leaningName } from "./names";
+import { arrangeTitle, plain } from "./titles";
+
+/** Every letter half as wide as it is high, as in the app's own test. */
+const half = (line: string) => line.length * 0.5;
+const split = (name: string) => arrangeName(name, half).lines;
+
+test("a short name stays whole", () => {
+  assert.deepEqual(split("Dattatreya"), ["Dattatreya"]);
+  assert.deepEqual(split("Vena Bai"), ["Vena Bai"]);
+});
+
+test("a longer one becomes two lines of much the same length", () => {
+  assert.deepEqual(split("Sri Neem Karoli Baba"), ["Sri Neem", "Karoli Baba"]);
+  assert.deepEqual(split("Lahiri Mahasaya"), ["Lahiri", "Mahasaya"]);
+});
+
+test("little words stay with what they belong to", () => {
+  assert.deepEqual(split("Sri Ramdas of Bengal"), ["Sri Ramdas", "of Bengal"]);
+  assert.ok(split("Sri Shiva Kumar Swami of Siddaganga Mutt").every((line) => !line.endsWith(" of")));
+  assert.ok(split("Sri Nichidatsu Fujii (Fujii Guruji)").every((line) => !line.endsWith("(Fujii")));
+});
+
+test("every line fits on the cover, also of the longest names", () => {
+  for (const name of ["Shiva", "Sri Padmanabhacharya Ji Phalhari", "Sri Yogiji Maharaj(BAPS-4th Guru after Swaminarayn)", "Sri Sri 108 Parampujya Mahant Sri Lakshman Dasji Maharaj"]) {
+    const { lines, size } = arrangeName(name, half);
+    assert.ok(lines.length <= 3);
+    assert.equal(lines.join(" "), name);
+    assert.ok(lines.every((line) => half(line) * size <= 0.8241));
+  }
+});
+
+test("the last line of a name leans", () => {
+  assert.equal(leaningName("Shirdi Sai Baba"), "Shirdi *Sai Baba*");
+  assert.equal(leaningName("Dattatreya"), "Dattatreya");
+});
+
+test("marks above and below letters do not change where a name breaks", () => {
+  assert.equal(arrangeName("Śrī Rādhāramaṇa Caraṇa Dās").size, arrangeName("Sri Radharamana Carana Das").size);
+});
+
+test("a title breaks where its two voices meet", () => {
+  const lines = (title: string) => arrangeTitle(title).lines.map((line) => line.map(({ text, leans }) => (leans ? `*${text}*` : text)).join(" "));
+  assert.deepEqual(lines("Keep Shama *with you*"), ["Keep Shama", "*with you*"]);
+  assert.deepEqual(lines("The parable of *the homa bird*"), ["The parable of", "*the homa bird*"]);
+  assert.deepEqual(lines("Meher Baba, Mohammed and *the masts*"), ["Meher Baba,", "Mohammed and", "*the masts*"]);
+  assert.deepEqual(lines("A song of Rang Avadhoot"), ["A song of", "Rang Avadhoot"]);
+  assert.deepEqual(lines("At the Holy Mother’s table"), ["At the Holy", "Mother’s table"]);
+  assert.deepEqual(lines("Why does Ganesha create obstacles?"), ["Why does", "Ganesha create", "obstacles?"]);
+  assert.equal(plain("Keep Shama *with you*"), "Keep Shama with you");
+});
+
+test("a label stands beside a head or above it, never on it", () => {
+  const someone = (face?: [number, number, number, number]) => ({ width: 1000, height: 1250, face });
+  // Far away, with sky above the head.
+  assert.ok(hasRoomFor("Shirdi", someone([0.5, 0.5, 0.06, 0.05])));
+  // Close: a short word fits beside the head, a long one does not.
+  assert.ok(hasRoomFor("Puri", someone([0.7, 0.2, 0.3, 0.24])));
+  assert.ok(!hasRoomFor("Dakshineswar", someone([0.7, 0.2, 0.3, 0.24])));
+  assert.ok(!hasRoomFor("Puri", someone()));
+});
+
+test("a window never leaves the picture and keeps its proportions", () => {
+  for (const [width, height] of [[1200, 1500], [330, 474], [1600, 900], [500, 2000]]) {
+    for (const face of [undefined, [0.05, 0.05, 0.3, 0.3], [0.95, 0.95, 0.1, 0.1], [0.5, 0.4, 0.9, 0.9]] as const) {
+      for (const framing of Object.values(FRAMINGS)) {
+        const view = framePicture({ width, height, face: face && [...face] }, framing);
+        assert.ok(view.x >= 0 && view.y >= 0 && view.x + view.w <= 1.0001 && view.y + view.h <= 1.0001);
+        assert.ok(Math.abs((view.w * width) / (view.h * height) - framing.ratio) < 0.001);
+      }
+    }
+  }
+});
+
+test("only a very close portrait moves up", () => {
+  assert.equal(liftOf({ width: 1080, height: 1350, face: [0.5, 0.36, 0.29, 0.23] }), 0);
+  assert.ok(liftOf({ width: 1080, height: 1350, face: [0.5, 0.5, 0.75, 0.6] }) > 0.1);
+});
+
+test("words begin below a face that reaches far down", () => {
+  assert.ok(endOfFace({ width: 330, height: 474, face: [0.5, 0.38, 0.16, 0.11] }, FRAMINGS.opening) < 0.62);
+  assert.ok(endOfFace({ width: 1440, height: 871, face: [0.51, 0.72, 0.16, 0.26] }, FRAMINGS.opening) > 0.8);
+  assert.equal(endOfFace({ width: 330, height: 474 }, FRAMINGS.opening), 0);
+});
+
+test("the inks print on the colours of the tokens", () => {
+  const tokens = readFileSync("styles/tokens.css", "utf8");
+  for (const ground of GROUNDS) {
+    const block = tokens.match(new RegExp(`\\[data-ground="${ground}"\\] \\{([^}]*)\\}`))![1];
+    assert.equal(block.match(/--surface: (#\w+)/)![1], GROUND_COLOURS[ground].surface);
+    assert.equal(block.match(/--text: (#\w+)/)![1], GROUND_COLOURS[ground].text);
+  }
+  assert.equal(tokens.match(/\[data-ground="paper"\] \{[^}]*--surface: (#\w+)/)![1], PAPER);
+});
+
+test("a portrait has the same ink on the web and in the museum", { skip: !existsSync("../docs/design/exchange/app/covers.html") }, () => {
+  const page = readFileSync("../docs/design/exchange/app/covers.html", "utf8");
+  const theirs = (id: string) => page.match(new RegExp(`id="${id}"><feColorMatrix values="([^"]*)"`))![1].split(/\s+/).map(Number);
+  const ours = (matrix: string) => matrix.split(/\s+/).map(Number);
+  assert.deepEqual(ours(inkMatrix("night")), theirs("on-dark"));
+  assert.deepEqual(ours(inkMatrix("parchment")), theirs("on-parchment"));
+  for (const ground of ["parchment", "oxblood", "teal", "forest", "night"] as const) assert.deepEqual(ours(toneMatrix(ground)), theirs(`tone-${ground}`));
+});
+
+test("the rule for a cover's colour is still the museum's", { skip: !existsSync("../docs/design/exchange/app/cover-ground.ts") }, () => {
+  const rule = (file: string) => readFileSync(file, "utf8").match(/export function coverGround[\s\S]*/)![0].replace(/\s+/g, " ");
+  assert.equal(rule("lib/design/cover-ground.ts"), rule("../docs/design/exchange/app/cover-ground.ts"));
+});

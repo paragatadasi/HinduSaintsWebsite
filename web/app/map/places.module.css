@@ -1,0 +1,107 @@
+.places {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-4);
+  margin-top: var(--space-4);
+  padding-block: var(--space-4) var(--space-9);
+  border-top: var(--hairline) solid var(--line);
+}
+
+.search {
+  width: min(100%, 16em);
+}
+
+/* Nothing of what was found has a picture. */
+.prints:empty {
+  display: none;
+}
+
+.note .dot {
+  margin-right: 0.25em;
+}
+
+.note {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 var(--space-5);
+}
+
+.none {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-3);
+}
+
+.dot {
+  flex: none;
+  display: inline-block;
+  width: 0.45em;
+  aspect-ratio: 1;
+  border-radius: var(--round);
+  background-color: var(--accent);
+}
+
+/* A letter in the margin, and beside it the names, one after the other like words in a sentence. */
+.index {
+  --margin: 1.7em;
+}
+
+.index > div {
+  display: grid;
+  grid-template-columns: var(--margin) minmax(0, 1fr);
+  padding-block: var(--space-2);
+  border-top: var(--hairline) solid var(--line);
+}
+
+.index dt {
+  color: var(--accent);
+  font-style: italic;
+}
+
+.index dd {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.6em;
+  margin: 0;
+}
+
+.name {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35em;
+  min-height: var(--size-touch);
+  transition: color var(--quick);
+}
+
+.chosen {
+  color: var(--accent);
+}
+
+@media (hover: hover) {
+  .name:hover {
+    color: var(--accent);
+  }
+}
+
+.chosen {
+  font-style: italic;
+}
+
+.region {
+  color: var(--quiet);
+  font: var(--type-small);
+}
+
+.saints {
+  margin-left: 0.5em;
+  vertical-align: 0.5em;
+  color: var(--quiet);
+  font: var(--type-caps);
+}
+
+@media (width >= 720px) {
+  .index {
+    --margin: 3.2em;
+  }
+}

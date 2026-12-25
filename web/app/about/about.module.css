@@ -1,0 +1,232 @@
+.opening {
+  position: relative;
+  display: grid;
+  overflow: clip;
+  color: var(--text);
+  background-color: var(--surface);
+  text-align: center;
+}
+
+.title,
+.purpose {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-4);
+  padding-block: var(--space-6);
+}
+
+.title h1 {
+  text-wrap: balance;
+}
+
+/* The photograph comes out of the ground and sinks into it again, where the name and the arrows lie. */
+.stage {
+  position: relative;
+}
+
+.faces {
+  display: grid;
+  mask-image: linear-gradient(to bottom, transparent, black 8% 58%, transparent 97%);
+}
+
+.face {
+  grid-area: 1 / 1;
+  opacity: 0;
+  transition: opacity var(--calm);
+}
+
+.face[data-front="true"] {
+  opacity: 1;
+}
+
+.who {
+  position: absolute;
+  inset: auto 0 0;
+  z-index: var(--layer-raised);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  white-space: nowrap;
+}
+
+/* On a phone the longest name needs its room. */
+@media (width < 720px) {
+  .count {
+    display: none;
+  }
+}
+
+@media (hover: hover) {
+  .who a:hover {
+    color: var(--accent);
+  }
+}
+
+.chapter {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.centred {
+  justify-items: center;
+  text-align: center;
+  text-wrap: balance;
+}
+
+.story {
+  display: grid;
+  gap: var(--space-7) var(--space-8);
+}
+
+.photographs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--gap-cards);
+}
+
+.photograph {
+  display: grid;
+  align-content: start;
+  gap: var(--space-3);
+}
+
+/* Like two pictures somebody has put on the table. */
+.photograph + .photograph {
+  margin-top: var(--space-8);
+}
+
+@media (hover: hover) {
+  .photograph:hover {
+    color: var(--accent);
+  }
+}
+
+.ways {
+  display: grid;
+  gap: var(--space-6);
+}
+
+.way {
+  display: grid;
+  grid-template-columns: var(--size-thumb) minmax(0, 1fr);
+  align-items: center;
+  column-gap: var(--space-5);
+}
+
+.way > .round {
+  grid-row: span 2;
+}
+
+.way strong {
+  align-self: end;
+  transition: color var(--quick);
+}
+
+.way > :last-child {
+  align-self: start;
+}
+
+@media (hover: hover) {
+  .way:hover strong {
+    color: var(--accent);
+  }
+}
+
+.round {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1;
+  border-radius: var(--round);
+  overflow: clip;
+}
+
+.wish {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-3);
+  text-align: center;
+}
+
+@media (width >= 720px) {
+  .opening {
+    grid-template-rows: auto auto;
+    align-content: center;
+    min-height: min(42.5vw, 68svh);
+    padding-block: var(--space-7);
+    text-align: left;
+  }
+
+  .title,
+  .purpose {
+    justify-items: start;
+    padding-block: var(--space-3);
+  }
+
+  .title > * {
+    max-width: 54%;
+  }
+
+  .purpose > * {
+    max-width: 45%;
+  }
+
+  .stage {
+    position: absolute;
+    inset: 0 0 0 auto;
+    width: 54%;
+  }
+
+  .faces {
+    container-type: size;
+    height: 100%;
+    mask-image: linear-gradient(to right, transparent, black 29%), linear-gradient(to top, transparent 6%, black 32%);
+    mask-composite: intersect;
+  }
+
+  /* It fills its side, whatever the height, and the face stays in the middle. */
+  .face > span {
+    position: absolute;
+    left: 50%;
+    width: max(100cqw, 100cqh * 8 / 7);
+    translate: -50%;
+  }
+
+  .who {
+    justify-content: flex-end;
+    gap: var(--space-6);
+    padding-bottom: var(--space-4);
+  }
+
+  .ways {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--gap-cards);
+  }
+
+  .way {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+    row-gap: var(--space-3);
+    text-align: center;
+  }
+
+  .way > .round {
+    grid-row: auto;
+    width: 11em;
+  }
+
+  .way > :last-child {
+    max-width: 16em;
+    text-wrap: balance;
+  }
+}
+
+@media (width >= 1080px) {
+  .title h1 {
+    font: var(--type-hero);
+  }
+
+  .story {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: center;
+  }
+}

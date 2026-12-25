@@ -1,0 +1,17 @@
+/* All are equally high, so a row of very different pictures is still a row. */
+.picture {
+  display: grid;
+  gap: var(--space-3);
+  width: min(var(--height-gallery) * var(--ratio), 78vw);
+  margin: 0;
+}
+
+/* On a phone each leaves a little of the next one to be seen. A single one has nobody to make room for. */
+:only-child > .picture {
+  width: min(var(--height-gallery) * var(--ratio), 100vw - 2 * var(--gutter), var(--width-reading));
+}
+
+.credit {
+  display: block;
+  font-style: italic;
+}

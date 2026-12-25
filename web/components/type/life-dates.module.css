@@ -1,0 +1,20 @@
+/* Two dates with many words stand below each other, and neither breaks before it has to. */
+.dates {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0 0.6em;
+}
+
+.until {
+  display: flex;
+  gap: 0.6em;
+}
+
+.until::before {
+  content: "";
+  flex: none;
+  width: 3em;
+  height: 0.75em;
+  border-bottom: var(--hairline) solid currentColor;
+  opacity: 0.6;
+}

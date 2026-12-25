@@ -177,6 +177,9 @@ The Android app for the touch screen at the museum's entrance is in `kiosk`. See
 [its guide](kiosk/README.md) for building, installing and running it, and
 [its design notes](kiosk/DESIGN.md).
 
+The next version of the public website is being built in `web`. It is an application of its own, with its own
+packages and no database. See [its guide](web/README.md).
+
 ## Development checks
 
 Use the lightweight checker during ordinary frontend and TypeScript work:

@@ -1,0 +1,273 @@
+/*
+ * The stage is as large as the room around it allows, and always has the shape arrange.ts reckons with. Its width is
+ * 100 units, so every measure that comes from there is multiplied by 1cqw. A face is drawn as large as it can become and
+ * made smaller everywhere else, so it is sharp in the middle.
+ */
+.sky {
+  position: relative;
+  container-type: size;
+  display: grid;
+  place-items: center;
+  overflow: clip;
+}
+
+.stage {
+  container-type: inline-size;
+  position: relative;
+  width: min(100cqw, 100cqh * 100 / var(--high));
+  aspect-ratio: 100 / var(--high);
+}
+
+/* ------------------------------------------------------------ faces */
+
+.place {
+  position: absolute;
+  inset: 0 auto auto 0;
+  z-index: 1;
+  translate: calc(var(--x) * 1cqw) calc(var(--y) * 1cqw);
+  transition: translate var(--slow) var(--settle), opacity var(--calm), visibility var(--calm);
+}
+
+.place[data-step="0"] {
+  z-index: 0;
+}
+
+.place:has(:focus-visible) {
+  z-index: 2;
+}
+
+@media (hover: hover) {
+  .place:has(:hover) {
+    z-index: 2;
+  }
+}
+
+.place[inert] {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.face {
+  position: absolute;
+  width: max(var(--size) * 1cqw, var(--size-touch));
+  aspect-ratio: 1;
+  border-radius: var(--round);
+  translate: -50% -50%;
+}
+
+/* Around the light and the second ring, too. */
+.face:focus-visible {
+  outline-offset: calc((var(--reach) - var(--size) / 2) * 1cqw + 0.2em);
+}
+
+.disc {
+  --ring: var(--edge, var(--accent));
+  --ring-width: calc(1.4 * var(--hairline) * var(--largest) / var(--size));
+  position: absolute;
+  inset: 50% auto auto 50%;
+  width: calc(var(--largest) * 1cqw);
+  translate: -50% -50%;
+  scale: calc(var(--size) / var(--largest));
+  transition: scale var(--slow) var(--settle);
+}
+
+.disc > * {
+  position: relative;
+}
+
+/* The light belongs to whoever is in the middle. Everybody has one, so it can go on where somebody is chosen. */
+.disc > [data-light] {
+  position: absolute;
+  inset: 0;
+  border-radius: var(--round);
+  opacity: 0;
+  scale: 0.7;
+  transition: opacity var(--calm), scale var(--slow) var(--settle);
+}
+
+.disc > [data-light]::before,
+.disc > [data-light]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: var(--round);
+}
+
+.place[data-step="0"] [data-light] {
+  opacity: 1;
+  scale: 1;
+}
+
+/* Further away it is darker. The veil hides the threads behind a face, which a transparent face would not. */
+.disc::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: var(--round);
+  background-color: var(--shade);
+  opacity: 0;
+  transition: opacity var(--calm);
+}
+
+[data-step="2"] .disc::after {
+  opacity: 0.34;
+}
+
+[data-step="3"] .disc::after {
+  opacity: 0.55;
+}
+
+.face:focus-visible .disc::after {
+  opacity: 0;
+}
+
+@media (hover: hover) {
+  .face:hover .disc::after {
+    opacity: 0;
+  }
+}
+
+/* A second ring: devotees revere this life and the one in the middle as one. */
+.disc[data-ring]::before {
+  content: "";
+  position: absolute;
+  inset: -7%;
+  border: calc(1.4 * var(--hairline) * var(--largest) / var(--size)) solid var(--ring);
+  border-radius: var(--round);
+}
+
+/* ------------------------------------------------------------ names */
+
+/* It stands above or below the middle of the face, and never reaches over the edge of the stage. */
+.name {
+  position: absolute;
+  inset: 50% auto auto 50%;
+  width: max-content;
+  max-width: 14em;
+  translate: clamp((1 - var(--x)) * 1cqw, -50%, (99 - var(--x)) * 1cqw - 100%) calc((1 - 2 * var(--above)) * (var(--reach) * 1cqw + var(--to-name) * 1em) - var(--above) * 100%);
+  font-size: max(var(--least), var(--type) * 1cqw);
+  line-height: var(--line-height);
+  text-align: center;
+  text-shadow: 0 0 0.15em var(--shade), 0 0 0.35em var(--shade), 0 0 0.7em var(--shade);
+  transition: opacity var(--quick);
+}
+
+/* A name changes its size and place with the step, so it fades in anew, once its face has nearly arrived. */
+.stage[data-moved] .name {
+  animation: appear var(--slow);
+}
+
+.line {
+  display: block;
+}
+
+[data-step="0"] .name {
+  font-size: calc(var(--larger) * var(--type) * 1cqw);
+  font-style: italic;
+  letter-spacing: -0.02em;
+}
+
+/* Only those beside the middle carry a name, and everybody in a circle. The others say it when somebody comes near. */
+[data-named="false"] .name {
+  padding: 0.2em 0.6em;
+  border-radius: var(--round);
+  background-color: color-mix(in srgb, var(--shade) 88%, transparent);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.face:focus-visible .name {
+  opacity: 1;
+}
+
+@media (hover: hover) {
+  .face:hover .name {
+    opacity: 1;
+  }
+}
+
+@keyframes appear {
+  0%,
+  35% {
+    opacity: 0;
+  }
+}
+
+/* ------------------------------------------------------------ threads */
+
+@property --from-x {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 0;
+}
+
+@property --from-y {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 0;
+}
+
+@property --to-x {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 0;
+}
+
+@property --to-y {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 0;
+}
+
+.threads {
+  position: absolute;
+  inset: 0 auto auto 0;
+  width: 100%;
+  aspect-ratio: 1;
+  overflow: visible;
+  pointer-events: none;
+}
+
+/* Every thread is the same short curve. It is laid between its two faces and follows both of them. */
+.thread {
+  --across: calc(var(--to-x) - var(--from-x));
+  --down: calc(var(--to-y) - var(--from-y));
+  transform: translate(calc(var(--from-x) * 1%), calc(var(--from-y) * 1%)) rotate(atan2(var(--down), var(--across))) scale(hypot(var(--down), var(--across)));
+  transform-box: view-box;
+  transform-origin: 0 0;
+  transition: --from-x var(--slow) var(--settle), --from-y var(--slow) var(--settle), --to-x var(--slow) var(--settle), --to-y var(--slow) var(--settle), opacity var(--calm);
+}
+
+.thread[data-reach="0"] {
+  opacity: 0.85;
+}
+
+.thread[data-reach="1"] {
+  opacity: 0.5;
+}
+
+.thread:is([data-reach="2"], [data-reach="beside"]) {
+  opacity: 0.3;
+}
+
+.thread[data-lit] {
+  opacity: 1;
+}
+
+.thread[data-gone] {
+  opacity: 0;
+}
+
+/* ------------------------------------------------------------ whoever comes */
+
+/* A new face comes along with all others. Its thread shows once it has arrived. */
+@starting-style {
+  .stage[data-moved] .place {
+    translate: calc((var(--x) - var(--shift-x)) * 1cqw) calc((var(--y) - var(--shift-y)) * 1cqw);
+    opacity: 0;
+  }
+
+  .stage[data-moved] .thread {
+    opacity: 0;
+  }
+}

@@ -1,0 +1,77 @@
+/* Like a sheet, everything here is a part of the print's own width. */
+.print {
+  container-type: inline-size;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  overflow: hidden;
+  outline-offset: 0.25em;
+}
+
+.chosen {
+  outline: var(--stroke) solid var(--accent);
+}
+
+.picture {
+  position: relative;
+  display: block;
+  aspect-ratio: 1;
+  overflow: hidden;
+}
+
+/* Most places have no artwork yet. The same quiet lotus stands on a cover without a portrait. */
+.blank {
+  display: grid;
+  place-content: center;
+  aspect-ratio: 1;
+  font-size: 24cqw;
+  color: var(--accent);
+  opacity: 0.55;
+}
+
+.picture img {
+  transition: scale var(--slow) var(--settle);
+}
+
+@media (hover: hover) {
+  .print:hover .picture img {
+    scale: 1.03;
+  }
+}
+
+.field {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 60cqw;
+  padding: 6.4cqw 6.4cqw 7cqw;
+}
+
+.over {
+  font-size: max(6cqw, var(--least));
+  line-height: 1.25;
+  color: var(--quiet);
+}
+
+/* Large enough to read on a phone, but one long word becomes smaller instead of breaking: Thiruvananthapuram. */
+.title {
+  margin-top: 1.4cqw;
+  font-size: min(max(calc(var(--size) * 100cqw), 1.15em), 83cqw / var(--widest));
+  line-height: 1.12;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+
+.action {
+  margin-top: auto;
+  padding-top: 0.6em;
+  font-size: max(5.6cqw, var(--least));
+}
+
+@media (hover: hover) {
+  .print:hover .action {
+    text-decoration: underline;
+    text-decoration-thickness: var(--hairline);
+    text-underline-offset: 0.3em;
+  }
+}

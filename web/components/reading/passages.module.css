@@ -1,0 +1,81 @@
+.passages {
+  position: relative;
+}
+
+.passages ::highlight(kept) {
+  background-color: var(--marked);
+}
+
+.passages ::highlight(offered) {
+  background-color: color-mix(in srgb, var(--marked) 60%, transparent);
+}
+
+/* A paragraph and a whole quotation say quietly that they can be touched. The rim does not move the words. */
+.text :is(blockquote, :is(p, li):not(blockquote *)) {
+  --rim: 0 0 0 0.35em;
+  transition: background-color var(--quick), box-shadow var(--quick);
+}
+
+@media (hover: hover) {
+  .text :is(blockquote, :is(p, li):not(blockquote *)):hover:not(:has(:is(a, blockquote, :is(p, li):not(blockquote *)):hover)) {
+    background-color: color-mix(in srgb, var(--marked) 26%, transparent);
+    box-shadow: var(--rim) color-mix(in srgb, var(--marked) 26%, transparent);
+  }
+}
+
+.text :is(blockquote, p, li):focus-visible {
+  outline-offset: 0.35em;
+}
+
+/* Only the Tab key finds it, right before the text. */
+.enter {
+  position: absolute;
+  bottom: 100%;
+  right: 0;
+  z-index: var(--layer-raised);
+  min-height: var(--size-touch);
+  padding-inline: var(--space-4);
+  background-color: var(--raised);
+  box-shadow: var(--shadow-float);
+}
+
+.enter:not(:focus-visible) {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.offer {
+  position: absolute;
+  top: calc(var(--top) + 0.6em);
+  /* Under the end of the words, but never outside the text. */
+  left: clamp(9.5em, var(--left), 100% - 9.5em);
+  z-index: var(--layer-raised);
+  width: max-content;
+  max-width: 100%;
+  display: flex;
+  align-items: center;
+  translate: -50%;
+  padding-left: var(--space-4);
+  background-color: var(--raised);
+  box-shadow: var(--shadow-float);
+}
+
+.done {
+  margin-right: var(--space-4);
+  white-space: nowrap;
+}
+
+.save {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55em;
+  min-height: var(--size-touch);
+  white-space: nowrap;
+  color: var(--accent);
+}
+
+@media (hover: hover) {
+  .save:hover {
+    color: var(--text);
+  }
+}

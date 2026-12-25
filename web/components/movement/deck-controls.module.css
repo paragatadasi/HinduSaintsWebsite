@@ -1,0 +1,13 @@
+.controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: min(var(--space-5), 2.6vw);
+}
+
+.counter {
+  min-width: 4.4em;
+  text-align: center;
+  white-space: nowrap;
+  color: var(--quiet);
+}

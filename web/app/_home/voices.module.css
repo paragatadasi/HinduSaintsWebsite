@@ -1,0 +1,125 @@
+.voices {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+  gap: var(--space-5);
+}
+
+/*
+ * A square of four squares stands on its corner and turns, so at rest each of them is a diamond. Nothing is rotated for
+ * that: every portrait stays upright, moves on a circle, and is cut by a square that turns while it moves. Everything
+ * follows from one angle, and the angle from --at, the same number that moves a deck.
+ *
+ * The front is at the bottom on a phone, above the words, and at the right on a laptop, beside them. The margin is what
+ * the larger one in front needs there.
+ */
+.wheel {
+  --front: 90deg;
+
+  position: relative;
+  width: 76%;
+  aspect-ratio: 1;
+  margin-bottom: 11%;
+  transition: --at var(--slow) var(--turn);
+}
+
+.place {
+  --angle: calc(var(--front) + (var(--i) - var(--at)) * 90deg);
+  --near: max(0, cos((var(--i) - var(--at)) * 90deg));
+  --size: calc(0.775 + 0.225 * var(--near));
+  --away: calc(52% * var(--size));
+
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 63%;
+  aspect-ratio: 1;
+  translate: calc(-50% + var(--away) * cos(var(--angle))) calc(-50% + var(--away) * sin(var(--angle)));
+  scale: var(--size);
+}
+
+/* The four corners of a square that is turned by --angle. A place is cut a little wider than the portrait in it. */
+.place,
+.face {
+  clip-path: polygon(
+    calc(50% + var(--corner) * cos(var(--angle))) calc(50% + var(--corner) * sin(var(--angle))),
+    calc(50% - var(--corner) * sin(var(--angle))) calc(50% + var(--corner) * cos(var(--angle))),
+    calc(50% - var(--corner) * cos(var(--angle))) calc(50% - var(--corner) * sin(var(--angle))),
+    calc(50% + var(--corner) * sin(var(--angle))) calc(50% - var(--corner) * cos(var(--angle)))
+  );
+}
+
+.place {
+  --corner: calc(50% + 1.5 * var(--space-1));
+}
+
+.face {
+  --corner: 50%;
+
+  position: absolute;
+  inset: 0;
+}
+
+/* So this shows as a line around the portrait. An outline would be cut away. */
+.place:has(:focus-visible) {
+  background-color: var(--accent);
+  box-shadow: 0 0 0 var(--space-2) var(--accent);
+}
+
+/* The face is in the middle of the diamond, and the picture reaches beyond all four corners. */
+.picture {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 114%;
+  translate: -50% -36%;
+  /* Safari would print all of them again at every step of the turn. */
+  will-change: transform;
+}
+
+.picture + .picture {
+  opacity: var(--near);
+}
+
+.forward {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+}
+
+.words {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-4);
+}
+
+/* All quotations lie in one place, so nothing moves when the next one comes. */
+.quotes {
+  display: grid;
+  align-items: center;
+}
+
+.quotes > * {
+  grid-area: 1 / 1;
+  transition: opacity var(--calm);
+}
+
+.quotes > [data-front="false"] {
+  visibility: hidden;
+  opacity: 0;
+}
+
+@media (width >= 720px) {
+  .voices {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: center;
+    gap: var(--space-8);
+  }
+
+  .wheel {
+    --front: 0deg;
+
+    width: 85%;
+    margin: 0 12% 0 0;
+  }
+}
