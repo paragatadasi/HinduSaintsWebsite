@@ -2,7 +2,8 @@
 
 An Android app for the tall touch screen at the entrance of the Hindu Saints
 Museum. It shows the public archive of this website: saints, traditions, places
-and the `@hindu_saints` posts. It holds no museum or relic data.
+and the `@hindu_saints` posts. Who stands in which
+vitrine is shown on this screen only, never on the website.
 
 Everything is stored on the tablet, so nothing waits for the network. The app
 asks the website for changes every ten minutes and fetches only what is new.
@@ -66,6 +67,7 @@ Hold the lower left corner for three seconds and enter the PIN.
 | Import new data now | Fetches what changed on the website right away, also while the screen is in use. |
 | Import new data automatically | Asks every ten minutes. When it is off, the screen shows what it has. |
 | Website | Where the content comes from. |
+| Museum key | Lets the screen ask the website who stands in which vitrine. The same as `KIOSK_MUSEUM_KEY` there. |
 | Start over after | How long nobody touches the screen before it asks "Still looking?" and then rests. |
 | Height of the lower panel | Raise it when the screen stands low, so nobody has to bend down. |
 | Sound of reels | Off plays them silently. How loud they are is set in Android's settings. |
@@ -96,6 +98,10 @@ connect the new one while Android's settings are open.
 - The films of reels come last, newest first, and need about 10 to 40 MB each. Until
   a film is there, and when the tablet is full, the reel shows its still.
 - New content appears when the screen rests, never in front of a visitor.
+- The plan of the rooms, `museum.json`, is private and not in this repository. Get it from
+  the team and put it into `kiosk/app/src/pack/assets/pack`. Without it the app has no
+  museum page and no vitrines.
+- `GET /api/kiosk/museum` says who has moved since. It answers only with the museum key.
 - A build made with `-Ppack` carries the whole archive, so the first start needs
   no network either.
 
@@ -114,6 +120,9 @@ cd kiosk
 ./gradlew :app:testDebugUnitTest       # no device needed
 ./gradlew :app:assembleRelease -Ppack  # app/build/outputs/apk/release/app-release.apk
 ```
+
+The last line stops when the archive, the museum plan or the project's key is missing.
+`-Ptrial` allows the key of this computer, for a test that never reaches the museum.
 
 The pack builder finds faces with macOS. On another system it uses the focal
 points set on the website, and `face-corrections.json` for eight portraits where
