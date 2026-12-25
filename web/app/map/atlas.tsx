@@ -28,7 +28,7 @@ export type AtlasPlace = {
   ground: Ground;
   picture?: Picture;
   summary?: string;
-  /** Its page tells more than the map can. */
+  /** Its page has something to read, and tells more than the map can. */
   more: boolean;
   saints: string[];
   /** Absent for a place whose position is not known. */

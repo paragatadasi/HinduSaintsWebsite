@@ -18,7 +18,7 @@ type Props = {
  */
 export function PaperMap({ view: { part, places, sizes, corner }, chosen, state, onChoose }: Props) {
   return (
-    <div className={styles.paper}>
+    <div className={styles.paper} style={vars({ "--ratio": part.width / part.height })}>
       <IndiaMap places={places} sizes={sizes} part={part} chosen={chosen} state={state} onChoose={onChoose} />
       {corner && <div className={styles.corner} style={vars({ "--x": corner.x, "--y": corner.y, "--wide": corner.width })}><SmallIndia part={part} /></div>}
     </div>

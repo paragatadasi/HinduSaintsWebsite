@@ -3,7 +3,7 @@ import { nameOfPlace, shapeOfPlace, spotOfPlace } from "@/components/map/drawn";
 import { placeNames, placePictures, square } from "@/components/map/placing";
 import { distance, dotOf } from "@/components/map/projection";
 import { lifeOf, turningYears } from "@/components/map/years";
-import { getPlaces, type Place, type Saint } from "@/lib/library";
+import { getPlaces, getReadingsAbout, type Place, type Saint } from "@/lib/library";
 import { Atlas, type AtlasPlace, type AtlasSaint } from "./atlas";
 
 /** How wide a print and the sun around a chosen dot are, in units of the map. */
@@ -17,7 +17,7 @@ export default async function MapPage() {
   const pins = pinsFor(places);
   return (
     <Atlas
-      places={places.map((place) => ({ ...cardOf(place), pin: pins.get(place.slug) }))}
+      places={await Promise.all(places.map(async (place) => ({ ...(await cardOf(place)), pin: pins.get(place.slug) })))}
       saints={Object.fromEntries([...people].map(([slug, saint]) => [slug, personOf(saint)]))}
       years={turningYears([...people.values()].map(lifeOf))}
       sizes={SIZES}
@@ -64,9 +64,10 @@ function pinsFor(places: Place[]): Map<string, AtlasPlace["pin"]> {
   }]));
 }
 
-function cardOf(place: Place): AtlasPlace {
+async function cardOf(place: Place): Promise<AtlasPlace> {
   const { slug, href, scope, ground, picture, summary, text, saints } = place;
-  return { slug, href, ...nameOfPlace(place), state: scope === "state", shape: shapeOfPlace(place), ground, picture, summary, more: Boolean(text), saints: saints.map((saint) => saint.slug) };
+  const more = Boolean(text) || (await getReadingsAbout("places", slug)).length > 0;
+  return { slug, href, ...nameOfPlace(place), state: scope === "state", shape: shapeOfPlace(place), ground, picture, summary, more, saints: saints.map((saint) => saint.slug) };
 }
 
 const personOf = (saint: Saint): AtlasSaint => {
