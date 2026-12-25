@@ -93,6 +93,8 @@ On the page of a saint a square panel comes in from the right side of the screen
 between cover and paper. It is glass tinted with the colour of the cover, and holds the rooms as
 a faint plan, the way, and the number of the vitrine. It belongs to the side of the screen: a
 floating box with round corners made the page worse than no plan.
+This panel is final (25 December 2026, version 14 of 18): its place, shape, colours and sizes
+change only when the team asks for it.
 Touching it opens the museum with the same way and, where a shelf is recorded, the vitrine from
 the front, its shelves lettered from the top down.
 
