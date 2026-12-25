@@ -5,7 +5,10 @@
 import { existsSync } from "node:fs";
 import path from "node:path";
 import sharp from "sharp";
+import { buildLibrary } from "../lib/library/build";
 import { readShelves } from "../lib/library/files";
+
+type Status = "draft" | "published";
 
 const problems: string[] = [];
 const { archive, editorial, art } = readShelves();
@@ -15,19 +18,24 @@ const saints = slugs<{ slug: string }>(archive.saints, editorial.saints);
 const places = slugs<{ slug: string }>(archive.places, editorial.places);
 const traditions = slugs<{ slug: string }>(archive.traditions, editorial.traditions);
 const published = slugs(archive.saints);
-const withoutPage = slugs(editorial.saints.filter((note) => !note.page));
 
-const addresses = new Set([
-  "/", "/stories", "/journal", "/saints", "/timeline", "/traditions", "/map", "/experiences", "/journey", "/about", "/search", "/lives-intertwined",
-  "/experiences/constellation", "/experiences/lotus-pond", "/encounter",
-  ...[...saints].filter((slug) => !withoutPage.has(slug)).flatMap((slug) => [`/saints/${slug}`, `/sit/${slug}`]),
-  ...[...places].map((slug) => `/places/${slug}`),
-  ...[...traditions].map((slug) => `/traditions/${slug}`),
-  ...editorial.stories.map(({ slug }) => `/stories/${slug}`),
-  ...editorial.collections.map(({ slug }) => `/collections/${slug}`),
-  ...editorial.journal.map(({ slug }) => `/journal/${slug}`),
-  ...editorial.pilgrimages.map(({ slug }) => `/experiences/${slug}`)
-]);
+/** Everything with a page of its own, on the preview or on the live site. */
+function addressesOn(stage: "preview" | "live") {
+  const shown = <T extends { status: Status }>(notes: T[]) => notes.filter(({ status }) => stage === "preview" || status === "published");
+  const withoutPage = slugs(shown(editorial.saints).filter((note) => !note.page));
+  return new Set([
+    "/", "/stories", "/journal", "/saints", "/timeline", "/traditions", "/map", "/experiences", "/journey", "/about", "/search", "/lives-intertwined",
+    "/experiences/constellation", "/experiences/lotus-pond", "/encounter",
+    ...[...slugs<{ slug: string }>(archive.saints, shown(editorial.saints))].filter((slug) => !withoutPage.has(slug)).flatMap((slug) => [`/saints/${slug}`, `/sit/${slug}`]),
+    ...[...slugs<{ slug: string }>(archive.places, shown(editorial.places))].map((slug) => `/places/${slug}`),
+    ...[...slugs<{ slug: string }>(archive.traditions, shown(editorial.traditions))].map((slug) => `/traditions/${slug}`),
+    ...shown(editorial.stories).map(({ slug }) => `/stories/${slug}`),
+    ...shown(editorial.collections).map(({ slug }) => `/collections/${slug}`),
+    ...shown(editorial.journal).map(({ slug }) => `/journal/${slug}`),
+    ...shown(editorial.pilgrimages).map(({ slug }) => `/experiences/${slug}`)
+  ]);
+}
+const addresses = { draft: addressesOn("preview"), published: addressesOn("live") };
 
 const known = (file: string, list: string[] | undefined, shelf: Set<string>, what: string) => {
   for (const slug of list ?? []) if (!shelf.has(slug)) problems.push(`${file}: no ${what} "${slug}"`);
@@ -40,16 +48,21 @@ const people = (file: string, record: { saints?: string[]; places?: string[]; tr
 const picture = (file: string, ...sources: Array<string | undefined>) => {
   for (const src of sources) if (src && !art[src]) problems.push(`${file}: ${src} is not described in art.json`);
 };
-const linked = (file: string, list: string[]) => {
-  for (const address of list) if (!addresses.has(address.split(/[?#]/)[0])) problems.push(`${file}: nothing lives at ${address}`);
+/** `status` is that of the text the links stand in: what is published must not lead to a draft. */
+const linked = (file: string, list: string[], status: Status = "draft") => {
+  for (const link of list) {
+    const address = link.split(/[?#]/)[0];
+    if (!addresses.draft.has(address)) problems.push(`${file}: nothing lives at ${link}`);
+    else if (!addresses[status].has(address)) problems.push(`${file}: is published, but ${link} is a draft`);
+  }
 };
 /** Whom to call at a temple is somebody's private number. */
 const contacts = (file: string, words = "") => {
   if (/\b(?:phone|contact person|mobile|whats\s?app|e-?mail)\s*(?:no\.?|number)?\s*:|[\w.+-]+@[\w-]+\.\w{2,}/i.test(words)) problems.push(`${file}: private contact details`);
 };
-const text = (file: string, body: string) => {
+const text = (file: string, body: string, status: Status) => {
   contacts(file, body);
-  linked(file, [...body.matchAll(/(?<!!)\[[^\]]*\]\((\/[^)\s]*)\)/g)].map((match) => match[1]));
+  linked(file, [...body.matchAll(/(?<!!)\[[^\]]*\]\((\/[^)\s]*)\)/g)].map((match) => match[1]), status);
   known(file, [...body.matchAll(/!\[[^\]]*\]\(saint:([^)\s]+)\)/g)].map((match) => match[1]), saints, "saint");
   picture(file, ...[...body.matchAll(/!\[[^\]]*\]\((\/art\/[^)\s]+)\)/g)].map((match) => match[1]));
   if (/<\/?[a-z][^>]*>/i.test(body)) problems.push(`${file}: HTML in the text. Use Markdown`);
@@ -66,17 +79,17 @@ for (const post of archive.posts) known(`archive/posts ${post.id}`, post.saints,
 for (const note of editorial.saints) {
   const file = `editorial/saints/${note.slug}.md`;
   if (!published.has(note.slug) && !note.name) problems.push(`${file}: the archive has no such saint, so the note needs a name`);
-  people(file, note); picture(file, note.portrait); text(file, note.body);
+  people(file, note); picture(file, note.portrait); text(file, note.body, note.status);
 }
 for (const [folder, notes] of [["stories", editorial.stories], ["collections", editorial.collections], ["journal", editorial.journal], ["places", editorial.places], ["traditions", editorial.traditions], ["pilgrimages", editorial.pilgrimages]] as const) {
   for (const note of notes) {
     const file = `editorial/${folder}/${note.slug}`;
-    people(file, note); picture(file, note.picture, "banner" in note ? note.banner : undefined); text(file, note.body);
+    people(file, note); picture(file, note.picture, "banner" in note ? note.banner : undefined); text(file, note.body, note.status);
     if ("echoes" in note) linked(file, note.echoes);
     if ("readings" in note) linked(file, note.readings);
     if ("stories" in note) known(file, note.stories, slugs(editorial.stories), "story");
     if ("film" in note && note.film?.src.startsWith("/") && !existsSync(path.join("public", note.film.src))) problems.push(`${file}: public${note.film.src} is missing`);
-    if ("stops" in note) for (const stop of note.stops) { people(`${file}/${stop.slug}`, stop); picture(`${file}/${stop.slug}`, stop.picture); linked(`${file}/${stop.slug}`, stop.echoes); text(`${file}/${stop.slug}`, stop.body); }
+    if ("stops" in note) for (const stop of note.stops) { people(`${file}/${stop.slug}`, stop); picture(`${file}/${stop.slug}`, stop.picture); linked(`${file}/${stop.slug}`, stop.echoes); text(`${file}/${stop.slug}`, stop.body, note.status); }
   }
 }
 for (const relation of editorial.relations) known(`editorial/relations ${relation.between.join(" – ")}`, relation.between, saints, "saint");
@@ -91,6 +104,12 @@ await Promise.all(Object.entries(art).map(async ([src, { width, height, alt, kin
   }
   if (!alt && (kind === "photograph" || kind === "portrait")) problems.push(`art.json: ${src} shows a person and needs alt`);
 }));
+
+// Only the finished library knows whether a circle is complete, and it cannot be built from files with mistakes.
+if (!problems.length) {
+  const { circles } = buildLibrary(false);
+  for (const { slug, status } of editorial.circles) if (status === "published" && !circles.some((circle) => circle.slug === slug)) problems.push(`editorial/circles ${slug}: is published, but does not appear before everybody in it has a published relation`);
+}
 
 const count = Object.entries({ ...editorial, art: Object.keys(art) }).map(([name, list]) => `${list.length} ${name}`).join(", ");
 console.log(`Archive: ${archive.saints.length} saints, ${archive.places.length} places, ${archive.traditions.length} traditions, ${archive.posts.length} posts\nEditorial: ${count}`);

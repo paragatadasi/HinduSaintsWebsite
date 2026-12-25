@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { isDrawn } from "@/components/map/drawn";
 import { byCentury, inTime } from "@/lib/centuries";
 import { getGreeting, getPlaces, getSaints, type Saint } from "@/lib/library";
 import { firstWords } from "@/lib/library/text";
@@ -11,7 +12,7 @@ export const metadata: Metadata = {
 
 export default async function TimelinePage() {
   const [saints, places, [first]] = await Promise.all([getSaints(), getPlaces(), getGreeting()]);
-  const onMap = new Set(places.filter(({ at }) => at).map(({ slug }) => slug));
+  const onMap = new Set(places.filter(isDrawn).map(({ slug }) => slug));
   const people = inTime(saints);
   return (
     <Timeline

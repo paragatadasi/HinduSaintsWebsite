@@ -4,7 +4,7 @@ import { test } from "node:test";
 import { buildLibrary, profileOf } from "./build";
 import { readShelves } from "./files";
 
-const { archive, editorial } = readShelves();
+const { archive, editorial, art } = readShelves();
 const live = buildLibrary(false);
 const isPublic = ({ status }: { status: string }) => status === "published";
 
@@ -15,6 +15,14 @@ test("the live stage holds what is published, and nothing else", () => {
   assert.equal(live.collections.size, editorial.collections.filter(isPublic).length);
   assert.equal(live.pilgrimages.size, editorial.pilgrimages.filter(isPublic).length);
   assert.ok([live.saints, live.places, live.traditions, live.stories, live.essays, live.collections, live.pilgrimages].every((shelf) => [...shelf.values()].every(({ draft }) => !draft)));
+});
+
+test("whatever editors publish first, nobody stands on the live stage as a draft or without a thread", () => {
+  const publish = <T>(notes: T[]) => notes.map((note) => ({ ...note, status: "published" as const }));
+  const { places, traditions, circles, relations } = buildLibrary(false, { archive, art, editorial: { ...editorial, places: publish(editorial.places), traditions: publish(editorial.traditions), circles: publish(editorial.circles) } });
+  assert.ok([...places.values(), ...traditions.values()].every(({ draft }) => !draft));
+  const connected = new Set(relations.flatMap(({ between }) => between));
+  for (const { slug, saints } of circles) assert.ok(saints.every((saint) => connected.has(saint)), slug);
 });
 
 test("not one word of a draft is on the live stage", () => {

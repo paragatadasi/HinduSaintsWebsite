@@ -14,8 +14,7 @@ import { clock, firstWords, minutesFor, named, plainText, sentences } from "./te
 
 export type Library = ReturnType<typeof buildLibrary>;
 
-export function buildLibrary(drafts = isPreview) {
-  const { archive, editorial, art: described } = readShelves();
+export function buildLibrary(drafts = isPreview, { archive, editorial, art: described } = readShelves()) {
   const shown = <T extends { status: "draft" | "published" }>(records: T[]) => records.filter(({ status }) => drafts || status === "published");
   const art = (src: string): Picture => {
     if (!described[src]) {
@@ -99,7 +98,7 @@ export function buildLibrary(drafts = isPreview) {
       saints: associated("places", slug),
       traditions: refs("traditions", [...(note?.traditions ?? []), ...[...traditionNotes.values()].filter((tradition) => tradition.places.includes(slug)).map((tradition) => tradition.slug)]),
       source: note?.source,
-      draft: !record
+      draft: !record && note?.status === "draft"
     }];
   }).toSorted(([one, left], [other, right]) => (placeNotes.get(one)?.order ?? 999) - (placeNotes.get(other)?.order ?? 999) || left.name.localeCompare(right.name, "en")));
 
@@ -117,7 +116,7 @@ export function buildLibrary(drafts = isPreview) {
       saints: associated("traditions", slug),
       places: refs("places", note?.places ?? []),
       source: note?.source,
-      draft: !record
+      draft: !record && note?.status === "draft"
     };
   }).toSorted((left, right) => (traditionNotes.get(left.slug)?.order ?? 999) - (traditionNotes.get(right.slug)?.order ?? 999) || left.name.localeCompare(right.name, "en")).map((tradition) => [tradition.slug, tradition]));
 
@@ -219,7 +218,9 @@ export function buildLibrary(drafts = isPreview) {
   }
 
   const relations = relationsOf(saints, archive.saints, shown(editorial.relations));
-  const circles = shown(editorial.circles).map(({ slug, title, note, saints: members }) => ({ slug, title, note, saints: members.filter((member) => saints.has(member)) }));
+  // Nobody stands in the sky without a thread. A circle waits until everybody in it has one on this stage.
+  const connected = new Set(relations.flatMap(({ between }) => between));
+  const circles = shown(editorial.circles).filter((circle) => circle.saints.every((slug) => connected.has(slug))).map(({ slug, title, note, saints: members }) => ({ slug, title, note, saints: members }));
 
   return { archive, records, notes, saints, places, traditions, stories, essays, collections, pilgrimages, relations, circles, lines, art, text };
 }

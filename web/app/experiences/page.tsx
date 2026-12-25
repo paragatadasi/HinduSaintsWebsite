@@ -5,7 +5,10 @@ import { vars } from "@/lib/design/vars";
 import { getExperiences } from "@/lib/library";
 import styles from "./theatre.module.css";
 
-export const metadata: Metadata = { title: "Experiences", description: "Walk to eight temples, follow the Yamuna, follow the connections between the saints, or sit by the water." };
+export async function generateMetadata(): Promise<Metadata> {
+  const experiences = await getExperiences();
+  return { title: "Experiences", description: `${experiences.map(({ invitation }) => invitation).join(". ")}.` };
+}
 
 /** The paper theatre: every door on one stage, and nothing else. */
 export default async function ExperiencesPage() {

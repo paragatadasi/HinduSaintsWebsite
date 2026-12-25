@@ -21,7 +21,8 @@ export function proxy(request: NextRequest) {
 
 /**
  * The image service fetches a picture through this gate as well, without any header, after the visitor's own request
- * to it (/_next/image) has shown the password. A visitor's request names its host, or Node refuses it.
+ * to it (/_next/image) has shown the password. A browser always names its host. Whoever leaves it out on purpose gets
+ * no page this way, only a picture they know the name of.
  */
 const isImageService = ({ headers, nextUrl }: NextRequest) => !headers.has("host") && /^\/(?:art|media)\//.test(nextUrl.pathname);
 
