@@ -56,4 +56,7 @@ export function liftOf(picture: Pick<Picture, "width" | "height" | "face" | "foc
   return round(Math.min(Math.max(Math.min(chin - 0.67, highest), 0), 0.24));
 }
 
+/** Whether a portrait has enough pixels for a cover or an opening. One that has not is still good as a small round face. */
+export const fillsCover = (picture: Pick<Picture, "width" | "height" | "face" | "focus">) => framePicture(picture, FRAMINGS.cover).w * picture.width >= 120;
+
 export const round = (value: number, digits = 4) => Number(value.toFixed(digits));

@@ -8,6 +8,7 @@ import { Crop } from "@/components/pictures/crop";
 import { Morph } from "@/components/pictures/morph";
 import { DraftMark } from "@/components/states/draft-mark";
 import { LifeDates } from "@/components/type/life-dates";
+import { fillsCover } from "@/lib/design/framing";
 import { leaningName } from "@/lib/design/names";
 import { plain } from "@/lib/design/titles";
 import { getSaint, getSaints, type Profile } from "@/lib/library";
@@ -40,7 +41,7 @@ export default async function SaintLayout({ params, children }: LayoutProps<"/sa
       <Hero
         title={leaningName(name)}
         ground={ground}
-        picture={portrait && <Morph name={`saint-${slug}`}><Crop of={portrait} framing="opening" sizes="(width < 720px) 100vw, 50vw" print={portrait} first /></Morph>}
+        picture={portrait && fillsCover(portrait) && <Morph name={`saint-${slug}`}><Crop of={portrait} framing="opening" sizes="(width < 720px) 100vw, 50vw" print={portrait} first /></Morph>}
         over={<LifeDates born={born?.text} samadhi={samadhi?.text} dates={dates} />}
         lead={lead}
         facts={[

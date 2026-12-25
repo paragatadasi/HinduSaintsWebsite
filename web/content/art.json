@@ -1,1 +1,1519 @@
-{}
+{
+  "/art/posters/the-parable-of-the-homa-bird.webp": {
+    "width": 530,
+    "height": 353,
+    "alt": "A golden bird flies up through red clouds. High above, another bird circles in front of the sun. Below lie hills and a winding river.",
+    "kind": "painting",
+    "focus": { "x": 62, "y": 43 },
+    "note": "Study: library.js, picture “bird”. Only 530 × 353 px: a larger original is needed."
+  },
+  "/art/posters/at-the-holy-mothers-table.webp": {
+    "width": 196,
+    "height": 196,
+    "alt": "Drawing of Sarada Devi looking up, a white cloth over her dark hair, a red sun behind her.",
+    "kind": "painting",
+    "focus": { "x": 54, "y": 33 },
+    "note": "Drawn for the design study. Study: posters-a.webp, row 1, column 1. A new likeness, not a photograph: somebody who knows her pictures should look at it. Only 196 × 196 px: a larger original is needed."
+  },
+  "/art/posters/a-song-of-rang-avadhoot.webp": {
+    "width": 196,
+    "height": 196,
+    "alt": "A bearded man sits cross-legged under a banyan at the edge of a lake. The full moon is reflected in the water.",
+    "kind": "scene",
+    "focus": { "x": 42, "y": 45 },
+    "note": "Drawn for the design study. Study: posters-a.webp, row 1, column 2. Only 196 × 196 px: a larger original is needed."
+  },
+  "/art/posters/reading-to-the-trees.webp": {
+    "width": 196,
+    "height": 196,
+    "alt": "A man in white sits under a large tree and reads a book. Behind him are two white cows and a small temple.",
+    "kind": "scene",
+    "focus": { "x": 44, "y": 44 },
+    "note": "Drawn for the design study. Study: posters-a.webp, row 1, column 3. Only 196 × 196 px: a larger original is needed."
+  },
+  "/art/posters/keep-shama-with-you.webp": {
+    "width": 196,
+    "height": 196,
+    "alt": "Drawing of Shirdi Sai Baba looking up, in a white headcloth, a broad orange brushstroke behind him.",
+    "kind": "painting",
+    "focus": { "x": 55, "y": 32 },
+    "note": "Drawn for the design study. Study: posters-a.webp, row 2, column 1. A new likeness, not a photograph: somebody who knows his pictures should look at it. Only 196 × 196 px: a larger original is needed."
+  },
+  "/art/posters/on-the-swing.webp": {
+    "width": 196,
+    "height": 196,
+    "alt": "Radha and Krishna lean against each other on a swing hung with white flowers.",
+    "kind": "painting",
+    "focus": { "x": 51, "y": 35 },
+    "note": "Drawn for the design study. Study: posters-a.webp, row 2, column 2. Only 196 × 196 px: a larger original is needed."
+  },
+  "/art/posters/tera-kiya-mitha-lage.webp": {
+    "width": 196,
+    "height": 196,
+    "alt": "A long-necked stringed instrument and a white flower lie on dark blue cloth.",
+    "kind": "scene",
+    "focus": { "x": 50, "y": 45 },
+    "note": "Drawn for the design study. Study: posters-a.webp, row 2, column 3. Only 196 × 196 px: a larger original is needed."
+  },
+  "/art/posters/krishna-returns-at-dusk.webp": {
+    "width": 196,
+    "height": 196,
+    "alt": "Krishna plays the flute and walks beside a herd of white cows. The sun stands low behind him.",
+    "kind": "scene",
+    "focus": { "x": 68, "y": 42 },
+    "note": "Drawn for the design study. Study: posters-a.webp, row 3, column 1. Only 196 × 196 px: a larger original is needed."
+  },
+  "/art/posters/babajis-promise.webp": {
+    "width": 196,
+    "height": 196,
+    "alt": "A young man with long hair sits on river steps at night. Lamps burn in the temples along the bank, and the full moon shines on the water.",
+    "kind": "scene",
+    "focus": { "x": 35, "y": 42 },
+    "note": "Drawn for the design study. Study: posters-a.webp, row 3, column 2. Only 196 × 196 px: a larger original is needed."
+  },
+  "/art/posters/the-portrait-that-survived.webp": {
+    "width": 196,
+    "height": 196,
+    "alt": "Drawing of a bearded man with long dark hair. His eyes are closed and his face is turned up into the rain.",
+    "kind": "painting",
+    "focus": { "x": 47, "y": 25 },
+    "note": "Drawn for the design study. Study: posters-a.webp, row 3, column 3. The face is invented. The story is about Maheshwarnath Babaji, who did not allow his likeness to be kept: the team should decide whether this picture may stand for him. Only 196 × 196 px: a larger original is needed."
+  },
+  "/art/posters/fourteen-years-with-a-guru.webp": {
+    "width": 196,
+    "height": 195,
+    "alt": "An open notebook with empty pages, a string of prayer beads and a fountain pen.",
+    "kind": "scene",
+    "focus": { "x": 50, "y": 38 },
+    "note": "Drawn for the design study. Study: posters-b.webp, row 1, column 1. Only 196 × 195 px: a larger original is needed."
+  },
+  "/art/posters/why-should-i-cry.webp": {
+    "width": 196,
+    "height": 195,
+    "alt": "A pair of golden earrings with pearls hangs from a flowering branch.",
+    "kind": "scene",
+    "focus": { "x": 54, "y": 36 },
+    "note": "Drawn for the design study. Study: posters-b.webp, row 1, column 2. Only 196 × 195 px: a larger original is needed."
+  },
+  "/art/posters/why-does-ganesha-create-obstacles.webp": {
+    "width": 196,
+    "height": 195,
+    "alt": "Ganesha with a golden crown and a garland of white flowers, his trunk curled to one side.",
+    "kind": "painting",
+    "focus": { "x": 52, "y": 34 },
+    "note": "Drawn for the design study. Study: posters-b.webp, row 1, column 3. Only 196 × 195 px: a larger original is needed."
+  },
+  "/art/posters/what-was-sarada-devi-cooking.webp": {
+    "width": 196,
+    "height": 186,
+    "alt": "A brass pot steams on a clay stove over glowing coals. A leaf and red chillies lie on top.",
+    "kind": "scene",
+    "focus": { "x": 49, "y": 45 },
+    "note": "Drawn for the design study. Study: posters-b.webp, row 2, column 1. Only 196 × 186 px: a larger original is needed."
+  },
+  "/art/posters/the-mantra-at-manasarovar.webp": {
+    "width": 196,
+    "height": 186,
+    "alt": "Mount Kailash covered in snow, mirrored in a still lake.",
+    "kind": "scene",
+    "focus": { "x": 50, "y": 36 },
+    "note": "Drawn for the design study. Study: posters-b.webp, row 2, column 2. Only 196 × 186 px: a larger original is needed."
+  },
+  "/art/posters/go-and-give-the-name.webp": {
+    "width": 196,
+    "height": 186,
+    "alt": "The tower of the temple in Puri at sunset. A string of prayer beads hangs in front.",
+    "kind": "scene",
+    "focus": { "x": 58, "y": 38 },
+    "note": "Drawn for the design study. Study: posters-b.webp, row 2, column 3. Only 196 × 186 px: a larger original is needed."
+  },
+  "/art/posters/the-18-siddhars.webp": {
+    "width": 196,
+    "height": 204,
+    "alt": "Golden stars over misty, wooded hills at night.",
+    "kind": "scene",
+    "focus": { "x": 50, "y": 30 },
+    "note": "Drawn for the design study. Study: posters-b.webp, row 3, column 1. Only 196 × 204 px: a larger original is needed."
+  },
+  "/art/posters/brinda-the-postman.webp": {
+    "width": 196,
+    "height": 204,
+    "alt": "A leather bag and a letter closed with a red wax seal.",
+    "kind": "scene",
+    "focus": { "x": 52, "y": 45 },
+    "note": "Drawn for the design study. Study: posters-b.webp, row 3, column 2. Only 196 × 204 px: a larger original is needed."
+  },
+  "/art/posters/the-servant-of-the-servant.webp": {
+    "width": 196,
+    "height": 204,
+    "alt": "A pair of wooden sandals, a white lotus and red petals.",
+    "kind": "scene",
+    "focus": { "x": 52, "y": 38 },
+    "note": "Drawn for the design study. Study: posters-b.webp, row 3, column 3. Only 196 × 204 px: a larger original is needed."
+  },
+  "/art/posters/the-servant-of-the-guru.webp": {
+    "width": 196,
+    "height": 196,
+    "alt": "Drawing of a woman in orange who sings with closed eyes and plays the tanpura, an orange sun behind her.",
+    "kind": "painting",
+    "focus": { "x": 48, "y": 30 },
+    "note": "Drawn for the design study. Study: posters-c.webp, row 1, column 1. Only 196 × 196 px: a larger original is needed."
+  },
+  "/art/posters/meher-baba-mohammed-and-the-masts.webp": {
+    "width": 540,
+    "height": 672,
+    "alt": "The mast Mohammed, a man with short hair and a short beard, smiles. Black and white film still.",
+    "kind": "still",
+    "focus": { "x": 58, "y": 45 },
+    "note": "Study: reel17.jpg, rows 0–672 of 960. The title of the film begins below. Whole picture: meher-baba-mohammed-and-the-masts-still.webp. The caption of the post says who he is. Only 540 × 672 px: a larger original is needed."
+  },
+  "/art/posters/meher-baba-mohammed-and-the-masts-still.webp": {
+    "width": 540,
+    "height": 960,
+    "alt": "Opening of the film: the mast Mohammed smiles. The words “Avadhoots today” stand across his chest.",
+    "kind": "still",
+    "focus": { "x": 55, "y": 45 },
+    "note": "Study: reel17.jpg, whole. For the film before it plays: the words belong to the film. Only 540 × 960 px: a larger original is needed."
+  },
+  "/art/posters/more-meetings-with-ma.webp": {
+    "width": 1440,
+    "height": 1205,
+    "alt": "Anandamayi Ma with long dark hair, dressed in white. Black and white photograph.",
+    "kind": "photograph",
+    "focus": { "x": 49, "y": 34 },
+    "face": [0.4875, 0.3369, 0.2743, 0.3278],
+    "note": "Study: cover-ma.jpg, rows 0–1205 of 1800. Name and dates begin below. The study's poster shows this photograph and not the first picture of the film, which has words in the middle."
+  },
+  "/art/posters/more-meetings-with-ma-still.webp": {
+    "width": 720,
+    "height": 1280,
+    "alt": "Opening of the film: Anandamayi Ma on the left, Sri Aurobindo on the right. Between them his words: “Ma Anandamayi remains in the state of Saccidānanda.”",
+    "kind": "still",
+    "focus": { "x": 50, "y": 45 },
+    "note": "Study: reel19.jpg, whole. For the film before it plays: the words belong to the film. Only 720 × 1280 px: a larger original is needed."
+  },
+  "/art/collections/the-sai-tradition.webp": {
+    "width": 196,
+    "height": 196,
+    "alt": "A stone gateway at night with an oil lamp on each side. Behind it lies the courtyard of a village house.",
+    "kind": "scene",
+    "focus": { "x": 57, "y": 45 },
+    "note": "Drawn for the design study. Study: posters-c.webp, row 1, column 3. Only 196 × 196 px: a larger original is needed."
+  },
+  "/art/collections/divine-partnerships.webp": {
+    "width": 196,
+    "height": 196,
+    "alt": "A garland of white jasmine and a garland of orange marigolds, tied together with red thread.",
+    "kind": "scene",
+    "focus": { "x": 45, "y": 38 },
+    "note": "Drawn for the design study. Study: posters-c.webp, row 2, column 1. Only 196 × 196 px: a larger original is needed."
+  },
+  "/art/collections/around-sri-ramakrishna.webp": {
+    "width": 196,
+    "height": 196,
+    "alt": "The temple of Dakshineswar on the river, an orange sun behind its towers. A boatman passes by.",
+    "kind": "scene",
+    "focus": { "x": 57, "y": 40 },
+    "note": "Drawn for the design study. Study: posters-c.webp, row 2, column 2. Only 196 × 196 px: a larger original is needed."
+  },
+  "/art/collections/lovers-of-the-divine-name.webp": {
+    "width": 196,
+    "height": 196,
+    "alt": "A flowering sprig of tulsi and a string of wooden prayer beads.",
+    "kind": "scene",
+    "focus": { "x": 52, "y": 38 },
+    "note": "Drawn for the design study. Study: posters-c.webp, row 2, column 3. Only 196 × 196 px: a larger original is needed."
+  },
+  "/art/collections/the-branches-of-kriya.webp": {
+    "width": 196,
+    "height": 196,
+    "alt": "An old conifer on a rocky slope. Behind it, clouds and snow-covered mountains.",
+    "kind": "scene",
+    "focus": { "x": 62, "y": 35 },
+    "note": "Drawn for the design study. Study: posters-c.webp, row 3, column 1. Only 196 × 196 px: a larger original is needed."
+  },
+  "/art/collections/the-forests-of-vraj.webp": {
+    "width": 196,
+    "height": 196,
+    "alt": "A peacock on a branch above a river at sunset.",
+    "kind": "scene",
+    "focus": { "x": 58, "y": 32 },
+    "note": "Drawn for the design study. Study: posters-c.webp, row 3, column 2. Only 196 × 196 px: a larger original is needed."
+  },
+  "/art/collections/guru-and-disciple.webp": {
+    "width": 196,
+    "height": 196,
+    "alt": "Seen from behind, an old man in orange with a staff and a younger person in white walk up a path to a temple on a hill.",
+    "kind": "scene",
+    "focus": { "x": 44, "y": 45 },
+    "note": "Drawn for the design study. Study: posters-c.webp, row 3, column 3. Only 196 × 196 px: a larger original is needed."
+  },
+  "/art/collections/divine-partnerships-banner.webp": {
+    "width": 168,
+    "height": 155,
+    "alt": "Ramakrishna and Sarada Devi side by side: two old photographs, tinted gold, on a night sky.",
+    "kind": "slide",
+    "focus": { "x": 50, "y": 40 },
+    "note": "Study: library.js, picture “both”. Old photographs, cut out and put together for a post. They did not sit for one picture. Only 168 × 155 px: a larger original is needed."
+  },
+  "/art/collections/around-sri-ramakrishna-banner.webp": {
+    "width": 228,
+    "height": 158,
+    "alt": "Old photographs of eight people put together into one group: Ramakrishna in the middle before an orange sun, Sarada Devi in front of him, women and men of their circle beside them.",
+    "kind": "slide",
+    "focus": { "x": 50, "y": 30 },
+    "note": "Study: library.js, picture “order”. Old photographs, cut out and put together for a post. They did not sit for one picture. The project's sign stands at the top left. Only 228 × 158 px: a larger original is needed."
+  },
+  "/art/collections/around-sri-ramakrishna-2.webp": {
+    "width": 121,
+    "height": 103,
+    "alt": "The emblem of the Ramakrishna Order and, in five circles, its parts: sun, lotus, waves, swan and serpent.",
+    "kind": "slide",
+    "focus": { "x": 50, "y": 40 },
+    "note": "Study: library.js, picture “emblem”, beside the paragraph on the emblem. Only 121 × 103 px: a larger original is needed."
+  },
+  "/art/collections/around-sri-ramakrishna-3.webp": {
+    "width": 135,
+    "height": 78,
+    "alt": "The main temple of Belur Math in black and white, an orange sun behind it.",
+    "kind": "slide",
+    "focus": { "x": 50, "y": 45 },
+    "note": "Study: library.js, picture “belur”, beside the paragraph on Belur Math. A photograph set on a coloured ground for a post. Only 135 × 78 px: a larger original is needed."
+  },
+  "/art/collections/lovers-of-the-divine-name-banner.webp": {
+    "width": 1440,
+    "height": 1061,
+    "alt": "Haridas Thakur sits under a tree by a river at dusk, his eyes lowered, a thin golden halo around his head. Painting.",
+    "kind": "painting",
+    "focus": { "x": 48, "y": 58 },
+    "note": "The study shows a detail of this painting (library.js, “haridasa”, 99 × 99 px). Taken larger from the published post: hindusaints.org/media/instagram-media/2026-12-24/df9tvellvhu-2-580fe821-c4d2-46fb-96fe-0508159a655d.jpg, rows 0–1061 of 1800. A quotation begins below."
+  },
+  "/art/collections/the-branches-of-kriya-banner.webp": {
+    "width": 1440,
+    "height": 995,
+    "alt": "Mahavatar Babaji with long dark hair, bare-chested, among hanging roots. Fine lines of light run through him and the trees. Painting.",
+    "kind": "painting",
+    "focus": { "x": 50, "y": 32 },
+    "note": "Published post: hindusaints.org/media/instagram-media/2026-12-24/dgh01i-dxl3-2-c07b93d7-e72c-4cf1-a585-7c8f7d4bb773.jpg, rows 0–995 of 1800. A quotation begins below. The study uses the cover of the same post (library.js, “kriya”). That cover adds nine small round portraits, one of them Guruji, so it must not be used."
+  },
+  "/art/collections/the-forests-of-vraj-banner.webp": {
+    "width": 1440,
+    "height": 798,
+    "alt": "The Yamuna flows between lotus petals. Each petal holds a scene from the forests of Vraj, among them Krishna with his flute, Lakshmi on a lotus and a white cow.",
+    "kind": "painting",
+    "focus": { "x": 55, "y": 40 },
+    "note": "Study: originals/groves-1.jpg, rows 90–888 of 1800. Whole picture: /art/twelve-forests/opening.webp. 1440 × 798 px: a larger original is needed for anything wider."
+  },
+  "/art/collections/guru-and-disciple-banner.webp": {
+    "width": 107,
+    "height": 86,
+    "alt": "Seen from behind, a man in white with a shoulder bag walks along a winding path through open fields.",
+    "kind": "painting",
+    "focus": { "x": 38, "y": 40 },
+    "note": "Study: library.js, picture “wander”. Only 107 × 86 px: a larger original is needed."
+  },
+  "/art/collections/the-sai-tradition-banner.webp": {
+    "width": 1440,
+    "height": 871,
+    "alt": "Shirdi Sai Baba in a headcloth rests his head on one hand and looks at the camera. Old photograph.",
+    "kind": "photograph",
+    "focus": { "x": 51, "y": 66 },
+    "face": [0.5097, 0.7176, 0.1569, 0.2595],
+    "note": "Published post of 15 October 2025: hindusaints.org/media/instagram-media/2026-06-17/dp0t9acdpip-10-ed0e4051-4bee-42e0-881d-fa43515e0ce9.jpg, rows 0–871 of 1800. A quotation begins below. The study shows the same photograph in 330 × 474 px (sai.jpg), with sepia(.52) and a soft round edge. 1440 × 871 px: a larger original is needed for anything wider."
+  },
+  "/art/journal/a-branch-for-each-soul.webp": {
+    "width": 309,
+    "height": 308,
+    "alt": "View out of a cave onto snow-covered peaks. Print.",
+    "kind": "print",
+    "focus": { "x": 50, "y": 50 },
+    "note": "Study: place-prints.png, row 2, column 3, the card in the journal. The same picture as /art/prints/amarnath.webp. Only 309 × 308 px: a larger original is needed."
+  },
+  "/art/journal/a-branch-for-each-soul-2.webp": {
+    "width": 1440,
+    "height": 1119,
+    "alt": "Krishna appears in his many-armed form above a chariot with four white horses. Arjuna kneels before him with folded hands. In the clouds above, Vishnu rests on the serpent. Painting.",
+    "kind": "painting",
+    "focus": { "x": 58, "y": 50 },
+    "note": "The study shows it in 180 × 137 px (library.js, “gita”). Taken larger from the published post: hindusaints.org/media/instagram-media/2026-12-24/dgh01i-dxl3-14-fd8484e0-8a2f-4a16-96b1-156f3485160a.jpg, rows 0–1119 of 1800. The verse from the Gita begins below."
+  },
+  "/art/journal/a-branch-for-each-soul-3.webp": {
+    "width": 1440,
+    "height": 995,
+    "alt": "Mahavatar Babaji with long dark hair, bare-chested, among hanging roots. Fine lines of light run through him and the trees. Painting.",
+    "kind": "painting",
+    "focus": { "x": 50, "y": 32 },
+    "note": "Opens the essay in the study. The same picture as /art/collections/the-branches-of-kriya-banner.webp. Published post: hindusaints.org/media/instagram-media/2026-12-24/dgh01i-dxl3-2-c07b93d7-e72c-4cf1-a585-7c8f7d4bb773.jpg, rows 0–995 of 1800. A quotation begins below. The study uses the cover of the same post (library.js, “kriya”). That cover adds nine small round portraits, one of them Guruji, so it must not be used."
+  },
+  "/art/journal/when-the-disciple-is-far-away.webp": {
+    "width": 309,
+    "height": 309,
+    "alt": "A large red sun sets over a wide river. A person paddles a small boat. Print.",
+    "kind": "print",
+    "focus": { "x": 62, "y": 45 },
+    "note": "Study: place-prints.png, row 3, column 4, the card in the journal. The same picture as /art/prints/nareshwar.webp. Only 309 × 309 px: a larger original is needed."
+  },
+  "/art/journal/when-the-disciple-is-far-away-2.webp": {
+    "width": 107,
+    "height": 86,
+    "alt": "Seen from behind, a man in white with a shoulder bag walks along a winding path through open fields.",
+    "kind": "painting",
+    "focus": { "x": 38, "y": 40 },
+    "note": "Opens the essay in the study: library.js, picture “wander”. The same picture as /art/collections/guru-and-disciple-banner.webp. Only 107 × 86 px: a larger original is needed."
+  },
+  "/art/journal/divine-encounters-with-anandamayi-ma.webp": {
+    "width": 1440,
+    "height": 1205,
+    "alt": "Anandamayi Ma with long dark hair, dressed in white. Black and white photograph.",
+    "kind": "photograph",
+    "focus": { "x": 49, "y": 34 },
+    "face": [0.4875, 0.3369, 0.2743, 0.3278],
+    "note": "Study: cover-ma.jpg, rows 0–1205 of 1800. Name and dates begin below. The card in the journal."
+  },
+  "/art/journal/divine-encounters-with-anandamayi-ma-2.webp": {
+    "width": 115,
+    "height": 162,
+    "alt": "Anandamayi Ma, head and shoulders, with long dark hair: a black and white photograph on a dark ground with golden specks.",
+    "kind": "slide",
+    "focus": { "x": 50, "y": 40 },
+    "note": "Opens the essay in the study: library.js, picture “ma”. A photograph cut out and set on a painted ground for a post. Only 115 × 162 px: a larger original is needed."
+  },
+  "/art/journal/what-love-needs-in-the-moment.webp": {
+    "width": 763,
+    "height": 507,
+    "alt": "Krishna plays the flute in a long wooden boat. Radha and four gopis sit around him.",
+    "kind": "painting",
+    "focus": { "x": 54, "y": 45 },
+    "note": "Study: vana2.webp, row 1, column 1, the card in the journal. The same picture as /art/scenes/forest-09.webp. Only 763 × 507 px: a larger original is needed."
+  },
+  "/art/journal/what-love-needs-in-the-moment-2.webp": {
+    "width": 173,
+    "height": 104,
+    "alt": "Krishna sits among flowers with two gopis and reaches out to the one beside him.",
+    "kind": "painting",
+    "focus": { "x": 40, "y": 40 },
+    "note": "Opens the essay in the study: library.js, picture “friends”. Only 173 × 104 px: a larger original is needed."
+  },
+  "/art/prints/vraj.webp": {
+    "width": 309,
+    "height": 308,
+    "alt": "A peacock sits in a tree above a winding river, the sun low behind it. Print.",
+    "kind": "print",
+    "focus": { "x": 48, "y": 42 },
+    "note": "Study: place-prints.png, row 1, column 1. Made for the study, not an old print. Building and landscape need a check against real pictures before publication. Only 309 × 308 px: a larger original is needed."
+  },
+  "/art/prints/morgaon.webp": {
+    "width": 308,
+    "height": 308,
+    "alt": "A white temple with orange flags behind a field of ripe wheat. Print.",
+    "kind": "print",
+    "focus": { "x": 58, "y": 50 },
+    "note": "Study: place-prints.png, row 1, column 2. Made for the study, not an old print. Building and landscape need a check against real pictures before publication. Only 308 × 308 px: a larger original is needed."
+  },
+  "/art/prints/dakshineswar-in.webp": {
+    "width": 309,
+    "height": 308,
+    "alt": "The temple of Dakshineswar with its nine towers on the bank of the Ganges, a boat in front. Print.",
+    "kind": "print",
+    "focus": { "x": 62, "y": 42 },
+    "note": "Study: place-prints.png, row 1, column 3. Made for the study, not an old print. Building and landscape need a check against real pictures before publication. Only 309 × 308 px: a larger original is needed."
+  },
+  "/art/prints/shirdi.webp": {
+    "width": 309,
+    "height": 308,
+    "alt": "Seen from behind, a person in orange walks up steps to a white gate under a large tree. Print.",
+    "kind": "print",
+    "focus": { "x": 48, "y": 65 },
+    "note": "Study: place-prints.png, row 1, column 4. Made for the study, not an old print. Building and landscape need a check against real pictures before publication. Only 309 × 308 px: a larger original is needed."
+  },
+  "/art/prints/puri.webp": {
+    "width": 309,
+    "height": 308,
+    "alt": "The tall tower of the temple in Puri with a long red flag, palms around it. Print.",
+    "kind": "print",
+    "focus": { "x": 42, "y": 45 },
+    "note": "Study: place-prints.png, row 2, column 1. Made for the study, not an old print. Building and landscape need a check against real pictures before publication. Only 309 × 308 px: a larger original is needed."
+  },
+  "/art/prints/belur-math.webp": {
+    "width": 308,
+    "height": 308,
+    "alt": "A domed building among trees on the bank of a river. Print.",
+    "kind": "print",
+    "focus": { "x": 52, "y": 48 },
+    "note": "Study: place-prints.png, row 2, column 2. Made for the study, not an old print. Building and landscape need a check against real pictures before publication. Only 308 × 308 px: a larger original is needed."
+  },
+  "/art/prints/amarnath.webp": {
+    "width": 309,
+    "height": 308,
+    "alt": "View out of a cave onto snow-covered peaks. Print.",
+    "kind": "print",
+    "focus": { "x": 50, "y": 50 },
+    "note": "Study: place-prints.png, row 2, column 3. Made for the study, not an old print. Building and landscape need a check against real pictures before publication. Only 309 × 308 px: a larger original is needed."
+  },
+  "/art/prints/arunachala.webp": {
+    "width": 309,
+    "height": 308,
+    "alt": "The red mountain Arunachala. At its foot stands the gate tower of the temple. Print.",
+    "kind": "print",
+    "focus": { "x": 55, "y": 45 },
+    "note": "Study: place-prints.png, row 2, column 4. Made for the study, not an old print. Building and landscape need a check against real pictures before publication. Only 309 × 308 px: a larger original is needed."
+  },
+  "/art/prints/thiruvananthapuram.webp": {
+    "width": 309,
+    "height": 309,
+    "alt": "The gate tower of a temple between palms, mirrored in the temple pond. Print.",
+    "kind": "print",
+    "focus": { "x": 50, "y": 40 },
+    "note": "Study: place-prints.png, row 3, column 1. Made for the study, not an old print. Building and landscape need a check against real pictures before publication. Only 309 × 309 px: a larger original is needed."
+  },
+  "/art/prints/gondavale.webp": {
+    "width": 308,
+    "height": 309,
+    "alt": "Farmhouses and a large tree among wheat fields, a flat-topped mountain behind them. Print.",
+    "kind": "print",
+    "focus": { "x": 45, "y": 50 },
+    "note": "Study: place-prints.png, row 3, column 2. Made for the study, not an old print. Building and landscape need a check against real pictures before publication. Only 308 × 309 px: a larger original is needed."
+  },
+  "/art/prints/kedgaon-bet-in.webp": {
+    "width": 309,
+    "height": 309,
+    "alt": "A small island with a large tree and a stone pavilion. Print.",
+    "kind": "print",
+    "focus": { "x": 50, "y": 45 },
+    "note": "Study: place-prints.png, row 3, column 3. Made for the study, not an old print. Building and landscape need a check against real pictures before publication. Only 309 × 309 px: a larger original is needed."
+  },
+  "/art/prints/nareshwar.webp": {
+    "width": 309,
+    "height": 309,
+    "alt": "A large red sun sets over a wide river. A person paddles a small boat. Print.",
+    "kind": "print",
+    "focus": { "x": 62, "y": 45 },
+    "note": "Study: place-prints.png, row 3, column 4. Made for the study, not an old print. Building and landscape need a check against real pictures before publication. Only 309 × 309 px: a larger original is needed."
+  },
+  "/art/prints/amritsar.webp": {
+    "width": 309,
+    "height": 310,
+    "alt": "The Golden Temple in Amritsar, mirrored in the water around it. Print.",
+    "kind": "print",
+    "focus": { "x": 66, "y": 45 },
+    "note": "Study: place-prints.png, row 4, column 1. Made for the study, not an old print. Building and landscape need a check against real pictures before publication. Only 309 × 310 px: a larger original is needed."
+  },
+  "/art/prints/haridwar.webp": {
+    "width": 308,
+    "height": 310,
+    "alt": "Evening on the steps by the river in Haridwar. People stand at the water, and many small lamps float on it. Print.",
+    "kind": "print",
+    "focus": { "x": 45, "y": 55 },
+    "note": "Study: place-prints.png, row 4, column 2. Made for the study, not an old print. Building and landscape need a check against real pictures before publication. Only 308 × 310 px: a larger original is needed."
+  },
+  "/art/prints/varanasi.webp": {
+    "width": 309,
+    "height": 310,
+    "alt": "Temple towers and broad steps on the bank of the Ganges in Varanasi, a boat in front. Print.",
+    "kind": "print",
+    "focus": { "x": 45, "y": 45 },
+    "note": "Study: place-prints.png, row 4, column 3. Made for the study, not an old print. Building and landscape need a check against real pictures before publication. Only 309 × 310 px: a larger original is needed."
+  },
+  "/art/prints/night.webp": {
+    "width": 309,
+    "height": 310,
+    "alt": "A red sun above dark waves, with leaves and stars in the night sky. Print.",
+    "kind": "print",
+    "focus": { "x": 49, "y": 42 },
+    "note": "Study: place-prints.png, row 4, column 4. Made for the study. Only 309 × 310 px: a larger original is needed."
+  },
+  "/art/prints/tradition-ramakrishna-order.webp": {
+    "width": 308,
+    "height": 308,
+    "alt": "A domed building among trees on the bank of a river. Print.",
+    "kind": "print",
+    "focus": { "x": 52, "y": 48 },
+    "note": "Study: place-prints.png, row 2, column 2. The same picture as /art/prints/belur-math.webp. Made for the study, not an old print. Building and landscape need a check against real pictures before publication. Only 308 × 308 px: a larger original is needed."
+  },
+  "/art/prints/tradition-sai-tradition-2.webp": {
+    "width": 309,
+    "height": 308,
+    "alt": "Seen from behind, a person in orange walks up steps to a white gate under a large tree. Print.",
+    "kind": "print",
+    "focus": { "x": 48, "y": 65 },
+    "note": "Study: place-prints.png, row 1, column 4. The same picture as /art/prints/shirdi.webp. Made for the study, not an old print. Building and landscape need a check against real pictures before publication. Only 309 × 308 px: a larger original is needed."
+  },
+  "/art/prints/tradition-ganapatyas.webp": {
+    "width": 308,
+    "height": 308,
+    "alt": "A white temple with orange flags behind a field of ripe wheat. Print.",
+    "kind": "print",
+    "focus": { "x": 58, "y": 50 },
+    "note": "Study: place-prints.png, row 1, column 2. The same picture as /art/prints/morgaon.webp. Made for the study, not an old print. Building and landscape need a check against real pictures before publication. Only 308 × 308 px: a larger original is needed."
+  },
+  "/art/prints/tradition-gaudiya-vaishnava.webp": {
+    "width": 309,
+    "height": 308,
+    "alt": "A peacock sits in a tree above a winding river, the sun low behind it. Print.",
+    "kind": "print",
+    "focus": { "x": 48, "y": 42 },
+    "note": "Study: place-prints.png, row 1, column 1. The same picture as /art/prints/vraj.webp. Made for the study, not an old print. Building and landscape need a check against real pictures before publication. Only 309 × 308 px: a larger original is needed."
+  },
+  "/art/prints/tradition-kriya-yoga.webp": {
+    "width": 309,
+    "height": 310,
+    "alt": "Temple towers and broad steps on the bank of the Ganges in Varanasi, a boat in front. Print.",
+    "kind": "print",
+    "focus": { "x": 45, "y": 45 },
+    "note": "Study: place-prints.png, row 4, column 3. The same picture as /art/prints/varanasi.webp. Made for the study, not an old print. Building and landscape need a check against real pictures before publication. Only 309 × 310 px: a larger original is needed."
+  },
+  "/art/prints/tradition-datta-sampradaya.webp": {
+    "width": 309,
+    "height": 309,
+    "alt": "A large red sun sets over a wide river. A person paddles a small boat. Print.",
+    "kind": "print",
+    "focus": { "x": 62, "y": 45 },
+    "note": "Study: place-prints.png, row 3, column 4. The same picture as /art/prints/nareshwar.webp. Made for the study, not an old print. Building and landscape need a check against real pictures before publication. Only 309 × 309 px: a larger original is needed."
+  },
+  "/art/portraits/sri-shirdi-sai-baba.webp": {
+    "width": 330,
+    "height": 474,
+    "alt": "Shirdi Sai Baba sits on the ground, rests his head on one hand and looks at the camera. Old photograph.",
+    "kind": "photograph",
+    "face": [0.4979, 0.3781, 0.1558, 0.1084],
+    "ground": "parchment",
+    "toned": true,
+    "note": "Study: sai.jpg. The published portrait has the same size, 330 × 474 px. Head and shoulders of the same photograph, much sharper: sri-shirdi-sai-baba-close.webp. Only 330 × 474 px: a larger original is needed."
+  },
+  "/art/portraits/sri-shirdi-sai-baba-close.webp": {
+    "width": 1440,
+    "height": 871,
+    "alt": "Shirdi Sai Baba in a headcloth rests his head on one hand and looks at the camera. Old photograph.",
+    "kind": "photograph",
+    "face": [0.5097, 0.7176, 0.1569, 0.2595],
+    "ground": "parchment",
+    "toned": true,
+    "note": "The photograph of sri-shirdi-sai-baba.webp, closer and sharper. Published post of 15 October 2025: hindusaints.org/media/instagram-media/2026-06-17/dp0t9acdpip-10-ed0e4051-4bee-42e0-881d-fa43515e0ce9.jpg, rows 0–871 of 1800. A quotation begins below. 1440 × 871 px: a larger original is needed for anything wider."
+  },
+  "/art/portraits/sri-sarada-devi.webp": {
+    "width": 516,
+    "height": 666,
+    "alt": "Sri Sarada Devi sits cross-legged in a white sari, her hands together in her lap. Old photograph, coloured later.",
+    "kind": "photograph",
+    "face": [0.4767, 0.1757, 0.2209, 0.1712],
+    "ground": "parchment",
+    "toned": false,
+    "note": "Study: cover-sar.jpg (slide 5 of the published profile of Ramakrishna), columns 564–1080, rows 675–1341. Text stands beside the photograph and its corners are rounded, so the crop stays inside them. Only 516 × 666 px: a larger original is needed."
+  },
+  "/art/portraits/sri-gondavalekar-maharaj.webp": {
+    "width": 720,
+    "height": 670,
+    "alt": "Sri Gondavalekar Maharaj sits bare-chested, wearing a garland of flowers. His right arm lies on a wooden rest, and prayer beads hang from his hand. Old photograph.",
+    "kind": "photograph",
+    "face": [0.4625, 0.2194, 0.1861, 0.2],
+    "ground": "forest",
+    "toned": true,
+    "note": "Study: cover-gond.jpg (cover of his profile), columns 174–894, rows 0–670 of 1350. On the slide a grey line is drawn across his legs at row 673, so the crop ends above it. A clean original would show the whole figure. Only 720 × 670 px: a larger original is needed."
+  },
+  "/art/portraits/swami-brahmananda.webp": {
+    "width": 86,
+    "height": 93,
+    "alt": "Swami Brahmananda, head and shoulders, with short hair and a dark beard. Old photograph on a dark red ground.",
+    "kind": "photograph",
+    "face": [0.5, 0.4409, 0.4186, 0.3871],
+    "ground": "teal",
+    "toned": true,
+    "note": "Study: library.js, picture “rak”. A photograph cut out and set on a plain ground for a post. Only 86 × 93 px: a larger original is needed."
+  },
+  "/art/portraits/swami-ramdas.webp": {
+    "width": 41,
+    "height": 59,
+    "alt": "Swami Ramdas, bald, smiling broadly. Black and white photograph on a dark ground.",
+    "kind": "photograph",
+    "face": [0.3659, 0.5593, 0.5854, 0.4068],
+    "ground": "night",
+    "toned": true,
+    "note": "Study: library.js, picture “papa” (50 × 59 px) without the strips at its edges. A photograph cut out and set on a painted ground for a post. Only 41 × 59 px: a larger original is needed."
+  },
+  "/art/portraits/shama.webp": {
+    "width": 586,
+    "height": 567,
+    "alt": "Shama in an orange turban, with a dark moustache and a red dot on his forehead. Painting.",
+    "kind": "painting",
+    "face": [0.4573, 0.6931, 0.6075, 0.6279],
+    "ground": "oxblood",
+    "toned": false,
+    "note": "Painted for the post “The Devotees of Shirdi Sai Baba”, 7 October 2026, slide 3. Study: devotee-03.jpg, columns 426–1012, rows 0–567 of 1800. The painting stands in an arch 890 px wide; the crop is the largest that stays inside it. Only 586 × 567 px: a larger original is needed."
+  },
+  "/art/portraits/mahalsapati.webp": {
+    "width": 586,
+    "height": 567,
+    "alt": "Mahalsapati looks down. He has a high forehead with three white lines, dark curls at the back and a white cloth over one shoulder. Painting.",
+    "kind": "painting",
+    "face": [0.5444, 0.6578, 0.5666, 0.5855],
+    "ground": "forest",
+    "toned": false,
+    "note": "Painted for the post “The Devotees of Shirdi Sai Baba”, 7 October 2026, slide 4. Study: devotee-04.jpg, columns 426–1012, rows 0–567 of 1800. The painting stands in an arch 890 px wide; the crop is the largest that stays inside it. Only 586 × 567 px: a larger original is needed."
+  },
+  "/art/portraits/tatya.webp": {
+    "width": 586,
+    "height": 567,
+    "alt": "Tatya in a red turban, with a short white beard, looking straight ahead. Painting.",
+    "kind": "painting",
+    "face": [0.5188, 0.7037, 0.5717, 0.5908],
+    "ground": "forest",
+    "toned": false,
+    "note": "Painted for the post “The Devotees of Shirdi Sai Baba”, 7 October 2026, slide 5. Study: devotee-05.jpg, columns 426–1012, rows 0–567 of 1800. The painting stands in an arch 890 px wide; the crop is the largest that stays inside it. Only 586 × 567 px: a larger original is needed."
+  },
+  "/art/portraits/bayajibai.webp": {
+    "width": 586,
+    "height": 567,
+    "alt": "Bayajibai with a red and green sari over her hair, a red dot on her forehead and a nose ring of pearls. Painting.",
+    "kind": "painting",
+    "face": [0.5085, 0.6508, 0.5597, 0.5785],
+    "ground": "oxblood",
+    "toned": false,
+    "note": "Painted for the post “The Devotees of Shirdi Sai Baba”, 7 October 2026, slide 6. Study: devotee-06.jpg, columns 426–1012, rows 0–567 of 1800. The painting stands in an arch 890 px wide; the crop is the largest that stays inside it. Only 586 × 567 px: a larger original is needed."
+  },
+  "/art/portraits/nanavalli.webp": {
+    "width": 586,
+    "height": 567,
+    "alt": "Nanavalli in a large brown turban, with long dark hair and a moustache, looking to one side. Painting.",
+    "kind": "painting",
+    "face": [0.5785, 0.6155, 0.3259, 0.3369],
+    "ground": "oxblood",
+    "toned": false,
+    "note": "Painted for the post “The Devotees of Shirdi Sai Baba”, 7 October 2026, slide 7. Study: devotee-07.jpg, columns 426–1012, rows 0–567 of 1800. The painting stands in an arch 890 px wide; the crop is the largest that stays inside it. Only 586 × 567 px: a larger original is needed."
+  },
+  "/art/portraits/nanasaheb-chandorkar.webp": {
+    "width": 586,
+    "height": 567,
+    "alt": "Nanasaheb Chandorkar in a red turban, with a grey moustache, looking to one side. Painting.",
+    "kind": "painting",
+    "face": [0.5819, 0.7072, 0.5666, 0.5855],
+    "ground": "oxblood",
+    "toned": false,
+    "note": "Painted for the post “The Devotees of Shirdi Sai Baba”, 7 October 2026, slide 8. Study: devotee-08.jpg, columns 426–1012, rows 0–567 of 1800. The painting stands in an arch 890 px wide; the crop is the largest that stays inside it. Only 586 × 567 px: a larger original is needed."
+  },
+  "/art/portraits/das-ganu.webp": {
+    "width": 586,
+    "height": 567,
+    "alt": "Das Ganu with a shaven head, a white shawl and prayer beads around his neck. Painting.",
+    "kind": "painting",
+    "face": [0.4727, 0.5273, 0.5119, 0.5291],
+    "ground": "forest",
+    "toned": false,
+    "note": "Painted for the post “The Devotees of Shirdi Sai Baba”, 7 October 2026, slide 9. Study: devotee-09.jpg, columns 426–1012, rows 0–567 of 1800. The painting stands in an arch 890 px wide; the crop is the largest that stays inside it. Only 586 × 567 px: a larger original is needed."
+  },
+  "/art/portraits/kakasaheb-dixit.webp": {
+    "width": 586,
+    "height": 567,
+    "alt": "Kakasaheb Dixit in a round red cap, with a white moustache and a cream-coloured scarf. Painting.",
+    "kind": "painting",
+    "face": [0.5051, 0.5573, 0.5785, 0.5979],
+    "ground": "oxblood",
+    "toned": false,
+    "note": "Painted for the post “The Devotees of Shirdi Sai Baba”, 7 October 2026, slide 10. Study: devotee-10.jpg, columns 426–1012, rows 0–567 of 1800. The painting stands in an arch 890 px wide; the crop is the largest that stays inside it. Only 586 × 567 px: a larger original is needed."
+  },
+  "/art/portraits/laxmibai-shinde.webp": {
+    "width": 586,
+    "height": 567,
+    "alt": "Laxmibai Shinde, an old woman with a green and red sari over her grey hair. Painting.",
+    "kind": "painting",
+    "face": [0.4898, 0.5397, 0.4778, 0.4938],
+    "ground": "parchment",
+    "toned": false,
+    "note": "Painted for the post “The Devotees of Shirdi Sai Baba”, 7 October 2026, slide 11. Study: devotee-11.jpg, columns 426–1012, rows 0–567 of 1800. The painting stands in an arch 890 px wide; the crop is the largest that stays inside it. Only 586 × 567 px: a larger original is needed."
+  },
+  "/art/portraits/sri-gauranga-das-babaji.webp": {
+    "width": 104,
+    "height": 103,
+    "alt": "Sri Gauranga Das Babaji with a shaven head, wearing strings of beads. Old black and white photograph.",
+    "kind": "photograph",
+    "face": [0.4808, 0.3495, 0.3462, 0.3495],
+    "ground": "parchment",
+    "toned": true,
+    "note": "Study: library.js, picture “tree”. Only 104 × 103 px: a larger original is needed."
+  },
+  "/art/portraits/morya-gosavi.webp": {
+    "width": 400,
+    "height": 500,
+    "alt": "Morya Gosavi with white hair and beard, dressed in orange, holding a staff with a saffron flag. Painting.",
+    "kind": "painting",
+    "face": [0.635, 0.352, 0.2575, 0.206],
+    "ground": "oxblood",
+    "toned": false,
+    "note": "Detail of a painting from the post “Ashtavinayak”, 17 September 2026. Study: originals/eight-5.jpg, columns 140–540, rows 1120–1620. The text of the stop names him. Only 400 × 500 px: a larger original is needed."
+  },
+  "/art/portraits/veda-vyasa.webp": {
+    "width": 448,
+    "height": 560,
+    "alt": "Veda Vyasa with a long white beard, writing in a manuscript on his knees. Painting.",
+    "kind": "painting",
+    "face": [0.3482, 0.3357, 0.1875, 0.15],
+    "ground": "oxblood",
+    "toned": false,
+    "note": "Detail of a painting from the post “Ashtavinayak”, 17 September 2026. Study: originals/eight-5.jpg, columns 902–1350, rows 1122–1682. The text of the stop names him and Morya Gosavi: he is the one who writes. Only 448 × 560 px: a larger original is needed."
+  },
+  "/art/portraits/gritsamada.webp": {
+    "width": 400,
+    "height": 500,
+    "alt": "The sage Gritsamada with a dark beard and his hair in a knot, meditating with closed eyes. Painting.",
+    "kind": "painting",
+    "face": [0.4725, 0.328, 0.2475, 0.198],
+    "ground": "oxblood",
+    "toned": false,
+    "note": "Detail of a painting from the post “Ashtavinayak”, 17 September 2026. Study: originals/eight-7.jpg, columns 840–1240, rows 1090–1590. The study's description names him. Only 400 × 500 px: a larger original is needed."
+  },
+  "/art/portraits/kapila-muni.webp": {
+    "width": 376,
+    "height": 470,
+    "alt": "Kapila Muni with grey hair and beard sits cross-legged, his right hand in a red cloth bag for prayer beads. Painting.",
+    "kind": "painting",
+    "face": [0.5931, 0.2596, 0.2394, 0.1915],
+    "ground": "oxblood",
+    "toned": false,
+    "note": "Detail of a painting from the post “Ashtavinayak”, 17 September 2026. Study: originals/eight-8.jpg, columns 234–610, rows 1228–1698. The study's description names him, and the figure follows a well-known old watercolour of him. Only 376 × 470 px: a larger original is needed."
+  },
+  "/art/portraits/narada-muni.webp": {
+    "width": 372,
+    "height": 465,
+    "alt": "Narada with flowers in his hair and a garland around his neck, holding a long-necked instrument. Painting.",
+    "kind": "painting",
+    "face": [0.5134, 0.2581, 0.2124, 0.1699],
+    "ground": "oxblood",
+    "toned": false,
+    "note": "Detail of a painting from the post “Ashtavinayak”, 17 September 2026. Study: originals/eight-11.jpg, columns 200–572, rows 1330–1795. The study's description names him. Only 372 × 465 px: a larger original is needed."
+  },
+  "/art/portraits/dhruv-maharaj.webp": {
+    "width": 260,
+    "height": 325,
+    "alt": "The boy Dhruv sits with folded hands and looks up. Painting.",
+    "kind": "painting",
+    "face": [0.3077, 0.1877, 0.2769, 0.2215],
+    "ground": "forest",
+    "toned": false,
+    "note": "Detail of a painting from the post “The Twelve Forests of Vraj”, 7 September 2026. Study: originals/groves-6.jpg, columns 290–550, rows 1385–1710. The study's description names him. Only 260 × 325 px: a larger original is needed."
+  },
+  "/art/portraits/vallabhacharya.webp": {
+    "width": 360,
+    "height": 450,
+    "alt": "Vallabhacharya in white, a halo around his head, sits on a stone seat with a written page in his hand. Painting.",
+    "kind": "painting",
+    "face": [0.6056, 0.2244, 0.2167, 0.1733],
+    "ground": "forest",
+    "toned": false,
+    "note": "Detail of a painting from the post “The Twelve Forests of Vraj”, 7 September 2026. Study: originals/groves-8.jpg, columns 1080–1440, rows 1160–1610. The slide names him, and the figure follows a well-known painting of him. Only 360 × 450 px: a larger original is needed."
+  },
+  "/art/portraits/lokanath-goswami.webp": {
+    "width": 300,
+    "height": 375,
+    "alt": "Lokanath Goswami holds out his hands. Krishna, outside the picture, places a small dark deity in them. Painting.",
+    "kind": "painting",
+    "face": [0.6333, 0.2107, 0.2533, 0.2027],
+    "ground": "forest",
+    "toned": false,
+    "note": "Detail of a painting from the post “The Twelve Forests of Vraj”, 7 September 2026. Study: originals/groves-12.jpg, columns 570–870, rows 1415–1790. The study's description names him. Only 300 × 375 px: a larger original is needed."
+  },
+  "/art/ashtavinayak/opening.webp": {
+    "width": 1440,
+    "height": 1360,
+    "alt": "The eight forms of Ganesha of the Ashtavinayak in two rows, among green leaves and white flowers.",
+    "kind": "painting",
+    "focus": { "x": 50, "y": 40 },
+    "note": "Slide 1 of the post “Ashtavinayak”, 17 September 2026. Study: originals/eight-1.jpg, rows 0–1360 of 1800, as the study's opening shows it. The title stands below. The spots of the stops are percentages of this crop. Whole slide: scan-opening.webp."
+  },
+  "/art/ashtavinayak/scan-opening.webp": {
+    "width": 1440,
+    "height": 1800,
+    "alt": "The eight forms of Ganesha of the Ashtavinayak in two rows, among green leaves. Below them the title: “A visual pilgrimage. Ashtavinayak”.",
+    "kind": "slide",
+    "focus": { "x": 50, "y": 35 },
+    "note": "Slide 1 of the post “Ashtavinayak”, 17 September 2026. Study: originals/eight-1.jpg. The opening shows rows 0–1360 (opening.webp)."
+  },
+  "/art/ashtavinayak/blossom.webp": {
+    "width": 956,
+    "height": 430,
+    "alt": "",
+    "kind": "painting",
+    "focus": { "x": 50, "y": 20 },
+    "note": "Hangs above every stop. Slide 3 of the post “Ashtavinayak”, 17 September 2026. Study: originals/eight-3.jpg, columns 234–1190, rows 0–430. Leaves and flowers on the ground of the slides, rgb(181 85 45). Only 956 × 430 px: a larger original is needed."
+  },
+  "/art/ashtavinayak/01.webp": {
+    "width": 1440,
+    "height": 635,
+    "alt": "Mayureshwar, the first form of Ganesha, among lotuses and sweets. A peacock stands beside him.",
+    "kind": "painting",
+    "focus": { "x": 48, "y": 55 },
+    "note": "Slide 4 of the post “Ashtavinayak”, 17 September 2026. Study: originals/eight-4.jpg, rows 1165–1800, the part the reading shows. Whole slide with its text: scan-01.webp. Its ground is rgb(181 85 45). 1440 × 635 px: a larger original is needed for anything wider."
+  },
+  "/art/ashtavinayak/scan-01.webp": {
+    "width": 1440,
+    "height": 1800,
+    "alt": "The whole slide on Mayureshwar, with its text above the painting. Mayureshwar, the first form of Ganesha, among lotuses and sweets. A peacock stands beside him.",
+    "kind": "slide",
+    "focus": { "x": 50, "y": 80 },
+    "note": "Slide 4 of the post “Ashtavinayak”, 17 September 2026. Study: originals/eight-4.jpg. The reading shows rows 1165–1800 (01.webp)."
+  },
+  "/art/ashtavinayak/02.webp": {
+    "width": 1440,
+    "height": 740,
+    "alt": "Siddhivinayak between two sages. Morya Gosavi holds a staff with a flag, Veda Vyasa writes in a manuscript.",
+    "kind": "painting",
+    "focus": { "x": 49, "y": 50 },
+    "note": "Slide 5 of the post “Ashtavinayak”, 17 September 2026. Study: originals/eight-5.jpg, rows 1060–1800, the part the reading shows. Whole slide with its text: scan-02.webp. Its ground is rgb(181 85 45). 1440 × 740 px: a larger original is needed for anything wider."
+  },
+  "/art/ashtavinayak/scan-02.webp": {
+    "width": 1440,
+    "height": 1800,
+    "alt": "The whole slide on Siddhivinayak, with its text above the painting. Siddhivinayak between two sages. Morya Gosavi holds a staff with a flag, Veda Vyasa writes in a manuscript.",
+    "kind": "slide",
+    "focus": { "x": 50, "y": 80 },
+    "note": "Slide 5 of the post “Ashtavinayak”, 17 September 2026. Study: originals/eight-5.jpg. The reading shows rows 1060–1800 (02.webp)."
+  },
+  "/art/ashtavinayak/03.webp": {
+    "width": 1440,
+    "height": 620,
+    "alt": "The boy Ballal sits with closed eyes and folded hands beside Ballaleshwar.",
+    "kind": "painting",
+    "focus": { "x": 50, "y": 55 },
+    "note": "Slide 6 of the post “Ashtavinayak”, 17 September 2026. Study: originals/eight-6.jpg, rows 1180–1800, the part the reading shows. Whole slide with its text: scan-03.webp. Its ground is rgb(181 85 45). 1440 × 620 px: a larger original is needed for anything wider."
+  },
+  "/art/ashtavinayak/scan-03.webp": {
+    "width": 1440,
+    "height": 1800,
+    "alt": "The whole slide on Ballaleshwar, with its text above the painting. The boy Ballal sits with closed eyes and folded hands beside Ballaleshwar.",
+    "kind": "slide",
+    "focus": { "x": 50, "y": 80 },
+    "note": "Slide 6 of the post “Ashtavinayak”, 17 September 2026. Study: originals/eight-6.jpg. The reading shows rows 1180–1800 (03.webp)."
+  },
+  "/art/ashtavinayak/04.webp": {
+    "width": 1440,
+    "height": 740,
+    "alt": "The sage Gritsamada meditates beside Varadvinayak, who wears a garland of flowers.",
+    "kind": "painting",
+    "focus": { "x": 50, "y": 50 },
+    "note": "Slide 7 of the post “Ashtavinayak”, 17 September 2026. Study: originals/eight-7.jpg, rows 1060–1800, the part the reading shows. Whole slide with its text: scan-04.webp. Its ground is rgb(181 85 45). 1440 × 740 px: a larger original is needed for anything wider."
+  },
+  "/art/ashtavinayak/scan-04.webp": {
+    "width": 1440,
+    "height": 1800,
+    "alt": "The whole slide on Varadvinayak, with its text above the painting. The sage Gritsamada meditates beside Varadvinayak, who wears a garland of flowers.",
+    "kind": "slide",
+    "focus": { "x": 50, "y": 80 },
+    "note": "Slide 7 of the post “Ashtavinayak”, 17 September 2026. Study: originals/eight-7.jpg. The reading shows rows 1060–1800 (04.webp)."
+  },
+  "/art/ashtavinayak/05.webp": {
+    "width": 1440,
+    "height": 570,
+    "alt": "Kapila Muni, his right hand in a red cloth bag for prayer beads, sits beside Chintamani.",
+    "kind": "painting",
+    "focus": { "x": 50, "y": 55 },
+    "note": "Slide 8 of the post “Ashtavinayak”, 17 September 2026. Study: originals/eight-8.jpg, rows 1230–1800, the part the reading shows. Whole slide with its text: scan-05.webp. Its ground is rgb(181 85 45). 1440 × 570 px: a larger original is needed for anything wider."
+  },
+  "/art/ashtavinayak/scan-05.webp": {
+    "width": 1440,
+    "height": 1800,
+    "alt": "The whole slide on Chintamani, with its text above the painting. Kapila Muni, his right hand in a red cloth bag for prayer beads, sits beside Chintamani.",
+    "kind": "slide",
+    "focus": { "x": 50, "y": 80 },
+    "note": "Slide 8 of the post “Ashtavinayak”, 17 September 2026. Study: originals/eight-8.jpg. The reading shows rows 1230–1800 (05.webp)."
+  },
+  "/art/ashtavinayak/06.webp": {
+    "width": 1440,
+    "height": 775,
+    "alt": "Parvati rests one hand on the head of Girijatmaj.",
+    "kind": "painting",
+    "focus": { "x": 50, "y": 50 },
+    "note": "Slide 9 of the post “Ashtavinayak”, 17 September 2026. Study: originals/eight-9.jpg, rows 1025–1800, the part the reading shows. Whole slide with its text: scan-06.webp. Its ground is rgb(181 85 45). 1440 × 775 px: a larger original is needed for anything wider."
+  },
+  "/art/ashtavinayak/scan-06.webp": {
+    "width": 1440,
+    "height": 1800,
+    "alt": "The whole slide on Girijatmaj, with its text above the painting. Parvati rests one hand on the head of Girijatmaj.",
+    "kind": "slide",
+    "focus": { "x": 50, "y": 80 },
+    "note": "Slide 9 of the post “Ashtavinayak”, 17 September 2026. Study: originals/eight-9.jpg. The reading shows rows 1025–1800 (06.webp)."
+  },
+  "/art/ashtavinayak/07.webp": {
+    "width": 1440,
+    "height": 750,
+    "alt": "The demon Vighnasura kneels with folded hands before Vighneshwar.",
+    "kind": "painting",
+    "focus": { "x": 50, "y": 55 },
+    "note": "Slide 10 of the post “Ashtavinayak”, 17 September 2026. Study: originals/eight-10.jpg, rows 1050–1800, the part the reading shows. Whole slide with its text: scan-07.webp. The text between the ornaments is cut out and transparent: set the picture on the slide's own ground, rgb(181 85 45). 1440 × 750 px: a larger original is needed for anything wider."
+  },
+  "/art/ashtavinayak/scan-07.webp": {
+    "width": 1440,
+    "height": 1800,
+    "alt": "The whole slide on Vighneshwar, with its text above the painting. The demon Vighnasura kneels with folded hands before Vighneshwar.",
+    "kind": "slide",
+    "focus": { "x": 50, "y": 80 },
+    "note": "Slide 10 of the post “Ashtavinayak”, 17 September 2026. Study: originals/eight-10.jpg. The reading shows rows 1050–1800 (07.webp)."
+  },
+  "/art/ashtavinayak/08.webp": {
+    "width": 1440,
+    "height": 620,
+    "alt": "Narada with his instrument and Shiva with folded hands sit on either side of Mahaganapati.",
+    "kind": "painting",
+    "focus": { "x": 50, "y": 60 },
+    "note": "Slide 11 of the post “Ashtavinayak”, 17 September 2026. Study: originals/eight-11.jpg, rows 1180–1800, the part the reading shows. Whole slide with its text: scan-08.webp. The text between the ornaments is cut out and transparent: set the picture on the slide's own ground, rgb(181 85 45). 1440 × 620 px: a larger original is needed for anything wider."
+  },
+  "/art/ashtavinayak/scan-08.webp": {
+    "width": 1440,
+    "height": 1800,
+    "alt": "The whole slide on Mahaganapati, with its text above the painting. Narada with his instrument and Shiva with folded hands sit on either side of Mahaganapati.",
+    "kind": "slide",
+    "focus": { "x": 50, "y": 80 },
+    "note": "Slide 11 of the post “Ashtavinayak”, 17 September 2026. Study: originals/eight-11.jpg. The reading shows rows 1180–1800 (08.webp)."
+  },
+  "/art/ashtavinayak/09.webp": {
+    "width": 1440,
+    "height": 1800,
+    "alt": "Mayureshwar again, beside the peacock, with lotuses and a plate of sweets.",
+    "kind": "painting",
+    "focus": { "x": 50, "y": 50 },
+    "note": "Slide 12 of the post “Ashtavinayak”, 17 September 2026. Study: originals/eight-12.jpg, whole. The study shows it in an arch, enlarged 1.32 times around its middle."
+  },
+  "/art/twelve-forests/opening.webp": {
+    "width": 1440,
+    "height": 1800,
+    "alt": "The Yamuna runs between twelve painted lotus petals, each with a scene from a forest of Vraj. The title stands at the bottom left: “The Twelve Forests of Vraj”.",
+    "kind": "painting",
+    "focus": { "x": 55, "y": 35 },
+    "note": "Slide 1 of the post “The Twelve Forests of Vraj”, 7 September 2026. Study: originals/groves-1.jpg, whole, as the study's opening shows it. The title belongs to the artwork. The spots of the stops are percentages of the whole picture."
+  },
+  "/art/twelve-forests/blossom.webp": {
+    "width": 856,
+    "height": 348,
+    "alt": "",
+    "kind": "painting",
+    "focus": { "x": 50, "y": 20 },
+    "note": "Hangs above every stop. Slide 4 of the post “The Twelve Forests of Vraj”, 7 September 2026. Study: originals/groves-4.jpg, columns 294–1150, rows 0–348. Leaves and flowers on the ground of the slides, rgb(155 35 63). Only 856 × 348 px: a larger original is needed."
+  },
+  "/art/twelve-forests/01.webp": {
+    "width": 1440,
+    "height": 980,
+    "alt": "The child Krishna dips his hand into a pot of honey, and the boy Dhruv sits before him with folded hands. On the left a man in yellow stands with raised arms, on the right Vishnu rides on the eagle Garuda.",
+    "kind": "painting",
+    "focus": { "x": 52, "y": 55 },
+    "note": "Slide 6 of the post “The Twelve Forests of Vraj”, 7 September 2026. Study: originals/groves-6.jpg, rows 820–1800, the part the reading shows. Whole slide with its text: scan-01.webp. The text between the ornaments is cut out and transparent: set the picture on the slide's own ground, rgb(155 35 63)."
+  },
+  "/art/twelve-forests/scan-01.webp": {
+    "width": 1440,
+    "height": 1800,
+    "alt": "The whole slide on Madhuvana, with its text above the painting. The child Krishna dips his hand into a pot of honey, and the boy Dhruv sits before him with folded hands. On the left a man in yellow stands with raised arms, on the right Vishnu rides on the eagle Garuda.",
+    "kind": "slide",
+    "focus": { "x": 50, "y": 80 },
+    "note": "Slide 6 of the post “The Twelve Forests of Vraj”, 7 September 2026. Study: originals/groves-6.jpg. The reading shows rows 820–1800 (01.webp)."
+  },
+  "/art/twelve-forests/02.webp": {
+    "width": 1440,
+    "height": 880,
+    "alt": "Krishna and Balaram throw donkey demons into the air among palm trees while the cowherd boys watch.",
+    "kind": "painting",
+    "focus": { "x": 50, "y": 45 },
+    "note": "Slide 7 of the post “The Twelve Forests of Vraj”, 7 September 2026. Study: originals/groves-7.jpg, rows 920–1800, the part the reading shows. Whole slide with its text: scan-02.webp. The text between the ornaments is cut out and transparent: set the picture on the slide's own ground, rgb(155 35 63). 1440 × 880 px: a larger original is needed for anything wider."
+  },
+  "/art/twelve-forests/scan-02.webp": {
+    "width": 1440,
+    "height": 1800,
+    "alt": "The whole slide on Talavana, with its text above the painting. Krishna and Balaram throw donkey demons into the air among palm trees while the cowherd boys watch.",
+    "kind": "slide",
+    "focus": { "x": 50, "y": 80 },
+    "note": "Slide 7 of the post “The Twelve Forests of Vraj”, 7 September 2026. Study: originals/groves-7.jpg. The reading shows rows 920–1800 (02.webp)."
+  },
+  "/art/twelve-forests/03.webp": {
+    "width": 1440,
+    "height": 910,
+    "alt": "Radha and Krishna sit on a large white lotus among swans. An old sage sits on the left bank, Vallabhacharya with a written page on the right.",
+    "kind": "painting",
+    "focus": { "x": 48, "y": 50 },
+    "note": "Slide 8 of the post “The Twelve Forests of Vraj”, 7 September 2026. Study: originals/groves-8.jpg, rows 890–1800, the part the reading shows. Whole slide with its text: scan-03.webp. The text between the ornaments is cut out and transparent: set the picture on the slide's own ground, rgb(155 35 63)."
+  },
+  "/art/twelve-forests/scan-03.webp": {
+    "width": 1440,
+    "height": 1800,
+    "alt": "The whole slide on Kumudavana, with its text above the painting. Radha and Krishna sit on a large white lotus among swans. An old sage sits on the left bank, Vallabhacharya with a written page on the right.",
+    "kind": "slide",
+    "focus": { "x": 50, "y": 80 },
+    "note": "Slide 8 of the post “The Twelve Forests of Vraj”, 7 September 2026. Study: originals/groves-8.jpg. The reading shows rows 890–1800 (03.webp)."
+  },
+  "/art/twelve-forests/04.webp": {
+    "width": 1440,
+    "height": 480,
+    "alt": "Indra bows before Krishna and the cow Surabhi at the water.",
+    "kind": "painting",
+    "focus": { "x": 50, "y": 50 },
+    "note": "Slide 9 of the post “The Twelve Forests of Vraj”, 7 September 2026. Study: originals/groves-9.jpg, rows 1320–1800, the part the reading shows. Whole slide with its text: scan-04.webp. The text between the ornaments is cut out and transparent: set the picture on the slide's own ground, rgb(155 35 63). 1440 × 480 px: a larger original is needed for anything wider."
+  },
+  "/art/twelve-forests/scan-04.webp": {
+    "width": 1440,
+    "height": 1800,
+    "alt": "The whole slide on Kamyavana, with its text above the painting. Indra bows before Krishna and the cow Surabhi at the water.",
+    "kind": "slide",
+    "focus": { "x": 50, "y": 80 },
+    "note": "Slide 9 of the post “The Twelve Forests of Vraj”, 7 September 2026. Study: originals/groves-9.jpg. The reading shows rows 1320–1800 (04.webp)."
+  },
+  "/art/twelve-forests/05.webp": {
+    "width": 1440,
+    "height": 825,
+    "alt": "Krishna stands by the cow Bahula and her calf. Across the pond a tiger leaps, and an old man sits with folded hands.",
+    "kind": "painting",
+    "focus": { "x": 45, "y": 50 },
+    "note": "Slide 10 of the post “The Twelve Forests of Vraj”, 7 September 2026. Study: originals/groves-10.jpg, rows 975–1800, the part the reading shows. Whole slide with its text: scan-05.webp. The text between the ornaments is cut out and transparent: set the picture on the slide's own ground, rgb(155 35 63). 1440 × 825 px: a larger original is needed for anything wider."
+  },
+  "/art/twelve-forests/scan-05.webp": {
+    "width": 1440,
+    "height": 1800,
+    "alt": "The whole slide on Bahulavana, with its text above the painting. Krishna stands by the cow Bahula and her calf. Across the pond a tiger leaps, and an old man sits with folded hands.",
+    "kind": "slide",
+    "focus": { "x": 50, "y": 80 },
+    "note": "Slide 10 of the post “The Twelve Forests of Vraj”, 7 September 2026. Study: originals/groves-10.jpg. The reading shows rows 975–1800 (05.webp)."
+  },
+  "/art/twelve-forests/06.webp": {
+    "width": 1440,
+    "height": 950,
+    "alt": "Balaram and Krishna play their flutes by the river, with cows and cowherd boys around them.",
+    "kind": "painting",
+    "focus": { "x": 50, "y": 50 },
+    "note": "Slide 11 of the post “The Twelve Forests of Vraj”, 7 September 2026. Study: originals/groves-11.jpg, rows 850–1800, the part the reading shows. Whole slide with its text: scan-06.webp. Its ground is rgb(155 35 63)."
+  },
+  "/art/twelve-forests/scan-06.webp": {
+    "width": 1440,
+    "height": 1800,
+    "alt": "The whole slide on Bhadravana, with its text above the painting. Balaram and Krishna play their flutes by the river, with cows and cowherd boys around them.",
+    "kind": "slide",
+    "focus": { "x": 50, "y": 80 },
+    "note": "Slide 11 of the post “The Twelve Forests of Vraj”, 7 September 2026. Study: originals/groves-11.jpg. The reading shows rows 850–1800 (06.webp)."
+  },
+  "/art/twelve-forests/07.webp": {
+    "width": 1440,
+    "height": 850,
+    "alt": "Krishna places a small deity in the outstretched hands of Lokanath Goswami.",
+    "kind": "painting",
+    "focus": { "x": 45, "y": 50 },
+    "note": "Slide 12 of the post “The Twelve Forests of Vraj”, 7 September 2026. Study: originals/groves-12.jpg, rows 950–1800, the part the reading shows. Whole slide with its text: scan-07.webp. The text between the ornaments is cut out and transparent: set the picture on the slide's own ground, rgb(155 35 63). 1440 × 850 px: a larger original is needed for anything wider."
+  },
+  "/art/twelve-forests/scan-07.webp": {
+    "width": 1440,
+    "height": 1800,
+    "alt": "The whole slide on Khadiravana, with its text above the painting. Krishna places a small deity in the outstretched hands of Lokanath Goswami.",
+    "kind": "slide",
+    "focus": { "x": 50, "y": 80 },
+    "note": "Slide 12 of the post “The Twelve Forests of Vraj”, 7 September 2026. Study: originals/groves-12.jpg. The reading shows rows 950–1800 (07.webp)."
+  },
+  "/art/twelve-forests/08.webp": {
+    "width": 1440,
+    "height": 900,
+    "alt": "The women of Gokul bathe the baby Krishna in a basin hung with garlands.",
+    "kind": "painting",
+    "focus": { "x": 50, "y": 50 },
+    "note": "Slide 13 of the post “The Twelve Forests of Vraj”, 7 September 2026. Study: originals/groves-13.jpg, rows 900–1800, the part the reading shows. Whole slide with its text: scan-08.webp. The text between the ornaments is cut out and transparent: set the picture on the slide's own ground, rgb(155 35 63)."
+  },
+  "/art/twelve-forests/scan-08.webp": {
+    "width": 1440,
+    "height": 1800,
+    "alt": "The whole slide on Mahavana, with its text above the painting. The women of Gokul bathe the baby Krishna in a basin hung with garlands.",
+    "kind": "slide",
+    "focus": { "x": 50, "y": 80 },
+    "note": "Slide 13 of the post “The Twelve Forests of Vraj”, 7 September 2026. Study: originals/groves-13.jpg. The reading shows rows 900–1800 (08.webp)."
+  },
+  "/art/twelve-forests/09.webp": {
+    "width": 1440,
+    "height": 930,
+    "alt": "Radha, Krishna and the gopis in a long wooden boat among lotuses.",
+    "kind": "painting",
+    "focus": { "x": 50, "y": 50 },
+    "note": "Slide 14 of the post “The Twelve Forests of Vraj”, 7 September 2026. Study: originals/groves-14.jpg, rows 870–1800, the part the reading shows. Whole slide with its text: scan-09.webp. Its ground is rgb(155 35 63)."
+  },
+  "/art/twelve-forests/scan-09.webp": {
+    "width": 1440,
+    "height": 1800,
+    "alt": "The whole slide on Lohavana, with its text above the painting. Radha, Krishna and the gopis in a long wooden boat among lotuses.",
+    "kind": "slide",
+    "focus": { "x": 50, "y": 80 },
+    "note": "Slide 14 of the post “The Twelve Forests of Vraj”, 7 September 2026. Study: originals/groves-14.jpg. The reading shows rows 870–1800 (09.webp)."
+  },
+  "/art/twelve-forests/10.webp": {
+    "width": 1440,
+    "height": 820,
+    "alt": "Lakshmi sits on a pink lotus between two white peacocks.",
+    "kind": "painting",
+    "focus": { "x": 50, "y": 45 },
+    "note": "Slide 15 of the post “The Twelve Forests of Vraj”, 7 September 2026. Study: originals/groves-15.jpg, rows 980–1800, the part the reading shows. Whole slide with its text: scan-10.webp. Its ground is rgb(155 35 63). 1440 × 820 px: a larger original is needed for anything wider."
+  },
+  "/art/twelve-forests/scan-10.webp": {
+    "width": 1440,
+    "height": 1800,
+    "alt": "The whole slide on Bilvavana, with its text above the painting. Lakshmi sits on a pink lotus between two white peacocks.",
+    "kind": "slide",
+    "focus": { "x": 50, "y": 80 },
+    "note": "Slide 15 of the post “The Twelve Forests of Vraj”, 7 September 2026. Study: originals/groves-15.jpg. The reading shows rows 980–1800 (10.webp)."
+  },
+  "/art/twelve-forests/11.webp": {
+    "width": 1440,
+    "height": 925,
+    "alt": "Brahma marries the children Radha and Krishna under a great banyan.",
+    "kind": "painting",
+    "focus": { "x": 50, "y": 45 },
+    "note": "Slide 16 of the post “The Twelve Forests of Vraj”, 7 September 2026. Study: originals/groves-16.jpg, rows 875–1800, the part the reading shows. Whole slide with its text: scan-11.webp. Its ground is rgb(155 35 63)."
+  },
+  "/art/twelve-forests/scan-11.webp": {
+    "width": 1440,
+    "height": 1800,
+    "alt": "The whole slide on Bhandiravana, with its text above the painting. Brahma marries the children Radha and Krishna under a great banyan.",
+    "kind": "slide",
+    "focus": { "x": 50, "y": 80 },
+    "note": "Slide 16 of the post “The Twelve Forests of Vraj”, 7 September 2026. Study: originals/groves-16.jpg. The reading shows rows 875–1800 (11.webp)."
+  },
+  "/art/twelve-forests/12.webp": {
+    "width": 1440,
+    "height": 710,
+    "alt": "Vrinda Devi holds a small bird. A deer, a rabbit and a peacock have come to her.",
+    "kind": "painting",
+    "focus": { "x": 50, "y": 50 },
+    "note": "Slide 17 of the post “The Twelve Forests of Vraj”, 7 September 2026. Study: originals/groves-17.jpg, rows 1090–1800, the part the reading shows. Whole slide with its text: scan-12.webp. The text between the ornaments is cut out and transparent: set the picture on the slide's own ground, rgb(155 35 63). 1440 × 710 px: a larger original is needed for anything wider."
+  },
+  "/art/twelve-forests/scan-12.webp": {
+    "width": 1440,
+    "height": 1800,
+    "alt": "The whole slide on Vrindavana, with its text above the painting. Vrinda Devi holds a small bird. A deer, a rabbit and a peacock have come to her.",
+    "kind": "slide",
+    "focus": { "x": 50, "y": 80 },
+    "note": "Slide 17 of the post “The Twelve Forests of Vraj”, 7 September 2026. Study: originals/groves-17.jpg. The reading shows rows 1090–1800 (12.webp)."
+  },
+  "/art/twelve-forests/13.webp": {
+    "width": 1440,
+    "height": 1800,
+    "alt": "Krishna with his flute, a peacock feather in his crown and a garland of flowers around his neck.",
+    "kind": "painting",
+    "focus": { "x": 50, "y": 40 },
+    "note": "Slide 18 of the post “The Twelve Forests of Vraj”, 7 September 2026. Study: originals/groves-18.jpg, whole."
+  },
+  "/art/scenes/river.webp": {
+    "width": 2000,
+    "height": 667,
+    "alt": "Sunrise on a river. A man stands in a narrow boat before a large red sun. On the right, steps lead up to temples with red flags; above hang the leaves of a pipal tree. Print.",
+    "kind": "print",
+    "focus": { "x": 62, "y": 55 },
+    "note": "Opens Home. Study: blockprint.png (2172 × 724), whole width, no filter. Made for the study: no real place. 2000 × 667 px: a larger original is needed for anything wider."
+  },
+  "/art/scenes/doors.webp": {
+    "width": 1672,
+    "height": 941,
+    "alt": "Two golden peacocks face each other across a sun, among flowers and leaves on dark blue.",
+    "kind": "scene",
+    "focus": { "x": 50, "y": 35 },
+    "note": "The study's intro at sunrise: threshold.webp, opened along the middle like two doors."
+  },
+  "/art/scenes/panorama-morgaon.webp": {
+    "width": 308,
+    "height": 308,
+    "alt": "A white temple with orange flags behind a field of ripe wheat. Print.",
+    "kind": "print",
+    "focus": { "x": 58, "y": 50 },
+    "note": "Panorama, first scene, and its round print. Study: place-prints.png, row 1, column 2. The same picture as /art/prints/morgaon.webp. Only 308 × 308 px: a larger original is needed."
+  },
+  "/art/scenes/panorama-vraj.webp": {
+    "width": 309,
+    "height": 308,
+    "alt": "A peacock sits in a tree above a winding river, the sun low behind it. Print.",
+    "kind": "print",
+    "focus": { "x": 48, "y": 42 },
+    "note": "Panorama, second scene (enlarged 1.11 times), and its round print. Study: place-prints.png, row 1, column 1. The same picture as /art/prints/vraj.webp. Only 309 × 308 px: a larger original is needed."
+  },
+  "/art/scenes/panorama-night-sea.webp": {
+    "width": 309,
+    "height": 310,
+    "alt": "A red sun above dark waves, with leaves and stars in the night sky. Print.",
+    "kind": "print",
+    "focus": { "x": 49, "y": 42 },
+    "note": "Panorama, third scene (enlarged 1.11 times), and its round print. Study: place-prints.png, row 4, column 4. The same picture as /art/prints/night.webp. Only 309 × 310 px: a larger original is needed."
+  },
+  "/art/scenes/panorama-river-bank.webp": {
+    "width": 883,
+    "height": 438,
+    "alt": "An oil lamp burns on stone steps by a lake full of lotuses. The full moon stands above a temple on the far shore.",
+    "kind": "scene",
+    "focus": { "x": 55, "y": 50 },
+    "note": "Panorama, fourth scene. Study: repose.webp, row 2, column 2; its left side fades out: linear-gradient(90deg, transparent, .133 at 15%, .733 at 33%, black at 46%). Only 883 × 438 px: a larger original is needed."
+  },
+  "/art/scenes/panorama-river-bank-round.webp": {
+    "width": 437,
+    "height": 437,
+    "alt": "A temple on the far shore of a lake full of lotuses, at night.",
+    "kind": "scene",
+    "focus": { "x": 50, "y": 50 },
+    "note": "Panorama, round print of the fourth scene. Study: repose.webp, columns 1136–1573, rows 448–885. Only 437 × 437 px: a larger original is needed."
+  },
+  "/art/scenes/arch-ashtavinayak.webp": {
+    "width": 980,
+    "height": 1175,
+    "alt": "Forms of Ganesha in two rows, among green leaves and white flowers.",
+    "kind": "painting",
+    "focus": { "x": 50, "y": 45 },
+    "note": "Paper Theatre, first arch. Study: originals/eight-1.jpg, columns 230–1210, rows 59–1234 (shown enlarged 1.47 times)."
+  },
+  "/art/scenes/arch-twelve-forests.webp": {
+    "width": 980,
+    "height": 1175,
+    "alt": "The Yamuna flows between lotus petals with scenes from the forests of Vraj.",
+    "kind": "painting",
+    "focus": { "x": 50, "y": 45 },
+    "note": "Paper Theatre, second arch. Study: originals/groves-1.jpg, columns 230–1210, rows 59–1234 (shown enlarged 1.47 times)."
+  },
+  "/art/scenes/arch-constellation.webp": {
+    "width": 258,
+    "height": 310,
+    "alt": "A red sun above dark waves, with leaves and stars in the night sky. Print.",
+    "kind": "print",
+    "focus": { "x": 50, "y": 42 },
+    "note": "Paper Theatre, third arch: the middle of the night print. Study: place-prints.png, row 4, column 4, columns 966–1224. Only 258 × 310 px: a larger original is needed."
+  },
+  "/art/scenes/arch-river.webp": {
+    "width": 369,
+    "height": 437,
+    "alt": "A temple on the far shore of a lake full of lotuses, at night.",
+    "kind": "scene",
+    "focus": { "x": 50, "y": 50 },
+    "note": "Paper Theatre, fourth arch. Study: repose.webp, columns 1180–1549, rows 448–885. Only 369 × 437 px: a larger original is needed."
+  },
+  "/art/scenes/night-sea.webp": {
+    "width": 309,
+    "height": 310,
+    "alt": "A red sun above dark waves, with leaves and stars in the night sky. Print.",
+    "kind": "print",
+    "focus": { "x": 49, "y": 42 },
+    "note": "Ground of the Constellation, stretched to about 1014 × 709 px under a fine grain. The moving sun is the flat red of this print, rgb(206 72 45) at 91 %, in a circle. Study: place-prints.png, row 4, column 4. The same picture as /art/prints/night.webp. Only 309 × 310 px: a larger original is needed."
+  },
+  "/art/scenes/stars.webp": {
+    "width": 1536,
+    "height": 1024,
+    "alt": "",
+    "kind": "scene",
+    "focus": { "x": 50, "y": 50 },
+    "note": "Ground of Lives Intertwined: a dark blue night sky with a crescent moon at the top left and a small temple at the bottom right. Study: skyprint.webp, stretched to the whole area under linear-gradient(rgba(4 30 42 / .22), rgba(3 24 39 / .14))."
+  },
+  "/art/scenes/lotus-pond.webp": {
+    "width": 1536,
+    "height": 1024,
+    "alt": "",
+    "kind": "scene",
+    "focus": { "x": 50, "y": 50 },
+    "note": "Ground of the pond: pale green water, with lotus leaves, buds and two flowers painted around its edge. Study: lotus.png, stretched to 1440 × 792."
+  },
+  "/art/scenes/sitting-dawn-wash.webp": {
+    "width": 882,
+    "height": 439,
+    "alt": "Seen from behind, a man in white with a headcloth sits under a flowering tree by a lake. The sun rises, and a small temple stands on the far shore.",
+    "kind": "scene",
+    "focus": { "x": 72, "y": 55 },
+    "note": "Sitting with Baba, version “lotus wash”, morning. Study: repose.webp, row 1, column 1. The study means Shirdi Sai Baba, seen from behind. Generated for the study. Only 882 × 439 px: a larger original is needed."
+  },
+  "/art/scenes/sitting-dusk-wash.webp": {
+    "width": 883,
+    "height": 439,
+    "alt": "Seen from behind, a man in white with a headcloth sits under a flowering tree by a lake. The sky is pink, the sun sets behind the hills.",
+    "kind": "scene",
+    "focus": { "x": 72, "y": 55 },
+    "note": "Sitting with Baba, version “lotus wash”, evening. Study: repose.webp, row 1, column 2. The study means Shirdi Sai Baba, seen from behind. Generated for the study. Only 883 × 439 px: a larger original is needed."
+  },
+  "/art/scenes/sitting-night-wash.webp": {
+    "width": 882,
+    "height": 438,
+    "alt": "Seen from behind, a man in white with a headcloth sits under a flowering tree by a lake at night, under a full moon.",
+    "kind": "scene",
+    "focus": { "x": 72, "y": 55 },
+    "note": "Sitting with Baba, version “lotus wash”, night. Study: repose.webp, row 2, column 1. The study means Shirdi Sai Baba, seen from behind. Generated for the study. Only 882 × 438 px: a larger original is needed."
+  },
+  "/art/scenes/sitting-river-wash.webp": {
+    "width": 883,
+    "height": 438,
+    "alt": "An oil lamp burns on stone steps by a lake full of lotuses. The full moon stands above a temple on the far shore.",
+    "kind": "scene",
+    "focus": { "x": 60, "y": 55 },
+    "note": "Sitting with the other saints, version “lotus wash”. Study: repose.webp, row 2, column 2. The same picture as panorama-river-bank.webp. Only 883 × 438 px: a larger original is needed."
+  },
+  "/art/scenes/sitting-dawn-painting.webp": {
+    "width": 1774,
+    "height": 887,
+    "alt": "Seen from behind, a man in white with a headcloth sits on a stone under a great old tree and looks over a village at sunrise.",
+    "kind": "scene",
+    "focus": { "x": 70, "y": 55 },
+    "note": "Sitting with Baba, the original painting, morning. Study: dawn.png. The study means Shirdi Sai Baba, seen from behind. Generated for the study. 1774 × 887 px: a larger original is needed for anything wider."
+  },
+  "/art/scenes/sitting-dusk-painting.webp": {
+    "width": 1774,
+    "height": 887,
+    "alt": "Seen from behind, a man with a headcloth sits on a stone under a great old tree. The evening sky is red, and lights go on in the village below.",
+    "kind": "scene",
+    "focus": { "x": 70, "y": 55 },
+    "note": "Sitting with Baba, the original painting, evening. Study: dusk.png. The study means Shirdi Sai Baba, seen from behind. Generated for the study. 1774 × 887 px: a larger original is needed for anything wider."
+  },
+  "/art/scenes/sitting-night-painting.webp": {
+    "width": 1774,
+    "height": 887,
+    "alt": "Seen from behind, a man in white with a headcloth sits on a stone under a great old tree at night. A small lamp burns at his feet, and the windows of the village are lit.",
+    "kind": "scene",
+    "focus": { "x": 70, "y": 55 },
+    "note": "Sitting with Baba, the original painting, night. Study: night.png. Also on the card “Experiences” of his profile, there at 63% 50% under linear-gradient(rgba(7 21 36 / .25), rgba(7 21 36 / .58)). The study means Shirdi Sai Baba, seen from behind. Generated for the study. 1774 × 887 px: a larger original is needed for anything wider."
+  },
+  "/art/scenes/sitting-river-painting.webp": {
+    "width": 1774,
+    "height": 887,
+    "alt": "An oil lamp and white flowers on stone steps by a wide river at night. A bright star stands above the lit temples on the other bank.",
+    "kind": "scene",
+    "focus": { "x": 70, "y": 60 },
+    "note": "Sitting with the other saints, the original painting. Study: river.png. Generated for the study. 1774 × 887 px: a larger original is needed for anything wider."
+  },
+  "/art/scenes/forest-01.webp": {
+    "width": 763,
+    "height": 507,
+    "alt": "Krishna lets honey run from his hand into a pot. Dhruv sits opposite him with folded hands. A peacock and a deer are near.",
+    "kind": "painting",
+    "focus": { "x": 45, "y": 50 },
+    "note": "The Twelve Forests, stop 1, version “lotus wash”. Study: vana0.webp, row 1, column 1. Only 763 × 507 px: a larger original is needed."
+  },
+  "/art/scenes/forest-02.webp": {
+    "width": 763,
+    "height": 507,
+    "alt": "Krishna and Balaram throw two donkey demons into the air among palm trees.",
+    "kind": "painting",
+    "focus": { "x": 50, "y": 45 },
+    "note": "The Twelve Forests, stop 2, version “lotus wash”. Study: vana0.webp, row 1, column 2. Only 763 × 507 px: a larger original is needed."
+  },
+  "/art/scenes/forest-03.webp": {
+    "width": 763,
+    "height": 507,
+    "alt": "Radha and Krishna sit on a large pink lotus between two white swans.",
+    "kind": "painting",
+    "focus": { "x": 48, "y": 45 },
+    "note": "The Twelve Forests, stop 3, version “lotus wash”. Study: vana0.webp, row 2, column 1. Only 763 × 507 px: a larger original is needed."
+  },
+  "/art/scenes/forest-04.webp": {
+    "width": 763,
+    "height": 507,
+    "alt": "Indra kneels before Krishna with folded hands. The cow Surabhi and her calf stand beside Krishna, a white elephant behind Indra.",
+    "kind": "painting",
+    "focus": { "x": 50, "y": 50 },
+    "note": "The Twelve Forests, stop 4, version “lotus wash”. Study: vana0.webp, row 2, column 2. Only 763 × 507 px: a larger original is needed."
+  },
+  "/art/scenes/forest-05.webp": {
+    "width": 763,
+    "height": 507,
+    "alt": "Krishna stands by the cow Bahula and her calf. Across the pond a tiger leaps.",
+    "kind": "painting",
+    "focus": { "x": 35, "y": 45 },
+    "note": "The Twelve Forests, stop 5, version “lotus wash”. Study: vana1.webp, row 1, column 1. Only 763 × 507 px: a larger original is needed."
+  },
+  "/art/scenes/forest-06.webp": {
+    "width": 763,
+    "height": 507,
+    "alt": "Balaram and Krishna sit on the grass and play their flutes, cows around them.",
+    "kind": "painting",
+    "focus": { "x": 52, "y": 45 },
+    "note": "The Twelve Forests, stop 6, version “lotus wash”. Study: vana1.webp, row 1, column 2. Only 763 × 507 px: a larger original is needed."
+  },
+  "/art/scenes/forest-07.webp": {
+    "width": 763,
+    "height": 507,
+    "alt": "Krishna places a small deity in the outstretched hands of the old Lokanath Goswami. A woman with folded hands stands behind Krishna.",
+    "kind": "painting",
+    "focus": { "x": 52, "y": 50 },
+    "note": "The Twelve Forests, stop 7, version “lotus wash”. Study: vana1.webp, row 2, column 1. Only 763 × 507 px: a larger original is needed."
+  },
+  "/art/scenes/forest-08.webp": {
+    "width": 763,
+    "height": 507,
+    "alt": "Six women bathe the baby Krishna in a golden basin hung with garlands.",
+    "kind": "painting",
+    "focus": { "x": 55, "y": 50 },
+    "note": "The Twelve Forests, stop 8, version “lotus wash”. Study: vana1.webp, row 2, column 2. Only 763 × 507 px: a larger original is needed."
+  },
+  "/art/scenes/forest-09.webp": {
+    "width": 763,
+    "height": 507,
+    "alt": "Krishna plays the flute in a long wooden boat. Radha and four gopis sit around him.",
+    "kind": "painting",
+    "focus": { "x": 54, "y": 45 },
+    "note": "The Twelve Forests, stop 9, version “lotus wash”. Study: vana2.webp, row 1, column 1. The Return shows it once more. Only 763 × 507 px: a larger original is needed."
+  },
+  "/art/scenes/forest-10.webp": {
+    "width": 763,
+    "height": 507,
+    "alt": "Lakshmi sits on a pink lotus between two white peacocks.",
+    "kind": "painting",
+    "focus": { "x": 50, "y": 45 },
+    "note": "The Twelve Forests, stop 10, version “lotus wash”. Study: vana2.webp, row 1, column 2. Only 763 × 507 px: a larger original is needed."
+  },
+  "/art/scenes/forest-11.webp": {
+    "width": 763,
+    "height": 507,
+    "alt": "Brahma sits under a banyan. Before him the children Radha and Krishna are married beside a small fire, with four gopis watching.",
+    "kind": "painting",
+    "focus": { "x": 52, "y": 50 },
+    "note": "The Twelve Forests, stop 11, version “lotus wash”. Study: vana2.webp, row 2, column 1. Only 763 × 507 px: a larger original is needed."
+  },
+  "/art/scenes/forest-12.webp": {
+    "width": 763,
+    "height": 507,
+    "alt": "Vrinda Devi sits on a stone with a small bird on her hand. A deer, a rabbit and a peacock look at her.",
+    "kind": "painting",
+    "focus": { "x": 52, "y": 45 },
+    "note": "The Twelve Forests, stop 12, version “lotus wash”. Study: vana2.webp, row 2, column 2. Only 763 × 507 px: a larger original is needed."
+  },
+  "/art/scenes/about-lamp.webp": {
+    "width": 1859,
+    "height": 846,
+    "alt": "An oil lamp floats on dark green water in a bowl of leaves, among marigolds, jasmine and red petals.",
+    "kind": "scene",
+    "focus": { "x": 78, "y": 50 },
+    "note": "About, version “lamp”: the opening, cover at 70% 48%. Study: offering-lamp.png. Generated for the study. 1859 × 846 px: a larger original is needed for anything wider."
+  },
+  "/art/scenes/about-anandamayi-ma.webp": {
+    "width": 1440,
+    "height": 1205,
+    "alt": "Anandamayi Ma with long dark hair, dressed in white. Black and white photograph.",
+    "kind": "photograph",
+    "focus": { "x": 49, "y": 34 },
+    "face": [0.4875, 0.3369, 0.2743, 0.3278],
+    "note": "About, version “photographs”: the opening. Study: cover-ma.jpg, rows 0–1205 of 1800. Name and dates begin below. The published portrait is the same photograph, 1200 × 1006 px."
+  },
+  "/art/scenes/about-vivekananda.webp": {
+    "width": 476,
+    "height": 647,
+    "alt": "Swami Vivekananda in a dark turban and a light robe, a dark sash over his shoulder. Black and white photograph.",
+    "kind": "photograph",
+    "focus": { "x": 55, "y": 35 },
+    "face": [0.5693, 0.3648, 0.3088, 0.2272],
+    "note": "About, version “photographs”. Study: cover-vivek.jpg (slide 10 of his published profile), columns 324–800, rows 699–1346. His published portrait is a different, coloured picture. Only 476 × 647 px: a larger original is needed."
+  },
+  "/art/scenes/about-sitaramdas.webp": {
+    "width": 1200,
+    "height": 849,
+    "alt": "Sri Sitaramdas Omkarnath laughs. He has a long white beard and a white mark on his forehead. Black and white photograph.",
+    "kind": "photograph",
+    "face": [0.5059, 0.3836, 0.3565, 0.5038],
+    "note": "About, version “photographs”. The published portrait, hindusaints.org/media/media/2026-07-31/sri-sitaramdas-omkarnath-portrait-42c4e5fb-0715-4873-9b30-23c44e0799de.jpg. The study has it in 1000 × 708 px. The page may as well use the portrait of the saint's own record. Only 1200 × 849 px: a larger original is needed."
+  },
+  "/art/scenes/about-bholanath.webp": {
+    "width": 666,
+    "height": 790,
+    "alt": "Bholanath with long white hair and a long white beard, a garland of flowers around his neck. Black and white photograph.",
+    "kind": "photograph",
+    "face": [0.4098, 0.4017, 0.3659, 0.3084],
+    "note": "About, version “photographs”. The published portrait, hindusaints.org/media/media/2026-08-01/sri-ramani-mohan-chakrabarti-bholanath-portrait-e39fe700-b55e-4345-8a4d-2f1ea2ee2f23.jpg. The study has it in 666 × 790 px. The page may as well use the portrait of the saint's own record. Only 666 × 790 px: a larger original is needed."
+  },
+  "/art/scenes/about-lahiri-mahasaya.webp": {
+    "width": 875,
+    "height": 1057,
+    "alt": "Lahiri Mahasaya sits cross-legged and bare-chested, his hands folded in his lap. Old photograph.",
+    "kind": "photograph",
+    "face": [0.5197, 0.2059, 0.203, 0.1681],
+    "note": "About, version “photographs”. The published portrait, hindusaints.org/media/media/2026-08-02/sri-lahiri-mahasaya-portrait-d6732d60-dae0-476b-a855-efe136e68b60.jpg. The study has it in 829 × 1000 px. The page may as well use the portrait of the saint's own record. Only 875 × 1057 px: a larger original is needed."
+  },
+  "/art/scenes/cave.webp": {
+    "width": 920,
+    "height": 613,
+    "alt": "View out of a dark cave over still water. Small oil lamps burn on the rocks on both sides.",
+    "kind": "scene",
+    "focus": { "x": 50, "y": 55 },
+    "note": "The study's quiet page (#quiet): cave.webp. Made for the study. Only 920 × 613 px: a larger original is needed."
+  }
+}

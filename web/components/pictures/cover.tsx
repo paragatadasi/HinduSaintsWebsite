@@ -1,6 +1,6 @@
 import { PageLink } from "@/components/actions/page-link";
 import { Icon } from "@/components/icon";
-import { liftOf } from "@/lib/design/framing";
+import { fillsCover, liftOf } from "@/lib/design/framing";
 import { arrangeName } from "@/lib/design/names";
 import { vars } from "@/lib/design/vars";
 import type { Ground, Portrait } from "@/lib/library/schema";
@@ -33,7 +33,7 @@ export function Cover({ saint: { name, href, ground, portrait, over, dates }, si
   const { lines, size } = arrangeName(name);
   const content = (
     <>
-      {portrait
+      {portrait && fillsCover(portrait)
         ? <span className={styles.picture} style={vars({ "--lift": liftOf(portrait) })}><Crop of={portrait} framing="cover" sizes={sizes} print={{ ground, toned: portrait.toned }} first={first} decorative /></span>
         : <span className={styles.blank}><Icon name="lotus" /></span>}
       {over && <span className={styles.over}>{over}</span>}
