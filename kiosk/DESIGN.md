@@ -91,7 +91,8 @@ The order of the stops is in the private `museum.json`.
 worked out from the plan itself (`content/Aisles.kt`), so it stays right when the plan changes.
 On the page of a saint the cover steps down into the paper on the right side of the screen, and
 that step holds the rooms as a faint plan, the way, and the number of the vitrine. It has the
-colour of the cover and no edge of its own: a floating box made the page worse than no plan.
+colour of the cover, shows no edge on it, and grows lighter on its way down over the paper: a
+floating box made the page worse than no plan.
 Touching it opens the museum with the same way and, where a shelf is recorded, the vitrine from
 the front, its shelves lettered from the top down.
 

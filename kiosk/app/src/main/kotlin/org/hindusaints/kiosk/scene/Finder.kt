@@ -1,9 +1,11 @@
 package org.hindusaints.kiosk.scene
 
 import android.graphics.Canvas
+import android.graphics.LinearGradient
 import android.graphics.Paint
 import android.graphics.Path
 import android.graphics.PathMeasure
+import android.graphics.Shader
 import org.hindusaints.kiosk.R
 import org.hindusaints.kiosk.content.Museum
 import org.hindusaints.kiosk.content.Vitrine
@@ -19,7 +21,8 @@ import org.hindusaints.kiosk.image.Cover
 
 /**
  * Where to find a saint. On the right side of the screen the cover steps down into the paper, and there it holds the
- * rooms as a small plan with the way from the tablet, and the number of the vitrine. It has no colour or edge of its own.
+ * rooms as a small plan with the way from the tablet, and the number of the vitrine. It has the colour of the
+ * cover, without an edge, and grows lighter on its way down over the paper.
  * Everything is measured from the edge between cover and paper, so up is less than 0.
  */
 class Finder(private val museum: Museum, private val vitrine: Vitrine, cover: Cover) {
@@ -46,6 +49,14 @@ class Finder(private val museum: Museum, private val vitrine: Vitrine, cover: Co
     private val walked = Path()
     private val going = Anim(0f)
     private val paint = Paint(Paint.ANTI_ALIAS_FLAG)
+
+    /** The colour of the cover for as long as the cover goes on, so no edge shows there, then slowly a lighter one. */
+    private val pane = Paint(Paint.DITHER_FLAG).apply {
+        val light = blend(Palette.PAPER, ground.color, if (ground.dark) 0.82f else 0.62f)
+        val steps = 8
+        val colors = IntArray(steps + 1) { step -> (step / steps.toFloat()).let { blend(ground.color, light, it * it * (3f - 2f * it)) } }
+        shader = LinearGradient(0f, 0f, 0f, below, colors, null, Shader.TileMode.CLAMP)
+    }
     private val line = Paint(Paint.ANTI_ALIAS_FLAG).apply {
         style = Paint.Style.STROKE
         strokeCap = Paint.Cap.ROUND
@@ -65,8 +76,8 @@ class Finder(private val museum: Museum, private val vitrine: Vitrine, cover: Co
         val gone = going.value
         val words = ground.words
         val strong = if (ground.dark) Palette.CREAM else Palette.SUN
-        paint.color = ground.color.withAlpha(alpha)
-        canvas.drawRect(left, 0f, Screen.WIDTH, below, paint)
+        pane.alpha = (255 * alpha).toInt()
+        canvas.drawRect(left, above, Screen.WIDTH, below, pane)
         canvas.save()
         canvas.translate(left + RIM + 6f, above + RIM)
         paint.color = words.withAlpha(alpha * if (ground.dark) 0.18f else 0.12f)
@@ -101,5 +112,10 @@ class Finder(private val museum: Museum, private val vitrine: Vitrine, cover: Co
         const val COLUMN = 130f
         const val QUIET = 0.8f
         const val SEAM = 0.9f
+
+        fun blend(one: Int, other: Int, part: Float): Int {
+            fun channel(at: Int) = ((one ushr at and 0xFF) * (1f - part) + (other ushr at and 0xFF) * part).toInt() shl at
+            return 0xFF shl 24 or channel(16) or channel(8) or channel(0)
+        }
     }
 }
