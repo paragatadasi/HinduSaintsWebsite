@@ -12,17 +12,15 @@ import org.hindusaints.kiosk.core.Palette
 import org.hindusaints.kiosk.core.Screen
 import org.hindusaints.kiosk.core.Type
 import org.hindusaints.kiosk.core.Words
-import org.hindusaints.kiosk.core.drawTextRight
 import org.hindusaints.kiosk.core.fit
 import org.hindusaints.kiosk.core.ramp
 import org.hindusaints.kiosk.core.withAlpha
 import org.hindusaints.kiosk.image.Cover
-import kotlin.math.min
 
 /**
- * Where to find a saint, printed on the foot of the cover. A small caption on the line of the dates says the
- * vitrine, and the rooms stand beside it in the cover's own colour, so faint that only the way from the tablet is seen.
- * It has no box, no colours of its own, and never touches the edge between cover and paper. Drawn from there: up is less than 0.
+ * Where to find a saint. On the right side of the screen the cover steps down into the paper, and there it holds the
+ * rooms as a small plan with the way from the tablet, and the number of the vitrine. It has no colour or edge of its own.
+ * Everything is measured from the edge between cover and paper, so up is less than 0.
  */
 class Finder(private val museum: Museum, private val vitrine: Vitrine, cover: Cover) {
     private val ground = cover.ground
@@ -30,23 +28,19 @@ class Finder(private val museum: Museum, private val vitrine: Vitrine, cover: Co
     private val here = museum.landmarks.firstOrNull { it.here }?.area
     private val rows = (here?.let { it.top + it.high / 2 } ?: museum.rows) - top
     private val columns = museum.vitrines.maxOf { it.area.left + it.area.wide }
+    private val cell = (HIGH - 2 * RIM) / rows
+    private val number = vitrine.number
+    private val word = Words[R.string.vitrine, ""].trim()
+    private val start = Words[R.string.you_are_here]
+    private val large = Type.serif(84f)
+    private val leaning = Type.italic(30f)
+    private val text = RIM + 6f + columns * cell + 30f
 
-    /** A long name comes first: the plan stays below it. */
-    private val high = min(HIGH, Cover.HIGH - FOOT - cover.nameFoot(Screen.WIDTH - Screen.EDGE - columns * HIGH / rows - 24f - (Screen.EDGE - Cover.SIDE)))
-    private val cell = high / rows
-    private val planTop = -FOOT - high
-    private val planLeft = Screen.WIDTH - Screen.EDGE - columns * cell
+    val left = Screen.WIDTH - Screen.EDGE - COLUMN - text
 
-    private val name = Words[R.string.vitrine, vitrine.number]
-    private val nameEnd = planLeft - GAP
-    private val type = Type.italic(SIZE).fit(name, nameEnd - (cover.datesEnd + Screen.EDGE - Cover.SIDE) - 36f, SIZE)
-
-    /** What can be touched. */
-    val left = nameEnd - type.measureText(name) - 24f
-    val above = planTop - 14f
-
-    /** The plan alone. */
-    val plan get() = planLeft - GAP
+    /** Long dates keep their line to themselves. */
+    val above = (if (cover.datesEnd - Cover.SIDE + Screen.EDGE > left - 24f) Cover.DATES + 30f else Cover.TITLE + 46f) - Cover.HIGH
+    val below = above + HIGH
 
     private val way = PathMeasure()
     private val walked = Path()
@@ -56,9 +50,8 @@ class Finder(private val museum: Museum, private val vitrine: Vitrine, cover: Co
         style = Paint.Style.STROKE
         strokeCap = Paint.Cap.ROUND
         strokeJoin = Paint.Join.ROUND
-        strokeWidth = if (high < HIGH / 2) 2.8f else 3.4f
+        strokeWidth = 3.2f
     }
-
     init {
         val path = Path()
         museum.way(vitrine).chunked(2).forEachIndexed { index, (x, y) -> if (index == 0) path.moveTo(x * cell, (y - top) * cell) else path.lineTo(x * cell, (y - top) * cell) }
@@ -70,11 +63,13 @@ class Finder(private val museum: Museum, private val vitrine: Vitrine, cover: Co
         // The way is walked once, when the page has opened.
         if (alpha >= 1f && going.target == 0f) going.to(1f, 900f)
         val gone = going.value
+        val words = ground.words
         val strong = if (ground.dark) Palette.CREAM else Palette.SUN
-        canvas.drawTextRight(name, nameEnd, Cover.DATES - Cover.HIGH, type.apply { color = ground.words.withAlpha(alpha * QUIET) })
+        paint.color = ground.color.withAlpha(alpha)
+        canvas.drawRect(left, 0f, Screen.WIDTH, below, paint)
         canvas.save()
-        canvas.translate(planLeft, planTop)
-        paint.color = ground.words.withAlpha(alpha * if (ground.dark) 0.17f else 0.11f)
+        canvas.translate(left + RIM + 6f, above + RIM)
+        paint.color = words.withAlpha(alpha * if (ground.dark) 0.18f else 0.12f)
         for (each in museum.vitrines) drawVitrine(canvas, each)
         paint.color = strong.withAlpha(alpha * ramp(gone, 0.75f, 1f))
         drawVitrine(canvas, vitrine)
@@ -82,10 +77,14 @@ class Finder(private val museum: Museum, private val vitrine: Vitrine, cover: Co
         way.getSegment(0f, way.length * ramp(gone, 0f, 0.85f), walked, true)
         canvas.drawPath(walked, line.apply { color = strong.withAlpha(alpha) })
         if (here != null) {
+            val x = (here.left + Museum.HERE) * cell
             paint.color = strong.withAlpha(alpha)
-            canvas.drawCircle((here.left + Museum.HERE) * cell, rows * cell, line.strokeWidth * 2.1f, paint)
+            canvas.drawCircle(x, rows * cell, 7f, paint)
+            canvas.drawText(start, x + 18f, rows * cell + 8f, leaning.fit(start, Screen.WIDTH - Screen.EDGE - left - RIM - 6f - x - 18f, 26f).apply { color = words.withAlpha(alpha * QUIET) })
         }
         canvas.restore()
+        canvas.drawText(word, left + text, above + RIM + 23f, leaning.fit(word, COLUMN, 30f).apply { color = words.withAlpha(alpha * QUIET) })
+        canvas.drawText(number, left + text - 3f, above + RIM + 100f, large.apply { color = words.withAlpha(alpha) })
     }
 
     private fun drawVitrine(canvas: Canvas, each: Vitrine) {
@@ -95,15 +94,12 @@ class Finder(private val museum: Museum, private val vitrine: Vitrine, cover: Co
     }
 
     private companion object {
-        const val HIGH = 350f
+        const val HIGH = 324f
+        const val RIM = 28f
 
-        /** The plan ends this far above the edge of the cover. */
-        const val FOOT = 30f
-        const val SIZE = 34f
-
-        /** The caption stays behind the name and the dates. */
-        const val QUIET = 0.72f
-        const val GAP = 26f
+        /** Room for the number. */
+        const val COLUMN = 130f
+        const val QUIET = 0.8f
         const val SEAM = 0.9f
     }
 }

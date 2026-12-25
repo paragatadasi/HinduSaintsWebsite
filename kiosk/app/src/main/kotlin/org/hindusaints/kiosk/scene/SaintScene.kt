@@ -58,7 +58,7 @@ class SaintScene(stage: Stage, private val person: Stop.Person, from: Origin?) :
     private val finder = stage.archive?.museum?.let { museum -> museum.home(saint)?.let { Finder(museum, it, cover) } }
 
     /** "Virpur" says nothing new beside "Rajkot / Virpur". */
-    private val facts = (saint.places.map { it.name } + saint.traditions.map { it.name }).let { all -> all.filterIndexed { index, name -> all.withIndex().none { (other, longer) -> other != index && name in longer && (longer != name || other < index) } } }.joinToString("  ·  ").takeIf { it.isNotEmpty() }?.let { TextBlock(it, Type.italic(33f, Palette.CLAY), COLUMN, 2, lineSpacing = 1.16f) }
+    private val facts = (saint.places.map { it.name } + saint.traditions.map { it.name }).let { all -> all.filterIndexed { index, name -> all.withIndex().none { (other, longer) -> other != index && name in longer && (longer != name || other < index) } } }.joinToString("  ·  ").takeIf { it.isNotEmpty() }?.let { TextBlock(it, Type.italic(33f, Palette.CLAY), if (finder != null) finder.left - 30f - Screen.EDGE else COLUMN, if (finder != null) 4 else 2, lineSpacing = 1.16f) }
     private val about = saint.about?.let { TextBlock(set(it), Type.serif(38f), COLUMN, lineSpacing = 1.36f) }
     private val reading = Words.heading(if (post == null && reels.isNotEmpty()) R.string.the_reels else R.string.the_post, 58f, 560f)
     private val meeting = Words.heading(R.string.meet_next, 58f)
@@ -70,7 +70,7 @@ class SaintScene(stage: Stage, private val person: Stop.Person, from: Origin?) :
 
     // Everything on the paper, from top to bottom. The paper begins where the cover ends.
     private val factsTop = 46f
-    private val postTop = factsTop + (facts?.let { it.height + 44f } ?: 0f)
+    private val postTop = max(factsTop + (facts?.let { it.height + 44f } ?: 0f), finder?.let { it.below + 20f } ?: 0f)
     private val pagesTop = postTop + 88f
     private val aboutTop = if (cells.isNotEmpty()) pagesTop + PAGE_HIGH + 64f else postTop + 6f
     private val kinTop = aboutTop + (about?.let { it.height + 74f } ?: 0f)
@@ -217,7 +217,7 @@ class SaintScene(stage: Stage, private val person: Stop.Person, from: Origin?) :
     }
 
     private fun drawFinder(canvas: Canvas, alpha: Float) {
-        if (paperTop > 0f) finder?.draw(canvas, alpha)
+        if (finder != null && paperTop + finder.below > 0f) finder?.draw(canvas, alpha)
     }
 
     private fun drawPost(canvas: Canvas) {
@@ -278,7 +278,7 @@ class SaintScene(stage: Stage, private val person: Stop.Person, from: Origin?) :
         }
         // The heading of the post opens it as well.
         val heading = cells.isNotEmpty() && calm && at in postTop - 20f..pagesTop - 10f
-        val visit = finder != null && calm && x > finder.left && at in finder.above..0f
+        val visit = finder != null && calm && x > finder.left && at in finder.above..finder.below
         scroll.hold()
         val grip = object : Grip() {
             private var decided = false
@@ -334,7 +334,7 @@ class SaintScene(stage: Stage, private val person: Stop.Person, from: Origin?) :
             }
         }
         if (visit) {
-            area.set(finder!!.plan, paperTop + finder.above, Screen.WIDTH, paperTop)
+            area.set(finder!!.left, paperTop + finder.above, Screen.WIDTH, paperTop + finder.below)
             return stage.ripples.on(area, x, y, dark = cover.ground.dark, grip = grip)
         }
         val touched = if (page >= 0) pageAt(page) else if (kin != null) kinAt(saint.kin.indexOf(kin)) else return grip

@@ -89,12 +89,11 @@ The order of the stops is in the private `museum.json`.
 
 **Every vitrine has a way to it.** Whoever touches one sees the shortest way from the tablet,
 worked out from the plan itself (`content/Aisles.kt`), so it stays right when the plan changes.
-On the page of a saint a small caption on the line of the dates says the vitrine, and the rooms are
-printed beside it in the cover's own colour, so faint that only the way stands out. No box, no arrow, no
-extra colours, nothing across the edge of the cover: with any of these the page was worse than
-without a plan. Long names come first, and the plan shrinks below them. Touching it opens the
-museum with the same way and, where a shelf is recorded, the vitrine from the front, its shelves
-lettered from the top down.
+On the page of a saint the cover steps down into the paper on the right side of the screen, and
+that step holds the rooms as a faint plan, the way, and the number of the vitrine. It has the
+colour of the cover and no edge of its own: a floating box made the page worse than no plan.
+Touching it opens the museum with the same way and, where a shelf is recorded, the vitrine from
+the front, its shelves lettered from the top down.
 
 **The museum is a plan, not a list.** The rooms are seen from above, as small squares
 with narrow aisles, and the free paper goes around them. Beside the plan stand the map of
