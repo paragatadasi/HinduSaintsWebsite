@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { PageLink } from "@/components/actions/page-link";
+import { KeepsFocus } from "@/components/frame/keeps-focus";
 import { OutsideRooms } from "@/components/frame/outside-rooms";
 import { SiteFooter } from "@/components/frame/site-footer";
 import { SiteHeader } from "@/components/frame/site-header";
@@ -32,6 +33,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <OutsideRooms><SiteHeader /></OutsideRooms>
         <main id="content" tabIndex={-1}>{children}</main>
         <OutsideRooms><SiteFooter /></OutsideRooms>
+        <KeepsFocus />
       </body>
     </html>
   );

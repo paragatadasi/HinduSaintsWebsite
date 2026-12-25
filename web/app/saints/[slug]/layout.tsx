@@ -19,7 +19,6 @@ import { firstWords } from "@/lib/library/text";
 import { paramsOf } from "@/lib/params";
 import { shared } from "@/lib/share";
 import { SITE } from "@/lib/site";
-import { BackToLife } from "./back-to-life";
 import styles from "./layout.module.css";
 import { partsOf } from "./parts";
 
@@ -63,9 +62,7 @@ export default async function SaintLayout({ params, children }: LayoutProps<"/sa
         <Action href={`/sit/${slug}`}>Sit with me</Action>
         <Save bare item={{ href, title: name, kind: "Saint" }} />
       </Hero>
-      <Ribbon base={href} label={`About ${name}`} parts={partsOf(saint)} />
-      {children}
-      <BackToLife href={theLife?.href ?? href}>Back to {theLife?.words ?? shortName}</BackToLife>
+      <Ribbon base={href} label={`About ${name}`} parts={partsOf(saint)} back={`Back to ${theLife?.words ?? shortName}`}>{children}</Ribbon>
       <Remember saint={slug} />
       {draft && <DraftMark />}
     </>

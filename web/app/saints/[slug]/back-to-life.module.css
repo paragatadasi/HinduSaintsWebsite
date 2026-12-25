@@ -1,6 +1,0 @@
-.back {
-  display: grid;
-  place-items: center;
-  padding: var(--space-5) var(--gutter);
-  border-top: var(--hairline) solid var(--line);
-}

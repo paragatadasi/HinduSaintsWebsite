@@ -8,6 +8,7 @@ import { Action } from "@/components/actions/action";
 import { Choices } from "@/components/actions/choices";
 import { PageLink } from "@/components/actions/page-link";
 import { Save } from "@/components/actions/save";
+import { cameFromHere } from "@/components/frame/keeps-focus";
 import { Icon } from "@/components/icon";
 import { useNamedDeck } from "@/components/movement/use-deck";
 import { SourceLine } from "@/components/reading/source-line";
@@ -75,7 +76,7 @@ export function Room({ saint: { slug, name, href }, words, ground, ratio, rest, 
 
   /** Back to where somebody came from. The link itself leads to the saint, for everybody who came here directly. */
   const goBack = (event: MouseEvent) => {
-    if (event.metaKey || event.ctrlKey || event.shiftKey || !window.navigation?.canGoBack) return;
+    if (event.metaKey || event.ctrlKey || event.shiftKey || !cameFromHere()) return;
     event.preventDefault();
     // The address goes ahead of the page. Whoever presses twice still leaves only once.
     if (location.pathname === `/sit/${slug}`) router.back();

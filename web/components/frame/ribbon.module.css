@@ -25,6 +25,8 @@
   gap: 0.25em;
   height: 100%;
   min-width: var(--size-touch);
+  /* It stands above the line that a focused link is scrolled to. The page would move up to show what is in sight. */
+  scroll-margin-top: calc(-1 * var(--clear));
   transition: color var(--quick);
 }
 
@@ -32,8 +34,14 @@
   height: 1.7em;
 }
 
-.part:is(:hover, [aria-current]) {
+.part[aria-current] {
   color: var(--accent);
+}
+
+@media (hover: hover) {
+  .part:hover {
+    color: var(--accent);
+  }
 }
 
 .part[aria-current]::after {
@@ -41,6 +49,14 @@
   position: absolute;
   inset: auto 0 calc(-1 * var(--hairline));
   border-bottom: var(--stroke) solid var(--accent);
+}
+
+/* The end of every part but the first, so nobody has to go up to the ribbon again. */
+.back {
+  display: grid;
+  place-items: center;
+  padding: var(--space-5) var(--gutter);
+  border-top: var(--hairline) solid var(--line);
 }
 
 /* Two or three stay together in the middle of a phone. */

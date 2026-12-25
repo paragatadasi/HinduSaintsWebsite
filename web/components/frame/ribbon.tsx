@@ -3,7 +3,8 @@
 import type { Route } from "next";
 import Link from "next/link";
 import { useSelectedLayoutSegment } from "next/navigation";
-import { useLayoutEffect, useRef } from "react";
+import { useLayoutEffect, useRef, type ReactNode } from "react";
+import { Action } from "@/components/actions/action";
 import { Icon, type IconName } from "@/components/icon";
 import styles from "./ribbon.module.css";
 
@@ -14,11 +15,21 @@ export type RibbonPart = {
   icon: IconName;
 };
 
+type Props = {
+  base: string;
+  label: string;
+  parts: RibbonPart[];
+  /** Words for the way back to the first part, at the end of every other one. */
+  back: string;
+  /** The part that is open. */
+  children: ReactNode;
+};
+
 /**
  * The parts of a profile, each at an address of its own. The ribbon stays below the header while people read. Only
  * parts that have something in them are offered, and with a single one there is no ribbon.
  */
-export function Ribbon({ base, label, parts }: { base: string; label: string; parts: RibbonPart[] }) {
+export function Ribbon({ base, label, parts, back, children }: Props) {
   const here = useSelectedLayoutSegment();
   const start = useRef<HTMLDivElement>(null);
   const chosen = useRef(false);
@@ -44,7 +55,7 @@ export function Ribbon({ base, label, parts }: { base: string; label: string; pa
     chosen.current = true;
   };
 
-  if (parts.length < 2) return null;
+  if (parts.length < 2) return children;
   return (
     <>
       <div ref={start} />
@@ -59,6 +70,8 @@ export function Ribbon({ base, label, parts }: { base: string; label: string; pa
           ))}
         </ul>
       </nav>
+      {children}
+      {here && <p className={styles.back}><Action href={base} scroll={false} onNavigate={() => choose(null)} arrow="left" tone="accent">{back}</Action></p>}
     </>
   );
 }

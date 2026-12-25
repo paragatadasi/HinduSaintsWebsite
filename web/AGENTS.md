@@ -51,6 +51,8 @@ somebody else's words, and never write "coming soon".
 
 - No colour, font, px or rem outside `styles/tokens.css`. Inside a component `em`, `%`, `cqw` and `fr` are fine.
 - Two widths change the layout: `@media (width >= 720px)` and `@media (width >= 1080px)`. Write for a phone first.
+- `:hover` stands in `@media (hover: hover)`. On a touch screen it would stay after the finger has gone. Touches are
+  answered by `styles/base.css`.
 - No `style`, except `style={vars({ "--x": … })}` for a measurement only the data knows.
 - No `<img>`, no `next/image` and no `next/link` in `app/`: use `<Picture>`, `<Crop>`, `<Action>`, `<PageLink>`.
 - Every link leads somewhere. Addresses are typed, and `content:check` follows the ones in texts.
@@ -94,6 +96,8 @@ somebody else's words, and never write "coming soon".
 - An absolutely positioned child of a grid is measured against its grid area. Set `grid-area: auto` on it.
 - **Safari gives no focus to a link or button somebody touched.** What a touch should do belongs into the click itself.
   `onFocus` is only for the keyboard (`app/_home/collection-deck.tsx`).
+- **After a change of page the focus is looked after** (`components/frame/keeps-focus.tsx`): it goes to the beginning, and on
+  the way back to the link somebody had opened. A page that wants it elsewhere sets it in an effect of its own.
 - **A choice goes into the address with `keepInAddress()`** (`lib/address.ts`). `history.replaceState(null, …)` makes Next
   give up a page that is on its way, so on a slow line the next touch is lost.
 - **Everything works on an iPhone with iOS 16.4**, which some people cannot update. TypeScript knows only the language of
