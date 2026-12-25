@@ -1,0 +1,197 @@
+/*
+ * The painting has leaves, buds and flowers all around its edge. They keep their shape and their corner at every size,
+ * because only the water between them gives way: the picture is a border, cut where nothing grows.
+ */
+.pond {
+  --wide: max(100vw, var(--width-reading));
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  /* Its middle, where there is only water. It shows where the pond is much higher than the painting. */
+  background-image: var(--painting);
+  background-position: center;
+  background-size: max(180vw, 2 * var(--width-reading)) auto;
+}
+
+.pond::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-image: var(--painting) 67% 22% 23% 22% fill / calc(0.4467 * var(--wide)) calc(0.22 * var(--wide)) calc(0.1533 * var(--wide));
+  mask-image: linear-gradient(black calc(0.39 * var(--wide)), transparent calc(0.4467 * var(--wide)), transparent calc(100% - 0.1533 * var(--wide)), black calc(100% - 0.12 * var(--wide)));
+}
+
+.water {
+  display: grid;
+  gap: var(--space-8);
+  padding-block: calc(0.15 * var(--wide)) calc(0.17 * var(--wide));
+}
+
+.words {
+  display: grid;
+  gap: var(--space-5);
+  max-width: var(--width-reading);
+}
+
+.words > .meditation {
+  display: grid;
+  gap: 1em;
+}
+
+/* What the pond is called stands close to its name. */
+.words > h1 {
+  margin-top: calc(-0.6 * var(--space-5));
+}
+
+.verse {
+  display: grid;
+  gap: var(--space-1);
+  justify-items: start;
+  margin-top: var(--space-4);
+}
+
+/* ---------------------------------------------------------------- the one somebody sits beside */
+
+.companion {
+  scroll-margin-block: var(--space-7);
+}
+
+.companion > div {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: var(--space-5);
+  max-width: var(--width-lead);
+  margin-inline: auto;
+  text-align: center;
+  --ring: var(--raised);
+  --glow: rgb(from var(--raised) r g b / 0.55);
+  animation: rise calc(1.4 * var(--slow)) var(--settle) backwards;
+}
+
+/* The light on the water. It is brightest around the face, and reaches everything that is said about them. */
+.companion > div::before {
+  content: "";
+  position: absolute;
+  inset: -12% -18%;
+  z-index: -1;
+  background: radial-gradient(closest-side, var(--raised), rgb(from var(--raised) r g b / 0.7) 60%, transparent);
+}
+
+.companion > div > :first-child {
+  width: calc(2 * var(--size-sun));
+}
+
+.companion h2 {
+  margin-top: var(--space-2);
+}
+
+.companion p {
+  text-wrap: balance;
+}
+
+/* A ring runs out on the water, and after a while another one. */
+@media (prefers-reduced-motion: no-preference) {
+  .companion > div > :first-child::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border: var(--hairline) solid var(--ring);
+    border-radius: var(--round);
+    animation: ripple calc(8 * var(--slow)) ease-out infinite;
+  }
+}
+
+@keyframes ripple {
+  from {
+    opacity: 0.9;
+  }
+
+  70%,
+  to {
+    scale: 1.7;
+    opacity: 0;
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    translate: 0 0.8em;
+  }
+}
+
+/* ---------------------------------------------------------------- everybody at the edge */
+
+.face {
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  gap: var(--space-4);
+  width: calc(1.2 * var(--size-sun));
+  /* Room for the ring, and for the way up and down. */
+  padding: var(--space-2);
+  text-align: center;
+  text-wrap: balance;
+  transition: color var(--quick);
+}
+
+.face > :first-child {
+  --ring: var(--line);
+  --ring-width: var(--hairline);
+  transition: box-shadow var(--calm);
+}
+
+.face:hover {
+  color: var(--accent);
+}
+
+.face[aria-pressed="true"] {
+  color: var(--accent);
+  font-style: italic;
+}
+
+.face[aria-pressed="true"] > :first-child {
+  --ring: var(--star);
+  --ring-width: var(--stroke);
+}
+
+/* They float. Each one has its own time, and none of them goes further than a finger is wide. */
+@media (prefers-reduced-motion: no-preference) {
+  .face > :first-child {
+    animation: float calc(3.6 * var(--slow)) ease-in-out calc(var(--place) * -1.7 * var(--slow)) infinite alternate;
+  }
+}
+
+@keyframes float {
+  from {
+    translate: 0 -0.22em;
+  }
+
+  to {
+    translate: 0 0.22em;
+  }
+}
+
+/* Beside the bud that grows there. */
+@media (width < 720px) {
+  .water {
+    padding-inline: var(--space-3);
+  }
+}
+
+@media (width >= 1080px) {
+  .pond::before {
+    mask-image: none;
+  }
+
+  .water {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    align-items: center;
+    /* The edge of the water is just in sight. */
+    min-height: min(55vw, 100svh - var(--height-header) - var(--space-6));
+    /* A little more below, where the lotus grows. */
+    padding-block: calc(0.1 * var(--wide)) calc(0.12 * var(--wide));
+  }
+}

@@ -1,0 +1,381 @@
+/*
+ * A room without a menu. The painting covers it like a landscape behind a window. In front of it a veil in the colour
+ * of the ground carries the words. In silence the veil and the words go.
+ */
+.room {
+  /* On a telephone on its side there is little height for a face. */
+  --face: min(1.5 * var(--size-sun), 32svh);
+  /* How the light of the moon falls on whoever floats here. */
+  --ring: rgb(from var(--text) r g b / 0.94);
+  --glow: rgb(from var(--star) r g b / 0.24);
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  /* However long a name is, it gives way and not the room. */
+  grid-template: auto minmax(0, 1fr) auto / minmax(0, 1fr);
+  min-height: 100svh;
+  overflow: clip;
+}
+
+/* ---------------------------------------------------------------- the painting */
+
+.scene,
+.scene::before,
+.scene::after {
+  position: absolute;
+  inset: 0;
+}
+
+.scene {
+  z-index: -1;
+  height: 100svh;
+  container-type: size;
+}
+
+/* As large as it has to be to cover the room, with the place the eye rests on where the room wants it. */
+.painting {
+  --wide: max(100cqw, 100cqh * var(--ratio));
+  --left: clamp(100cqw - var(--wide), var(--middle, 50cqw) - var(--rest) * var(--wide), 0cqw);
+  position: absolute;
+  top: calc((100cqh - var(--wide) / var(--ratio)) / 2);
+  left: var(--left);
+  width: var(--wide);
+  aspect-ratio: var(--ratio);
+  transform-origin: 0 0;
+  transition: calc(2.2 * var(--slow)) var(--turn);
+  transition-property: scale, translate;
+}
+
+/* One time of day turns into another as slowly as it does outside. */
+.time {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity calc(2 * var(--slow)) ease-in-out;
+}
+
+.time[data-now] {
+  opacity: 1;
+}
+
+.light {
+  position: absolute;
+  top: calc(100% * var(--y));
+  left: calc(100% * var(--x));
+  width: 24%;
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  background: radial-gradient(closest-side, rgb(from var(--star) r g b / 0.5), transparent);
+  mix-blend-mode: screen;
+  opacity: 0.35;
+}
+
+
+/* ---------------------------------------------------------------- above and below */
+
+.bar {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding-block: var(--space-3);
+}
+
+.bar > * {
+  display: flex;
+  align-items: center;
+  min-height: var(--size-touch);
+  transition: color var(--quick);
+}
+
+.bar > :hover {
+  color: var(--accent);
+}
+
+.close {
+  flex: none;
+  justify-content: center;
+  width: var(--size-touch);
+  margin-left: calc(-0.5 * (var(--size-touch) - 1em));
+}
+
+.name {
+  display: block;
+  min-width: 0;
+  padding-block: 0.7em;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.hush {
+  flex: none;
+  gap: 0.6em;
+  margin-left: auto;
+}
+
+.hush svg {
+  color: var(--accent);
+}
+
+.times {
+  display: grid;
+  justify-items: center;
+  min-height: var(--space-8);
+  padding-bottom: var(--space-5);
+}
+
+/* It belongs to the screen and not to the room, so it is always there. */
+.return {
+  position: fixed;
+  bottom: calc(var(--space-7) + env(safe-area-inset-bottom, 0));
+  left: 50%;
+  display: grid;
+  place-items: center;
+  min-height: var(--size-touch);
+  padding-inline: 1.7em;
+  translate: -50%;
+  border-radius: var(--round);
+  background-color: rgb(from var(--surface) r g b / 0.72);
+  opacity: 0;
+  transition: opacity calc(1.6 * var(--slow)) ease-in-out, background-color var(--quick);
+}
+
+.return:hover {
+  background-color: var(--surface);
+}
+
+.room[data-silent] .return {
+  opacity: 1;
+}
+
+/* In silence a touch anywhere brings the words back. */
+.water {
+  position: absolute;
+  inset: 0;
+  cursor: default;
+  outline-offset: calc(-1 * var(--space-2));
+}
+
+/* ---------------------------------------------------------------- the saint and the words */
+
+.sitting {
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  padding-block: var(--space-4);
+}
+
+.sitting > :not(.fold) {
+  transition: scale calc(2 * var(--slow)) var(--turn);
+}
+
+/* In silence the words fold up, and the face comes to rest on the water. When they come back, the face makes room first. */
+.fold {
+  display: grid;
+  grid-template-rows: 1fr;
+  transition: grid-template-rows calc(2 * var(--slow)) var(--turn), opacity var(--slow) ease-in var(--slow);
+}
+
+.words {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-3);
+  max-width: var(--width-reading);
+  min-height: 0;
+  text-align: center;
+  text-shadow: 0 0 0.9em rgb(from var(--surface) r g b / 0.7);
+  animation: arrive calc(1.4 * var(--slow)) ease-out backwards;
+}
+
+.sitting > :not(.fold) + .fold > .words {
+  padding-top: calc(0.3em + var(--space-6));
+}
+
+.words > svg {
+  height: 2.4em;
+  margin-bottom: var(--space-3);
+  color: var(--accent);
+}
+
+.words p {
+  text-wrap: balance;
+}
+
+.words > blockquote {
+  margin-bottom: var(--space-3);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0 var(--space-6);
+}
+
+@keyframes arrive {
+  from {
+    opacity: 0;
+  }
+}
+
+.room[data-silent] .fold {
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition-duration: calc(2 * var(--slow)), var(--calm);
+  transition-delay: 0s;
+}
+
+.room[data-silent] :is(.bar, .times) {
+  opacity: 0;
+}
+
+.bar,
+.times {
+  transition: opacity var(--calm);
+}
+
+.room[data-silent] .sitting > :not(.fold) {
+  scale: 1.5;
+}
+
+/* Nothing to read here, so the face is almost as large as it will be. */
+.room[data-open] {
+  --face: min(2.2 * var(--size-sun), 46svh);
+}
+
+.room[data-open][data-silent] .sitting > :not(.fold) {
+  scale: 1.12;
+}
+
+/* Only a little shade lies behind the name. It reaches beyond it on both sides, and takes no room from it. */
+.room[data-open] .words {
+  margin-inline: calc(-1 * var(--space-7));
+  padding: var(--space-6) var(--space-7);
+  background: radial-gradient(closest-side, rgb(from var(--surface) r g b / 0.72), rgb(from var(--surface) r g b / 0.56) 55%, transparent);
+}
+
+/* ---------------------------------------------------------------- the veil */
+
+/* One part shades the two ways out at the top, the other one the words. */
+.scene::before,
+.scene::after {
+  content: "";
+  z-index: 1;
+  transition: opacity calc(1.6 * var(--slow)) ease-in-out;
+}
+
+.scene::before {
+  background: linear-gradient(rgb(from var(--surface) r g b / 0.94), rgb(from var(--surface) r g b / 0.72) var(--size-touch), rgb(from var(--surface) r g b / 0.3) calc(2.4 * var(--size-touch)), transparent calc(3.8 * var(--size-touch)));
+}
+
+.room[data-silent] .scene::before,
+.room[data-silent] .scene::after {
+  opacity: 0;
+}
+
+/* On a phone the painting lies above the words, and grows over the whole room in silence. */
+@media (width < 1080px) {
+  .room:not([data-open], [data-silent]) .painting {
+    --less: calc(0.58 * var(--wide));
+    scale: 0.58;
+    translate: calc(clamp(100cqw - var(--less), 50cqw - var(--rest) * var(--less), 0cqw) - var(--left));
+  }
+
+  /* A telephone on its side is too low for that. */
+  @container (aspect-ratio > 1) {
+    .room[data-ground] .painting {
+      scale: none;
+      translate: none;
+    }
+  }
+
+  /* Its lower edge is never seen while it grows. */
+  .painting::after {
+    content: "";
+    position: absolute;
+    inset: 84% 0 calc(-1 * var(--hairline));
+    background: linear-gradient(transparent, var(--surface));
+  }
+
+  .scene::after {
+    background: linear-gradient(transparent 60%, rgb(from var(--surface) r g b / 0.6));
+  }
+
+  .room:not([data-open]) .scene::after {
+    background: linear-gradient(transparent 27%, rgb(from var(--surface) r g b / 0.86) 45%, var(--surface) 56%);
+  }
+
+  .room:not([data-open]) .sitting {
+    padding-top: 12svh;
+  }
+
+  .room:not([data-open])[data-silent] .sitting {
+    padding-top: var(--space-4);
+  }
+
+  /* The words begin below whoever sits in the painting. */
+  .room[data-present] .sitting {
+    align-content: start;
+    padding-top: 41svh;
+  }
+
+  .room[data-present] .scene::after {
+    background: linear-gradient(transparent 36%, rgb(from var(--surface) r g b / 0.9) 49%, var(--surface) 57%);
+  }
+
+  .room[data-present] .words > svg {
+    display: none;
+  }
+}
+
+@media (width >= 1080px) {
+  /* The moon stands above whoever floats at the left. */
+  .room {
+    --middle: calc(max(var(--gutter), (100vw - var(--width-page)) / 2) + var(--face) / 2);
+  }
+
+  .room[data-present] {
+    --middle: 72cqw;
+  }
+
+  /* On a laptop the words lie on the painting, and above them the sky stays open. */
+  .room:not([data-silent]) .scene::after {
+    opacity: var(--shade);
+  }
+
+  .scene::after {
+    background: linear-gradient(90deg, rgb(from var(--surface) r g b / 0.7), rgb(from var(--surface) r g b / 0.42) 30%, transparent 54%);
+  }
+
+  .room:not([data-open]) .scene::after {
+    background: radial-gradient(76% 88% at 0 62%, rgb(from var(--surface) r g b / 0.96), rgb(from var(--surface) r g b / 0.92) 32%, rgb(from var(--surface) r g b / 0.79) 48%, rgb(from var(--surface) r g b / 0.54) 63%, rgb(from var(--surface) r g b / 0.27) 77%, rgb(from var(--surface) r g b / 0.09) 89%, transparent);
+  }
+
+  .sitting,
+  .words,
+  .times {
+    justify-items: start;
+    text-align: start;
+  }
+
+  .words {
+    max-width: min(var(--width-reading), 47vw);
+  }
+
+  .actions {
+    justify-content: start;
+  }
+}
+
+/* The light breathes. */
+@media (prefers-reduced-motion: no-preference) {
+  .light {
+    animation: breathe calc(5 * var(--slow)) ease-in-out infinite alternate;
+  }
+}
+
+@keyframes breathe {
+  to {
+    opacity: 1;
+  }
+}

@@ -1,0 +1,113 @@
+/*
+ * How somebody goes through a pilgrimage: the way that stays in sight, and one stop at a time in the same place. What a
+ * stop looks like is in pilgrimage.module.css. Another way of walking replaces this file and walk.tsx.
+ */
+
+/* ---------------------------------------------------------------- the way */
+
+/* The offer to go on stands in the space that is always free below the introduction. */
+.goOn {
+  position: absolute;
+  bottom: var(--space-1);
+  left: var(--edge);
+}
+
+/* Links to a stop lead here. The ribbon then lies right below the header, a hair's breadth under it (styles/base.css). */
+.start,
+.start span {
+  display: block;
+  scroll-margin-top: calc(-1 * (var(--height-ribbon) + var(--space-6) + var(--hairline)));
+}
+
+.ribbon {
+  position: sticky;
+  top: var(--height-header);
+  z-index: var(--layer-ribbon);
+}
+
+.way {
+  /* Smaller than elsewhere, because the ribbon is always there. */
+  --size-medallion: calc(1.12 * var(--size-touch));
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  padding-top: var(--space-4);
+}
+
+.way > p {
+  grid-row: 1;
+  grid-column: 1 / -1;
+  justify-self: center;
+}
+
+.name {
+  display: none;
+}
+
+/* Beside the round pictures, not beside the numbers below them. */
+.way > button {
+  margin-top: calc(var(--space-2) + (var(--size-medallion) - var(--size-touch)) / 2);
+}
+
+/* ---------------------------------------------------------------- the reading */
+
+.stops {
+  /* Whatever lies inside writes its titles in the pigment its picture is painted on. */
+  --pigment: var(--surface);
+  position: relative;
+  overflow: clip;
+}
+
+.stop {
+  display: none;
+}
+
+.stop[data-at="here"] {
+  display: grid;
+}
+
+.stop[data-at="next"] {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  visibility: hidden;
+}
+
+/* One stop gives way to the next without a movement: the words come first, then what they tell of. */
+.stop[data-at="here"] > * > * {
+  animation: arrive var(--calm) ease-out backwards;
+}
+
+.stop[data-at="here"] > :last-child > * {
+  animation-duration: var(--slow);
+}
+
+@keyframes arrive {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (width >= 720px) {
+  .name {
+    display: block;
+  }
+
+  .way > .name {
+    justify-self: start;
+  }
+
+  .way > p {
+    justify-self: end;
+  }
+}
+
+@media (width >= 1080px) {
+  .goOn {
+    bottom: var(--space-4);
+  }
+
+  .stop[data-at] {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    min-height: max(100svh - var(--height-header) - var(--height-ribbon) - var(--space-8), 50vw * var(--tallest) + 22vw);
+  }
+}

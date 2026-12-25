@@ -206,6 +206,43 @@
     color-scheme: dark;
   }
 
+  /*
+   * Three grounds that belong to paintings, and to nothing else. The first two are the pigments the pictures of the
+   * pilgrimages were painted on, so a picture ends where its ground goes on. The third is the water of the lotus pond.
+   */
+  [data-ground="terracotta"] {
+    --surface: #b5552d;
+    --raised: #a34a25;
+    --text: #fffaf0;
+    --quiet: #fff5e0;
+    --accent: #fff7cc;
+    --line: rgb(255 236 204 / 0.38);
+    --marked: rgb(255 226 160 / 0.32);
+    color-scheme: dark;
+  }
+
+  [data-ground="madder"] {
+    --surface: #9b233f;
+    --raised: #87192f;
+    --text: #fbeedb;
+    --quiet: #f6d6c8;
+    --accent: #f8d68c;
+    --line: rgb(255 230 188 / 0.3);
+    --marked: rgb(246 213 144 / 0.28);
+    color-scheme: dark;
+  }
+
+  [data-ground="celadon"] {
+    --surface: #becea0;
+    --raised: #f4f1dc;
+    --text: #153d34;
+    --quiet: #2f4d38;
+    --accent: #842415;
+    --line: rgb(21 61 52 / 0.3);
+    --marked: rgb(172 64 44 / 0.2);
+    color-scheme: light;
+  }
+
   /* The red sun is the same on every ground. It is the one thing on a page that glows. */
   :root {
     --sun: #ac402c;

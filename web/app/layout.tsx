@@ -1,8 +1,10 @@
 import type { Metadata, Viewport } from "next";
+import { OutsideRooms } from "@/components/frame/outside-rooms";
 import { SiteFooter } from "@/components/frame/site-footer";
 import { SiteHeader } from "@/components/frame/site-header";
 import { Inks } from "@/components/pictures/inks";
 import { PAPER } from "@/lib/design/grounds";
+import { shared } from "@/lib/share";
 import { SITE } from "@/lib/site";
 import { isPreview } from "@/lib/stage";
 import "@/styles/index.css";
@@ -13,7 +15,7 @@ export const metadata: Metadata = {
   description: SITE.description,
   // Every page names its own address, whatever somebody has added to it.
   alternates: { canonical: "./" },
-  openGraph: { type: "website", siteName: SITE.name },
+  openGraph: shared(),
   twitter: { card: "summary_large_image" },
   robots: isPreview ? { index: false, follow: false } : undefined
 };
@@ -26,9 +28,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body>
         <a href="#content" className="type-action skip">Skip to the content</a>
         <Inks />
-        <SiteHeader />
+        <OutsideRooms><SiteHeader /></OutsideRooms>
         <main id="content" tabIndex={-1}>{children}</main>
-        <SiteFooter />
+        <OutsideRooms><SiteFooter /></OutsideRooms>
       </body>
     </html>
   );

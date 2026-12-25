@@ -6,11 +6,11 @@ import { Icon } from "@/components/icon";
 import { isKept, keep, letGo, useJourney, type Kept } from "@/lib/journey";
 import styles from "./save.module.css";
 
-/** Saves a page to My Journey, and takes it out again. `bare` shows only the bookmark, for a row of other actions. */
+/** Saves a page or some words to My Journey, and takes them out again. `bare` shows only the bookmark, for a row of other actions. */
 export function Save({ item, bare }: { item: Kept; bare?: boolean }) {
   const kept = isKept(useJourney(), item);
   const [news, setNews] = useState("");
-  const label = kept ? "Remove from My Journey" : "Save to My Journey";
+  const label = kept ? "Remove from My Journey" : item.words ? "Save these words" : "Save to My Journey";
   const toggle = () => {
     if (kept) letGo(item);
     else keep(item);
