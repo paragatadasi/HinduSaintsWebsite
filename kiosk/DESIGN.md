@@ -78,12 +78,22 @@ the regions of the museum come from the archive and are still in English: they n
 translation somebody has read, not one the app makes up. Punjabi and Odia are translated
 too, but not offered until somebody who speaks them has read them (`ready` in `Words.kt`).
 
-**The museum is a plan, not a list.** The rooms are seen from above, with the names of
-the regions on the free floor beside them. A finger on a vitrine or a region brings its
-saints out as covers, in the same row as on the map of India. Everybody in a vitrine is
-named, but only those with a page are covers: a cover opens, a grey name does not.
-The rooms come from a private file, `museum.json`. Without it the page and its entry do
-not exist. Who stands where can also come from the website, once its team allows it.
+**The museum is a plan, not a list.** The rooms are seen from above, as small squares
+with narrow aisles, and the free paper goes around them. Beside the plan stand the map of
+India and the names of the regions. A finger on a vitrine or a region brings its saints
+out as covers, in the same row as on the page of places. Everybody in a vitrine is named,
+but only those with a page are covers: a cover opens, a grey name does not.
+
+**The map shows why, not where from.** A vitrine lights up the towns that decided what
+stands in it. That can be the home of a teacher or a family, where a saint never lived.
+Birthplaces and other connections stay out, and where nothing is decided nothing lights
+up. The rule is the curators' own (`docs/museum-placement-learning-2026-11-01.md`).
+
+The figure in the cave is a sign to find one's way by, drawn in a few lines and without a
+face (`content/cave.svg`). It is the only figure that is drawn: portraits of the saints
+are always existing pictures. Plan, towns and regions come from a private file,
+`museum.json`. Without it the page and its entry do not exist. Who stands where can also
+come from the website.
 
 Inside a cover the border is nine hundredths of its width on every side.
 

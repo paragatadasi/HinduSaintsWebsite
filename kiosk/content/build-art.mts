@@ -1,5 +1,5 @@
 /**
- * Prints the few pictures that belong to the entrance app itself: the sun, the map and the app's icon.
+ * Prints the few pictures that belong to the entrance app itself: the sun, the map, the cave and the app's icon.
  *
  *   npx tsx kiosk/content/build-art.mts
  *
@@ -22,7 +22,7 @@ const LAND = "#efe2c8";
 const SHORE = "#d8c5a2";
 
 await Promise.all([mkdir(out, { recursive: true }), mkdir(path.join(main, "res/mipmap-xxxhdpi"), { recursive: true })]);
-await Promise.all([buildSun(), buildIndia(), buildIcon()]);
+await Promise.all([buildSun(), buildIndia(), buildCave(), buildIcon()]);
 console.log("Artwork written to", path.relative(process.cwd(), out));
 
 async function buildSun() {
@@ -78,6 +78,11 @@ async function buildIndia() {
     <g ${place} fill="${LAND}" stroke="rgb(${PAPER})" stroke-width="${1.5 / scale}" stroke-linejoin="round">${shapes}</g></svg>`))
     .webp({ quality: 88, alphaQuality: 90 }).toFile(path.join(out, "india.webp"));
   await writeFile(path.join(out, "map.json"), JSON.stringify({ width, height, scale, offsetX, offsetY }));
+}
+
+/** Drawn by hand in cave.svg, for the plan of the museum. A sign and not a portrait, so it has no face. */
+async function buildCave() {
+  await sharp(path.join(here, "cave.svg"), { density: 288 }).webp({ quality: 92, alphaQuality: 95 }).toFile(path.join(out, "cave.webp"));
 }
 
 /** The sun on parchment. Android 8 and later cut their own shape from the two layers. */

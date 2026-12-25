@@ -98,6 +98,8 @@ Nothing in a portrait is generated, retouched or cut out.
 
 ## Log
 
+- **25 December, later.** The museum page has a map beside a smaller plan. A touched
+  vitrine lights up the towns that decided it, with their names.
 - **25 December.** All translations had a second reading and about 170 texts changed. The
   app offers 18 languages; Punjabi and Odia wait until somebody who speaks them has read them.
 - **24 December, night.** The app speaks 20 languages: ten of Europe, ten of India. Only

@@ -16,6 +16,9 @@ class Art(private val assets: AssetManager, private val fine: Boolean) {
         private set
     @Volatile var emblem: Bitmap? = null
         private set
+    /** A figure sitting in a cave, in lines. */
+    @Volatile var cave: Bitmap? = null
+        private set
     @Volatile var map = MapFrame(1080f, 952f, 1.6756f, -64.8f, -56.9f)
         private set
 
@@ -29,6 +32,7 @@ class Art(private val assets: AssetManager, private val fine: Boolean) {
             map = MapFrame(number("width"), number("height"), number("scale"), number("offsetX"), number("offsetY"))
         }
         // The map is stored for panels with twice the usual number of pixels.
+        cave = read("cave.webp")
         india = read("india.webp", if (fine) 1 else 2)
     }
 

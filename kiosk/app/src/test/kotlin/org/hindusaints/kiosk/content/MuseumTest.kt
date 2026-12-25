@@ -33,16 +33,24 @@ class MuseumTest {
     }
 
     @Test
+    fun knowsTheTownsBehindAVitrine() {
+        val museum = Museum.read(ROOMS, saints)!!
+        assertEquals(listOf("Village"), museum.vitrines[0].sites.map { it.name })
+        assertEquals(listOf("Village"), museum.regions[0].sites.map { it.name })
+        assertTrue(museum.vitrines[1].sites.isEmpty())
+    }
+
+    @Test
     fun withoutVitrinesThereIsNoPage() {
-        assertNull(Museum.read("""{"columns": 4, "rows": 4, "names": [0, 0, 1, 1], "regions": [], "vitrines": []}""", saints))
+        assertNull(Museum.read("""{"columns": 4, "rows": 4, "regions": [], "vitrines": []}""", saints))
     }
 
     private companion object {
-        const val ROOMS = """{"columns": 4, "rows": 4, "names": [2, 0, 2, 2],
+        const val ROOMS = """{"columns": 4, "rows": 4, "sites": [{"name": "Town", "longitude": 77, "latitude": 27}, {"name": "Village", "longitude": 78, "latitude": 12.5}],
             "regions": [{"id": "one", "name": "One"}],
             "landmarks": [{"name": "Here", "area": [0, 3, 1, 1], "here": true}],
             "vitrines": [
-                {"number": "A", "region": "one", "area": [0, 0, 1, 1], "saints": [{"id": "mira", "name": "Mira"}, {"id": "newer", "name": "Newer"}, {"name": "Somebody"}]},
+                {"number": "A", "region": "one", "area": [0, 0, 1, 1], "sites": ["Village", "Elsewhere"], "saints": [{"id": "mira", "name": "Mira"}, {"id": "newer", "name": "Newer"}, {"name": "Somebody"}]},
                 {"number": "B", "region": "gone", "area": [1, 0, 1, 1], "saints": []},
                 {"number": "C", "region": "one", "area": [1, 0], "saints": []}
             ]}"""

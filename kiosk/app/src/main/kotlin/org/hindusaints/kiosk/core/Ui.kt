@@ -81,7 +81,7 @@ object Palette {
     const val CREAM = 0xFFF8ECD6.toInt()
 
     /** The regions on a plan. Quiet earth colours that carry cream numbers. */
-    val REGIONS = intArrayOf(0xFF71271C.toInt(), 0xFF8A6420.toInt(), 0xFF6B5A4A.toInt(), 0xFF1F4A6B.toInt(), 0xFF22594A.toInt(), 0xFF5A2F55.toInt(), 0xFF97502B.toInt(), 0xFF3D4A24.toInt(), 0xFF2B3A5E.toInt())
+    val REGIONS = intArrayOf(0xFF71271C.toInt(), 0xFF8A6420.toInt(), 0xFF1F4A6B.toInt(), 0xFF22594A.toInt(), 0xFF5A2F55.toInt(), 0xFF97502B.toInt(), 0xFF3D4A24.toInt(), 0xFF2B3A5E.toInt())
 }
 
 fun Int.withAlpha(alpha: Float): Int {
