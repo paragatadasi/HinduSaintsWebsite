@@ -8,7 +8,7 @@ import { isPreview } from "@/lib/stage";
 
 export function proxy(request: NextRequest) {
   if (!isPreview) return NextResponse.next();
-  if (process.env.NODE_ENV !== "development" && !knowsPassword(request.headers.get("authorization"))) {
+  if (process.env.NODE_ENV !== "development" && !knowsPassword(request.headers.get("authorization")) && !isImageService(request)) {
     return new NextResponse("This is a preview. Please enter its password.", {
       status: 401,
       headers: { "WWW-Authenticate": 'Basic realm="Hindu saints preview", charset="UTF-8"', "Cache-Control": "no-store" }
@@ -18,6 +18,12 @@ export function proxy(request: NextRequest) {
   response.headers.set("X-Robots-Tag", "noindex, nofollow");
   return response;
 }
+
+/**
+ * The image service fetches a picture through this gate as well, without any header, after the visitor's own request
+ * to it (/_next/image) has shown the password. A visitor's request names its host, or Node refuses it.
+ */
+const isImageService = ({ headers, nextUrl }: NextRequest) => !headers.has("host") && /^\/(?:art|media)\//.test(nextUrl.pathname);
 
 function knowsPassword(authorization: string | null) {
   const password = process.env.PREVIEW_PASSWORD;

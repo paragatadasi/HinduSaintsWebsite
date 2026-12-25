@@ -13,7 +13,7 @@
     "check": "npm run typecheck && npm run lint && npm run design:check && npm run content:check && npm test",
     "typecheck": "next typegen && tsc --noEmit",
     "lint": "oxlint",
-    "test": "tsx --conditions=react-server --test 'lib/**/*.test.ts' 'components/**/*.test.ts' 'scripts/**/*.test.ts'",
+    "test": "tsx --conditions=react-server --test '*.test.ts' 'lib/**/*.test.ts' 'components/**/*.test.ts' 'scripts/**/*.test.ts'",
     "design:check": "tsx scripts/check-design.ts",
     "content:check": "tsx --conditions=react-server scripts/check-content.ts",
     "content:pull": "tsx --conditions=react-server scripts/pull-archive.ts",
