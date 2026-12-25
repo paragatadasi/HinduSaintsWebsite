@@ -8,6 +8,7 @@ import { SearchField } from "@/components/actions/search-field";
 import { nameOfYear } from "@/components/map/years";
 import { Print } from "@/components/pictures/print";
 import { SectionHead } from "@/components/type/section-head";
+import { groupBy } from "@/lib/group-by";
 import { find, prepare } from "@/lib/library/search";
 import type { AtlasPlace } from "./atlas";
 import styles from "./places.module.css";
@@ -29,7 +30,7 @@ export function Places({ places, chosen, year, living, onShow, onAllEras }: Prop
   const shelf = useMemo(() => prepare(places.map((place) => ({ ...place, about: place.region ? [place.region] : [] }))), [places]);
   const found = asked ? find(shelf, asked, Infinity) : places;
   const shown = year === undefined ? found : found.filter((place) => living(place).length > 0);
-  const letters = Map.groupBy(shown.toSorted((one, other) => one.title.localeCompare(other.title)), ({ title }) => title.normalize("NFD").charAt(0).toUpperCase());
+  const letters = groupBy(shown.toSorted((one, other) => one.title.localeCompare(other.title)), ({ title }) => title.normalize("NFD").charAt(0).toUpperCase());
 
   return (
     <section className={`page ${styles.places}`}>

@@ -18,3 +18,6 @@ export function nameOfPlace({ name, region }: Pick<Place, "name" | "region">) {
 /** The shapes of whole states in india.svg. The archive has one of them under two spellings, and Bengal is no state today. */
 const SHAPES: Record<string, string> = { uttarkhand: "uttarakhand", bengal: "" };
 export const shapeOfPlace = ({ slug, scope }: Pick<Place, "slug" | "scope">) => (scope === "state" && (SHAPES[slug] ?? slug)) || undefined;
+
+/** Most places have no position yet. */
+export const isDrawn = (place: Place) => Boolean(spotOfPlace(place) ?? shapeOfPlace(place));

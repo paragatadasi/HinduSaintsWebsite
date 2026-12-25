@@ -4,7 +4,7 @@
     "lib": [
       "dom",
       "dom.iterable",
-      "es2024"
+      "es2023"
     ],
     "strict": true,
     "noUncheckedIndexedAccess": false,

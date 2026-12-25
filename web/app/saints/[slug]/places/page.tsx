@@ -2,10 +2,11 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Band } from "@/components/frame/band";
 import { arrangePaperMap } from "@/components/map/arrange";
-import { nameOfPlace, shapeOfPlace, spotOfPlace } from "@/components/map/drawn";
+import { isDrawn, nameOfPlace, shapeOfPlace } from "@/components/map/drawn";
 import { Names } from "@/components/shelves/names";
 import { SectionHead } from "@/components/type/section-head";
 import { plain } from "@/lib/design/titles";
+import { groupBy } from "@/lib/group-by";
 import { getPlaces, getReadingsAbout, getSaint, type Place, type Reading, type Saint } from "@/lib/library";
 import { Life, type LifePlace } from "./life";
 
@@ -41,15 +42,13 @@ export default async function PlacesPage({ params }: PageProps<"/saints/[slug]/p
   );
 }
 
-const isDrawn = (place: Place) => Boolean(spotOfPlace(place) ?? shapeOfPlace(place));
-
 /**
  * The sentence about a place often tells of one person there, and in the life of somebody else it would mislead. It means
  * whoever it names, also as "Ma" if only one of them is called so, or whoever is named after the place: Baba in Shirdi.
  */
 function tellsOf(saint: Saint, { name, summary = "", saints }: Place) {
   const words = summary.split(/[^\p{L}]+/u);
-  const called = Map.groupBy(saints, ({ shortName }) => shortName.split(" ").at(-1)!);
+  const called = groupBy(saints, ({ shortName }) => shortName.split(" ").at(-1)!);
   const named = saints.filter((one) => [one.name, one.shortName, ...one.alsoKnownAs].some((each) => summary.includes(each.replace(/^(?:(?:Sri|Swami|Sant)\s+)+/i, ""))));
   const known = [...named, ...[...called].flatMap(([word, people]) => (people.length === 1 && words.includes(word) ? people : []))];
   const meant = known.length ? known : saints.filter((one) => one.name.includes(name));
