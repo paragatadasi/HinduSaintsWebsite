@@ -7,7 +7,7 @@ const item = (title: string, more: Partial<{ names: string[]; about: string[]; t
 const shelf = prepare([
   item("Sri Anandamayi Ma", { about: ["Dhaka", "Kankhal"], text: "She called herself this body. Verily it is through sound that one penetrates into Silence." }),
   item("Sri Shirdi Sai Baba", { names: ["Baba"], about: ["Shirdi", "Sai Tradition"], text: "He tended the sacred fire at Dwarkamai." }),
-  item("Sri Upasani Maharaj", { about: ["Sakori"], text: "He came to Shirdi Sai Baba in 1911." }),
+  item("Sri Upasani Maharaj", { about: ["Sakori"], text: "He left home early, and came to Shirdi Sai Baba in 1911." }),
   item("Sri Ramakrishna Paramahansa", { about: ["Dakshineswar"] }),
   item("Śrī Rādhāramaṇa Caraṇa Dās", { about: ["Puri"] }),
   item("Swami Vivekananda", { about: ["Calcutta"] })
@@ -32,6 +32,11 @@ test("a place, or a word that stands only in the text, finds them too, and says 
   assert.equal(found.title, "Sri Shirdi Sai Baba");
   assert.equal(found.excerpt, "He tended the sacred fire at Dwarkamai.");
   assert.equal(find(shelf, "Shirdi")[0].excerpt, undefined);
+});
+
+test("a short word has to stand alone in a text", () => {
+  assert.deepEqual(titles("home"), ["Sri Upasani Maharaj"]);
+  assert.deepEqual(titles("homa"), []);
 });
 
 test("nothing is found for nothing, and a long question does no harm", () => {

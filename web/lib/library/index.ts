@@ -77,7 +77,7 @@ export const getAddresses = async () => [...library().lines.keys()];
 
 /** Whatever holds the words somebody asks for, best first. `excerpt` shows the place when they stand only in a text. */
 export async function searchLibrary(question: string): Promise<Array<Line & { excerpt?: string }>> {
-  return find(library().index, question).map(({ line, excerpt }) => ({ ...line, excerpt }));
+  return find(library().index, question, Infinity).map(({ line, excerpt }) => ({ ...line, excerpt }));
 }
 
 /** A picture from public/art, for a scene that belongs to a page and not to a record. */

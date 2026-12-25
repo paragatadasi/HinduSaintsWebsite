@@ -27,7 +27,7 @@ export function prepare<T extends Findable>(items: T[]): Prepared<T>[] {
     title: wordsOf(item.title),
     names: (item.names ?? []).flatMap(wordsOf),
     about: (item.about ?? []).flatMap(wordsOf),
-    text: ` ${wordsOf(item.text ?? "").join(" ")}`
+    text: ` ${wordsOf(item.text ?? "").join(" ")} `
   }));
 }
 
@@ -55,8 +55,11 @@ function worthOf({ title, names, about, text }: Prepared<unknown>, word: string)
     // From five letters on, one of them may be wrong.
     if (word.length > 4 && field.some((other) => almost(other, word))) return worth * 0.5;
   }
-  return word.length > 2 && text.includes(` ${word}`) ? WORTH.text : 0;
+  return word.length > 2 && text.includes(short(word) ? ` ${word} ` : ` ${word}`) ? WORTH.text : 0;
 }
+
+/** In a whole text a short word has to stand alone. Otherwise "homa" would find everybody who left home. */
+const short = (word: string) => word.length < 4;
 
 /** Words as they sound: without marks, honorifics, and the letters every spelling treats differently. */
 export function wordsOf(text: string): string[] {
@@ -81,6 +84,6 @@ function almost(one: string, other: string) {
 
 function excerptOf(text: string, words: string[]) {
   const sentences = text.match(/[^.!?\n]+[.!?]*/g) ?? [];
-  const sentence = sentences.find((part) => wordsOf(part).some((word) => words.some((asked) => word.startsWith(asked))))?.trim();
+  const sentence = sentences.find((part) => wordsOf(part).some((word) => words.some((asked) => (short(asked) ? word === asked : word.startsWith(asked)))))?.trim();
   return sentence && sentence.length > 180 ? `${sentence.slice(0, sentence.lastIndexOf(" ", 176))} …` : sentence;
 }
