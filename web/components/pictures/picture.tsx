@@ -9,7 +9,7 @@ type Props = {
   sizes: string;
   /** Fills the box it stands in and is cropped around its focus. Without it, the picture keeps its own proportions. */
   fill?: boolean;
-  /** For the one large picture people see first. All others load when they come near. */
+  /** In sight as soon as the page opens, so it does not wait for the layout. All others load when they come near. */
   first?: boolean;
   /** When the words beside it already say what it shows. */
   decorative?: boolean;
@@ -22,7 +22,7 @@ export function Picture({ of: { src, width, height, alt, focus }, sizes, fill, f
       src={src}
       alt={decorative ? "" : alt}
       sizes={sizes}
-      preload={first}
+      loading={first ? "eager" : "lazy"}
       {...(fill ? { fill } : { width, height })}
       className={fill ? styles.fill : styles.whole}
       style={fill && focus ? vars({ "--x": `${focus.x}%`, "--y": `${focus.y}%` }) : undefined}

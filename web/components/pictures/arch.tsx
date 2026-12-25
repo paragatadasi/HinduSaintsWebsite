@@ -17,7 +17,7 @@ type Props = {
 export function Arch({ title, href, picture, action, sizes = "(width < 720px) 85vw, 19rem" }: Props) {
   return (
     <PageLink href={href} className={styles.door}>
-      <span className={styles.arch}><Picture of={picture} fill sizes={sizes} decorative /></span>
+      <span className={styles.arch}><Picture of={picture} fill sizes={sizes} first decorative /></span>
       <strong className="type-heading"><Lean>{title}</Lean></strong>
       <span className={`type-action ${styles.action}`}>{action}</span>
     </PageLink>

@@ -18,14 +18,16 @@ type Props = {
   action: string;
   chosen?: boolean;
   sizes?: string;
+  /** In sight as soon as the page opens (<Picture>). */
+  first?: boolean;
 } & ({ href: string; onChoose?: undefined } | { href?: undefined; onChoose: () => void });
 
 /** A place or a tradition: a square print above a field of colour. The same for both, so the next step looks familiar. */
-export function Print({ title, ground, picture, over, action, chosen, href, onChoose, sizes = "(width < 720px) 50vw, 21rem" }: Props) {
+export function Print({ title, ground, picture, over, action, chosen, href, onChoose, sizes = "(width < 720px) 50vw, 21rem", first }: Props) {
   const content = (
     <>
       {picture
-        ? <span className={styles.picture}><Picture of={picture} fill sizes={sizes} decorative /></span>
+        ? <span className={styles.picture}><Picture of={picture} fill sizes={sizes} first={first} decorative /></span>
         : <span className={styles.blank}><Icon name="lotus" /></span>}
       <span className={styles.field}>
         {over && <em className={styles.over}>{over}</em>}

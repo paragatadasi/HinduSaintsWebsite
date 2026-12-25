@@ -22,6 +22,7 @@ type Props = {
   saint: CoverSaint;
   /** How wide the cover is shown, as in the `sizes` of an <img>. */
   sizes?: string;
+  /** In sight as soon as the page opens (<Picture>). */
   first?: boolean;
 };
 

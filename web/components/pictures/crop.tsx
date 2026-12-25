@@ -13,6 +13,7 @@ type Props = {
   /** The ground it is printed on. `toned` prints a portrait without colour in one ink. Without `print` nothing changes. */
   print?: { ground: Ground; toned: boolean };
   round?: boolean;
+  /** In sight as soon as the page opens (<Picture>). */
   first?: boolean;
   decorative?: boolean;
 };
@@ -30,7 +31,7 @@ export function Crop({ of: picture, framing, sizes, print, round, first, decorat
   });
   return (
     <span className={clsx(styles.crop, round && styles.round)} style={measures} data-low={endOfFace(picture, FRAMINGS[framing]) > 0.62 || undefined}>
-      <Image src={picture.src} alt={decorative ? "" : picture.alt} width={picture.width} height={picture.height} sizes={widen(sizes, 1 / w)} preload={first} className={styles.picture} />
+      <Image src={picture.src} alt={decorative ? "" : picture.alt} width={picture.width} height={picture.height} sizes={widen(sizes, 1 / w)} loading={first ? "eager" : "lazy"} className={styles.picture} />
     </span>
   );
 }

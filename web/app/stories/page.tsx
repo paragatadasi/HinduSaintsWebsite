@@ -26,7 +26,7 @@ export default async function StoriesPage() {
       </PageOpening>
       {(collections.length > 0 || essays.length > 0) && (
         <Band>
-          {collections.length > 0 && <Rail title="Collections">{collections.map((collection) => <CollectionPlate key={collection.slug} collection={collection} />)}</Rail>}
+          {collections.length > 0 && <Rail title="Collections">{collections.map((collection, index) => <CollectionPlate key={collection.slug} collection={collection} first={index < 4} />)}</Rail>}
           {essays.length > 0 && <JournalLine essays={essays} />}
         </Band>
       )}

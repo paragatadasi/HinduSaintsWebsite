@@ -6,10 +6,10 @@ import type { Reading } from "@/lib/library";
 import styles from "./collection-plate.module.css";
 
 /** A week of stories as a wide picture with its name, for the rail of collections. */
-export function CollectionPlate({ collection: { slug, href, title, ground, picture } }: { collection: Reading }) {
+export function CollectionPlate({ collection: { slug, href, title, ground, picture }, first }: { collection: Reading; first?: boolean }) {
   return (
     <PageLink href={href} className={styles.plate} data-ground={ground}>
-      <Morph name={`reading-${slug}`}><Picture of={picture} fill sizes="22rem" decorative /></Morph>
+      <Morph name={`reading-${slug}`}><Picture of={picture} fill sizes="22rem" first={first} decorative /></Morph>
       <strong className={`type-name ${styles.name}`}><Lean>{title}</Lean></strong>
     </PageLink>
   );

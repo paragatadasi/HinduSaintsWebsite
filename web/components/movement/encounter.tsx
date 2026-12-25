@@ -60,7 +60,7 @@ export function Encounter({ saints, children, deck: shared }: Props) {
         shape="fan"
         label="Saints"
         deck={deck}
-        cards={saints.map((saint, index) => ({ key: saint.slug, name: saint.name, card: <Morph name={`saint-${saint.slug}`}><Cover saint={saint} sizes="20rem" first={index === 0} /></Morph> }))}
+        cards={saints.map((saint, index) => ({ key: saint.slug, name: saint.name, card: <Morph name={`saint-${saint.slug}`}><Cover saint={saint} sizes="20rem" first={index < 2 || index === saints.length - 1} /></Morph> }))}
       />
       <div className={`page type-action ${styles.foot}`}>
         <Counter deck={deck} />

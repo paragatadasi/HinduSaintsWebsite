@@ -15,11 +15,13 @@ type Props = {
   picture: PictureRecord;
   /** The name the picture shares with the page it opens (<Morph>). */
   name?: string;
+  /** In sight as soon as the page opens (<Picture>). */
+  first?: boolean;
 };
 
 /** An essay of the Journal, as a print with its first lines. */
-export function EssayPrint({ title, href, over, opening, picture, name }: Props) {
-  const print = <span className={styles.picture}><Picture of={picture} fill sizes="(width < 720px) 90vw, 26rem" decorative /></span>;
+export function EssayPrint({ title, href, over, opening, picture, name, first }: Props) {
+  const print = <span className={styles.picture}><Picture of={picture} fill sizes="(width < 720px) 90vw, 26rem" first={first} decorative /></span>;
   return (
     <PageLink href={href} className={styles.essay}>
       {name ? <Morph name={name}>{print}</Morph> : print}

@@ -74,7 +74,7 @@ async function Beginning() {
   const [saints, suggestions] = await Promise.all([getGreeting(), getLines(SUGGESTIONS.map((href) => ({ href })))]);
   return (
     <div className={styles.answer}>
-      <ul className="wall">{saints.map((saint) => <li key={saint.slug}><Cover saint={saint} /></li>)}</ul>
+      <ul className="wall">{saints.map((saint) => <li key={saint.slug}><Cover saint={saint} first /></li>)}</ul>
       <Ways />
       <SectionHead title="Suggestions" />
       <ul className="row">{suggestions.map((line) => <li key={line.href}><Entry {...line} /></li>)}</ul>
