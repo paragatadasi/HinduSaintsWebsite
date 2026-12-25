@@ -2,7 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import type { Route } from "next";
-import { useEffect, useRef, useState, type MouseEvent, type ReactNode } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, type MouseEvent, type ReactNode } from "react";
 import { flushSync } from "react-dom";
 import { Action } from "@/components/actions/action";
 import { Choices } from "@/components/actions/choices";
@@ -57,6 +57,14 @@ export function Room({ saint: { slug, name, href }, words, ground, ratio, rest, 
       setSilent(false);
     };
   }, []);
+
+  // An iPhone paints the strips above and below the page in the colour of the page. In a room they belong to the room.
+  useLayoutEffect(() => {
+    document.body.dataset.ground = ground;
+    return () => {
+      delete document.body.dataset.ground;
+    };
+  }, [ground]);
 
   /** Into silence, or out of it. The keyboard goes along to what is there now. */
   const hush = (into: boolean) => {

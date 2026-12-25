@@ -92,6 +92,8 @@ somebody else's words, and never write "coming soon".
   of the two may win. A component offers what may change as a custom property, with its default in `:where()`
   (`sheet.module.css`), or it gets a prop.
 - An absolutely positioned child of a grid is measured against its grid area. Set `grid-area: auto` on it.
+- An iPhone paints the strips above and below the page in the colour of `<body>`. A page that fills the whole screen puts
+  its ground on `<body>` while it is open (`app/sit/[slug]/room.tsx`).
 - While you work, a page that answers `notFound()` reports an "Invariant … static shell". It is Next's own mistake, and
   the built site answers 404.
 - A `<ul>` keeps its meaning only if its children are `<li>`. The walls and rows in `layout.css` expect that.
@@ -108,6 +110,9 @@ records and not twelve props, and show it in `app/design/`. Do not add a variant
 Run `npm run check`. Then look, at 390 and at 1440 pixels and once in between, at a record with everything
 (`sri-shirdi-sai-baba`) and at one with almost nothing (`sri-bhakta-ramadasu`). Go through it with the Tab key, and once
 with reduced motion. A screenshot cannot show whether a drag, a filter or the way back works: try them.
+
+Most visitors come with an iPhone. On a Mac with Xcode, `xcrun simctl openurl booted http://localhost:3100/map` opens a page
+in the real Safari of a running simulator, and `xcrun simctl io booted screenshot map.png` photographs it.
 
 <!-- BEGIN:nextjs-agent-rules -->
 
