@@ -77,6 +77,10 @@ somebody else's words, and never write "coming soon".
 - `searchParams`, `cookies()` and anything random need `<Suspense>` around them. Everything else is built once.
 - There are no route options such as `dynamic` or `revalidate` in this setup. They break the build.
 - `getComputedStyle` of a hidden page is empty. Measure in the effect of a page that can be seen.
+- CSS modules rename more than classes: keyframes, grid areas and highlights too. A script takes the name from `styles`.
+- An absolutely positioned child of a grid is measured against its grid area. Set `grid-area: auto` on it.
+- While you work, a page that answers `notFound()` reports an "Invariant … static shell". It is Next's own mistake, and
+  the built site answers 404.
 - A `<ul>` keeps its meaning only if its children are `<li>`. The walls and rows in `layout.css` expect that.
 - Georgia has no arrows and no stars. Use `<Icon>`. A new drawing joins `components/icon.tsx` with the same stroke.
 

@@ -69,8 +69,8 @@ export function Passages({ page, children }: { page: Omit<Kept, "words">; childr
   }, [offered]);
 
   const kept = journey.kept.filter((item) => item.words && item.href.startsWith(`${page.href}#`));
-  useHighlight("kept", () => kept.flatMap(({ words }) => rangeOf(text.current, words!) ?? []), JSON.stringify(kept));
-  useHighlight("offered", () => (offer ? [offer.range] : []), offer?.words);
+  useHighlight(styles.kept, () => kept.flatMap(({ words }) => rangeOf(text.current, words!) ?? []), JSON.stringify(kept));
+  useHighlight(styles.offered, () => (offer ? [offer.range] : []), offer?.words);
 
   // My Journey leads back to the words themselves.
   useEffect(() => {
@@ -115,7 +115,10 @@ export function Passages({ page, children }: { page: Omit<Kept, "words">; childr
   );
 }
 
-/** Colours words without touching the text (CSS Custom Highlight API). Where it is missing, saving still works. */
+/**
+ * Colours words without touching the text (CSS Custom Highlight API). Where it is missing, saving still works.
+ * The name comes from the stylesheet, because CSS modules rename highlights like classes.
+ */
 function useHighlight(name: string, ranges: () => Range[], when: string | undefined) {
   useEffect(() => {
     if (typeof Highlight === "undefined") return;

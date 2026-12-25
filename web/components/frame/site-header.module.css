@@ -17,6 +17,7 @@
 
 .brand {
   width: fit-content;
+  white-space: nowrap;
   font: var(--type-heading);
   letter-spacing: -0.045em;
 }
@@ -29,8 +30,13 @@
   align-items: center;
   height: 100%;
   border-top: var(--hairline) solid var(--line);
-  /* All five fit on the narrowest phone. */
+}
+
+/* All five ways, and the tools beside our name, fit on the narrowest phone. */
+.nav,
+.tools {
   font-size: min(1em, 3.95vw);
+  white-space: nowrap;
 }
 
 .way,
@@ -85,6 +91,10 @@
   .nav {
     justify-content: flex-start;
     gap: var(--space-7);
+  }
+
+  .nav,
+  .tools {
     font-size: inherit;
   }
 }
