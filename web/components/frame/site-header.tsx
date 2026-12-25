@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { PageLink } from "@/components/actions/page-link";
 import { Icon } from "@/components/icon";
 import { choices } from "@/lib/design/choices";
 import { SiteNav } from "./site-nav";
@@ -9,11 +9,11 @@ export function SiteHeader() {
   return (
     <header className={`site-header ${styles.header}`} data-ground={choices.frame}>
       <div className={styles.inside}>
-        <Link href="/" className={styles.brand}>Hindu <em>saints</em></Link>
+        <PageLink later href="/" className={styles.brand}>Hindu <em>saints</em></PageLink>
         <SiteNav />
         <div className={`type-action ${styles.tools}`}>
-          <Link href="/search" className={styles.tool} aria-label="Search" title="Search"><Icon name="search" /></Link>
-          <Link href="/journey" className={styles.tool}><Icon name="bookmark" />My Journey</Link>
+          <PageLink later href="/search" className={styles.tool} aria-label="Search" title="Search"><Icon name="search" /></PageLink>
+          <PageLink later href="/journey" className={styles.tool}><Icon name="bookmark" />My Journey</PageLink>
         </div>
       </div>
     </header>

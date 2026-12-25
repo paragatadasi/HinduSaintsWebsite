@@ -4,14 +4,31 @@ import type { Route } from "next";
 import Link from "next/link";
 import { useState, type ComponentProps } from "react";
 
-type Props = Omit<ComponentProps<typeof Link>, "href" | "prefetch"> & { href: string };
+type Props = Omit<ComponentProps<typeof Link>, "href" | "prefetch"> & {
+  href: string;
+  /** For the links around every page. Whatever they lead to is not fetched before somebody reaches for it. */
+  later?: boolean;
+};
 
 /**
  * A link to a page of this site. The page is fetched when somebody reaches for the link, so it is there when they
  * touch it, and a cover can grow into it (components/pictures/morph.tsx). Everything that opens a record uses it.
  */
-export function PageLink({ href, ...props }: Props) {
+export function PageLink({ href, later, ...props }: Props) {
   const [reached, setReached] = useState(false);
+  if (href.startsWith("#")) {
+    const { children, onClick, replace: _, scroll: __, transitionTypes: ___, ...link } = props;
+    return <a {...link} href={href} onClick={(event) => { tellNext(); onClick?.(event); }}>{children}</a>;
+  }
   const reach = () => setReached(true);
-  return <Link {...props} href={href as Route} prefetch={reached || "auto"} onPointerEnter={reach} onFocus={reach} />;
+  return <Link {...props} href={href as Route} prefetch={reached || (later ? false : "auto")} onPointerEnter={reach} onFocus={reach} />;
+}
+
+/**
+ * The browser goes to a place on the same page by itself. Next would go there without telling anybody, and whatever
+ * follows the address, such as a deck, listens for "hashchange". Next learns of the step afterwards: it would not know
+ * the way back to it, and leave the wrong page on the screen.
+ */
+function tellNext() {
+  addEventListener("hashchange", () => history.replaceState(null, "", location.href), { once: true });
 }
