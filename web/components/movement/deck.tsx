@@ -35,6 +35,7 @@ export function Deck({ deck, label, shape, cards }: Props) {
   const { at, index, count, turn, turnTo } = deck;
   const stage = useRef<HTMLUListElement>(null);
   const hand = useRef<{ x: number; y: number; card: number; moved: number; speed: number; last: { x: number; time: number }; held: boolean }>(null);
+  const pull = useRef<{ by: number; settle?: ReturnType<typeof setTimeout> }>({ by: 0 });
   const focusFollows = useRef(false);
   const turnedFrom = useRef({ x: 0, y: 0 });
 
@@ -95,25 +96,21 @@ export function Deck({ deck, label, shape, cards }: Props) {
   useEffect(() => {
     const element = stage.current;
     if (!element) return;
-    let pulled = 0;
-    let settle: ReturnType<typeof setTimeout>;
     // Sideways on a trackpad. React listens passively, but this has to keep the browser from leaving the page.
     const onWheel = (event: WheelEvent) => {
       if (event.ctrlKey || Math.abs(event.deltaX) <= Math.abs(event.deltaY)) return;
       event.preventDefault();
-      pulled += event.deltaX / element.firstElementChild!.clientWidth;
-      show(at + pulled, true);
-      clearTimeout(settle);
-      settle = setTimeout(() => {
-        rest(Math.round(pulled) || (Math.abs(pulled) > ENOUGH ? Math.sign(pulled) : 0));
-        pulled = 0;
+      const now = pull.current;
+      now.by += event.deltaX / element.firstElementChild!.clientWidth;
+      show(at + now.by, true);
+      clearTimeout(now.settle);
+      now.settle = setTimeout(() => {
+        rest(Math.round(now.by) || (Math.abs(now.by) > ENOUGH ? Math.sign(now.by) : 0));
+        now.by = 0;
       }, 90);
     };
     element.addEventListener("wheel", onWheel, { passive: false });
-    return () => {
-      clearTimeout(settle);
-      element.removeEventListener("wheel", onWheel);
-    };
+    return () => element.removeEventListener("wheel", onWheel);
   });
 
   /** On a turntable cards also pass under a pointer that rests. Only one that really moves chooses. */
