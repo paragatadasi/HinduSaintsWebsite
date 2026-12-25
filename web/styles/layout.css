@@ -35,7 +35,7 @@
   .wall-posters {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: var(--space-5) var(--gap-wall);
+    gap: var(--space-3);
   }
 
   /* Essays and lines of further reading: three, two on a tablet, and one below the other on a phone. */
@@ -49,6 +49,15 @@
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     gap: var(--space-6) var(--space-8);
+  }
+
+  /*
+   * Next scrolls to the highest box of a new page, unless that can be seen from the very top. Where a layout shows
+   * something above its pages, such as the portrait of a saint, this empty box makes a visit begin there.
+   */
+  .page-top {
+    position: absolute;
+    top: calc(var(--clear) + var(--hairline));
   }
 
   /* In a list everything is as high as its neighbours. */

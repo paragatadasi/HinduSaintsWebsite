@@ -2,7 +2,15 @@
 .poster {
   --fade-from: 47cqw;
   --fade-over: 44cqw;
-  --veil: 0.62;
+  --veil: 0;
+}
+
+/* A strip of the ground stays free above the picture, so the small line never lies on somebody's forehead. */
+.headed {
+  --from: 9cqw;
+  --fade-from: 55cqw;
+  --fade-over: 40cqw;
+  --veil: 1;
 }
 
 .picture {
