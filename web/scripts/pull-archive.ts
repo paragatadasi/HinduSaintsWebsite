@@ -210,7 +210,8 @@ export function readPlacePage(page: string) {
 export function toMarkdown(html: string): string {
   const largest = Math.min(...[...html.matchAll(/<h([1-6])\b/g)].map((match) => Number(match[1])));
   return [...html.matchAll(/<(h[1-6]|p|ul|ol|blockquote)\b[^>]*>([\s\S]*?)<\/\1>/g)].map(([, tag, inside]) => {
-    if (tag === "p") return inlineMarkdown(inside);
+    // "1. The bull" as a paragraph of its own stays one. Without the mark it would become a list.
+    if (tag === "p") return inlineMarkdown(inside).replace(/^(\d+)(?=[.)] )/, "$1\\").replace(/^(?=[-+#>] )/, "\\");
     if (tag === "blockquote") return toMarkdown(inside).replace(/^/gm, "> ");
     if (tag.startsWith("h")) return `${"#".repeat(Number(tag[1]) - largest + 2)} ${inlineMarkdown(inside)}`;
     const items = [...inside.matchAll(/<li\b[^>]*>([\s\S]*?)<\/li>/g)].map((match) => inlineMarkdown(match[1]));

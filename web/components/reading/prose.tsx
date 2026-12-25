@@ -10,12 +10,13 @@ import { Picture } from "@/components/pictures/picture";
 import { anchorOf } from "@/lib/design/anchors";
 import { vars } from "@/lib/design/vars";
 import type { Text } from "@/lib/library/records";
+import { Mark } from "./notes";
 import styles from "./prose.module.css";
 
 type Props = {
   /** From the library: Markdown, and the people and pictures it mentions. */
   text: Pick<Text, "markdown"> & Partial<Pick<Text, "saints" | "pictures">>;
-  /** Opens the first paragraph with a large letter. For the beginning of a life or a story. */
+  /** Opens the first paragraph with a large letter, if that has room for it. For the beginning of a life or a story. */
   initial?: boolean;
   /** Which level the chapters of this text have on its page. */
   level?: 2 | 3;
@@ -27,10 +28,20 @@ const SAFE = { ...defaultSchema, protocols: { ...defaultSchema.protocols, src: [
 export function Prose({ text: { markdown, saints = {}, pictures = {} }, initial, level = 2 }: Props) {
   const components = elementsFor({ saints, pictures, level });
   return (
-    <div className={clsx("type-reading", styles.prose, initial && styles.initial)}>
+    <div className={clsx("type-reading", styles.prose, initial && hasRoom(markdown) && styles.initial)}>
       <Markdown components={components} remarkPlugins={[remarkGfm]} rehypePlugins={[[rehypeSanitize, SAFE]]} urlTransform={(url) => (url.startsWith("saint:") ? url : defaultUrlTransform(url))}>{markdown}</Markdown>
     </div>
   );
+}
+
+/**
+ * A large letter needs some lines beside it: "Jai Guru" alone has none. And it has to be one that stands by itself. The
+ * letters of Indian scripts hold on to each other.
+ */
+function hasRoom(markdown: string) {
+  const [first, second = ""] = markdown.trim().split(/\n{2,}/);
+  const opening = /^[#>]/.test(first) ? second : first;
+  return opening.length > 80 && /^[*["“‘(]*\p{Script=Latin}/u.test(opening);
 }
 
 /** What each mark in the text becomes. */
@@ -43,7 +54,7 @@ function elementsFor({ saints, pictures, level }: Pick<Text, "saints" | "picture
     h2: ({ children }) => <Chapter id={anchorOf(textOf(children))} tabIndex={-1} className="type-chapter">{children}</Chapter>,
     h3: ({ children }) => <Part className="type-heading">{children}</Part>,
     h4: ({ children }) => <Step className="type-name">{children}</Step>,
-    a: ({ href = "", children }) => <TextLink href={href}>{children}</TextLink>,
+    a: ({ href = "", children }) => (href.startsWith("#note-") ? <Mark note={href.slice(6)} /> : <TextLink href={href}>{children}</TextLink>),
     // A song or half a page is said a little more quietly than a sentence or two.
     blockquote: ({ children }) => {
       const long = textOf(children).length > 180;
@@ -54,7 +65,7 @@ function elementsFor({ saints, pictures, level }: Pick<Text, "saints" | "picture
     p: ({ node, children }) => {
       const only = node?.children.length === 1 ? node.children[0] : undefined;
       if (only?.type === "element" && only.tagName === "img") return children;
-      return <p>{children}</p>;
+      return <p className={textOf(children).startsWith("— ") ? styles.who : undefined}>{children}</p>;
     },
     img: ({ src, alt }) => {
       if (typeof src !== "string") return null;

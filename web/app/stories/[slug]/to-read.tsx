@@ -36,7 +36,7 @@ export function ToRead({ story }: { story: Story }) {
         {saint && <Action href={`/sit/${saint.slug}`} tone="accent">Sit with <em>{saint.shortName}</em></Action>}
       </PageOpening>
       <Band width="reading">
-        <Passages page={item}><Prose text={text} initial={hasRoom(text.markdown)} /></Passages>
+        <Passages page={item}><Prose text={text} initial /></Passages>
         {/* The small artwork closes the text, unless it shows the person of the portrait again. */}
         {portrait && !picture.face && <div className={styles.picture} style={vars({ "--own": `${picture.width}px` })}><Picture of={picture} sizes="16rem" /></div>}
         <Save item={item} />
@@ -45,9 +45,6 @@ export function ToRead({ story }: { story: Story }) {
     </>
   );
 }
-
-/** A large letter needs some lines beside it. "Jai Guru" alone has none. */
-const hasRoom = (markdown: string) => markdown.trim().split("\n\n")[0].length > 80;
 
 /** The small line often names whose story it is. Otherwise it belongs to the first person in it. */
 function whoseStory({ over, saints }: Story) {

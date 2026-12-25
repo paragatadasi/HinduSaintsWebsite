@@ -30,6 +30,7 @@ import { Post } from "@/components/pictures/post";
 import { Poster } from "@/components/pictures/poster";
 import { Outline } from "@/components/reading/outline";
 import { Passages } from "@/components/reading/passages";
+import { Notes } from "@/components/reading/notes";
 import { Prose } from "@/components/reading/prose";
 import { PullQuote } from "@/components/reading/pull-quote";
 import { Sources } from "@/components/reading/sources";
@@ -231,6 +232,7 @@ export default async function DesignPage() {
           <Prose initial text={{ markdown: SAMPLE, saints: Object.fromEntries(hard.map((saint) => [saint.slug, saint])) }} />
         </Passages>
         <PullQuote words={{ text: "What is new in the world? *Nothing.*\nWhat is old in the world? *Nothing.*", source: { title: "A source is always named" } }} by="Shirdi Sai Baba" />
+        <Notes notes={["Another source gives 1854.", "One account says that it was *evening*."]} />
         <Sources sources={[{ title: "Wikipedia", href: "https://en.wikipedia.org", note: "With a note that says what it was used for." }]} />
       </Band>
 
@@ -246,13 +248,13 @@ const SAMPLE = `His teachings were a unique blend. He did not identify strictly 
 
 ## Under the neem tree
 
-One night the boy left the ashram and reached the small village of [Shirdi](/places/shirdi). For some time he lived there, meditating motionless under a tree.
+One night[¹](#note-1) the boy left the ashram and reached the small village of [Shirdi](/places/shirdi). For some time[²](#note-2) he lived there, meditating motionless under a tree.
 
 ![Sri Shirdi Sai Baba](saint:sri-shirdi-sai-baba)
 
 > Trust in the Guru fully. That is the only sadhana.
 >
-> Said to a devotee
+> — Said to a devotee
 
 A list keeps its numbers:
 

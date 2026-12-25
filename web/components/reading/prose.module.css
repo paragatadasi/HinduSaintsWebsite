@@ -33,7 +33,7 @@
   line-height: 0.82;
 }
 
-/* Words somebody said, in the leaning voice and with room around them. The last line says who. */
+/* Words somebody said, in the leaning voice and with room around them. The line with a dash says who. */
 .quote {
   margin: 1.6em auto;
   padding-inline: var(--space-3);
@@ -52,7 +52,7 @@
   margin-top: 0.6em;
 }
 
-.quote > p:last-child:not(:only-child) {
+.quote > .who {
   color: var(--quiet);
   font: var(--type-small);
   letter-spacing: normal;

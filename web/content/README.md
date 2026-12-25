@@ -51,9 +51,10 @@ In the text:
 | `## Under the neem tree` | A chapter. Long texts get an outline from these |
 | `*swayambhu*` | A word in another language, or a title |
 | `[Baba](/saints/sri-shirdi-sai-baba)` | A link inside the site. `content:check` finds the ones that lead nowhere |
-| `> The name of the Lord is your sole refuge.`, then an empty `>` line, then `> Swami Sivananda` | Words somebody said, with who said them. Without the empty line the name runs into the words |
+| `> The name of the Lord is your sole refuge.`, then an empty `>` line, then `> — Swami Sivananda` | Words somebody said, with who said them. The dash makes it the name. Without the empty line it runs into the words |
 | `>` with a `\` at the end of each line | A verse. The lines stay as they are |
 | `![Haridas Thakur](saint:sri-haridas-thakur)` on its own line | A small portrait that leads to that saint |
+| `¹` or `²` behind a word, and as the last chapter `## Notes` with `1. Another source gives 1895.` | In the life of a saint: what a reader should know about a sentence. The marks lead to the notes and back |
 | `![](/art/journal/a-branch-for-each-soul-2.webp)` on its own line | A picture between two paragraphs, described in `art.json` |
 
 ## What leads from one thing to another

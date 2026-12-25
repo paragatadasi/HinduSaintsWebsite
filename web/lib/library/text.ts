@@ -11,7 +11,26 @@ export const minutesFor = (markdown: string) => Math.max(1, Math.round(plainText
 
 /** A text without its marks, for counting, searching and previews. */
 export const plainText = (markdown: string) =>
-  markdown.replace(/!\[[^\]]*\]\([^)]*\)/g, " ").replace(/\[([^\]]*)\]\([^)]*\)/g, "$1").replace(/^[#>\-\d.\s]+/gm, "").replace(/[*_`\\]/g, "").replace(/\s+/g, " ").trim();
+  markdown.replace(/!\[[^\]]*\]\([^)]*\)/g, " ").replace(/\[[^\]]*\]\(#note-\d+\)/g, "").replace(/\[([^\]]*)\]\([^)]*\)/g, "$1").replace(/^[#>\-\d.\s]+/gm, "").replace(/[*_`\\]/g, "").replace(/\s+/g, " ").trim();
+
+const RAISED = "⁰¹²³⁴⁵⁶⁷⁸⁹";
+
+/**
+ * Notes for readers stand at the end of a life as its last chapter, "## Notes" with a numbered list, and ¹ or ² in the
+ * text say where they belong. The chapter is taken out, and each mark becomes a link to its note. After a year a small
+ * number is a mark, after any other number it belongs to that number: 1938¹, but 10².
+ */
+export function withNotes(written: string): { markdown: string; notes: string[] } {
+  const [text, list] = written.split(/\n## Notes\n+(?=1\. )/);
+  if (!list) return { markdown: written, notes: [] };
+  const notes = list.trim().split(/\n+(?=\d+\. )/).map((note) => note.replace(/^\d+\. +/, "").replace(/\\(.)/g, "$1"));
+  let next = 1;
+  const markdown = text.trimEnd().replace(/(?<=\D|(?<!\d)(?:1\d|20)\d\d)[⁰¹²³⁴-⁹]+/g, (mark) => {
+    const number = [...mark].map((digit) => RAISED.indexOf(digit)).join("");
+    return Number(number) === next && next++ <= notes.length ? `[${mark}](#note-${number})` : mark;
+  });
+  return { markdown, notes };
+}
 
 export const firstWords = (markdown: string) => sentences(plainText(markdown), 150);
 

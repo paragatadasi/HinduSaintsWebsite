@@ -107,6 +107,7 @@ With reduced motion nothing travels, and everything still works.
 | to remember that somebody was here | `Remember`, once on every page of a saint and of a text |
 | a long text | `Prose` in `Passages`, with `Outline` beside it when it has chapters |
 | words a saint really said | `PullQuote` |
+| another date or another telling, for one sentence of a life | `Notes`, above the sources |
 | where a text comes from | `Sources` |
 | something few people need | `Disclosure` |
 | nothing to show | `Empty`. It always offers a way on |

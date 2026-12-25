@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { Action } from "@/components/actions/action";
 import { Band } from "@/components/frame/band";
 import { Gallery } from "@/components/pictures/gallery";
+import { Notes } from "@/components/reading/notes";
 import { Outline } from "@/components/reading/outline";
 import { Passages } from "@/components/reading/passages";
 import { Prose } from "@/components/reading/prose";
@@ -49,6 +50,7 @@ function Life({ saint: { href, name, shortName, words, sources }, life }: { sain
               ))}
             </div>
           </Passages>
+          <Notes notes={life.notes} />
           <Sources sources={sources} />
         </div>
       </div>

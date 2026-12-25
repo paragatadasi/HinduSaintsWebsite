@@ -36,6 +36,10 @@ test("a biography becomes Markdown whose largest headings are chapters", () => {
   assert.equal(toMarkdown(`<p>See <a href="https://example.org/a" rel="noreferrer">this page</a>, <u>all of it</u>, and 2 * 3.</p>`), "See [this page](https://example.org/a), all of it, and 2 \\* 3.");
 });
 
+test("a paragraph that begins with a number is no list", () => {
+  assert.equal(toMarkdown("<p>1. The bull</p><p>- so he said</p><ol><li>One</li></ol>"), "1\\. The bull\n\n\\- so he said\n\n1. One");
+});
+
 test("a long account counts only when it says more than the short one", () => {
   assert.equal(saysMore("He lived\n\nin Pune.", "He lived in Pune. He was loved."), false);
   assert.equal(saysMore("He lived in Pune for forty years.", "He lived in Pune."), true);
