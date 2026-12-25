@@ -90,6 +90,7 @@ for (const [folder, notes] of [["stories", editorial.stories], ["collections", e
     people(file, note); picture(file, note.picture, "banner" in note ? note.banner : undefined); text(file, note.body, note.status);
     if ("echoes" in note) linked(file, note.echoes);
     if ("readings" in note) linked(file, note.readings);
+    if ("pilgrimage" in note && note.pilgrimage) known(file, [note.pilgrimage], slugs(editorial.pilgrimages), "pilgrimage");
     if ("stories" in note) known(file, note.stories, slugs(editorial.stories), "story");
     if ("film" in note && note.film?.src.startsWith("/") && !existsSync(path.join("public", note.film.src))) problems.push(`${file}: public${note.film.src} is missing`);
     if ("stops" in note) for (const stop of note.stops) { people(`${file}/${stop.slug}`, stop); picture(`${file}/${stop.slug}`, stop.picture); linked(`${file}/${stop.slug}`, stop.echoes); text(`${file}/${stop.slug}`, stop.body, note.status); }

@@ -23,7 +23,7 @@ The testing edition had a control for each of these. This site has the default, 
 | --- | --- | --- | --- |
 | Header and footer | ivory | dark green | `lib/design/choices.ts` |
 | Places of a saint | paper map | following a life, globe | `app/saints/[slug]/places/life.tsx` |
-| Twelve Forests | folio | lotus wash | `app/experiences/[slug]/worlds.ts` |
+| Twelve Forests | folio | lotus wash | `lib/design/pilgrimages.ts` |
 | About | photographs | illustrated | `app/about/opening.tsx` |
 | Lives intertwined | starry sky | decided together with *Sit with me* | `components/sky/worlds.ts` |
 | Sit with me | lotus wash | decided together with *Lives intertwined* | `app/sit/[slug]/worlds.ts` |

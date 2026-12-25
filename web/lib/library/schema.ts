@@ -19,6 +19,9 @@ const Title = z.string().min(1).regex(/^[^*]*(?:\*[^*\s][^*]*\*[^*]*)?$/, "at mo
 /** The colours a cover, a poster or a print is set on. Values and pairings live in styles/tokens.css. */
 export const Ground = z.enum(["parchment", "oxblood", "ochre", "teal", "forest", "night"]);
 
+/** The colours the pictures of a pilgrimage are painted on (lib/design/pilgrimages.ts). */
+export type Pigment = "terracotta" | "madder";
+
 /** What a part of a page can lie on: the page itself, the warm band of quotations, or a cover colour. */
 export type PageGround = z.infer<typeof Ground> | "paper" | "sand";
 
@@ -127,11 +130,11 @@ export const SaintNote = Origin.extend({
   portrait: ArtPath.optional(),
   ground: Ground.optional(),
   places: z.array(Slug).optional(),
+  /** What happened at a place in this life, and the headings of the chapters that tell of it. Shown beside the map. */
+  moments: z.array(z.object({ place: Slug, text: z.string().min(1), chapters: z.array(z.string()).default([]) })).default([]),
   traditions: z.array(Slug).optional(),
   words: z.array(Words).optional(),
   sources: z.array(Source).optional(),
-  /** What happened at a place in this life, and the headings of the chapters that tell of it. Shown beside the map. */
-  moments: z.array(z.object({ place: Slug, text: z.string().min(1), chapters: z.array(z.string()).default([]) })).default([]),
   /** The question or sentence that opens *Sit with me*. Original writing, never presented as the saint's words. */
   invitation: z.string().optional(),
   /** What the profile calls its first chapter: "His *life*", "Her *life*". Without it, "The *life*": nobody guesses. */
@@ -140,13 +143,13 @@ export const SaintNote = Origin.extend({
 
 export const Film = z.object({
   src: z.string().regex(/^\/(?:films|media)\//),
+  /** What is seen before it plays: one picture out of the film. */
+  still: ArtPath,
   seconds: z.number().positive(),
   /** WebVTT. A film with speech needs it before it can be published. */
   captions: z.string().startsWith("/films/").optional()
 });
 
-  /** What is seen before it plays: one picture out of the film. */
-  still: ArtPath,
 const People = z.object({
   saints: z.array(Slug).default([]),
   places: z.array(Slug).default([]),
@@ -179,7 +182,9 @@ export const CollectionNote = People.extend(Origin.shape).extend({
   order: z.number().int(),
   /** Each story appears once, in the order it is meant to be read. */
   stories: z.array(Slug).default([]),
-  readings: z.array(z.string().startsWith("/")).default([])
+  readings: z.array(z.string().startsWith("/")).default([]),
+  /** The pilgrimage that came out of the same week. Its stops stand at the end. */
+  pilgrimage: Slug.optional()
 });
 
 export const EssayNote = People.extend(Origin.shape).extend({
@@ -211,7 +216,10 @@ export const TraditionNote = Origin.extend({
   name: z.string().min(1),
   /** The leaning line above the name: a place, or what the tradition is devoted to. */
   over: z.string().optional(),
+  /** Its print. */
   picture: ArtPath.optional(),
+  /** What its own page opens with, if that is not the print. */
+  banner: ArtPath.optional(),
   ground: Ground.optional(),
   summary: z.string().optional(),
   saints: z.array(Slug).default([]),
@@ -220,8 +228,6 @@ export const TraditionNote = Origin.extend({
 });
 
 /**
-  /** What its own page opens with, if that is not the print. */
-  banner: ArtPath.optional(),
  * What connects two saints. `kind` decides how the line is drawn, and the words always say it too:
  *   teacher         guru and disciple, or a saint and a devotee
  *   meeting         an encounter somebody recorded

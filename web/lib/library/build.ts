@@ -212,7 +212,7 @@ export function buildLibrary(drafts = isPreview, { archive, editorial, art: desc
   ].map((line) => [line.href, line]));
   for (const note of shown(editorial.stories)) stories.get(note.slug)!.echoes = pick(lines, note.echoes);
   for (const note of shown(editorial.journal)) essays.get(note.slug)!.echoes = pick(lines, note.echoes);
-  for (const note of shown(editorial.collections)) collections.get(note.slug)!.readings = pick(lines, note.readings);
+  for (const note of shown(editorial.collections)) Object.assign(collections.get(note.slug)!, { readings: pick(lines, note.readings), pilgrimage: pilgrimages.get(note.pilgrimage ?? "") });
   for (const note of shown(editorial.pilgrimages)) {
     const pilgrimage = pilgrimages.get(note.slug)!;
     pilgrimage.echoes = pick(lines, note.echoes);

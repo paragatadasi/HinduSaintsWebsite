@@ -4,7 +4,7 @@
  */
 import type { Route } from "next";
 import type { Chapter } from "@/lib/design/anchors";
-import type { ArchivePost, DateOf, Film as FilmNote, Ground, Picture, Portrait, RelationKind, Source, Words } from "./schema";
+import type { ArchivePost, DateOf, Film as FilmNote, Ground, Picture, Pigment, Portrait, RelationKind, Source, Words } from "./schema";
 
 export type { ArchivePost as Post, DateOf, Ground, Picture, Portrait, RelationKind, Source, Words };
 
@@ -96,7 +96,7 @@ export type Line = {
   title: string;
   /** What it is, and how long it takes: "Journal · 7 min read". */
   over: string;
-  ground: Ground;
+  ground: Ground | Pigment;
   picture?: Picture;
   portrait?: Portrait;
 };
@@ -104,11 +104,11 @@ export type Line = {
 /** Who and what a text is about. */
 export type Around = { saints: Saint[]; places: Place[]; traditions: Tradition[] };
 
-export type Story = Reading & Around & { text: Text; film?: Film; echoes: Line[]; collections: Reading[]; source?: Source; posted?: string };
-export type Essay = Reading & Around & { text: Text; echoes: Line[]; source?: Source; posted?: string };
 export type Film = Omit<FilmNote, "still"> & { still: Picture };
 
-export type Collection = Reading & Around & { text: Text; banner: Picture; stories: Reading[]; readings: Line[]; source?: Source };
+export type Story = Reading & Around & { text: Text; film?: Film; echoes: Line[]; collections: Reading[]; source?: Source; posted?: string };
+export type Essay = Reading & Around & { text: Text; echoes: Line[]; source?: Source; posted?: string };
+export type Collection = Reading & Around & { text: Text; banner: Picture; stories: Reading[]; readings: Line[]; pilgrimage?: Pilgrimage; source?: Source };
 
 export type Place = Ref & {
   /** "Maharashtra" */
@@ -130,12 +130,13 @@ export type Place = Ref & {
 export type Tradition = Ref & {
   /** What it is devoted to, in a few words. */
   over?: string;
+  /** Its print. */
   picture?: Picture;
+  /** What its own page opens with. */
+  banner?: Picture;
   ground: Ground;
   summary?: string;
   text?: Text;
-  /** What its own page opens with. */
-  banner?: Picture;
   saints: Saint[];
   places: Ref[];
   source?: Source;

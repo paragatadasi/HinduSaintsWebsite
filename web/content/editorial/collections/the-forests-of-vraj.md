@@ -7,6 +7,7 @@ order: 5
 picture: /art/collections/the-forests-of-vraj.webp
 banner: /art/collections/the-forests-of-vraj-banner.webp
 stories: [on-the-swing, krishna-returns-at-dusk]
+pilgrimage: twelve-forests
 saints: [sri-chaitanya-mahaprabhu, rupa-goswami, vallabhacharya, dhruv-maharaj, lokanath-goswami, sri-hit-harivansh]
 places: [vraj]
 traditions: [gaudiya-vaishnava]
@@ -149,20 +150,3 @@ Though the twelve forests of Vraj live on in scriptural and spiritual memory, mo
 > What can I offer back to this sacred land?
 
 Countless organizations are working to preserve the sacred geography of Vraj, and they can use your help.
-
-## The twelve forests
-
-Madhuvana · The Forest of Honey\
-Talavana · The Forest of Tal Trees\
-Kumudavana · The Forest of Kumuda Flowers\
-Kamyavana · The Charming Forest\
-Bahulavana · The Forest of the Cow Bahula\
-Bhadravana · The Forest of Balarama\
-Khadiravana · The Forest of Khadira Trees\
-Mahavana · The Great Forest\
-Lohavana · The Forest of Lohasura\
-Bilvavana · The Forest of Bilva Trees\
-Bhandiravana · The Forest of the Great Banyan\
-Vrindavana · The Forest of Vrinda Devi
-
-[Enter the pilgrimage](/experiences/twelve-forests)

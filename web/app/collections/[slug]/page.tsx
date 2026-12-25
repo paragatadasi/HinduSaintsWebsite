@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { Action } from "@/components/actions/action";
 import { Band } from "@/components/frame/band";
 import { Remember } from "@/components/frame/remember";
 import { Morph } from "@/components/pictures/morph";
@@ -7,12 +8,13 @@ import { Poster } from "@/components/pictures/poster";
 import { Passages } from "@/components/reading/passages";
 import { Prose } from "@/components/reading/prose";
 import { Sources } from "@/components/reading/sources";
-import { PrintShelf, SaintShelf } from "@/components/shelves/shelf";
+import { LineShelf, PrintShelf, SaintShelf } from "@/components/shelves/shelf";
 import { DraftMark } from "@/components/states/draft-mark";
 import { Lean } from "@/components/type/lean";
 import { SectionHead } from "@/components/type/section-head";
+import { worldOf } from "@/lib/design/pilgrimages";
 import { plain } from "@/lib/design/titles";
-import { getCollection, getCollections, getEssays, getStories, type Collection } from "@/lib/library";
+import { getCollection, getCollections, getEssays, getStories, type Collection, type Pilgrimage } from "@/lib/library";
 import { paramsOf } from "@/lib/params";
 import { shared } from "@/lib/share";
 import { arrangeWeek } from "@/lib/week";
@@ -34,7 +36,7 @@ export async function generateMetadata({ params }: PageProps<"/collections/[slug
 export default async function CollectionPage({ params }: PageProps<"/collections/[slug]">) {
   const collection = await getCollection((await params).slug);
   if (!collection) notFound();
-  const { href, title, kind, text, saints, places, traditions, source, draft } = collection;
+  const { href, title, kind, text, saints, places, traditions, pilgrimage, source, draft } = collection;
   const readings = await readingsOf(collection);
   const { introduction, parts } = arrangeWeek(text.markdown, readings.map((reading) => reading.text.markdown));
   const prose = (markdown: string, initial?: boolean) => <Prose text={{ ...text, markdown }} initial={initial} />;
@@ -61,6 +63,7 @@ export default async function CollectionPage({ params }: PageProps<"/collections
           </div>
         </Passages>
       </Band>
+      {pilgrimage && <Way of={pilgrimage} />}
       <SaintShelf title="Key *saints*" saints={saints.filter((saint) => saint.href)} />
       <PrintShelf title="Places and *traditions*" places={places} traditions={traditions} />
       {source && <Band width="reading"><Sources sources={[source]} /></Band>}
@@ -69,6 +72,15 @@ export default async function CollectionPage({ params }: PageProps<"/collections
     </>
   );
 }
+
+/** The stops of a pilgrimage, each of them a way in. The Return is only found on the way. */
+const Way = ({ of: { slug, href, title, stops } }: { of: Pilgrimage }) => (
+  <LineShelf
+    title={title}
+    tool={<Action href={href} arrow="right" tone="accent">Enter the pilgrimage</Action>}
+    lines={stops.filter(({ number }) => number).map((stop) => ({ href: `${href}#${stop.slug}` as typeof href, title: stop.title, over: stop.subtitle ?? "", ground: worldOf(slug).ground, picture: stop.picture }))}
+  />
+);
 
 /** The stories in the order they are meant to be read, then the essays. */
 async function readingsOf({ stories, readings }: Collection) {

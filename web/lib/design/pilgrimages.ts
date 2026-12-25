@@ -1,10 +1,12 @@
+import type { Ground, Pigment } from "@/lib/library/schema";
+
 /**
- * What a pilgrimage looks like. How somebody walks through it is in walk.tsx and knows nothing of this, so another
- * world, such as a lotus wash for the Twelve Forests, changes this file and the pictures its stops name.
+ * What a pilgrimage looks like. How somebody walks through it is in app/experiences/[slug]/walk.tsx and knows nothing of
+ * this, so another world, such as a lotus wash for the Twelve Forests, changes this file and the pictures its stops name.
  */
 export type World = {
   /** The pigment its pictures are painted on. They end where the ground goes on (styles/tokens.css). */
-  ground: "terracotta" | "madder" | "forest";
+  ground: Ground | Pigment;
   /** How wide whatever can be entered is in the opening picture, as a fraction of it. */
   sign: number;
   /** Leaves and flowers above the words of each stop. */

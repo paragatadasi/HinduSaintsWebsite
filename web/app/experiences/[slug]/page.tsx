@@ -8,6 +8,7 @@ import { Sources } from "@/components/reading/sources";
 import { LineShelf } from "@/components/shelves/shelf";
 import { DraftMark } from "@/components/states/draft-mark";
 import { Lean } from "@/components/type/lean";
+import { worldOf } from "@/lib/design/pilgrimages";
 import { plain } from "@/lib/design/titles";
 import { vars } from "@/lib/design/vars";
 import { getArt, getPilgrimage, getPilgrimages } from "@/lib/library";
@@ -18,7 +19,6 @@ import { shared } from "@/lib/share";
 import styles from "./pilgrimage.module.css";
 import { Shutter } from "./shutter";
 import { GoOn, Stops, Walk, WayRibbon } from "./walk";
-import { worldOf } from "./worlds";
 
 /** Beside the words on a laptop, below them on anything narrower. */
 const HALF = "(width < 1080px) 100vw, 50vw";
