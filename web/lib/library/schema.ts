@@ -118,8 +118,8 @@ export const ArchivePost = z.object({
 /** `picture` names a file in public/, described once in content/art.json. */
 const ArtPath = z.string().regex(/^\/art\/[a-z0-9/-]+\.(?:webp|jpg|svg)$/);
 
-/** Where a text comes from, and what was done to it. Shown at its end. */
-const Origin = z.object({ source: Source.optional() });
+/** Where a text comes from and what was done to it, then whatever else it rests on. Shown at its end. */
+const Origin = z.object({ source: Source.optional(), sources: z.array(Source).default([]) });
 
 /** Adds to a published saint, or introduces one who has no published record yet. Everything here is optional. */
 export const SaintNote = Origin.extend({
@@ -142,7 +142,6 @@ export const SaintNote = Origin.extend({
   moments: z.array(z.object({ place: Slug, text: z.string().min(1), chapters: z.array(z.string()).default([]) })).default([]),
   traditions: z.array(Slug).optional(),
   words: z.array(Words).optional(),
-  sources: z.array(Source).optional(),
   /** The question or sentence that opens *Sit with me*. Original writing, never presented as the saint's words. */
   invitation: z.string().optional(),
   /** What the profile calls its first chapter: "His *life*", "Her *life*". Without it, "The *life*": nobody guesses. */
@@ -154,7 +153,7 @@ export const Film = z.object({
   /** What is seen before it plays: one picture out of the film. */
   still: ArtPath,
   seconds: z.number().positive(),
-  /** WebVTT. A film with speech needs it before it can be published. */
+  /** WebVTT. A film with speech needs it before it can be published, unless its words are in the picture. */
   captions: z.string().startsWith("/films/").optional()
 });
 
@@ -166,8 +165,8 @@ const People = z.object({
 
 export const StoryNote = People.extend(Origin.shape).extend({
   status: Status,
-  /** Whose story it is comes first. The poster carries this name. */
-  saints: z.array(Slug).min(1),
+  /** The poster carries the name of the first of its `saints`. If the story is about somebody else, such as the Divine Mother, it carries this one. */
+  about: z.string().min(1).optional(),
   title: Title,
   subtitle: z.string().optional(),
   /** The poster promises one of the two, and the page keeps the promise. */
@@ -176,10 +175,10 @@ export const StoryNote = People.extend(Origin.shape).extend({
   ground: PosterGround,
   picture: ArtPath,
   film: Film.optional(),
-  /** Paths of other readings that answer this one, such as "/journal/when-the-disciple-is-far-away". */
+  /** Paths of other readings that answer this one, such as "/journal/what-love-needs-in-the-moment". */
   echoes: z.array(z.string().startsWith("/")).default([]),
   posted: z.iso.date().optional()
-}).refine((story) => story.form === "read" || story.film, "a story to watch needs its film");
+}).refine((story) => story.form === "read" || story.film, "a story to watch needs its film").refine((story) => story.about ?? story.saints[0], "the poster needs a name: one of the `saints`, or `about`");
 
 export const CollectionNote = People.extend(Origin.shape).extend({
   status: Status,
@@ -188,9 +187,9 @@ export const CollectionNote = People.extend(Origin.shape).extend({
   ground: PosterGround,
   picture: ArtPath,
   order: z.number().int(),
-  /** Each story appears once, in the order it is meant to be read. */
+  /** In the order they are meant to be read. The text of the collection itself is only the way in. */
+  essays: z.array(Slug).default([]),
   stories: z.array(Slug).default([]),
-  readings: z.array(z.string().startsWith("/")).default([]),
   /** The pilgrimage that came out of the same week. Its stops stand at the end. */
   pilgrimage: Slug.optional()
 });

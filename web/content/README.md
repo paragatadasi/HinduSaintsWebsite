@@ -6,7 +6,7 @@ Two shelves, a drawer, and a list of pictures.
 | --- | --- | --- |
 | `archive/` | Everything hindusaints.org publishes today: saints, places, traditions, posts | `npm run content:pull`. Never edit it by hand |
 | `editorial/` | New writing for this site: stories, collections, essays, pilgrimages, notes on saints, relationships | People, one Markdown file each |
-| `later/` | Drafts that wait: 22 stories, 7 collections and 2 essays from the design study. The site does not read them. Whoever brings one back moves it to `editorial/` and gives it a new picture | Nobody, for now |
+| `later/` | Drafts that wait: 16 stories, 7 collections and 2 essays, nearly all from the design study. The site does not read them. Whoever brings one back moves it to `editorial/` and gives it a new picture | Nobody, for now |
 | `art.json` | Every picture in `public/art`: size, what it shows, what kind of picture it is, credit | Whoever adds a picture |
 
 `lib/library/schema.ts` says exactly which fields each record has, and `npm run content:check` checks every file,
@@ -44,7 +44,10 @@ source:
 Namdev was once in the company of great saints.
 ```
 
-The first of its `saints` is the name on the poster of a story. A saint with a long name has a `shortName` for it.
+The first of its `saints` is the name on the poster of a story. A saint with a long name has a `shortName` for it. Where a
+story is about somebody who is no saint here, such as Ma Shailaputri, `about` gives the name.
+
+Where a text rests on more than one source, `sources` is a list of them, beside or instead of `source`.
 
 `ground` is the colour of the poster, and also the tag for it: parchment, marigold, blush, clay, vermilion, rose, plum,
 indigo, sky, petrol, forest or celadon. Home mixes the posters so that two neighbours never have the same one, and avoids
@@ -69,8 +72,11 @@ In the text:
 | In the note of | Write | For |
 | --- | --- | --- |
 | a saint | `moments`: a `place`, a sentence, and the `chapters` of the life that tell of it | What stands beside the map of this life |
-| a collection | `pilgrimage: twelve-forests` | Its stops at the end of the collection, each of them a way in |
+| a collection | `essays` and `stories`, each a list of slugs | What stands on its page, in this order. The text of the collection itself is short: about one paragraph |
+| a collection | `pilgrimage: twelve-forests` | Its stops below the stories, each of them a way in |
+| a story to watch | `film.src` | The film: `/media/…` is one of the live site, `/films/…` lies in `public/films/` |
 | a story to watch | `film.still` | One picture out of the film, seen before it plays |
+| a story to watch | `film.captions` | Subtitles as WebVTT. A film in which somebody speaks needs them, unless its words are in the picture |
 | a tradition | `banner` | The picture its own page opens with, where that is not its print |
 
 ## Circles
@@ -102,7 +108,8 @@ It belongs in `public/art/posters/`, 1200 × 1800 px, without any words. The sit
 - `focus` says which part a wide cut shows: `y: 0` is the upper end, `y: 100` the lower one.
 
 A story or a collection without such a poster can have any other picture. It then stands above the title and sinks into
-the ground.
+the ground. While the poster of a draft is not painted yet, `/art/posters/blank.webp` stands in for it. `content:check`
+refuses to publish a story with that one.
 
 **A better version gets a new name**, such as `the-potters-test-2.webp`, and the text gets the new name, too. Under the
 old one, browsers go on showing the old picture for a month.

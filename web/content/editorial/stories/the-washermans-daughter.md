@@ -1,5 +1,5 @@
 ---
-status: draft
+status: published
 title: "The washerman’s *daughter*"
 subtitle: "A king poured away the blessing he had begged for, and someone else received it."
 form: read
@@ -23,6 +23,6 @@ When he returned home, he found that the stain on his shirt would not come out. 
 
 In her innocence, the girl tried to suck out the stain. Suddenly, all the blessings of Ravidas poured into her, and she was enlightened.
 
-Soon people began to come to the girl, much like they came to Ravidas, and the king became curious, as he had been with Ravidas. But when he went to her, the girl — who now knew everything — explained that her blessing was all thanks to him!
+Soon people began to come to the girl, much as they came to Ravidas, and the king became curious, as he had been with Ravidas. But when he went to her, the girl — who now knew everything — explained that her blessing was all thanks to him!
 
 The king rushed back to Ravidas with great remorse, and Ravidas, ever-merciful, blessed him with the Divine Name.

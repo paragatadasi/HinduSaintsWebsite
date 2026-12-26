@@ -1,5 +1,5 @@
 ---
-status: draft
+status: published
 title: "The feast *of the dogs*"
 subtitle: "When a dog who loved kirtan died, Barha Baba held a feast in her memory and invited her relatives."
 form: read
@@ -17,6 +17,8 @@ source:
 
 The miracles of Radha Raman Charan Das, known as Barha Baba, were also teaching moments.
 
-After the passing of Bhakti Ma, a dog who had long followed his kirtan with extraordinary devotion, Baba arranged a memorial feast and declared that her canine relatives must also be invited. His disciples dutifully bowed before the dogs of the town and invited them as honored guests. The next day, to everyone’s amazement, dozens of dogs arrived, sat peacefully in rows without quarrelling, and waited until Baba prayed and gave permission for the meal to begin.
+After the passing of Bhakti Ma, a dog who had long followed his kirtan with extraordinary devotion, Baba arranged a memorial feast and declared that her canine relatives must also be invited. His disciples were skeptical but dutifully bowed before the dogs of the town and invited them as honored guests.
+
+The next day, to everyone’s amazement, dozens of dogs arrived, sat peacefully in rows without quarreling, and waited until Baba prayed and gave permission for the meal to begin.
 
 In this way, Baba showed that God is present in all beings, and that true faith and devotion can reveal divinity where ordinary eyes see only animals.

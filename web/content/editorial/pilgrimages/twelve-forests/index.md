@@ -1,5 +1,5 @@
 ---
-status: draft
+status: published
 title: "The Twelve Forests *of Vraj*"
 over: Pilgrimage · The banks of the Yamuna
 invitation: Choose a scene to enter its forest.

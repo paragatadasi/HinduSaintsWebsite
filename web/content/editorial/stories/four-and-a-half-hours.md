@@ -20,4 +20,11 @@ But the world had another plan for him — one that began with a simple refusal.
 
 Brought before Srimanta Sankardev, Madhavdev engaged in debate. Four and a half hours passed in argument. Then Sankardev spoke a single sloka from the Bhagavata Purana with quiet force. Something in the words struck a deeper chord than any ritual sacrifice ever had.
 
+> *yathā taror mūla-niṣecanena tṛpyanti tat-skandha-bhujopaśākhāḥ |*\
+> *prāṇopahārāc ca yathendriyāṇāṁ tathaiva sarvārhaṇam acyutejyā ||*
+>
+> “As pouring water on the root energizes the tree, as supplying food to the stomach enlivens the body, so simply worshiping the Supreme Personality automatically satisfies the demigods, who are parts of that Supreme Personality.”
+>
+> — *Bhagavata Purana*, 4.31.14
+
 In that moment, Madhavdev’s devotion shifted entirely. He accepted Sankardev not just as a teacher, but as Guru, and set aside all previous vows and attachments. At age thirty-two, he broke his betrothal and vowed never to marry, seeing in his spiritual path a life wholly devoted.

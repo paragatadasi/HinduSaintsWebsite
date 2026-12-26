@@ -1,7 +1,7 @@
 ---
 status: published
 title: "The birds that *flew again*"
-subtitle: Three travelers sat down to eat with Jalaram with dead birds in their bags.
+subtitle: "Three travelers sat down to eat with Jalaram with dead birds in their bags."
 form: read
 ground: vermilion
 picture: /art/posters/stories/the-birds-that-flew-again.webp

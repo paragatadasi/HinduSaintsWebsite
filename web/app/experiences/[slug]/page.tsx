@@ -41,7 +41,7 @@ export async function generateMetadata({ params }: PageProps<"/experiences/[slug
 export default async function PilgrimagePage({ params }: PageProps<"/experiences/[slug]">) {
   const pilgrimage = await getPilgrimage((await params).slug);
   if (!pilgrimage) notFound();
-  const { slug, title, picture, stops, echoes, source, draft } = pilgrimage;
+  const { slug, title, picture, stops, echoes, sources, draft } = pilgrimage;
   const { ground, sign, blossom, closer } = worldOf(slug);
   const leaves = blossom && await getArt(blossom);
   const { opening, quotation, chapters } = partsOf(pilgrimage);
@@ -91,7 +91,7 @@ export default async function PilgrimagePage({ params }: PageProps<"/experiences
         </Stops>
       </Walk>
       <LineShelf title="Further *reading*" lines={echoes} />
-      {source && <Band><Sources sources={[source]} /></Band>}
+      {sources.length > 0 && <Band><Sources sources={sources} /></Band>}
       {draft && <DraftMark />}
     </>
   );

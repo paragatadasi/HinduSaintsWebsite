@@ -7,9 +7,9 @@ What came up while building, for the people who can answer it. A slug leads to i
 
 ### Before a draft is published
 
-The team approved the profiles and the connections on 25 December 2026, and 12 of the 20 stories on the 26th. Still drafts:
-8 stories, 15 collections, 2 essays, 2 pilgrimages with 22 stops, 28 places, 13 traditions and 13 circles. 12 of the places and 7 of the traditions have no text yet, only a
-name and a print. The other drafts of the design study wait in `content/later/`.
+The team approved the profiles and the connections on 25 December 2026, and 20 stories, one essay and one pilgrimage on the
+26th. Still drafts: 36 stories, 10 films, 30 essays, 15 collections, 1 pilgrimage, 28 places, 13 traditions and 13 circles.
+Other drafts wait in `content/later/`.
 
 The editors read, change and approve them on a review page outside this repository. What they change comes back into
 `content/editorial/`, and what they approve becomes `published`. The questions below stand on that page, too.
@@ -24,25 +24,24 @@ The editors read, change and approve them on a review page outside this reposito
 - `the-blindfolded-goldsmith`: without the closing quotation, for which no verse was found.
 - `the-calf-at-the-kirtan` tells of a child bride and a beating, as Bahina Bai does in her autobiography.
 
-**The collections** are the posts that opened the 15 theme weeks. Please decide:
+**The essays and stories of the collections** are the carousels of the 15 theme weeks, and the introductions of places and
+traditions rest on our posts and on the sources below each text. What has to be decided about one of them stands beside it
+on the review page. This concerns more than one text:
 
-- `the-sai-tradition`: does the anonymous story of a suicide attempt stay? Is "Raja di Raja" meant, or "Rajadhiraja"?
-- `navaratri`: the week had no opening post, so this is put together from the first words of its ten posts. Only the first two
-  sentences are new. Karmabai is a devotee of Jagannath here, and of Krishna in her story.
-- `the-six-goswamis-of-vrindavan`: two Goswamis are called Rati Manjari. The post says that the sultan relented, while in the
-  Caitanya-caritamrita (Madhya 20) Sanatana pays his jail keeper.
-- `the-sakhis-of-radharani`: two people are identified with Visakha.
-- `the-ganapatyas`: the pilgrimage is called annual. Other posts say monthly.
-- `saints-of-vraj`: what does "associated with the family of Mirabai" mean for Hita Harivansh?
-- `avadhoots`: *The Wayfarers* is the book of William Donkin. The post does not name him.
+- **Translations without a translator, and words without a book.** About forty verses, songs and sayings. A post can leave
+  that open, a website should name them. The longest are the play in `the-cintamani-jewel`, the poems of Andal and Akka
+  Mahadevi, and the dialogues of `a-lifetime-of-loving-service` and `at-the-gurus-feet`.
+- **Two passages tell of somebody who wants to end their life:** `the-man-and-his-mission` and
+  `a-life-in-divine-conversations`.
+- **Sivananda or Shivananda,** Kolkata or Calcutta, Vena Bai or Venabai: the texts follow their posts.
+- **What our own texts tell in two ways:** how Sanatana Goswami left the sultan's prison, how often Morya Gosavi walked to
+  Morgaon, where Chaitanya Mahaprabhu was born, on which day Swami Vijnanananda passed away (25 April 1938, not the 5th).
 
 **In other texts:**
 
 - **Some words have only our own post as their source:** two of Shirdi Sai Baba, one each of Haridasa Thakur, Sitaramdas
   Omkarnath (also on Home), Gondavalekar Maharaj, Mahavatar Babaji and Yogmaya Devi.
 - **Incomplete:** the verse in `what-love-needs-in-the-moment` lacks its last quarter.
-- **Texts that do not describe their subject:** the places Puri, Dakshineswar and Kedgaon Bet, the traditions Gaudiya
-  Vaishnavism and Dattatreya. In `haridwar` the sentence about the Kumbha of 1938 has no source.
 - **Names in more than one spelling.** Titles come from the archive, and its own texts often spell them differently: Haridas
   and Haridasa, Vijay and Bijoy Krishna, Maharishi and Maharshi, SriYukteshwar and Yukteswar, "Annamacharua" and
   Annamacharya, Dharmaraj and Dharamraj, Chakrabarti and Chakravorty. The short names here follow the texts.
@@ -163,8 +162,10 @@ picture has to be found.
 
 ## For Legal and IT
 
-- **The rights** to all pictures. The two films wait in `content/later/`: the clips and music of the first come from another
-  video, and it still needs captions.
+- **The rights** to all pictures, and to what the ten films use: the first clip and the music of `avadhoots-today`, the
+  recording in `on-the-swing`, the music of the others.
+- **Seven reels since 30 July 2026 are missing here,** because Instagram does not hand them out, probably because of licensed
+  music: 30 July, 3, 15 and 21 August, 5 September, 9 October and 18 November. The team would need the original files.
 - **The credit of the map** of India: Bharatlas, LGD_States, 2024, CC0 or CC BY 4.0. No exact address is recorded.
 - **What the law asks for:** see [decisions.md](decisions.md), "Before this can replace the live site".
 - **The live site runs on Next.js 15,** which receives security fixes until 31 January 2027.

@@ -1,6 +1,6 @@
 ---
 status: published
-title: The love of a *mother*
+title: "The love of a *mother*"
 subtitle: "Sarada Devi’s niece would not serve a Muslim guest with kindness, so Sarada Devi served him herself."
 form: read
 ground: parchment

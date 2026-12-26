@@ -1,5 +1,5 @@
 ---
-status: draft
+status: published
 title: "The potter’s *test*"
 subtitle: "Gora Kumbhar tapped the saints on the head like clay pots, and told Namdev he was still raw."
 form: read
@@ -28,4 +28,4 @@ Outraged, Namdev told him to remove his feet. Visoba answered, “Put my feet wh
 
 Namdev moved Visoba’s feet, but wherever he placed them, another Lingam appeared.
 
-In that moment, Namdev realized the truth of divine omnipresence.
+In that moment, Namdev realized the truth of divine omnipresence, and he accepted Visoba Khechar as his guru.

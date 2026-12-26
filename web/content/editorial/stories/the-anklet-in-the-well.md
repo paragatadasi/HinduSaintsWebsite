@@ -1,7 +1,7 @@
 ---
 status: published
 title: "The anklet *in the well*"
-subtitle: Radha asked for her anklet back. Surdas, who was blind, said he could not be sure it was hers.
+subtitle: "Radha asked for her anklet back. Surdas, who was blind, said he could not be sure it was hers."
 form: read
 ground: petrol
 picture: /art/posters/stories/the-anklet-in-the-well.webp

@@ -47,14 +47,23 @@ test("every address the library hands out leads to one of its own records", () =
   for (const saint of live.saints.values()) for (const { href } of [...saint.places, ...saint.traditions]) assert.ok(live.lines.has(href), `${saint.slug} names ${href}`);
 });
 
-test("a story carries the name of its first saint, never that of a place", () => {
+test("a story carries the name of its first saint, or of whom it is about, never that of a place", () => {
   const { stories, saints, places } = buildLibrary(true);
   const placeNames = new Set([...places.values()].map(({ name }) => name));
-  for (const { slug, saints: [first] } of editorial.stories) {
+  for (const { slug, about, saints: [first] } of editorial.stories) {
     const { over } = stories.get(slug)!;
-    assert.equal(over, labelOf(saints.get(first)!.shortName));
+    assert.equal(over, about ?? labelOf(saints.get(first)!.shortName));
     assert.ok(!placeNames.has(over!), slug);
   }
+});
+
+test("an essay and a story lead back to every collection they stand in, and before everybody no collection holds a draft", () => {
+  for (const library of [buildLibrary(true), live]) {
+    for (const collection of library.collections.values()) {
+      for (const told of [...collection.essays, ...collection.stories]) assert.ok(told.collections.includes(collection), `${told.slug} does not know ${collection.slug}`);
+    }
+  }
+  for (const { essays, stories } of live.collections.values()) assert.ok([...essays, ...stories].every(({ draft }) => !draft));
 });
 
 test("lists stand in the order of the alphabet, as in a library: The, A and An do not count", () => {

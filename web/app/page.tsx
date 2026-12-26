@@ -81,7 +81,7 @@ export default async function HomePage() {
         <Band>
           <SectionHead title="From the *Journal*"><Action href="/journal" tone="accent">All essays</Action></SectionHead>
           <ul className={`row ${styles.essays}`}>
-            {essays.slice(0, 3).map(({ slug, title, href, text, opening = "", picture }) => <li key={slug}><EssayPrint title={title} href={href} over={`${text.minutes} min read`} opening={opening} picture={picture} /></li>)}
+            {essays.slice(0, 3).map((essay) => <li key={essay.slug}><EssayPrint essay={essay} /></li>)}
           </ul>
         </Band>
       )}

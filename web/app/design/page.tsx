@@ -176,7 +176,7 @@ export default async function DesignPage() {
 
       <Band>
         <SectionHead title="From the *Journal*" />
-        <div className="row">{essays.slice(0, 3).map((essay) => <EssayPrint key={essay.slug} title={essay.title} href={essay.href} over={essay.promise} opening={essay.opening ?? ""} picture={essay.picture} />)}</div>
+        <ul className="row">{essays.slice(0, 3).map((essay) => <li key={essay.slug}><EssayPrint essay={essay} /></li>)}</ul>
       </Band>
       <Band width="wide"><Rail title="A *rail*">{stories.slice(0, 7).map((story) => <div key={story.slug} className={styles.onRail}><Poster reading={story} /></div>)}</Rail></Band>
       {many && <Band><Gallery title="A *gallery*" name={many.name} pictures={many.gallery} /></Band>}

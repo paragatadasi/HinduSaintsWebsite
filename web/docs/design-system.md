@@ -95,16 +95,17 @@ With reduced motion nothing travels, and everything still works.
 | parts of a record at their own addresses | `Ribbon` |
 | a wall of saints below a title | `SaintShelf` |
 | the people of a place or a tradition | `People`. One or two are introduced, more stand as a wall |
-| what is told about a place or a tradition | `Stories`. One or two begin with their first words, more stand as a wall |
+| what is told about a place or a tradition, or in a collection | `Stories`. One or two begin with their first words, more stand as a wall |
 | the end of a place or a tradition: its pilgrimage, its collections | `Further` |
 | stories, films, essays, collections below a title | `ReadingShelf` |
+| the essays of a collection | `EssayShelf`. One lies there large, with its picture beside the words, more stand in a row |
 | places and traditions below a title | `PrintShelf` |
 | places and traditions without a picture | `Names`, with the faces of their saints |
 | further reading that stays quiet | `LineShelf`, with `getLines(records)` |
 | the end of a story or an essay: what answers it, its people, its places | `Around` |
 | one saint | `Cover`, with `inDeck` where one card lies in front: only that one says the place and shows an arrow. Small and in a sentence: `Medallion`, among hundreds: `Face` |
 | one saint to sit with, large and round on the water | `Afloat` |
-| one story, film, essay or collection | `Poster`, an essay with its first lines: `EssayPrint`. Any picture can stand on a poster, one that was made for it fills it |
+| one story, film, essay or collection | `Poster`, an essay with the line that promises what is in it: `EssayPrint`. Any picture can stand on a poster, one that was made for it fills it |
 | a post from Instagram with its first lines | `Post` |
 | one place or tradition, as a link or as a choice | `Print` |
 | a small print or an old photograph as the picture of a `Hero` | `Mounted` |

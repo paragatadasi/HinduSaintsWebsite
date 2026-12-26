@@ -11,6 +11,8 @@ import { buildLibrary } from "../lib/library/build";
 import { readShelves } from "../lib/library/files";
 
 type Status = "draft" | "published";
+/** Stands in until the poster of a draft is painted. */
+const BLANK = "/art/posters/blank.webp";
 
 const problems: string[] = [];
 const { archive, editorial, art } = readShelves();
@@ -90,10 +92,15 @@ for (const [folder, notes] of [["stories", editorial.stories], ["collections", e
     const file = `editorial/${folder}/${note.slug}`;
     people(file, note); picture(file, note.picture, "banner" in note ? note.banner : undefined); text(file, note.body, note.status);
     if ("echoes" in note) linked(file, note.echoes);
-    if ("readings" in note) linked(file, note.readings);
+    if ("essays" in note) known(file, note.essays, slugs(editorial.journal), "essay");
     if ("pilgrimage" in note && note.pilgrimage) known(file, [note.pilgrimage], slugs(editorial.pilgrimages), "pilgrimage");
     if ("stories" in note) known(file, note.stories, slugs(editorial.stories), "story");
-    if ("film" in note && note.film?.src.startsWith("/") && !existsSync(path.join("public", note.film.src))) problems.push(`${file}: public${note.film.src} is missing`);
+    if ("film" in note && note.film) {
+      picture(file, note.film.still);
+      // The films of the archive are files of the live website.
+      for (const src of [note.film.src, note.film.captions]) if (src?.startsWith("/films/") && !existsSync(path.join("public", src))) problems.push(`${file}: public${src} is missing`);
+    }
+    if (note.status === "published" && note.picture === BLANK) problems.push(`${file}: is published, but its poster is not painted yet`);
     if ("stops" in note) for (const stop of note.stops) { people(`${file}/${stop.slug}`, stop); picture(`${file}/${stop.slug}`, stop.picture); linked(`${file}/${stop.slug}`, stop.echoes); text(`${file}/${stop.slug}`, stop.body, note.status); }
   }
 }

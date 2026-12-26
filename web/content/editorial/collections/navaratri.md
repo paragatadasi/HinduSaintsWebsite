@@ -5,15 +5,20 @@ tagline: Lessons from the nine nights and the saints who embody them
 ground: plum
 order: 6
 picture: /art/posters/collections/navaratri.webp
-stories: [karmabais-khichari, amjad-her-son, twenty-five-questions]
-saints: [mata-sahib-kaur-ji, sri-mirra-alfassa, sri-sindhu-tai-sapkal, mirabai, sri-sarada-devi, sri-karmabai-of-kalwa, sri-vena-bai-swami]
+essays: [sweet-like-sugar-and-brave-like-steel, a-heart-drawn-to-sri-ram]
+stories: [the-revered-mother-of-karaikkal, the-eagle-in-the-storm, akka-mahadevis-road, the-figure-from-her-dreams, the-bus-she-did-not-take, the-garlands-andal-wore, the-only-man-in-vrindavan, one-with-the-mother, amjad-her-son, karmabais-khichari, knead-the-clay, twenty-five-questions, the-ramayana-in-five-days]
+saints: [karaikkal-ammaiyar, akka-mahadevi, mata-sahib-kaur-ji, sri-mirra-alfassa, sri-sindhu-tai-sapkal, andal, mirabai, sri-sarada-devi, sri-karmabai-of-kalwa, gauri-ma, sri-vena-bai-swami, molla]
 source:
   title: Hindu Saints, 11 October 2026
   href: "https://www.instagram.com/p/DeWoHx_jTuP/"
-  note: Put together from the opening words of the ten posts of this week
+  note: Put together from the opening words of the ten posts of this week. The rest of them are the essays and stories on this page
 ---
 
-Each of the nine nights of Navaratri belongs to one form of the Divine Mother. What she teaches on her night can be found in the lives of the saints.
+> “There is a certain mysticism behind each aspect of a mother. Like today is Shailaputri, which symbolizes determination in one’s life. The moment you have that clear determination what you want to reach, the moment you have this clear determination that, ‘Yes, my life is for the Divine,’ she energizes that.
+>
+> There is this beautiful story, what we can learn from an eagle. You see, if an eagle puts its attention on its prey, there can be thousands of animals around, he will not deviate from that. And also one thing, the eagle is not weak. Doesn’t matter how big the prey, it will attack where it has set its mind. So, fearlessness, this is what Ma Bhagavati represents.”
+>
+> — Paramahamsa Vishwananda
 
 ## Shailaputri
 
@@ -27,6 +32,8 @@ When we commit ourselves, she strengthens this resolve in us, granting us the si
 
 The poet-saint Karaikkal Ammaiyar — “The Revered Mother of Karaikkal” — lived these divine gifts to their fullest.
 
+Her story: [The revered mother of Karaikkal](/stories/the-revered-mother-of-karaikkal)
+
 ## Brahmacharini
 
 *The Path of Discipline and Devotion*
@@ -38,6 +45,8 @@ According to Hindu tradition, Ma Brahmacharini represents Parvati during the tim
 The deeper discipline is inward: to cultivate sincerity, courage and a heart that remains devoted. One saint was a living example of Ma Brahmacharini’s qualities: Akka Mahadevi.
 
 Akka Mahadevi was one of the most celebrated women mystics of medieval Karnataka and an important voice in the Kannada vachana tradition.
+
+Her story: [Akka Mahadevi’s road](/stories/akka-mahadevis-road)
 
 ## Chandraghanta
 
@@ -55,6 +64,8 @@ Mata Sahib Kaur Ji was the spiritual wife of Guru Gobind Singh Ji. Born during t
 
 Like Ma Chandraghanta, whose divine motherhood is inseparable from her warrior spirit, Mata Sahib Kaur Ji represents a motherhood rooted not only in compassion, but also in the strength to protect and guide others through adversity.
 
+Her life, told as an essay: [Sweet like sugar and brave like steel](/journal/sweet-like-sugar-and-brave-like-steel)
+
 ## Kushmanda
 
 *The Cosmic Womb*
@@ -69,6 +80,8 @@ In the 20th century, Sri Aurobindo recognized Mirra Alfassa (“The Mother”) a
 
 Just as Kushmanda inherently carries the light of the Sun within her, Mirra carried an innate divine awareness from childhood.
 
+Her story: [The figure from her dreams](/stories/the-figure-from-her-dreams)
+
 ## Skandamata
 
 *A Mother’s Unconditional Love*
@@ -81,6 +94,8 @@ Her name means “Mother of Skanda.” She embodies divine motherhood, compassio
 
 The life of Sri Sindhutai Sapkal, lovingly known as Mai, offers a moving example of this love in action. From immense personal suffering, she arose to become a mother to more than 1,400 children. Her journey shows us how compassion can turn pain into a sacred mission.
 
+Her story: [The bus she did not take](/stories/the-bus-she-did-not-take)
+
 ## Katyayani
 
 *Destroyer of Demons*
@@ -92,6 +107,8 @@ These two faces are in fact the same: after five days of purification and prepar
 Thousands of years later, the Alvar Andal wrote of undertaking this same *vrat* in the role of a *gopi*. Like the *gopis*, Andal perceived the Divine Lord as her lover, writing alternately with longing and a lover’s querulous frustration.
 
 Another thousand years later, the saint Mirabai was born with a similar *bhav*. Like Andal, Mirabai embodied the egolessness of Katyayani Devi, showing no concept of material shame. Her royal family, and especially her in-laws, tried to keep her in line with the public expectations of a princess, but to no avail.
+
+Their stories: [The garlands Andal wore](/stories/the-garlands-andal-wore) and [The only man in Vrindavan](/stories/the-only-man-in-vrindavan)
 
 ## Kalaratri
 
@@ -106,6 +123,8 @@ Her darkness is not the absence of light, but a mystery beyond human understandi
 On the seventh night of Navaratri, Ma Kalaratri reminds us that grace can come through endings, letting go, and inner transformation.
 
 One saint who embodied the qualities of Kali Ma was Sri Sarada Devi. Lovingly known as the Holy Mother, Sri Sarada Ma was the spiritual consort of Sri Paramahamsa Ramakrishna and is revered as a manifestation of the Divine Mother. Born in a humble village in Bengal, she lived a life of simplicity, devotion, and selfless service. Her boundless love embraced everyone, regardless of their background or struggles, welcoming all as her own children. Through her, the infinite love and compassion of the Divine Mother became a living reality.
+
+Her stories: [One with the Mother](/stories/one-with-the-mother) and [The love of a mother](/stories/amjad-her-son)
 
 ## Mahagauri
 
@@ -125,6 +144,8 @@ And perhaps the most beautiful part is this: Shiva simply revealed what had alwa
 
 The story of the saint Karmabai helps us understand the true meaning of the purity of Mahagauri. Karmabai was a great devotee of Lord Jagannath. She loved the Lord with a very simple and intimate love. For others, He was Jagannath, the Lord of the Universe. But Karmabai loved Him as a mother loves her child.
 
+Her story: [Karmabai’s khichari](/stories/karmabais-khichari)
+
 ## Siddhidatri
 
 *Bestower of Siddhis*
@@ -139,6 +160,8 @@ Gauri Ma, the pioneering woman renunciate and devoted disciple of Sri Ramakrishn
 
 At a time when women had limited access to education and spiritual life, Sri Ramakrishna encouraged Gauri Ma to uplift women, asking her not just to embody the perfections offered by Ma Siddhidatri but to embody her very role as the uplifter and empowerer of all beings.
 
+Her story: [Knead the clay](/stories/knead-the-clay)
+
 ## Dussehra
 
 *Victory of Light over Darkness*
@@ -150,3 +173,5 @@ Dussehra, also known as Vijayadashami, marks the culmination of the nine days of
 By surrendering our pride, fear and attachments, we create space for humility, love and bhakti to flourish. The greatest victory is when God’s love triumphs within our hearts, guiding us closer to Him through complete surrender.
 
 For Vena Bai, remembrance of Shri Ram was the very essence of spiritual life. Through her abhangs, kirtans and teachings, she encouraged others to make the Divine Name the center of their lives. Her words remind us that sincere remembrance, offered with love and bhakti, can transform the heart and bring us closer to God.
+
+Her story: [Twenty-five questions](/stories/twenty-five-questions), and her life, told as an essay: [A heart drawn to Sri Ram](/journal/a-heart-drawn-to-sri-ram)
