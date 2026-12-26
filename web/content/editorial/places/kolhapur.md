@@ -1,5 +1,5 @@
 ---
-status: draft
+status: published
 name: Kolhapur
 region: Maharashtra
 picture: /art/prints/kolhapur.webp

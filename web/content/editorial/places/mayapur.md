@@ -1,5 +1,5 @@
 ---
-status: draft
+status: published
 name: Mayapur
 region: West Bengal
 picture: /art/prints/mayapur.webp
