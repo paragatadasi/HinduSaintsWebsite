@@ -6,6 +6,7 @@ import { useSelectedLayoutSegment } from "next/navigation";
 import { useLayoutEffect, useRef, type KeyboardEvent, type ReactNode } from "react";
 import { Action } from "@/components/actions/action";
 import { Icon, type IconName } from "@/components/icon";
+import { markedPage, markPage } from "@/lib/design/mark-page";
 import { vars } from "@/lib/design/vars";
 import styles from "./ribbon.module.css";
 
@@ -34,7 +35,6 @@ type Props = {
 export function Ribbon({ base, label, parts, back, children }: Props) {
   const here = useSelectedLayoutSegment();
   const start = useRef<HTMLDivElement>(null);
-  const ribbon = useRef<HTMLElement>(null);
   const chosen = useRef(false);
   /** How far somebody had read in a part when they chose another. */
   const read = useRef(new Map<string | null, number>());
@@ -42,12 +42,12 @@ export function Ribbon({ base, label, parts, back, children }: Props) {
   /** How far it is until the ribbon stands below the header. Less than nothing for whoever is further down already. */
   const toStart = () => start.current!.getBoundingClientRect().top - Number.parseFloat(getComputedStyle(start.current!.nextElementSibling!).top);
 
-  // A page somebody left stays in the document, hidden. Its ribbon keeps nothing clear of itself any more (styles/base.css).
+  // Headings stay clear of it (styles/base.css), until somebody leaves this page.
+  const alone = parts.length < 2;
   useLayoutEffect(() => {
-    const element = ribbon.current;
-    element?.setAttribute("data-ribbon", "");
-    return () => element?.removeAttribute("data-ribbon");
-  }, []);
+    if (alone) return;
+    return markPage("data-ribbon");
+  }, [alone]);
 
   // A part that was chosen begins right below the ribbon. Whoever comes back to one finds the line they left it at.
   useLayoutEffect(() => {
@@ -77,11 +77,11 @@ export function Ribbon({ base, label, parts, back, children }: Props) {
     links.at(next)!.click();
   };
 
-  if (parts.length < 2) return children;
+  if (alone) return children;
   return (
     <>
-      <div ref={start} />
-      <nav ref={ribbon} aria-label={label} className={styles.ribbon} data-ribbon>
+      <div ref={start} dangerouslySetInnerHTML={markedPage("data-ribbon")} />
+      <nav aria-label={label} className={styles.ribbon}>
         <ul className={`type-action ${styles.parts}`} style={vars({ "--parts": parts.length })}>
           {parts.map(({ segment, label: part, icon }) => (
             <li key={part}>

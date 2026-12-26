@@ -27,7 +27,7 @@ for (const { file, text } of styles.filter((style) => !SOURCES.includes(style.fi
   find(file, rules, /(?<![\w-])\d*\.?\d+(?:px|rem)\b/g, "a length belongs in styles/tokens.css (em, %, cqw and fr are fine here)");
   find(file, rules, /font-family:(?!\s*var)[^;]*/g, "there is one family, and it is in the type tokens");
   find(file, css.replace(/@media \(hover: hover\) \{(?:[^{}]*\{[^{}]*\})*[^{}]*\}/g, (block) => block.replace(/[^\n]/g, " ")), /[^\s{},]*:hover[^{,]*/g, "belongs into @media (hover: hover). On a touch screen it would stay after the finger has gone");
-  find(file, rules, /(?<![\w.-])(?:html|:root|body):has\([^{]*\[(?:style|hidden|class|aria-)[^{]*/g, "every movement on a page would ask this again, and each time the browser looks at all of it anew. Let the part say it with an attribute of its own");
+  find(file, rules, /(?<![\w.-])(?:html|:root|body)[^\s:,{]*:has\([^{]*/g, "is asked again whenever anything is added to a page, and the browser looks at all of it anew. Mark the page instead (lib/design/mark-page.ts)");
   for (const [media] of css.matchAll(/@media[^{]*\d+px[^{]*/g)) if (![...media.matchAll(/\d+px/g)].every(([width]) => WIDTHS.includes(width))) problems.push(`${file}  ${media.trim()}  only ${WIDTHS.join(" and ")} change the layout`);
 }
 

@@ -32,12 +32,16 @@
     }
   }
 
-  /*
-   * A ribbon says itself whether its page is shown (components/frame/ribbon.tsx). A question about the style of anything would
-   * be asked again whenever something on the page moves, and each time the browser would look at the whole page anew.
-   */
-  html:has([data-ribbon]) {
+  /* Whoever is on the page says so (lib/design/mark-page.ts): a ribbon keeps its own height clear, too. */
+  html[data-ribbon] {
     --clear: calc(var(--height-header) + var(--height-ribbon) + var(--space-6));
+  }
+
+  /* A sheet covers a phone, and nothing scrolls behind it. */
+  @media (width < 720px) {
+    html[data-covered] {
+      overflow: hidden;
+    }
   }
 
   body {

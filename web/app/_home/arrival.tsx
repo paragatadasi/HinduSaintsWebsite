@@ -7,8 +7,8 @@ import styles from "./arrival.module.css";
  *
  * It is hidden, and only its script shows it. The browser runs a script that is part of the page's HTML before it paints
  * anything, and never one that React inserts later. So nobody sees the page first and the sun afterwards, and nobody
- * meets it on the way back to Home from another page. While it is there it says data-arrival, and the notice about cookies
- * waits for it (components/frame/cookies.module.css).
+ * meets it on the way back to Home from another page. While it is there it marks the page (lib/design/mark-page.ts), and the
+ * notice about cookies waits for it (components/frame/cookies.module.css).
  */
 export function Arrival() {
   return (
@@ -32,12 +32,12 @@ const ARRIVE = `(arrival => {
   const ways = ["keydown", "wheel", "touchmove", "scroll", "click"];
   const leave = () => {
     arrival.hidden = true;
-    arrival.removeAttribute("data-arrival");
+    document.documentElement.removeAttribute("data-arrival");
     ways.forEach(way => removeEventListener(way, leave));
   };
   ways.forEach(way => addEventListener(way, leave, { passive: true }));
   arrival.addEventListener("pointerdown", () => arrival.style.opacity = 0);
   arrival.addEventListener("animationend", ({ target }) => target === arrival && leave());
   arrival.hidden = false;
-  arrival.setAttribute("data-arrival", "");
+  document.documentElement.setAttribute("data-arrival", "");
 })(document.currentScript.closest("[hidden]"))`;

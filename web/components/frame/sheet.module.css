@@ -37,7 +37,7 @@
   right: var(--space-3);
 }
 
-/* It covers a phone, and nothing scrolls behind it. */
+/* It covers a phone, and nothing scrolls behind it (styles/base.css). */
 @media (width < 720px) {
   .sheet {
     width: 100%;
@@ -49,10 +49,6 @@
 
   .sheet[data-leaving] {
     translate: 0 100%;
-  }
-
-  :root:has(.sheet[open]) {
-    overflow: hidden;
   }
 }
 
