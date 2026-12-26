@@ -30,6 +30,7 @@ import org.hindusaints.kiosk.core.follow
 import org.hindusaints.kiosk.core.spoken
 import org.hindusaints.kiosk.core.withAlpha
 import org.hindusaints.kiosk.image.Cover
+import org.hindusaints.kiosk.stage.Stop
 import kotlin.math.abs
 import kotlin.math.hypot
 import kotlin.math.max
@@ -45,7 +46,7 @@ class Rooms(gallery: Gallery, private val museum: Museum) : Arrangement(gallery)
     private val tray = Tray(gallery)
 
     /** The side of a square on the plan. */
-    private val cell get() = min(PLAN / museum.columns, (tray.top - WORDS - TOP) / museum.rows)
+    private val cell get() = min(PLAN / museum.columns, (tray.top - WORDS - PLAN_TOP) / museum.rows)
 
     private val india = gallery.stage.art.map
     private val scale = MAP / india.width
@@ -320,7 +321,7 @@ class Rooms(gallery: Gallery, private val museum: Museum) : Arrangement(gallery)
         spot.set(area.centerX(), area.centerY(), 22f, 0f)
     }
 
-    private fun lay(part: Area) = area.set(Screen.EDGE + part.left * cell, TOP + part.top * cell, Screen.EDGE + (part.left + part.wide) * cell, TOP + (part.top + part.high) * cell)
+    private fun lay(part: Area) = area.set(Screen.EDGE + part.left * cell, PLAN_TOP + part.top * cell, Screen.EDGE + (part.left + part.wide) * cell, PLAN_TOP + (part.top + part.high) * cell)
 
     override fun under(canvas: Canvas) {
         val alpha = shown.value
@@ -368,7 +369,7 @@ class Rooms(gallery: Gallery, private val museum: Museum) : Arrangement(gallery)
     /** The whole way stands there faintly, and turns red as far as it has been walked. */
     private fun drawAisles(canvas: Canvas, alpha: Float) {
         canvas.save()
-        canvas.translate(Screen.EDGE, TOP)
+        canvas.translate(Screen.EDGE, PLAN_TOP)
         canvas.scale(cell, cell)
         aisles.all(part)
         canvas.drawPath(part, line.apply { strokeWidth = 2f / cell; color = Palette.CLAY.withAlpha(alpha * 0.3f) })
@@ -387,7 +388,7 @@ class Rooms(gallery: Gallery, private val museum: Museum) : Arrangement(gallery)
         direct.getSegment(0f, far, part, true)
         direct.getPosTan(far, head, null)
         canvas.save()
-        canvas.translate(Screen.EDGE, TOP)
+        canvas.translate(Screen.EDGE, PLAN_TOP)
         canvas.scale(cell, cell)
         canvas.drawPath(part, line.apply { strokeWidth = 3.4f / cell; color = Palette.SUN.withAlpha(alpha) })
         paint.color = Palette.SUN.withAlpha(alpha)
@@ -486,10 +487,29 @@ class Rooms(gallery: Gallery, private val museum: Museum) : Arrangement(gallery)
         small.color = Palette.SOFT.withAlpha(alpha)
         if (drawing == null) return canvas.drawTextCentred(mark.name, area.centerX(), area.centerY() + 8f, small.fit(mark.name, area.width(), 24f))
         picture.alpha = (255 * alpha).toInt()
-        val wide = area.height() * drawing.width / drawing.height
-        area.set(area.centerX() - wide / 2, area.top, area.centerX() + wide / 2, area.bottom)
+        layCave(mark, drawing.width / drawing.height.toFloat())
         canvas.drawBitmap(drawing, null, area, picture)
+        val saint = hermit ?: return
+        // Whoever lives there is known by name, and can be visited.
+        val words = saint.name.split(' ')
+        val lines = listOf(words.dropLast(2).joinToString(" "), words.takeLast(2).joinToString(" ")).filter { it.isNotEmpty() }
+        val foot = area.bottom - 34f
+        lines.forEachIndexed { index, text -> canvas.drawText(text, area.right + 6f, foot - (lines.size - 1 - index) * 31f, invitation.fit(text, MAP_LEFT - area.right - 80f, 27f).apply { color = Palette.CLAY.withAlpha(alpha) }) }
+        val end = area.right + 6f + invitation.measureText(lines.last())
+        Cover.drawArrow(canvas, end + 44f, foot - 8f, 30f, Palette.CLAY.withAlpha(alpha), 2.4f)
     }
+
+    /** The cave stands above the plan, higher than its place on it, and may begin right below the title. */
+    private fun layCave(mark: Landmark, shape: Float) {
+        lay(mark.area)
+        val middle = area.centerX()
+        val foot = PLAN_TOP + (mark.area.top + mark.area.high) * cell + 14f
+        val wide = (foot - CAVE_TOP) * shape
+        area.set(middle - wide / 2, CAVE_TOP, middle + wide / 2, foot)
+    }
+
+    /** Who lives in the cave. */
+    private val hermit = saints.firstOrNull { it.id == HERMIT }
 
     private fun tint(region: Region?) = if (region == null) Palette.SOFT else Palette.REGIONS[region.index % Palette.REGIONS.size]
 
@@ -518,7 +538,18 @@ class Rooms(gallery: Gallery, private val museum: Museum) : Arrangement(gallery)
                 }
             })
         }
-        if (y < TOP - 20f || y > TOP + museum.rows * cell + 20f) return null
+        val cave = museum.landmarks.firstOrNull { it.cave }
+        val drawing = gallery.stage.art.cave
+        if (cave != null && hermit != null && drawing != null) {
+            layCave(cave, drawing.width / drawing.height.toFloat())
+            if (y > area.top - 10f && y < area.bottom - 4f && x > area.left) {
+                area.right = MAP_LEFT - 24f
+                return gallery.stage.ripples.on(area, x, y, grip = object : Grip() {
+                    override fun tap(x: Float, y: Float) = gallery.stage.open(Stop.Person(hermit))
+                })
+            }
+        }
+        if (y < PLAN_TOP - 20f || y > PLAN_TOP + museum.rows * cell + 20f) return null
         return object : Grip() {
             init {
                 nearest(x, y)
@@ -545,6 +576,11 @@ class Rooms(gallery: Gallery, private val museum: Museum) : Arrangement(gallery)
 
     private companion object {
         const val TOP = 200f
+
+        /** The plan begins lower than the map, so there is room for the cave. */
+        const val PLAN_TOP = 246f
+        const val CAVE_TOP = 166f
+        const val HERMIT = "mahavatar-kriya-babaji"
 
         /** The plan takes the left half, the map and the names of the regions the right one. */
         const val PLAN = 470f

@@ -80,7 +80,7 @@ async function buildIndia() {
   await writeFile(path.join(out, "map.json"), JSON.stringify({ width, height, scale, offsetX, offsetY }));
 }
 
-/** Drawn by hand in cave.svg, for the plan of the museum. A sign and not a portrait, so it has no face. */
+/** Babaji in his cave, for the plan of the museum. Drawn in cave.svg after the photograph on his page. */
 async function buildCave() {
   await sharp(path.join(here, "cave.svg"), { density: 288 }).webp({ quality: 92, alphaQuality: 95 }).toFile(path.join(out, "cave.webp"));
 }
