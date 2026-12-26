@@ -294,6 +294,8 @@ export const StopNote = z.object({
   title: Title,
   subtitle: z.string().optional(),
   place: z.string().optional(),
+  /** The place on the map this stop lies at, where the two have different names: the forest Vrindavana, and Vrindavan. */
+  at: Slug.optional(),
   /** A line from the reading or from scripture. The last page of the walk shows it large, with its source. At a stop it is only kept. */
   verse: z.string().optional(),
   verseSource: z.string().optional(),

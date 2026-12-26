@@ -190,6 +190,8 @@ export type Stop = {
   title: string;
   subtitle?: string;
   place?: string;
+  /** The place it lies at, if that has another name. */
+  at?: string;
   verse?: string;
   verseSource?: string;
   picture: Picture;

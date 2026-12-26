@@ -5,7 +5,7 @@ over: Pilgrimage · The Ban Yatra
 invitation: Walk to the first forest
 picture: /art/twelve-forests/opening.webp
 saints: [dhruv-maharaj, sri-chaitanya-mahaprabhu, kapila-muni, vallabhacharya, paramananda-dasa, lokanath-goswami, rupa-goswami]
-places: [vraj]
+places: [vraj, vrindavan, gokul, govardhan-2]
 traditions: [gaudiya-vaishnava]
 echoes: [/collections/saints-of-vraj, /collections/the-sakhis-of-radharani, /stories/the-anklet-in-the-well, /journal/what-love-needs-in-the-moment, /places/vraj, /traditions/gaudiya-vaishnava]
 source:

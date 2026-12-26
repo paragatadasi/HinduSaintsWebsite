@@ -116,7 +116,7 @@ for (const [folder, notes] of [["stories", editorial.stories], ["collections", e
       for (const src of [note.film.src, note.film.captions]) if (src?.startsWith("/films/") && !existsSync(path.join("public", src))) problems.push(`${file}: public${src} is missing`);
     }
     if (note.status === "published" && note.picture === BLANK) problems.push(`${file}: is published, but its poster is not painted yet`);
-    if ("stops" in note) for (const stop of note.stops) { people(`${file}/${stop.slug}`, stop); picture(`${file}/${stop.slug}`, stop.picture); linked(`${file}/${stop.slug}`, stop.echoes); text(`${file}/${stop.slug}`, stop.body, note.status); }
+    if ("stops" in note) for (const stop of note.stops) { people(`${file}/${stop.slug}`, stop); known(`${file}/${stop.slug}`, stop.at ? [stop.at] : [], places, "place"); picture(`${file}/${stop.slug}`, stop.picture); linked(`${file}/${stop.slug}`, stop.echoes); text(`${file}/${stop.slug}`, stop.body, note.status); }
   }
 }
 for (const relation of editorial.relations) known(`editorial/relations ${relation.between.join(" – ")}`, relation.between, saints, "saint");
