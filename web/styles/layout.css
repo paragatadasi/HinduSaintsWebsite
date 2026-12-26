@@ -19,7 +19,7 @@
     margin-inline: auto;
   }
 
-  /* Covers: six beside each other on a laptop, two on a phone. In between as many as fit. */
+  /* Covers: six beside each other on a laptop, two on a phone. In between, and on a very wide screen, as many as fit. */
   .wall {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -69,15 +69,15 @@
 
   @media (width >= 720px) {
     .wall {
-      grid-template-columns: repeat(auto-fill, minmax(max(var(--width-tile), 15%), 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(clamp(var(--width-tile), 15%, 1.5 * var(--width-tile)), 1fr));
     }
 
     .wall-prints {
-      grid-template-columns: repeat(auto-fill, minmax(max(var(--width-tile), 18%), 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(clamp(var(--width-tile), 18%, 1.8 * var(--width-tile)), 1fr));
     }
 
     .wall-posters {
-      grid-template-columns: repeat(auto-fill, minmax(max(var(--width-tile), 21%), 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(clamp(var(--width-tile), 21%, var(--width-cover)), 1fr));
       gap: var(--space-5);
     }
 

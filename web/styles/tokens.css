@@ -2,12 +2,14 @@
  * Every raw value of the design. Nothing outside this file contains a colour, a font, or a length in px or rem.
  * `npm run design:check` keeps it that way and measures the contrast of every ground.
  *
- * Sizes grow in a straight line from a phone 390 px wide to a laptop 1440 px wide, and stop there.
- * The comment behind each one gives both ends.
+ * Sizes grow in a straight line from a phone 390 px wide to a laptop 1440 px wide. The comment behind each one gives both
+ * ends. On a wider screen everything grows together, slowly and by a quarter at most, because the size of a rem does.
  */
 
 @layer tokens {
   :root {
+    font-size: clamp(100%, 55% + 0.5vw, 125%); /*  a rem: 16 up to 1440 px, 18.4 at 1920, 20 from 2240 */
+
     /* ---------------------------------------------------------------- type */
 
     /* Android has no Georgia. Gelasio has the same widths, so a title breaks at the same word everywhere. */
@@ -45,12 +47,13 @@
     --space-9: clamp(3.5rem, 2.6179rem + 3.619vw, 5.875rem); /*      56 → 94, above and below a section */
     --space-10: clamp(4.5rem, 3.2rem + 5.333vw, 8rem); /*            72 → 128 */
 
-    --gutter: clamp(1.5rem, 0.0143rem + 6.095vw, 5.5rem); /*         24 → 88, beside everything people read */
+    --gutter: clamp(1.5rem, 0.0143rem + 6.095vw, 6.8rem); /*         24 → 88, and 136 on a very wide screen. Everything begins here */
     --gutter-wide: var(--gutter);
     --gap-wall: clamp(0.4375rem, 0.3098rem + 0.524vw, 0.7812rem); /*  7 → 12.5, between covers on a wall */
     --gap-cards: clamp(0.875rem, 0.4107rem + 1.905vw, 2.125rem); /*  14 → 34, between things to choose from */
 
-    --width-page: 87.5rem; /*    1400, no line of a page is longer */
+    --width-page: 114rem; /*    2280 there, no page is wider */
+    --page-edge: max(var(--gutter), (100% - var(--width-page)) / 2); /*  where a page begins, inside something as wide as the screen */
     --width-reading: 41rem; /*    656, about 70 letters */
     --width-lead: 34rem; /*       544, a sentence under a title */
     --width-tile: 9.5rem; /*      152, the narrowest cover on a wall */

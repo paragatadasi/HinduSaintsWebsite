@@ -1,5 +1,5 @@
 .footer {
-  padding: var(--space-8) var(--gutter) max(var(--space-6), env(safe-area-inset-bottom));
+  padding: var(--space-8) var(--page-edge) max(var(--space-6), env(safe-area-inset-bottom));
   border-top: var(--hairline) solid var(--line);
 }
 
