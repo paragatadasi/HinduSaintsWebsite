@@ -3,7 +3,7 @@
  * one, and colours that look alike keep apart wherever they can. Apart from that, everybody stays as near as possible to
  * the place they came in. The row is endless, so the last poster is a neighbour of the first.
  */
-import type { PosterGround } from "@/lib/library/schema";
+import type { Picture, PosterGround } from "@/lib/library/schema";
 
 /** What the eye sees from afar. Two colours that have a word in common look alike. */
 const LOOKS: Record<PosterGround, string[]> = {
@@ -50,4 +50,15 @@ export function assorted<T extends { ground: PosterGround }>(posters: T[]): T[] 
     }
   }
   return row.map((came) => posters[came]);
+}
+
+/**
+ * The first few of many, a face and a thing in turn, so no row says only "a brick, a cloth, a moon". Where one of the two
+ * runs out, the other goes on. Whoever stands first stays first.
+ */
+export function inTurn<T extends { picture: Pick<Picture, "kind"> }>(posters: T[], most: number): T[] {
+  const showsSomebody = ({ picture: { kind } }: T) => kind !== "scene";
+  const [faces, things] = [posters.filter(showsSomebody), posters.filter((poster) => !showsSomebody(poster))];
+  const turns = posters[0] && showsSomebody(posters[0]) ? [faces, things] : [things, faces];
+  return Array.from({ length: Math.min(most, posters.length) }, (_, place) => (turns[place % 2].shift() ?? turns[(place + 1) % 2].shift())!);
 }

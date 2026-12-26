@@ -2244,14 +2244,6 @@
     "focus": { "x": 50, "y": 30 },
     "note": "From the archive of hindusaints.org. Cut out of its background and printed in one ink on 26 December 2026. Nothing about the person was changed."
   },
-  "/art/posters/essays/one-being-countless-faces.webp": {
-    "width": 1200,
-    "height": 1800,
-    "alt": "The moon. One side of it is lit, and the whole of it can be seen.",
-    "kind": "scene",
-    "focus": { "x": 50, "y": 16 },
-    "note": "Painted for this site with an image model on 26 December 2026. No saint is portrayed."
-  },
   "/art/posters/essays/sweet-like-sugar-and-brave-like-steel.webp": {
     "width": 1200,
     "height": 1800,
@@ -2338,14 +2330,6 @@
     "alt": "A young pipal tree with all of its fine white roots.",
     "kind": "scene",
     "focus": { "x": 50, "y": 14 },
-    "note": "Painted for this site with an image model on 26 December 2026. No saint is portrayed."
-  },
-  "/art/posters/essays/the-sweetest-service.webp": {
-    "width": 1200,
-    "height": 1800,
-    "alt": "Two tiger cubs play with each other.",
-    "kind": "scene",
-    "focus": { "x": 50, "y": 32 },
     "note": "Painted for this site with an image model on 26 December 2026. No saint is portrayed."
   },
   "/art/posters/essays/the-teachings-of-radharamana-charan-das.webp": {
@@ -3621,5 +3605,23 @@
     "origin": "https://commons.wikimedia.org/wiki/File:Hazrat_Babajan_2.jpg",
     "face": [0.4966, 0.2683, 0.2135, 0.1961],
     "note": "For Sit with me. Public domain: she died in 1931, and for photographs taken in India before 1958 the term ended 50 years after they were made. The same photograph is a plate with her name in the Meher Baba Journal, vol. 1, no. 4 (February 1939). The dots are those of the printed page."
+  },
+  "/art/posters/essays/one-being-countless-faces-2.webp": {
+    "width": 1200,
+    "height": 1800,
+    "alt": "Dattatreya with three faces, his hair tied up and strings of beads around his neck. Old print.",
+    "kind": "print",
+    "credit": "Raja Ravi Varma, about 1910",
+    "origin": "https://commons.wikimedia.org/wiki/File:Raja_Ravi_Varma_-_Dattatreya.jpg",
+    "focus": { "x": 50, "y": 20 },
+    "note": "Cut out of its background and printed in one ink on 27 December 2026. Nothing about the person was changed."
+  },
+  "/art/posters/essays/the-sweetest-service-2.webp": {
+    "width": 1200,
+    "height": 1800,
+    "alt": "Samarth Ramdas, with long hair, a beard and a tilak on his forehead, looks up. Painting.",
+    "kind": "painting",
+    "focus": { "x": 50, "y": 28 },
+    "note": "From the archive of hindusaints.org. Cut out of its background and printed in one ink on 27 December 2026. Nothing about the person was changed."
   }
 }

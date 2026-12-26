@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { existsSync, readFileSync } from "node:fs";
 import { test } from "node:test";
 import type { PosterGround } from "@/lib/library/schema";
-import { assorted } from "./assortment";
+import { assorted, inTurn } from "./assortment";
 import { endOfFace, FRAMINGS, framePicture, liftOf } from "./framing";
 import { GROUND_COLOURS, GROUNDS, inkMatrix, PAPER, toneMatrix } from "./grounds";
 import { arrangeName, leaningName } from "./names";
@@ -70,6 +70,14 @@ test("in an endless row of posters no two neighbours have the same colour", () =
   assert.deepEqual([mixed("clay clay"), mixed("indigo")], [["clay", "clay"], ["indigo"]]);
   // Vermilion and clay are both orange from afar, so something else hangs between them.
   assert.equal(mixed("vermilion clay sky plum").join(" ").match(/vermilion clay|clay vermilion/), null);
+});
+
+test("of many posters the first few show a face and a thing in turn, and whoever came first stays first", () => {
+  const first = (posters: string, most = 4) => inTurn(posters.split(" ").map((name) => ({ name, picture: { kind: name.startsWith("face") ? "photograph" as const : "scene" as const } })), most).map(({ name }) => name).join(" ");
+  assert.equal(first("brick moon scarf face-1 lamp face-2"), "brick face-1 moon face-2");
+  assert.equal(first("face-1 face-2 face-3 lamp"), "face-1 lamp face-2 face-3");
+  assert.deepEqual([first("brick moon"), first("face-1"), first("brick moon scarf", 2)], ["brick moon", "face-1", "brick moon"]);
+  assert.deepEqual(inTurn([], 4), []);
 });
 
 test("a window never leaves the picture and keeps its proportions", () => {
