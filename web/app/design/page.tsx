@@ -132,7 +132,7 @@ export default async function DesignPage() {
         <SectionHead title="Things to *touch*"><Action href="/design" tone="accent">Everything</Action></SectionHead>
         <Row>
           <Action href="/design">Plain</Action><Action href="/design" tone="accent">Accent</Action><Action href="/design" tone="quiet">Quiet</Action><Action href="/design" line>With a line</Action>
-          <Action href="/design" arrow="right">All saints</Action><Action href="/design" arrow="left">Back</Action><Action href="#covers" arrow="down">Read his life</Action><Action href="/design" icon="flower" tone="accent">Sit with me</Action><Action href="https://hindusaints.org">Another website</Action><Action disabled arrow="right">Not now</Action>
+          <Action href="/design" arrow="right">All saints</Action><Action href="/design" arrow="left">Back</Action><Action href="#covers" arrow="down">Further down</Action><Action href="/design" icon="flower" tone="accent">Sit with me</Action><Action href="https://hindusaints.org">Another website</Action><Action disabled arrow="right">Not now</Action>
         </Row>
         <Row><Save item={{ href: "/design", title: "Design system", kind: "Page" }} /><Save bare item={{ href: "/design#bare", title: "Bare", kind: "Page" }} /><IconButton icon="arrow-left" label="Back" /><IconButton icon="arrow-right" label="On" ring /><IconButton icon="close" label="Close" ring disabled /><SunButton><span>Encounter <em>a saint</em></span></SunButton></Row>
         <Row><Choices label="Shown" chosen="/design" options={[{ label: "All", value: "/design" }, { label: "Read", value: "/stories" }, { label: "Watch", value: "/journal" }]} /></Row>
@@ -241,7 +241,7 @@ export default async function DesignPage() {
           lead={saint.summary && firstWords(saint.summary)}
           facts={[{ label: "Place", value: saint.places[0]?.name }, { label: "Tradition", value: saint.traditions[0]?.name }].filter((fact) => fact.value)}
         >
-          <Action href="#text" arrow="down" tone="accent">Read his life</Action><Action href="/design" icon="flower" tone="accent">Sit with me</Action><Save bare item={{ href: `/design#${saint.slug}`, title: saint.name, kind: "Saint" }} />
+          <Action href="#text" arrow="right" tone="accent">Read his life</Action><Action href="/design" icon="flower" tone="accent">Sit with me</Action><Save bare item={{ href: `/design#${saint.slug}`, title: saint.name, kind: "Saint" }} />
         </Hero>
       ))}
 

@@ -55,7 +55,7 @@ export default async function SaintLayout({ params, children }: LayoutProps<"/sa
         lead={lead}
         facts={[factOf("Place", places), factOf("Tradition", traditions)].filter((fact) => fact !== undefined)}
       >
-        {theLife && <Action href={theLife.href} arrow="down" tone="accent">Read {theLife.words}</Action>}
+        {theLife && <Action href={theLife.href} arrow="right" tone="accent">Read {theLife.words}</Action>}
         {sit && <Action href={sit} icon="flower" tone="accent">Sit with me</Action>}
         <Save bare item={{ href, title: name, kind: "Saint" }} />
       </Hero>
