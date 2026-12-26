@@ -51,7 +51,13 @@
   --waves: 200cqw;
   --sea: calc(var(--waves) * 290 / 3072);
   --shore: calc(var(--sea) + var(--still, 1) * 5cqw);
+  /*
+   * The room of a sky: how wide it can be, how wide its stage has to be, and how much of the screen is left for its height.
+   * Here the stage takes the whole width, and the sky is as high as it needs.
+   */
   --wide: 100cqw;
+  --need: 100cqw;
+  --left: 0em;
   position: relative;
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -85,13 +91,6 @@
   align-items: center;
   height: var(--row);
   padding-inline: var(--gutter);
-}
-
-/* The sky grows where very many belong to one life. */
-.compact {
-  display: grid;
-  aspect-ratio: 100 / var(--high);
-  transition: aspect-ratio var(--slow) var(--settle);
 }
 
 .wide {
@@ -164,8 +163,7 @@
   }
 
   .wide {
-    display: grid;
-    aspect-ratio: 100 / var(--high);
+    display: block;
   }
 }
 
@@ -187,12 +185,6 @@
   .view {
     position: static;
     padding-left: var(--from);
-  }
-
-  .wide {
-    aspect-ratio: auto;
-    height: max(var(--left), min(var(--wide), var(--need)) * var(--high) / 100);
-    transition: height var(--slow) var(--settle);
   }
 
   .hint {

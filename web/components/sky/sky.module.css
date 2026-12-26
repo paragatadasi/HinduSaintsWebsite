@@ -2,19 +2,27 @@
  * The stage is as large as the room around it allows, and always has the shape arrange.ts reckons with. Its width is
  * 100 units, so every measure that comes from there is multiplied by 1cqw. A face is drawn as large as it can become and
  * made smaller everywhere else, so it is sharp in the middle.
+ * The page says how much room there is (walk.module.css), so it is known at once how large everything is after a step.
+ * The sky itself must not be measured for that. It grows and shrinks slowly, and everybody would be laid out anew in every
+ * frame.
  */
 .sky {
+  --stage: min(var(--wide), max(var(--need), var(--left) * 100 / var(--high)));
+  --tall: max(var(--left), min(var(--wide), var(--need)) * var(--high) / 100);
   position: relative;
-  container-type: size;
-  place-items: center;
+  height: var(--tall);
   overflow: clip;
+  transition: height var(--slow) var(--settle);
 }
 
+/* It is in the middle of the sky. Where a step changes that place, it glides there together with everybody on it. */
 .stage {
   container-type: inline-size;
   position: relative;
-  width: min(100cqw, 100cqh * 100 / var(--high));
+  width: var(--stage);
   aspect-ratio: 100 / var(--high);
+  translate: calc((var(--wide) - var(--stage)) / 2) calc((var(--tall) - var(--stage) * var(--high) / 100) / 2);
+  transition: translate var(--slow) var(--settle);
 }
 
 /* ------------------------------------------------------------ faces */
@@ -66,7 +74,7 @@
   inset: 50% auto auto 50%;
   width: calc(var(--largest) * 1cqw);
   translate: -50% -50%;
-  scale: calc(var(--size) / var(--largest));
+  scale: calc((1 - 0.06 * var(--press)) * var(--size) / var(--largest));
   transition: scale var(--slow) var(--settle);
 }
 
@@ -108,6 +116,11 @@
   }
 }
 
+/* It gives way under a finger. If it became transparent like other buttons, the threads behind it would flash through. */
+.face:active {
+  opacity: 1;
+}
+
 /* A second ring: devotees revere this life and the one in the middle as one. */
 .disc[data-ring]::before {
   content: "";
@@ -130,10 +143,10 @@
   line-height: var(--line-height);
   text-align: center;
   text-shadow: 0 0 0.15em var(--deep), 0 0 0.35em var(--deep), 0 0 0.7em var(--deep);
-  transition: opacity var(--quick);
+  transition: opacity var(--quick), translate var(--slow) var(--settle);
 }
 
-/* A name changes its size and place with the step, so it fades in anew, once its face has nearly arrived. */
+/* A name that changes its size, its lines or its place is a new one. It fades in once its face has nearly arrived. */
 .stage[data-moved] .name {
   animation: appear var(--slow);
 }
@@ -248,49 +261,56 @@
 .threads {
   position: absolute;
   inset: 0 auto auto 0;
-  width: 100%;
+  width: 100cqw;
   aspect-ratio: 1;
   overflow: visible;
   pointer-events: none;
+  transition: width var(--slow) var(--settle);
 }
 
-/* Every thread is the same short curve. It is laid between its two faces and follows both of them. */
+/*
+ * Every thread is the same short curve. It is laid between its two faces and follows both of them. It fades by --light and
+ * never by opacity: for that a browser draws every single thread on a sheet of its own, larger than the screen of a phone.
+ * Phones had no memory left for the rest, and night and faces were missing for whole frames.
+ */
 .thread {
-  --across: calc(var(--to-x) - var(--from-x));
-  --down: calc(var(--to-y) - var(--from-y));
-  transform: translate(calc(var(--from-x) * 1%), calc(var(--from-y) * 1%)) rotate(atan2(var(--down), var(--across))) scale(hypot(var(--down), var(--across)));
+  --light: 0.38;
+  transform: translate(calc(var(--from-x) * 1%), calc(var(--from-y) * 1%)) rotate(atan2(var(--to-y) - var(--from-y), var(--to-x) - var(--from-x))) scale(hypot(var(--to-y) - var(--from-y), var(--to-x) - var(--from-x)));
   transform-box: view-box;
   transform-origin: 0 0;
-  transition: --from-x var(--slow) var(--settle), --from-y var(--slow) var(--settle), --to-x var(--slow) var(--settle), --to-y var(--slow) var(--settle), opacity var(--calm);
+  transition: --from-x var(--slow) var(--settle), --from-y var(--slow) var(--settle), --to-x var(--slow) var(--settle), --to-y var(--slow) var(--settle), --light var(--calm);
 }
 
 .thread[data-reach="0"] {
-  opacity: 0.9;
+  --light: 0.9;
 }
 
 .thread[data-reach="1"] {
-  opacity: 0.6;
-}
-
-.thread:is([data-reach="2"], [data-reach="beside"]) {
-  opacity: 0.38;
+  --light: 0.6;
 }
 
 .stage[data-looking] .thread {
-  opacity: 0.18;
+  --light: 0.18;
 }
 
 .stage .thread[data-lit] {
-  opacity: 1;
+  --light: 1;
 }
 
 .stage .thread[data-gone] {
-  opacity: 0;
+  --light: 0;
 }
 
 /* The thread of somebody new waits until their face has nearly arrived. */
 .thread[data-new] {
-  animation: appear var(--slow);
+  animation: kindle var(--slow);
+}
+
+@keyframes kindle {
+  0%,
+  35% {
+    --light: 0;
+  }
 }
 
 /* ------------------------------------------------------------ all lives at once */
@@ -343,7 +363,17 @@
   --more: 3;
 }
 
-/* ------------------------------------------------------------ whoever comes */
+/* ------------------------------------------------------------ whoever comes and goes */
+
+/* Out there everybody is a star again. The ring keeps its width meanwhile, because the size of the face stays the same. */
+.place[data-star][inert] .disc {
+  scale: 0.06;
+}
+
+/* The portrait of a new face may still have to be fetched. The face appears together with it, never as an empty disc. */
+.place[data-new]:has(img:not([data-come])) {
+  opacity: 0;
+}
 
 /* A new face comes along with all others. */
 @starting-style {

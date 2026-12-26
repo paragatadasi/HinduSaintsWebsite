@@ -105,14 +105,14 @@ export function Sky({ scene, shape, arranged, all, people, relations, circles, h
               );
             })}
           </svg>
-          <ul className={styles.faces} aria-label={middle ? `Lives around ${nameOf(middle)}` : "Circles of lives"}>
+          <ul className={styles.faces} aria-label={middle ? `Lives around ${nameOf(middle)}` : "Circles of lives"} ref={watchPortraits}>
             {[...people.keys()].flatMap((slug) => shown.get(slug) ?? []).map((place) => {
               const { slug, step, x, y, size, reach, sun, ring, name, above } = place;
               const { label, portrait } = people.get(slug)!;
               const stands = circles.find((other) => other.slug === place.circle);
               const star = cameFrom[slug];
               return (
-                <li key={slug} className={styles.place} data-step={step} data-sun={sun || undefined} data-named={Boolean(name)} data-lit={(way && way.includes(slug)) || undefined} data-star={Boolean(star) || undefined} inert={isGone(slug)} style={vars({ "--x": x, "--y": y, "--size": size, "--reach": reach, "--above": above ? 1 : 0, ...(star && { "--shift-x": x - star[0], "--shift-y": y - star[1] }) })}>
+                <li key={slug} className={styles.place} data-step={step} data-sun={sun || undefined} data-named={Boolean(name)} data-lit={(way && way.includes(slug)) || undefined} data-new={isNew(slug) || undefined} data-star={Boolean(star) || (!middle && isGone(slug)) || undefined} inert={isGone(slug)} style={vars({ "--x": x, "--y": y, "--size": size, "--reach": reach, "--above": above ? 1 : 0, ...(star && { "--shift-x": x - star[0], "--shift-y": y - star[1] }) })}>
                   <button
                     type="button"
                     className={styles.face}
@@ -122,9 +122,10 @@ export function Sky({ scene, shape, arranged, all, people, relations, circles, h
                     aria-describedby={slug === first ? hint : undefined}
                     onClick={() => onChoose(slug)}
                     onKeyDown={onKeyDown}
-                    onFocus={() => {
+                    // A touch gives the focus, too, but nobody points with a finger.
+                    onFocus={({ currentTarget }) => {
                       setFocused(slug);
-                      setPointed(slug);
+                      if (currentTarget.matches(":focus-visible")) setPointed(slug);
                     }}
                     onBlur={() => setPointed(undefined)}
                     // Only a pointer that moves means somebody. Faces also come to rest below one that does not, and a finger moves the page.
@@ -135,7 +136,7 @@ export function Sky({ scene, shape, arranged, all, people, relations, circles, h
                       <Sun />
                       <Medallion portrait={portrait} name={label} ground="night" size="100%" />
                     </span>
-                    <span key={stands ? "circle" : step ? "around" : "middle"} className={styles.name}>
+                    <span key={[stands ? "circle" : step ? "around" : "middle", above, ...(name ?? [])].join()} className={styles.name}>
                       {(name ?? [label]).map((line, index) => <span key={line} className={styles.line}>{index > 0 && " "}{line}</span>)}
                       {stands && stands.title !== label && <span className={styles.whose}> {label}</span>}
                       <span className="unseen">, {stands ? `${stands.saints.length} lives` : bond(place)}</span>
@@ -167,6 +168,21 @@ function Everybody({ all, relations, who }: { all: Overview; relations: Relation
   return <><path className={styles.lines} d={threads} />{dots.map((d, size) => <path key={size} className={styles.dots} data-size={size} d={d} />)}</>;
 }
 
+/** Marks every portrait that is there, or will never come. A new face waits for its own (sky.module.css). */
+const watchPortraits = (faces: HTMLUListElement) => {
+  const mark = (img: EventTarget | null) => {
+    if (img instanceof HTMLImageElement && img.complete) img.dataset.come = "";
+  };
+  const onEnd = ({ target }: Event) => mark(target);
+  faces.querySelectorAll("img").forEach(mark);
+  faces.addEventListener("load", onEnd, true);
+  faces.addEventListener("error", onEnd, true);
+  return () => {
+    faces.removeEventListener("load", onEnd, true);
+    faces.removeEventListener("error", onEnd, true);
+  };
+};
+
 const pairOf = (one: string, other: string) => [one, other].toSorted().join(" ");
 const pairsOf = (way: string[] = []) => way.slice(1).map((slug, index) => pairOf(way[index], slug));
 
@@ -186,7 +202,7 @@ function useTurn(places: Place[], all?: Overview) {
   const stars = all?.stars ?? {};
   const leaving = turn.before.filter(({ slug }) => !places.some((place) => place.slug === slug)).map((place): Place => {
     const star = places === all?.places && stars[place.slug];
-    return star ? { ...place, x: star[0], y: star[1], size: 1 } : { ...place, x: place.x + shift[0], y: place.y + shift[1] };
+    return star ? { ...place, x: star[0], y: star[1] } : { ...place, x: place.x + shift[0], y: place.y + shift[1] };
   });
   const isNew = (slug: string) => turn.before.length > 0 && !turn.before.some((place) => place.slug === slug);
   return { shift, leaving, hasMoved: turn.before.length > 0, isNew, cameFrom: turn.before === all?.places ? stars : {} };
