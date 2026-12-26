@@ -58,6 +58,39 @@ creates a GitHub Deployment record for the pushed commit and dispatches the
 private `bmit-eng` workflow. The private workflow performs the Strato deploy and
 writes the final deployment status back to this repository.
 
+## Feedback from the new website
+
+The new website (`web/`) has a feedback form but no inbox of its own. It hands
+every note to this app, where editors read it at `/admin/feedback` like all
+others. The address for that is `POST /api/website/feedback`. It answers nobody
+until both sides have the same key, so the steps can be done one after the other:
+
+1. Make a key of at least 24 characters, for example with `openssl rand -hex 32`.
+   Keep it only in the private environment settings of the two servers.
+2. Give it to this app as `FEEDBACK_INBOX_KEY`, and deploy the app. There is no
+   migration.
+3. Build and start the new website with `FEEDBACK_URL`, the full address of
+   `/api/website/feedback` on this app, and `FEEDBACK_KEY`, the same key. The
+   build needs `FEEDBACK_URL` too: without it the new website offers no form, and
+   *Contact us* leads to the form of hindusaints.org. A preview build never sends
+   anything here.
+4. Send one note from the new website. The reference it thanks with is the end of
+   the note's submission ID in the inbox. Resolve and archive the note afterwards.
+
+If this app gets another address when the new website takes over the domain,
+`FEEDBACK_URL` has to follow it. An address inside the server's own network works
+as well. Changing the key or the address needs a restart, not a new build.
+
+A note that does not arrive is never thanked for. The new website then logs the
+status of the answer:
+
+| Status | Meaning |
+| --- | --- |
+| 404 | The key is missing or different on one side, or the address is wrong |
+| 400 | This app does not understand the note. Its own log names the fields |
+| 429 | More than 100 new notes in ten minutes |
+| 503 | The database did not answer |
+
 ## Backups
 
 The local Compose backup service runs `scripts/backup-db.sh` once per day and
