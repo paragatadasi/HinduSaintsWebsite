@@ -30,7 +30,7 @@ export default async function StoryPage({ params }: PageProps<"/stories/[slug]">
       {/* The people of a film are already named beside it. */}
       <Around of={story.film ? { ...story, saints: [] } : story} people="In this *story*" />
       <Remember reading={story.href} />
-      {story.draft && <DraftMark />}
+      {story.draft && <DraftMark high={Boolean(story.film)} />}
     </>
   );
 }
