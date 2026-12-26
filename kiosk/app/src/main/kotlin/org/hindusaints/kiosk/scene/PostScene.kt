@@ -241,7 +241,8 @@ class PostScene(stage: Stage, private val reading: Stop.Reading, from: Origin?) 
         val middle = position.roundToInt()
         val pitch = (wide + GAP) * mix(1.25f, 1f, part)
         for (index in floor(position - 1f).toInt()..floor(position + 2f).toInt()) {
-            val left = (Screen.WIDTH - wide) / 2 + (index - position) * pitch
+            // While the film fills the screen, the page after it waits outside.
+            val left = (Screen.WIDTH - wide) / 2 + (index - position) * pitch + (if (index > 0) full * 120f else 0f)
             if (index !in 0..last || left >= Screen.WIDTH || left + wide <= 0f) continue
             if (index == last) {
                 ending.draw(canvas, left, part)
