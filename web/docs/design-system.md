@@ -53,6 +53,10 @@ prints, `wall-prints` for small prints, `row` for quiet lines. The width decides
 
 Nothing in a picture is ever altered. Cropping, one ink, and fading into a ground are all there is.
 
+Pictures decide how fast a page opens. `sizes` says how wide one is shown, on a phone and on a laptop, and no wider: the
+browser then takes a file that fits (`lib/design/widths.ts`). `first` is for the few that are in sight when the page
+opens. They load before everything else, and all others when somebody comes near them.
+
 ## Movement
 
 `--quick` a colour, `--calm` something opens, `--slow` a scene turns, all with `--settle`: fast at first and never past

@@ -22,7 +22,7 @@ export function buildLibrary(drafts = isPreview, { archive, editorial, art: desc
       if (process.env.NODE_ENV !== "development") throw new Error(`${src} is not described in content/art.json`);
       return { src, width: 4, height: 5, alt: "", kind: "scene" };
     }
-    const { note: _, ground: __, toned: ___, ...picture } = described[src];
+    const { note: _, ground: __, toned: ___, replaces: ____, ...picture } = described[src];
     return { src, ...picture };
   };
 
@@ -225,13 +225,15 @@ export function buildLibrary(drafts = isPreview, { archive, editorial, art: desc
   const connected = new Set(relations.flatMap(({ between }) => between));
   const circles = shown(editorial.circles).filter((circle) => circle.saints.every((slug) => connected.has(slug))).map(({ slug, title, note, saints: members }) => ({ slug, title, note, saints: members }));
 
-  return { archive, records, notes, saints, places, traditions, stories, essays, collections, pilgrimages, relations, circles, lines, art, text };
+  const replaced = new Set(Object.values(described).flatMap(({ replaces }) => replaces ?? []));
+
+  return { archive, records, notes, saints, places, traditions, stories, essays, collections, pilgrimages, relations, circles, lines, art, replaced, text };
 }
 
 const lineOf = ({ href, title, kind, ground, picture }: Reading): Line => ({ href, title, over: kind, ground, picture });
 
 /** Everything one saint's pages show. */
-export function profileOf({ records, notes, saints, stories, collections, essays, pilgrimages, relations, archive, text }: Library, slug: string): Profile | undefined {
+export function profileOf({ records, notes, saints, stories, collections, essays, pilgrimages, relations, archive, replaced, text }: Library, slug: string): Profile | undefined {
   const [saint, record, note] = [saints.get(slug), records.get(slug), notes.get(slug)];
   if (!saint?.href) return undefined;
   // A life written for this site comes first, then the long account of the archive, then the short ones.
@@ -246,8 +248,8 @@ export function profileOf({ records, notes, saints, stories, collections, essays
     moments: Object.fromEntries((note?.moments ?? []).map((moment) => [moment.place, { text: moment.text, chapters: chapters.filter(({ title }) => moment.chapters.includes(title)) }])),
     words: note?.words ?? [],
     // An editor may have chosen another portrait. The one of the archive is then among the pictures.
-    gallery: [...(note?.portrait && record?.portrait ? [record.portrait] : []), ...(record?.gallery ?? [])],
-    sources: uniqueSources([note?.source, ...(note?.sources ?? []), ...(record?.sources ?? [])]),
+    gallery: [...(note?.portrait && record?.portrait ? [record.portrait] : []), ...(record?.gallery ?? [])].filter(({ src }) => !replaced.has(src)),
+    sources: uniqueSources([note?.source, ...(note?.sources ?? []), ...(record?.sources ?? []), saint.portrait?.credit ? { title: `Portrait: ${saint.portrait.credit}`, href: saint.portrait.origin } : undefined]),
     connections: relations.flatMap(({ between: [one, other], kind, account, source }) => {
       const them = saints.get(one === slug ? other : one);
       if ((one !== slug && other !== slug) || !them) return [];

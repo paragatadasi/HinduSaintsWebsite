@@ -96,6 +96,9 @@ async function pull() {
 
 /* ------------------------------------------------------------------ a saint */
 
+/** Pictures in the galleries that show something other than the saint. They stay out until the team has looked at them. */
+const LEFT_OUT = ["2020-04-01-14-21-53-749dc63d", "2020-04-04-12-26-52-73bf8586", "2022-01-19-11-51-46-8ad5bd75", "2026-03-24-15-39-30-89cf4427"];
+
 async function describeSaint(saint: FeedSaint, cache: Cache, faces: FaceReport): Promise<z.input<typeof ArchiveSaint>> {
   const page = readSaintPage(await cache.page(`/saints/${saint.id}`));
   // Every page has these. Were they missing, the site would be built differently now, and dates and galleries would get lost without a word.
@@ -103,7 +106,7 @@ async function describeSaint(saint: FeedSaint, cache: Cache, faces: FaceReport):
   const summary = saint.about && withoutContacts(saint.about.replace(/[ \t]*\r?\n/g, "\n"));
   const onPage = page.images.find(({ url }) => url === saint.portrait?.src);
   const gallery: Picture[] = [];
-  for (const image of page.images.filter((other) => other !== onPage)) {
+  for (const image of page.images.filter((other) => other !== onPage && !LEFT_OUT.some((name) => other.url.includes(name)))) {
     const size = await sizeOf(await cache.picture(image.url));
     gallery.push({ src: image.url, ...size, alt: altInGallery(image), kind: "portrait", credit: image.credit, focus: image.focalPoint });
   }

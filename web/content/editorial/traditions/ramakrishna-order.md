@@ -2,7 +2,7 @@
 status: draft
 name: Ramakrishna Order
 over: Belur Math
-picture: /art/prints/tradition-ramakrishna-order.webp
+picture: /art/prints/belur-math-2.webp
 ground: teal
 summary: Sri Ramakrishna’s life and teachings inspired a remarkable lineage of monks, devotees and spiritual seekers, and gave rise to the Ramakrishna Math and Ramakrishna Mission.
 saints: [sri-paramahansa-ramakrishna-2, swami-brahmananda, sri-sarada-devi, sri-swami-vivekananda]

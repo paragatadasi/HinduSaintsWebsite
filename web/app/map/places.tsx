@@ -39,7 +39,7 @@ export function Places({ places, chosen, year, living, onShow, onAllEras }: Prop
       </SectionHead>
       <ul className={`wall-prints ${styles.prints}`}>
         {shown.filter(({ picture }) => picture).map(({ slug, title, region, ground, picture, href, more, pin }) => (
-          <li key={slug}><Print title={title} over={region} ground={ground} picture={picture} chosen={slug === chosen} {...(more || !pin ? { action: "Visit", href } : { action: "On the map", onChoose: () => onShow(slug) })} /></li>
+          <li key={slug}><Print title={title} over={region} ground={ground} picture={picture} sizes="(width < 720px) 44vw, 16rem" chosen={slug === chosen} {...(more || !pin ? { action: "Visit", href } : { action: "On the map", onChoose: () => onShow(slug) })} /></li>
         ))}
       </ul>
       {shown.length > 0 ? (

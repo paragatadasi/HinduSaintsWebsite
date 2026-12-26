@@ -9,7 +9,7 @@ import stars from "./stars.module.css";
  */
 export const WORLDS = {
   stars: { ground: "teal", picture: "/art/scenes/stars.webp", light: stars.world },
-  sea: { ground: "night", picture: "/art/scenes/night-sea.webp", light: sea.world }
+  sea: { ground: "night", picture: "/art/prints/night-2.webp", light: sea.world }
 } as const satisfies Record<string, { ground: PageGround; picture: `/art/${string}`; light: string }>;
 
 export type World = keyof typeof WORLDS;

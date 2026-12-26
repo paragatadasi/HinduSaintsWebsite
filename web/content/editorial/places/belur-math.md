@@ -3,7 +3,7 @@ status: draft
 name: Belur Math
 region: West Bengal
 at: { latitude: 22.633, longitude: 88.356 }
-picture: /art/prints/belur-math.webp
+picture: /art/prints/belur-math-2.webp
 ground: teal
 summary: On the western bank of the Ganga near Kolkata stands Belur Math, the headquarters of the Ramakrishna Math and Mission.
 saints: [sri-swami-vivekananda, swami-brahmananda]

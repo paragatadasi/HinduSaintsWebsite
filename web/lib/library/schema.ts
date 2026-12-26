@@ -29,10 +29,10 @@ export type PageGround = z.infer<typeof Ground> | "paper" | "sand";
 const Point = z.object({ x: z.number().min(0).max(100), y: z.number().min(0).max(100) });
 
 /**
- * What a picture is evidence of. A photograph shows the person. A painting, a print or a scene is somebody's vision
+ * What a picture is evidence of. A photograph shows the person. A painting, a statue, a print or a scene is somebody's vision
  * of them, and the site never lets the two pass for each other.
  */
-export const PictureKind = z.enum(["photograph", "portrait", "painting", "print", "scene", "slide", "still"]);
+export const PictureKind = z.enum(["photograph", "portrait", "painting", "statue", "print", "scene", "slide", "still"]);
 
 export const Picture = z.object({
   /** A file in public/ ("/art/…") or a picture of the archive ("/media/…"; next.config.ts knows where those are). */
@@ -42,7 +42,10 @@ export const Picture = z.object({
   /** What somebody who cannot see it should know. Empty only when the words beside it already say it. */
   alt: z.string(),
   kind: PictureKind,
+  /** Who made it, and under which licence we may show it. */
   credit: z.string().optional(),
+  /** The page it comes from. */
+  origin: z.url().optional(),
   /** Where to look when the picture is cropped. */
   focus: Point.optional(),
   /** The face, as fractions of the picture: centre x, centre y, width, height. Lets every portrait meet the eye alike. */
@@ -284,6 +287,8 @@ export const StopNote = z.object({
 export const Art = z.record(ArtPath, Picture.omit({ src: true }).extend({
   /** Only for the people who maintain the site: where it came from, and what is still missing. */
   note: z.string().optional(),
+  /** The archive's smaller copy of the same picture. No gallery then shows it a second time. */
+  replaces: z.string().startsWith("/media/").optional(),
   ground: Ground.optional(),
   toned: z.boolean().optional()
 }));

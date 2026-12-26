@@ -32,7 +32,7 @@ type Props = {
  * A saint's cover. Nobody lays one out by hand: the ground comes from the portrait, the portrait is framed around the
  * face, and the name breaks and leans by one rule. A saint added tomorrow has a cover, too.
  */
-export function Cover({ saint: { name, href, ground, portrait, over, dates }, sizes = "(width < 720px) 50vw, 15rem", first, inDeck }: Props) {
+export function Cover({ saint: { name, href, ground, portrait, over, dates }, sizes = "(width < 720px) 44vw, 13.5rem", first, inDeck }: Props) {
   const { lines, size } = arrangeName(name);
   const content = (
     <>

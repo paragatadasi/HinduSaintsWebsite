@@ -18,7 +18,7 @@ type Props = {
 export function Scene({ picture, ground, words = "left", first, children }: Props) {
   return (
     <div className={clsx(styles.scene, styles[words])} data-ground={ground}>
-      <div className={styles.picture}><Picture of={picture} fill sizes="100vw" first={first} decorative /></div>
+      <div className={styles.picture}><Picture of={picture} fill sizes="(width < 720px) 140vw, 100vw" first={first} decorative /></div>
       <div className={styles.words}>{children}</div>
     </div>
   );

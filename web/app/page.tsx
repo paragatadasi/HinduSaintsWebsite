@@ -67,8 +67,8 @@ export default async function HomePage() {
 
       {collections.length > 0 && (
         <Band>
-          <SectionHead title="Explore the *collections*" />
-          <CollectionDeck collections={collections.map((collection) => ({ ...cardOf(collection), href: collection.href, tagline: collection.opening }))} />
+          <SectionHead title="Explore the *collections*">{collections.length > NAMES && <Action href="/stories#collections" tone="accent">All collections</Action>}</SectionHead>
+          <CollectionDeck collections={collections.slice(0, NAMES).map((collection) => ({ ...cardOf(collection), href: collection.href, tagline: collection.opening }))} />
         </Band>
       )}
 
@@ -93,6 +93,9 @@ export default async function HomePage() {
     </>
   );
 }
+
+/** With more names than this, the posters beside them would be out of sight. The others are on Stories. */
+const NAMES = 7;
 
 /** Two dozen posters are enough to look through. All of them are on Stories, in the same order. */
 const MOST = 24;

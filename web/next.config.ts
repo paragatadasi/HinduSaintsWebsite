@@ -29,6 +29,9 @@ const config: NextConfig = {
   outputFileTracingRoot: import.meta.dirname,
   images: {
     localPatterns: [{ pathname: "/art/**", search: "" }, { pathname: "/media/**", search: "" }],
+    formats: ["image/avif", "image/webp"],
+    // Two covers or prints beside each other on a phone lie between the usual steps.
+    imageSizes: [64, 96, 128, 192, 256, 384, 512],
     // The archive never changes a picture under the same name.
     minimumCacheTTL: 31 * 24 * 60 * 60
   }

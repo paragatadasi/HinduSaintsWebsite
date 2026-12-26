@@ -36,8 +36,8 @@ export const EXPERIENCES: Entry[] = [
     lines: "Eight temples, eight forms of Ganesha. Follow the pilgrimage through Maharashtra.",
     promise: "Begin the pilgrimage",
     invitation: "Walk to eight temples",
-    scene: "/art/scenes/panorama-morgaon.webp",
-    print: "/art/scenes/panorama-morgaon.webp",
+    scene: "/art/prints/morgaon-2.webp",
+    print: "/art/prints/morgaon-2.webp",
     arch: "/art/scenes/arch-ashtavinayak.webp"
   },
   {
@@ -49,8 +49,8 @@ export const EXPERIENCES: Entry[] = [
     lines: "Walk through the forests where Krishna played, along the banks of the Yamuna.",
     promise: "Begin the pilgrimage",
     invitation: "Follow the Yamuna",
-    scene: "/art/scenes/panorama-vraj.webp",
-    print: "/art/scenes/panorama-vraj.webp",
+    scene: "/art/prints/vraj-2.webp",
+    print: "/art/prints/vraj-2.webp",
     arch: "/art/scenes/arch-twelve-forests.webp"
   },
   {
@@ -61,9 +61,9 @@ export const EXPERIENCES: Entry[] = [
     lines: "One meeting leads to another. Follow the threads between the lives of the saints.",
     promise: "Explore the constellation",
     invitation: "Follow the connections",
-    scene: "/art/scenes/panorama-night-sea.webp",
-    print: "/art/scenes/panorama-night-sea.webp",
-    arch: "/art/scenes/arch-constellation.webp"
+    scene: "/art/prints/night-2.webp",
+    print: "/art/prints/night-2.webp",
+    arch: "/art/scenes/arch-constellation-2.webp"
   },
   {
     slug: "lotus-pond",

@@ -19,6 +19,10 @@
   transition: --at var(--slow) var(--turn);
 }
 
+.stage[data-let-go] {
+  transition: --at var(--calm) var(--settle);
+}
+
 .stage[data-held] {
   cursor: grabbing;
   transition: none;

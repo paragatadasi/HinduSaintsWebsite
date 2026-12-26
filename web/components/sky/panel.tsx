@@ -1,6 +1,7 @@
 import type { Route } from "next";
 import { Action } from "@/components/actions/action";
 import { Chosen } from "@/components/frame/chosen";
+import { Credit } from "@/components/pictures/credit";
 import { Disclosure } from "@/components/reading/disclosure";
 import { leaningName } from "@/lib/design/names";
 import type { Circle, RelationKind } from "@/lib/library/records";
@@ -75,6 +76,7 @@ export function Panel({ person, home, before, circle, opening, ties, known, onBa
         )}
         {!circle && !relation?.account && opening && <p className="type-body">{opening}</p>}
         {(circle || !relation) && <p className="type-name accent"><em>Choose a portrait to follow the thread.</em></p>}
+        {!circle && person.portrait?.credit && <p className="type-small quiet">Portrait: <Credit of={person.portrait} /></p>}
       </Chosen>
       <div className={styles.foot}>
         <Action tone="quiet" onClick={onSurprise}>Surprise me</Action>

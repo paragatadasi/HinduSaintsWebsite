@@ -9,7 +9,7 @@ import styles from "./collection-plate.module.css";
 export function CollectionPlate({ collection: { slug, href, title, ground, picture }, first }: { collection: Reading; first?: boolean }) {
   return (
     <PageLink href={href} className={styles.plate} data-ground={ground}>
-      <Morph of="reading" slug={slug}><Picture of={picture} fill sizes="25rem" first={first} decorative /></Morph>
+      <Morph of="reading" slug={slug}><Picture of={picture} fill sizes="(width < 720px) 75vw, 25rem" first={first} decorative /></Morph>
       <strong className={`type-name ${styles.name}`}><Lean>{title}</Lean></strong>
     </PageLink>
   );

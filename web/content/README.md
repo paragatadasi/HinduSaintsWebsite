@@ -1,11 +1,12 @@
 # Content
 
-Two shelves, and a list of pictures.
+Two shelves, a drawer, and a list of pictures.
 
 | Where | What | Who writes it |
 | --- | --- | --- |
 | `archive/` | Everything hindusaints.org publishes today: saints, places, traditions, posts | `npm run content:pull`. Never edit it by hand |
 | `editorial/` | New writing for this site: stories, collections, essays, pilgrimages, notes on saints, relationships | People, one Markdown file each |
+| `later/` | Drafts that wait: 22 stories, 7 collections and 2 essays from the design study. The site does not read them. Whoever brings one back moves it to `editorial/` and gives it a new picture | Nobody, for now |
 | `art.json` | Every picture in `public/art`: size, what it shows, what kind of picture it is, credit | Whoever adds a picture |
 
 `lib/library/schema.ts` says exactly which fields each record has, and `npm run content:check` checks every file,
@@ -22,26 +23,26 @@ Everything that came from the design study is a draft. Moving it here did not re
 
 ## A Markdown file
 
-The file's name is its address: `editorial/stories/keep-shama-with-you.md` is `/stories/keep-shama-with-you`.
+The file's name is its address: `editorial/stories/the-potters-test.md` is `/stories/the-potters-test`.
 
 ```markdown
 ---
 status: draft
-title: "Keep Shama *with you*"
-subtitle: In Shirdi, the way to Baba often led through one of his closest devotees.
+title: "The potter’s *test*"
+subtitle: "Gora Kumbhar tapped the saints on the head like clay pots, and told Namdev he was still raw."
 form: read
-over: Shirdi
-ground: parchment
-picture: /art/posters/keep-shama-with-you.webp
-saints: [sri-shirdi-sai-baba, shama]
-places: [shirdi]
+over: Gora Kumbhar
+ground: ochre
+picture: /art/posters/the-potters-test.webp
+saints: [sri-namdev-maharaj, sant-sri-gora-kumbhar]
+traditions: [varkari]
 source:
-  title: Hindu Saints, 8 October 2026
-  href: https://www.instagram.com/p/DeOpYK7DQm1/
-  note: Excerpt from the caption
+  title: Hindu Saints, 24 February 2026
+  href: "https://www.instagram.com/p/DVITvXzDZbA/"
+  note: From the carousel, slides 8–10, lightly edited
 ---
 
-There is another sweet form of blurred identity.
+Namdev was once in the company of great saints.
 ```
 
 In the text:
@@ -55,7 +56,7 @@ In the text:
 | `>` with a `\` at the end of each line | A verse. The lines stay as they are |
 | `![Haridas Thakur](saint:sri-haridas-thakur)` on its own line | A small portrait that leads to that saint |
 | `¹` or `²` behind a word, and as the last chapter `## Notes` with `1. Another source gives 1895.` | In the life of a saint: what a reader should know about a sentence. The marks lead to the notes and back |
-| `![](/art/journal/a-branch-for-each-soul-2.webp)` on its own line | A picture between two paragraphs, described in `art.json` |
+| `![](/art/journal/a-picture.webp)` on its own line | A picture between two paragraphs, described in `art.json` |
 
 ## What leads from one thing to another
 
@@ -71,10 +72,14 @@ In the text:
 Put it in `public/art/` as WebP, twice as large as anybody sees it: 800 px wide for posters, prints and arches, 2400 px for
 scenes and banners. Many of today's pictures come from the study and are much smaller. `art.json` notes which ones.
 
-Describe it in `art.json`: its size, `alt` for people who cannot see it, its `kind`, and who made it (`credit`). Where a face
-or another heart of the picture has to stay in sight, `focus` says where it is, in percent from the left and from the top.
+The artwork of a story or a collection is square. What it shows lies in the upper 60 %, below is only the colour of its
+`ground`, because the title is printed there. Its `focus` is therefore near the top (`y: 8`), so a wide cut begins there.
 
-**A better version gets a new name**, such as `keep-shama-with-you-2.webp`, and the text gets the new name, too. Under the
+Describe it in `art.json`: its size, `alt` for people who cannot see it, its `kind`, who made it and under which licence
+(`credit`), and the page it comes from (`origin`). Where a face or another heart of the picture has to stay in sight,
+`focus` says where it is, in percent from the left and from the top.
+
+**A better version gets a new name**, such as `the-potters-test-2.webp`, and the text gets the new name, too. Under the
 old one, browsers go on showing the old picture for a month.
 
 ## What must stay true

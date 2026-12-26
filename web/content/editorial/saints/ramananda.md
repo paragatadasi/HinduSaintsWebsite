@@ -12,6 +12,7 @@ samadhi:
   year: 1450
   uncertain: true
 summary: A teacher of devotion to Rama in Varanasi, from whom the Ramanandi order takes its name. Tradition counts Kabir and Ravidas among his disciples.
+portrait: /art/portraits/ramananda.webp
 source:
   title: Ramananda, Wikipedia
   href: "https://en.wikipedia.org/wiki/Ramananda"

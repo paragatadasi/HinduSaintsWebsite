@@ -15,6 +15,8 @@
     /* Keeps a heading that was jumped to clear of the header, and of the ribbon where there is one. */
     --clear: calc(var(--height-header) + var(--space-6));
     scroll-padding-top: var(--clear);
+    /* The page ends at its header and its footer. Pulling further shows nothing behind them. */
+    overscroll-behavior-y: none;
     text-size-adjust: 100%;
     -webkit-text-size-adjust: 100%;
   }

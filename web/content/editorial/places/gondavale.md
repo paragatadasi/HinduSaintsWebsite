@@ -3,7 +3,7 @@ status: draft
 name: Gondavale
 region: Maharashtra
 at: { latitude: 17.67, longitude: 74.61 }
-picture: /art/prints/gondavale.webp
+picture: /art/prints/gondavale-2.webp
 ground: ochre
 summary: At the tender age of twelve, Sri Gondavalekar Maharaj left his small village of Gondavale in search of his spiritual master.
 saints: [sri-gondavalekar-maharaj]

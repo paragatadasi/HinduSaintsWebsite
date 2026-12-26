@@ -40,7 +40,7 @@ export default async function AboutPage() {
   const saints = await pickSaints(Object.keys(FACES));
   const faces = await Promise.all(saints.map(async ({ slug, shortName, href }) => ({ slug, name: shortName, href: href!, picture: await getArt(FACES[slug as keyof typeof FACES]) })));
   const [baba, lahiri] = await pickSaints(["sri-shirdi-sai-baba", "sri-lahiri-mahasaya"]);
-  const [morgaon, varanasi] = await Promise.all([getArt("/art/prints/morgaon.webp"), getArt("/art/prints/varanasi.webp")]);
+  const [morgaon, varanasi] = await Promise.all([getArt("/art/prints/morgaon-2.webp"), getArt("/art/prints/varanasi-2.webp")]);
   const ways = [
     { href: "/saints", name: "Saints", words: "Explore the lives of realised souls from across traditions.", picture: <Medallion name="Saints" portrait={saints.at(-2)?.portrait} size="100%" printed /> },
     { href: "/traditions", name: "Traditions", words: "Enter living lineages and the teachings they carry.", picture: <Picture of={morgaon} fill sizes="12rem" decorative /> },

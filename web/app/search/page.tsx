@@ -68,7 +68,7 @@ async function Answer({ question }: { question: string }) {
 }
 
 /** One of each kind, to show what can be found here. */
-const SUGGESTIONS = ["/saints/sri-rang-avadhoot", "/stories/the-parable-of-the-homa-bird", "/experiences/ashtavinayak", "/places/arunachala", "/traditions/datta-sampradaya", "/collections/divine-partnerships"];
+const SUGGESTIONS = ["/saints/sri-rang-avadhoot", "/stories/the-blindfolded-goldsmith", "/experiences/ashtavinayak", "/places/arunachala", "/traditions/datta-sampradaya", "/collections/divine-partnerships"];
 
 /** Before the first letter: some faces, and the ways in. */
 async function Beginning() {

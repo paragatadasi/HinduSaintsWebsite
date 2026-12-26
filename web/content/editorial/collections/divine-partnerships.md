@@ -1,36 +1,34 @@
 ---
 status: draft
-title: "Divine *Partnerships*"
-tagline: When two souls walk together in dharma, their union becomes a path for the world.
-ground: oxblood
-order: 1
-picture: /art/collections/divine-partnerships.webp
-banner: /art/collections/divine-partnerships-banner.webp
-stories: [what-was-sarada-devi-cooking, the-mantra-at-manasarovar, why-should-i-cry]
-saints: [sri-paramahansa-ramakrishna-2, sri-sarada-devi, sri-vijay-krishna-goswami, sri-yogmaya-devi, sri-anandamoyi-ma, sri-ramani-mohan-chakrabarti-later-bholanath, sri-kuladananda-brahmachari]
-places: [dakshineswar-in, vraj]
-traditions: [ramakrishna-order, gaudiya-vaishnava]
+title: "Divine *partnerships*"
+tagline: Marriages that became missions
+ground: night
+order: 15
+picture: /art/collections/divine-partnerships-2.webp
+stories: [where-is-the-harm]
+saints: [sri-paramahansa-ramakrishna-2, sri-sarada-devi, sri-vijay-krishna-goswami, sri-yogmaya-devi, sri-anandamoyi-ma, sri-ramani-mohan-chakrabarti-later-bholanath, sri-kuladananda-brahmachari, swami-asimananda-saraswati-thakur, shree-shree-sailabala-devi]
+places: [dakshineswar-in, vrindavan, dhaka]
 source:
-  title: Hindu Saints, 5–8 August 2026
+  title: Hindu Saints, 5 August 2026
   href: "https://www.instagram.com/p/DbqXqTQiBCz/"
-  note: Theme week of three posts. Prepared text with material from the published posts
+  note: The opening post of this theme week, lightly edited
 ---
 
-Throughout the ages, great souls have come together to work in partnership and provide an example of marriage that glorifies the Divine without distracting from it.
+When two souls walk together in dharma, their union becomes a path for the world.
+
+## The Exemplars
+
+Throughout the ages, great souls have come together to work in partnership and provide an example of marriage that glorifies the Divine rather than distracts from it.
 
 No two partnerships are the same — some live in celibacy while others raise children who follow in their footsteps, some live largely together while others travel separately — but all share a common theme: sincere recognition of the Divine in each other.
 
 These nuclei of genuine divine connection became the seeds of powerful movements and lineages.
 
-## Three marriages
-
-### Ramakrishna Paramahamsa & Sarada Devi
-
-![Sri Ramakrishna](saint:sri-paramahansa-ramakrishna-2)
+## Ramakrishna Paramahamsa & Sarada Devi
 
 ![Sri Sarada Devi](saint:sri-sarada-devi)
 
-Sri Ramakrishna and Sarada Devi married when she was just five years old and he was twenty-three.
+[Sri Ramakrishna](/saints/sri-paramahansa-ramakrishna-2) and Sarada Devi married when she was just five years old and he was twenty-three.
 
 His family thought the marriage would steady him and divert him from his spiritual inclinations, but they didn’t know Sarada Devi was having her own spiritual awakening — drawn to meditation and murtis of the Divine Mother, having visions of eight girls mysteriously appearing to help her with her chores.
 
@@ -46,11 +44,11 @@ His answer was striking: he had already released all other attachments, and this
 
 When Sri Ramakrishna left his body, Sarada Devi became the spiritual mother of the movement, initiating her husband’s disciples into new mantras and gathering her own disciples.
 
-### Gosaiji & Yogmaya Devi
+## Gosaiji & Yogmaya Devi
 
-![Bijoy Krishna Goswami](saint:sri-vijay-krishna-goswami)
+![Yogmaya Devi](saint:sri-yogmaya-devi)
 
-Bijoy Krishna Goswami (Gosaiji) and Yogmaya Devi married when she was just six and he was eighteen.
+[Vijay Krishna Goswami](/saints/sri-vijay-krishna-goswami) (Gosaiji) and Yogmaya Devi married when she was just six and he was eighteen.
 
 While at medical college, Vijay Krishna joined the Brahmo Samaj, and his dedication to this cause was wholehearted. He traveled tirelessly across the land, often going without food or shelter, driven by one blazing desire: to awaken in people’s hearts the truth he had realized within himself.
 
@@ -58,9 +56,7 @@ Yogmaya in turn accepted all hardships without complaint, fasting often and cari
 
 Once, when she was just about to eat, a monk came to her door asking for food. She happily handed over her meal. Her mother, who had already eaten, began to tear up, wondering what her daughter would eat.
 
-The young Yogmaya smiled and answered,
-
-> “What can I do if He who has given with one hand asks it back with the other hand?”
+The young Yogmaya smiled and answered, “What can I do if He who has given with one hand asks it back with the other hand?”
 
 Soon she was initiated by her husband and experienced divine visions, including visions of Śrī Advaitācārya, companion of Chaitanya Mahaprabhu and ancestor of Gosaiji.
 
@@ -72,41 +68,13 @@ Indeed, when they finally went to Vrindavan, a mystical pilgrimage elevated her 
 
 After her departure, she appeared in visions, assuring her devotees that she now moves freely across the Brahmāṇḍa, blessing those who call upon her.
 
-Among their children and spiritual children, many became saints in their own right, including Kuladananda Brahmachari, Sri Yogiraj Yogjeevan Goswami (who was so attached to his guru/father that he left his body soon after Gosaiji did), and the married Swami Asimananda Saraswati & Sri Sailabala Devi.
+Among their children and spiritual children, many became saints in their own right, including [Kuladananda Brahmachari](/saints/sri-kuladananda-brahmachari), Sri Yogiraj Yogijeevan Goswami (who was so attached to his guru/father that he left his body soon after Gosaiji did), and the married [Swami Asimananda Saraswati](/saints/swami-asimananda-saraswati-thakur) & [Sri Sailabala Devi](/saints/shree-shree-sailabala-devi).
 
-### A firsthand account by Srimati Yogmaya Guha
-
-![Bijoy Krishna Goswami](saint:sri-vijay-krishna-goswami)
-
-I saw every day that Ma Thakurani entered a room with flowers and sandal paste.
-
-After her Goswamiji would enter, and at that time no one else could enter the room.
-
-I wondered what they did, so out of curiosity I peeped into the room through a window...
-
-I saw that Ma Thakurani first made an obeisance to Goswamiji, then sat before him and worshipped him with flowers and sandal paste.
-
-While she did this tears flowed from her eyes. [He] sat steady and grave with eyes closed.
-
-When she finished she put something by hand into his mouth to eat.
-
-Then Goswamiji put the remaining flowers on the head of Ma Thakurani and applied sandal paste to her forehead.
-
-> I saw them worshipping each other like Siva and Parvati.
-
-Their bhava was so pure, so sublime that it beggars all description.
-
-It was after seeing their interaction that I realized what an ideal relationship between husband and wife really meant.
-
-— Srimati Yogmaya Guha on the marriage of Gosaiji and Yogmaya Devi
-
-### Anandamayi Ma & Bholanath
-
-![Anandamayi Ma](saint:sri-anandamoyi-ma)
+## Anandamayi Ma & Bholanath
 
 ![Bholanath](saint:sri-ramani-mohan-chakrabarti-later-bholanath)
 
-At the age of twelve, Sri Anandamayi Ma married Sri Ramani Mohan Chakravorty, whom she later renamed Bholanath — the epithet of Shiva.
+At the age of twelve, [Sri Anandamayi Ma](/saints/sri-anandamoyi-ma) married Sri Ramani Mohan Chakravorty, whom she later renamed Bholanath — the epithet of Shiva.
 
 Accounts describe that when he initially attempted physical closeness, Anandamayi Ma’s body would enter states resembling lifelessness or deep trance. Over time, Bholanath came to accept the unique spiritual nature of their union.
 

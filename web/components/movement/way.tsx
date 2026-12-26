@@ -35,7 +35,7 @@ export function Way({ deck: { index, turnTo }, label, stops, named }: Props) {
         {stops.map(({ key, name, sign, picture }, position) => (
           <li key={key}>
             <button type="button" className={styles.stop} aria-label={named ? undefined : `${sign}: ${name}`} title={named ? undefined : name} aria-current={position === index ? "step" : undefined} onClick={() => turnTo(position)}>
-              <span className={styles.picture}>{picture.face ? <Crop of={picture} framing="face" sizes="4rem" decorative /> : <Picture of={picture} fill sizes="6rem" decorative />}</span>
+              <span className={styles.picture}>{picture.face ? <Crop of={picture} framing="face" sizes="4.25rem" decorative /> : <Picture of={picture} fill sizes="4.25rem" decorative />}</span>
               <span className={styles.words}>{named ? <><em>{sign}</em> {name}</> : sign}</span>
             </button>
           </li>

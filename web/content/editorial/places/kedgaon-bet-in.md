@@ -3,7 +3,7 @@ status: draft
 name: Kedgaon Bet
 region: Maharashtra
 at: { latitude: 18.39, longitude: 74.36 }
-picture: /art/prints/kedgaon-bet-in.webp
+picture: /art/prints/kedgaon-bet-in-2.webp
 ground: parchment
 summary: Narayan Maharaj is also remembered in the pilgrimage to the eight temples of Ganesha.
 saints: [sri-narayan-maharaj-2]
