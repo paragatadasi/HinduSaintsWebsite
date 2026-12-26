@@ -125,8 +125,8 @@ The last line stops when the archive, the museum plan or the project's key is mi
 `-Ptrial` allows the key of this computer, for a test that never reaches the museum.
 
 The pack builder finds faces with macOS. On another system it uses the focal
-points set on the website, and `face-corrections.json` for eight portraits where
-the wrong person was found.
+points set on the website, and `face-corrections.json` for the portraits where
+nobody or the wrong person was found.
 
 **Sign it with the project's own key before it goes into the museum.** Android
 only installs an update that is signed with the same key as the version on the
