@@ -69,7 +69,7 @@ export default async function HomePage() {
       {collections.length > 0 && (
         <Band>
           <SectionHead title="Explore the *collections*">{collections.length > NAMES && <Action href="/stories#collections" tone="accent">All collections</Action>}</SectionHead>
-          <CollectionDeck collections={collections.slice(0, NAMES).map((collection) => ({ ...cardOf(collection), href: collection.href, tagline: collection.opening }))} />
+          <CollectionDeck collections={assorted(collections.slice(0, NAMES)).map((collection) => ({ ...cardOf(collection), href: collection.href, tagline: collection.opening }))} />
         </Band>
       )}
 

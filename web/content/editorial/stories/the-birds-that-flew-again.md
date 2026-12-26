@@ -1,10 +1,10 @@
 ---
-status: draft
+status: published
 title: "The birds that *flew again*"
-subtitle: "Three travellers sat down to eat with Jalaram, with dead birds in their bags."
+subtitle: Three travelers sat down to eat with Jalaram with dead birds in their bags.
 form: read
-ground: parchment
-picture: /art/posters/the-birds-that-flew-again.webp
+ground: vermilion
+picture: /art/posters/stories/the-birds-that-flew-again.webp
 saints: [sri-jalaram-babaji]
 places: [virpur]
 posted: 2026-03-21

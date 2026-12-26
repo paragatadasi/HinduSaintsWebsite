@@ -3,8 +3,8 @@ status: draft
 title: "Two *peacocks*"
 subtitle: "The doctors said the leg would have to come off, and Pamban Swamigal went on praying."
 form: read
-ground: teal
-picture: /art/posters/two-peacocks.webp
+ground: plum
+picture: /art/posters/stories/two-peacocks.webp
 saints: [sri-pamban-swamigal]
 places: [tamil-nadu]
 posted: 2026-05-30

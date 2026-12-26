@@ -61,6 +61,7 @@ const VOICES = {
   body: "Descriptions and captions.", action: "What can be touched", small: "15 October 1918", caps: "Story · Shirdi"
 };
 const GROUNDS = ["paper", "parchment", "sand", "oxblood", "ochre", "teal", "forest", "night", "terracotta", "madder", "celadon"];
+const POSTER_GROUNDS = ["marigold", "blush", "clay", "vermilion", "rose", "plum", "indigo", "sky", "petrol"];
 const ICONS: IconName[] = ["arrow-left", "arrow-right", "arrow-down", "arrow-out", "search", "bookmark", "bookmark-filled", "play", "close", "again", "plus", "life", "connections", "places", "stories", "experiences", "lotus"];
 
 /** Covers that are hard to set: the longest name, the shortest, no face found, no portrait at all. */
@@ -98,7 +99,7 @@ export default async function DesignPage() {
       <Band>
         <SectionHead title="All *grounds*" />
         <div className={styles.grounds}>
-          {GROUNDS.map((ground) => (
+          {[...GROUNDS, ...POSTER_GROUNDS].map((ground) => (
             <div key={ground} data-ground={ground} className={styles.ground}>
               <p className="type-caps quiet">{ground}</p>
               <p className="type-heading">Keep Shama <em>with you</em></p>

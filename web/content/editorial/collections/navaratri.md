@@ -2,9 +2,9 @@
 status: draft
 title: "Navaratri"
 tagline: Lessons from the nine nights and the saints who embody them
-ground: oxblood
+ground: plum
 order: 6
-picture: /art/collections/navaratri.webp
+picture: /art/posters/collections/navaratri.webp
 stories: [karmabais-khichari, amjad-her-son, twenty-five-questions]
 saints: [mata-sahib-kaur-ji, sri-mirra-alfassa, sri-sindhu-tai-sapkal, mirabai, sri-sarada-devi, sri-karmabai-of-kalwa, sri-vena-bai-swami]
 source:

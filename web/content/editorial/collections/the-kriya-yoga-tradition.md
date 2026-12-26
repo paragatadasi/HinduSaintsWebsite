@@ -2,9 +2,9 @@
 status: draft
 title: "The tradition of *Kriya Yoga*"
 tagline: The path of action with awareness
-ground: night
+ground: indigo
 order: 3
-picture: /art/collections/the-kriya-yoga-tradition.webp
+picture: /art/posters/collections/the-kriya-yoga-tradition.webp
 saints: [mahavatar-kriya-babaji, sri-lahiri-mahasaya, sri-paramahamsa-yogananda, sri-yogi-s-a-a-ramaiah, sri-swami-dharmaraj-bharati-mouni-baba, adi-shankaracharya, sri-kabir-devji]
 places: [amarnath, varanasi]
 traditions: [kriya-yoga]

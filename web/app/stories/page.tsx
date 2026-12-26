@@ -8,9 +8,9 @@ import { Empty } from "@/components/states/empty";
 import { PageOpening } from "@/components/type/page-opening";
 import { plain } from "@/lib/design/titles";
 import { getCollections, getEssays, getStories, type Story } from "@/lib/library";
-import { CollectionPlate } from "./collection-plate";
 import { JournalLine } from "./journal-line";
 import { StoryWall } from "./story-wall";
+import styles from "./stories.module.css";
 
 const LEAD = "Read stories from the lives of the saints.";
 
@@ -26,7 +26,9 @@ export default async function StoriesPage() {
       </PageOpening>
       {(collections.length > 0 || essays.length > 0) && (
         <Band width="wide">
-          {collections.length > 0 && <Rail title="Collections" id="collections">{collections.map((collection, index) => <CollectionPlate key={collection.slug} collection={collection} first={index < 4} />)}</Rail>}
+          {collections.length > 0 && <Rail title="Collections" id="collections">{collections.map((collection, index) => (
+            <div key={collection.slug} className={styles.collection}><Morph of="reading" slug={collection.slug}><Poster reading={collection} sizes="(width < 720px) 52vw, 16rem" first={index < 5} /></Morph></div>
+          ))}</Rail>}
           {essays.length > 0 && <JournalLine essays={essays} />}
         </Band>
       )}

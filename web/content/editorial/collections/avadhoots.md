@@ -2,9 +2,9 @@
 status: draft
 title: "The *avadhoots*"
 tagline: Expressions of radical liberation
-ground: teal
+ground: sky
 order: 13
-picture: /art/collections/avadhoots.webp
+picture: /art/posters/collections/avadhoots.webp
 saints: [dattatreya-girnar, sri-avadhoota-sri-agni-baba-garu, sri-mayamma, sri-meher-baba]
 traditions: [datta-sampradaya, nath-sampradaya]
 source:

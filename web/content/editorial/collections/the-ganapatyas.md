@@ -2,9 +2,9 @@
 status: draft
 title: "The *Ganapatyas*"
 tagline: Devotees of Lord Ganesha
-ground: ochre
+ground: celadon
 order: 9
-picture: /art/collections/the-ganapatyas.webp
+picture: /art/posters/collections/the-ganapatyas.webp
 saints: [morya-gosavi, sri-tukaram]
 places: [morgaon]
 traditions: [ganapatyas]

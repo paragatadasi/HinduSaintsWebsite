@@ -1,11 +1,12 @@
 /*
- * The sheet covers and posters are printed on: five wide, six high, a picture that sinks into the ground, and words on
- * the calm part below. Every length is a part of the sheet's own width (cqw), so one sheet works as a thumbnail and as
- * a whole screen. The proportions are those of the museum's covers.
+ * The sheet covers and posters are printed on: a picture that sinks into the ground, and words on the calm part below.
+ * Every length is a part of the sheet's own width (cqw), so one sheet works as a thumbnail and as a whole screen. The
+ * proportions are those of the museum's covers, five wide and six high. A poster is higher (poster.module.css).
  */
 
 /* What a kind of sheet may set for itself. ":where" weighs nothing, so its own values win in every order. */
 :where(.sheet) {
+  --shape: 5 / 6;
   --border: 8.8cqw;
   /* Where the picture begins, where it starts to sink into the ground, and over which length. */
   --from: 0cqw;
@@ -24,7 +25,7 @@
   isolation: isolate;
   position: relative;
   display: block;
-  aspect-ratio: 5 / 6;
+  aspect-ratio: var(--shape);
   overflow: hidden;
   /* The outline of a focused sheet stands off a little, so it shows on every picture. */
   outline-offset: 0.25em;
@@ -108,13 +109,9 @@
   letter-spacing: -0.035em;
 }
 
-.title span,
-.title em {
-  white-space: nowrap;
-}
-
 .line {
   display: block;
+  white-space: nowrap;
 }
 
 .foot {

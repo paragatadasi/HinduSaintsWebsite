@@ -2,9 +2,9 @@
 status: draft
 title: "Dattatreya"
 tagline: One being, countless faces
-ground: teal
+ground: vermilion
 order: 1
-picture: /art/collections/dattatreya-incarnate.webp
+picture: /art/posters/collections/dattatreya-incarnate.webp
 stories: [two-rupees-from-akkalkot]
 saints: [dattatreya-girnar, sri-shirdi-sai-baba, swami-samarth-maharaj]
 places: [girnar]

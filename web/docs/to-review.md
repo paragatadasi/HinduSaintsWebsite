@@ -7,8 +7,8 @@ What came up while building, for the people who can answer it. A slug leads to i
 
 ### Before a draft is published
 
-The team approved the profiles and the connections on 25 December 2026. Still drafts: 20 stories, 15 collections, 2 essays,
-2 pilgrimages with 22 stops, 28 places, 13 traditions and 13 circles. 12 of the places and 7 of the traditions have no text yet, only a
+The team approved the profiles and the connections on 25 December 2026, and 12 of the 20 stories on the 26th. Still drafts:
+8 stories, 15 collections, 2 essays, 2 pilgrimages with 22 stops, 28 places, 13 traditions and 13 circles. 12 of the places and 7 of the traditions have no text yet, only a
 name and a print. The other drafts of the design study wait in `content/later/`.
 
 The editors read, change and approve them on a review page outside this repository. What they change comes back into
@@ -150,13 +150,15 @@ picture has to be found.
 
 ## For the designer
 
-- **The new pictures** were painted with an image model on 26 December 2026, after the prints and posters of the study: 20
-  stories, 15 collections, 2 essays, 32 prints of places and traditions, the night sea. No saint is portrayed in them. The
-  prints of real places need the eye of somebody who knows them. Belur Math was corrected, because the study's print showed
-  another building.
+- **The posters** were made on 26 December 2026. 14 of the 35 show a saint: eleven photographs, two old prints and
+  a pencil drawing, all of them existing pictures, cut out and printed in one ink. The objects and animals on the others were painted
+  with an image model. `kind`, `credit`, `origin` and `note` in `content/art.json` say which is which.
+- **The other new pictures** were painted with an image model on the same day, after the prints of the study: 2 essays, 32
+  prints of places and traditions, the night sea. No saint is portrayed in them. The prints of real places need the eye of
+  somebody who knows them. Belur Math was corrected, because the study's print showed another building.
 - **Still small:** the fourth scene of the Panorama with its round print and arch (883, 437 and 369 px wide) and the twelve
   forests (763).
-- **Few pictures have a credit yet:** only the portraits from Wikimedia Commons. `credit` in `content/art.json` shows it below
+- **Few pictures have a credit yet:** only the portraits and posters with a picture from Wikimedia Commons. `credit` in `content/art.json` shows it below
   a picture, and `origin` leads to where it comes from.
 
 ## For Legal and IT

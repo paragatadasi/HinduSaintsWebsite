@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { existsSync, readFileSync } from "node:fs";
 import { test } from "node:test";
-import type { Ground } from "@/lib/library/schema";
+import type { PosterGround } from "@/lib/library/schema";
 import { assorted } from "./assortment";
 import { endOfFace, FRAMINGS, framePicture, hasRoomFor, liftOf } from "./framing";
 import { GROUND_COLOURS, GROUNDS, inkMatrix, PAPER, toneMatrix } from "./grounds";
@@ -58,15 +58,17 @@ test("a title breaks where its two voices meet", () => {
 });
 
 test("in an endless row of posters no two neighbours have the same colour", () => {
-  const mixed = (grounds: string) => assorted(grounds.split(" ").map((ground) => ({ ground: ground as Ground }))).map(({ ground }) => ground);
-  for (const grounds of ["ochre ochre teal teal", "night night night ochre parchment forest", "ochre teal ochre teal parchment night ochre oxblood forest forest", "oxblood ochre oxblood ochre night teal forest night"]) {
+  const mixed = (grounds: string) => assorted(grounds.split(" ").map((ground) => ({ ground: ground as PosterGround }))).map(({ ground }) => ground);
+  for (const grounds of ["clay clay petrol petrol", "indigo indigo indigo clay parchment forest", "clay petrol clay petrol parchment indigo clay rose forest forest", "rose clay rose clay indigo petrol forest indigo"]) {
     const row = mixed(grounds);
     assert.deepEqual(row.toSorted(), grounds.split(" ").toSorted());
     row.forEach((ground, place) => assert.notEqual(ground, row[(place + 1) % row.length], row.join(" ")));
   }
   // What looks well mixed already stays as it came, and so does what cannot be mixed.
-  assert.equal(mixed("ochre teal parchment oxblood night").join(" "), "ochre teal parchment oxblood night");
-  assert.deepEqual([mixed("ochre ochre"), mixed("night")], [["ochre", "ochre"], ["night"]]);
+  assert.equal(mixed("clay petrol parchment rose indigo").join(" "), "clay petrol parchment rose indigo");
+  assert.deepEqual([mixed("clay clay"), mixed("indigo")], [["clay", "clay"], ["indigo"]]);
+  // Vermilion and clay are both orange from afar, so something else hangs between them.
+  assert.equal(mixed("vermilion clay sky plum").join(" ").match(/vermilion clay|clay vermilion/), null);
 });
 
 test("a label stands beside a head or above it, never on it", () => {

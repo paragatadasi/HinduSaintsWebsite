@@ -1,10 +1,10 @@
 ---
 status: draft
-title: "The *Ramakrishna Order*"
+title: "The Ramakrishna *Order*"
 tagline: A living tradition of realization and service
-ground: oxblood
+ground: marigold
 order: 14
-picture: /art/collections/the-ramakrishna-order.webp
+picture: /art/posters/collections/the-ramakrishna-order.webp
 stories: [amjad-her-son]
 saints: [sri-paramahansa-ramakrishna-2, sri-sarada-devi, sri-swami-vivekananda, swami-brahmananda]
 places: [dakshineswar-in, belur-math]

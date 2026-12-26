@@ -2,9 +2,9 @@
 status: draft
 title: "Divine encounters with *Anandamayi Ma*"
 tagline: Great saints meet the Blissful Mother
-ground: night
+ground: rose
 order: 12
-picture: /art/collections/great-encounters-with-anandamayi-ma.webp
+picture: /art/posters/collections/great-encounters-with-anandamayi-ma.webp
 saints: [sri-anandamoyi-ma, sri-mirra-alfassa, sri-aurobindo, sri-dadaji-dilip-kumar-roy, sri-indira-devi, swami-ramdas, sri-paramahamsa-yogananda]
 places: [puducherry, pune-india, thiruvananthapuram]
 source:

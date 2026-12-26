@@ -16,8 +16,11 @@ const Slug = z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/, "lower case letters,
 /** A title in two voices. The words between asterisks lean: "Keep Shama *with you*". */
 const Title = z.string().min(1).regex(/^[^*]*(?:\*[^*\s][^*]*\*[^*]*)?$/, "at most one phrase between asterisks may lean");
 
-/** The colours a cover, a poster or a print is set on. Values and pairings live in styles/tokens.css. */
+/** The colours a cover or a print is set on. Values and pairings live in styles/tokens.css. */
 export const Ground = z.enum(["parchment", "oxblood", "ochre", "teal", "forest", "night"]);
+
+/** The colours a poster is printed on: stronger ones, because it has to be seen from afar. */
+export const PosterGround = z.enum(["parchment", "marigold", "blush", "clay", "vermilion", "rose", "plum", "indigo", "sky", "petrol", "forest", "celadon"]);
 
 /** The colours the pictures of a pilgrimage are painted on (lib/design/pilgrimages.ts). */
 export type Pigment = "terracotta" | "madder";
@@ -49,7 +52,9 @@ export const Picture = z.object({
   /** Where to look when the picture is cropped. */
   focus: Point.optional(),
   /** The face, as fractions of the picture: centre x, centre y, width, height. Lets every portrait meet the eye alike. */
-  face: z.tuple([z.number(), z.number(), z.number(), z.number()]).optional()
+  face: z.tuple([z.number(), z.number(), z.number(), z.number()]).optional(),
+  /** Where the title stands on the picture of a poster, if not at its foot: its lower left corner, its width in percent, and at most how many lines. */
+  title: Point.extend({ width: z.number().positive().max(100), lines: z.number().int().positive() }).optional()
 });
 
 /** A portrait knows which cover it makes, decided by the same rule as in the museum (lib/design/cover-ground.ts). */
@@ -168,7 +173,7 @@ export const StoryNote = People.extend(Origin.shape).extend({
   /** The poster promises one of the two, and the page keeps the promise. */
   form: z.enum(["read", "watch"]),
   /** The main colour of the poster. It decides which posters may hang beside it (lib/design/assortment.ts). */
-  ground: Ground,
+  ground: PosterGround,
   picture: ArtPath,
   film: Film.optional(),
   /** Paths of other readings that answer this one, such as "/journal/when-the-disciple-is-far-away". */
@@ -180,9 +185,8 @@ export const CollectionNote = People.extend(Origin.shape).extend({
   status: Status,
   title: Title,
   tagline: z.string().optional(),
-  ground: Ground,
+  ground: PosterGround,
   picture: ArtPath,
-  banner: ArtPath.optional(),
   order: z.number().int(),
   /** Each story appears once, in the order it is meant to be read. */
   stories: z.array(Slug).default([]),
@@ -298,6 +302,7 @@ export const Art = z.record(ArtPath, Picture.omit({ src: true }).extend({
 
 export type Status = z.infer<typeof Status>;
 export type Ground = z.infer<typeof Ground>;
+export type PosterGround = z.infer<typeof PosterGround>;
 export type Picture = z.infer<typeof Picture>;
 export type Portrait = z.infer<typeof Portrait>;
 export type DateOf = z.infer<typeof DateOf>;

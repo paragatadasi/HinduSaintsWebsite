@@ -1,10 +1,10 @@
 ---
-status: draft
+status: published
 title: "Four and a half *hours*"
 subtitle: "Madhavdev came to defend the old sacrifice, and a single verse ended the argument."
 form: read
-ground: teal
-picture: /art/posters/four-and-a-half-hours.webp
+ground: rose
+picture: /art/posters/stories/four-and-a-half-hours.webp
 saints: [sri-mahapurusha-madhavdev, sri-mahapurusha-sankardev]
 places: [assam]
 posted: 2026-01-06
@@ -14,7 +14,7 @@ source:
   note: From the carousel, slides 4–6, lightly edited
 ---
 
-When news of his mother’s sickness reached Madhavdev, he resolved to propitiate the goddess with the sacrifice of goats.
+In his youth, Madhavdev was not a gentle ascetic. He was a staunch Shakta, steeped in rituals and ready to offer sacrifice to the gods when misfortune struck. When news of his mother’s sickness reached him, he resolved to propitiate the goddess with the sacrifice of goats.
 
 But the world had another plan for him — one that began with a simple refusal. His brother-in-law, now a follower of Sankardev’s new devotional path, refused to procure the goats. Out of that clash of ritual and reason grew a meeting that would change everything.
 

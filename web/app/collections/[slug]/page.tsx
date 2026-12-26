@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Action } from "@/components/actions/action";
+import { Save } from "@/components/actions/save";
 import { Band } from "@/components/frame/band";
+import { PosterOpening } from "@/components/frame/poster-opening";
 import { Remember } from "@/components/frame/remember";
 import { Morph } from "@/components/pictures/morph";
 import { Poster } from "@/components/pictures/poster";
@@ -17,8 +19,8 @@ import { plain } from "@/lib/design/titles";
 import { getCollection, getCollections, getEssays, getStories, type Collection, type Pilgrimage } from "@/lib/library";
 import { paramsOf } from "@/lib/params";
 import { shared } from "@/lib/share";
+import { sourcesOf } from "@/lib/sources";
 import { arrangeWeek } from "@/lib/week";
-import { Opening } from "./opening";
 import { Readings } from "./readings";
 import styles from "./week.module.css";
 
@@ -28,21 +30,22 @@ export const generateStaticParams = async () => paramsOf(await getCollections())
 export async function generateMetadata({ params }: PageProps<"/collections/[slug]">): Promise<Metadata> {
   const collection = await getCollection((await params).slug);
   if (!collection) return {};
-  const { title, opening, banner } = collection;
-  return { title: plain(title), description: opening, openGraph: shared(banner) };
+  const { title, opening, picture } = collection;
+  return { title: plain(title), description: opening, openGraph: shared(picture) };
 }
 
 /** A week of posts: its introduction, the stories and essays that came out of it, and everything else it told. */
 export default async function CollectionPage({ params }: PageProps<"/collections/[slug]">) {
   const collection = await getCollection((await params).slug);
   if (!collection) notFound();
-  const { href, title, kind, text, saints, places, traditions, pilgrimage, source, draft } = collection;
+  const { href, title, kind, opening, text, saints, places, traditions, pilgrimage, draft } = collection;
   const readings = await readingsOf(collection);
+  const sources = sourcesOf(collection);
   const { introduction, parts } = arrangeWeek(text.markdown, readings.map((reading) => reading.text.markdown));
   const prose = (markdown: string, initial?: boolean) => <Prose text={{ ...text, markdown }} initial={initial} />;
   return (
     <>
-      <Opening collection={collection} />
+      <PosterOpening reading={collection} lead={opening}><Save item={{ href, title, kind }} /></PosterOpening>
       <Band width="full">
         <Passages page={{ href, title, kind }}>
           <div className={styles.week}>
@@ -66,7 +69,7 @@ export default async function CollectionPage({ params }: PageProps<"/collections
       {pilgrimage && <Way of={pilgrimage} />}
       <SaintShelf title="Key *saints*" saints={saints.filter((saint) => saint.href)} />
       <PrintShelf title="Places and *traditions*" places={places} traditions={traditions} />
-      {source && <Band width="reading"><Sources sources={[source]} /></Band>}
+      {sources.length > 0 && <Band width="reading"><Sources sources={sources} /></Band>}
       <Remember reading={href} />
       {draft && <DraftMark />}
     </>

@@ -3,8 +3,8 @@ status: draft
 title: "The calf at *the kirtan*"
 subtitle: "Ten-year-old Bahina Bai lost the calf she loved, and on the seventh day Tukaram came to her."
 form: read
-ground: oxblood
-picture: /art/posters/the-calf-at-the-kirtan.webp
+ground: blush
+picture: /art/posters/stories/the-calf-at-the-kirtan.webp
 saints: [sri-bahina-bai, sri-tukaram]
 places: [kolhapur]
 traditions: [varkari]

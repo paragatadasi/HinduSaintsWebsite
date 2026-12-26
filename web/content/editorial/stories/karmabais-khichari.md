@@ -1,10 +1,10 @@
 ---
-status: draft
+status: published
 title: "Karmabai’s *khichari*"
 subtitle: "A child was told to feed Krishna before she ate, so she cooked for Him and waited."
 form: read
-ground: ochre
-picture: /art/posters/karmabais-khichari.webp
+ground: celadon
+picture: /art/posters/stories/karmabais-khichari.webp
 saints: [sri-karmabai-of-kalwa]
 places: [rajasthan]
 posted: 2026-05-31
@@ -14,9 +14,13 @@ source:
   note: From the carousel, slides 3–5, lightly edited
 ---
 
-Karmabai’s father was a devotee of Krishna, and when she was a child, he told her that she should always first offer bhog (food) to Lord Krishna, and then eat. However, the innocent Karmabai expected Krishna to physically come and take the food. After waking up early and making khichari, she offered it to Him. But the Lord did not eat it, so Karmabai kept waiting there for the Lord to come and eat.
+Karmabai’s father was a devotee of Krishna. When she was a child, he told her that she should always first offer *bhog* (food) to Lord Krishna before eating. When he left for a trip, he entrusted her with offering the food herself.
 
-Lord Krishna was moved by her determination and devotion, and appeared before her to eat the khichari. This kept on happening day after day until Karmabai’s father came home. After she told him what had happened, he was shocked. Karmabai begged Krishna to appear again, and due to her innocence, He appeared before them.
+The innocent Karmabai expected Krishna to physically come and take the food. After waking up early and making khichari, she offered it to Him. But the Lord did not eat it, so Karmabai kept waiting. She grew hungry but did not give up her resolve.
+
+Moved by her determination and devotion, Lord Krishna finally appeared before her to eat the khichari. This continued day after day until Karmabai’s father came home.
+
+When she told her father what had happened, he was shocked and didn’t believe her, so Karmabai begged Krishna to appear again. Due to her innocence, He obliged.
 
 A popular folk song remembers it:
 

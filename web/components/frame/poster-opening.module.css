@@ -1,0 +1,143 @@
+/*
+ * On a phone this is the poster, with every line where it stands on it. The lengths are those of poster.module.css, in
+ * parts of the page's width. What comes in addition stands below, on the same ground.
+ */
+.opening {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-5);
+  padding-bottom: var(--space-7);
+  overflow: clip;
+}
+
+/* What leaves the poster at its lower edge goes out before the ground goes on. */
+.print {
+  position: relative;
+  aspect-ratio: 2 / 3;
+  mask-image: linear-gradient(black 88%, transparent);
+}
+
+/* A picture that was not made as a poster stands above the title and sinks into the ground. */
+.sinking .print {
+  aspect-ratio: 1;
+  margin-bottom: 50vw;
+  mask-image: linear-gradient(black 62%, transparent);
+}
+
+.picture,
+.over,
+.title,
+.note {
+  grid-area: 1 / 1;
+}
+
+.over,
+.title,
+.note {
+  z-index: var(--layer-raised);
+  margin-left: 7vw;
+}
+
+.over {
+  align-self: start;
+  margin-top: 5.6vw;
+  font-size: max(3.7vw, var(--least));
+  line-height: 1.25;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.title {
+  align-self: end;
+  margin-left: calc(1vw * var(--x, 7));
+  margin-bottom: max(14vw, 150vw - 1.5vw * var(--y, 100));
+  font-size: calc(var(--size) * 100vw);
+  line-height: 0.98;
+  letter-spacing: -0.045em;
+}
+
+.title:not(:has(+ .note)) {
+  margin-bottom: max(7vw, 150vw - 1.5vw * var(--y, 100));
+}
+
+.note {
+  align-self: end;
+  margin-bottom: 5.6vw;
+  font-size: max(4.7vw, var(--least));
+  line-height: 1.2;
+}
+
+.lead,
+.actions {
+  margin-inline: 7vw;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 var(--space-5);
+}
+
+/* Some openings offer nothing but to save them, and My Journey can be switched off. */
+.actions:empty {
+  display: none;
+}
+
+/* On a laptop the words have a column of their own. The picture is as high as the opening and sinks into it to the left. */
+@media (width >= 720px) {
+  .opening {
+    --column: min(38vw, 0.45 * var(--width-page));
+    grid-template-columns: var(--column);
+    align-content: center;
+    min-height: min(50vw, 84svh);
+    padding-block: var(--space-8);
+    padding-left: max(var(--gutter), (100% - var(--width-page)) / 2);
+  }
+
+  .picture,
+  .over,
+  .title,
+  .note {
+    grid-area: auto;
+    align-self: auto;
+    margin: 0;
+  }
+
+  .picture {
+    position: absolute;
+    inset: 0 0 0 auto;
+    width: 56%;
+    mask-image: linear-gradient(to right, transparent, black 32%);
+  }
+
+  .print,
+  .sinking .print {
+    height: 100%;
+    aspect-ratio: auto;
+    margin: 0;
+    mask-image: none;
+  }
+
+  .over {
+    font: var(--type-caps);
+    letter-spacing: 0.2em;
+  }
+
+  .title,
+  .title:not(:has(+ .note)) {
+    margin: 0;
+    font-size: calc(var(--size) * var(--column));
+  }
+
+  .note {
+    font: var(--type-action);
+    color: var(--quiet);
+  }
+
+  .lead,
+  .actions {
+    margin-inline: 0;
+  }
+}

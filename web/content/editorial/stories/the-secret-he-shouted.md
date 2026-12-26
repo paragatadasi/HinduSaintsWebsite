@@ -3,8 +3,8 @@ status: draft
 title: "The secret *he shouted*"
 subtitle: "Ramanuja promised to keep the mantra to himself, then climbed the temple steps and gave it to everyone."
 form: read
-ground: oxblood
-picture: /art/posters/the-secret-he-shouted.webp
+ground: petrol
+picture: /art/posters/stories/the-secret-he-shouted.webp
 saints: [sri-ramanujacharya]
 places: [tamil-nadu]
 traditions: [sri-vaishnava]

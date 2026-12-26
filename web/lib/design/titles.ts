@@ -2,6 +2,7 @@
  * Titles in two voices. One phrase of a title may lean: "Keep Shama *with you*". The asterisks are the whole notation,
  * in content files and in code. <Lean> turns them into <em>, plain() takes them away.
  */
+import type { Picture } from "@/lib/library/schema";
 import { lineWidth } from "./names";
 
 export type Part = { text: string; leans: boolean };
@@ -18,28 +19,36 @@ export const plain = (title: string) => title.replaceAll("*", "");
 export const widestWord = (title: string) =>
   Math.max(...partsOf(title).flatMap(({ text, leans }) => text.split(/\s+/).map((word) => lineWidth(word, leans) - 0.05 * word.length)));
 
-/** Fractions of the poster's width. */
-const ROOM = 0.81;
-const LARGEST = [0.16, 0.155, 0.135, 0.115];
+/** Fractions of the poster's width. One word may stand larger than two lines, and two larger than three. */
+const ROOM = 0.86;
+const LARGEST = [0.184, 0.174, 0.13, 0.104];
 /** Titles are set a little closer than the font's own spacing. */
-const TRACKING = -0.043;
+const TRACKING = -0.045;
 
 /** What makes a break worse, in type size. The leaning phrase wants lines of its own more than anything else. */
-const COST = { mixedLine: 0.03, splitPhrase: 0.02, splitName: 0.017, moreThanTwoLines: 0.012, hangingWord: 0.006 };
+const COST = { mixedLine: 0.026, splitPhrase: 0.011, splitName: 0.017, moreThanTwoLines: 0.006, hangingWord: 0.012 };
 
 export type ArrangedTitle = { lines: Part[][]; size: number };
 
-/** Breaks a title into the lines of a poster and finds the largest type they fit in, as a fraction of the poster's width. */
-export function arrangeTitle(title: string): ArrangedTitle {
+/**
+ * Breaks a title into the lines of a poster and finds the largest type they fit in, as a fraction of the poster's width.
+ * `room` is how wide a line may be, `most` how many of them may stand below each other.
+ */
+export function arrangeTitle(title: string, room = ROOM, most = LARGEST.length): ArrangedTitle {
   const words = partsOf(title).flatMap(({ text, leans }) => text.trim().split(/\s+/).filter(Boolean).map((word) => ({ text: word, leans })));
   let best: ArrangedTitle & { worth: number } = { lines: [words], size: 0, worth: -Infinity };
-  for (const breaks of waysToBreak(words.length, LARGEST.length)) {
+  for (const breaks of waysToBreak(words.length, most)) {
     const lines = breaks.map(([start, end]) => words.slice(start, end));
-    const size = Math.min(LARGEST[lines.length - 1], ROOM / Math.max(...lines.map(widthOf)));
+    const size = Math.min(LARGEST[lines.length - 1], room / Math.max(...lines.map(widthOf)));
     const worth = size - costOf(lines);
     if (worth > best.worth) best = { lines, size, worth };
   }
   return { lines: best.lines.map(joinVoices), size: best.size };
+}
+
+/** How a title stands on the picture of a poster. `place` is where: at the foot, unless the picture leaves room for it elsewhere. */
+export function titleOn({ title: place }: Pick<Picture, "title">, title: string) {
+  return { ...arrangeTitle(title, place && place.width / 100, place?.lines), place };
 }
 
 /** Every way to cut `count` words into one to `most` lines, as pairs of start and end. */

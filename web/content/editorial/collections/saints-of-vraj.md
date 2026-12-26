@@ -2,9 +2,9 @@
 status: draft
 title: "The saints of *Vraj*"
 tagline: The torchbearers
-ground: oxblood
+ground: petrol
 order: 11
-picture: /art/collections/saints-of-vraj.webp
+picture: /art/posters/collections/saints-of-vraj.webp
 stories: [the-anklet-in-the-well]
 saints: [sri-chaitanya-mahaprabhu, rupa-goswami, sri-gopala-bhatta-goswami, sri-jiva-goswami, vallabhacharya, sri-hit-harivansh, sri-surdasji]
 places: [vraj, vrindavan, govardhan-2, gokul]

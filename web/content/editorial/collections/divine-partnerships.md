@@ -2,9 +2,9 @@
 status: draft
 title: "Divine *partnerships*"
 tagline: Marriages that became missions
-ground: night
+ground: forest
 order: 15
-picture: /art/collections/divine-partnerships-2.webp
+picture: /art/posters/collections/divine-partnerships.webp
 stories: [where-is-the-harm]
 saints: [sri-paramahansa-ramakrishna-2, sri-sarada-devi, sri-vijay-krishna-goswami, sri-yogmaya-devi, sri-anandamoyi-ma, sri-ramani-mohan-chakrabarti-later-bholanath, sri-kuladananda-brahmachari, swami-asimananda-saraswati-thakur, shree-shree-sailabala-devi]
 places: [dakshineswar-in, vrindavan, dhaka]

@@ -1,20 +1,35 @@
 /**
  * Posters in a row that looks well mixed. The ground of a poster is the tag for its main colour: neighbours never share
- * one, and warm and cool colours take turns wherever they can. Apart from that, everybody stays as near as possible to
+ * one, and colours that look alike keep apart wherever they can. Apart from that, everybody stays as near as possible to
  * the place they came in. The row is endless, so the last poster is a neighbour of the first.
  */
-import type { Ground } from "@/lib/library/schema";
+import type { PosterGround } from "@/lib/library/schema";
 
-const FAMILY: Record<Ground, "light" | "warm" | "cool"> = { parchment: "light", oxblood: "warm", ochre: "warm", teal: "cool", forest: "cool", night: "cool" };
+/** What the eye sees from afar. Two colours that have a word in common look alike. */
+const LOOKS: Record<PosterGround, string[]> = {
+  parchment: ["pale"],
+  blush: ["pale", "red"],
+  marigold: ["orange", "yellow"],
+  clay: ["orange", "brown"],
+  vermilion: ["orange", "red"],
+  rose: ["red", "purple"],
+  plum: ["purple", "dark"],
+  indigo: ["blue", "dark"],
+  sky: ["blue", "pale"],
+  petrol: ["blue", "green"],
+  forest: ["green", "dark"],
+  celadon: ["green", "pale"]
+};
+const alike = (one: PosterGround, other: PosterGround) => LOOKS[one].some((word) => LOOKS[other].includes(word));
 
-/** What disturbs: the same colour beside it, a related one, the same colour two places on, and each place somebody moved. */
+/** What disturbs: the same colour beside it, one that looks alike, the same colour two places on, and each place somebody moved. */
 const [SAME, RELATED, NEAR, MOVED] = [10_000, 1_000, 100, 1];
 
-export function assorted<T extends { ground: Ground }>(posters: T[]): T[] {
+export function assorted<T extends { ground: PosterGround }>(posters: T[]): T[] {
   const count = posters.length;
   const disturbance = (row: number[]) => row.reduce((sum, came, place) => {
     const [here, next, after] = [0, 1, 2].map((on) => posters[row[(place + on) % count]].ground);
-    return sum + (here === next ? SAME : FAMILY[here] === FAMILY[next] ? RELATED : 0) + (here === after ? NEAR : 0) + MOVED * Math.abs(came - place);
+    return sum + (here === next ? SAME : alike(here, next) ? RELATED : 0) + (here === after ? NEAR : 0) + MOVED * Math.abs(came - place);
   }, 0);
 
   // Two posters change places, or one moves elsewhere, for as long as that makes the row better.

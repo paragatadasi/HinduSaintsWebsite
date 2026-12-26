@@ -2,9 +2,9 @@
 status: draft
 title: "The *Sai tradition*"
 tagline: The man and his mission
-ground: forest
+ground: celadon
 order: 7
-picture: /art/collections/the-sai-tradition-2.webp
+picture: /art/posters/collections/the-sai-tradition.webp
 stories: [two-rupees-from-akkalkot]
 saints: [sri-shirdi-sai-baba, mahalsapati, shama, tatya, laxmibai-shinde, sri-upasani-maharaj, sri-meher-baba, das-ganu, sri-swami-kaleshwar, sri-sai-leela-amma]
 places: [shirdi]

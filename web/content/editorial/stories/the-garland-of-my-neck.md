@@ -3,8 +3,8 @@ status: draft
 title: "The garland *of my neck*"
 subtitle: "A disabled boy was left at the door of a gurdwara, and for a whole day nobody came forward."
 form: read
-ground: ochre
-picture: /art/posters/the-garland-of-my-neck.webp
+ground: blush
+picture: /art/posters/stories/the-garland-of-my-neck.webp
 saints: [bhagat-puran-singh-rajewal]
 traditions: [sikhi]
 posted: 2026-04-08

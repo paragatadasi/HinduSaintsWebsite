@@ -2,9 +2,9 @@
 status: draft
 title: "The innumerable lilas of *Radharamana Charan Das*"
 tagline: His lilas and their lessons
-ground: forest
+ground: clay
 order: 10
-picture: /art/collections/the-innumerable-lilas-of-radharamana-charan-das.webp
+picture: /art/posters/collections/the-innumerable-lilas-of-radharamana-charan-das.webp
 stories: [the-feast-of-the-dogs]
 saints: [sri-radha-raman-charan-das, sri-chaitanya-mahaprabhu, sri-nityananda-prabhu]
 places: [navadwip]

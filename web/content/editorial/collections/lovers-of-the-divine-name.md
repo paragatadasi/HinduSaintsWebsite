@@ -2,9 +2,9 @@
 status: draft
 title: "Lovers of the *divine name*"
 tagline: The ones who found Him in His name
-ground: ochre
+ground: petrol
 order: 4
-picture: /art/collections/lovers-of-the-divine-name-2.webp
+picture: /art/posters/collections/lovers-of-the-divine-name.webp
 stories: [the-secret-he-shouted]
 saints: [sri-guru-arjan-dev-ji, sri-ramanujacharya, sri-chaitanya-mahaprabhu, sri-radha-raman-charan-das, sri-srila-krishnadas-babaji, bhaktisiddhanta-sarasvati-thakura-goswami, chokhamela, sri-namdev-maharaj]
 places: [pandharpur]

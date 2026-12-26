@@ -3,8 +3,8 @@ status: draft
 title: "The feast *of the dogs*"
 subtitle: "When a dog who loved kirtan died, Barha Baba held a feast in her memory and invited her relatives."
 form: read
-ground: ochre
-picture: /art/posters/the-feast-of-the-dogs.webp
+ground: petrol
+picture: /art/posters/stories/the-feast-of-the-dogs.webp
 saints: [sri-radha-raman-charan-das]
 places: [navadwip]
 traditions: [gaudiya-vaishnava]

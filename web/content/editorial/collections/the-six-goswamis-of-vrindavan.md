@@ -4,7 +4,7 @@ title: "The six *Goswamis*"
 tagline: The ones who followed the call
 ground: parchment
 order: 5
-picture: /art/collections/the-six-goswamis-of-vrindavan.webp
+picture: /art/posters/collections/the-six-goswamis-of-vrindavan.webp
 saints: [sri-chaitanya-mahaprabhu, rupa-goswami, sri-gopala-bhatta-goswami, sri-jiva-goswami, swarupa-damodara-goswami]
 places: [vrindavan, vraj]
 traditions: [gaudiya-vaishnava]

@@ -2,9 +2,9 @@
 status: draft
 title: "The servant *of the servant*"
 tagline: The path of humble service
-ground: ochre
+ground: marigold
 order: 2
-picture: /art/collections/servant-of-the-servant.webp
+picture: /art/posters/collections/servant-of-the-servant.webp
 stories: [learn-to-type-and-make-tea, the-garland-of-my-neck]
 saints: [sri-tukaram, guru-ram-das-ji, sri-chaitanya-mahaprabhu, sri-guru-arjan-dev-ji, sri-eknath-maharaj]
 places: [pandharpur, paithan]

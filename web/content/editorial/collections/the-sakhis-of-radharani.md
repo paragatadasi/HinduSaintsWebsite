@@ -2,9 +2,9 @@
 status: draft
 title: "Radharani’s *sakhis*"
 tagline: The companions of divine love
-ground: night
+ground: indigo
 order: 8
-picture: /art/collections/the-sakhis-of-radharani.webp
+picture: /art/posters/collections/the-sakhis-of-radharani.webp
 saints: [rupa-goswami, sri-chaitanya-mahaprabhu, swarupa-damodara-goswami]
 places: [vraj, puri]
 traditions: [gaudiya-vaishnava]
