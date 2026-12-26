@@ -1,83 +1,65 @@
-.doors {
+/* One below the other on a phone, with a line between them. On a tablet two stand beside each other. On a laptop each is as wide as its words, and all of them begin on the left. */
+.others {
   display: grid;
-  gap: var(--space-5) var(--space-7);
-  width: min(100%, 2.55 * var(--width-poster));
-}
-
-.large {
-  isolation: isolate;
-  position: relative;
-  display: grid;
-  aspect-ratio: 6 / 5;
-  overflow: hidden;
-  outline-offset: 0.25em;
-}
-
-.picture {
-  position: absolute;
-  inset: 0;
-  scale: var(--closer);
-  transition: scale var(--calm) var(--settle);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .picture {
-    scale: none;
-  }
-}
-
-/* The painting grows a little calmer towards its foot, and the words can be read everywhere. */
-.words {
-  z-index: 1;
-  display: grid;
-  align-content: center;
-  justify-items: center;
-  gap: var(--space-3);
-  padding: var(--space-5);
-  text-align: center;
-  text-wrap: balance;
-  background: linear-gradient(color-mix(in srgb, var(--surface) 25%, transparent), color-mix(in srgb, var(--surface) 58%, transparent));
-}
-
-/* A landscape has an empty sky, and the words stand in it. */
-.high .words {
-  align-content: start;
-  padding-top: 10%;
-  background: none;
-}
-
-.door {
-  display: grid;
-  gap: var(--space-2);
-  padding-block: var(--space-5);
+  padding-block: var(--space-4) var(--space-6);
 }
 
 .others > li + li {
   border-top: var(--hairline) solid var(--line);
 }
 
-.door strong {
+.door {
+  display: grid;
+  gap: var(--space-1);
+  padding-block: var(--space-4);
   transition: color var(--quick);
 }
 
+.title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  font-size: 1.25em;
+}
+
+.title svg {
+  flex: none;
+  color: var(--accent);
+  transition: translate var(--calm) var(--settle);
+}
+
 @media (hover: hover) {
-  .door:hover strong {
+  .door:hover {
     color: var(--accent);
+  }
+
+  .door:hover svg {
+    translate: 0.25em 0;
   }
 }
 
 @media (width >= 720px) {
-  .doors {
+  .others {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    align-items: center;
+    column-gap: var(--space-6);
+    padding-block: var(--space-6) var(--space-7);
   }
 
-  .alone {
-    grid-template-columns: minmax(0, 1fr);
-    width: min(100%, 1.2 * var(--width-poster));
+  .others > li + li {
+    border-top: 0;
   }
 
-  .large {
-    aspect-ratio: 26 / 25;
+  .title {
+    justify-content: flex-start;
+    gap: 0.8em;
+  }
+}
+
+@media (width >= 1080px) {
+  .others {
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: var(--space-7);
   }
 }

@@ -9,6 +9,8 @@ import { chaptersOf } from "../lib/design/anchors";
 import { choices } from "../lib/design/choices";
 import { buildLibrary } from "../lib/library/build";
 import { readShelves } from "../lib/library/files";
+import { isLarge, LEAST } from "../lib/library/sitting";
+import { toName } from "../lib/sources";
 
 type Status = "draft" | "published";
 /** Stands in until the poster of a draft is painted. */
@@ -23,6 +25,9 @@ const places = slugs<{ slug: string }>(archive.places, editorial.places);
 const traditions = slugs<{ slug: string }>(archive.traditions, editorial.traditions);
 const published = slugs(archive.saints);
 
+/** Words that say where they are from, apart from our own posts. Those that wait for an editor are only on the preview. */
+const sourced = ({ words = [] }: (typeof editorial.saints)[number], stage: "preview" | "live") => words.some(({ status, source }) => (stage === "preview" || status !== "draft") && toName(source)?.href);
+
 /** Everything with a page of its own, on the preview or on the live site. */
 function addressesOn(stage: "preview" | "live") {
   const shown = <T extends { status: Status }>(notes: T[]) => notes.filter(({ status }) => stage === "preview" || status === "published");
@@ -31,7 +36,8 @@ function addressesOn(stage: "preview" | "live") {
   return new Set([
     "/", "/stories", "/journal", "/saints", "/timeline", "/traditions", "/map", "/experiences", "/about", "/search", "/lives-intertwined",
     ...(choices.journey ? ["/journey"] : []), "/experiences/constellation", "/experiences/lotus-pond", "/encounter",
-    ...[...new Set([...published, ...notes.keys()])].filter((slug) => notes.get(slug)?.page !== false).flatMap((slug) => [`/saints/${slug}`, `/sit/${slug}`]),
+    ...[...new Set([...published, ...notes.keys()])].filter((slug) => notes.get(slug)?.page !== false).map((slug) => `/saints/${slug}`),
+    ...[...notes.values()].filter((note) => note.photograph && sourced(note, stage)).map(({ slug }) => `/sit/${slug}`),
     ...[...slugs<{ slug: string }>(archive.places, shown(editorial.places))].map((slug) => `/places/${slug}`),
     ...[...slugs<{ slug: string }>(archive.traditions, shown(editorial.traditions))].map((slug) => `/traditions/${slug}`),
     ...shown(editorial.stories).map(({ slug }) => `/stories/${slug}`),
@@ -86,6 +92,13 @@ for (const note of [...editorial.saints, ...editorial.saintDrafts]) {
   if (isNext && note.status !== "draft") problems.push(`${file}: is approved, so it belongs in ${note.slug}.md`);
   if (!published.has(note.slug) && !note.name) problems.push(`${file}: the archive has no such saint, so the note needs a name`);
   people(file, note); picture(file, note.portrait); text(file, note.body, note.status);
+  if (note.photograph) {
+    // The same rule as in lib/library/sitting.ts. The page would only be missing, and here somebody is told why.
+    const own = note.photograph === "portrait" ? note.portrait : note.photograph, seen = own ? art[own] : archive.saints.find(({ slug }) => slug === note.slug)?.portrait;
+    picture(file, own);
+    if (!seen || !["photograph", "portrait"].includes(seen.kind) || !isLarge(seen)) problems.push(`${file}: to sit with somebody takes a photograph with ${LEAST} pixels on its shorter side, and this is ${seen ? `a ${seen.kind} of ${seen.width} × ${seen.height}` : "none"}`);
+    if (!sourced(note, "preview")) problems.push(`${file}: has a photograph to sit with, but no words with a source that is not one of our posts`);
+  }
   known(`${file}: moments`, note.moments.map(({ place }) => place), places, "place");
   known(`${file}: moments`, note.moments.flatMap(({ chapters }) => chapters), new Set(chaptersOf(note.body).map(({ title }) => title)), "chapter");
 }

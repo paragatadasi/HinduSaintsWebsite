@@ -75,9 +75,10 @@ export const Source = z.object({
 
 /**
  * Words somebody really said or wrote. `source` is required: the site never shows a quotation it cannot trace. With
- * `status: draft` they wait for an editor in a note that is published, and only the preview shows them.
+ * `status: draft` they wait for an editor in a note that is published, and only the preview shows them. `told: true` says that
+ * the life quotes them too, with a word or two that differ, so the profile leaves them to *Sit with me*.
  */
-export const Words = z.object({ text: z.string().min(1), original: z.string().optional(), source: Source, status: Status.optional() });
+export const Words = z.object({ text: z.string().min(1), original: z.string().optional(), source: Source, status: Status.optional(), told: z.literal(true).optional() });
 
 /* ------------------------------------------------------------------ the archive: published today */
 
@@ -147,14 +148,14 @@ export const SaintNote = Origin.extend({
   /** One or two sentences for the opening of the profile. */
   summary: z.string().optional(),
   portrait: ArtPath.optional(),
+  /** Whom somebody sees in *Sit with me*: a picture of its own, or `portrait` where that is one. An editor has looked at it: a real photograph, sharp, the whole head. Without it, or without words that have a source, nobody can sit down with them (sitting.ts). */
+  photograph: z.union([z.literal("portrait"), ArtPath]).optional(),
   ground: Ground.optional(),
   places: z.array(Slug).optional(),
   /** What happened at a place in this life, and the headings of the chapters that tell of it. Shown beside the map. */
   moments: z.array(z.object({ place: Slug, text: z.string().min(1), chapters: z.array(z.string()).default([]) })).default([]),
   traditions: z.array(Slug).optional(),
   words: z.array(Words).optional(),
-  /** The question or sentence that opens *Sit with me*. Original writing, never presented as the saint's words. */
-  invitation: z.string().optional(),
   /** What the profile calls its first chapter: "His *life*", "Her *life*". Without it, "The *life*": nobody guesses. */
   lifeTitle: Title.optional()
 });
@@ -320,7 +321,8 @@ export type Picture = z.infer<typeof Picture>;
 export type Portrait = z.infer<typeof Portrait>;
 export type DateOf = z.infer<typeof DateOf>;
 export type Source = z.infer<typeof Source>;
-export type Words = z.infer<typeof Words>;
+/** As a page gets them. The source is missing where the content has nothing but a post of our own to name (lib/sources.ts). */
+export type Words = Omit<z.infer<typeof Words>, "source"> & { source?: Source };
 export type Film = z.infer<typeof Film>;
 export type RelationKind = z.infer<typeof RelationKind>;
 export type ArchiveSaint = z.infer<typeof ArchiveSaint>;

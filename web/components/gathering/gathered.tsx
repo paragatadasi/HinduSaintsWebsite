@@ -38,7 +38,7 @@ export function Gathered({ of, segment, door }: Props) {
       {part?.what === "saints" && (parts.length > 1 ? <Part title="Saints"><People saints={saints} moments={moments} /></Part> : <Band label="Saints"><People saints={saints} moments={moments} /></Band>)}
       {part?.what === "others" && <Part title={throughSaints ? "Places of its *saints*" : part.label}><PrintWall of={others} /></Part>}
       {part?.what === "stories" && <Part title={headOf(told)}><Told of={told} /></Part>}
-      {part?.what === "experiences" && <Part title="Experiences"><Doors of={doors!} more={door} /></Part>}
+      {part?.what === "experiences" && <Doors of={doors!} more={door} />}
     </>
   );
 }

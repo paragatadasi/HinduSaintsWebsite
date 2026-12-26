@@ -11,14 +11,14 @@ import { floatingLights } from "@/components/water/floating";
 import { Lights } from "@/components/water/lights";
 import { Lotus, type Lilies } from "@/components/water/lotus";
 import { Ripples } from "@/components/water/ripples";
-import { FLOWERS, LEAVES, type OnWater } from "@/lib/design/pond";
+import { flowersFor, LEAVES, type OnWater } from "@/lib/design/pond";
 import { vars } from "@/lib/design/vars";
 import { find, prepare } from "@/lib/library/search";
 import styles from "./pond.module.css";
 import { Rising } from "./rising";
 
 type Props = {
-  saints: Array<{ slug: string; name: string; sortName: string; names: string[] }>;
+  saints: Array<{ slug: string; sit: Route; name: string; sortName: string; names: string[] }>;
   lilies: Lilies;
   /** The same water for a screen that is wider than high, seen from the left and from the right, and for a phone, from above and from below. */
   water: { wide: ReactNode[]; tall: ReactNode[] };
@@ -31,10 +31,11 @@ const LIGHTS = floatingLights(24, (x) => (Math.abs(x - 50) < 18 ? [84, 24] : [10
 
 /**
  * The pond. Whoever has a mouse sees a name at each lotus. The one that is chosen crosses the water, opens, and gives its light
- * to the page of that saint. Without movement the page simply opens.
+ * to the page of that saint. Without movement the page simply opens. Where not all of them have room, they take turns.
  */
 export function Pond({ saints, lilies, water, children }: Props) {
   const router = useRouter();
+  const [turn, setTurn] = useState(0);
   const [called, setCalled] = useState<string>();
   const [finding, setFinding] = useState(false);
   const [question, setQuestion] = useState("");
@@ -46,9 +47,11 @@ export function Pond({ saints, lilies, water, children }: Props) {
 
   const shelf = useMemo(() => prepare(saints.map((saint) => ({ ...saint, title: saint.name }))), [saints]);
   const found = question.trim() ? find(shelf, question) : saints.toSorted((one, other) => one.sortName.localeCompare(other.sortName));
+  const waters = useMemo(() => flowersFor(saints), [saints]);
+  const flowers = waters[turn] ?? [];
   const nameOf = (slug?: string) => saints.find((saint) => saint.slug === slug)?.name;
 
-  // Whoever comes back finds the pond as it was before.
+  // Whoever comes back finds the pond as it was before, with the same lotuses on it.
   useEffect(() => () => {
     setRising(undefined);
     setCalled(undefined);
@@ -69,10 +72,11 @@ export function Pond({ saints, lilies, water, children }: Props) {
     if (event.metaKey || event.ctrlKey || event.shiftKey || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     event.preventDefault();
     if (finding) look(false);
+    // A name can also be found when its lotus is not there. Then the water turns to it, and it leaves from its place.
+    flushSync(() => setTurn(waters.findIndex((flowersThere) => flowersThere.some((flower) => flower.slug === slug))));
     setRising({ slug, from: places.current.get(slug)!.firstElementChild!.getBoundingClientRect() });
   };
 
-  const flowers = FLOWERS.filter(({ slug }) => nameOf(slug));
   return (
     <div className={styles.pond} data-ground="celadon" data-finding={finding || undefined}>
       <div className={styles.water}>
@@ -85,13 +89,13 @@ export function Pond({ saints, lilies, water, children }: Props) {
       <div className={styles.name} inert={finding}>{children}</div>
       <div className={styles.lilies} inert={finding}>
         {LEAVES.map(({ leaf, near, ...at }, place) => <span key={place} className={styles.leaf} style={vars({ ...placeOf(at), "--near": near, "--late": (place * 1.37) % 7 })}>{lilies.leaves[leaf]}</span>)}
-        <ul aria-label="Choose a saint">
+        <ul key={turn} aria-label="Choose a saint">
           {flowers.map((flower, place) => (
             <li key={flower.slug} className={styles.flower} style={vars({ ...placeOf(flower), "--near": flower.near, "--late": (place * 0.83) % 6, "--place": place, "--layer": Math.round(flower.wide[1] + 5) })}>
               <PageLink
                 ref={(link) => { if (link) places.current.set(flower.slug, link); }}
-                href={`/sit/${flower.slug}`}
-                aria-label={`Sit with ${nameOf(flower.slug)}`}
+                href={flower.sit}
+                aria-label={`Sit with ${flower.name}`}
                 onClick={(event) => choose(event, flower.slug)}
                 onMouseEnter={() => setCalled(flower.slug)}
                 onMouseLeave={() => setCalled(undefined)}
@@ -106,7 +110,10 @@ export function Pond({ saints, lilies, water, children }: Props) {
       </div>
       <div ref={wayIn} className={styles.call} inert={finding}>
         <p className="type-heading"><em>{nameOf(called) ?? "Choose a lotus"}</em></p>
-        <Action tone="accent" onClick={() => look(true)}>Find a name</Action>
+        <div className={styles.ways}>
+          {waters.length > 1 && <Action onClick={() => setTurn((turn + 1) % waters.length)}>Other lotuses</Action>}
+          <Action tone="accent" onClick={() => look(true)}>Find a name</Action>
+        </div>
       </div>
 
       {finding && (
@@ -114,14 +121,14 @@ export function Pond({ saints, lilies, water, children }: Props) {
           <Action arrow="left" tone="accent" onClick={() => look(false)}>All lotuses</Action>
           <h2 className="type-title">Find a <em>name</em></h2>
           <div className={styles.field}><SearchField ref={field} label="Search the saints" value={question} onChange={({ target: { value } }) => setQuestion(value)} /></div>
-          <ul>{found.map(({ slug, name }) => <li key={slug}><PageLink href={`/sit/${slug}`} className="type-name" onClick={(event) => choose(event, slug)}>{name}</PageLink></li>)}</ul>
+          <ul>{found.map(({ slug, sit, name }) => <li key={slug}><PageLink href={sit} className="type-name" onClick={(event) => choose(event, slug)}>{name}</PageLink></li>)}</ul>
           {!found.length && <p className="type-body">Try a shorter name or another spelling.</p>}
         </div>
       )}
 
       {rising && (
-        <Rising from={rising.from} name={nameOf(rising.slug)!} onThere={() => router.push(`/sit/${rising.slug}` as Route)}>
-          <Lotus flower={{ hue: FLOWERS.find(({ slug }) => slug === rising.slug)!.hue, form: "half" }} lilies={lilies} />
+        <Rising from={rising.from} name={nameOf(rising.slug)!} onThere={() => router.push(saints.find(({ slug }) => slug === rising.slug)!.sit)}>
+          <Lotus flower={{ hue: flowers.find(({ slug }) => slug === rising.slug)!.hue, form: "half" }} lilies={lilies} />
         </Rising>
       )}
     </div>

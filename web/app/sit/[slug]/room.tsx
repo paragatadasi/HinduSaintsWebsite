@@ -11,20 +11,19 @@ import { cameFromHere } from "@/components/frame/keeps-focus";
 import { Icon } from "@/components/icon";
 import { useNamedDeck } from "@/components/movement/use-deck";
 import { SourceLine } from "@/components/reading/source-line";
-import { voiceOf, voiceOfName } from "@/lib/design/sitting";
-import type { Words } from "@/lib/library/schema";
+import { voiceOf } from "@/lib/design/sitting";
+import type { Sitting } from "@/lib/library/sitting";
 import { Hours } from "./hours";
 import { Painting, type Painted } from "./painting";
 import styles from "./room.module.css";
 
 type Props = {
   saint: { slug: string; name: string; href: Route };
-  words: Words[];
+  /** At least one saying. */
+  words: Sitting["words"];
   photograph: ReactNode;
   /** A painted place to step into (lib/design/sitting.ts). */
   place?: Painted;
-  /** What else there is to say when the library has no words of the saint. */
-  children: ReactNode;
 };
 
 /** Stands in the address behind the words, so a link can lead into the painting. */
@@ -34,7 +33,7 @@ const INSIDE = "step-inside";
  * Sitting with somebody. The Darshan is an open page, their words on one side and their photograph on the other. Step Inside
  * puts a painted place behind the same words. In silence everything goes but the picture, and a touch brings it back.
  */
-export function Room({ saint: { slug, name, href }, words, photograph, place, children }: Props) {
+export function Room({ saint: { slug, name, href }, words, photograph, place }: Props) {
   const router = useRouter();
   const [inside, setInside] = useState(false);
   const [silent, setSilent] = useState(false);
@@ -43,7 +42,7 @@ export function Room({ saint: { slug, name, href }, words, photograph, place, ch
   const [hour, setHour] = useState(0);
   /** The paintings somebody has reached for. They are large, so no other one is fetched. */
   const [wanted, setWanted] = useState<readonly number[]>([]);
-  const { index, turn } = useNamedDeck(Array.from({ length: Math.max(words.length, 1) }, (_, at) => `words-${at + 1}`), 0, {
+  const { index, turn } = useNamedDeck(words.map((_, at) => `words-${at + 1}`), 0, {
     beside: () => (inside ? INSIDE : undefined),
     onAsked: (value) => step(value === INSIDE)
   });
@@ -153,10 +152,10 @@ export function Room({ saint: { slug, name, href }, words, photograph, place, ch
           </div>
         ) : (
           <div key={index} className={styles.said}>
-            {said && <blockquote className={voiceOf(said.text)}>{said.text.split("\n").map((line) => <p key={line}>{line}</p>)}</blockquote>}
-            <h1 className={said ? "type-name" : voiceOfName(name)}><PageLink href={href}>{name}</PageLink></h1>
-            {said ? <SourceLine source={said.source} /> : children}
-            {said && <Save item={{ href: `/sit/${slug}#words-${index + 1}`, title: name, kind: "Words", words: said.text }} />}
+            <blockquote className={voiceOf(said.text)}>{said.text.split("\n").map((line) => <p key={line}>{line}</p>)}</blockquote>
+            <h1 className="type-name"><PageLink href={href}>{name}</PageLink></h1>
+            <SourceLine source={said.source} />
+            <Save item={{ href: `/sit/${slug}#words-${index + 1}`, title: name, kind: "Words", words: said.text }} />
             {words.length > 1 && <Action arrow="right" onClick={() => turn(1)}>Another saying</Action>}
           </div>
         )}

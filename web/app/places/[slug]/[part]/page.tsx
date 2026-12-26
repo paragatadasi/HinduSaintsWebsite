@@ -18,5 +18,5 @@ export default async function PlacePartPage({ params }: PageProps<"/places/[slug
   const { slug, part } = await params;
   const [place, gathering] = await Promise.all([getPlace(slug), getGathering("places", slug)]);
   if (!place || !gathering || !partsOf(gathering).some(({ segment }) => segment === part)) notFound();
-  return <Gathered of={gathering} segment={part} door={isDrawn(place) ? { href: `/map#${slug}`, over: "Map", title: `See ${nameOfPlace(place).title} on the map` } : undefined} />;
+  return <Gathered of={gathering} segment={part} door={isDrawn(place) ? { href: `/map#${slug}`, over: "On the map", title: nameOfPlace(place).title } : undefined} />;
 }

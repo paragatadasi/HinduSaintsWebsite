@@ -11,13 +11,12 @@ import { sourcesOf } from "@/lib/sources";
 
 /** A story opens with its poster. */
 export function ToRead({ story }: { story: Story }) {
-  const { href, title, kind, text } = story;
-  const saint = whoseStory(story);
+  const { href, title, kind, text, host } = story;
   const item = { href, title, kind };
   return (
     <>
       <PosterOpening reading={story} note={`${text.minutes} min read`} lead={leadOf(story)}>
-        {saint && <Action href={`/sit/${saint.slug}`} tone="accent">Sit with <em>{saint.shortName}</em></Action>}
+        {host?.sit && <Action href={host.sit} icon="flower" tone="accent">Sit with <em>{host.shortName}</em></Action>}
       </PosterOpening>
       <Band width="reading">
         <Passages page={item}><Prose text={text} initial /></Passages>
@@ -26,10 +25,4 @@ export function ToRead({ story }: { story: Story }) {
       </Band>
     </>
   );
-}
-
-/** The small line often names whose story it is. Otherwise it belongs to the first person in it. */
-function whoseStory({ over, saints }: Story) {
-  const people = saints.filter(({ href }) => href);
-  return people.find(({ name, shortName }) => over === name || over === shortName) ?? people[0];
 }

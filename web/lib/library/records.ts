@@ -4,7 +4,9 @@
  */
 import type { Route } from "next";
 import type { Chapter } from "@/lib/design/anchors";
+import type { Experience } from "./experiences";
 import type { ArchivePost, DateOf, Film as FilmNote, Ground, Picture, Pigment, Portrait, PosterGround, RelationKind, Source, Words } from "./schema";
+import type { Sitting } from "./sitting";
 
 export type { ArchivePost as Post, DateOf, Ground, Picture, Portrait, RelationKind, Source, Words };
 
@@ -32,6 +34,8 @@ export type Saint = {
   alsoKnownAs: string[];
   /** Absent for people who appear in stories but have no profile. */
   href?: Route;
+  /** The way to *Sit with me*. Absent for whoever has no photograph in high quality, or no words with a source (sitting.ts). */
+  sit?: Route;
   ground: Ground;
   portrait?: Portrait;
   /** The small line on the cover: a place, or else a tradition. */
@@ -67,14 +71,14 @@ export type Profile = Saint & {
   told: Told;
   posts: ArchivePost[];
   doors?: Doors;
-  /** Opens *Sit with me*. Original writing, never the saint's words. */
-  invitation?: string;
+  /** What waits in *Sit with me*, for whoever can be sat with. */
+  sitting?: Sitting;
 };
 
 /** Everything that is told about a saint, a place or a tradition: two posters to begin with, and the rest. */
 export type Told = { first: Reading[]; rest: Reading[] };
 
-/** A way into something that is not a text: a room to sit in, a pilgrimage or one of its stops, the map. */
+/** A quiet way into something that is not a text: a room to sit in, a pilgrimage or one of its stops, the map. */
 export type Door = {
   href: Route;
   /** What it is, or whose. */
@@ -82,16 +86,18 @@ export type Door = {
   title: string;
 };
 
-/** A door that can stand large: a painting, and a line about what waits there. */
-export type PaintedDoor = Door & {
-  words?: string;
-  picture: Picture;
-  ground: Ground | PosterGround;
-  /** The words stand in the sky of a landscape, and not in its middle. */
-  high?: boolean;
+/** The way into an experience that stands on a page as a whole landscape (components/landscape/entrance.tsx). */
+export type Entrance = Door & {
+  /** What waits there, in a sentence or two. */
+  line?: string;
+  /** What a touch does. */
+  action: string;
+  /** Its painted land: an hour of the day on Home, or the painting of a room with its lamp and whoever sits there, in percent of it. */
+  land: Experience["slug"] | { painting: Picture; lamp: { x: number; y: number }; figure: { x: number; y: number; width: number; height: number } };
 };
 
-export type Doors = { first: PaintedDoor; others: Door[] };
+/** The experience that belongs most closely to a page, and whatever else can be entered from there. */
+export type Doors = { first: Entrance; others: Door[] };
 
 /** A story, a film, an essay or a collection: whatever can be read or watched. */
 export type Reading = {
@@ -127,10 +133,11 @@ export type Around = { saints: Saint[]; places: Place[]; traditions: Tradition[]
 
 export type Film = Omit<FilmNote, "still"> & { still: Picture };
 
-/** What stories and essays have in common. `sources` begins with the post a text comes from. */
-export type Essay = Reading & Around & { text: Text; echoes: Line[]; collections: Reading[]; sources: Source[]; posted?: string };
+/** What stories and essays have in common. */
+/** `host` is whoever can be sat with after it, where it is clear whom it tells of. */
+export type Essay = Reading & Around & { text: Text; echoes: Line[]; collections: Reading[]; host?: Saint; doors?: Doors; sources: Source[]; posted?: string };
 export type Story = Essay & { film?: Film };
-export type Collection = Reading & Around & { text: Text; essays: Essay[]; stories: Story[]; pilgrimage?: Pilgrimage; sources: Source[] };
+export type Collection = Reading & Around & { text: Text; essays: Essay[]; stories: Story[]; doors?: Doors; sources: Source[] };
 
 export type Place = Ref & {
   /** "Maharashtra" */

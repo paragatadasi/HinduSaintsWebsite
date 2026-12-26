@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { Part } from "@/components/frame/part";
 import { Doors } from "@/components/shelves/doors";
 import { getSaint } from "@/lib/library";
 
@@ -10,5 +9,5 @@ export const metadata: Metadata = { title: "Experiences" };
 export default async function ExperiencesPage({ params }: PageProps<"/saints/[slug]/experiences">) {
   const saint = await getSaint((await params).slug);
   if (!saint?.doors) notFound();
-  return <Part title="Experiences"><Doors of={saint.doors} /></Part>;
+  return <Doors of={saint.doors} />;
 }
