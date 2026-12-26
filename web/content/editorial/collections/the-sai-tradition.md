@@ -7,7 +7,7 @@ order: 7
 picture: /art/posters/collections/the-sai-tradition.webp
 essays: [the-man-and-his-mission, the-devotees-of-shirdi-sai-baba, the-oneness]
 stories: [two-rupees-from-akkalkot]
-saints: [sri-shirdi-sai-baba, mahalsapati, shama, tatya, laxmibai-shinde, sri-upasani-maharaj, sri-meher-baba, das-ganu, sri-swami-kaleshwar, sri-sai-leela-amma]
+saints: [sri-shirdi-sai-baba, mahalsapati, shama, tatya, laxmibai-shinde, sri-upasani-maharaj, sri-meher-baba, das-ganu, sri-swami-kaleshwar, sri-sai-leela-amma, swami-samarth-maharaj]
 places: [shirdi]
 traditions: [sai-tradition-2]
 source:

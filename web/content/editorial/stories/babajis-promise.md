@@ -4,7 +4,7 @@ title: "Babaji’s *promise*"
 subtitle: "He was about to leave his body, and his sister asked him why."
 form: watch
 ground: plum
-picture: /art/posters/blank.webp
+picture: /art/posters/stories/babajis-promise.webp
 film:
   src: /media/instagram-video/2026-12-24/dgxd1sitbgv-e7f2404a-f862-49f3-8563-f87ddd9e8e9b.mp4
   still: /art/films/babajis-promise.webp

@@ -4,9 +4,10 @@ title: "An unusual *pranama*"
 subtitle: "Why did Sri Ram Thakur bow to a woman who was young enough to be his daughter?"
 form: read
 ground: celadon
-picture: /art/posters/blank.webp
+picture: /art/posters/stories/an-unusual-pranama.webp
 posted: 2026-08-27
 saints: [sri-anandamoyi-ma, sri-ram-thakur]
+about: Ram Thakur
 source:
   title: Hindu Saints, 27 August 2026
   href: "https://www.instagram.com/p/DcjJskVlvg5/"

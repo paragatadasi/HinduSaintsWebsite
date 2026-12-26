@@ -4,7 +4,7 @@ title: "The baby’s *bath*"
 subtitle: "A newly married woman met her husband’s guru, and he asked her for something that shocked her."
 form: read
 ground: blush
-picture: /art/posters/blank.webp
+picture: /art/posters/stories/the-babys-bath.webp
 posted: 2026-08-20
 saints: [sri-shankar-maharaj]
 places: [maharashtra]

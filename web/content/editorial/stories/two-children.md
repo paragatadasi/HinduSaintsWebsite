@@ -4,7 +4,7 @@ title: "Two *children*"
 subtitle: "When Swami Ramdas met Anandamayi Ma, they could not agree on which of them was the child."
 form: read
 ground: marigold
-picture: /art/posters/blank.webp
+picture: /art/posters/stories/two-children.webp
 posted: 2026-08-25
 saints: [sri-anandamoyi-ma, swami-ramdas]
 places: [thiruvananthapuram]

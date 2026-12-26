@@ -4,7 +4,7 @@ title: "When love *becomes surrender*"
 subtitle: Navadwip Das fell ill, and an astrologer said that he would die soon. The devotees gathered and sang.
 form: read
 ground: rose
-picture: /art/posters/blank.webp
+picture: /art/posters/stories/when-love-becomes-surrender.webp
 posted: 2026-09-09
 saints: [sri-radha-raman-charan-das]
 traditions: [gaudiya-vaishnava]

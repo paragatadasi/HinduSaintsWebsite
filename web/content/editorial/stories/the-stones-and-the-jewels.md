@@ -4,7 +4,7 @@ title: "The stones *and the jewels*"
 subtitle: "Street children threw stones at Bhagavan Nityananda to keep him out of Krishna’s temple."
 form: read
 ground: vermilion
-picture: /art/posters/blank.webp
+picture: /art/posters/stories/the-stones-and-the-jewels.webp
 posted: 2026-08-22
 saints: [sri-bhagavan-nityananda]
 places: [ganeshpuri]

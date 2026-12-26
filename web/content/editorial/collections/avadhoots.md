@@ -7,7 +7,7 @@ order: 13
 picture: /art/posters/collections/avadhoots.webp
 essays: [the-many-faces-of-holy-freedom]
 stories: [the-healing-slap, the-tiger-and-the-king, the-babys-bath, avadhoots-today, the-two-biscuits, the-stones-and-the-jewels, a-miracle-by-the-roadside, the-lord-in-the-bee, the-princesss-garland]
-saints: [dattatreya-girnar, sri-avadhoota-sri-agni-baba-garu, sri-mayamma, sri-meher-baba]
+saints: [dattatreya-girnar, sri-avadhoota-sri-agni-baba-garu, sri-mayamma, sri-meher-baba, sri-tailanga-swami, sri-shankar-maharaj, sri-bhagavan-nityananda, sri-gajanan-maharaj]
 traditions: [datta-sampradaya, nath-sampradaya]
 source:
   title: Hindu Saints, 17 August 2026

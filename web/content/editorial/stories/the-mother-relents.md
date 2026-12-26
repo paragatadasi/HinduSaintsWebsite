@@ -4,9 +4,10 @@ title: "The Mother *relents*"
 subtitle: "Anandamayi Ma did not visit the homes of householders. Then a musician and his disciple invited her."
 form: read
 ground: clay
-picture: /art/posters/blank.webp
+picture: /art/posters/stories/the-mother-relents.webp
 posted: 2026-08-25
 saints: [sri-anandamoyi-ma, sri-dadaji-dilip-kumar-roy, sri-indira-devi]
+about: Dilip Kumar Roy
 places: [pune-india]
 source:
   title: Hindu Saints, 25 August 2026

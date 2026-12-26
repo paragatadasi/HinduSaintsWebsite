@@ -3,8 +3,8 @@ status: draft
 title: "The heir who slipped *past the guards*"
 subtitle: "His parents tried comfort, marriage and responsibility, and then they hired guards."
 form: read
-ground: clay
-picture: /art/posters/blank.webp
+ground: rose
+picture: /art/posters/stories/the-heir-who-slipped-past-the-guards.webp
 posted: 2026-09-06
 saints: [raghunatha-dasa-goswami, sri-chaitanya-mahaprabhu]
 places: [puri, vraj]

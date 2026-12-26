@@ -3,8 +3,8 @@ status: draft
 title: "The call of *the Divine Mother*"
 subtitle: "The Goddess came in his dreams, but the Swami did not want to leave the peaceful air of Haridwar."
 form: read
-ground: vermilion
-picture: /art/posters/blank.webp
+ground: clay
+picture: /art/posters/stories/the-call-of-the-divine-mother.webp
 posted: 2026-09-06
 saints: [sri-swami-keshavanandji, sri-paramahamsa-yogananda, sri-lahiri-mahasaya]
 places: [katyayani-peeth, vrindavan, haridwar]

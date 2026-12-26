@@ -3,8 +3,8 @@ status: draft
 title: "The *footprints*"
 subtitle: “If you want to see something extraordinary, pray to Gaura-Nitai,” a saint told the sister of a devotee.
 form: read
-ground: blush
-picture: /art/posters/blank.webp
+ground: parchment
+picture: /art/posters/stories/the-footprints.webp
 posted: 2026-09-13
 saints: [sri-radha-raman-charan-das]
 traditions: [gaudiya-vaishnava]

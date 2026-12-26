@@ -4,7 +4,7 @@ title: "A miracle *by the roadside*"
 subtitle: "The town took her for a beggar who ate with the dogs. Then a dog lay dying on the road."
 form: read
 ground: petrol
-picture: /art/posters/blank.webp
+picture: /art/posters/stories/a-miracle-by-the-roadside.webp
 posted: 2026-08-22
 saints: [sri-mayamma]
 places: [kanyakumari]

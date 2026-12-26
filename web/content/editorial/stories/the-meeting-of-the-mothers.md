@@ -4,7 +4,7 @@ title: "The meeting *of the Mothers*"
 subtitle: "Anandamayi Ma stood quietly among the visitors of an ashram and told nobody who she was."
 form: read
 ground: sky
-picture: /art/posters/blank.webp
+picture: /art/posters/stories/the-meeting-of-the-mothers.webp
 posted: 2026-08-25
 saints: [sri-anandamoyi-ma, sri-mirra-alfassa]
 places: [puducherry, auroville]

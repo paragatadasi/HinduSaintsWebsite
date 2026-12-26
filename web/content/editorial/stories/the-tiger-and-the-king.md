@@ -4,7 +4,7 @@ title: "The tiger *and the king*"
 subtitle: "The hunters followed a frightened tiger through the forest, all the way to a yogi’s hermitage."
 form: read
 ground: forest
-picture: /art/posters/blank.webp
+picture: /art/posters/stories/the-tiger-and-the-king.webp
 posted: 2026-08-20
 saints: [sri-tailanga-swami]
 places: [nepal]

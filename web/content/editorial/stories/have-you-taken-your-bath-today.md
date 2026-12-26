@@ -4,7 +4,7 @@ title: "Have you taken *your bath today?*"
 subtitle: A devotee was seriously ill. The saint took him to the Ganges and gave him an almost impossible instruction.
 form: read
 ground: sky
-picture: /art/posters/blank.webp
+picture: /art/posters/stories/have-you-taken-your-bath-today.webp
 posted: 2026-09-13
 saints: [sri-radha-raman-charan-das]
 traditions: [gaudiya-vaishnava]

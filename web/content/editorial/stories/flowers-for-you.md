@@ -4,7 +4,7 @@ title: "Flowers *for you*"
 subtitle: "What two great souls did with whole baskets of flowers when it was time to say goodbye."
 form: read
 ground: forest
-picture: /art/posters/blank.webp
+picture: /art/posters/stories/flowers-for-you.webp
 posted: 2026-08-27
 saints: [sri-anandamoyi-ma]
 source:

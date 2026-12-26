@@ -6,7 +6,7 @@ ground: rose
 order: 12
 picture: /art/posters/collections/great-encounters-with-anandamayi-ma.webp
 stories: [the-meeting-of-the-mothers, the-mother-relents, two-children, more-meetings-with-ma, flowers-for-you, feed-me, the-miraculous-rotis, an-unusual-pranama, oh-kind-mother, a-tender-goodbye]
-saints: [sri-anandamoyi-ma, sri-mirra-alfassa, sri-aurobindo, sri-dadaji-dilip-kumar-roy, sri-indira-devi, swami-ramdas, sri-paramahamsa-yogananda]
+saints: [sri-anandamoyi-ma, sri-mirra-alfassa, sri-aurobindo, sri-dadaji-dilip-kumar-roy, sri-indira-devi, swami-ramdas, sri-paramahamsa-yogananda, sri-neem-karoli-baba, sri-swami-chinmayananda, sri-ram-thakur, sri-sitaramdas-omkarnath]
 places: [puducherry, pune-india, thiruvananthapuram]
 source:
   title: Hindu Saints, 25 August 2026

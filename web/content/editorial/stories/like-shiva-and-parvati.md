@@ -4,7 +4,7 @@ title: "Like Shiva *and Parvati*"
 subtitle: Every day the couple went into a room that no one else could enter. Out of curiosity, a woman peeped inside.
 form: read
 ground: petrol
-picture: /art/posters/blank.webp
+picture: /art/posters/stories/like-shiva-and-parvati.webp
 posted: 2026-08-07
 saints: [sri-yogmaya-devi, sri-vijay-krishna-goswami]
 source:

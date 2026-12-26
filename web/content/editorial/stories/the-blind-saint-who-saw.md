@@ -4,7 +4,7 @@ title: "The blind saint *who saw*"
 subtitle: "The priests wondered how a blind man could describe the Lord’s clothing so precisely."
 form: read
 ground: marigold
-picture: /art/posters/blank.webp
+picture: /art/posters/stories/the-blind-saint-who-saw.webp
 posted: 2026-09-06
 saints: [sri-surdasji, vallabhacharya]
 places: [vraj]

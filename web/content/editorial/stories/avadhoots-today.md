@@ -4,7 +4,7 @@ title: "Avadhoots *today*"
 subtitle: "They appear like beggars. Who will recognize them?"
 form: watch
 ground: clay
-picture: /art/posters/blank.webp
+picture: /art/posters/stories/avadhoots-today.webp
 film:
   src: /media/instagram-video/2026-12-24/dcbtinonu8a-cebbc2be-be47-4c73-abd2-3f2e031dfab9.mp4
   still: /art/films/avadhoots-today.webp

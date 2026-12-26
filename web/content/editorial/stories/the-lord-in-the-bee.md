@@ -4,7 +4,7 @@ title: "The Lord *in the bee*"
 subtitle: "The bees had taken over the balcony, and nobody dared to go near. Then the grandmother remembered a story."
 form: read
 ground: marigold
-picture: /art/posters/blank.webp
+picture: /art/posters/stories/the-lord-in-the-bee.webp
 posted: 2026-08-22
 saints: [sri-gajanan-maharaj]
 places: [shegaon]

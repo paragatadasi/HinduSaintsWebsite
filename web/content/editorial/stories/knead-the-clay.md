@@ -3,8 +3,8 @@ status: draft
 title: "Knead *the clay*"
 subtitle: "Sri Ramakrishna asked Gauri Ma to uplift the women of her time. She did not feel ready for it."
 form: read
-ground: clay
-picture: /art/posters/blank.webp
+ground: sky
+picture: /art/posters/stories/knead-the-clay.webp
 posted: 2026-10-19
 saints: [gauri-ma, sri-paramahansa-ramakrishna-2]
 places: [calcutta]

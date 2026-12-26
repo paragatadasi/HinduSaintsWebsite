@@ -4,7 +4,7 @@ title: "The princess’s *garland*"
 subtitle: "A princess offered a garland to Shiva. Outside the temple, a stranger was wearing it."
 form: read
 ground: plum
-picture: /art/posters/blank.webp
+picture: /art/posters/stories/the-princesss-garland.webp
 posted: 2026-08-22
 saints: [sri-tailanga-swami]
 places: [pashupatinath, kathmandu]

@@ -4,7 +4,7 @@ title: "The two *biscuits*"
 subtitle: "A visitor doubted the man in the dust, and thought of a test that he told nobody about."
 form: read
 ground: indigo
-picture: /art/posters/blank.webp
+picture: /art/posters/stories/the-two-biscuits.webp
 posted: 2026-08-20
 saints: [sri-avadhoota-sri-agni-baba-garu]
 places: [guntur]

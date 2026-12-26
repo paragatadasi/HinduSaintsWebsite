@@ -3,8 +3,8 @@ status: draft
 title: "Brinda’s *blessing*"
 subtitle: "A postman of Banaras could not deliver his letters anymore, and came to ask for a blessing."
 form: watch
-ground: parchment
-picture: /art/posters/blank.webp
+ground: petrol
+picture: /art/posters/stories/brindas-blessing.webp
 film:
   src: /media/instagram-video/2026-12-24/dgsrasytf3d-a8068ce9-17b8-47f4-9fca-c5100c92d514.mp4
   still: /art/films/brindas-blessing.webp

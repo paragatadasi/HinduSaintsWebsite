@@ -4,7 +4,7 @@ title: "The bus she did *not take*"
 subtitle: "She had no money for the ticket, and a man who looked like a beggar invited her for tea."
 form: read
 ground: celadon
-picture: /art/posters/blank.webp
+picture: /art/posters/stories/the-bus-she-did-not-take.webp
 posted: 2026-10-15
 saints: [sri-sindhu-tai-sapkal]
 places: [maharashtra]

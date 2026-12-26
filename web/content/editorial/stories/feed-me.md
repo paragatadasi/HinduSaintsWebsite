@@ -4,9 +4,10 @@ title: "Feed *me!*"
 subtitle: "Neem Karoli Baba declared that nobody in his ashram could feed him, and set out for someone who could."
 form: read
 ground: vermilion
-picture: /art/posters/blank.webp
+picture: /art/posters/stories/feed-me.webp
 posted: 2026-08-27
 saints: [sri-anandamoyi-ma, sri-neem-karoli-baba]
+about: Neem Karoli Baba
 source:
   title: Hindu Saints, 27 August 2026
   href: "https://www.instagram.com/p/DcjJskVlvg5/"

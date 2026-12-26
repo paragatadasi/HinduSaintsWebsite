@@ -3,8 +3,8 @@ status: draft
 title: "The holy *banyan tree*"
 subtitle: When branches were cut from a sacred tree, a saint took his singers to a man connected to the cutting.
 form: read
-ground: parchment
-picture: /art/posters/blank.webp
+ground: blush
+picture: /art/posters/stories/the-holy-banyan-tree.webp
 posted: 2026-09-09
 saints: [sri-radha-raman-charan-das]
 traditions: [gaudiya-vaishnava]

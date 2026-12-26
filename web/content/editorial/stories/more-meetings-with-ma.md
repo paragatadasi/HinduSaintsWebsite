@@ -4,7 +4,7 @@ title: "More meetings *with Ma*"
 subtitle: "What other great souls said about Anandamayi Ma."
 form: watch
 ground: rose
-picture: /art/posters/blank.webp
+picture: /art/posters/stories/more-meetings-with-ma.webp
 film:
   src: /media/instagram-video/2026-12-24/dcgvusmnypd-04554d27-aa06-496d-8ca8-083a23583e58.mp4
   still: /art/films/more-meetings-with-ma.webp

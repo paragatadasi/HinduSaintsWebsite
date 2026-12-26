@@ -3,8 +3,8 @@ status: draft
 title: "Oh! Kind Mother, *Beloved Mother*"
 subtitle: "A letter from Sitaramdas Omkarnath, written to Anandamayi Ma."
 form: watch
-ground: blush
-picture: /art/posters/blank.webp
+ground: forest
+picture: /art/posters/stories/oh-kind-mother.webp
 film:
   src: /media/instagram-video/2026-12-24/dcq-f4ntud2-91b2022a-7f08-4a0e-873a-4ad04d29b4e3.mp4
   still: /art/films/oh-kind-mother.webp

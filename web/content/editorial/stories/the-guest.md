@@ -4,7 +4,7 @@ title: "The *guest*"
 subtitle: "A stranger would drink nothing but water from the river, and the river was two hours down the mountain."
 form: watch
 ground: petrol
-picture: /art/posters/blank.webp
+picture: /art/posters/stories/the-guest.webp
 film:
   src: /media/instagram-video/2026-12-24/dhrcmqzho43-e2a34565-bbb9-4e1c-99f4-3810ff7cf0f7.mp4
   still: /art/films/the-guest.webp

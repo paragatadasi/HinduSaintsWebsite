@@ -3,8 +3,8 @@ status: draft
 title: "The revered mother *of Karaikkal*"
 subtitle: "Her husband asked for a second mango, and there was none left in the house."
 form: read
-ground: petrol
-picture: /art/posters/blank.webp
+ground: plum
+picture: /art/posters/stories/the-revered-mother-of-karaikkal.webp
 posted: 2026-10-11
 saints: [karaikkal-ammaiyar]
 source:

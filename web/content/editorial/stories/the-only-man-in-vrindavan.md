@@ -4,7 +4,7 @@ title: "The only man *in Vrindavan*"
 subtitle: "Mirabai came to see Jiva Goswami, but he would not meet a woman. She had one question for his messenger."
 form: read
 ground: marigold
-picture: /art/posters/blank.webp
+picture: /art/posters/stories/the-only-man-in-vrindavan.webp
 posted: 2026-10-16
 saints: [mirabai, sri-jiva-goswami]
 places: [vrindavan]

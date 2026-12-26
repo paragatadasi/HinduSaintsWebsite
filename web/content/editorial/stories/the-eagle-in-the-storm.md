@@ -3,8 +3,8 @@ status: draft
 title: "The eagle *in the storm*"
 subtitle: "“When there is a thunderstorm, the eagle will fly higher, challenging whatever may come.”"
 form: watch
-ground: sky
-picture: /art/posters/blank.webp
+ground: indigo
+picture: /art/posters/stories/the-eagle-in-the-storm.webp
 film:
   src: /films/the-eagle-in-the-storm.mp4
   still: /art/films/the-eagle-in-the-storm.webp
