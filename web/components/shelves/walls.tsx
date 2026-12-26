@@ -7,9 +7,11 @@ import { vars } from "@/lib/design/vars";
 import type { Place, Reading, Tradition } from "@/lib/library/records";
 import { Introduced, Introduction } from "./introduced";
 
-/** Stories, films and essays in the middle of the page, as posters. */
+const KINDS = { Story: "Story", Film: "Watch", Journal: "Essay", Collection: "Collection" };
+
+/** The essays, stories and films of a collection, as posters. Beside each other they say what they are, not whom they are about. */
 export const PosterWall = ({ of }: { of: Reading[] }) => (
-  <ul className="wall-middle">{of.map((reading) => <li key={reading.href}><Morph of="reading" slug={reading.slug}><Poster reading={reading} sizes="(width < 720px) 44vw, 19rem" /></Morph></li>)}</ul>
+  <ul className="wall-middle">{of.map((reading) => <li key={reading.href}><Morph of="reading" slug={reading.slug}><Poster reading={{ ...reading, over: KINDS[reading.kind] }} sizes="(width < 720px) 44vw, 19rem" /></Morph></li>)}</ul>
 );
 
 /** Places and traditions in the middle of the page, as prints. One or two are introduced instead, with what they are. */

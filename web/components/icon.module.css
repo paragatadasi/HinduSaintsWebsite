@@ -29,6 +29,10 @@
   height: 0.9em;
 }
 
+.icon[data-name="flower"] {
+  height: 1em;
+}
+
 .icon[data-name="arrow-out"],
 .icon[data-name="play"],
 .icon[data-name="plus"] {
