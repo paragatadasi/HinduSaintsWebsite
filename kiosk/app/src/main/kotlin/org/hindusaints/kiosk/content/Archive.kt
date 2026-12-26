@@ -257,6 +257,13 @@ fun Archive.find(typed: String): List<Saint> {
     return named + saints.filter { !it.named(parts) && it.livedIn(whole) }
 }
 
+/** The same among those who are in the museum without a page. Nobody typed anything: nobody is listed. */
+fun Archive.guests(typed: String): List<Guest> {
+    val parts = searchable(typed).split(' ').filter { it.isNotEmpty() }
+    if (parts.isEmpty()) return emptyList()
+    return museum?.guests.orEmpty().filter { it.words.match(parts) }.sortedBy { if (it.words.first().startsWith(parts.first())) 0 else 1 }
+}
+
 /** The letters after which somebody is still found, so a keyboard can show the ways that lead on. */
 fun Archive.nextLetters(typed: String): Set<Char> {
     val start = searchable(typed)
@@ -265,9 +272,10 @@ fun Archive.nextLetters(typed: String): Set<Char> {
     val whole = parts.joinToString(" ") + if (fresh && parts.isNotEmpty()) " " else ""
     return ('a'..'z').filterTo(HashSet()) { letter ->
         val longer = if (fresh) parts + letter.toString() else parts.dropLast(1) + (parts.last() + letter)
-        saints.any { it.named(longer) || it.livedIn(whole + letter) }
+        saints.any { it.named(longer) || it.livedIn(whole + letter) } || museum?.guests.orEmpty().any { it.words.match(longer) }
     }
 }
 
-private fun Saint.named(parts: List<String>) = parts.all { part -> words.any { it.startsWith(part) } }
+private fun Saint.named(parts: List<String>) = words.match(parts)
+private fun List<String>.match(parts: List<String>) = parts.all { part -> any { it.startsWith(part) } }
 private fun Saint.livedIn(text: String) = placeWords.any { it.startsWith(text) }

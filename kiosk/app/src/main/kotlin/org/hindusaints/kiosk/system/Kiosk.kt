@@ -45,7 +45,7 @@ object Kiosk {
             }, home(activity))
             manager.setKeyguardDisabled(admin, true)
             manager.setStatusBarDisabled(admin, true)
-            manager.setGlobalSetting(admin, Global.STAY_ON_WHILE_PLUGGED_IN, (BatteryManager.BATTERY_PLUGGED_AC or BatteryManager.BATTERY_PLUGGED_USB or BatteryManager.BATTERY_PLUGGED_WIRELESS).toString())
+            keepOn(activity, true)
             // Android updates itself between two and four in the night instead of in front of visitors.
             manager.setSystemUpdatePolicy(admin, SystemUpdatePolicy.createWindowedInstallPolicy(120, 240))
             manager.addUserRestriction(admin, UserManager.DISALLOW_SAFE_BOOT)
@@ -54,6 +54,13 @@ object Kiosk {
         }
         val state = (activity.getSystemService(Context.ACTIVITY_SERVICE) as ActivityManager).lockTaskModeState
         if (state == ActivityManager.LOCK_TASK_MODE_NONE) runCatching { activity.startLockTask() }
+    }
+
+    /** Whether a tablet that belongs to the app stays on while it has power. At night it need not. */
+    fun keepOn(context: Context, on: Boolean) {
+        if (!isOwner(context)) return
+        val always = BatteryManager.BATTERY_PLUGGED_AC or BatteryManager.BATTERY_PLUGGED_USB or BatteryManager.BATTERY_PLUGGED_WIRELESS
+        runCatching { manager(context).setGlobalSetting(ComponentName(context, AdminReceiver::class.java), Global.STAY_ON_WHILE_PLUGGED_IN, (if (on) always else 0).toString()) }
     }
 
     /** Lets staff leave for Android's settings. Opening the app again locks it. */

@@ -2,6 +2,7 @@ package org.hindusaints.kiosk.gallery
 
 import android.graphics.Canvas
 import org.hindusaints.kiosk.content.Archive
+import org.hindusaints.kiosk.content.Guest
 import org.hindusaints.kiosk.content.Saint
 import org.hindusaints.kiosk.core.Anim
 import org.hindusaints.kiosk.core.Grip
@@ -53,6 +54,7 @@ abstract class Arrangement(protected val gallery: Gallery) {
 
     /** Somebody wants to know where this saint is. */
     open fun point(saint: Saint) {}
+    open fun point(guest: Guest) {}
 
     /** The language has changed. Whatever is `spoken` changes by itself. */
     open fun speak() {}

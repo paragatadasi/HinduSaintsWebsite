@@ -139,13 +139,13 @@ class StaffActivity : Activity() {
         list.addView(stepper("Language at the start", { settings.language.title }) { settings.language = Language.offered[(Language.offered.indexOf(settings.language) + it).mod(Language.offered.size)] })
         list.addView(stepper("Height of the lower panel", { "${(settings.lift / LIFT_STEP)}" }) { settings.lift = (settings.lift + it * LIFT_STEP).coerceIn(LIFT_STEP, 480) })
         list.addView(switch("Sound of reels", settings.sound) { settings.sound = it })
-        list.addView(switch("Dark at night", settings.night) {
+        list.addView(switch("Off at night", settings.night) {
             settings.night = it
             showSettings()
         })
         if (settings.night) {
-            list.addView(stepper("Dark from", { hour(settings.nightFrom) }) { settings.nightFrom = (settings.nightFrom + it + 24) % 24 })
-            list.addView(stepper("Light again at", { hour(settings.nightTo) }) { settings.nightTo = (settings.nightTo + it + 24) % 24 })
+            list.addView(stepper("Off from", { clock(settings.darkFrom) }) { settings.darkFrom = (settings.darkFrom + it * 30).mod(DAY) })
+            list.addView(stepper("On again at", { clock(settings.darkTo) }) { settings.darkTo = (settings.darkTo + it * 30).mod(DAY) })
         }
 
         list.section("Tablet")
@@ -218,7 +218,8 @@ class StaffActivity : Activity() {
         return if (DateUtils.isToday(time)) "at $clock" else "on ${DateFormat.format("d MMMM", Date(time))} at $clock"
     }
 
-    private fun hour(hour: Int) = "%02d:00".format(hour)
+    /** German time, whatever the tablet is set to. */
+    private fun clock(minute: Int) = "%02d:%02d".format(minute / 60, minute % 60)
 
     private fun address(): View {
         val field = EditText(this).apply {
@@ -395,6 +396,7 @@ class StaffActivity : Activity() {
         const val MEASURE = 7
         private const val IDLE = 180_000L
         private const val LIFT_STEP = 40
+        private const val DAY = 24 * 60
 
         /** Digits of one height, which are easier to read in settings than the old-style ones of the posts. */
         private const val EVEN_DIGITS = "lnum"

@@ -3,27 +3,39 @@ package org.hindusaints.kiosk.gallery
 import android.graphics.Canvas
 import android.graphics.Paint
 import android.graphics.RectF
+import android.text.TextPaint
+import android.text.TextUtils
 import org.hindusaints.kiosk.R
+import org.hindusaints.kiosk.content.Guest
 import org.hindusaints.kiosk.content.find
+import org.hindusaints.kiosk.content.guests
 import org.hindusaints.kiosk.content.nextLetters
 import org.hindusaints.kiosk.core.Frame
 import org.hindusaints.kiosk.core.Grip
 import org.hindusaints.kiosk.core.Palette
 import org.hindusaints.kiosk.core.Screen
+import org.hindusaints.kiosk.core.Scroll
 import org.hindusaints.kiosk.core.Type
 import org.hindusaints.kiosk.core.Words
 import org.hindusaints.kiosk.core.drawTextCentred
+import org.hindusaints.kiosk.core.drawTextRight
 import org.hindusaints.kiosk.core.fit
 import org.hindusaints.kiosk.core.spoken
 import org.hindusaints.kiosk.core.withAlpha
 import org.hindusaints.kiosk.image.Atlas
+import org.hindusaints.kiosk.image.Cover
 import org.hindusaints.kiosk.image.Look
+import org.hindusaints.kiosk.stage.Stop
+import org.hindusaints.kiosk.stage.View
 import kotlin.math.abs
 import kotlin.math.ceil
 import kotlin.math.hypot
 import kotlin.math.min
 
-/** Type a name and the crowd thins out: whoever matches comes forward, everybody else goes back into the pile. */
+/**
+ * Type a name and the crowd thins out: whoever matches comes forward, everybody else goes back into the pile. Those who
+ * are in the museum without a page follow below as a list of names, each with the vitrine where they can be found.
+ */
 class Find(gallery: Gallery) : Arrangement(gallery) {
     override val showsWays = false
     private var few = false
@@ -34,6 +46,15 @@ class Find(gallery: Gallery) : Arrangement(gallery) {
     private var typed = ""
     private var found = emptyList<Int>()
     private var possible = emptySet<Char>()
+
+    /** Names without a page, and the part of the screen they scroll in. */
+    private var guests = emptyList<Guest>()
+    private val names = Scroll(gallery.stage.context)
+    private var listTop = 0f
+    private val listEnd get() = keyTop - 26f
+    private val area = RectF()
+    private val name = TextPaint(Type.serif(34f))
+    private val where = Type.italic(31f)
     private val seat = IntArray(saints.size) { -1 }
     private var columns = 1
     private var wide = 60f
@@ -88,7 +109,10 @@ class Find(gallery: Gallery) : Arrangement(gallery) {
         seat.fill(-1)
         found.forEachIndexed { index, saint -> seat[saint] = index }
         possible = archive.nextLetters(typed)
-        val room = keyTop - 34f - RESULTS
+        guests = archive.guests(typed)
+        // The list takes what the covers leave, but always enough to see that it goes on.
+        val listed = if (guests.isEmpty()) 0f else HEAD + min(guests.size.toFloat(), if (found.isEmpty()) 99f else 5.5f) * ROW
+        val room = keyTop - 34f - RESULTS - if (listed == 0f) 0f else listed + 24f
         // The largest covers with which everybody found still fits.
         val across = Screen.WIDTH - 2 * SIDE
         columns = 1
@@ -101,6 +125,10 @@ class Find(gallery: Gallery) : Arrangement(gallery) {
         }
         few = wide >= 112f
         top = RESULTS
+        val rows = ceil(found.size / columns.toFloat())
+        listTop = if (found.isEmpty()) RESULTS - 30f else top + rows * (wide * Atlas.SHAPE + gap) + 10f
+        names.max = (guests.size * ROW - (listEnd - listTop - HEAD)).coerceAtLeast(0f)
+        names.jumpTo(0f)
         if (few) found.forEach { gallery.stage.images.get(Look.SMALL, saints[it].id) }
         Frame.wake()
     }
@@ -114,6 +142,8 @@ class Find(gallery: Gallery) : Arrangement(gallery) {
     }
 
     override fun delay(saint: Int) = chance(saint, 3) * 120f
+
+    override fun step() = names.step()
 
     override fun under(canvas: Canvas) {
         val alpha = shown.value
@@ -129,11 +159,63 @@ class Find(gallery: Gallery) : Arrangement(gallery) {
         canvas.drawRect(Screen.EDGE, 176f, Screen.WIDTH - Screen.EDGE, 177.6f, paint)
         val said = when {
             typed.isEmpty() -> Words[R.string.find_hint]
-            found.isEmpty() -> Words[R.string.find_none]
-            else -> Words.count(R.plurals.saints, found.size)
+            found.isEmpty() && guests.isEmpty() -> Words[R.string.find_none]
+            else -> Words.count(R.plurals.saints, found.size + guests.size)
         }
         canvas.drawText(said, Screen.EDGE + 2f, 222f, note.fit(said, Screen.WIDTH - 2 * Screen.EDGE, 31f).apply { color = Palette.SOFT.withAlpha(alpha) })
+        drawNames(canvas, alpha)
         drawKeys(canvas, alpha)
+    }
+
+    private fun drawNames(canvas: Canvas, alpha: Float) {
+        if (guests.isEmpty()) return
+        val right = Screen.WIDTH - Screen.EDGE
+        if (found.isNotEmpty()) {
+            val also = Words[R.string.find_museum]
+            canvas.drawText(also, Screen.EDGE + 2f, listTop + 36f, where.apply { color = Palette.CLAY.withAlpha(alpha) })
+        }
+        names.draw(canvas, 0f, listTop + HEAD, Screen.WIDTH, listEnd - listTop - HEAD) { own ->
+            guests.forEachIndexed { index, guest ->
+                val y = listTop + HEAD + index * ROW - names.position
+                if (y > listEnd || y < listTop + HEAD - ROW) return@forEachIndexed
+                paint.color = Palette.LINE.withAlpha(alpha)
+                own.drawRect(Screen.EDGE, y, right, y + 1.6f, paint)
+                val place = Words[R.string.vitrine, guest.vitrine.number]
+                own.drawTextRight(place, right - 52f, y + 46f, where.apply { color = Palette.CLAY.withAlpha(alpha) })
+                Cover.drawArrow(own, right, y + 36f, 34f, Palette.CLAY.withAlpha(alpha), 2.4f)
+                val shown = TextUtils.ellipsize(guest.name, name, right - Screen.EDGE - where.measureText(place) - 90f, TextUtils.TruncateAt.END).toString()
+                own.drawText(shown, Screen.EDGE, y + 47f, name.apply { color = Palette.INK.withAlpha(alpha) })
+            }
+        }
+    }
+
+    /** The list can be pushed, and a touch on a name leads to its vitrine. */
+    private fun gripNames(x: Float, y: Float): Grip {
+        val still = !names.moving
+        val guest = if (still) guests.getOrNull(((y - listTop - HEAD + names.position) / ROW).toInt()) else null
+        names.hold()
+        val push = object : Grip() {
+            private var thrown = false
+            override fun drag(x: Float, y: Float, dx: Float, dy: Float) = names.drag(-dy, x / Screen.WIDTH)
+
+            override fun release(vx: Float, vy: Float) {
+                thrown = true
+                names.release(-vy)
+            }
+
+            override fun tap(x: Float, y: Float) {
+                if (guest != null) gallery.stage.open(Stop.Gallery(View.MUSEUM, guest = guest))
+            }
+
+            override fun end() {
+                if (!thrown) names.letGo()
+                Frame.wake()
+            }
+        }
+        if (guest == null) return push
+        val row = listTop + HEAD + guests.indexOf(guest) * ROW - names.position
+        area.set(Screen.EDGE - 14f, maxOf(row, listTop + HEAD), Screen.WIDTH - Screen.EDGE + 14f, minOf(row + ROW, listEnd))
+        return gallery.stage.ripples.on(area, x, y, grip = push)
     }
 
     private fun shownText() = typed.split(' ').joinToString(" ") { word -> word.replaceFirstChar { it.uppercase() } }
@@ -146,7 +228,7 @@ class Find(gallery: Gallery) : Arrangement(gallery) {
             paint.color = Palette.SHADE.withAlpha(alpha * if (leads) 1f else 0.4f)
             canvas.drawRoundRect(key.area, 6f, 6f, paint)
             val type = if (letter) letters else words
-            val label = names[key.label]?.let { Words[it] } ?: key.label
+            val label = labels[key.label]?.let { Words[it] } ?: key.label
             if (!letter) type.fit(label, key.area.width() - 24f, 31f)
             canvas.drawTextCentred(label, key.area.centerX(), key.area.centerY() + type.textSize * 0.33f, type.apply { color = Palette.INK.withAlpha(alpha * if (leads) 1f else 0.24f) })
         }
@@ -159,6 +241,7 @@ class Find(gallery: Gallery) : Arrangement(gallery) {
             type(key)
             return gallery.stage.ripples.on(key.area, x, y, grip = Grip())
         }
+        if (guests.isNotEmpty() && y > listTop + HEAD && y < listEnd) return gripNames(x, y)
         if (!few) return null
         val touched = found.map { saints[it] }.firstOrNull { saint ->
             val spot = gallery.spot(saint.index)
@@ -178,9 +261,13 @@ class Find(gallery: Gallery) : Arrangement(gallery) {
         const val SIDE = Screen.EDGE
         const val RESULTS = 260f
         const val LARGEST = 310f
+
+        /** A name in the list, and the line above it. */
+        const val ROW = 72f
+        const val HEAD = 58f
         const val CLEAR = "clear"
         const val SPACE = "space"
         const val DELETE = "delete"
-        val names = mapOf(CLEAR to R.string.clear, SPACE to R.string.space, DELETE to R.string.delete)
+        val labels = mapOf(CLEAR to R.string.clear, SPACE to R.string.space, DELETE to R.string.delete)
     }
 }

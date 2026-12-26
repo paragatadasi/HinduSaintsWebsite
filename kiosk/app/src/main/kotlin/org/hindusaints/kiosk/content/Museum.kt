@@ -21,6 +21,12 @@ class Vitrine(val index: Int, val number: String, val title: String?, val region
     val everybody get() = saints.size + others.size
 }
 
+/** Somebody who is in the museum but has no page: a name, and where to find them. */
+class Guest(val name: String, val vitrine: Vitrine) {
+    internal val words = searchable(name).split(' ').filter { it.isNotEmpty() }
+    val key get() = "${vitrine.number}:$name"
+}
+
 class Region(val index: Int, val id: String, val name: String) {
     var vitrines: List<Vitrine> = emptyList()
         internal set
@@ -42,6 +48,9 @@ class Stop(val vitrine: Vitrine, val site: Site, val way: List<Float>)
 class Museum(val columns: Float, val rows: Float, val regions: List<Region>, val vitrines: List<Vitrine>, val landmarks: List<Landmark>, val sites: List<Site>, val route: List<Stop>, val routeEnd: List<Float>, walls: List<Area>) {
     // Worked out while the archive is read, away from the main thread.
     private val aisles = landmarks.firstOrNull { it.here }?.area?.let { Aisles(vitrines.map { vitrine -> vitrine.area } + walls, it.left + HERE, it.top + it.high / 2) }
+
+    /** Everybody without a page, from A to Z. */
+    val guests = vitrines.flatMap { vitrine -> vitrine.others.map { Guest(it, vitrine) } }.sortedBy { it.words.joinToString(" ") }
 
     /** The shortest way from the tablet to a vitrine, as corners on the plan. */
     fun way(vitrine: Vitrine): List<Float> = aisles?.to(vitrine.area).orEmpty()

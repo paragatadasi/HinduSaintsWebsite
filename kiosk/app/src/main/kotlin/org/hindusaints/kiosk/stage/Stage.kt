@@ -84,6 +84,9 @@ class Stage(context: Context, val images: Images, val art: Art, val cinema: Cine
             if (resting && archive != null) shade()
         }
 
+    /** The screen is black for the night, and nobody is here. */
+    val dark get() = night && resting && curtain.target == 1f && !curtain.running && swap == null
+
     /** The website a phone is sent to. */
     var site = ""
         private set
@@ -144,7 +147,7 @@ class Stage(context: Context, val images: Images, val art: Art, val cinema: Cine
         dock.follow()
         if (stop is Stop.Gallery) {
             gallery.arrange(stop.view)
-            stop.saint?.let(gallery::point)
+            gallery.point(stop)
             clear()
             return
         }
@@ -171,7 +174,7 @@ class Stage(context: Context, val images: Images, val art: Art, val cinema: Cine
     private fun lookAgain(stop: Stop.Gallery, instantly: Boolean = false) {
         val left = gallery.view != stop.view
         gallery.arrange(stop.view, instantly)
-        if (left) stop.saint?.let(gallery::point)
+        if (left) gallery.point(stop)
     }
 
     /** What the visitor returns to is already there when the page in front of it leaves. */
@@ -349,7 +352,7 @@ class Stage(context: Context, val images: Images, val art: Art, val cinema: Cine
             swap = null
             it()
         }
-        if (night && resting && curtain.target == 1f && !curtain.running && swap == null) {
+        if (dark) {
             // Black, and nothing to do until morning or the next touch.
             canvas.drawColor(BLACK)
             if (Frame.end() == Frame.Next.SOON) postInvalidateOnAnimation() else Frame.rest()

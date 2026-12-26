@@ -8,6 +8,7 @@ import android.graphics.RectF
 import android.text.TextUtils
 import org.hindusaints.kiosk.R
 import org.hindusaints.kiosk.content.Area
+import org.hindusaints.kiosk.content.Guest
 import org.hindusaints.kiosk.content.Landmark
 import org.hindusaints.kiosk.content.Museum
 import org.hindusaints.kiosk.content.Region
@@ -59,6 +60,9 @@ class Rooms(gallery: Gallery, private val museum: Museum) : Arrangement(gallery)
 
     /** The shelf of somebody whose page led here. */
     private var shelf: String? = null
+
+    /** Somebody without a page who was looked for by name. */
+    private var guest: Guest? = null
 
     /** Who else is in the vitrine, shortened to a column. They have no page, so they are words and not covers. */
     private var others = emptyList<String>()
@@ -168,14 +172,15 @@ class Rooms(gallery: Gallery, private val museum: Museum) : Arrangement(gallery)
 
     override fun speak() = describe()
 
-    private fun choose(region: Region?, vitrine: Vitrine?, animate: Boolean = true, first: Saint? = null) {
+    private fun choose(region: Region?, vitrine: Vitrine?, animate: Boolean = true, first: Saint? = null, guest: Guest? = null) {
         if (region === this.region && vitrine === this.vitrine) return
+        this.guest = guest
         this.region = region
         this.vitrine = vitrine
         val shown = listOfNotNull(first) + (vitrine?.saints ?: region?.saints.orEmpty())
         shelf = first?.let { vitrine?.shelves?.get(it) }
         lead(vitrine.takeIf { !walking || aside })
-        others = vitrine?.others.orEmpty().map { TextUtils.ellipsize(it, person, COLUMN - 30f, TextUtils.TruncateAt.END).toString() }
+        others = (listOfNotNull(guest?.name) + vitrine?.others.orEmpty().filter { it != guest?.name }).map { TextUtils.ellipsize(it, person, COLUMN - 30f, TextUtils.TruncateAt.END).toString() }
         val columns = (others.size + LINES - 1) / LINES
         tray.show(shown.map { it.index }.distinct(), animate, if (columns == 0) 0f else columns * COLUMN + if (shown.isEmpty()) 0f else 30f)
         labels = name(vitrine?.sites.orEmpty())
@@ -191,6 +196,13 @@ class Rooms(gallery: Gallery, private val museum: Museum) : Arrangement(gallery)
         leave()
         vitrine = null
         choose(home.region, home, first = saint)
+    }
+
+    /** The same for somebody who is only a name here. */
+    override fun point(guest: Guest) {
+        leave()
+        vitrine = null
+        choose(guest.vitrine.region, guest.vitrine, guest = guest)
     }
 
     private fun lead(to: Vitrine?) {
@@ -232,11 +244,11 @@ class Rooms(gallery: Gallery, private val museum: Museum) : Arrangement(gallery)
         val vitrine = vitrine
         val region = region
         val numbered = vitrine?.let { Words[R.string.vitrine, it.number] }
-        name = fittingText(vitrine?.title ?: region?.name ?: numbered.orEmpty(), wordsWide, 58f, 30f, 1, spacing = 1.04f) { Type.serif(it) }
+        name = fittingText(guest?.name ?: vitrine?.title ?: region?.name ?: numbered.orEmpty(), wordsWide, 58f, 30f, 1, spacing = 1.04f) { Type.serif(it) }
         val count = vitrine?.everybody ?: region?.vitrines.orEmpty().sumOf { it.everybody }
         caption = listOfNotNull(
             numbered ?: region?.let { Words.count(R.plurals.vitrines, it.vitrines.size) },
-            region?.name?.takeIf { vitrine?.title != null },
+            region?.name?.takeIf { guest != null || vitrine?.title != null },
             Words.count(R.plurals.saints, count).takeIf { count > 0 }
         ).joinToString("  ·  ")
     }
@@ -417,8 +429,8 @@ class Rooms(gallery: Gallery, private val museum: Museum) : Arrangement(gallery)
         }
         val who = Words[if (covers) R.string.also_here else R.string.only_here]
         canvas.drawText(who, left + if (covers) 10f else 0f, tray.top + 24f, also.apply { color = Palette.CLAY.withAlpha(alpha) })
-        person.color = Palette.SOFT.withAlpha(alpha)
         others.forEachIndexed { index, name ->
+            person.color = (if (guest != null && index == 0) Palette.SUN else Palette.SOFT).withAlpha(alpha)
             val x = left + index / LINES * COLUMN + if (covers) 10f else 0f
             if (x < Screen.WIDTH && x > -COLUMN) canvas.drawText(name, x, tray.top + 66f + index % LINES * LINE, person)
         }

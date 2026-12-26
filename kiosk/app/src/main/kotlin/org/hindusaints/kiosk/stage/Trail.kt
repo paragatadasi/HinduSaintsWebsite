@@ -1,5 +1,6 @@
 package org.hindusaints.kiosk.stage
 
+import org.hindusaints.kiosk.content.Guest
 import org.hindusaints.kiosk.content.Saint
 import org.hindusaints.kiosk.content.Post
 
@@ -8,9 +9,9 @@ sealed class Stop {
     /** Two stops with the same key are the same place. */
     abstract val key: String
 
-    /** [saint] is somebody to point out there. */
-    class Gallery(val view: View, val saint: Saint? = null) : Stop() {
-        override val key = "gallery:$view" + saint?.let { ":${it.id}" }.orEmpty()
+    /** [saint] is somebody to point out there, and so is [guest], who has no page. */
+    class Gallery(val view: View, val saint: Saint? = null, val guest: Guest? = null) : Stop() {
+        override val key = "gallery:$view" + saint?.let { ":${it.id}" }.orEmpty() + guest?.let { ":${it.key}" }.orEmpty()
     }
 
     class Person(val saint: Saint) : Stop() {

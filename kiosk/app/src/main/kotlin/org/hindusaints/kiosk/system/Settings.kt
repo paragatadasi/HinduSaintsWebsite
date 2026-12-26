@@ -44,18 +44,18 @@ class Settings(context: Context) {
         get() = store.getInt("lift", 110)
         set(value) = store.edit().putInt("lift", value).apply()
 
-    /** The resting screen stays black during these hours. */
+    /** The resting screen is off during these hours, in minutes since midnight in the museum. */
     var night: Boolean
-        get() = store.getBoolean("night", false)
+        get() = store.getBoolean("night", true)
         set(value) = store.edit().putBoolean("night", value).apply()
 
-    var nightFrom: Int
-        get() = store.getInt("nightFrom", 21)
-        set(value) = store.edit().putInt("nightFrom", value).apply()
+    var darkFrom: Int
+        get() = store.getInt("darkFrom", 23 * 60)
+        set(value) = store.edit().putInt("darkFrom", value).apply()
 
-    var nightTo: Int
-        get() = store.getInt("nightTo", 7)
-        set(value) = store.edit().putInt("nightTo", value).apply()
+    var darkTo: Int
+        get() = store.getInt("darkTo", 5 * 60 + 30)
+        set(value) = store.edit().putInt("darkTo", value).apply()
 
     /** Opens by itself after a restart. A tablet that is locked to the app always does. */
     var home: Boolean
@@ -85,8 +85,8 @@ class Settings(context: Context) {
     companion object {
         const val SERVER = "https://hindusaints.org"
 
-        /** Whether [hour] falls into the night, which usually goes past midnight. */
-        fun isNight(hour: Int, from: Int, to: Int) = if (from <= to) hour in from until to else hour >= from || hour < to
+        /** Whether [minute] falls into the night, which usually goes past midnight. */
+        fun isNight(minute: Int, from: Int, to: Int) = if (from <= to) minute in from until to else minute >= from || minute < to
 
         /** Only encrypted addresses, except for a website on a developer's own computer. */
         fun isServer(address: String) = Regex("https://[A-Za-z0-9.-]+(:\\d+)?/?").matches(address.trim()) || Regex("http://(10\\.0\\.2\\.2|localhost|127\\.0\\.0\\.1)(:\\d+)?/?").matches(address.trim())

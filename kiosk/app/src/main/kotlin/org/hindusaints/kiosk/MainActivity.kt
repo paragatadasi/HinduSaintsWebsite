@@ -20,11 +20,11 @@ import org.hindusaints.kiosk.stage.Stage
 import org.hindusaints.kiosk.stage.Stop
 import org.hindusaints.kiosk.system.BackGesture
 import org.hindusaints.kiosk.system.Kiosk
+import org.hindusaints.kiosk.system.Night
 import org.hindusaints.kiosk.system.Settings
 import org.hindusaints.kiosk.system.Speed
 import org.hindusaints.kiosk.system.clearBars
 import org.hindusaints.kiosk.system.fillScreen
-import java.util.Calendar
 import kotlin.math.max
 import kotlin.math.min
 
@@ -144,8 +144,8 @@ class MainActivity : Activity() {
 
     private fun keepNight() {
         val settings = app.settings
-        val hour = Calendar.getInstance().get(Calendar.HOUR_OF_DAY)
-        stage.night = settings.night && Settings.isNight(hour, settings.nightFrom, settings.nightTo)
+        stage.night = settings.night && Settings.isNight(Night.minute(), settings.darkFrom, settings.darkTo)
+        if (stage.dark) Night.begin(this, settings.darkTo) else if (!stage.night || !stage.resting) Night.end(this)
         val brightness = if (stage.night && stage.resting) WindowManager.LayoutParams.BRIGHTNESS_OVERRIDE_OFF else WindowManager.LayoutParams.BRIGHTNESS_OVERRIDE_NONE
         if (window.attributes.screenBrightness != brightness) window.attributes = window.attributes.apply { screenBrightness = brightness }
     }

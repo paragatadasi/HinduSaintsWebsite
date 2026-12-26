@@ -26,6 +26,14 @@ class MuseumTest {
     }
 
     @Test
+    fun findsThoseWithoutAPageByName() {
+        val archive = sample().also { it.museum = Museum.read(ROOMS, it.saints) }
+        assertEquals(listOf("Somebody" to "A"), archive.guests("some").map { it.name to it.vitrine.number })
+        assertTrue(archive.guests("").isEmpty())
+        assertTrue('e' in archive.nextLetters("som"))
+    }
+
+    @Test
     fun theWebsiteKnowsWhoHasMoved() {
         val museum = Museum.read(ROOMS, saints, """{"vitrines": [{"number": "B", "saints": [{"id": "mira", "name": "Mira"}]}]}""")!!
         assertEquals(listOf(0, 1), museum.vitrines.map { it.everybody })

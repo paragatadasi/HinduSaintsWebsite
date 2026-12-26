@@ -98,8 +98,10 @@ class Gallery(val stage: Stage) {
         under = -1
     }
 
-    fun point(saint: Saint) {
-        current?.point(saint)
+    /** Shows whom somebody was looking for there. */
+    fun point(stop: Stop.Gallery) {
+        stop.saint?.let { current?.point(it) }
+        stop.guest?.let { current?.point(it) }
     }
 
     /** Everything stays where it is and says the same in another language. */
