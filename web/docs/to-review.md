@@ -8,7 +8,7 @@ What came up while building, for the people who can answer it. A slug leads to i
 ### Before a draft is published
 
 The team approved the profiles and the connections on 25 December 2026, and 20 stories, one essay and one pilgrimage on the
-26th. Still drafts: 37 stories, 10 films, 30 essays, 15 collections, 1 pilgrimage, 28 places, 13 traditions and 13 circles, the
+26th. Still drafts: 37 stories, 10 films, 31 essays, 15 collections, 1 pilgrimage, 28 places, 13 traditions and 13 circles, the
 pictures of 27 more places and 5 more traditions, and five lives, which wait outside the repository (`content/README.md`).
 Other drafts wait in `content/later/`.
 
@@ -40,6 +40,11 @@ on the review page. This concerns more than one text:
 
 **In other texts:**
 
+- **Ten sayings for the Lotus Pond** wait in the notes of their saints (`status: draft` below `words`): Hazrat Babajan, Lahiri
+  Mahasaya, Meher Baba, Narayan Maharaj, Bholanath, Sathya Sai Baba, Swami Kaleshwar, Vivekananda, Upasani Maharaj and Vijay
+  Krishna Goswami. The review page has the question that belongs to each. Until then these saints are silent at the pond.
+- **The sources of Shirdi Sai Baba's life:** seven came with the final design. Do they support what the chapters say, and
+  should our own posts stand among them? The reel of 9 October 2026 is now found only there.
 - **Some words have only our own post as their source:** two of Shirdi Sai Baba, one each of Haridasa Thakur, Sitaramdas
   Omkarnath (also on Home), Gondavalekar Maharaj, Mahavatar Babaji and Yogmaya Devi.
 - **Incomplete:** the verse in `what-love-needs-in-the-moment` lacks its last quarter.
@@ -72,6 +77,8 @@ all of them with their sources. All are published but four between the Sikh Guru
 - **39 have only our own post as their source.** The link below them leads to Instagram.
 - **One side only.** Swami Rama's meetings with Swami Brahmananda Saraswati, Ramana Maharshi and Sri Aurobindo are known from
   his own memoirs, and the words say so. Sathya Sai Baba's visit to Swami Shivananda is told by his biographer Kasturi.
+- **What kind of line?** Swami Samarth and Shirdi Sai Baba are "revered as one", while the words below tell of a dream.
+  Ramakrishna and Tota Puri Baba of Puri, and Guru Nanak with Kabir and with Ravidas, are only "a connection".
 - **Taken as the same person:** the "Deohara Baba" of Swami Kriyananda's preface as Devraha Baba.
 - **Alone, or nearly.** For `sri-sindhu-tai-sapkal` nothing sound was found. One person each: `sri-ballu-mama`,
   `sri-jalaram-babaji`, `sri-pamban-swamigal`, `sri-ramalinga-swami`, `sri-shiva-bala-yogi-maharaj`, `shyama-shastri`,
@@ -151,20 +158,37 @@ picture has to be found.
 
 ## For the designer
 
-- **The posters** were made on 26 December 2026. 27 of the 82 show a saint: 21 photographs, three old prints, two
-  paintings and a pencil drawing, all of them existing pictures, cut out and printed in one ink. The objects and animals on the
-  others were painted with an image model. `kind`, `credit`, `origin` and `note` in `content/art.json` say which is which.
+- **The posters** of stories, collections and essays were made on 26 December 2026. 33 of the 114 show a saint: 27 photographs,
+  three old prints, two paintings and a pencil drawing, all of them existing pictures, cut out and printed in one ink. The
+  objects and animals on the others were painted with an image model. `kind`, `credit`, `origin` and `note` in
+  `content/art.json` say which is which.
 - **The other new pictures** were painted with an image model on the same day, after the prints of the study: 2 essays, 64
   prints of places and traditions, the night sea. No saint is portrayed in them. The prints of real places need the eye of
   somebody who knows them. Belur Math was corrected, because the study's print showed another building.
-- **Still small:** the fourth scene of the Panorama with its round print and arch (883, 437 and 369 px wide) and the twelve
-  forests (763).
+- **The four painted places of *Step Inside*** (`public/art/rooms/`) came with the final design and were made with an image
+  model. The saints are seen from behind, and no face was painted: of Shirdi Sai Baba one sees an ear and the beard. Is that
+  right for each of the four? Somebody who knows Dakshineswar, Manasarovar and Puri should look at the temples, the mountain
+  and the shore.
+- **Real places in the new paintings:** the way to Morgaon at dusk on the door to the pilgrimage is an idea, and the forest on
+  the other door is no real place (`public/art/scenes/door-*.webp`).
+- **The pictures of both pilgrimages** (`public/art/ashtavinayak/`, `public/art/twelve-forests/`) came with the final design
+  and were made with an image model. Somebody who knows them should look at faces, hands and ornaments of the eight murtis and
+  the twelve lilas. The temples are simplified, and the groves are no real places.
+- **Two saints are drawn in the forests:** Dhruv in Madhuvana and Lokanath Goswami in Khadiravana. Everywhere else no saint is
+  painted anew. Does the team want to keep these two?
+- **Photographs in *Sit with me*** are 330 to 720 px wide and fill half of a laptop. Larger scans would help Shirdi Sai Baba,
+  Upasani Maharaj and Swami Kaleshwar most.
+- **Small photographs on About:** Vivekananda (476 px wide), Bholanath (666) and Gondavalekar Maharaj (720). Larger scans would
+  help on a laptop.
+- **The six suns of the constellation,** their light on the water, and one tone for all portraits there.
 - **Few pictures have a credit yet:** only the portraits and posters with a picture from Wikimedia Commons. `credit` in `content/art.json` shows it below
   a picture, and `origin` leads to where it comes from.
 
 ## For Legal and IT
 
-- **The rights** to all pictures, and to what the ten films use: the first clip and the music of `avadhoots-today`, the
+- **Two long quotations** close the pilgrimages: Terry Pratchett, *A Hat Full of Sky*, and David L. Haberman, *Journey Through
+  the Twelve Forests*. They are whole there, so somebody has to say whether that is allowed.
+- **The rights** to all pictures, among them the new photograph of Vivekananda in *Sit with me*, and to what the ten films use: the first clip and the music of `avadhoots-today`, the
   recording in `on-the-swing`, the music of the others.
 - **Seven reels since 30 July 2026 are missing here,** because Instagram does not hand them out, probably because of licensed
   music: 30 July, 3, 15 and 21 August, 5 September, 9 October and 18 November. The team would need the original files.

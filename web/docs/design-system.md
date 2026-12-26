@@ -12,7 +12,7 @@ somebody is: on covers, posters and prints. A page never competes with the face 
 One family, Georgia. Android has no Georgia and gets Gelasio, which has the same widths, so a title breaks at the same
 word everywhere. There are twelve voices, and each has one job (`styles/type.css`): `type-display` for the name of a page
 down to `type-caps` for what kind of thing something is. Sizes grow in a straight line from a phone 390 px wide to a laptop
-1440 px wide.
+1440 px wide. On a wider screen a rem grows, and everything with it, by a quarter at most.
 
 Titles have two voices. One phrase leans, like a second person speaking: *Keep Shama* **with you**. Names of saints lean on
 their last line. `lib/design/names.ts` and `titles.ts` decide where a name breaks, so nobody sets a cover by hand.
@@ -25,9 +25,11 @@ A ground is a colour with everything that is written on it. They are in `styles/
 | --- | --- |
 | `paper` | Every page, unless there is a reason |
 | `parchment` | Openings of light portraits, light covers |
+| `linen` | A band that is only a little apart from the page. Never a cover |
 | `sand` | The band of quotations. Never a cover |
+| `charcoal` | Old photographs, black and white as they are, as on About. Never a cover |
 | `oxblood` `ochre` `teal` `forest` `night` | Covers, prints, and one dark band on a page |
-| `marigold` `blush` `clay` `vermilion` `rose` `plum` `indigo` `sky` `petrol`, with `parchment` `forest` `celadon` | Posters of stories and collections, and the openings of their pages. They are seen from afar and may be strong |
+| `marigold` `blush` `clay` `vermilion` `rose` `plum` `indigo` `sky` `petrol`, with `parchment` `forest` `celadon` | Posters of stories, essays and collections, and the openings of their pages. They are seen from afar and may be strong |
 | `terracotta` `madder` `celadon` | Only where a painting goes on into the page: Ashtavinayak, the Twelve Forests, the Lotus Pond |
 
 Each defines `--surface`, `--raised`, `--text`, `--quiet`, `--accent`, `--line` and `--marked`. The check measures that all
@@ -44,7 +46,8 @@ One colour, one large thing, and the title set into the picture. Bold and quiet 
   above it, and the title and a promise below. The words are real text, so they can be searched, read aloud and corrected.
 - `arrangeTitle()` finds the lines of a title and the largest type they fit in. Where the picture leaves room for it
   elsewhere, `title` in `content/art.json` says so.
-- A story opens with its poster (`<PosterOpening>`): on a phone as wide as the page, on a laptop beside the words.
+- A story, an essay and a collection open with their poster (`<PosterOpening>`): on a phone as wide as the page, on a laptop
+  beside the words. An essay that is about one saint has the name on its poster, all others say "Essay".
 - A saint is shown as somebody has photographed, drawn or painted them, cut out and printed in one ink, never as a machine
   imagines them. Everything else, a stroke, an object, an animal, may be painted.
 - Arranged by hand, not by a grid: large, cut off by an edge, never in the middle.
@@ -53,8 +56,9 @@ How to make the picture of a new one: `content/README.md`, "The picture of a pos
 
 ## Space
 
-`--space-1` to `--space-10`. Between the parts of a page only `<Band>` decides. Text keeps `--gutter` to the edge of the
-screen, rows of things may go to `--gutter-wide`. Text is never wider than `--width-reading`.
+`--space-1` to `--space-10`. Between the parts of a page only `<Band>` decides. Everything begins at `--gutter`, the logo
+like titles, texts and walls, and only what moves sideways runs on to the edge of the screen. Text is never wider than
+`--width-reading`.
 
 Things that stand side by side stand on a wall (`styles/layout.css`): `wall` for covers, `wall-posters` for posters and
 prints, `wall-prints` for small prints, `row` for quiet lines. The width decides how many there are in a line.
@@ -81,59 +85,88 @@ opens. They load before everything else, and all others when somebody comes near
 the target. A deck follows the finger exactly and only then settles. A cover grows into the page it opens (`<Morph>`).
 With reduced motion nothing travels, and everything still works.
 
+Everything printed that opens something answers the hand in one way. The sheet comes forward from the wall, its picture comes
+closer, half a sun rises at its foot, and what it promises is underlined. Under a finger it gives way a little, and there is
+a light where it is touched. Covers, posters and prints do so already. A new kind of sheet gets the class `forward` and
+`<Answer />` as its last child (`components/pictures/answer.tsx`).
+
+## Landscapes
+
+The panorama on Home, the arches on Experiences and the two pilgrimages are cut from layers of paper: a band of hills, a tree,
+a temple, a flag. One number decides about everything, the hour of a day or the place on a road: the colours of the sky,
+where the sun stands, how far each layer has passed. So an arrival, a drag, a swipe and a button look the same. The arithmetic is
+in `lib/design/landscape.ts`, the layers and their small movements in `components/landscape/`. They are drawn for this site
+and show no real place, and `art.json` says so for each of them.
+
+A pilgrimage (`app/experiences/[slug]/`) is made of a few files with one job each. `lib/design/road.ts` knows how long the
+road is, `lib/design/pilgrimages.ts` what stands where and at which hour, `lib/design/lines.ts` and `words.ts` where a text
+ends. `walker.ts` turns scrolling into walking, and `scenery.ts` draws. Three rules keep the way smooth on a phone:
+
+- Only `transform`, `opacity` and `visibility` change while somebody walks.
+- What cannot be seen doesn't move: stars rest by day, and birds at night. Home does the same (`data-out`).
+- Nothing asks the page for a measure on the way. Everything is measured when somebody arrives, and when the window changes.
+
+Words on a landscape use `--type-scene-hero`, `-lead` and `-body` where they stand beside the picture. They grow with the
+height of the window, too, because they have to end above the hills. On a laptop a text that is still too long moves up while
+people scroll, on a phone it ends at a whole line, and *Read more* shows it at once.
+
 ## What do I use for …
 
 | I need | Use |
 | --- | --- |
-| to open the page of a record: saint, place, tradition | `Hero` |
-| to open a story or a collection | `PosterOpening` |
+| to open the page of a saint | `Hero` |
+| to open a place or a tradition, with its print | `PrintOpening` |
+| to open a story, an essay or a collection | `PosterOpening` |
 | to open a page with words alone | `PageOpening` |
 | words in a landscape from edge to edge | `Scene` |
-| one part of a page | `Band` |
+| a landscape that moves | `Land` for each layer, `Orb` for the sun and the moon, `Stars`, `Cuts` and `Grain`, all from `components/landscape/` |
+| a small landscape that nobody walks through | the same layers in `Breeze`, which moves them only while they are in sight |
+| one part of a page | `Band`, `lined` where a text has ended and something else begins |
 | the thin line above a page that can be looked at in more than one way | `Bar`, with `Choices` and one tool |
-| the name of a part, with a tool at the other end | `SectionHead` |
-| parts of a record at their own addresses | `Ribbon` |
-| a wall of saints below a title | `SaintShelf` |
+| the name of a part, with a tool at the other end | `SectionHead`, `quiet` where it only leads on |
+| parts of a record at their own addresses | `Ribbon`, and `Part` around what one of them holds. A part with nothing in it is not offered, and a single one needs no ribbon |
 | the people of a place or a tradition | `People`. One or two are introduced, more stand as a wall |
-| what is told about a place or a tradition, or in a collection | `Stories`. One or two begin with their first words, more stand as a wall |
-| the end of a place or a tradition: its pilgrimage, its collections | `Further` |
-| stories, films, essays, collections below a title | `ReadingShelf` |
-| the essays of a collection | `EssayShelf`. One lies there large, with its picture beside the words, more stand in a row |
-| places and traditions below a title | `PrintShelf` |
+| what is told about a saint, a place or a tradition | `Told`: two posters with their first words, and the rest as links |
+| ways into what is not a text: a room to sit in, a pilgrimage, the pond | `Doors`: one painted door, and up to four more as a list. `lib/library/doors.ts` finds them |
+| all stories and essays, or all places and traditions, of a collection | `PosterWall`, `PrintWall` |
+| any other wall below a title in the middle of the page | the class `wall-middle`. Its last row stands in the middle, too |
 | places and traditions without a picture | `Names`, with the faces of their saints |
 | further reading that stays quiet | `LineShelf`, with `getLines(records)` |
-| the end of a story or an essay: what answers it, its people, its places | `Around` |
-| one saint | `Cover`, with `inDeck` where one card lies in front: only that one says the place and shows an arrow. Small and in a sentence: `Medallion`, among hundreds: `Face` |
-| one saint to sit with, large and round on the water | `Afloat` |
-| one story, film, essay or collection | `Poster`, an essay with the line that promises what is in it: `EssayPrint`. Any picture can stand on a poster, one that was made for it fills it |
+| the end of a story, a film or an essay | `Around`: more like it, and then quietly where it is collected, its people, its places |
+| one saint | `Cover`, with `inDeck` where one card lies in front: only that one shows an arrow. Small and in a sentence: `Medallion`, among hundreds: `Face` |
+| a saint to sit with, as a flower on the water | `Lotus`, with one set of pictures for all of them (`getLilies()`). `lib/design/pond.ts` says who has one, and which |
+| water, and small lights above it | `Ripples` and `Lights`. They fill the box they stand in |
+| one story, film, essay or collection | `Poster`. Any picture can stand on a poster, one that was made for it fills it |
 | a post from Instagram with its first lines | `Post` |
 | one place or tradition, as a link or as a choice | `Print` |
-| a small print or an old photograph as the picture of a `Hero` | `Mounted` |
-| the door to an experience | `Arch`, only on Experiences |
+| the door to an experience | `Arch`, only on Experiences. In it stands a print, or `Doorway`: the first scene of a pilgrimage |
 | a few saints and the sun, as on Home and Saints | `Encounter` |
-| cards of which one lies in front | `Deck` with `useDeck` and `DeckControls`. `useNamedDeck` where what was chosen should stand in the address (`/map#puri`). `fan` for faces, `turning` for collections, `row` for stories. A row without an end is mixed by colour first: `assorted(posters)` |
-| a shelf that runs on beyond the edge | `Rail` |
-| a way with its stops | `Way`, `named` when there are only a few |
+| cards of which one lies in front | `Deck` with `useDeck` and `DeckControls`. `useNamedDeck` where what was chosen should stand in the address (`/map#puri`). `fan` for faces, `turning` for collections, `row` for stories, `dissolve` for photographs above each other. A row without an end is mixed by colour first: `assorted(posters)` |
+| a shelf that runs on beyond the edge | `Rail`, `quiet` at the end of a text |
+| any other window that a finger or a trackpad pulls sideways | `feel()` from `components/movement/hand.ts`. The page still scrolls up and down over it |
 | to choose on a map, a timeline or in the sky | the class `beside`: the picture first, then `Chosen` with the one that was chosen |
 | the people of what was chosen, inside of `Chosen` | `SmallCovers` |
-| how lives are connected | `Lives`, in a world of its own (`components/sky/worlds.ts`). With a `start` that life is in the middle, without one all lives are seen at once |
-| India with places on it, as high as the screen allows | `IndiaMap`. For the places of one life `PaperMap`, for the opening of a place `PlaceMap`, beside its print `Locator` |
+| how lives are connected | `Lives`, above open water at night. With a `title` it is the whole constellation and has a bar of its own, with `of` the part of it around one saint |
+| a list or an explanation over the page, until it is put away | `Leaf` |
+| India with the portraits of the saints beside their places | `SaintsMap`. A year on `LivesLine` says who was living then |
+| one place on the map, where it has no print to open with | `PlaceMap` |
 | all pictures of somebody | `Gallery` |
-| a film | `Film`. A link that promises "Watch" goes through `toWatch()` (`lib/params.ts`), and the film begins on arrival |
+| a film | `Film`. With `fills` it has the whole screen of a phone while it plays. A link that promises "Watch" goes through `toWatch()` (`lib/params.ts`), and the film begins on arrival |
 | words that do something | `Action`. With an arrow when it leads on, in the accent colour when it is the one thing to do |
 | a card or a drawing that leads somewhere | `PageLink` around it. `later` if it stands on every page |
 | a drawing that does something | `IconButton` |
+| our sign | `Mark`, beside the name in the header and the footer. The icon of the browser is the same drawing |
 | one of a few: All, Read, Watch | `Choices` |
 | one of many, in a single line that runs on beyond the edge | `ChoicesLine` |
 | everything of one kind, to look through | `FindableWall` |
 | to bring one of many forward by name | `Finder`: a face in the sky, a place on the map. `tucked` where a phone has only room for its sign |
-| any other field to search with | `SearchField` |
+| any other field to search with | `SearchField`, `large` where searching is all a page is for |
 | to keep something for later | `Save`, and `Passages` around a text for single sentences |
 | to remember that somebody was here | `Remember`, once on every page of a saint and of a text |
-| a long text | `Prose` in `Passages`, with `Outline` beside it when it has chapters |
+| a long text | `Prose` in `Passages`, both in `Outlined`, which puts the chapters beside them when there are two or more |
 | words a saint really said | `PullQuote` |
 | another date or another telling, for one sentence of a life | `Notes`, above the sources |
-| where a text comes from | `Sources` |
+| where a text comes from | `Sources`. One or two are quiet lines, more are a list that scrolls in its place |
 | something few people need | `Disclosure` |
 | nothing to show | `Empty`. It always offers a way on |
 
