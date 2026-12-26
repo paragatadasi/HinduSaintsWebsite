@@ -7,7 +7,7 @@ summary: |-
   As described in Autobiography of a Yogi, what was once reserved for only the most qualified souls willing to surrender everything was now available to any sincere seeker. Many prominent Kriya lineages developed through the disciples of Lahiri Mahasaya.
 words:
   - text: Always remember that you belong to no one, and no one belongs to you.
-    status: draft
+    status: published
     source:
       title: As told in Autobiography of a Yogi, ch. 35
       href: https://www.gutenberg.org/files/7452/7452-h/7452-h.htm

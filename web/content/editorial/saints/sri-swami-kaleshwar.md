@@ -3,7 +3,7 @@ status: published
 shortName: Swami Kaleshwar
 words:
   - text: When you start to love yourself, you can love somebody else.
-    status: draft
+    status: published
     source:
       title: Datta-Kriya teachings
       href: https://www.kaleshwar.org/en/teachings_dattakriya

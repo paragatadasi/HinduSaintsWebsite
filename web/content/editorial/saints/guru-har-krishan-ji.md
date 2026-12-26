@@ -1,5 +1,5 @@
 ---
-status: draft
+status: published
 name: Guru Har Krishan
 page: false
 alsoKnownAs: [Guru Harkrishan]

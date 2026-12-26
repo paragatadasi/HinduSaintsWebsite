@@ -8,7 +8,7 @@ sources:
     note: The year 1909 marks his marriage.
 words:
   - text: Well, let your will be done.
-    status: draft
+    status: published
     source:
       title: To Sri Anandamayi Ma, in Mother as Revealed to Me
       href: https://anandamayi.org/books/MOTHERASREVEALED.htm

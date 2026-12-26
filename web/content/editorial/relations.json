@@ -4703,7 +4703,7 @@
     }
   },
   {
-    "status": "draft",
+    "status": "published",
     "between": [
       "sri-guru-hargobind-ji-amritsar",
       "guru-har-rai-ji"
@@ -4716,7 +4716,7 @@
     }
   },
   {
-    "status": "draft",
+    "status": "published",
     "between": [
       "guru-har-rai-ji",
       "guru-har-krishan-ji"
@@ -4729,7 +4729,7 @@
     }
   },
   {
-    "status": "draft",
+    "status": "published",
     "between": [
       "guru-har-krishan-ji",
       "guru-tegh-bahadur-ji"
@@ -4742,7 +4742,7 @@
     }
   },
   {
-    "status": "draft",
+    "status": "published",
     "between": [
       "guru-har-rai-ji",
       "guru-tegh-bahadur-ji"

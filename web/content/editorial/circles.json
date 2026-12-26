@@ -35,7 +35,7 @@
     "slug": "in-shirdi",
     "status": "published",
     "title": "In Shirdi",
-    "note": "Nine devotees, nine portraits from the Sai Tradition week. Some brought Baba food. Some carried his stories far beyond Shirdi.",
+    "note": "Shirdi Sai Baba and the devotees he lived with. Some brought Baba food. Some carried his stories far beyond Shirdi.",
     "saints": [
       "sri-shirdi-sai-baba",
       "shama",
@@ -53,7 +53,7 @@
     "slug": "across-time",
     "status": "published",
     "title": "Across time",
-    "note": "For these devotees, the bond with Shirdi continued long after Baba left his body. These are accounts of faith.",
+    "note": "Their experiences with Baba began long after he left his body, but they are no less real for it.",
     "saints": [
       "sri-shirdi-sai-baba",
       "sri-sai-leela-amma",
@@ -63,7 +63,7 @@
   },
   {
     "slug": "the-sai-tradition",
-    "status": "draft",
+    "status": "published",
     "title": "The Sai tradition",
     "note": "Devotees who lived beside Shirdi Sai Baba, and others whose bond with him began long after he left his body.",
     "heart": "sri-shirdi-sai-baba",
@@ -87,7 +87,7 @@
   },
   {
     "slug": "the-varkari-saints",
-    "status": "draft",
+    "status": "published",
     "title": "The Varkari saints",
     "note": "Saints who walked to Vitthala in Pandharpur. More than three hundred years lie between Dnyaneshwar and Tukaram.",
     "heart": "sri-gyaneshwar",
@@ -111,7 +111,7 @@
   },
   {
     "slug": "gaudiya-vaishnavas",
-    "status": "draft",
+    "status": "published",
     "title": "Gaudiya Vaishnavas",
     "note": "Chaitanya Mahaprabhu, the companions who knew him, and teachers who carried his path on into the twentieth century.",
     "heart": "sri-chaitanya-mahaprabhu",
@@ -136,7 +136,7 @@
   },
   {
     "slug": "saints-of-vraj",
-    "status": "draft",
+    "status": "published",
     "title": "Saints of Vraj",
     "note": "Poets and teachers who found Krishna in the land of his childhood, around Vrindavan and Govardhan.",
     "heart": "sri-surdasji",
@@ -153,9 +153,9 @@
   },
   {
     "slug": "the-ramakrishna-order",
-    "status": "draft",
+    "status": "published",
     "title": "The Ramakrishna Order",
-    "note": "Ramakrishna and Sarada Devi with four who were close to them: two monks, a niece, and the householder who wrote down his words.",
+    "note": "Ramakrishna and Sarada Devi and the ones who followed them.",
     "heart": "sri-paramahansa-ramakrishna-2",
     "major": true,
     "saints": [
@@ -169,7 +169,7 @@
   },
   {
     "slug": "kriya-yoga",
-    "status": "draft",
+    "status": "published",
     "title": "Kriya Yoga",
     "note": "Mahavatar Babaji, Lahiri Mahasaya, and those who carried Kriya Yoga on after them, in India and in the West.",
     "heart": "sri-paramahamsa-yogananda",
@@ -188,7 +188,7 @@
   },
   {
     "slug": "the-sikh-gurus",
-    "status": "draft",
+    "status": "published",
     "title": "The Sikh Gurus",
     "note": "All ten Gurus, with Baba Sri Chand, the son of Guru Nanak, and Mata Sahib Kaur, the mother of the Khalsa.",
     "heart": "guru-nanak-dev-ji",
@@ -210,7 +210,7 @@
   },
   {
     "slug": "divine-encounters",
-    "status": "draft",
+    "status": "published",
     "title": "Divine encounters",
     "note": "Saints who met Anandamayi Ma, and the meetings people still tell of.",
     "heart": "sri-anandamoyi-ma",
@@ -238,7 +238,7 @@
   },
   {
     "slug": "at-arunachala",
-    "status": "draft",
+    "status": "published",
     "title": "At Arunachala",
     "note": "Lives drawn to the holy hill of Tiruvannamalai. Some came for a few days, others stayed. Not all of them met.",
     "heart": "sri-ramana-maharishi",
@@ -260,7 +260,7 @@
   },
   {
     "slug": "poets-of-bhakti",
-    "status": "draft",
+    "status": "published",
     "title": "Poets of bhakti",
     "note": "They sang of God in the language of the people. Old accounts name Ramananda as the teacher of Kabir and Ravidas.",
     "heart": "sri-kabir-devji",
@@ -276,7 +276,7 @@
   },
   {
     "slug": "songs-of-the-south",
-    "status": "draft",
+    "status": "published",
     "title": "Songs of the South",
     "note": "Composers of southern India, from Annamacharya to Tyagaraja. Their songs are still sung in temples and concert halls.",
     "heart": "tyagaraja",
@@ -292,7 +292,7 @@
   },
   {
     "slug": "in-kumaon",
-    "status": "draft",
+    "status": "published",
     "title": "In Kumaon",
     "note": "Saints of the Himalayan foothills around Nainital. Neem Karoli Baba built his ashram at Kainchi, where Sombari Baba had lived before him.",
     "heart": "sri-neem-karoli-baba",
@@ -306,9 +306,9 @@
   },
   {
     "slug": "divine-partnerships",
-    "status": "draft",
+    "status": "published",
     "title": "Divine partnerships",
-    "note": "Four marriages. In each of them, two people recognized the Divine in one another.",
+    "note": "When two souls walk together in dharma, their union becomes a path for the world.",
     "heart": "sri-vijay-krishna-goswami",
     "saints": [
       "sri-vijay-krishna-goswami",

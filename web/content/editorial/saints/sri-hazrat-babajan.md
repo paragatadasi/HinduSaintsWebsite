@@ -3,7 +3,7 @@ status: published
 shortName: Hazrat Babajan
 words:
   - text: Come and sit near me.
-    status: draft
+    status: published
     source:
       title: Words to a visitor, in Hazrat Babajan
       href: https://avatarmeherbabatrust.org/wp-content/uploads/2023/12/Babajan.pdf

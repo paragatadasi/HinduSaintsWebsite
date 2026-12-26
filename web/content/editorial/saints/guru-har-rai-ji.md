@@ -1,5 +1,5 @@
 ---
-status: draft
+status: published
 name: Guru Har Rai
 page: false
 alsoKnownAs: [Guru Hari Rai]

@@ -8,7 +8,7 @@ summary: |-
   Yogmaya in turn accepted all hardships without complaint, fasting often and caring for their five children and her mother, even when left alone for months while her husband preached.
 words:
   - text: Be kind to all living beings.
-    status: draft
+    status: published
     source:
       title: From the teachings he wrote on the wall at Ganderia Ashram
       href: https://gosaiji.com/sadhanapath/lifegosaiji.htm
