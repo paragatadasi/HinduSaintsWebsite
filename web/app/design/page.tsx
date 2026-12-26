@@ -78,6 +78,7 @@ export default async function DesignPage() {
   const baba = hard[0];
   const blank: Saint = { ...saints[4], slug: "blank", portrait: undefined };
   const [stories, collections, essays, places, traditions] = await Promise.all([getStories(), getCollections(), getEssays(), getPlaces(), getTraditions()]);
+  const [printed, unprinted] = [places.filter(({ picture }) => picture), places.filter(({ picture }) => !picture)];
   const film = stories.find((story) => story.film);
   const life = await getSaint("sri-shirdi-sai-baba");
   const many = await getSaint("sri-chaitanya-mahaprabhu");
@@ -143,7 +144,7 @@ export default async function DesignPage() {
 
       <Band>
         <SectionHead title="Something to *choose*" />
-        <Choosing places={places.slice(0, 8).flatMap(({ slug, name, href, region, summary, picture }) => (picture ? [{ slug, name, href, region, summary, picture }] : []))} />
+        <Choosing places={printed.slice(0, 8).flatMap(({ slug, name, href, region, summary, picture }) => (picture ? [{ slug, name, href, region, summary, picture }] : []))} />
       </Band>
 
       <Band>
@@ -164,11 +165,11 @@ export default async function DesignPage() {
 
       <SaintShelf title="A shelf of *saints*" saints={wall.slice(5, 11)} tool={<Action href="/saints" arrow="right">All saints</Action>} />
       <ReadingShelf title="A shelf of *readings*" readings={[...stories.slice(0, 2), ...essays.slice(0, 1), ...collections.slice(0, 1)]} />
-      <PrintShelf title="Places and *traditions*" places={[...places.slice(0, 5), places.at(-1)!]} traditions={traditions.slice(0, 2)} />
-      <LineShelf title="A shelf of *lines*" lines={await getLines([baba, stories[0], essays[0], places[0], traditions[0], collections[0]])} />
+      <PrintShelf title="Places and *traditions*" places={[...printed.slice(0, 5), unprinted[0]]} traditions={traditions.filter(({ picture }) => picture).slice(0, 2)} />
+      <LineShelf title="A shelf of *lines*" lines={await getLines([baba, stories[0], essays[0], printed[0], traditions[0], collections[0]])} />
       <Around of={stories.find(({ echoes, collections: weeks }) => echoes.length && weeks.length) ?? stories[0]} people="In this *story*" />
       <SaintShelf title="An empty shelf is not there" saints={[]} />
-      <Band><SectionHead title="Without a *picture*" /><Names of={traditions.slice(6, 12).map(({ href, name, saints: people }) => ({ href, name, note: people[0]?.name, saints: people }))} /></Band>
+      <Band><SectionHead title="Without a *picture*" /><Names of={traditions.filter(({ picture }) => !picture).slice(0, 6).map(({ href, name, saints: people }) => ({ href, name, note: people[0]?.name, saints: people }))} /></Band>
       <Stories readings={stories.slice(0, 1)} />
       <People saints={hard.slice(4, 6)} />
 
