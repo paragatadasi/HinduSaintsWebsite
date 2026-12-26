@@ -1,5 +1,5 @@
 ---
-status: draft
+status: published
 name: Pathri
 region: Maharashtra
 at: { latitude: 19.263, longitude: 76.433 }
