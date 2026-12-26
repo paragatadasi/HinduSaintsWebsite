@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { PageLink } from "@/components/actions/page-link";
+import { FeedbackSheet } from "@/components/feedback/feedback-sheet";
 import { CookieNotice } from "@/components/frame/cookies";
 import { FindsFinger } from "@/components/frame/finds-finger";
 import { FollowsHand } from "@/components/frame/follows-hand";
@@ -9,6 +10,7 @@ import { SiteFooter } from "@/components/frame/site-footer";
 import { SiteHeader } from "@/components/frame/site-header";
 import { Inks } from "@/components/pictures/inks";
 import { PAPER } from "@/lib/design/grounds";
+import { takesFeedback } from "@/lib/feedback/takes";
 import { shared } from "@/lib/share";
 import { SITE } from "@/lib/site";
 import { isPreview } from "@/lib/stage";
@@ -37,6 +39,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <OutsideRooms><SiteHeader /></OutsideRooms>
         <main id="content" tabIndex={-1}>{children}</main>
         <OutsideRooms><SiteFooter /></OutsideRooms>
+        {takesFeedback && <FeedbackSheet />}
         <KeepsFocus />
         <FindsFinger />
         <FollowsHand />

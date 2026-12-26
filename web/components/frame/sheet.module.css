@@ -1,0 +1,71 @@
+/* Its own shadow lies over the page beside it, as below a leaf (leaf.module.css). It is lighter, because that page is still read. */
+.sheet {
+  --beside: rgb(from var(--text) r g b / 0.34);
+  width: min(100%, var(--width-sheet));
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  margin: 0 0 0 auto;
+  overflow: hidden auto;
+  overscroll-behavior: contain;
+  color: var(--text);
+  box-shadow: var(--shadow-sheet), 0 0 0 100vmax var(--beside);
+  transition: translate var(--quick) ease-in, box-shadow var(--quick) ease-in;
+}
+
+.sheet::backdrop {
+  background: none;
+}
+
+.sheet[open] {
+  animation: arrive var(--calm) var(--settle);
+}
+
+.sheet[data-leaving] {
+  --beside: transparent;
+  translate: 100%;
+}
+
+.page {
+  position: relative;
+  min-height: 100%;
+}
+
+.close {
+  position: absolute;
+  top: var(--space-3);
+  right: var(--space-3);
+}
+
+/* It covers a phone, and nothing scrolls behind it. */
+@media (width < 720px) {
+  .sheet {
+    width: 100%;
+  }
+
+  .sheet[open] {
+    animation-name: come-up;
+  }
+
+  .sheet[data-leaving] {
+    translate: 0 100%;
+  }
+
+  :root:has(.sheet[open]) {
+    overflow: hidden;
+  }
+}
+
+@keyframes arrive {
+  from {
+    translate: 100%;
+    box-shadow: var(--shadow-sheet), 0 0 0 100vmax transparent;
+  }
+}
+
+@keyframes come-up {
+  from {
+    translate: 0 100%;
+    box-shadow: var(--shadow-sheet), 0 0 0 100vmax transparent;
+  }
+}

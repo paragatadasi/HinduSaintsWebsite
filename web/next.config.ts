@@ -27,7 +27,12 @@ const config: NextConfig = {
   // The archive's pictures are files of the live website. A copy in public/media/ (npm run content:pictures) comes first.
   rewrites: async () => ({ fallback: [{ source: "/media/:path*", destination: `${mediaOrigin}/media/:path*` }] }),
   // The stage is fixed when the site is built. A build with drafts can never forget to ask for the password (proxy.ts).
-  env: { SITE_STAGE: stage, SITE_YEAR: String(new Date().getFullYear()) },
+  env: {
+    SITE_STAGE: stage,
+    SITE_YEAR: String(new Date().getFullYear()),
+    // Whether there is an inbox for notes (lib/feedback/takes.ts).
+    SITE_FEEDBACK: stage === "preview" || process.env.FEEDBACK_URL ? "yes" : ""
+  },
   // This folder is a project of its own inside the repository.
   turbopack: { root: import.meta.dirname },
   outputFileTracingRoot: import.meta.dirname,

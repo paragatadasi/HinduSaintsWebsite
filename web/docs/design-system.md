@@ -157,6 +157,7 @@ people scroll, on a phone it ends at a whole line, and *Read more* shows it at o
 | places and traditions without a picture | `Names`, with the faces of their saints |
 | further reading that stays quiet | `LineShelf`, with `getLines(records)` |
 | the end of a story, a film or an essay | `Around`: more like it, and then quietly where it is collected, its people, its places |
+| the small picture of anything in the library | `Thumb` |
 | one saint | `Cover`, with `inDeck` where one card lies in front: only that one shows an arrow. Small and in a sentence: `Medallion`, among hundreds: `Face`. With `glimpse` a cover shows that small file until its own has come |
 | a saint to sit with, as a flower on the water | `Lotus`, with one set of pictures for all of them (`getLilies()`). `flowersFor(people)` in `lib/design/pond.ts` says which flower is whose, where it lies, and who comes in the next turn |
 | water, and small lights above it | `Ripples` and `Lights`. They fill the box they stand in |
@@ -172,13 +173,16 @@ people scroll, on a phone it ends at a whole line, and *Read more* shows it at o
 | the people of what was chosen, inside of `Chosen` | `SmallCovers` |
 | how lives are connected | `Lives`, above open water at night. With a `title` it is the whole constellation and has a bar of its own, with `of` the part of it around one saint |
 | a list or an explanation over the page, until it is put away | `Leaf` |
+| something that takes a while and speaks of the page, beside it | `Sheet` |
+| to let somebody write to us about a page | `InvitesFeedback` on that page, once. It brings the speech bubble into the header |
 | India with the portraits of the saints beside their places | `SaintsMap`. A year on `LivesLine` says who was living then |
 | one place on the map, where it has no print to open with | `PlaceMap` |
 | all pictures of somebody | `Gallery` |
 | a film | `Film`. With `fills` it has the whole screen of a phone while it plays, and the text about it comes up over it. A link that promises "Watch" goes through `toWatch()` (`lib/params.ts`), and the film begins on arrival |
 | words that do something | `Action`. With an arrow when it leads on, with the lotus when it leads to sitting with somebody, in the accent colour when it is the one thing to do |
 | to decide or to send something | `Button`. Two answers of equal weight are both only framed, and with `aria-pressed` the given one has a tick. `filled` is the one thing a form is there for |
-| to say what went wrong, and what helps | `Problem`, right where it is |
+| to write something, in a form | `Field` for one line, `LongField` for more. `Picks` for one of a few, `Tick` for a yes. What is wrong with a field stands below it and is handed to it as `problem` |
+| to say what went wrong, and what helps | `Problem`, right where it is. With `role="alert"` it speaks of the whole form |
 | a card or a drawing that leads somewhere | `PageLink` around it. `later` if it stands on every page |
 | a drawing that does something | `IconButton` |
 | our sign | `Mark`, beside the name in the header and the footer. The icon of the browser is the same drawing |

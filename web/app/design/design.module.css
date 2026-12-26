@@ -79,3 +79,14 @@
 .doors > * {
   width: var(--width-cover);
 }
+
+.form {
+  display: grid;
+  gap: var(--space-5);
+}
+
+.sheet {
+  display: grid;
+  gap: var(--space-4);
+  padding: var(--space-6);
+}

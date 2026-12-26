@@ -198,4 +198,7 @@ picture has to be found.
   music: 30 July, 3, 15 and 21 August, 5 September, 9 October and 18 November. The team would need the original files.
 - **The credit of the map** of India: Bharatlas, LGD_States, 2024, CC0 or CC BY 4.0. No exact address is recorded.
 - **What the law asks for:** see [decisions.md](decisions.md), "Before this can replace the live site".
+- **The way of a note into the inbox:** see [decisions.md](decisions.md), "Where notes go". Names and addresses of people
+  who write to us pass through this site and are not kept here. How many notes came from one address is counted for ten minutes
+  and only in memory (`lib/feedback/limit.ts`), as hindusaints.org does it.
 - **The live site runs on Next.js 15,** which receives security fixes until 31 January 2027.

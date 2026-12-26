@@ -13,6 +13,7 @@
 }
 
 .filled {
+  min-height: calc(1.14 * var(--size-touch));
   background-color: var(--accent);
   color: var(--surface);
 }

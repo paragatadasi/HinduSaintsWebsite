@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import type { ReactNode } from "react";
 import { Action } from "@/components/actions/action";
+import { InvitesFeedback } from "@/components/feedback/invites-feedback";
 import { Band } from "@/components/frame/band";
 import { Prose } from "@/components/reading/prose";
 import { Sources } from "@/components/reading/sources";
@@ -37,7 +38,7 @@ export async function generateMetadata({ params }: PageProps<"/experiences/[slug
 export default async function PilgrimagePage({ params }: PageProps<"/experiences/[slug]">) {
   const pilgrimage = await getPilgrimage((await params).slug);
   if (!pilgrimage) notFound();
-  const { slug, title, echoes, sources, draft } = pilgrimage;
+  const { slug, href, title, echoes, sources, draft } = pilgrimage;
   const { opening, chapters } = partsOf(pilgrimage), pictures = await picturesOf(slug);
   return (
     <>
@@ -55,6 +56,7 @@ export default async function PilgrimagePage({ params }: PageProps<"/experiences
       ))}
       <LineShelf title="Further *reading*" lines={echoes} />
       {sources.length > 0 && <Band><Sources sources={sources} /></Band>}
+      <InvitesFeedback href={href} />
       {draft && <DraftMark />}
     </>
   );

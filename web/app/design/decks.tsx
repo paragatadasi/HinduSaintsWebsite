@@ -1,10 +1,11 @@
 "use client";
 
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import { Action } from "@/components/actions/action";
 import { Finder } from "@/components/actions/finder";
 import { Chosen } from "@/components/frame/chosen";
 import { Leaf } from "@/components/frame/leaf";
+import { Sheet } from "@/components/frame/sheet";
 import { LivesLine } from "@/components/map/lives-line";
 import { SaintsMap, type SaintsPlace } from "@/components/map/saints-map";
 import type { Life } from "@/components/map/years";
@@ -56,6 +57,17 @@ export function OnALeaf({ saints }: { saints: Array<CoverSaint & { slug: string 
       <Leaf title="Some *names*" open={open} onClose={() => setOpen(false)}>
         <ul>{saints.map(({ slug, name }) => <li key={slug} className="type-name">{name}</li>)}</ul>
       </Leaf>
+    </>
+  );
+}
+
+/** Something that takes a while, on a sheet beside the page. */
+export function OnASheet({ children }: { children: ReactNode }) {
+  const [open, setOpen] = useState(false);
+  return (
+    <>
+      <Action line onClick={() => setOpen(true)}>Lay a sheet beside this page</Action>
+      <Sheet label="A sheet" open={open} onClose={() => setOpen(false)}>{children}</Sheet>
     </>
   );
 }

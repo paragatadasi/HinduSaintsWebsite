@@ -1,0 +1,29 @@
+.thumb {
+  position: relative;
+  display: block;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+}
+
+/* Inside a link it comes a little closer when somebody points at it (styles/base.css). */
+.thumb > * {
+  scale: var(--closer, 1);
+  transition: scale var(--calm) var(--settle);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .thumb > * {
+    scale: none;
+  }
+}
+
+/* The same quiet lotus as on a cover or a print without a picture. */
+.thumb > svg {
+  position: absolute;
+  inset: 0;
+  width: 58%;
+  height: auto;
+  margin: auto;
+  color: var(--accent);
+  opacity: 0.7;
+}

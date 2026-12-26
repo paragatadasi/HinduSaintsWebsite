@@ -31,7 +31,7 @@ npm run content:pictures   # once, if the network is slow: keeps the archive's 3
 | Default of | `npm run build` | `npm run dev` |
 
 The stage is fixed when the site is built: `SITE_STAGE=preview npm run build`. A preview needs `PREVIEW_PASSWORD` when it
-runs, and stays closed for everybody without one.
+runs, and stays closed for everybody without one. All settings stand in [.env.example](.env.example).
 
 ## Where the content comes from
 

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { InvitesFeedback } from "@/components/feedback/invites-feedback";
 import { Remember } from "@/components/frame/remember";
 import { Around } from "@/components/shelves/around";
 import { DraftMark } from "@/components/states/draft-mark";
@@ -28,6 +29,7 @@ export default async function StoryPage({ params }: PageProps<"/stories/[slug]">
     <>
       {story.film ? <ToWatch story={story} film={story.film} /> : <ToRead story={story} />}
       <Around of={story} />
+      <InvitesFeedback href={story.href} />
       <Remember reading={story.href} />
       {story.draft && <DraftMark high={Boolean(story.film)} />}
     </>

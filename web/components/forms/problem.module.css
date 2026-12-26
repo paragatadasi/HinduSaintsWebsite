@@ -2,6 +2,12 @@
   color: var(--wrong);
 }
 
+/* All of it went wrong, not one field. It is read out at once. */
+.problem[role="alert"] {
+  padding: 0.8em 0.9em;
+  background-color: color-mix(in srgb, var(--wrong) 12%, var(--surface));
+}
+
 .problem::before {
   content: "!" / "";
   display: inline-grid;

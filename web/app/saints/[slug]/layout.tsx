@@ -2,6 +2,7 @@ import type { Metadata, Route } from "next";
 import { notFound } from "next/navigation";
 import { Action } from "@/components/actions/action";
 import { Save } from "@/components/actions/save";
+import { InvitesFeedback } from "@/components/feedback/invites-feedback";
 import { Hero } from "@/components/frame/hero";
 import { Remember } from "@/components/frame/remember";
 import { Ribbon } from "@/components/frame/ribbon";
@@ -60,6 +61,7 @@ export default async function SaintLayout({ params, children }: LayoutProps<"/sa
         <Save bare item={{ href, title: name, kind: "Saint" }} />
       </Hero>
       <Ribbon base={href} label={`About ${name}`} parts={partsOf(saint)} back={`Back to ${theLife?.words ?? shortName}`}>{children}</Ribbon>
+      <InvitesFeedback href={href} />
       <Remember saint={slug} />
       {draft && <DraftMark />}
     </>

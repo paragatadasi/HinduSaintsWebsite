@@ -95,12 +95,16 @@ Decided by the team on 26 December 2026.
 - **Where a painting made for this site needs a saint, they are seen from behind.** Dhruv and Lokanath Goswami in the twelve
   forests stay as they are.
 - **The long quotations that close the two pilgrimages stay,** with author and book below them.
+- **Feedback opens beside the page it is about.** The speech bubble in the header stands on every saint, place, tradition,
+  story, film, essay, collection and pilgrimage, and *Contact us* in the footer opens the same form about nothing in
+  particular. Topics, fields and rules are those of hindusaints.org. Nobody is thanked for a note that did not arrive, and a
+  preview keeps notes to itself, because people try things there.
 
 ## Open
 
 | Question | Today | Who |
 | --- | --- | --- |
-| Contact | The footer leads to the form of the live site. Its letters arrive at the team's desk there, which this site does not have | IT |
+| Where notes go | The form is ready. The inbox is in the admin of hindusaints.org, which has no address yet where another website can hand in a note. It needs one that takes what `lib/feedback/deliver.ts` sends and answers with a reference. Until a build knows it (`FEEDBACK_URL`), the live site offers no form, and *Contact us* leads to the one of hindusaints.org | IT, before the launch |
 | One sentence of the cookie notice | The team's new words of 26 December 2026: the random ID "is not a cookie, but like one it lets BhaktiHub measure repeat visits to public pages". hindusaints.org says less: "so BhaktiHub can measure repeat visits to public pages" | Whoever answers for privacy, before the launch |
 | Counting visits and errors | The cookie notice says that we count them without cookies. hindusaints.org does (`/api/telemetry` there), this site doesn't yet. Connect it for the launch, or take the words out | IT |
 | My Journey | Off, see above | Legal |
@@ -147,8 +151,8 @@ A decision that is made moves up in this file. Rejected answers are not kept in 
 2. The team answers the open questions above.
 3. Until the two admins come together, what editors change on the live site reaches this one with `npm run content:pull`.
 4. **What the law asks for.** The footer has the live site's imprint and privacy policy, and the cookie notice with *Cookie
-   settings*. Two of its sentences are open, see above. *Contact us* leads to the
-   form of the live site (`/contact`). It has to stay there, or be built here, when this site takes over the address.
+   settings*. Two of its sentences are open, see above. The feedback form asks for a yes to the privacy policy, and needs its
+   way to the inbox, see above: when this site takes over the address, the old form is gone.
 5. Old addresses: `/saints/…`, `/places/…`, `/traditions/…`, `/map` and `/about` are the same here, and `next.config.ts`
    redirects the ones that changed.
 6. Pictures of the archive (`/media/…`) are files of the live site, which this site passes on. Before it takes over the

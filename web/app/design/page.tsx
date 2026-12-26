@@ -9,7 +9,10 @@ import { PageLink } from "@/components/actions/page-link";
 import { Save } from "@/components/actions/save";
 import { SearchField } from "@/components/actions/search-field";
 import { SunButton } from "@/components/actions/sun-button";
+import { Field, LongField } from "@/components/forms/field";
+import { Picks } from "@/components/forms/picks";
 import { Problem } from "@/components/forms/problem";
+import { Tick } from "@/components/forms/tick";
 import { Band } from "@/components/frame/band";
 import { Bar } from "@/components/frame/bar";
 import { Hero } from "@/components/frame/hero";
@@ -69,7 +72,7 @@ import { entranceTo } from "@/lib/library/doors";
 import { firstWords } from "@/lib/library/text";
 import { getArt, getCollections, getEssays, getGreeting, getLines, getPlaces, getSaint, getSaints, getStories, getTraditions, pickSaints, type Place, type Saint } from "@/lib/library";
 import { isPreview } from "@/lib/stage";
-import { Choosing, Decks, OnALeaf, OnTheMap } from "./decks";
+import { Choosing, Decks, OnALeaf, OnASheet, OnTheMap } from "./decks";
 import styles from "./design.module.css";
 
 export const metadata: Metadata = { title: "Design system", robots: { index: false } };
@@ -140,11 +143,21 @@ export default async function DesignPage() {
         <Row><Save item={{ href: "/design", title: "Design system", kind: "Page" }} /><Save bare item={{ href: "/design#bare", title: "Bare", kind: "Page" }} /><IconButton icon="arrow-left" label="Back" /><IconButton icon="arrow-right" label="On" ring /><IconButton icon="close" label="Close" ring disabled /><SunButton><span>Encounter <em>a saint</em></span></SunButton></Row>
         <Row><Choices label="Shown" chosen="/design" options={[{ label: "All", value: "/design" }, { label: "Read", value: "/stories" }, { label: "Watch", value: "/journal" }]} /></Row>
         <Row><Button>Decline</Button><Button>Allow</Button><Button aria-pressed>The answer that was given</Button><Button filled>Send</Button><Button filled aria-disabled>Sending…</Button></Row>
-        <Problem>One sentence says what went wrong, and what helps.</Problem>
         <div className={styles.narrow}><SearchField label="Search saints" name="q" /></div>
         <SearchField label="Search everything" name="q" large />
         <Row><OnALeaf saints={wall} /></Row>
         <Row>{ICONS.map((name) => <span key={name} className={styles.icon} title={name}><Icon name={name} /></span>)}</Row>
+      </Band>
+
+      <Band width="reading">
+        <SectionHead title="Something to *write*"><OnASheet><div className={styles.sheet}><h2 className="type-title" tabIndex={-1}>A sheet <em className="accent">beside</em> the page</h2><p className="type-body">The page stays in sight, and can still be scrolled.</p></div></OnASheet></SectionHead>
+        <div className={styles.form}>
+          <Picks question="One of a few" name="pick" first="b" options={[{ value: "a", label: "Another" }, { value: "b", label: "The one that is picked" }, { value: "c", label: "A third" }]} />
+          <LongField label="More than a few words" name="long" lines={3} placeholder="An example of what may stand here" />
+          <Field label="One line" optional name="line" defaultValue="Something that is not a link" problem="One sentence says what went wrong, and what helps." />
+          <Tick name="tick">A yes that the form cannot do without</Tick>
+          <Problem role="alert">When all of it went wrong, the sentence stands above the button.</Problem>
+        </div>
       </Band>
 
       <Bar>

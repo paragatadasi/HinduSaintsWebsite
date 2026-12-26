@@ -6,7 +6,7 @@ export const SITE = {
   /** The sentence beside our name at the end of every page. */
   promise: "Honoring saints from the Hindu tradition and beyond.",
   instagram: "https://www.instagram.com/hindu_saints/",
-  /** Where letters arrive. The form writes to the team's own desk there, which this site does not have yet. */
+  /** The form of hindusaints.org, for as long as this site has none of its own (lib/feedback/takes.ts). */
   contact: "https://hindusaints.org/contact",
   /** Who answers for the site, with the same imprint and privacy policy as hindusaints.org had before. */
   company: "Bhakti Marga Yoga gGmbH",
