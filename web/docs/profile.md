@@ -24,7 +24,7 @@ So a profile gets better by adding content, never by changing the page. If Baba'
 | Pictures | the archive's gallery | left out |
 | **Connections** | `content/editorial/relations.json`, and the archive's related saints. The saint stands in the middle, with a way to the whole constellation. Only circles this saint belongs to can be chosen | no such part, and no way to it |
 | **Stories** | stories, films, essays and collections that name the saint, two of them with their first words, and posts | no such part |
-| **Experiences** | `words`, `invitation`, a painted place (`lib/design/sitting.ts`), or a pilgrimage that names the saint | no such part. *Sit with me* stays in the opening |
+| **Experiences** | `photograph` and `words` in the note, which together open *Sit with me* ([content/README.md](../content/README.md)), or a pilgrimage that names the saint | no such part, and no *Sit with me* in the opening |
 
 `partsOf()` in `app/saints/[slug]/parts.ts` decides which parts exist. The address of a missing part answers "not found", and
 with the life alone there is no ribbon at all. Places and traditions have a ribbon of the same kind
@@ -40,5 +40,6 @@ In this order, because each step does more for a visitor than the next:
 3. **Two rings of connections:** people this saint met, taught or learned from, and the people around those. Each with one
    or two sentences and a source. The second ring appears by itself once the first has connections of its own.
 4. **Places with a position,** so the map shows this face, and `moments` for the ones that matter.
-5. **Words the saint really said,** with their source. They also break the silence of *Sit with me*.
+5. **Words the saint really said,** with a source outside our own posts. Together with a photograph in high quality they open
+   *Sit with me*.
 6. **A story** that names the saint.

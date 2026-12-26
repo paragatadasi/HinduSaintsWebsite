@@ -6,7 +6,7 @@ Two shelves, a drawer, and a list of pictures.
 | --- | --- | --- |
 | `archive/` | Everything hindusaints.org publishes today: saints, places, traditions, posts | `npm run content:pull`. Never edit it by hand |
 | `editorial/` | New writing for this site: stories, collections, essays, pilgrimages, notes on saints, relationships | People, one Markdown file each |
-| `later/` | Drafts that wait: 16 stories, 7 collections and 2 essays, nearly all from the design study. The site does not read them. Whoever brings one back moves it to `editorial/` and gives it a new picture | Nobody, for now |
+| `later/` | Drafts that wait: 16 stories, 9 collections and 4 essays, most of them from the design study. The collection on Dattatreya waits until the rest of its week has been posted, and the one on the six Goswamis, with two of its essays, until the sources of their quotations are found. The site does not read them. Whoever brings one back moves it to `editorial/` and gives it a new picture | Nobody, for now |
 | `art.json` | Every picture in `public/art`: size, what it shows, what kind of picture it is, credit | Whoever adds a picture |
 
 `lib/library/schema.ts` says exactly which fields each record has, and `npm run content:check` checks every file,
@@ -58,11 +58,20 @@ An essay has a `ground` and a poster, too. Above its title stands "Essay", or th
 
 Where a text rests on more than one source, `sources` is a list of them, beside or instead of `source`. `by` says who wrote
 or published it, and `part` what it is for: "Under the neem tree" for a chapter, "Picture" for the picture. One or two stand
-below the text in a quiet line each, and three or more in a list.
+below the text in a quiet line each, and three or more in a list. A post or a page of our own stays in the file as well, so that
+we know where a text comes from, but no page names it (`lib/sources.ts`).
+
+A place shows its `summary` at once, and the text below it only when its `status` is `published`, on the preview as well.
 
 Words a saint really said stand in the note of the saint, as `words`: a `text`, and the `source` it was found in. The profile
 and *Sit with me* show them. A quotation with `status: draft` waits for an editor although the note itself is published, and
-only the preview shows it.
+only the preview shows it. `told: true` says that the life quotes it too, a little differently, so the profile leaves it out.
+
+Somebody can be sat with when their note has a `photograph`, and at least one quotation whose source has a link that does not
+lead to one of our posts. `photograph` is the path of a picture in `art.json`, or the word `portrait` where the portrait is a
+photograph itself. Look at it closely before you write it: no painting, nothing colored or drawn over, sharp, the whole head, and
+600 pixels on the shorter side at least. Without it nothing on the site leads to *Sit with me* for this saint. `content:check`
+says what is missing.
 
 `ground` is the colour of the poster, and also the tag for it: parchment, marigold, blush, clay, vermilion, rose, plum,
 indigo, sky, petrol, forest or celadon. Home mixes the posters so that two neighbours never have the same one, and avoids
@@ -75,7 +84,7 @@ In the text:
 | --- | --- |
 | `## Under the neem tree` | A chapter. Long texts get an outline from these |
 | `*swayambhu*` | A word in another language, or a title |
-| `[Baba](/saints/sri-shirdi-sai-baba)` | A link inside the site. `content:check` finds the ones that lead nowhere |
+| `[Baba](/saints/sri-shirdi-sai-baba)` | A link inside the site. `content:check` finds the ones that lead nowhere. A story or an essay with a link to an experience (`/experiences/twelve-forests`) ends with its landscape |
 | `> The name of the Lord is your sole refuge.`, then an empty `>` line, then `> — Swami Sivananda` | Words somebody said, with who said them. The dash makes it the name. Without the empty line it runs into the words |
 | `>` with a `\` at the end of each line | A verse. The lines stay as they are |
 | `![Haridas Thakur](saint:sri-haridas-thakur)` on its own line | A small portrait that leads to that saint |
@@ -88,7 +97,7 @@ In the text:
 | --- | --- | --- |
 | a saint | `moments`: a `place`, a sentence, and the `chapters` of the life that tell of it | What is said about this saint on the page of that place |
 | a collection | `essays` and `stories`, each a list of slugs | What stands on its page, in this order. The text of the collection itself is short: about one paragraph |
-| a collection | `pilgrimage: twelve-forests` | Its stops below the stories, each of them a way in |
+| a collection | `pilgrimage: twelve-forests` | Its landscape across the page, below the stories |
 | a story to watch | `film.src` | The film: `/media/…` is one of the live site, `/films/…` lies in `public/films/` |
 | a story to watch | `film.still` | One picture out of the film, seen before it plays |
 | a story to watch | `film.captions` | Subtitles as WebVTT. A film in which somebody speaks needs them, unless its words are in the picture |
@@ -133,7 +142,9 @@ old one, browsers go on showing the old picture for a month.
 
 - A quotation is given with its source, in its original language where we have it, and never invented or completed.
 - Diacritics, names and credits stay as they are.
-- What somebody recorded, what devotees believe and what an editor wrote stay distinguishable, in words.
+- What somebody recorded, what devotees believe and what an editor wrote stay distinguishable, in words. For what is handed
+  down, write “It is said that …”, “Tradition says that …” or “Devotees say that …”. Never “It is told that …” or
+  “Tradition tells that …”: in English somebody tells a story, and says that something happened.
 - Belonging to the same group is never written as a meeting.
 - Nothing about the museum's rooms, vitrines or relics belongs here.
 - No picture of Guruji. The dedication on About is text until the team supplies its own artwork.
