@@ -195,6 +195,30 @@
     color-scheme: dark;
   }
 
+  /* The light around the large red sun, on About and where a letter has arrived. Not a cover colour. */
+  [data-ground="dawn"] {
+    --surface: #ffedc8;
+    --raised: #fff7e4;
+    --text: #2c231e;
+    --quiet: #714636;
+    --accent: #ac402c;
+    --line: rgb(89 52 35 / 0.22);
+    --marked: rgb(172 64 44 / 0.2);
+    color-scheme: light;
+  }
+
+  /* That sun itself, with words on it. */
+  [data-ground="sunset"] {
+    --surface: #c4301f;
+    --raised: #a92a1b;
+    --text: #fff5e0;
+    --quiet: #fff0d6;
+    --accent: #fff2c2;
+    --line: rgb(255 236 204 / 0.4);
+    --marked: rgb(255 226 160 / 0.32);
+    color-scheme: dark;
+  }
+
   [data-ground="oxblood"] {
     --surface: #71271c;
     --raised: #823224;
@@ -395,6 +419,7 @@
   :root {
     --sun: #ac402c;
     --sun-light: #ce5a3d;
+    --sun-high: #d6382a; /*  behind Guruji on About, and the second of his two words (public/art/about/sun.svg) */
     --on-sun: #fff5e0;
     --star: #f3be75;
     /* What stands in the painted landscapes besides the sun (components/landscape/). */

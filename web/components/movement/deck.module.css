@@ -100,25 +100,3 @@
   translate: calc(var(--offset) * 106%);
   opacity: clamp(0, 3 - var(--distance), 1);
 }
-
-/* Photographs above each other. The front one is the only one that can be touched, so it lies on top. */
-.whole,
-.dissolve,
-.dissolve .card > div {
-  height: 100%;
-}
-
-.dissolve {
-  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
-  touch-action: pan-y pinch-zoom;
-}
-
-.dissolve .card {
-  width: 100%;
-  box-shadow: none;
-  opacity: clamp(0, 1.25 - 1.5 * var(--distance), 1);
-}
-
-.dissolve .card[data-front="true"] {
-  z-index: 1;
-}

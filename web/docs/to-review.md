@@ -182,9 +182,9 @@ picture has to be found.
   Devi, Narayan Maharaj, Bholanath and Ramana Maharshi. Hazrat Babajan (490 px wide), Upasani Maharaj (486) and Swami Kaleshwar
   (391) have words that are approved, but no photograph large enough. With larger scans they can come back. The one of Sitaramdas
   Omkarnath cuts off the top of his hair, and no better one was found.
-- **Small photographs on About:** Vivekananda (476 px wide), Bholanath (666) and Gondavalekar Maharaj (720). Larger scans would
-  help on a laptop. Of Vivekananda and Gondavalekar Maharaj there are larger ones now, but other photographs
-  (`public/art/portraits/*-photograph.webp`).
+- **Small photographs on About:** Vivekananda (476 px wide), Sarada Devi (502), Shirdi Sai Baba (535), Gondavalekar Maharaj
+  (541) and Bholanath (630). On a laptop with a fine screen the one that opens is 920 px wide, so larger scans would help. Of
+  Vivekananda and Gondavalekar Maharaj there are larger ones, but other photographs (`public/art/portraits/*-photograph.webp`).
 - **The six suns of the constellation,** their light on the water, and one tone for all portraits there.
 - **Few pictures have a credit yet:** only the portraits, photographs and posters with a picture from Wikimedia Commons. `credit` in
   `content/art.json` shows it below a picture, and `origin` leads to where it comes from.

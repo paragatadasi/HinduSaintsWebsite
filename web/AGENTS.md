@@ -73,8 +73,9 @@ somebody else's words, and never write "coming soon".
 - **Say what something is evidence of.** A photograph, a painting and a drawn scene are different things
   (`PictureKind`), and so are a meeting, a teacher, a devotion and a mere association (`RelationKind`).
 - **Never** generate or alter a picture of a saint: crop it, cut it out of its background, print it in one ink, or leave it. In
-  a painted scene a saint is seen from behind. No picture of Guruji (Paramahamsa Vishwananda) at all. No quotation without
-  its source. Nothing about the museum's rooms or relics.
+  a painted scene a saint is seen from behind. Of Guruji (Paramahamsa Vishwananda) there is one picture, the
+  organisation's own photograph on About: **never** generate or alter one. No quotation without its source. Nothing about the
+  museum's rooms or relics.
 
 ## What is easy to get wrong here
 

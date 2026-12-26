@@ -11,6 +11,7 @@ import { SunButton } from "@/components/actions/sun-button";
 import { Band } from "@/components/frame/band";
 import { Bar } from "@/components/frame/bar";
 import { Hero } from "@/components/frame/hero";
+import { LargeSun } from "@/components/frame/large-sun";
 import { Part } from "@/components/frame/part";
 import { PrintOpening } from "@/components/frame/print-opening";
 import { Scene } from "@/components/frame/scene";
@@ -76,7 +77,7 @@ const VOICES = {
   name: "A name in a list", lead: "The sentence below a title says what waits here.", reading: "Anything longer than a paragraph is set in this size, in lines of about seventy letters.",
   body: "Descriptions and captions.", action: "What can be touched", small: "15 October 1918", caps: "Story · Shirdi"
 };
-const GROUNDS = ["paper", "linen", "parchment", "sand", "charcoal", "oxblood", "ochre", "teal", "forest", "night", "terracotta", "madder", "celadon"];
+const GROUNDS = ["paper", "linen", "parchment", "sand", "charcoal", "dawn", "sunset", "oxblood", "ochre", "teal", "forest", "night", "terracotta", "madder", "celadon"];
 const POSTER_GROUNDS = ["marigold", "blush", "clay", "vermilion", "rose", "plum", "indigo", "sky", "petrol"];
 const ICONS: IconName[] = ["arrow-left", "arrow-right", "arrow-down", "arrow-out", "search", "bookmark", "bookmark-filled", "play", "close", "again", "plus", "life", "connections", "places", "stories", "experiences", "saint", "temple", "lamp", "sun", "dawn", "dusk", "night", "lotus"];
 
@@ -177,6 +178,11 @@ export default async function DesignPage() {
         <SectionHead title="Faces and *lines*" />
         <Row>{wall.slice(0, 6).map((saint) => <Medallion key={saint.slug} name={saint.name} portrait={saint.portrait} />)}<Medallion name={blank.name} ground="teal" /><Medallion name={baba.name} portrait={baba.portrait} size="var(--size-sun)" printed /></Row>
         <Row>{[...wall.slice(0, 11), blank].map((saint) => <span key={saint.slug} className={styles.stamp}><Face name={saint.name} portrait={saint.portrait} /></span>)}</Row>
+      </Band>
+
+      <Band>
+        <SectionHead title="The large *sun*" />
+        <div className={styles.sun}><LargeSun><p className="type-title"><Lean>May every story become a *doorway.*</Lean></p></LargeSun></div>
       </Band>
 
       <Band>

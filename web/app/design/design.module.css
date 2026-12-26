@@ -43,6 +43,15 @@
   width: 2.5em;
 }
 
+.sun {
+  height: 22em;
+}
+
+.sun p {
+  max-width: 9em;
+  padding-bottom: 1.5em;
+}
+
 .water {
   position: relative;
   display: grid;
@@ -54,16 +63,6 @@
 .decks {
   display: grid;
   gap: var(--space-8);
-}
-
-.dissolving {
-  display: grid;
-  justify-self: center;
-  gap: var(--space-3);
-  width: min(100%, 26em);
-  padding: var(--space-5);
-  color: var(--text);
-  background-color: var(--surface);
 }
 
 .onRail {

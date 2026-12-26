@@ -28,6 +28,7 @@ A ground is a colour with everything that is written on it. They are in `styles/
 | `linen` | A band that is only a little apart from the page. Never a cover |
 | `sand` | The band of quotations. Never a cover |
 | `charcoal` | Old photographs, black and white as they are, as on About. Never a cover |
+| `dawn` `sunset` | The light around the large red sun, and that sun with words on it: About, and where a letter has arrived. Never a cover |
 | `oxblood` `ochre` `teal` `forest` `night` | Covers, prints, and one dark band on a page |
 | `marigold` `blush` `clay` `vermilion` `rose` `plum` `indigo` `sky` `petrol`, with `parchment` `forest` `celadon` | Posters of stories, essays and collections, and the openings of their pages. They are seen from afar and may be strong |
 | `terracotta` `madder` `celadon` | Only where a painting goes on into the page: Ashtavinayak, the Twelve Forests, the Lotus Pond |
@@ -148,6 +149,7 @@ people scroll, on a phone it ends at a whole line, and *Read more* shows it at o
 | the name of a part, with a tool at the other end | `SectionHead`, `quiet` where it only leads on |
 | parts of a record at their own addresses | `Ribbon`, and `Part` around what one of them holds. A part with nothing in it is not offered, and a single one needs no ribbon |
 | the people of a place or a tradition | `People`. One or two are introduced, more stand as a wall |
+| the large red sun, with a few words on it | `LargeSun`. It sets at the end of About, and `rises` where something has been given |
 | what is told about a saint, a place or a tradition | `Told`: two posters with their first words, and the rest as links |
 | ways into what is not a text: a room to sit in, a pilgrimage, the pond | `Doors`: one landscape across the page (`Entrance`), and up to four quiet links below it. `lib/library/doors.ts` decides which experience belongs most closely to the page. There is never a second landscape |
 | all stories and essays, or all places and traditions, of a collection | `PosterWall`, `PrintWall`. A poster on the wall says Story, Essay or Watch, not whose story it is |
@@ -163,7 +165,7 @@ people scroll, on a phone it ends at a whole line, and *Read more* shows it at o
 | one place or tradition, as a link or as a choice | `Print` |
 | the door to an experience | `Arch`, only on Experiences. In it stands a print, or `Doorway`: the first scene of a pilgrimage |
 | a few saints and the sun, as on Home and Saints | `Encounter` |
-| cards of which one lies in front | `Deck` with `useDeck` and `DeckControls`. `useNamedDeck` where what was chosen should stand in the address (`/map#puri`). `fan` for faces, `turning` for collections, `row` for stories, `dissolve` for photographs above each other. A row without an end is mixed by colour first: `assorted(posters)` |
+| cards of which one lies in front | `Deck` with `useDeck` and `DeckControls`. `useNamedDeck` where what was chosen should stand in the address (`/map#puri`). `fan` for faces, `turning` for collections, `row` for stories. A row without an end is mixed by colour first: `assorted(posters)` |
 | a shelf that runs on beyond the edge | `Rail`, `quiet` at the end of a text |
 | any other window that a finger or a trackpad pulls sideways | `feel()` from `components/movement/hand.ts`. The page still scrolls up and down over it |
 | to choose on a map or in the sky | the class `beside`: the picture first, then `Chosen` with the one that was chosen |

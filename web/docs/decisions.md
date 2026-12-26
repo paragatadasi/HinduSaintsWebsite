@@ -27,7 +27,10 @@ the team said later, then the prototype and its notes, then the first brief.
   first temple sees it as it was in the morning. A second tap on *Next stop* hurries the walk and leaves no stop out.
 - **The map shows portraits beside their places.** A year on the line below says who was living then, not where.
 - **Search** finds what people have forgotten the name of: it reads the texts, too, and quotes the sentence that answers.
-- **About** opens with five photographs to turn. Its dedication is text until the team supplies its own artwork.
+- **About says *Just Love*** (designed and approved on 26 December 2026). It opens with the organisation's own photograph of
+  Guruji before a red sun, and ends where that sun sets. It is the only picture of him here, and nobody generates or alters
+  one. The ten saints in the middle are old photographs in one tone: a mouse opens them, a finger swipes through them. The
+  study's section with Saints, Traditions and Sacred Map was left out on purpose, because the header leads there.
 - **No accounts, no tracking,** and nothing about a visit is saved.
 
 ## For the launch
