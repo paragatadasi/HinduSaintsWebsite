@@ -325,8 +325,9 @@
   }
 
   .lines {
-    margin-block: var(--space-6) var(--space-5);
+    margin-block: var(--space-5);
     font-size: clamp(1em, 1.61cqw, 1.32em);
+    line-height: 1.43;
   }
 
   .besideTree .lines {

@@ -109,7 +109,7 @@
   @media (width >= 1080px) {
     :root {
       --height-header: 5rem; /*   80 */
-      --height-panorama: max(31.25rem, 48vw, min(45rem, 100svh - var(--height-header) - 6rem)); /*  720 on a laptop, and larger with the window */
+      --height-panorama: max(31.25rem, 48vw, min(45rem, max(50vw, 100svh - var(--height-header) - 6rem))); /*  720 on a laptop, and larger with the window */
     }
   }
 
