@@ -4,7 +4,6 @@ import type { Route } from "next";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState, useTransition } from "react";
 import { SearchField } from "@/components/actions/search-field";
-import styles from "./search.module.css";
 
 /** Between two letters somebody types. Only a pause asks the library. */
 const PAUSE = 160;
@@ -43,7 +42,6 @@ export function Asking({ asked }: { /** What the answers below are about. */ ask
       <form
         ref={field}
         action="/search"
-        className={styles.asking}
         aria-busy={searching}
         onSubmit={(event) => {
           event.preventDefault();
@@ -52,6 +50,7 @@ export function Asking({ asked }: { /** What the answers below are about. */ ask
         }}
       >
         <SearchField
+          large
           name="q"
           label="Saints, places, traditions, stories"
           value={question}

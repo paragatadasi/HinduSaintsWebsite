@@ -82,8 +82,14 @@ function almost(one: string, other: string) {
   return rest.slice(1) === asked.slice(1) || rest === asked.slice(1) || rest.slice(1) === asked;
 }
 
+/** The first sentence with all of the words, or else the one with most of them. */
 function excerptOf(text: string, words: string[]) {
-  const sentences = text.match(/[^.!?\n]+[.!?]*/g) ?? [];
-  const sentence = sentences.find((part) => wordsOf(part).some((word) => words.some((asked) => (short(asked) ? word === asked : word.startsWith(asked)))))?.trim();
-  return sentence && sentence.length > 180 ? `${sentence.slice(0, sentence.lastIndexOf(" ", 176))} …` : sentence;
+  let [best, most]: [string | undefined, number] = [undefined, 0];
+  for (const sentence of text.match(/[^.!?\n]+[.!?]*[”’")]*/g) ?? []) {
+    const own = wordsOf(sentence);
+    const held = words.filter((asked) => own.some((word) => (short(asked) ? word === asked : word.startsWith(asked)))).length;
+    if (held > most) [best, most] = [sentence.trim(), held];
+    if (most === words.length) break;
+  }
+  return best && best.length > 180 ? `${best.slice(0, best.lastIndexOf(" ", 176))} …` : best;
 }

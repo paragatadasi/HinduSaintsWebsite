@@ -11,12 +11,12 @@
   width: min(100%, 16em);
 }
 
-/* Nothing of what was found has a picture. */
-.prints:empty {
-  display: none;
+.all {
+  display: grid;
+  gap: var(--space-4);
 }
 
-.note .dot {
+.all p .dot {
   margin-right: 0.25em;
 }
 

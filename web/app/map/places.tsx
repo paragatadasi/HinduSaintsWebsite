@@ -1,86 +1,103 @@
 "use client";
 
 import clsx from "clsx";
-import { useDeferredValue, useMemo, useState } from "react";
+import { memo, useDeferredValue, useMemo, useState } from "react";
 import { Action } from "@/components/actions/action";
 import { PageLink } from "@/components/actions/page-link";
 import { SearchField } from "@/components/actions/search-field";
 import { nameOfYear } from "@/components/map/years";
 import { Print } from "@/components/pictures/print";
+import { Disclosure } from "@/components/reading/disclosure";
 import { SectionHead } from "@/components/type/section-head";
 import { groupBy } from "@/lib/group-by";
 import { find, prepare } from "@/lib/library/search";
-import type { AtlasPlace } from "./atlas";
+import { aboutOf, livingIn, type AtlasPlace, type AtlasSaint } from "./living";
 import styles from "./places.module.css";
 
 type Props = {
   places: AtlasPlace[];
+  saints: Record<string, AtlasSaint>;
   chosen?: string;
   year?: number;
-  /** Who belongs to a place, or who of them was alive in the chosen year. */
-  living: (place: AtlasPlace) => string[];
   onShow: (slug: string) => void;
   onAllEras: () => void;
 };
 
 /** Every place: those with a picture as prints, and then all of them by name, like the index of an atlas. */
-export function Places({ places, chosen, year, living, onShow, onAllEras }: Props) {
+export const Places = memo(function Places({ places, saints, chosen, year, onShow, onAllEras }: Props) {
   const [question, setQuestion] = useState("");
   const asked = useDeferredValue(question.trim());
-  const shelf = useMemo(() => prepare(places.map((place) => ({ ...place, about: place.region ? [place.region] : [] }))), [places]);
+  const shelf = useMemo(() => prepare(places.map((place) => ({ ...place, about: aboutOf(place, saints) }))), [places, saints]);
   const found = asked ? find(shelf, asked, Infinity) : places;
-  const shown = year === undefined ? found : found.filter((place) => living(place).length > 0);
-  const letters = groupBy(shown.toSorted((one, other) => one.title.localeCompare(other.title)), ({ title }) => title.normalize("NFD").charAt(0).toUpperCase());
+  const shown = year === undefined ? found : found.filter((place) => livingIn(place, saints, year).length > 0);
+  const printed = shown.filter(({ picture }) => picture);
 
   return (
     <section className={`page ${styles.places}`}>
       <SectionHead title="*Places*">
         <search className={styles.search}><SearchField label="Search places" value={question} onChange={(event) => setQuestion(event.target.value)} /></search>
       </SectionHead>
-      <ul className={`wall-prints ${styles.prints}`}>
-        {shown.filter(({ picture }) => picture).map(({ slug, title, region, ground, picture, href, more, pin }) => (
-          <li key={slug}><Print title={title} over={region} ground={ground} picture={picture} sizes="(width < 720px) 44vw, 16rem" chosen={slug === chosen} {...(more || !pin ? { action: "Visit", href } : { action: "On the map", onChoose: () => onShow(slug) })} /></li>
-        ))}
-      </ul>
-      {shown.length > 0 ? (
-        <>
-          <div className={styles.note}>
-            <p className="type-small quiet">{year !== undefined && `Alive in ${nameOfYear(year)}. `}<OnTheMap places={shown} /></p>
-            {year !== undefined && <Action onClick={onAllEras}>All eras</Action>}
-          </div>
-          <dl className={styles.index}>
-            {[...letters].map(([letter, names]) => (
-              <div key={letter}>
-                <dt className="type-title">{letter}</dt>
-                <dd>{names.map((place) => <Name key={place.slug} place={place} saints={living(place).length} chosen={place.slug === chosen} />)}</dd>
-              </div>
-            ))}
-          </dl>
-        </>
-      ) : (
+      {year !== undefined && shown.length > 0 && <div className={styles.note}><p className="type-action quiet">Saints living in {nameOfYear(year)}</p><Action onClick={onAllEras} tone="quiet" line>All eras</Action></div>}
+      {printed.length > 0 && (
+        <ul className="wall-prints">
+          {printed.map((place) => <li key={place.slug}><PlacePrint place={place} chosen={place.slug === chosen} onShow={onShow} /></li>)}
+        </ul>
+      )}
+      {!shown.length && (
         <div className={styles.none}>
           {found.length > 0 && year !== undefined
-            ? <><p className="type-lead">No saint of {found.length === 1 ? found[0].title : "these places"} was alive in {nameOfYear(year)}.</p><Action onClick={onAllEras} tone="accent">All eras</Action></>
+            ? <><p className="type-lead">No saint of {found.length === 1 ? found[0].title : "these places"} is known to have been living in {nameOfYear(year)}.</p><Action onClick={onAllEras} tone="quiet" line>All eras</Action></>
             : <><p className="type-lead">No place by that name.</p><Action href={`/search?q=${encodeURIComponent(asked)}`} arrow="right" tone="accent">Search everything for “{asked}”</Action></>}
         </div>
       )}
-      <p className="type-small quiet">Positions are approximate. Map after Bharatlas, LGD_States, 2024 (CC0 / CC BY 4.0).</p>
+      {/* Hundreds of names. Whoever has searched for one sees it at once, everybody else asks for them. */}
+      {asked
+        ? shown.length > 0 && <Index places={shown} chosen={chosen} />
+        : (
+          <Disclosure title={`All ${places.length} places by name`}>
+            <div className={styles.all}>
+              <p className="type-small quiet"><OnTheMap places={places} /></p>
+              <Index places={places} chosen={chosen} />
+            </div>
+          </Disclosure>
+        )}
+      <p className="type-small quiet">Positions are approximate, and a year says who was living then, not where. Map after Bharatlas, LGD_States, 2024 (CC0 / CC BY 4.0).</p>
       <p className="unseen" aria-live="polite">{asked && `${shown.length} found`}</p>
     </section>
   );
-}
+});
 
-function Name({ place: { title, region, href, pin }, saints, chosen }: { place: AtlasPlace; saints: number; chosen: boolean }) {
+/** It leads to the page of the place. Where that has nothing to read yet, it shows the place on the map. */
+const PlacePrint = memo(function PlacePrint({ place: { slug, title, region, ground, picture, href, more, pin }, chosen, onShow }: { place: AtlasPlace; chosen: boolean; onShow: Props["onShow"] }) {
+  const answer = more || !pin ? { action: "Visit", href } : { action: "On the map", onChoose: () => onShow(slug) };
+  return <Print title={title} over={region} ground={ground} picture={picture} sizes="(width < 720px) 44vw, 16rem" chosen={chosen} {...answer} />;
+});
+
+const Index = memo(function Index({ places, chosen }: Pick<Props, "places" | "chosen">) {
+  const letters = groupBy(places.toSorted((one, other) => one.title.localeCompare(other.title)), ({ title }) => title.normalize("NFD").charAt(0).toUpperCase());
+  return (
+    <dl className={styles.index}>
+      {[...letters].map(([letter, names]) => (
+        <div key={letter}>
+          <dt className="type-title">{letter}</dt>
+          <dd>{names.map((place) => <Name key={place.slug} place={place} chosen={place.slug === chosen} />)}</dd>
+        </div>
+      ))}
+    </dl>
+  );
+});
+
+const Name = memo(function Name({ place: { title, region, href, pin, saints }, chosen }: { place: AtlasPlace; chosen: boolean }) {
   return (
     <PageLink href={href} className={clsx(styles.name, chosen && styles.chosen)}>
       {pin && <i className={styles.dot} />}
       <span>
         {title}{region && <span className={styles.region}>, {region}</span>}
-        {saints > 1 && <span className={styles.saints}>{saints}<span className="unseen"> saints</span></span>}
+        {saints.length > 1 && <span className={styles.saints}>{saints.length}<span className="unseen"> saints</span></span>}
       </span>
     </PageLink>
   );
-}
+});
 
 /** How many of them have a dot, and how many still wait for one. A whole state is neither. */
 function OnTheMap({ places }: { places: AtlasPlace[] }) {

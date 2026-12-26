@@ -1,0 +1,233 @@
+/* Everything on the map is measured in its own units (projection.ts), so it is one composition at every size. */
+.map {
+  --unit: calc(100cqw / 900);
+
+  container-type: inline-size;
+  position: relative;
+  aspect-ratio: 9 / 10;
+  isolation: isolate;
+  /* Up and down belongs to the page, and so do two fingers. */
+  touch-action: pan-y pinch-zoom;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+
+/* Portraits stand beyond the country, too. The map answers as far as its sheet reaches (reach.ts). */
+.map::before {
+  content: "";
+  position: absolute;
+  inset: -2% -6%;
+}
+
+.looking {
+  cursor: pointer;
+}
+
+.land,
+.lines {
+  position: absolute;
+  inset: 0;
+}
+
+.lines {
+  overflow: visible;
+  stroke: color-mix(in srgb, var(--quiet) 60%, transparent);
+  fill: var(--quiet);
+}
+
+.lines g {
+  transition: opacity var(--quick), stroke var(--quick), fill var(--quick);
+}
+
+.lines line {
+  vector-effect: non-scaling-stroke;
+}
+
+.lines circle {
+  stroke: none;
+}
+
+.front {
+  stroke: var(--accent);
+  stroke-width: 1.5;
+  fill: var(--accent);
+}
+
+/* One sun for the whole map. It moves to whatever place is in front. */
+.sun,
+.place,
+.name {
+  position: absolute;
+  top: 0;
+  left: 0;
+  translate: calc(var(--x) * var(--unit) - 50%) calc(var(--y) * var(--unit) - 50%);
+}
+
+.sun {
+  display: grid;
+  place-items: center;
+  width: calc(80 * var(--unit));
+  aspect-ratio: 1;
+  border: var(--hairline) solid color-mix(in srgb, var(--accent) 60%, transparent);
+  border-radius: var(--round);
+  background-color: color-mix(in srgb, var(--accent) 9%, transparent);
+  pointer-events: none;
+  transition: translate calc(0.6 * var(--calm)) var(--settle);
+}
+
+.sun::before {
+  content: "";
+  width: 20%;
+  aspect-ratio: 1;
+  border-radius: var(--round);
+  background-color: var(--accent);
+}
+
+/* The whole map answers a touch and finds the nearest place, so none of them has to be hit. */
+.place {
+  display: grid;
+  width: calc(var(--slip) * var(--unit));
+  outline: none;
+  pointer-events: none;
+}
+
+.hand {
+  display: grid;
+  transition: scale calc(0.6 * var(--calm)) var(--settle), opacity var(--quick);
+}
+
+.slip {
+  grid-area: 1 / 1;
+  position: relative;
+  display: grid;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  outline: var(--hairline) solid var(--raised);
+  box-shadow: 0 0.1em 0.35em rgb(from var(--shade) r g b / 0.28);
+  rotate: -4deg;
+  transition: rotate calc(0.6 * var(--calm)) var(--settle), translate calc(0.6 * var(--calm)) var(--settle);
+}
+
+/* The first one lies on top, the others look out behind it on both sides. */
+.slip:nth-child(1) {
+  z-index: 2;
+}
+
+.slip:nth-child(2) {
+  z-index: 1;
+  rotate: 7deg;
+  translate: 47% 6%;
+}
+
+.slip:nth-child(3) {
+  rotate: -9deg;
+  translate: -45% 9%;
+}
+
+.chosen .hand {
+  scale: var(--chosen);
+}
+
+.chosen .slip:nth-child(1),
+.near .slip:nth-child(1) {
+  outline: calc(1.5 * var(--hairline)) solid var(--accent);
+}
+
+/* While one of them is looked at, the others step back. */
+.looking .hand {
+  scale: 0.88;
+  opacity: 0.62;
+}
+
+.looking .near .hand {
+  scale: var(--near);
+  opacity: 1;
+}
+
+.near .slip:nth-child(1) {
+  rotate: -2deg;
+}
+
+.near .slip:nth-child(2) {
+  rotate: 6deg;
+  translate: 78% 5%;
+}
+
+.near .slip:nth-child(3) {
+  rotate: -7deg;
+  translate: -78% 6%;
+}
+
+/* A place that is only a dot has its portraits as long as it is in front. */
+.quiet:not(.chosen, .near) .hand,
+.place.resting .hand {
+  scale: 0.5;
+  opacity: 0;
+}
+
+.lines .resting {
+  opacity: 0;
+}
+
+.place.chosen {
+  z-index: 1;
+}
+
+.place.near {
+  z-index: 2;
+}
+
+.place:focus-visible .slip:nth-child(1) {
+  outline-width: var(--stroke);
+}
+
+.name {
+  z-index: 3;
+  width: max-content;
+  padding: 0 0.4em;
+  background-color: color-mix(in srgb, var(--surface) 90%, transparent);
+  color: var(--quiet);
+  font: var(--type-small);
+  font-style: italic;
+  line-height: 1.25;
+  white-space: nowrap;
+  pointer-events: none;
+  animation: appear var(--quick);
+}
+
+.looking .name {
+  color: var(--accent);
+}
+
+.note {
+  color: var(--quiet);
+  font-style: normal;
+}
+
+/* For a finger, until it has done so once. */
+.hint {
+  position: absolute;
+  right: 19%;
+  bottom: 1.5%;
+  color: var(--quiet);
+  font: var(--type-small);
+  font-style: italic;
+  pointer-events: none;
+  transition: opacity var(--calm);
+}
+
+.known {
+  opacity: 0;
+}
+
+@media (hover: hover) {
+  .hint {
+    display: none;
+  }
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+}

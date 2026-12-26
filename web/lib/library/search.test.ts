@@ -1,6 +1,8 @@
 import assert from "node:assert/strict";
 import type { Route } from "next";
 import { test } from "node:test";
+import { plain } from "@/lib/design/titles";
+import { getCollections, getExperiences, searchLibrary } from ".";
 import { find, prepare, wordsOf } from "./search";
 
 const item = (title: string, more: Partial<{ names: string[]; about: string[]; text: string }> = {}) => ({ href: "/" as Route, kind: "Saint", title, ...more });
@@ -32,6 +34,8 @@ test("a place, or a word that stands only in the text, finds them too, and says 
   assert.equal(found.title, "Sri Shirdi Sai Baba");
   assert.equal(found.excerpt, "He tended the sacred fire at Dwarkamai.");
   assert.equal(find(shelf, "Shirdi")[0].excerpt, undefined);
+  // With several words, the sentence that holds most of them.
+  assert.equal(find(shelf, "body sound one silence")[0].excerpt, "Verily it is through sound that one penetrates into Silence.");
 });
 
 test("a short word has to stand alone in a text", () => {
@@ -49,4 +53,15 @@ test("nothing is found for nothing, and a long question does no harm", () => {
 test("honorifics do not count, unless they are all there is", () => {
   assert.deepEqual(wordsOf("Sri Ramana"), wordsOf("Ramana"));
   assert.equal(wordsOf("Sri").length, 1);
+});
+
+test("a heading does not run into the sentence below it", async () => {
+  const found = await searchLibrary("wearing gold ornaments");
+  assert.equal(found.find(({ href }) => href.endsWith("chaitanya-mahaprabhu"))?.excerpt, "Once, Nimai was wearing gold ornaments and was wandering outside.");
+});
+
+test("a collection comes before everything else of its name, and an experience is found by both of its names", async () => {
+  const first = async (question: string) => (await searchLibrary(question))[0]?.href;
+  for (const { title, href } of await getCollections()) assert.equal(await first(plain(title)), href);
+  for (const { title, name, href } of await getExperiences()) assert.deepEqual([await first(plain(title)), await first(name)], [href, href]);
 });

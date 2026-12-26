@@ -11,10 +11,4 @@ export const lifeOf = ({ born, samadhi }: { born?: DateOf; samadhi?: DateOf }): 
 
 export const aliveIn = ({ from, to }: Life, year: number) => from !== undefined && to !== undefined && from <= year && year <= to;
 
-/**
- * Every year in which a life began or ended, in order. Between two of them nothing changes, so a slider that stops at
- * these years never moves in vain, and has more room where many lived.
- */
-export const turningYears = (lives: Life[]) => [...new Set(lives.flatMap(({ from, to }) => (from === undefined || to === undefined ? [] : [from, to])))].toSorted((one, other) => one - other);
-
 export const nameOfYear = (year: number) => (year < 0 ? `${-year} BCE` : `${year}`);

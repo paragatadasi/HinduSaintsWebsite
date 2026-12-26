@@ -12,14 +12,12 @@ type Options = {
   room: Frame;
   /** Points a picture should not cover, if there is any other way. */
   points?: Spot[];
-  /** How far it stays away from them, and from its own place. Without a number, a little. */
-  clear?: number;
-  /** Parts of the map that belong to something else: a title, a smaller map. */
+  /** Parts of the map that belong to something else: a few words. */
   taken?: Frame[];
 };
 
 /** The middle of every picture, in the order of the places. */
-export function placePictures(places: Spot[], { size, room, points = [], clear, taken = [] }: Options): Spot[] {
+export function placePictures(places: Spot[], { size, room, points = [], taken = [] }: Options): Spot[] {
   const gap = size * 0.12;
   const positions = Array.from({ length: 24 * 14 }, (_, index) => {
     const angle = ((index % 24) * Math.PI) / 12;
@@ -33,8 +31,8 @@ export function placePictures(places: Spot[], { size, room, points = [], clear, 
     let cost = distance(at, place) / size;
     cost += 60 * outside(own, room);
     for (const frame of taken) cost += 60 * shared(own, frame, gap);
-    if (holds(own, place, clear ?? gap)) cost += 20;
-    for (const point of points) if (point !== place && holds(own, point, clear ?? gap / 2)) cost += 1.6;
+    if (holds(own, place, gap)) cost += 20;
+    for (const point of points) if (point !== place && holds(own, point, gap / 2)) cost += 1.6;
     places.forEach((other, position) => {
       if (position === index) return;
       const theirs = square(placed[position], size);
@@ -61,56 +59,6 @@ export function placePictures(places: Spot[], { size, room, points = [], clear, 
     if (!moved) break;
   }
   return placed.map(({ x, y }) => ({ x: Math.round(x), y: Math.round(y) }));
-}
-
-/** Where a name hangs on what it names. "above-right" begins at the left edge of the picture and runs on to the right. */
-export type Side = "above" | "below" | "right" | "left" | "above-right" | "above-left" | "below-right" | "below-left";
-
-type Named = {
-  name: string;
-  /** A picture or a dot, and how wide it is. */
-  at: Spot;
-  size: number;
-};
-
-type NameOptions = {
-  room: Frame;
-  /** The size of the type in units of the map. On a phone the map is small and the type is not, so ask for that. */
-  letter: number;
-  pictures?: Frame[];
-  points?: Spot[];
-  taken?: Frame[];
-  /** All names are seen at once, so they keep out of each other's way. */
-  together?: boolean;
-};
-
-/** The side on which each name covers least. The first one that is free is the best. */
-export function placeNames(marks: Named[], { room, letter, pictures = [], points = [], taken = [], together }: NameOptions): Side[] {
-  const others = [...pictures, ...taken];
-  return marks.map(({ name, at, size }) => {
-    const width = (name.length * 0.48 + 1) * letter;
-    const height = 1.5 * letter;
-    const half = size / 2;
-    const [across, above, below] = [-width / 2, -half - height, half];
-    const sides: Record<Side, Spot> = {
-      above: { x: across, y: above },
-      below: { x: across, y: below },
-      "above-right": { x: -half, y: above },
-      "above-left": { x: half - width, y: above },
-      "below-right": { x: -half, y: below },
-      "below-left": { x: half - width, y: below },
-      right: { x: half, y: -height / 2 },
-      left: { x: -half - width, y: -height / 2 }
-    };
-    const ranked = (Object.keys(sides) as Side[]).map((side, index) => {
-      const own: Frame = { x: at.x + sides[side].x, y: at.y + sides[side].y, width, height };
-      const covered = others.reduce((sum, frame) => sum + shared(own, frame), 0);
-      const cost = 0.02 * index + 3 * covered + 6 * outside(own, room) + 0.12 * points.filter((point) => holds(own, point, 0)).length;
-      return { side, own, cost };
-    }).toSorted((one, other) => one.cost - other.cost);
-    if (together) others.push(ranked[0].own);
-    return ranked[0].side;
-  });
 }
 
 export const square = ({ x, y }: Spot, size: number): Frame => ({ x: x - size / 2, y: y - size / 2, width: size, height: size });

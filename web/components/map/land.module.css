@@ -7,18 +7,8 @@
   stroke-linejoin: round;
 }
 
-.water {
-  stroke: color-mix(in srgb, var(--quiet) 20%, var(--surface));
-}
-
-.below {
-  stroke: var(--surface);
-}
-
 .ground {
-  fill: var(--land, color-mix(in srgb, var(--quiet) 7%, color-mix(in srgb, var(--star) 27%, var(--surface))));
-  stroke: color-mix(in srgb, var(--quiet) 80%, var(--surface));
-  stroke-width: 1.1;
+  fill: color-mix(in srgb, var(--text) 5%, color-mix(in srgb, var(--star) 26%, var(--surface)));
 }
 
 .state {
@@ -27,8 +17,8 @@
 }
 
 .borders {
-  stroke: color-mix(in srgb, var(--quiet) 40%, var(--surface));
-  stroke-width: 0.9;
+  stroke: color-mix(in srgb, var(--surface) 86%, transparent);
+  stroke-width: 1.3;
 }
 
 @keyframes appear {

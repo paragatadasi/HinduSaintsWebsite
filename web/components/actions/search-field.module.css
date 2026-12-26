@@ -6,11 +6,13 @@
   min-height: var(--size-touch);
   border-bottom: var(--hairline) solid var(--quiet);
   color: var(--quiet);
-  transition: border-color var(--quick), color var(--quick);
+  transition: border-color var(--quick), box-shadow var(--quick), color var(--quick);
 }
 
+/* A line of twice the weight says that the keyboard writes here. */
 .field:focus-within {
   border-color: var(--accent);
+  box-shadow: inset 0 calc(-1 * var(--hairline)) var(--accent);
   color: var(--accent);
 }
 
@@ -46,6 +48,24 @@
 .input::placeholder {
   color: var(--quiet);
   opacity: 1;
+}
+
+.large {
+  font: var(--type-lead);
+}
+
+.large .input {
+  padding-block: var(--space-3);
+}
+
+.large .input::placeholder {
+  font-style: italic;
+}
+
+@media (width >= 720px) {
+  .large {
+    font: var(--type-heading);
+  }
 }
 
 /*

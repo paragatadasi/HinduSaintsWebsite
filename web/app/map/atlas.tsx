@@ -1,47 +1,22 @@
 "use client";
 
-import { useMemo, useRef, useState } from "react";
+import { useCallback, useDeferredValue, useMemo, useRef, useState } from "react";
 import { Action } from "@/components/actions/action";
 import { Finder } from "@/components/actions/finder";
 import { Chosen } from "@/components/frame/chosen";
-import { IndiaMap, type MapPlace, type Sizes } from "@/components/map/india-map";
+import { drawLives, isOnLine } from "@/components/map/lives";
+import { LivesLine } from "@/components/map/lives-line";
 import { distance } from "@/components/map/projection";
-import { aliveIn, nameOfYear, type Life } from "@/components/map/years";
+import { SaintsMap, type SaintsPlace } from "@/components/map/saints-map";
+import { nameOfYear } from "@/components/map/years";
 import { useNamedDeck } from "@/components/movement/use-deck";
-import type { CoverSaint } from "@/components/pictures/cover";
 import { SmallCovers } from "@/components/shelves/small-covers";
 import { Lean } from "@/components/type/lean";
-import type { Ground, Picture } from "@/lib/library/schema";
 import styles from "./atlas.module.css";
+import { aboutOf, livingIn, type AtlasPlace, type AtlasSaint } from "./living";
 import { Places } from "./places";
-import { Years } from "./years";
 
-export type AtlasSaint = CoverSaint & Life & { shortName: string };
-export type AtlasPlace = {
-  slug: string;
-  title: string;
-  region?: string;
-  href: string;
-  /** A whole state is no point on a map. Its shape is tinted instead. */
-  state: boolean;
-  shape?: string;
-  ground: Ground;
-  picture?: Picture;
-  summary?: string;
-  /** Its page has something to read, and tells more than the map can. */
-  more: boolean;
-  saints: string[];
-  /** Absent for a place whose position is not known. */
-  pin?: Pick<MapPlace, "spot" | "side" | "print" | "named"> & { near: string[] };
-};
-
-type Props = {
-  places: AtlasPlace[];
-  saints: Record<string, AtlasSaint>;
-  /** The years the slider stops at. */
-  years: number[];
-  sizes: Sizes;
-};
+type Props = { places: AtlasPlace[]; saints: Record<string, AtlasSaint> };
 
 /** The visit begins at a place with a print, a text and two people. As long as it is not on the map, at the one with most people. */
 const FIRST = "dakshineswar-in";
@@ -50,87 +25,78 @@ const startOf = (places: AtlasPlace[]) => {
   return Math.max(0, places.indexOf(drawn.find(({ slug }) => slug === FIRST) ?? drawn[0]));
 };
 
+/** As many portraits stand beside a place. */
+const FACES = 3;
+
 /** The map, what was chosen on it, and the list of all places. One choice and one year hold for all three. */
-export function Atlas({ places, saints, years, sizes }: Props) {
+export function Atlas({ places, saints }: Props) {
   const map = useRef<HTMLDivElement>(null);
-  /** 0 is all eras, 1 the first of the years. */
-  const [stop, setStop] = useState(0);
-  const year = stop ? years[stop - 1] : undefined;
+  const lives = useMemo(() => [...new Set(places.flatMap(({ pin, saints: here }) => (pin ? here : [])))].map((slug) => ({ ...saints[slug], name: saints[slug].shortName })), [places, saints]);
+  const [year, setYear] = useState<number>();
   const deck = useNamedDeck(places.map(({ slug }) => slug), startOf(places), {
     beside: () => year?.toString(),
-    onAsked: (asked) => setStop(years.indexOf(Number(asked)) + 1)
+    onAsked: (asked) => setYear(isOnLine(drawLives(lives), Number(asked)) ? Number(asked) : undefined)
   });
 
   // Some names occur twice, and the region tells them apart.
-  const names = useMemo(() => places.map(({ slug, title, region }) => ({ key: slug, title: region ? `${title}, ${region}` : title })), [places]);
+  const names = useMemo(() => places.map((place) => ({ key: place.slug, title: place.region ? `${place.title}, ${place.region}` : place.title, about: aboutOf(place, saints) })), [places, saints]);
 
-  const living = (place: AtlasPlace) => (year === undefined ? place.saints : place.saints.filter((slug) => aliveIn(saints[slug], year)));
-  const awake = places.filter((place) => year === undefined || living(place).length > 0);
-  const chosen = awake.includes(places[deck.index]) ? places[deck.index] : nearestTo(places[deck.index], awake);
+  // A place chosen by hand comes back as soon as one of its saints was living.
+  const asked = places[deck.index];
+  const chosen = livingIn(asked, saints, year).length || year === undefined ? asked : closestTo(asked, places.filter((place) => place.pin && livingIn(place, saints, year).length));
 
-  const choose = (slug: string) => {
-    if (!awake.some((place) => place.slug === slug)) setStop(0);
-    deck.turnTo(places.findIndex((place) => place.slug === slug));
-  };
-  // What was chosen beside the map: the arrow keys go on from there.
-  const goTo = (slug: string) => {
+  const drawn = useMemo(() => places.flatMap((place): SaintsPlace[] => {
+    const { slug, title, pin, picture, saints: here } = place;
+    const living = livingIn(place, saints, year);
+    if (!pin) return [];
+    return [{ slug, name: title, ...pin, faces: living.slice(0, FACES).map((who) => ({ slug: who, ...saints[who] })), print: picture, note: here.length ? countOf(living.length, year) : undefined, resting: year !== undefined && !living.length }];
+  }).toSorted((one, other) => one.spot.y - other.spot.y), [places, saints, year]);
+
+  const { turnTo } = deck;
+  const choose = useCallback((slug: string) => {
+    const place = places.findIndex((other) => other.slug === slug);
+    setYear((now) => (livingIn(places[place], saints, now).length ? now : undefined));
+    turnTo(place);
+  }, [places, saints, turnTo]);
+  const showOnMap = useCallback((slug: string) => {
     choose(slug);
     map.current!.querySelector<HTMLElement>(`[data-place="${slug}"]`)?.focus({ preventScroll: true });
-  };
-  const show = (slug: string) => {
-    goTo(slug);
     map.current!.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
-  };
+  }, [choose]);
+  const showAllEras = useCallback(() => setYear(undefined), []);
 
-  const drawn = places
-    .flatMap((place) => (place.pin ? [{ slug: place.slug, name: place.title, ...place.pin, saints: living(place).length, resting: !awake.includes(place) }] : []))
-    .toSorted((one, other) => one.spot.y - other.spot.y);
-
+  // The wall below the map has hundreds of places. It follows when there is time, so a finger never waits for it.
+  const [calmYear, calmChosen] = [useDeferredValue(year), useDeferredValue(chosen?.slug)];
   return (
     <>
       <div className={`page beside ${styles.atlas}`}>
-        <div className={styles.sheet}>
-          <h1 className={`type-display ${styles.title}`}><Lean>Across *India*</Lean></h1>
-          <div className={styles.finder}><Finder label="Find a place" items={names} onChoose={choose} none="No place by that name." /></div>
-          <div ref={map} className={styles.map}><IndiaMap places={drawn} sizes={sizes} chosen={chosen?.slug} state={chosen?.shape} onChoose={choose} /></div>
-          <div className={styles.years}><Years years={years} stop={stop} onStop={setStop} places={awake.length} /></div>
+        <div className={styles.head}>
+          <h1 className={`type-title ${styles.title}`}><Lean>Across *India*</Lean></h1>
+          <div className={styles.finder}><Finder label="Find a place" tucked items={names} onChoose={choose} none="No place by that name." /></div>
         </div>
-        {chosen && <ChosenPlace place={chosen} people={living(chosen).map((slug) => ({ slug, ...saints[slug] }))} year={year} near={(chosen.pin?.near ?? []).flatMap((slug) => awake.find((place) => place.slug === slug) ?? [])} onChoose={goTo} />}
+        <div className={styles.sheet}>
+          <div ref={map} className={styles.map}><SaintsMap places={drawn} chosen={chosen?.slug} state={chosen?.shape} onChoose={choose} /></div>
+          <div className={styles.lives}><LivesLine lives={lives} year={year} onYear={setYear} /></div>
+        </div>
+        <div>
+          {chosen
+            ? <ChosenPlace place={chosen} people={livingIn(chosen, saints, year).map((slug) => ({ slug, ...saints[slug] }))} year={year} />
+            : <Nobody year={year!} onAllEras={showAllEras} />}
+        </div>
       </div>
-      <Places places={places} chosen={chosen?.slug} year={year} living={living} onShow={show} onAllEras={() => setStop(0)} />
+      <Places places={places} saints={saints} chosen={calmChosen} year={calmYear} onShow={showOnMap} onAllEras={showAllEras} />
     </>
   );
 }
 
-type ChosenProps = {
-  place: AtlasPlace;
-  /** Everybody who belongs to it, or everybody who was alive in the chosen year. */
-  people: Array<AtlasSaint & { slug: string }>;
-  year?: number;
-  near: AtlasPlace[];
-  onChoose: (slug: string) => void;
-};
+const countOf = (saints: number, year?: number) => `${saints} ${saints === 1 ? "saint" : "saints"}${year === undefined ? "" : ` living in ${nameOfYear(year)}`}`;
 
-function ChosenPlace({ place: { title, region, state, href, summary, pin, saints }, people, year, near, onChoose }: ChosenProps) {
-  const dated = people.find(({ from }) => from !== undefined);
-  const all = saints.length === 1 ? "1 saint" : `${saints.length || "No"} saints`;
-  const count = year === undefined ? all : `${people.length < saints.length ? `${people.length} of ${all}` : `${all},`} alive in ${nameOfYear(year)}`;
+function ChosenPlace({ place: { title, region, state, href, summary, pin, saints }, people, year }: { place: AtlasPlace; people: Array<AtlasSaint & { slug: string }>; year?: number }) {
   return (
     <Chosen
       title={title}
-      over={[state ? "The whole state" : region, count].filter(Boolean).join(" · ")}
-      actions={
-        <>
-          <Action href={href} tone="accent">Visit {title}</Action>
-          {dated && <Action href={`/timeline#${dated.slug}`}>{dated.shortName} on the timeline</Action>}
-          {near.length > 0 && (
-            <div className={styles.near}>
-              <p className="type-small quiet">Close by</p>
-              {near.map(({ slug, title: name }) => <Action key={slug} tone="quiet" onClick={() => onChoose(slug)}>{name}</Action>)}
-            </div>
-          )}
-        </>
-      }
+      over={[state ? "The whole state" : region, saints.length > 0 && countOf(people.length, year)].filter(Boolean).join(" · ")}
+      actions={<Action href={href} tone="quiet" line>Explore {title}</Action>}
     >
       {summary && <p className="type-body"><Lean>{summary}</Lean></p>}
       <SmallCovers saints={people} label={`Saints of ${title}`} />
@@ -139,9 +105,15 @@ function ChosenPlace({ place: { title, region, state, href, summary, pin, saints
   );
 }
 
-/** In a year in which nobody from the chosen place was alive, the nearest place with somebody steps in. */
-function nearestTo({ pin }: AtlasPlace, places: AtlasPlace[]): AtlasPlace | undefined {
-  const drawn = places.filter((place) => place.pin);
-  if (!pin || !drawn.length) return drawn[0] ?? places[0];
-  return drawn.toSorted((one, other) => distance(one.pin!.spot, pin.spot) - distance(other.pin!.spot, pin.spot))[0];
+/** A year between two lives. */
+function Nobody({ year, onAllEras }: { year: number; onAllEras: () => void }) {
+  return (
+    <Chosen title={nameOfYear(year)} over="Across India" actions={<Action onClick={onAllEras} tone="quiet" line>All eras</Action>}>
+      <p className="type-body">No life on this map has recorded dates that reach this year. Choose another year, or go back to all eras.</p>
+    </Chosen>
+  );
 }
+
+/** In a year in which nobody from the chosen place was living, the closest place with somebody steps in. */
+const closestTo = ({ pin }: AtlasPlace, others: AtlasPlace[]): AtlasPlace | undefined =>
+  (pin ? others.toSorted((one, other) => distance(one.pin!.spot, pin.spot) - distance(other.pin!.spot, pin.spot))[0] : others[0]);
