@@ -3,6 +3,7 @@
 import { useEffect, useRef, type KeyboardEvent, type PointerEvent, type ReactNode } from "react";
 import { vars } from "@/lib/design/vars";
 import styles from "./deck.module.css";
+import { landing } from "./landing";
 import { offsetOf, type DeckState } from "./use-deck";
 
 type Props = {
@@ -21,11 +22,14 @@ type Props = {
 /** How many cards beside the front one can be seen. The others are not there for anybody. */
 const REACH = 2;
 
-/** Parts of a card: a finger that moves less than the first only touched it, more than the second turns the deck. */
-const TOUCHED = 0.03;
-const ENOUGH = 0.16;
-/** Seconds a card would keep flying after a throw. */
-const THROW = 0.16;
+/** Pixels a finger moves before it is clear what it wants: less was only a touch. */
+const TOUCHED = 6;
+/** A thumb moves in an arc. Only somebody who goes up or down much more than sideways wants to scroll the page. */
+const STEEP = 1.3;
+/** Seconds a card keeps flying after a throw. A row of many posters is made for going through quickly. */
+const THROW = { fan: 0.16, turning: 0.16, row: 0.28 };
+/** Milliseconds. Whoever holds a card still before letting go does not throw it. */
+const STILL = 80;
 
 /**
  * Cards of which one lies in front. The deck follows the finger, the arrow keys, a trackpad and its own controls.
@@ -36,6 +40,8 @@ export function Deck({ deck, label, shape, cards }: Props) {
   const stage = useRef<HTMLUListElement>(null);
   const hand = useRef<{ x: number; y: number; card: number; moved: number; speed: number; last: { x: number; time: number }; held: boolean }>(null);
   const pull = useRef<{ by: number; settle?: ReturnType<typeof setTimeout> }>({ by: 0 });
+  /** The last touch was a pull. The click that Safari makes of it, some time later, must not open a card. */
+  const pulled = useRef(false);
   const focusFollows = useRef(false);
   const turnedFrom = useRef({ x: 0, y: 0 });
 
@@ -51,12 +57,15 @@ export function Deck({ deck, label, shape, cards }: Props) {
     stage.current?.style.setProperty("--at", String(value));
   };
   const rest = (by: number) => {
+    // It goes on from the speed of the hand, while a turn by a button begins and ends slowly.
+    stage.current?.toggleAttribute("data-let-go", true);
     show(at + by, false);
     if (by) turn(by);
   };
 
   const onPointerDown = ({ isPrimary, button, clientX: x, clientY: y, timeStamp: time, currentTarget }: PointerEvent<HTMLElement>) => {
     if (!isPrimary || button !== 0) return;
+    pulled.current = false;
     const card = currentTarget.firstElementChild!.clientWidth * (shape === "turning" ? 0.72 : 1);
     hand.current = { x, y, card, moved: 0, speed: 0, last: { x, time }, held: false };
   };
@@ -67,23 +76,23 @@ export function Deck({ deck, label, shape, cards }: Props) {
     if (!now) return;
     now.moved = (now.x - x) / now.card;
     if (!now.held) {
-      // Somebody who moves up or down wants to scroll the page.
-      if (Math.abs(y - now.y) > Math.abs(x - now.x)) return void (hand.current = null);
-      if (Math.abs(now.moved) < TOUCHED) return;
-      now.held = true;
+      const across = Math.abs(x - now.x);
+      const along = Math.abs(y - now.y);
+      if (Math.hypot(across, along) < TOUCHED) return;
+      if (along > STEEP * across) return void (hand.current = null);
+      now.held = pulled.current = true;
       currentTarget.setPointerCapture(pointerId);
     }
     if (time > now.last.time) now.speed = (0.6 * (now.last.x - x) * 1000) / (time - now.last.time) / now.card + 0.4 * now.speed;
     now.last = { x, time };
     show(at + now.moved, true);
   };
-  const onPointerUp = ({ type }: PointerEvent<HTMLElement>) => {
+  const onPointerUp = ({ type, clientX: x, timeStamp: time }: PointerEvent<HTMLElement>) => {
     const now = hand.current;
-    if (!now?.held) return void (hand.current = null);
-    const flown = Math.round(now.moved + now.speed * THROW);
-    rest(type === "pointercancel" ? 0 : flown || (Math.abs(now.moved) > ENOUGH ? Math.sign(now.moved) : 0));
-    // The click that ends a pull must not open a card.
-    setTimeout(() => (hand.current = null));
+    hand.current = null;
+    if (!now?.held) return;
+    if (type === "pointercancel") return rest(0);
+    rest(landing((now.x - x) / now.card, time - now.last.time > STILL ? 0 : now.speed, THROW[shape]));
   };
 
   const onKeyDown = (event: KeyboardEvent) => {
@@ -107,13 +116,21 @@ export function Deck({ deck, label, shape, cards }: Props) {
       show(at + now.by, true);
       clearTimeout(now.settle);
       now.settle = setTimeout(() => {
-        rest(Math.round(now.by) || (Math.abs(now.by) > ENOUGH ? Math.sign(now.by) : 0));
+        rest(landing(now.by));
         now.by = 0;
       }, 90);
     };
     element.addEventListener("wheel", onWheel, { passive: false });
     return () => element.removeEventListener("wheel", onWheel);
   });
+
+  // Once a finger pulls the deck, it is ours. Otherwise Safari takes it back for scrolling the page at the first slant.
+  useEffect(() => {
+    const element = stage.current;
+    const onTouchMove = (event: TouchEvent) => hand.current?.held && event.cancelable && event.preventDefault();
+    element?.addEventListener("touchmove", onTouchMove, { passive: false });
+    return () => element?.removeEventListener("touchmove", onTouchMove);
+  }, []);
 
   /** On a turntable cards also pass under a pointer that rests. Only one that really moves chooses. */
   const onHover = (card: number) => ({ pointerType, clientX: x, clientY: y, buttons }: PointerEvent) => {
@@ -134,8 +151,11 @@ export function Deck({ deck, label, shape, cards }: Props) {
         onPointerMove={onPointerMove}
         onPointerUp={onPointerUp}
         onPointerCancel={onPointerUp}
+        onTransitionEnd={({ propertyName, currentTarget }) => propertyName === "--at" && currentTarget.toggleAttribute("data-let-go", false)}
         onClickCapture={(event) => {
-          if (!hand.current?.held) return;
+          // A key that opens a card also makes a click, but one without a pointer.
+          if (!pulled.current || !event.detail) return;
+          pulled.current = false;
           event.preventDefault();
           event.stopPropagation();
         }}
