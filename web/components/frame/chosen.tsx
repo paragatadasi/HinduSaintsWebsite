@@ -23,7 +23,7 @@ type Props = {
 };
 
 /**
- * What somebody has just chosen on a map, on the timeline or in the sky. It stands beside the thing it was chosen from
+ * What somebody has just chosen on a map or in the sky. It stands beside the thing it was chosen from
  * (class "beside" in styles/layout.css), always in the same place and in the same order.
  */
 export function Chosen({ title, over, picture, children, actions, deck, one = "", ...rest }: Props) {
