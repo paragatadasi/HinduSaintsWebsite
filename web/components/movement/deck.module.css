@@ -8,6 +8,19 @@
   initial-value: 0;
 }
 
+/* In a fan: how far a card has risen under a mouse, and to which side it makes room for the one that has. */
+@property --risen {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+
+@property --room {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+
 .stage {
   display: grid;
   justify-content: center;
@@ -55,19 +68,50 @@
   --tilt: 6.6deg;
   --reach: 1.65;
 
+  container-type: inline-size;
   padding-bottom: var(--space-7);
 }
 
 .fan .card {
   --near: clamp(-1, var(--offset), 1);
+  --low: calc(min(var(--distance), 3) * 5.7%);
+  --size: calc(1 - 0.07 * min(var(--distance), 3));
+  --along: calc(var(--near) * var(--first-step) + (var(--offset) - var(--near)) * 82%);
+  /* As far out as a risen one can be without leaving the screen. */
+  --edge: calc(50cqw - 60%);
+  --back: max(var(--room), -1 * var(--room));
   /* 1 for a cover whose left edge lies under another one (.words in sheet.module.css). */
-  --aside: max(0, var(--near));
+  --aside: calc(max(0, var(--near)) * (1 - var(--risen)));
 
-  z-index: round(80 - 16 * var(--distance));
-  translate: calc(var(--near) * var(--first-step) + (var(--offset) - var(--near)) * 82%) calc(min(var(--distance), 3) * 5.7%);
+  z-index: round(80 - 16 * var(--distance) + 70 * var(--risen));
+  translate: calc(var(--along) * (1 - var(--risen)) + clamp(-1 * var(--edge), var(--along), var(--edge)) * var(--risen) + 6.5% * var(--room)) calc(var(--low) + 1.4% * var(--back));
   rotate: calc(var(--offset) * var(--tilt));
-  scale: calc(1 - 0.07 * min(var(--distance), 3));
+  scale: calc(var(--size) - 0.018 * var(--back));
   opacity: clamp(0, (var(--reach) + 0.25 - var(--distance)) * 4, 1);
+  box-shadow: none;
+  transition: --risen var(--calm) var(--settle), --room var(--calm) var(--settle);
+}
+
+/*
+ * The one a mouse points at comes out of the hand, along its own axis, nearly straight, and a little larger than the one in
+ * front. The sheet rises, and its place stays where it is, so the pointer never loses it.
+ */
+.fan .card[data-risen="true"] {
+  --risen: 1;
+}
+
+.fan .card > div {
+  position: relative;
+  z-index: var(--risen);
+  translate: 0 calc((var(--low) + 3%) / var(--size) * -1 * var(--risen));
+  rotate: calc(-0.82 * var(--offset) * var(--tilt) * var(--risen));
+  scale: calc(1 + (1.05 / var(--size) - 1) * var(--risen));
+  box-shadow: var(--shadow-print), 0 0.95em 1.8em -0.35em rgb(from var(--shade) r g b / calc(0.3 * var(--risen)));
+}
+
+/* It answers as a whole, also where its place shows below it. */
+.fan .card[data-risen="true"] a {
+  --up: 1;
 }
 
 @media (width >= 720px) {
