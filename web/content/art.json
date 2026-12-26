@@ -2831,5 +2831,13 @@
     "kind": "scene",
     "focus": { "x": 50, "y": 16 },
     "note": "Painted for this site with an image model on 26 December 2026. No saint is portrayed."
+  },
+  "/art/posters/essays/the-nine-nights-of-the-mother.webp": {
+    "width": 1200,
+    "height": 1800,
+    "alt": "A golden temple bell swings on a red cord.",
+    "kind": "scene",
+    "focus": { "x": 50, "y": 22 },
+    "note": "Painted for this site with an image model on 26 December 2026. No saint is portrayed."
   }
 }

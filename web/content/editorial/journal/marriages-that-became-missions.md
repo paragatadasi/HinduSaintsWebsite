@@ -2,7 +2,7 @@
 status: draft
 title: "Marriages that *became missions*"
 opening: "No two partnerships are the same, but all share a common theme: sincere recognition of the Divine in each other."
-ground: sky
+ground: petrol
 picture: /art/posters/essays/marriages-that-became-missions.webp
 posted: 2026-08-05
 saints: [sri-paramahansa-ramakrishna-2, sri-sarada-devi, sri-vijay-krishna-goswami, sri-yogmaya-devi, sri-anandamoyi-ma, sri-ramani-mohan-chakrabarti-later-bholanath, sri-sri-yogiraj-yogijeevan-goswami]
