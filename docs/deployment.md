@@ -80,6 +80,9 @@ until both sides have the same key, so the steps can be done one after the other
 If this app gets another address when the new website takes over the domain,
 `FEEDBACK_URL` has to follow it. An address inside the server's own network works
 as well. Changing the key or the address needs a restart, not a new build.
+`PUBLIC_SITE_URL` stays the address of the public site: *View public page* in the
+inbox opens the page there. Until the new website has that address, the page of
+a story does not exist there yet.
 
 A note that does not arrive is never thanked for. The new website then logs the
 status of the answer:
