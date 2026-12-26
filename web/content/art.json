@@ -3198,5 +3198,49 @@
     "kind": "scene",
     "focus": { "x": 50, "y": 22 },
     "note": "Painted for this site with an image model on 26 December 2026. No saint is portrayed."
+  },
+  "/art/portraits/karaikkal-ammaiyar.webp": {
+    "width": 1000,
+    "height": 1000,
+    "alt": "Karaikkal Ammaiyar smiles with half-closed eyes, her head shaven, her earlobes long. Old bronze, green with age.",
+    "kind": "statue",
+    "credit": "Bronze from Tamil Nadu, late 13th century, The Metropolitan Museum of Art, CC0",
+    "origin": "https://commons.wikimedia.org/wiki/File:MET_DT7391.jpg",
+    "face": [0.5014, 0.4639, 0.3696, 0.3696],
+    "ground": "forest",
+    "toned": true
+  },
+  "/art/portraits/andal.webp": {
+    "width": 610,
+    "height": 580,
+    "alt": "Andal, her hair tied in a high knot, with long earrings and a necklace. Old bronze.",
+    "kind": "statue",
+    "credit": "Bronze from the Madurai district, 14th century, Los Angeles County Museum of Art, public domain",
+    "origin": "https://commons.wikimedia.org/wiki/File:The_Saint_Andal_LACMA_M.86.94.2.jpg",
+    "face": [0.518, 0.5776, 0.3689, 0.3879],
+    "ground": "parchment",
+    "toned": false
+  },
+  "/art/portraits/akka-mahadevi.webp": {
+    "width": 470,
+    "height": 480,
+    "alt": "Akka Mahadevi looks up, covered in her long hair, prayer beads in one hand. Golden statue.",
+    "kind": "statue",
+    "credit": "Statue at Udathadi, photographed by Amarrg, CC BY-SA 4.0",
+    "origin": "https://commons.wikimedia.org/wiki/File:Akkamahadevi_Udathadi.JPG",
+    "face": [0.5106, 0.2625, 0.2894, 0.2833],
+    "ground": "oxblood",
+    "toned": false
+  },
+  "/art/portraits/molla.webp": {
+    "width": 170,
+    "height": 212,
+    "alt": "Molla in a yellow sari, her long black hair loose, bends over what she is writing. Painting on a stamp.",
+    "kind": "painting",
+    "credit": "Stamp of India Post, 2017, GODL-India",
+    "origin": "https://commons.wikimedia.org/wiki/File:Stamp_of_India_-_2017_-_Colnect_696297_-_Aatukuri_Molla.jpeg",
+    "face": [0.4765, 0.3019, 0.4235, 0.3396],
+    "ground": "parchment",
+    "toned": false
   }
 }
