@@ -1,5 +1,5 @@
 ---
-status: draft
+status: published
 name: Pandharpur
 region: Maharashtra
 picture: /art/prints/pandharpur.webp
@@ -16,7 +16,7 @@ sources:
     href: https://en.wikipedia.org/wiki/Pandharpur_Wari
 ---
 
-Here the Bhima curves like a crescent moon, and so people call it the Chandrabhaga. On its steps stands a temple of Pundalik. It is said that this saint was pressing his parents’ feet when Krishna came to see him. Unwilling to interrupt his service, he offered the Lord a brick to wait upon, and the Lord of the universe gladly waited. Pundalik asked only that he remain in this very form, as Vitthala.
+Here the Bhima curves like a crescent moon, and so people call it the Chandrabhaga. On its steps stands a temple of Pundalik. It is said that this saint was pressing his parents’ feet when Krishna came to see him. Unwilling to interrupt his service, he offered the Lord a brick to wait upon, and the Lord of the universe gladly waited. When offered a boon, Pundalik asked only that the Lord remain in this very form to bless future devotees. He stayed as Vitthala.
 
 Around seven hundred years ago, saints from many backgrounds gathered here, and their path became known as the Varkari tradition. Sri Janabai was a maidservant in the house of Sri Namdev’s family. Chokhamela often stood outside the temple doors from morning until late at night, and once Vitthala came out and led him in by the hand. Sri Narahari Sonar, a goldsmith, loved only Shiva, until he found him in Vitthala.
 

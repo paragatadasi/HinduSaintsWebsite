@@ -2,15 +2,21 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import type { ReactNode } from "react";
 import { Action } from "@/components/actions/action";
+import { Button } from "@/components/actions/button";
 import { Choices } from "@/components/actions/choices";
 import { IconButton } from "@/components/actions/icon-button";
 import { PageLink } from "@/components/actions/page-link";
 import { Save } from "@/components/actions/save";
 import { SearchField } from "@/components/actions/search-field";
 import { SunButton } from "@/components/actions/sun-button";
+import { Field, LongField } from "@/components/forms/field";
+import { Picks } from "@/components/forms/picks";
+import { Problem } from "@/components/forms/problem";
+import { Tick } from "@/components/forms/tick";
 import { Band } from "@/components/frame/band";
 import { Bar } from "@/components/frame/bar";
 import { Hero } from "@/components/frame/hero";
+import { LargeSun } from "@/components/frame/large-sun";
 import { Part } from "@/components/frame/part";
 import { PrintOpening } from "@/components/frame/print-opening";
 import { Scene } from "@/components/frame/scene";
@@ -66,7 +72,7 @@ import { entranceTo } from "@/lib/library/doors";
 import { firstWords } from "@/lib/library/text";
 import { getArt, getCollections, getEssays, getGreeting, getLines, getPlaces, getSaint, getSaints, getStories, getTraditions, pickSaints, type Place, type Saint } from "@/lib/library";
 import { isPreview } from "@/lib/stage";
-import { Choosing, Decks, OnALeaf, OnTheMap } from "./decks";
+import { Choosing, Decks, OnALeaf, OnASheet, OnTheMap } from "./decks";
 import styles from "./design.module.css";
 
 export const metadata: Metadata = { title: "Design system", robots: { index: false } };
@@ -76,9 +82,9 @@ const VOICES = {
   name: "A name in a list", lead: "The sentence below a title says what waits here.", reading: "Anything longer than a paragraph is set in this size, in lines of about seventy letters.",
   body: "Descriptions and captions.", action: "What can be touched", small: "15 October 1918", caps: "Story · Shirdi"
 };
-const GROUNDS = ["paper", "linen", "parchment", "sand", "charcoal", "oxblood", "ochre", "teal", "forest", "night", "terracotta", "madder", "celadon"];
+const GROUNDS = ["paper", "linen", "parchment", "sand", "charcoal", "dawn", "sunset", "oxblood", "ochre", "teal", "forest", "night", "terracotta", "madder", "celadon"];
 const POSTER_GROUNDS = ["marigold", "blush", "clay", "vermilion", "rose", "plum", "indigo", "sky", "petrol"];
-const ICONS: IconName[] = ["arrow-left", "arrow-right", "arrow-down", "arrow-out", "search", "bookmark", "bookmark-filled", "play", "close", "again", "plus", "life", "connections", "places", "stories", "experiences", "saint", "temple", "lamp", "sun", "dawn", "dusk", "night", "lotus"];
+const ICONS: IconName[] = ["arrow-left", "arrow-right", "arrow-down", "arrow-out", "check", "speech", "search", "bookmark", "bookmark-filled", "play", "close", "again", "plus", "life", "connections", "places", "stories", "experiences", "saint", "temple", "lamp", "sun", "dawn", "dusk", "night", "lotus"];
 
 /** Covers that are hard to set: the longest name, the shortest, no face found, no portrait at all. */
 const HARD = ["sri-shirdi-sai-baba", "sri-yogiji-maharajbaps-4th-guru-after-swaminarayn", "sri-sri-108-parampujya-mahant-sri-lakshman-dasji-maharaj", "sri-bhakta-ramadasu", "sri-anandamoyi-ma", "sri-ramana-maharishi"];
@@ -136,10 +142,22 @@ export default async function DesignPage() {
         </Row>
         <Row><Save item={{ href: "/design", title: "Design system", kind: "Page" }} /><Save bare item={{ href: "/design#bare", title: "Bare", kind: "Page" }} /><IconButton icon="arrow-left" label="Back" /><IconButton icon="arrow-right" label="On" ring /><IconButton icon="close" label="Close" ring disabled /><SunButton><span>Encounter <em>a saint</em></span></SunButton></Row>
         <Row><Choices label="Shown" chosen="/design" options={[{ label: "All", value: "/design" }, { label: "Read", value: "/stories" }, { label: "Watch", value: "/journal" }]} /></Row>
+        <Row><Button>Decline</Button><Button>Allow</Button><Button aria-pressed>The answer that was given</Button><Button filled>Send</Button><Button filled aria-disabled>Sending…</Button></Row>
         <div className={styles.narrow}><SearchField label="Search saints" name="q" /></div>
         <SearchField label="Search everything" name="q" large />
         <Row><OnALeaf saints={wall} /></Row>
         <Row>{ICONS.map((name) => <span key={name} className={styles.icon} title={name}><Icon name={name} /></span>)}</Row>
+      </Band>
+
+      <Band width="reading">
+        <SectionHead title="Something to *write*"><OnASheet><div className={styles.sheet}><h2 className="type-title" tabIndex={-1}>A sheet <em className="accent">beside</em> the page</h2><p className="type-body">The page stays in sight, and can still be scrolled.</p></div></OnASheet></SectionHead>
+        <div className={styles.form}>
+          <Picks question="One of a few" name="pick" first="b" options={[{ value: "a", label: "Another" }, { value: "b", label: "The one that is picked" }, { value: "c", label: "A third" }]} />
+          <LongField label="More than a few words" name="long" lines={3} placeholder="An example of what may stand here" />
+          <Field label="One line" optional name="line" defaultValue="Something that is not a link" problem="One sentence says what went wrong, and what helps." />
+          <Tick name="tick">A yes that the form cannot do without</Tick>
+          <Problem role="alert">When all of it went wrong, the sentence stands above the button.</Problem>
+        </div>
       </Band>
 
       <Bar>
@@ -177,6 +195,11 @@ export default async function DesignPage() {
         <SectionHead title="Faces and *lines*" />
         <Row>{wall.slice(0, 6).map((saint) => <Medallion key={saint.slug} name={saint.name} portrait={saint.portrait} />)}<Medallion name={blank.name} ground="teal" /><Medallion name={baba.name} portrait={baba.portrait} size="var(--size-sun)" printed /></Row>
         <Row>{[...wall.slice(0, 11), blank].map((saint) => <span key={saint.slug} className={styles.stamp}><Face name={saint.name} portrait={saint.portrait} /></span>)}</Row>
+      </Band>
+
+      <Band>
+        <SectionHead title="The large *sun*" />
+        <div className={styles.sun}><LargeSun><p className="type-title"><Lean>May every story become a *doorway.*</Lean></p></LargeSun></div>
       </Band>
 
       <Band>

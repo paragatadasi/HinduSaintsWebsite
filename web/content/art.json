@@ -409,40 +409,6 @@
     "focus": { "x": 62, "y": 55 },
     "note": "Opens Home. Study: blockprint.png (2172 × 724), whole width, no filter. Made for the study: no real place. 2000 × 667 px: a larger original is needed for anything wider."
   },
-  "/art/scenes/about-anandamayi-ma.webp": {
-    "width": 1440,
-    "height": 1205,
-    "alt": "Anandamayi Ma with long dark hair, dressed in white. Black and white photograph.",
-    "kind": "photograph",
-    "focus": { "x": 49, "y": 34 },
-    "face": [0.4875, 0.3369, 0.2743, 0.3278],
-    "note": "About, version “photographs”: the opening. Study: cover-ma.jpg, rows 0–1205 of 1800. Name and dates begin below. The published portrait is the same photograph, 1200 × 1006 px."
-  },
-  "/art/scenes/about-vivekananda.webp": {
-    "width": 476,
-    "height": 647,
-    "alt": "Swami Vivekananda in a dark turban and a light robe, a dark sash over his shoulder. Black and white photograph.",
-    "kind": "photograph",
-    "focus": { "x": 55, "y": 35 },
-    "face": [0.5693, 0.3648, 0.3088, 0.2272],
-    "note": "About, version “photographs”. Study: cover-vivek.jpg (slide 10 of his published profile), columns 324–800, rows 699–1346. His published portrait is a different, coloured picture. Only 476 × 647 px: a larger original is needed."
-  },
-  "/art/scenes/about-sitaramdas.webp": {
-    "width": 1200,
-    "height": 849,
-    "alt": "Sri Sitaramdas Omkarnath laughs. He has a long white beard and a white mark on his forehead. Black and white photograph.",
-    "kind": "photograph",
-    "face": [0.5059, 0.3836, 0.3565, 0.5038],
-    "note": "About, version “photographs”. The published portrait, hindusaints.org/media/media/2026-07-31/sri-sitaramdas-omkarnath-portrait-42c4e5fb-0715-4873-9b30-23c44e0799de.jpg. The study has it in 1000 × 708 px. The page may as well use the portrait of the saint's own record. Only 1200 × 849 px: a larger original is needed."
-  },
-  "/art/scenes/about-bholanath.webp": {
-    "width": 666,
-    "height": 790,
-    "alt": "Bholanath with long white hair and a long white beard, a garland of flowers around his neck. Black and white photograph.",
-    "kind": "photograph",
-    "face": [0.4098, 0.4017, 0.3659, 0.3084],
-    "note": "About, version “photographs”. The published portrait, hindusaints.org/media/media/2026-08-01/sri-ramani-mohan-chakrabarti-bholanath-portrait-e39fe700-b55e-4345-8a4d-2f1ea2ee2f23.jpg. The study has it in 666 × 790 px. The page may as well use the portrait of the saint's own record. Only 666 × 790 px: a larger original is needed."
-  },
   "/art/prints/vraj-2.webp": {
     "width": 1254,
     "height": 1254,
@@ -3517,5 +3483,143 @@
     "origin": "https://commons.wikimedia.org/wiki/File:Swami_Sivananda_Swami_Vishnudevananda_am_Ganges.jpg",
     "face": [0.6198, 0.225, 0.145, 0.13],
     "note": "For Sit with me. Cut from a photograph in which Swami Vishnudevananda stands beside him. The portrait of his profile has a painted sky."
+  },
+  "/art/about/guruji.webp": {
+    "width": 1353,
+    "height": 1507,
+    "alt": "Paramahamsa Vishwananda, laughing. Black and white photograph.",
+    "kind": "photograph",
+    "credit": "Bhakti Marga",
+    "note": "Opens About. The organisation's own photograph, the one hindusaints.org/about shows under “Our Guruji”. The designer cut it out of the team's composite by colour alone and set it to neutral grey: no AI, the face is unchanged. The team confirmed on 26 December 2026 that it can be used. It is the only picture of Guruji on this site. Never generate or alter one."
+  },
+  "/art/about/sun.svg": {
+    "width": 1280,
+    "height": 1280,
+    "alt": "",
+    "kind": "print",
+    "note": "The red sun behind Guruji. Drawn in lines by sun() of the design study (about.js), so it is sharp at any size. The disc is 78 % as wide as the file, the rest is room for the rays."
+  },
+  "/art/about/rays.svg": {
+    "width": 1280,
+    "height": 1280,
+    "alt": "",
+    "kind": "print",
+    "note": "The rays around that sun, in a file of the same size, so that they can open after it has risen."
+  },
+  "/art/about/sri-anandamoyi-ma.webp": {
+    "width": 909,
+    "height": 1136,
+    "alt": "Anandamayi Ma with long dark hair, dressed in white, looks at the visitor. Black and white photograph.",
+    "kind": "photograph",
+    "focus": { "x": 50, "y": 20 },
+    "note": "One of the ten photographs side by side on About. Archive, cover-ma.jpg of the design study (the published portrait is the same photograph). Cut around the face as in the design study (sit-ma.webp): columns 252–1161, rows 14–1150. All ten are printed in the same warm black and white, nothing else has changed."
+  },
+  "/art/about/sri-lahiri-mahasaya.webp": {
+    "width": 960,
+    "height": 1194,
+    "alt": "Lahiri Mahasaya sits with crossed legs, his hands folded in his lap, his eyes almost closed. Black and white photograph.",
+    "kind": "photograph",
+    "focus": { "x": 50, "y": 20 },
+    "credit": "Taken before 1895, photographer unknown",
+    "origin": "https://commons.wikimedia.org/wiki/File:Lahiri_Mahasaya.jpg",
+    "note": "One of the ten photographs side by side on About. Out of /art/portraits/sri-lahiri-mahasaya-photograph.webp. Cut around the face as in the design study (sit-lahiri.webp): columns 30–1128, rows 91–1457. All ten are printed in the same warm black and white, nothing else has changed."
+  },
+  "/art/about/sri-sarada-devi.webp": {
+    "width": 502,
+    "height": 627,
+    "alt": "Sarada Devi sits in a white sari that covers her hair, her hands in her lap. Black and white photograph.",
+    "kind": "photograph",
+    "focus": { "x": 50, "y": 20 },
+    "note": "One of the ten photographs side by side on About. Out of /art/portraits/sri-sarada-devi.webp. Cut around the face as in the design study (sit-sar.webp): columns 0–502, rows 0–627. All ten are printed in the same warm black and white, nothing else has changed."
+  },
+  "/art/about/sri-vijay-krishna-goswami.webp": {
+    "width": 721,
+    "height": 900,
+    "alt": "Vijay Krishna Goswami with matted hair, a white beard and many strings of beads. Black and white photograph.",
+    "kind": "photograph",
+    "focus": { "x": 50, "y": 20 },
+    "note": "One of the ten photographs side by side on About. Archive, the published portrait. Cut around the face as in the design study (sit-gos.webp): columns 193–914, rows 0–900. All ten are printed in the same warm black and white, nothing else has changed."
+  },
+  "/art/about/sri-paramahansa-ramakrishna-2.webp": {
+    "width": 960,
+    "height": 1200,
+    "alt": "Ramakrishna sits with crossed legs, his hands folded in his lap, and smiles. Black and white photograph.",
+    "kind": "photograph",
+    "focus": { "x": 50, "y": 20 },
+    "credit": "Abinash Chandra Dna",
+    "origin": "https://commons.wikimedia.org/wiki/File:Ramakrishna.jpg",
+    "note": "One of the ten photographs side by side on About. Out of /art/portraits/sri-paramahansa-ramakrishna-photograph.webp. Cut around the face as in the design study (sit-ram.webp): columns 34–1292, rows 0–1572. All ten are printed in the same warm black and white, nothing else has changed."
+  },
+  "/art/about/sri-shirdi-sai-baba.webp": {
+    "width": 535,
+    "height": 668,
+    "alt": "Shirdi Sai Baba sits on the ground, a cloth around his head, his cheek on his hand. Black and white photograph.",
+    "kind": "photograph",
+    "focus": { "x": 50, "y": 20 },
+    "credit": "Taken before 1918, photographer unknown",
+    "origin": "https://commons.wikimedia.org/wiki/File:Shirdi_Sai_Baba_3.jpg",
+    "note": "One of the ten photographs side by side on About. Out of /art/portraits/sri-shirdi-sai-baba-2.webp. Cut around the face as in the design study (sit-sai.webp): columns 0–535, rows 67–735. All ten are printed in the same warm black and white, nothing else has changed."
+  },
+  "/art/about/sri-ramani-mohan-chakrabarti-later-bholanath.webp": {
+    "width": 630,
+    "height": 788,
+    "alt": "Bholanath with long white hair and a long white beard, a garland of flowers around his neck. Black and white photograph.",
+    "kind": "photograph",
+    "focus": { "x": 50, "y": 20 },
+    "note": "One of the ten photographs side by side on About. Archive, the published portrait. Cut around the face as in the design study (sit-bhola.webp): columns 17–647, rows 0–788. All ten are printed in the same warm black and white, nothing else has changed."
+  },
+  "/art/about/sri-swami-vivekananda.webp": {
+    "width": 476,
+    "height": 595,
+    "alt": "Swami Vivekananda in a dark turban and a light robe, a dark sash over his shoulder. Black and white photograph.",
+    "kind": "photograph",
+    "focus": { "x": 50, "y": 20 },
+    "note": "One of the ten photographs side by side on About. Archive, slide 10 of his published profile. Only 476 px wide: a larger original is needed. Cut around the face as in the design study (sit-vivek.webp): columns 0–476, rows 7–602. All ten are printed in the same warm black and white, nothing else has changed."
+  },
+  "/art/about/sri-gondavalekar-maharaj.webp": {
+    "width": 541,
+    "height": 670,
+    "alt": "Gondavalekar Maharaj sits with a garland around his neck, a string of beads in his hand. Black and white photograph.",
+    "kind": "photograph",
+    "focus": { "x": 50, "y": 20 },
+    "note": "One of the ten photographs side by side on About. Out of /art/portraits/sri-gondavalekar-maharaj.webp. Cut around the face as in the design study (sit-gond.webp): columns 20–561, rows 0–670. All ten are printed in the same warm black and white, nothing else has changed."
+  },
+  "/art/about/sri-sitaramdas-omkarnath.webp": {
+    "width": 685,
+    "height": 848,
+    "alt": "Sitaramdas Omkarnath laughs. He has a long white beard and a white mark on his forehead. Black and white photograph.",
+    "kind": "photograph",
+    "focus": { "x": 50, "y": 20 },
+    "note": "One of the ten photographs side by side on About. Archive, the published portrait. Cut around the face as in the design study (sit-sitaram.webp): columns 304–989, rows 0–848. All ten are printed in the same warm black and white, nothing else has changed."
+  },
+  "/art/portraits/sri-swami-kaleshwar-photograph.webp": {
+    "width": 1300,
+    "height": 1460,
+    "alt": "Swami Kaleshwar in a white shirt, his head a little to the side, looks at the visitor. Color photograph.",
+    "kind": "photograph",
+    "credit": "Press office of his ashram in Penukonda, CC BY-SA 4.0",
+    "origin": "https://commons.wikimedia.org/wiki/File:Sri_Kaleshawr_top.tiff",
+    "face": [0.5115, 0.5075, 0.4154, 0.4534],
+    "note": "For Sit with me. The file has 2373 × 1696 px and names the press office of Penukonda as its source. The person who put it on Wikimedia Commons in 2010 released it under CC BY-SA 4.0, so the credit has to be shown. Commons holds no letter of the ashram about it. Cut inside the edge of the print."
+  },
+  "/art/portraits/sri-upasani-maharaj-photograph.webp": {
+    "width": 750,
+    "height": 717,
+    "alt": "Upasani Maharaj sits on the step of a veranda, a rough cloth around his waist, leaning on one arm. Old photograph.",
+    "kind": "photograph",
+    "credit": "Taken about 1930, photographer unknown",
+    "origin": "https://commons.wikimedia.org/wiki/File:Upasni_18.jpg",
+    "face": [0.51, 0.2315, 0.1453, 0.198],
+    "note": "For Sit with me. Public domain: he died in 1941, and for photographs taken in India before 1958 the term ended 50 years after they were made. The scan came to Wikimedia Commons from meherbabatravels.com. Cut to the edge of the print."
+  },
+  "/art/portraits/sri-hazrat-babajan-photograph.webp": {
+    "width": 726,
+    "height": 928,
+    "alt": "Hazrat Babajan sits on the ground beside a tree, dressed in white, her cheek on her hand. Old photograph.",
+    "kind": "photograph",
+    "credit": "Taken before 1931, photographer unknown",
+    "origin": "https://commons.wikimedia.org/wiki/File:Hazrat_Babajan_2.jpg",
+    "face": [0.4966, 0.2683, 0.2135, 0.1961],
+    "note": "For Sit with me. Public domain: she died in 1931, and for photographs taken in India before 1958 the term ended 50 years after they were made. The same photograph is a plate with her name in the Meher Baba Journal, vol. 1, no. 4 (February 1939). The dots are those of the printed page."
   }
 }

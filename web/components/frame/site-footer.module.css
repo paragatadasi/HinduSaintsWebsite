@@ -1,6 +1,8 @@
+/* It ends above the cookie notice, so its last line can be reached while that is there. */
 .footer {
   padding: var(--space-8) var(--page-edge) max(var(--space-6), env(safe-area-inset-bottom));
   border-top: var(--hairline) solid var(--line);
+  border-bottom: var(--notice, 0) solid transparent;
 }
 
 .top,

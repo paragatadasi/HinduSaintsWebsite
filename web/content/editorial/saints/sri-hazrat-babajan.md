@@ -1,6 +1,7 @@
 ---
 status: published
 shortName: Hazrat Babajan
+photograph: /art/portraits/sri-hazrat-babajan-photograph.webp
 words:
   - text: Come and sit near me.
     status: published

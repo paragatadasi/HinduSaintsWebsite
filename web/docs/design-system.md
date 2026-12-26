@@ -28,6 +28,7 @@ A ground is a colour with everything that is written on it. They are in `styles/
 | `linen` | A band that is only a little apart from the page. Never a cover |
 | `sand` | The band of quotations. Never a cover |
 | `charcoal` | Old photographs, black and white as they are, as on About. Never a cover |
+| `dawn` `sunset` | The light around the large red sun, and that sun with words on it: About, and where a letter has arrived. Never a cover |
 | `oxblood` `ochre` `teal` `forest` `night` | Covers, prints, and one dark band on a page |
 | `marigold` `blush` `clay` `vermilion` `rose` `plum` `indigo` `sky` `petrol`, with `parchment` `forest` `celadon` | Posters of stories, essays and collections, and the openings of their pages. They are seen from afar and may be strong |
 | `terracotta` `madder` `celadon` | Only where a painting goes on into the page: Ashtavinayak, the Twelve Forests, the Lotus Pond |
@@ -148,6 +149,7 @@ people scroll, on a phone it ends at a whole line, and *Read more* shows it at o
 | the name of a part, with a tool at the other end | `SectionHead`, `quiet` where it only leads on |
 | parts of a record at their own addresses | `Ribbon`, and `Part` around what one of them holds. A part with nothing in it is not offered, and a single one needs no ribbon |
 | the people of a place or a tradition | `People`. One or two are introduced, more stand as a wall |
+| the large red sun, with a few words on it | `LargeSun`. It sets at the end of About, and `rises` where something has been given |
 | what is told about a saint, a place or a tradition | `Told`: two posters with their first words, and the rest as links |
 | ways into what is not a text: a room to sit in, a pilgrimage, the pond | `Doors`: one landscape across the page (`Entrance`), and up to four quiet links below it. `lib/library/doors.ts` decides which experience belongs most closely to the page. There is never a second landscape |
 | all stories and essays, or all places and traditions, of a collection | `PosterWall`, `PrintWall`. A poster on the wall says Story, Essay or Watch, not whose story it is |
@@ -155,6 +157,7 @@ people scroll, on a phone it ends at a whole line, and *Read more* shows it at o
 | places and traditions without a picture | `Names`, with the faces of their saints |
 | further reading that stays quiet | `LineShelf`, with `getLines(records)` |
 | the end of a story, a film or an essay | `Around`: more like it, and then quietly where it is collected, its people, its places |
+| the small picture of anything in the library | `Thumb` |
 | one saint | `Cover`, with `inDeck` where one card lies in front: only that one shows an arrow. Small and in a sentence: `Medallion`, among hundreds: `Face`. With `glimpse` a cover shows that small file until its own has come |
 | a saint to sit with, as a flower on the water | `Lotus`, with one set of pictures for all of them (`getLilies()`). `flowersFor(people)` in `lib/design/pond.ts` says which flower is whose, where it lies, and who comes in the next turn |
 | water, and small lights above it | `Ripples` and `Lights`. They fill the box they stand in |
@@ -163,18 +166,23 @@ people scroll, on a phone it ends at a whole line, and *Read more* shows it at o
 | one place or tradition, as a link or as a choice | `Print` |
 | the door to an experience | `Arch`, only on Experiences. In it stands a print, or `Doorway`: the first scene of a pilgrimage |
 | a few saints and the sun, as on Home and Saints | `Encounter` |
-| cards of which one lies in front | `Deck` with `useDeck` and `DeckControls`. `useNamedDeck` where what was chosen should stand in the address (`/map#puri`). `fan` for faces, `turning` for collections, `row` for stories, `dissolve` for photographs above each other. A row without an end is mixed by colour first: `assorted(posters)` |
+| cards of which one lies in front | `Deck` with `useDeck` and `DeckControls`. `useNamedDeck` where what was chosen should stand in the address (`/map#puri`). `fan` for faces, `turning` for collections, `row` for stories. A row without an end is mixed by colour first: `assorted(posters)` |
 | a shelf that runs on beyond the edge | `Rail`, `quiet` at the end of a text |
 | any other window that a finger or a trackpad pulls sideways | `feel()` from `components/movement/hand.ts`. The page still scrolls up and down over it |
 | to choose on a map or in the sky | the class `beside`: the picture first, then `Chosen` with the one that was chosen |
 | the people of what was chosen, inside of `Chosen` | `SmallCovers` |
 | how lives are connected | `Lives`, above open water at night. With a `title` it is the whole constellation and has a bar of its own, with `of` the part of it around one saint |
 | a list or an explanation over the page, until it is put away | `Leaf` |
+| something that takes a while and speaks of the page, beside it | `Sheet` |
+| to let somebody write to us about a page | `InvitesFeedback` on that page, once. It brings the speech bubble into the header |
 | India with the portraits of the saints beside their places | `SaintsMap`. A year on `LivesLine` says who was living then |
 | one place on the map, where it has no print to open with | `PlaceMap` |
 | all pictures of somebody | `Gallery` |
 | a film | `Film`. With `fills` it has the whole screen of a phone while it plays, and the text about it comes up over it. A link that promises "Watch" goes through `toWatch()` (`lib/params.ts`), and the film begins on arrival |
 | words that do something | `Action`. With an arrow when it leads on, with the lotus when it leads to sitting with somebody, in the accent colour when it is the one thing to do |
+| to decide or to send something | `Button`. Two answers of equal weight are both only framed, and with `aria-pressed` the given one has a tick. `filled` is the one thing a form is there for |
+| to write something, in a form | `Field` for one line, `LongField` for more. `Picks` for one of a few, `Tick` for a yes. What is wrong with a field stands below it and is handed to it as `problem` |
+| to say what went wrong, and what helps | `Problem`, right where it is. With `role="alert"` it speaks of the whole form |
 | a card or a drawing that leads somewhere | `PageLink` around it. `later` if it stands on every page |
 | a drawing that does something | `IconButton` |
 | our sign | `Mark`, beside the name in the header and the footer. The icon of the browser is the same drawing |

@@ -1,0 +1,50 @@
+.sky {
+  position: relative;
+  isolation: isolate;
+  container-type: inline-size;
+  display: grid;
+  align-content: end;
+  justify-items: center;
+  height: 100%;
+  overflow: clip;
+  text-align: center;
+}
+
+.sun {
+  position: absolute;
+  top: var(--high, 13%);
+  left: 50%;
+  z-index: -1;
+  width: var(--wide, 74cqw);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  translate: -50%;
+}
+
+/* They have the colours of the sun, and it is what they stand on. */
+.words {
+  display: grid;
+  justify-items: center;
+  background: none;
+  text-wrap: balance;
+}
+
+.rising .sun {
+  animation: rise var(--slow) var(--settle) backwards;
+}
+
+.rising .words {
+  animation: appear var(--calm) var(--calm) ease-out backwards;
+}
+
+@keyframes rise {
+  from {
+    translate: -50% 78%;
+  }
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+}

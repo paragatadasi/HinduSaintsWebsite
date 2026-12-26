@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Action } from "@/components/actions/action";
 import { Save } from "@/components/actions/save";
+import { InvitesFeedback } from "@/components/feedback/invites-feedback";
 import { Band } from "@/components/frame/band";
 import { PosterOpening } from "@/components/frame/poster-opening";
 import { Remember } from "@/components/frame/remember";
@@ -46,6 +47,7 @@ export default async function EssayPage({ params }: PageProps<"/journal/[slug]">
         </Outlined>
       </Band>
       <Around of={essay} />
+      <InvitesFeedback href={href} />
       <Remember reading={href} />
       {draft && <DraftMark />}
     </>

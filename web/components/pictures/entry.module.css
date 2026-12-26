@@ -7,34 +7,6 @@
   border-top: var(--hairline) solid var(--line);
 }
 
-.picture {
-  display: block;
-  aspect-ratio: 4 / 5;
-  overflow: hidden;
-}
-
-.picture > * {
-  scale: var(--closer);
-  transition: scale var(--calm) var(--settle);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .picture > * {
-    scale: none;
-  }
-}
-
-/* The same quiet lotus as on a cover or a print without a picture. */
-.picture > svg {
-  position: absolute;
-  inset: 0;
-  width: 58%;
-  height: auto;
-  margin: auto;
-  color: var(--accent);
-  opacity: 0.7;
-}
-
 .words {
   display: grid;
   gap: var(--space-1);

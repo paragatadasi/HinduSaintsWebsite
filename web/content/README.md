@@ -147,4 +147,4 @@ old one, browsers go on showing the old picture for a month.
   “Tradition tells that …”: in English somebody tells a story, and says that something happened.
 - Belonging to the same group is never written as a meeting.
 - Nothing about the museum's rooms, vitrines or relics belongs here.
-- No picture of Guruji. The dedication on About is text until the team supplies its own artwork.
+- One picture of Guruji: the organisation's own photograph, which opens About. Nobody generates, redraws or alters one.

@@ -1,6 +1,7 @@
 ---
 status: published
 shortName: Ramana Maharshi
+places: [tamil-nadu]
 photograph: /art/portraits/sri-ramana-maharishi-photograph.webp
 words:
   - text: Stillness is the sole requisite for the realisation of the Self as God.

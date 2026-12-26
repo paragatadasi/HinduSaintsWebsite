@@ -1,19 +1,19 @@
 "use client";
 
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import { Action } from "@/components/actions/action";
 import { Finder } from "@/components/actions/finder";
 import { Chosen } from "@/components/frame/chosen";
 import { Leaf } from "@/components/frame/leaf";
+import { Sheet } from "@/components/frame/sheet";
 import { LivesLine } from "@/components/map/lives-line";
 import { SaintsMap, type SaintsPlace } from "@/components/map/saints-map";
 import type { Life } from "@/components/map/years";
 import { Deck } from "@/components/movement/deck";
-import { Counter, DeckControls } from "@/components/movement/deck-controls";
+import { DeckControls } from "@/components/movement/deck-controls";
 import { Encounter } from "@/components/movement/encounter";
 import { useDeck, useNamedDeck } from "@/components/movement/use-deck";
 import { Cover, type CoverSaint } from "@/components/pictures/cover";
-import { Crop } from "@/components/pictures/crop";
 import { Medallion } from "@/components/pictures/medallion";
 import { Picture } from "@/components/pictures/picture";
 import type { Place } from "@/lib/library/records";
@@ -22,15 +22,12 @@ import styles from "./design.module.css";
 export function Decks({ greeting, saints }: Record<"greeting" | "saints", Array<CoverSaint & { slug: string }>>) {
   const turning = useDeck(7);
   const row = useDeck(saints.length);
-  const sinking = useDeck(4);
   const cards = saints.map((saint) => ({ key: saint.slug, name: saint.name, card: <Cover saint={saint} inDeck sizes="20rem" /> }));
-  const photographs = saints.filter(({ portrait }) => portrait).slice(0, 4).map(({ slug, name, portrait }) => ({ key: slug, name, card: <Crop of={portrait!} framing="opening" sizes="20rem" /> }));
   return (
     <div className={styles.decks}>
       <Encounter saints={greeting}><Action href="/saints" tone="accent" line>All saints</Action></Encounter>
       <div><Deck shape="turning" label="Collections" deck={turning} cards={cards.slice(0, 7)} /><DeckControls deck={turning} one="collection" /></div>
       <div><Deck shape="row" label="Stories" deck={row} cards={cards} /><DeckControls deck={row} one="story" /></div>
-      <div className={styles.dissolving} data-ground="charcoal"><Deck shape="dissolve" label="Photographs" deck={sinking} cards={photographs} /><DeckControls deck={sinking} one="photograph"><Counter deck={sinking} /></DeckControls></div>
     </div>
   );
 }
@@ -60,6 +57,17 @@ export function OnALeaf({ saints }: { saints: Array<CoverSaint & { slug: string 
       <Leaf title="Some *names*" open={open} onClose={() => setOpen(false)}>
         <ul>{saints.map(({ slug, name }) => <li key={slug} className="type-name">{name}</li>)}</ul>
       </Leaf>
+    </>
+  );
+}
+
+/** Something that takes a while, on a sheet beside the page. */
+export function OnASheet({ children }: { children: ReactNode }) {
+  const [open, setOpen] = useState(false);
+  return (
+    <>
+      <Action line onClick={() => setOpen(true)}>Lay a sheet beside this page</Action>
+      <Sheet label="A sheet" open={open} onClose={() => setOpen(false)}>{children}</Sheet>
     </>
   );
 }

@@ -26,7 +26,7 @@ export const PosterGround = z.enum(["parchment", "marigold", "blush", "clay", "v
 export type Pigment = "terracotta" | "madder";
 
 /** What a part of a page can lie on: the page itself, the warm band of quotations, or a cover colour. */
-export type PageGround = z.infer<typeof Ground> | "paper" | "sand" | "linen" | "charcoal";
+export type PageGround = z.infer<typeof Ground> | "paper" | "sand" | "linen" | "charcoal" | "dawn" | "sunset";
 
 /** Percent of the picture's width and height. */
 const Point = z.object({ x: z.number().min(0).max(100), y: z.number().min(0).max(100) });

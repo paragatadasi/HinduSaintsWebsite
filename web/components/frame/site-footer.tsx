@@ -1,6 +1,9 @@
 import { Action } from "@/components/actions/action";
 import { PageLink } from "@/components/actions/page-link";
+import { ContactUs } from "@/components/feedback/ways";
+import { takesFeedback } from "@/lib/feedback/takes";
 import { SITE } from "@/lib/site";
+import { CookieSettings } from "./cookies";
 import { Mark } from "./mark";
 import styles from "./site-footer.module.css";
 
@@ -24,7 +27,7 @@ export function SiteFooter() {
           {WAYS.map(({ title, to }) => (
             <section key={title}>
               <h2 className="type-action"><em className="accent">{title}</em></h2>
-              <ul>{to.map(([label, href]) => <li key={href}><Action href={href}>{label}</Action></li>)}</ul>
+              <ul>{to.map(([label, href]) => <li key={href}>{href === SITE.contact && takesFeedback ? <ContactUs /> : <Action href={href}>{label}</Action>}</li>)}</ul>
             </section>
           ))}
         </nav>
@@ -33,6 +36,7 @@ export function SiteFooter() {
         <p className="type-small quiet">© {SITE.year} {SITE.company}. All rights reserved.</p>
         <Action href={SITE.imprint} tone="quiet">Imprint</Action>
         <Action href={SITE.privacy} tone="quiet">Privacy policy</Action>
+        <CookieSettings />
       </div>
     </footer>
   );

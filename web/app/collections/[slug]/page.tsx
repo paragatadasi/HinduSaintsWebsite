@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Save } from "@/components/actions/save";
+import { InvitesFeedback } from "@/components/feedback/invites-feedback";
 import { Band } from "@/components/frame/band";
 import { Part } from "@/components/frame/part";
 import { PosterOpening } from "@/components/frame/poster-opening";
@@ -45,6 +46,7 @@ export default async function CollectionPage({ params }: PageProps<"/collections
       {saints.length > 0 && <Part title="Saints"><People saints={saints} /></Part>}
       {places.length + traditions.length > 0 && <Part title="Places and *traditions*"><PrintWall of={[...places, ...traditions]} /></Part>}
       {sources.length > 0 && <Band width="reading"><Sources sources={sources} /></Band>}
+      <InvitesFeedback href={href} />
       <Remember reading={href} />
       {draft && <DraftMark />}
     </>

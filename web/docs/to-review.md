@@ -8,8 +8,8 @@ What came up while building, for the people who can answer it. A slug leads to i
 ### Before a draft is published
 
 The team approved the profiles and the connections on 25 December 2026. On the 26th it approved 23 stories, 3 films, 10 essays,
-2 collections, one pilgrimage, 15 places, 15 circles, ten sayings, and the lives of five Sikh Gurus and of Sanatana Goswami.
-Still drafts: 35 stories, 7 films, 18 essays, 11 collections, 1 pilgrimage, 13 places, 13 traditions, 3 circles and 15 quotations, and the
+2 collections, one pilgrimage, 17 places, 15 circles, ten sayings, and the lives of five Sikh Gurus and of Sanatana Goswami.
+Still drafts: 35 stories, 7 films, 18 essays, 11 collections, 1 pilgrimage, 11 places, 13 traditions, 3 circles and 15 quotations, and the
 pictures of 27 more places and 5 more traditions. Other drafts wait in `content/later/`.
 
 The editors read, change and approve them on a review page outside this repository. What they change comes back into
@@ -54,7 +54,7 @@ on the review page. This concerns more than one text:
 - **Names in more than one spelling.** Titles come from the archive, and its own texts often spell them differently: Haridas
   and Haridasa, Vijay and Bijoy Krishna, Maharishi and Maharshi, SriYukteshwar and Yukteswar, "Annamacharua" and
   Annamacharya, Dharmaraj and Dharamraj, Chakrabarti and Chakravorty. The short names here follow the texts.
-- **25 saints can be sat with,** 10 of them on the live site until the 15 new quotations are approved. Four of these are for
+- **28 saints can be sat with,** 13 of them on the live site until the 15 new quotations are approved. Four of these are for
   painted places: Ramakrishna, Ramana Maharshi, Neem Karoli Baba and Sitaramdas Omkarnath. The well-known sentence of Bhagavan
   Nityananda about the heart is a trademark of the SYDA Foundation, so he has a verse of the Chidakasha Gita instead.
 
@@ -179,12 +179,12 @@ picture has to be found.
   and were made with an image model. The eight murtis and the twelve lilas are on the review page, for somebody who knows their
   faces, hands and ornaments. The temples are simplified, and the groves are no real places.
 - **Photographs in *Sit with me*** have 600 pixels or more on their shorter side. The smallest are those of Mirra Alfassa, Sarada
-  Devi, Narayan Maharaj, Bholanath and Ramana Maharshi. Hazrat Babajan (490 px wide), Upasani Maharaj (486) and Swami Kaleshwar
-  (391) have words that are approved, but no photograph large enough. With larger scans they can come back. The one of Sitaramdas
-  Omkarnath cuts off the top of his hair, and no better one was found.
-- **Small photographs on About:** Vivekananda (476 px wide), Bholanath (666) and Gondavalekar Maharaj (720). Larger scans would
-  help on a laptop. Of Vivekananda and Gondavalekar Maharaj there are larger ones now, but other photographs
-  (`public/art/portraits/*-photograph.webp`).
+  Devi, Narayan Maharaj, Bholanath and Ramana Maharshi. The one of Sitaramdas Omkarnath cuts off the top of his hair, and no
+  better one was found. The one of Hazrat Babajan is the scan of a printed page, so its dots can be seen from near. A sharper one
+  of her, below a tree, is the cover of a booklet of the Avatar Meher Baba Trust that claims copyright for itself.
+- **Small photographs on About:** Vivekananda (476 px wide), Sarada Devi (502), Shirdi Sai Baba (535), Gondavalekar Maharaj
+  (541) and Bholanath (630). On a laptop with a fine screen the one that opens is 920 px wide, so larger scans would help. Of
+  Vivekananda and Gondavalekar Maharaj there are larger ones, but other photographs (`public/art/portraits/*-photograph.webp`).
 - **The six suns of the constellation,** their light on the water, and one tone for all portraits there.
 - **Few pictures have a credit yet:** only the portraits, photographs and posters with a picture from Wikimedia Commons. `credit` in
   `content/art.json` shows it below a picture, and `origin` leads to where it comes from.
@@ -194,8 +194,13 @@ picture has to be found.
 - **The rights** to all pictures of the archive, among them those of Bhagavan Nityananda and Mirra Alfassa in *Sit with me*, and to
   what the ten films use: the first clip and the music of `avadhoots-today`, the recording in `on-the-swing`, the music of the
   others.
+- **The photograph of Swami Kaleshwar** in *Sit with me* is on Wikimedia Commons under CC BY-SA 4.0, with the press office of his
+  ashram as its source. There is no letter of the ashram with it. A short question to Penukonda would make it certain.
 - **Seven reels since 30 July 2026 are missing here,** because Instagram does not hand them out, probably because of licensed
   music: 30 July, 3, 15 and 21 August, 5 September, 9 October and 18 November. The team would need the original files.
 - **The credit of the map** of India: Bharatlas, LGD_States, 2024, CC0 or CC BY 4.0. No exact address is recorded.
 - **What the law asks for:** see [decisions.md](decisions.md), "Before this can replace the live site".
+- **The way of a note into the inbox:** see [decisions.md](decisions.md), "Where notes go". Names and addresses of people
+  who write to us pass through this site and are not kept here. How many notes came from one address is counted for ten minutes
+  and only in memory (`lib/feedback/limit.ts`), as hindusaints.org does it.
 - **The live site runs on Next.js 15,** which receives security fixes until 31 January 2027.

@@ -61,6 +61,7 @@
     --width-wall: 92rem; /*     1840 there, no wall of large covers is wider. It stands in the middle */
     --width-reading: 41rem; /*    656, about 70 letters */
     --width-lead: 34rem; /*       544, a sentence under a title */
+    --width-sheet: 35rem; /*      560, a sheet beside the page */
     --width-tile: 9.5rem; /*      152, the narrowest cover on a wall */
     --width-cover: clamp(15.875rem, 14.6446rem + 5.048vw, 19.1875rem); /*   254 → 307, the front cover of a fan */
     --width-poster: clamp(15.875rem, 13.7625rem + 8.667vw, 21.5625rem); /*  254 → 345, a poster in a row */
@@ -83,6 +84,8 @@
     --round: 62.5rem;
     --shadow-print: 0 1rem 1.6875rem -0.625rem rgb(54 38 20 / 0.333), 0 0.1875rem 0.5rem rgb(44 20 15 / 0.07);
     --shadow-float: 0 0.75rem 2.25rem -0.5rem rgb(54 38 20 / 0.3), 0 0.125rem 0.375rem rgb(44 20 15 / 0.09);
+    --shadow-band: 0 -1.125rem 3.125rem rgb(47 25 14 / 0.11);
+    --shadow-sheet: -1.25rem 0 5rem rgb(27 13 5 / 0.22);
     --shade: #401a0c; /*     below a sheet that comes forward (components/pictures/answer.module.css) */
 
     /* What lies above what. */
@@ -192,6 +195,30 @@
     --accent: #f0c77e;
     --line: rgb(255 230 188 / 0.21);
     --marked: rgb(246 213 144 / 0.24);
+    color-scheme: dark;
+  }
+
+  /* The light around the large red sun, on About and where a letter has arrived. Not a cover colour. */
+  [data-ground="dawn"] {
+    --surface: #ffedc8;
+    --raised: #fff7e4;
+    --text: #2c231e;
+    --quiet: #714636;
+    --accent: #ac402c;
+    --line: rgb(89 52 35 / 0.22);
+    --marked: rgb(172 64 44 / 0.2);
+    color-scheme: light;
+  }
+
+  /* That sun itself, with words on it. */
+  [data-ground="sunset"] {
+    --surface: #c4301f;
+    --raised: #a92a1b;
+    --text: #fff5e0;
+    --quiet: #fff0d6;
+    --accent: #fff2c2;
+    --line: rgb(255 236 204 / 0.4);
+    --marked: rgb(255 226 160 / 0.32);
     color-scheme: dark;
   }
 
@@ -395,8 +422,11 @@
   :root {
     --sun: #ac402c;
     --sun-light: #ce5a3d;
+    --sun-high: #d6382a; /*  behind Guruji on About, and the second of his two words (public/art/about/sun.svg) */
     --on-sun: #fff5e0;
     --star: #f3be75;
+    /* What went wrong in a form. Forms only stand on light grounds. */
+    --wrong: #a3211a;
     /* What stands in the painted landscapes besides the sun (components/landscape/). */
     --moon: #f8ecc9;
     --pole: #3b2417;

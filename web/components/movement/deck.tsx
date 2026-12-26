@@ -14,10 +14,8 @@ type Props = {
    * fan      covers held in a hand. The front one opens, the others come forward when they are touched or a mouse rests on them.
    * turning  the same on a turntable, for the collections on Home.
    * row      posters side by side, straight. Each of them opens at once.
-   * dissolve photographs above each other, as large as the place they are given. One sinks into the ground while the next
-   *          comes out of it.
    */
-  shape: "fan" | "turning" | "row" | "dissolve";
+  shape: "fan" | "turning" | "row";
   cards: Array<{ key: string; name: string; card: ReactNode }>;
 };
 
@@ -29,7 +27,7 @@ const TOUCHED = 6;
 /** A thumb moves in an arc. Only somebody who goes up or down much more than sideways wants to scroll the page. */
 const STEEP = 1.3;
 /** Seconds a card keeps flying after a throw. A row of many posters is made for going through quickly. */
-const THROW = { fan: 0.16, turning: 0.16, row: 0.28, dissolve: 0.16 };
+const THROW = { fan: 0.16, turning: 0.16, row: 0.28 };
 /** Milliseconds. Whoever holds a card still before letting go does not throw it. */
 const STILL = 80;
 
@@ -66,10 +64,8 @@ export function Deck({ deck, label, shape, cards }: Props) {
     return () => clearTimeout(now.asks);
   }, []);
 
-  /** Pixels a hand moves for one turn. Photographs above each other need no way as long as they are wide. */
-  const wayOf = (element: Element) => element.firstElementChild!.clientWidth * (shape === "dissolve" ? 0.5 : 1);
-  /** Nobody leafs through photographs that dissolve: one pull brings the next one and never a third. */
-  const within = (by: number) => (shape === "dissolve" ? Math.min(1, Math.max(-1, by)) : by);
+  /** Pixels a hand moves for one turn. */
+  const wayOf = (element: Element) => element.firstElementChild!.clientWidth;
 
   /** Shows the deck between two cards while a hand holds it. React knows only where it comes to rest. */
   const show = (value: number, held: boolean) => {
@@ -106,6 +102,13 @@ export function Deck({ deck, label, shape, cards }: Props) {
     }, MEANT);
   };
 
+  const onPointerLeave = ({ clientX: x, clientY: y }: PointerEvent<HTMLElement>) => {
+    const { x: lastX, y: lastY, asks } = mouse.current;
+    // A card that turned away from below a resting mouse has not made it leave. Whoever does, and comes back, is heard again.
+    if (Math.hypot(x - lastX, y - lastY) < TREMBLE) clearTimeout(asks);
+    else turned(0, 0);
+  };
+
   const onPointerDown = ({ isPrimary, button, clientX: x, clientY: y, timeStamp: time, currentTarget }: PointerEvent<HTMLElement>) => {
     clearTimeout(mouse.current.asks);
     if (!isPrimary || button !== 0) return;
@@ -119,7 +122,7 @@ export function Deck({ deck, label, shape, cards }: Props) {
     if (!buttons) hand.current = null;
     const now = hand.current;
     if (!now) return pointAt(event);
-    now.moved = within((now.x - x) / now.card);
+    now.moved = (now.x - x) / now.card;
     if (!now.held) {
       const across = Math.abs(x - now.x);
       const along = Math.abs(y - now.y);
@@ -138,7 +141,7 @@ export function Deck({ deck, label, shape, cards }: Props) {
     if (!now?.held) return;
     turned(x, y);
     if (type === "pointercancel") return rest(0);
-    rest(within(landing((now.x - x) / now.card, time - now.last.time > STILL ? 0 : now.speed, THROW[shape])));
+    rest(landing((now.x - x) / now.card, time - now.last.time > STILL ? 0 : now.speed, THROW[shape]));
   };
 
   const onKeyDown = (event: KeyboardEvent) => {
@@ -160,7 +163,7 @@ export function Deck({ deck, label, shape, cards }: Props) {
       event.preventDefault();
       turned(event.clientX, event.clientY);
       const now = pull.current;
-      now.by = within(now.by + event.deltaX / wayOf(element));
+      now.by += event.deltaX / wayOf(element);
       show(at + now.by, true);
       clearTimeout(now.settle);
       now.settle = setTimeout(() => {
@@ -183,7 +186,7 @@ export function Deck({ deck, label, shape, cards }: Props) {
   // Hands and keys move the deck as a whole. What can be opened inside it is a link or a button of its own.
   /* oxlint-disable jsx-a11y/no-noninteractive-element-interactions */
   return (
-    <section className={shape === "dissolve" ? styles.whole : undefined} aria-label={label} aria-roledescription="carousel" onKeyDown={onKeyDown}>
+    <section aria-label={label} aria-roledescription="carousel" onKeyDown={onKeyDown}>
       <ul
         ref={stage}
         className={`${styles.stage} ${styles[shape]}`}
@@ -192,7 +195,7 @@ export function Deck({ deck, label, shape, cards }: Props) {
         onPointerMove={onPointerMove}
         onPointerUp={onPointerUp}
         onPointerCancel={onPointerUp}
-        onPointerLeave={() => clearTimeout(mouse.current.asks)}
+        onPointerLeave={onPointerLeave}
         onTransitionEnd={({ propertyName, currentTarget }) => propertyName === "--at" && currentTarget.toggleAttribute("data-let-go", false)}
         onClickCapture={(event) => {
           // A key that opens a card also makes a click, but one without a pointer.

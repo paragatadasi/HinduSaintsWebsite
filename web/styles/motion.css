@@ -3,9 +3,13 @@
  * crosses over quickly, so nobody waits for the site. Without support for view transitions pages simply change.
  */
 
-/* The header stays where it is while a page changes below it. */
+/* The header stays where it is while a page changes below it, and so does the cookie notice above it. */
 .site-header {
   view-transition-name: site-header;
+}
+
+.cookie-notice {
+  view-transition-name: cookie-notice;
 }
 
 ::view-transition-group(site-header) {
@@ -13,11 +17,18 @@
   animation: none;
 }
 
-::view-transition-old(site-header) {
+::view-transition-group(cookie-notice) {
+  z-index: 11;
+  animation: none;
+}
+
+::view-transition-old(site-header),
+::view-transition-old(cookie-notice) {
   display: none;
 }
 
-::view-transition-new(site-header) {
+::view-transition-new(site-header),
+::view-transition-new(cookie-notice) {
   animation: none;
 }
 

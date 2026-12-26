@@ -1,6 +1,7 @@
 ---
 status: published
 shortName: Swami Kaleshwar
+photograph: /art/portraits/sri-swami-kaleshwar-photograph.webp
 words:
   - text: When you start to love yourself, you can love somebody else.
     status: published
