@@ -3242,5 +3242,16 @@
     "face": [0.4765, 0.3019, 0.4235, 0.3396],
     "ground": "parchment",
     "toned": false
+  },
+  "/art/portraits/nammalvar.webp": {
+    "width": 1000,
+    "height": 1000,
+    "alt": "Nammalvar smiles, his hair tied in a round knot above a band of beads, curls on both sides of his face. Dark stone.",
+    "kind": "statue",
+    "credit": "Stone figure from Nanjangud, 11th century, Government Museum, Bangalore, photographed by Ranjithsiji, CC BY-SA 3.0",
+    "origin": "https://commons.wikimedia.org/wiki/File:Government_Museum_Bangalore_DSC_5659.jpg",
+    "face": [0.4991, 0.422, 0.3629, 0.3629],
+    "ground": "oxblood",
+    "toned": true
   }
 }

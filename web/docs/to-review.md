@@ -57,12 +57,13 @@ the review page, each with everybody who belongs to it:
 
 - **Incarnations of Dattatreya:** him and twelve others. One of our own posts or lives calls each of them so.
 - **The Datta tradition:** the same thirteen, and thirteen who belong to it as gurus, disciples, poets or wandering monks.
-- **Poets of bhakti:** 42 who sang in eight languages. Andal is the only Alvar in the library. The Sikh Gurus are poets, too, but
-  have a circle of their own, and Shyama Shastri and Vyasatirtha belong to *Songs of the South*.
+- **Poets of bhakti:** 44 who sang in eight languages. Of the twelve Alvars, Nammalvar, Periyalvar and Andal are here, none of
+  them with a page yet, and Periyalvar without a portrait. The Sikh Gurus are poets, too, but have a circle of their own, and
+  Shyama Shastri and Vyasatirtha belong to *Songs of the South*.
 
 ### The relations
 
-All 389 are published, and each has a link to where it is told: 319 lead to sources outside, 25 to a life on our own site, 45
+All 392 are published, and each has a link to where it is told: 322 lead to sources outside, 25 to a life on our own site, 45
 only to one of our posts. This is left for a curator:
 
 - **Tradition and history differ,** and the words say so. Is the tone right? Samarth Ramdas and Shivaji, Ramananda with
