@@ -69,7 +69,7 @@ His disciples asked what would become of them. The tree that Guru Nanak had plan
 
 ## “Baba Bakale”
 
-When the end was near, tradition tells, he asked for five coins and a coconut, the signs by which one Guru hands on his office to the next. He was too weak to get up. He moved his hand in a circle three times, as if he were walking around his successor in reverence, and said only two words: “Baba Bakale,” the Baba in Bakala.
+When the end was near, it is said, he asked for five coins and a coconut, the signs by which one Guru hands on his office to the next. He was too weak to get up. He moved his hand in a circle three times, as if he were walking around his successor in reverence, and said only two words: “Baba Bakale,” the Baba in Bakala.
 
 In the village of Bakala lived his great-uncle [Tegh Bahadur](/saints/guru-tegh-bahadur-ji), the youngest son of Guru Hargobind. But the Guru had not spoken his name, and it would take months before all the Sikhs knew whom he had meant.
 

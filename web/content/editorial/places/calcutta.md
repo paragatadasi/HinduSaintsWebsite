@@ -1,5 +1,5 @@
 ---
-status: draft
+status: published
 name: Calcutta
 region: West Bengal
 picture: /art/prints/calcutta.webp

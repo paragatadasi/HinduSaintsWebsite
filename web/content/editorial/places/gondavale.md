@@ -1,5 +1,5 @@
 ---
-status: draft
+status: published
 name: Gondavale
 region: Maharashtra
 at: { latitude: 17.67, longitude: 74.61 }
@@ -16,7 +16,7 @@ sources:
     href: https://www.zpsatara.gov.in/en/places-centres/man-taluka/
 ---
 
-The village lies in the region called Man, where drought is never far away, on the road from Satara to Pandharpur. Its temple of Rama began as an addition to the house of Sri Gondavalekar Maharaj, and soon people of every kind came to it as pilgrims. Giving food to all alike, called *annadan*, is as much a part of the worship here as the Divine Name. A few steps lead down to the saint’s *samadhi*, his resting place, built where his last rites were performed.
+The village lies in the region called Man, where drought is never far away, on the road from Satara to Pandharpur. Its temple of Rama began as an addition to the house of Sri Gondavalekar Maharaj, and soon people of every kind came to it as pilgrims. Giving food to all alike (called *annadan*) is as much a part of the worship here as the Divine Name. A few steps lead down to the saint’s *samadhi*, his resting place, built where his last rites were performed.
 
 At the tender age of twelve, Gondavalekar Maharaj left his small village of Gondavale in search of his spiritual master. He found him in Sri Tukaram Chaitanya, who blessed him with the Name of Rama. On his guru’s instruction he spent nine years traveling India before returning to live as a simple householder. During a devastating famine he fed thousands. Through his presence, the village became a center of devotion, with Rama at its heart.
 

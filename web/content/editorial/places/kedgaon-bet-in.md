@@ -1,5 +1,5 @@
 ---
-status: draft
+status: published
 name: Kedgaon Bet
 region: Maharashtra
 at: { latitude: 18.39, longitude: 74.36 }
@@ -22,4 +22,4 @@ sources:
 
 At the beginning of the twentieth century this was a lonely place where wild animals roamed. It is said that Narayan Maharaj came by and overheard two birds. Rama himself had stayed here during his exile, they said, and one day this land would give food and peace to thousands. So he bought it, and in 1913 the building of the temple began.
 
-Narayan Maharaj followed the Dattatreya tradition, and his teaching was simple: remember God with love in every moment. He is also remembered in the pilgrimage to the eight temples of Ganesha. At Siddhatek, one of the eight, he is said to have attained enlightenment.
+Narayan Maharaj followed the Dattatreya tradition, and his teaching was simple: remember God with love in every moment.

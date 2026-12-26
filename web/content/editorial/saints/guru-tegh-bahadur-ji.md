@@ -64,7 +64,7 @@ On the way home, on 21 March 1664, he visited [Guru Har Krishan](/saints/guru-ha
 
 Whom had he meant? Twenty-two men, tradition says, settled in Bakala, and every one of them claimed to be the new Guru. Tegh Bahadur stayed at home and said nothing. In August 1664 a group of Sikhs from Delhi, together with Guru Har Krishan’s mother, installed him as Guru. Many people were still unsure.
 
-Then, at Diwali, a merchant named Makhan Shah arrived. As tradition tells it, his ship had once been caught in a terrible storm, and he had promised the Guru five hundred gold coins if he came through alive. Now he found a whole village full of Gurus.
+Then, at Diwali, a merchant named Makhan Shah arrived. It is said that his ship had once been caught in a terrible storm, and he had promised the Guru five hundred gold coins if he came through alive. Now he found a whole village full of Gurus.
 
 The true Guru would know what he had promised, he thought. So he bowed to one after another and gave each of them two coins. They all took them and were content.
 

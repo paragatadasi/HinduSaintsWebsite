@@ -1,5 +1,5 @@
 ---
-status: draft
+status: published
 name: Amarnath cave
 region: Kashmir
 at: { latitude: 34.21, longitude: 75.5 }
@@ -20,6 +20,8 @@ sources:
 
 The cave lies in a narrow gorge at almost 3,900 meters, among glaciers and snowy peaks. Most of the year nobody can reach it. The water drips from the roof and freezes on the floor, so the ice rises from below. This is the *lingam*, the sign of Shiva, and it is believed to grow and shrink with the moon. Two smaller ones beside it are seen as Parvati and Ganesha.
 
-It is said that Parvati asked Shiva why he was immortal. On the way to a place where no living being could listen, he left his bull Nandi at Pahalgam, the moon from his hair at Chandanwari and his snakes at the lake of Sheshnag. Pilgrims on the old route still pass all three. In the cave he told her the secret, but two pigeons overheard it. People say they still see them there.
+It is said that Parvati once asked Shiva why he was immortal. He sought a place where no living being could listen to his answer. On the way, he left his bull Nandi at Pahalgam, the moon from his hair at Chandanwari, and his snakes at the lake of Sheshnag. Pilgrims on the old route still pass all three.
+
+Finally, in the cave itself, he told her the secret. After all his efforts, two pigeons overheard it. People say they still see them there.
 
 In one account of the origins of Kriya Yoga, Shiva taught its techniques to Parvati in the Amarnath cave. This account is described in Marshall Govindan’s book *Babaji and the 18 Siddha Kriya Yoga Tradition*.
