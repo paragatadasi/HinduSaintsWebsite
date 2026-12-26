@@ -104,7 +104,7 @@ Decided by the team on 26 December 2026.
 
 | Question | Today | Who |
 | --- | --- | --- |
-| Where notes go | The form is ready. The inbox is in the admin of hindusaints.org, which has no address yet where another website can hand in a note. It needs one that takes what `lib/feedback/deliver.ts` sends and answers with a reference. Until a build knows it (`FEEDBACK_URL`), the live site offers no form, and *Contact us* leads to the one of hindusaints.org | IT, before the launch |
+| Where notes go | The form is ready, and so is its way into the inbox of hindusaints.org, on the branch `codex/feedback-inbox`. IT releases it there, makes one key, gives it to both servers and sends one note as a test: four steps in `docs/deployment.md` of that branch. Until a build knows the address (`FEEDBACK_URL`), the live site offers no form, and *Contact us* leads to the one of hindusaints.org | IT, before the launch |
 | One sentence of the cookie notice | The team's new words of 26 December 2026: the random ID "is not a cookie, but like one it lets BhaktiHub measure repeat visits to public pages". hindusaints.org says less: "so BhaktiHub can measure repeat visits to public pages" | Whoever answers for privacy, before the launch |
 | Counting visits and errors | The cookie notice says that we count them without cookies. hindusaints.org does (`/api/telemetry` there), this site doesn't yet. Connect it for the launch, or take the words out | IT |
 | My Journey | Off, see above | Legal |

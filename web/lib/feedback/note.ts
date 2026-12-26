@@ -17,8 +17,12 @@ export const LONGEST = { message: 5000, source: 1000, name: 120, email: 254 };
 /** What is written in the form, field by field. An empty field is an empty text. */
 export type Written = Record<"message" | "source" | "name" | "email" | "policy", string>;
 
-/** A link without its beginning is still a link. */
-export const wholeLink = (text: string) => (!text.trim() || /^[a-z]+:/i.test(text.trim()) ? text.trim() : `https://${text.trim()}`);
+/** A link without its beginning is still a link. A phone writes "Https://", which the team's inbox would not take. */
+export function wholeLink(text: string) {
+  const link = text.trim(), web = /^(https?):\/*(.*)$/is.exec(link);
+  if (web) return `${web[1].toLowerCase()}://${web[2]}`;
+  return !link || /^[a-z]+:/i.test(link) ? link : `https://${link}`;
+}
 
 function isLink(text: string) {
   try {
