@@ -1,5 +1,5 @@
 ---
-status: draft
+status: published
 name: Navadwip
 region: West Bengal
 picture: /art/prints/navadwip.webp
@@ -20,4 +20,6 @@ Chaitanya was born here in 1486, under a full moon eclipse, while the town calle
 
 At twenty-four he became a monk and left. His wife, Sri Vishnupriya Devi, stayed. She set aside one grain of rice for each *mala* (round of prayer beads) that she chanted, and ate nothing else. A neem wood image of him in the town is believed to be hers.
 
-Sri Gaura Kishor Das Babaji cooked here in pots that others had thrown away. In a small house in town, it is said, four little images of Krishna appeared one by one, and Sri Subadra Dasi, who had lost her children, bought them marbles to play with.
+Sri Gaura Kishor Das Babaji cooked here in pots that others had thrown away.
+
+In a small house in town, it is said, four little *murtis* of Krishna appeared one by one, and Sri Subadra Dasi, who had lost her children, bought them marbles to play with.

@@ -8,8 +8,8 @@ What came up while building, for the people who can answer it. A slug leads to i
 ### Before a draft is published
 
 The team approved the profiles and the connections on 25 December 2026. On the 26th it approved 23 stories, 3 films, 10 essays,
-2 collections, one pilgrimage, 13 places, 15 circles, ten sayings, and the lives of five Sikh Gurus and of Sanatana Goswami.
-Still drafts: 35 stories, 7 films, 18 essays, 11 collections, 1 pilgrimage, 15 places, 13 traditions, 3 circles and 15 quotations, and the
+2 collections, one pilgrimage, 15 places, 15 circles, ten sayings, and the lives of five Sikh Gurus and of Sanatana Goswami.
+Still drafts: 35 stories, 7 films, 18 essays, 11 collections, 1 pilgrimage, 13 places, 13 traditions, 3 circles and 15 quotations, and the
 pictures of 27 more places and 5 more traditions. Other drafts wait in `content/later/`.
 
 The editors read, change and approve them on a review page outside this repository. What they change comes back into
