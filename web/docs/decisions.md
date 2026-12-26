@@ -31,7 +31,10 @@ the team said later, then the prototype and its notes, then the first brief.
   Guruji before a red sun, and ends where that sun sets. It is the only picture of him here, and nobody generates or alters
   one. The ten saints in the middle are old photographs in one tone: a mouse opens them, a finger swipes through them. The
   study's section with Saints, Traditions and Sacred Map was left out on purpose, because the header leads there.
-- **No accounts, no tracking,** and nothing about a visit is saved.
+- **No accounts, and nobody is followed who has not allowed it.** The cookie notice (`components/frame/cookies.tsx`) has the
+  words of hindusaints.org and keeps the answer where that site keeps it, so nobody is asked twice. Both answers look the
+  same, and until there is one it counts as no. *Cookie settings* in the footer shows it again. After a yes a random ID and
+  the address of each page go to BhaktiHub, only from the real site, and never what somebody searches for.
 
 ## For the launch
 
@@ -98,7 +101,8 @@ Decided by the team on 26 December 2026.
 | Question | Today | Who |
 | --- | --- | --- |
 | Contact | The footer leads to the form of the live site. Its letters arrive at the team's desk there, which this site does not have | IT |
-| Cookie settings | Not there. The study shows them, but this site sets no cookies and counts no visits, so there is nothing to choose | Legal |
+| One sentence of the cookie notice | The team's new words of 26 December 2026: the random ID "is not a cookie, but like one it lets BhaktiHub measure repeat visits to public pages". hindusaints.org says less: "so BhaktiHub can measure repeat visits to public pages" | Whoever answers for privacy, before the launch |
+| Counting visits and errors | The cookie notice says that we count them without cookies. hindusaints.org does (`/api/telemetry` there), this site doesn't yet. Connect it for the launch, or take the words out | IT |
 | My Journey | Off, see above | Legal |
 
 A decision that is made moves up in this file. Rejected answers are not kept in the code.
@@ -142,8 +146,8 @@ A decision that is made moves up in this file. Rejected answers are not kept in 
    a name can open one. Take out what has not been approved.
 2. The team answers the open questions above.
 3. Until the two admins come together, what editors change on the live site reaches this one with `npm run content:pull`.
-4. **What the law asks for.** The footer has the live site's imprint and privacy policy. This site sets no cookies, stores
-   nothing in the browser and counts no visits, so it needs a cookie notice only once that changes. *Contact us* leads to the
+4. **What the law asks for.** The footer has the live site's imprint and privacy policy, and the cookie notice with *Cookie
+   settings*. Two of its sentences are open, see above. *Contact us* leads to the
    form of the live site (`/contact`). It has to stay there, or be built here, when this site takes over the address.
 5. Old addresses: `/saints/…`, `/places/…`, `/traditions/…`, `/map` and `/about` are the same here, and `next.config.ts`
    redirects the ones that changed.

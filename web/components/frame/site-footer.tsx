@@ -1,6 +1,7 @@
 import { Action } from "@/components/actions/action";
 import { PageLink } from "@/components/actions/page-link";
 import { SITE } from "@/lib/site";
+import { CookieSettings } from "./cookies";
 import { Mark } from "./mark";
 import styles from "./site-footer.module.css";
 
@@ -33,6 +34,7 @@ export function SiteFooter() {
         <p className="type-small quiet">© {SITE.year} {SITE.company}. All rights reserved.</p>
         <Action href={SITE.imprint} tone="quiet">Imprint</Action>
         <Action href={SITE.privacy} tone="quiet">Privacy policy</Action>
+        <CookieSettings />
       </div>
     </footer>
   );

@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { PageLink } from "@/components/actions/page-link";
+import { CookieNotice } from "@/components/frame/cookies";
 import { FindsFinger } from "@/components/frame/finds-finger";
 import { FollowsHand } from "@/components/frame/follows-hand";
 import { KeepsFocus } from "@/components/frame/keeps-focus";
@@ -31,6 +32,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html lang="en">
       <body>
         <PageLink href="#content" className="type-action skip">Skip to the content</PageLink>
+        <OutsideRooms><CookieNotice /></OutsideRooms>
         <Inks />
         <OutsideRooms><SiteHeader /></OutsideRooms>
         <main id="content" tabIndex={-1}>{children}</main>

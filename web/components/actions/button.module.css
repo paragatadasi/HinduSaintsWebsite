@@ -1,0 +1,43 @@
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5em;
+  min-height: var(--size-touch);
+  /* Two of them beside each other fit on a phone. */
+  padding: 0.4em min(1.4em, 3.6vw);
+  border: var(--hairline) solid var(--accent);
+  color: var(--accent);
+  text-align: center;
+  transition: color var(--quick), background-color var(--quick), scale var(--quick);
+}
+
+.filled {
+  background-color: var(--accent);
+  color: var(--surface);
+}
+
+.button svg {
+  height: 0.8em;
+}
+
+/* It is at work. It stays where the focus is, and says so in its words. */
+.button[aria-disabled="true"] {
+  opacity: 0.65;
+  cursor: default;
+}
+
+.button:not([aria-disabled="true"]):active {
+  scale: 0.97;
+}
+
+@media (hover: hover) {
+  .button:not(.filled):hover {
+    background-color: var(--accent);
+    color: var(--surface);
+  }
+
+  .filled:not([aria-disabled="true"]):hover {
+    background-color: color-mix(in srgb, var(--accent) 80%, var(--text));
+  }
+}

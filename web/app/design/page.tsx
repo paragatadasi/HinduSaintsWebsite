@@ -2,12 +2,14 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import type { ReactNode } from "react";
 import { Action } from "@/components/actions/action";
+import { Button } from "@/components/actions/button";
 import { Choices } from "@/components/actions/choices";
 import { IconButton } from "@/components/actions/icon-button";
 import { PageLink } from "@/components/actions/page-link";
 import { Save } from "@/components/actions/save";
 import { SearchField } from "@/components/actions/search-field";
 import { SunButton } from "@/components/actions/sun-button";
+import { Problem } from "@/components/forms/problem";
 import { Band } from "@/components/frame/band";
 import { Bar } from "@/components/frame/bar";
 import { Hero } from "@/components/frame/hero";
@@ -79,7 +81,7 @@ const VOICES = {
 };
 const GROUNDS = ["paper", "linen", "parchment", "sand", "charcoal", "dawn", "sunset", "oxblood", "ochre", "teal", "forest", "night", "terracotta", "madder", "celadon"];
 const POSTER_GROUNDS = ["marigold", "blush", "clay", "vermilion", "rose", "plum", "indigo", "sky", "petrol"];
-const ICONS: IconName[] = ["arrow-left", "arrow-right", "arrow-down", "arrow-out", "search", "bookmark", "bookmark-filled", "play", "close", "again", "plus", "life", "connections", "places", "stories", "experiences", "saint", "temple", "lamp", "sun", "dawn", "dusk", "night", "lotus"];
+const ICONS: IconName[] = ["arrow-left", "arrow-right", "arrow-down", "arrow-out", "check", "speech", "search", "bookmark", "bookmark-filled", "play", "close", "again", "plus", "life", "connections", "places", "stories", "experiences", "saint", "temple", "lamp", "sun", "dawn", "dusk", "night", "lotus"];
 
 /** Covers that are hard to set: the longest name, the shortest, no face found, no portrait at all. */
 const HARD = ["sri-shirdi-sai-baba", "sri-yogiji-maharajbaps-4th-guru-after-swaminarayn", "sri-sri-108-parampujya-mahant-sri-lakshman-dasji-maharaj", "sri-bhakta-ramadasu", "sri-anandamoyi-ma", "sri-ramana-maharishi"];
@@ -137,6 +139,8 @@ export default async function DesignPage() {
         </Row>
         <Row><Save item={{ href: "/design", title: "Design system", kind: "Page" }} /><Save bare item={{ href: "/design#bare", title: "Bare", kind: "Page" }} /><IconButton icon="arrow-left" label="Back" /><IconButton icon="arrow-right" label="On" ring /><IconButton icon="close" label="Close" ring disabled /><SunButton><span>Encounter <em>a saint</em></span></SunButton></Row>
         <Row><Choices label="Shown" chosen="/design" options={[{ label: "All", value: "/design" }, { label: "Read", value: "/stories" }, { label: "Watch", value: "/journal" }]} /></Row>
+        <Row><Button>Decline</Button><Button>Allow</Button><Button aria-pressed>The answer that was given</Button><Button filled>Send</Button><Button filled aria-disabled>Sending…</Button></Row>
+        <Problem>One sentence says what went wrong, and what helps.</Problem>
         <div className={styles.narrow}><SearchField label="Search saints" name="q" /></div>
         <SearchField label="Search everything" name="q" large />
         <Row><OnALeaf saints={wall} /></Row>

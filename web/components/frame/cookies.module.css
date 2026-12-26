@@ -1,0 +1,92 @@
+/* A phone has one column, a tablet the title above, a laptop everything beside each other. */
+.band {
+  position: fixed;
+  inset: auto 0 0;
+  z-index: var(--layer-notice);
+  display: grid;
+  gap: var(--space-3) var(--space-7);
+  max-height: calc(100svh - var(--space-7));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: var(--space-5) var(--page-edge) max(var(--space-5), env(safe-area-inset-bottom));
+  border-top: var(--hairline) solid var(--line);
+  box-shadow: var(--shadow-band);
+  animation: rise var(--calm) var(--settle);
+  transition: translate var(--quick) ease-in, display var(--quick) allow-discrete;
+}
+
+/* It sinks before it is gone, where the browser can wait for that. */
+.band[hidden] {
+  display: none;
+  translate: 0 100%;
+  pointer-events: none;
+}
+
+/* On Home it comes after the small sun. */
+:root:has([data-arrival]:not([hidden])) .band {
+  display: none;
+}
+
+.title {
+  text-wrap: wrap;
+}
+
+.title:focus {
+  outline: none;
+}
+
+.title em {
+  color: var(--accent);
+}
+
+.words {
+  display: grid;
+  gap: var(--space-2);
+  max-width: 88ch;
+}
+
+.answers {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-3);
+}
+
+/* In the edge of the page, where there is one that is wide enough. */
+.close {
+  position: absolute;
+  top: 0;
+  right: max(var(--space-1), var(--gutter) - 1.25 * var(--size-touch));
+}
+
+@media (width >= 720px) {
+  .band {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: var(--space-4) var(--space-7);
+  }
+
+  .title {
+    grid-column: 1 / -1;
+  }
+
+  .answers {
+    grid-template-columns: auto;
+  }
+}
+
+@media (width >= 1080px) {
+  .band {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+  }
+
+  .title {
+    grid-column: auto;
+    max-width: 6.4em;
+  }
+}
+
+@keyframes rise {
+  from {
+    translate: 0 100%;
+  }
+}

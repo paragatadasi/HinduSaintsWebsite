@@ -14,6 +14,9 @@ const DRAWINGS = {
   "chevron-right": { box: "0 0 9 16", draw: <path d="M1 1l7 7-7 7" /> },
   "arrow-down": { box: "0 0 14 20", draw: <path d="M7 1v17M1.5 12.5L7 18l5.5-5.5" /> },
   "arrow-out": { box: "0 0 16 16", draw: <path d="M3 13L13 3M5 3h8v8" /> },
+  check: { box: "0 0 16 16", draw: <path d="M2.5 8.5l3.7 4L13.5 3.5" /> },
+  /** Somebody says something about this page. */
+  speech: { box: "0 0 24 24", draw: <path d="M12 4.2c4.9 0 8.6 3 8.6 7s-3.7 7-8.6 7c-1.2 0-2.3-.2-3.3-.5L4.3 19.8l1.2-3.7c-1.3-1.2-2.1-2.9-2.1-4.9 0-4 3.7-7 8.6-7ZM8.4 9.9h7.2M8.4 12.8h4.4" /> },
   search: { box: "0 0 24 24", draw: <><circle cx="10.5" cy="10.5" r="7.5" /><path d="M16 16l6 6" /></> },
   bookmark: { box: "0 0 24 24", draw: <path d="M5 4a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v17l-7-4.5L5 21Z" /> },
   "bookmark-filled": { box: "0 0 24 24", filled: true, draw: <path d="M5 4a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v17l-7-4.5L5 21Z" /> },

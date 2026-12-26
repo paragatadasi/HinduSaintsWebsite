@@ -11,7 +11,7 @@ import styles from "./arrival.module.css";
  */
 export function Arrival() {
   return (
-    <div className={styles.arrival} aria-hidden="true" hidden suppressHydrationWarning>
+    <div className={styles.arrival} data-arrival aria-hidden="true" hidden suppressHydrationWarning>
       <span className={styles.sun} />
       <p className={`type-display ${styles.name}`}><Lean>Hindu *saints*</Lean></p>
       <p className={`type-small ${styles.skip}`}><Lean>*Skip intro*</Lean></p>

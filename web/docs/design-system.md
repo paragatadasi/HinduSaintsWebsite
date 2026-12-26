@@ -177,6 +177,8 @@ people scroll, on a phone it ends at a whole line, and *Read more* shows it at o
 | all pictures of somebody | `Gallery` |
 | a film | `Film`. With `fills` it has the whole screen of a phone while it plays, and the text about it comes up over it. A link that promises "Watch" goes through `toWatch()` (`lib/params.ts`), and the film begins on arrival |
 | words that do something | `Action`. With an arrow when it leads on, with the lotus when it leads to sitting with somebody, in the accent colour when it is the one thing to do |
+| to decide or to send something | `Button`. Two answers of equal weight are both only framed, and with `aria-pressed` the given one has a tick. `filled` is the one thing a form is there for |
+| to say what went wrong, and what helps | `Problem`, right where it is |
 | a card or a drawing that leads somewhere | `PageLink` around it. `later` if it stands on every page |
 | a drawing that does something | `IconButton` |
 | our sign | `Mark`, beside the name in the header and the footer. The icon of the browser is the same drawing |
