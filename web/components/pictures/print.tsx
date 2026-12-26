@@ -6,6 +6,8 @@ import { arrangeTitle, plain, widestWord } from "@/lib/design/titles";
 import { vars } from "@/lib/design/vars";
 import type { Ground, Picture as PictureRecord } from "@/lib/library/schema";
 import { slugOf } from "@/lib/params";
+import { Answer } from "./answer";
+import answer from "./answer.module.css";
 import { Morph } from "./morph";
 import { Picture } from "./picture";
 import styles from "./print.module.css";
@@ -38,9 +40,10 @@ export function Print({ title, ground, picture, over, action, chosen, href, onCh
         <strong className={styles.title} style={vars({ "--size": Math.min(0.104, arrangeTitle(plain(title), ROOM).size), "--widest": widestWord(title) })}><Lean>{title}</Lean></strong>
         <span className={styles.action}>{action}</span>
       </span>
+      <Answer />
     </>
   );
-  const props = { className: clsx(styles.print, chosen && styles.chosen), "data-ground": ground };
+  const props = { className: clsx(answer.forward, styles.print, chosen && styles.chosen), "data-ground": ground };
   return href === undefined
     ? <button type="button" {...props} aria-pressed={chosen} onClick={onChoose}>{content}</button>
     : <PageLink href={href} {...props}>{content}</PageLink>;

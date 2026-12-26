@@ -24,6 +24,9 @@ const DRAWINGS = {
   places: { box: "0 0 48 48", draw: <><circle cx="24" cy="24" r="17" /><path d="M7 24h34M11 14q13 5 26 0M11 34q13-5 26 0M24 7c-12 6-12 28 0 34M24 7c12 6 12 28 0 34M24 7v34" /></> },
   stories: { box: "0 0 48 48", draw: <path d="M24 16C17 12 12 10 5 10V33Q16 32 24 38Q32 32 43 33V10Q33 10 24 16V38M10 16L19 19M10 21L19 24M10 26L19 29M38 16L29 19M38 21L29 24M38 26L29 29M24 9V4M18 10L16 7M30 10L32 7" /> },
   experiences: { box: "0 0 48 48", draw: <>{Array.from({ length: 9 }, (_, index) => <circle key={index} cx="24" cy="8" r="4" transform={`rotate(${index * 40} 24 24)`} />)}<path d="M24 16Q25 23 32 24Q25 25 24 32Q23 25 16 24Q23 23 24 16Z" /></> },
+  saint: { box: "0 0 48 48", draw: <><circle cx="24" cy="15" r="4.6" /><path d="M12.6 17.5A11.6 11.6 0 1 1 35.4 17.5M24 21.6C18.6 21.6 16.2 25 15.4 31.4M24 21.6C29.4 21.6 31.8 25 32.6 31.4M15.4 31.4C9.6 32.6 6.4 35 6 38.4C13 41.6 35 41.6 42 38.4C41.6 35 38.4 32.6 32.6 31.4M15.4 31.4C18.4 34.6 21.4 35.8 24 35.8C26.6 35.8 29.6 34.6 32.6 31.4" /></> },
+  temple: { box: "0 0 48 48", draw: <path d="M6 39H41M14 39Q14 29 24 26Q34 29 34 39M9 35V19H39V35M5 19H43L38 16H10ZM13 16Q12 10 24 6Q36 10 35 16M24 6V3M7 18V11M41 18V11M19 22H29M12 25V31M36 25V31" /> },
+  lamp: { box: "0 0 48 48", draw: <path d="M7 32Q24 38 41 32Q24 45 7 32M14 40H34M25 29C6 27 26 14 22 5C29 8 32 14 30 18Q34 16 34 13C40 23 32 28 25 29ZM25 29C17 24 26 21 25 17Q31 22 25 29ZM9 13L12 16M16 8L17 11M39 22L42 21M7 24H11" /> },
   /** The ornament above words somebody said, and on a cover without a portrait. */
   lotus: { box: "-54 -29 108 57", draw: <><path d="M0 16V-21M0 16Q-15 -1 0 -25Q15 -1 0 16ZM0 16Q-2 1 -21 -7Q-21 7 0 16ZM0 16Q2 1 21 -7Q21 7 0 16ZM0 16Q15 6 30 9Q14 20 0 16ZM0 16Q-15 6 -30 9Q-14 20 0 16ZM34 14h18m-86 0h-18" /><circle cy="23" r="1.5" fill="currentColor" /></> }
 } satisfies Record<string, Drawing>;

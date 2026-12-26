@@ -8,10 +8,20 @@
 }
 
 .picture {
-  position: relative;
   display: block;
   aspect-ratio: 4 / 5;
   overflow: hidden;
+}
+
+.picture > * {
+  scale: var(--closer);
+  transition: scale var(--calm) var(--settle);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .picture > * {
+    scale: none;
+  }
 }
 
 /* The same quiet lotus as on a cover or a print without a picture. */

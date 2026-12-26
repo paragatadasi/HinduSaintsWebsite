@@ -16,6 +16,9 @@
   scroll-snap-type: x proximity;
   scroll-behavior: smooth;
   scrollbar-width: none;
+  /* It cuts off whatever leaves it. This keeps the shadow of a sheet that comes forward. */
+  padding-block: var(--space-4) var(--space-6);
+  margin-block: calc(-1 * var(--space-4)) calc(-1 * var(--space-6));
 }
 
 .rail > li {

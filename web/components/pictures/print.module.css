@@ -1,5 +1,7 @@
 /* Like a sheet, everything here is a part of the print's own width. */
 .print {
+  --by: 0.022;
+
   container-type: inline-size;
   display: flex;
   flex-direction: column;
@@ -30,12 +32,13 @@
 }
 
 .picture img {
-  transition: scale var(--slow) var(--settle);
+  scale: var(--closer);
+  transition: scale var(--calm) var(--settle);
 }
 
-@media (hover: hover) {
-  .print:hover .picture img {
-    scale: 1.03;
+@media (prefers-reduced-motion: reduce) {
+  .picture img {
+    scale: none;
   }
 }
 
@@ -66,12 +69,18 @@
   margin-top: auto;
   padding-top: 0.6em;
   font-size: max(5.6cqw, var(--least));
+  text-decoration: underline transparent;
+  text-decoration-thickness: var(--hairline);
+  text-underline-offset: 0.26em;
+  transition: text-decoration-color var(--quick);
 }
 
 @media (hover: hover) {
   .print:hover .action {
-    text-decoration: underline;
-    text-decoration-thickness: var(--hairline);
-    text-underline-offset: 0.3em;
+    text-decoration-color: currentColor;
   }
+}
+
+.print:is(:focus-visible, :active) .action {
+  text-decoration-color: currentColor;
 }

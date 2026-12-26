@@ -113,6 +113,32 @@
     cursor: default;
   }
 
+  /*
+   * What is pointed at or held down says so to everything inside of it. --up is 1 under a mouse and with the keyboard, --press
+   * while a finger or a button is down. Printed things answer with it: components/pictures/answer.module.css.
+   */
+  :is(a, button) {
+    --up: 0;
+    --press: 0;
+    --forward: calc(1 + var(--by, 0.034) * var(--up) - 0.036 * var(--press));
+    --closer: calc(1 + 0.075 * var(--up));
+  }
+
+  @media (hover: hover) {
+    :is(a, button):hover {
+      --up: 1;
+    }
+  }
+
+  :is(a, button):focus-visible {
+    --up: 1;
+  }
+
+  :is(a, button):active {
+    --up: 1;
+    --press: 1;
+  }
+
   ul,
   ol {
     padding: 0;

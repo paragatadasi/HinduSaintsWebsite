@@ -35,12 +35,14 @@
   position: absolute;
   /* A very close portrait moves up, so the name never lies on a mouth. */
   inset: calc(var(--from) - var(--lift, 0) * 100cqw) 0 auto;
-  transition: scale var(--slow) var(--settle);
+  scale: var(--closer, 1);
+  transform-origin: 50% 32%;
+  transition: scale var(--calm) var(--settle);
 }
 
-@media (hover: hover) {
-  .sheet:is(a, button):hover .picture {
-    scale: 1.025;
+@media (prefers-reduced-motion: reduce) {
+  .picture {
+    scale: none;
   }
 }
 
@@ -130,6 +132,31 @@
 .arrow {
   display: grid;
   font-size: 9cqw;
+}
+
+/* In front of a deck a cover stays where it is, and its arrow goes ahead. */
+.arrow svg {
+  translate: calc(0.35em * var(--up, 0));
+  transition: translate var(--quick) var(--settle);
+}
+
+/* What a touch leads to is underlined: the years of a life, the promise of a poster. */
+.foot > :first-child,
+.promise {
+  text-decoration: underline transparent;
+  text-decoration-thickness: var(--hairline);
+  text-underline-offset: 0.26em;
+  transition: text-decoration-color var(--quick);
+}
+
+@media (hover: hover) {
+  .sheet:is(a, button):hover :is(.foot > :first-child, .promise) {
+    text-decoration-color: currentColor;
+  }
+}
+
+.sheet:is(:focus-visible, :active) :is(.foot > :first-child, .promise) {
+  text-decoration-color: currentColor;
 }
 
 /* What only the cover in front of a deck shows. */

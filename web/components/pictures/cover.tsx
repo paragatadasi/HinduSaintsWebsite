@@ -1,9 +1,12 @@
+import clsx from "clsx";
 import { PageLink } from "@/components/actions/page-link";
 import { Icon } from "@/components/icon";
 import { fillsCover, hasRoomFor, liftOf } from "@/lib/design/framing";
 import { arrangeName } from "@/lib/design/names";
 import { vars } from "@/lib/design/vars";
 import type { Ground, Portrait } from "@/lib/library/schema";
+import { Answer } from "./answer";
+import answer from "./answer.module.css";
 import { Crop } from "./crop";
 import styles from "./sheet.module.css";
 
@@ -54,6 +57,6 @@ export function Cover({ saint: { name, href, ground, portrait, over, dates }, si
     </>
   );
   return href
-    ? <PageLink href={href} className={styles.sheet} data-ground={ground}>{content}</PageLink>
+    ? <PageLink href={href} className={clsx(styles.sheet, !inDeck && answer.forward)} data-ground={ground}>{content}{!inDeck && <Answer />}</PageLink>
     : <div className={styles.sheet} data-ground={ground}>{content}</div>;
 }
