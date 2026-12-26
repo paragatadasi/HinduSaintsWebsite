@@ -6,6 +6,13 @@
     <string name="time">"ਸਮਾਂ"</string>
     <string name="places">"ਥਾਵਾਂ"</string>
     <string name="traditions">"ਪਰੰਪਰਾਵਾਂ"</string>
+    <string name="constellation">"ਤਾਰਾਮੰਡਲ"</string>
+    <string name="constellation_title">"ਸੰਤਾਂ ਦਾ|ਤਾਰਾਮੰਡਲ"</string>
+    <string name="constellation_hint">"ਹਰ ਧਾਗਾ ਦੋ ਜੀਵਨਾਂ ਨੂੰ ਜੋੜਦਾ ਹੈ। ਕਿਸੇ ਚਿਹਰੇ ਨੂੰ ਛੂਹੋ।"</string>
+    <string name="bond_meeting">"ਇੱਕ ਮੁਲਾਕਾਤ"</string>
+    <string name="bond_teacher">"ਗੁਰੂ ਅਤੇ ਚੇਲਾ"</string>
+    <string name="bond_one">"ਇੱਕੋ ਰੂਪ ਵਿੱਚ ਪੂਜੇ ਜਾਂਦੇ"</string>
+    <string name="bond_other">"ਇੱਕ ਸੰਬੰਧ"</string>
     <string name="museum">"ਅਜਾਇਬ ਘਰ"</string>
     <string name="find">"ਲੱਭੋ"</string>
     <string name="find_title">"ਸੰਤ|ਲੱਭੋ"</string>

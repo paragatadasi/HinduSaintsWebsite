@@ -76,6 +76,7 @@ class Gallery(val stage: Stage) {
             View.TIME to Time(this),
             View.PLACES to Places(this),
             View.TRADITIONS to Traditions(this),
+            archive.sky?.let { View.CONSTELLATION to Constellation(this, it) },
             archive.museum?.let { View.MUSEUM to Rooms(this, it) },
             View.FIND to Find(this)
         ).toMap()
@@ -100,8 +101,13 @@ class Gallery(val stage: Stage) {
 
     /** Shows whom somebody was looking for there. */
     fun point(stop: Stop.Gallery) {
+        show(stop)
         stop.saint?.let { current?.point(it) }
         stop.guest?.let { current?.point(it) }
+    }
+
+    fun show(stop: Stop.Gallery) {
+        current?.show(stop)
     }
 
     /** Everything stays where it is and says the same in another language. */
@@ -293,7 +299,7 @@ class Gallery(val stage: Stage) {
 
         private fun choose() {
             val saint = archive.saints.getOrNull(under) ?: return
-            open(saint, callout.origin() ?: origin(saint))
+            if (current?.choose(saint) != true) open(saint, callout.origin() ?: origin(saint))
             callout.vanish()
             fingerDown = false
             under = -1

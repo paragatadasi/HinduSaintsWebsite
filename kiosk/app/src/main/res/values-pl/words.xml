@@ -6,6 +6,13 @@
     <string name="time">"Epoki"</string>
     <string name="places">"Miejsca"</string>
     <string name="traditions">"Tradycje"</string>
+    <string name="constellation">"Konstelacja"</string>
+    <string name="constellation_title">"Konstelacja|świętych"</string>
+    <string name="constellation_hint">"Każda nić łączy dwa życia. Dotknij twarzy, aby podążyć za jedną z nich."</string>
+    <string name="bond_meeting">"Spotkanie"</string>
+    <string name="bond_teacher">"Guru i uczeń"</string>
+    <string name="bond_one">"Czczeni jako jedno"</string>
+    <string name="bond_other">"Więź"</string>
     <string name="museum">"Muzeum"</string>
     <string name="find">"Szukaj"</string>
     <string name="find_title">"Znajdź|świętych"</string>

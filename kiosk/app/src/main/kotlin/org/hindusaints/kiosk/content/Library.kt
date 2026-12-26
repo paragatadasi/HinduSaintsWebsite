@@ -65,7 +65,10 @@ class Library(private val context: Context) {
         // Something unreadable must not blank the screen, so the next one gets its turn.
         return (if (import.lastModified() >= updated) listOf(latest, pack) else listOf(pack, latest)).firstNotNullOfOrNull { read ->
             runCatching(read).getOrNull()?.takeIf { it.saints.isNotEmpty() }
-        }?.also { archive -> archive.museum = runCatching { readPack(MUSEUM)?.let { Museum.read(it, archive.saints, readImport(POSITIONS)) } }.getOrNull() }
+        }?.also { archive ->
+            archive.sky = runCatching { Sky.read(context.assets.open(SKY).use { it.readBytes().decodeToString() }, archive) }.getOrNull()
+            archive.museum = runCatching { readPack(MUSEUM)?.let { Museum.read(it, archive.saints, readImport(POSITIONS)) } }.getOrNull()
+        }
     }
 
     /** Without the plan there is nothing to put positions on. */
@@ -104,6 +107,9 @@ class Library(private val context: Context) {
 
         /** Members of traditions the website does not name yet, with the reason for each. */
         const val MEMBERS = "traditions.json"
+
+        /** Who is connected with whom, and where they stand. */
+        const val SKY = "constellation.json"
 
         /** The rooms around the tablet. Private: copied by hand, never published. */
         const val MUSEUM = "museum.json"

@@ -6,6 +6,13 @@
     <string name="time">"Zeit"</string>
     <string name="places">"Orte"</string>
     <string name="traditions">"Traditionen"</string>
+    <string name="constellation">"Sternbild"</string>
+    <string name="constellation_title">"Das|Sternbild"</string>
+    <string name="constellation_hint">"Jeder Faden verbindet zwei Leben. Berühre ein Porträt, um einem davon zu folgen."</string>
+    <string name="bond_meeting">"Eine Begegnung"</string>
+    <string name="bond_teacher">"Guru und Schüler"</string>
+    <string name="bond_one">"Als eins verehrt"</string>
+    <string name="bond_other">"Eine Verbindung"</string>
     <string name="museum">"Museum"</string>
     <string name="find">"Suche"</string>
     <string name="find_title">"Heilige|finden"</string>

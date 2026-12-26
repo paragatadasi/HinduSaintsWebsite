@@ -99,6 +99,10 @@ class Archive(
     var museum: Museum? = null
         internal set
 
+    /** Who is connected with whom. */
+    var sky: Sky? = null
+        internal set
+
     private val saintsById = saints.associateBy { it.id }
     private val postsById = posts.associateBy { it.id }
 

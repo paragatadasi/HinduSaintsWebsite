@@ -6,6 +6,13 @@
     <string name="time">"समय"</string>
     <string name="places">"स्थान"</string>
     <string name="traditions">"परंपराएँ"</string>
+    <string name="constellation">"तारामंडल"</string>
+    <string name="constellation_title">"संतों का|तारामंडल"</string>
+    <string name="constellation_hint">"हर धागा दो जीवनों को जोड़ता है। किसी चेहरे को छुएँ।"</string>
+    <string name="bond_meeting">"एक भेंट"</string>
+    <string name="bond_teacher">"गुरु और शिष्य"</string>
+    <string name="bond_one">"एक ही रूप में पूजित"</string>
+    <string name="bond_other">"एक संबंध"</string>
     <string name="museum">"संग्रहालय"</string>
     <string name="find">"खोजें"</string>
     <string name="find_title">"संत|खोजें"</string>

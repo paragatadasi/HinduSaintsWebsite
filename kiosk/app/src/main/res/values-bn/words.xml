@@ -6,6 +6,13 @@
     <string name="time">"সময়"</string>
     <string name="places">"স্থান"</string>
     <string name="traditions">"পরম্পরা"</string>
+    <string name="constellation">"নক্ষত্রমণ্ডল"</string>
+    <string name="constellation_title">"সাধুদের|নক্ষত্রমণ্ডল"</string>
+    <string name="constellation_hint">"প্রতিটি সুতো দুটি জীবনকে যুক্ত করে। একটি মুখ স্পর্শ করুন।"</string>
+    <string name="bond_meeting">"একটি সাক্ষাৎ"</string>
+    <string name="bond_teacher">"গুরু ও শিষ্য"</string>
+    <string name="bond_one">"এক রূপে পূজিত"</string>
+    <string name="bond_other">"একটি সম্পর্ক"</string>
     <string name="museum">"সংগ্রহশালা"</string>
     <string name="find">"খুঁজুন"</string>
     <string name="find_title">"সাধক|খুঁজুন"</string>

@@ -6,6 +6,13 @@
     <string name="time">"కాలం"</string>
     <string name="places">"ప్రదేశాలు"</string>
     <string name="traditions">"సంప్రదాయాలు"</string>
+    <string name="constellation">"నక్షత్రమండలం"</string>
+    <string name="constellation_title">"సాధువుల|నక్షత్రమండలం"</string>
+    <string name="constellation_hint">"ప్రతి దారం రెండు జీవితాలను కలుపుతుంది. ఒక ముఖాన్ని తాకండి."</string>
+    <string name="bond_meeting">"ఒక కలయిక"</string>
+    <string name="bond_teacher">"గురువు, శిష్యుడు"</string>
+    <string name="bond_one">"ఒకరిగానే పూజిస్తారు"</string>
+    <string name="bond_other">"ఒక అనుబంధం"</string>
     <string name="museum">"మ్యూజియం"</string>
     <string name="find">"వెతకండి"</string>
     <string name="find_title">"మహనీయులను|వెతకండి"</string>

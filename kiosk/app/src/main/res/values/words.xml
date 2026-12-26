@@ -7,6 +7,13 @@
     <string name="time">"Time"</string>
     <string name="places">"Places"</string>
     <string name="traditions">"Traditions"</string>
+    <string name="constellation">"Constellation"</string>
+    <string name="constellation_title">"The|constellation"</string>
+    <string name="constellation_hint">"Every thread joins two lives. Touch a face to follow one."</string>
+    <string name="bond_meeting">"A meeting"</string>
+    <string name="bond_teacher">"Guru and disciple"</string>
+    <string name="bond_one">"Revered as one"</string>
+    <string name="bond_other">"A connection"</string>
     <string name="museum">"Museum"</string>
     <string name="find">"Find"</string>
     <string name="find_title">"Find|a saint"</string>

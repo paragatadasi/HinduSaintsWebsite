@@ -6,6 +6,13 @@
     <string name="time">"Čas"</string>
     <string name="places">"Místa"</string>
     <string name="traditions">"Tradice"</string>
+    <string name="constellation">"Souhvězdí"</string>
+    <string name="constellation_title">"Souhvězdí|svatých"</string>
+    <string name="constellation_hint">"Každá nit spojuje dva životy. Dotkni se tváře a vydej se po ní."</string>
+    <string name="bond_meeting">"Setkání"</string>
+    <string name="bond_teacher">"Guru a žák"</string>
+    <string name="bond_one">"Uctíváni jako jeden"</string>
+    <string name="bond_other">"Spojení"</string>
     <string name="museum">"Muzeum"</string>
     <string name="find">"Hledat"</string>
     <string name="find_title">"Najdi|světce"</string>

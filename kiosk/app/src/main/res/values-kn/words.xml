@@ -6,6 +6,13 @@
     <string name="time">"ಕಾಲ"</string>
     <string name="places">"ಸ್ಥಳಗಳು"</string>
     <string name="traditions">"ಪರಂಪರೆಗಳು"</string>
+    <string name="constellation">"ನಕ್ಷತ್ರಮಂಡಲ"</string>
+    <string name="constellation_title">"ಸಂತರ|ನಕ್ಷತ್ರಮಂಡಲ"</string>
+    <string name="constellation_hint">"ಪ್ರತಿ ದಾರವೂ ಎರಡು ಜೀವನಗಳನ್ನು ಜೋಡಿಸುತ್ತದೆ. ಒಂದು ಮುಖವನ್ನು ಸ್ಪರ್ಶಿಸಿ."</string>
+    <string name="bond_meeting">"ಒಂದು ಭೇಟಿ"</string>
+    <string name="bond_teacher">"ಗುರು ಮತ್ತು ಶಿಷ್ಯ"</string>
+    <string name="bond_one">"ಒಬ್ಬರೇ ಎಂದು ಪೂಜಿಸಲಾಗುತ್ತದೆ"</string>
+    <string name="bond_other">"ಒಂದು ಸಂಬಂಧ"</string>
     <string name="museum">"ಮ್ಯೂಸಿಯಂ"</string>
     <string name="find">"ಹುಡುಕಿ"</string>
     <string name="find_title">"ಸಂತರನ್ನು|ಹುಡುಕಿ"</string>

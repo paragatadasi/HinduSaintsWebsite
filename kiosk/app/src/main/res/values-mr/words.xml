@@ -6,6 +6,13 @@
     <string name="time">"काळ"</string>
     <string name="places">"स्थळे"</string>
     <string name="traditions">"परंपरा"</string>
+    <string name="constellation">"तारामंडळ"</string>
+    <string name="constellation_title">"संतांचे|तारामंडळ"</string>
+    <string name="constellation_hint">"प्रत्येक धागा दोन जीवने जोडतो. एखाद्या चेहऱ्याला स्पर्श करा."</string>
+    <string name="bond_meeting">"एक भेट"</string>
+    <string name="bond_teacher">"गुरू आणि शिष्य"</string>
+    <string name="bond_one">"एकच मानून पूजिले जातात"</string>
+    <string name="bond_other">"एक संबंध"</string>
     <string name="museum">"संग्रहालय"</string>
     <string name="find">"शोधा"</string>
     <string name="find_title">"संत|शोधा"</string>

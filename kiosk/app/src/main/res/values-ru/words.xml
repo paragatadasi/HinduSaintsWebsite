@@ -6,6 +6,13 @@
     <string name="time">"Время"</string>
     <string name="places">"Места"</string>
     <string name="traditions">"Традиции"</string>
+    <string name="constellation">"Созвездие"</string>
+    <string name="constellation_title">"Созвездие|святых"</string>
+    <string name="constellation_hint">"Каждая нить соединяет две жизни. Коснитесь лица, чтобы пойти по ней."</string>
+    <string name="bond_meeting">"Встреча"</string>
+    <string name="bond_teacher">"Гуру и ученик"</string>
+    <string name="bond_one">"Почитаются как одно"</string>
+    <string name="bond_other">"Связь"</string>
     <string name="museum">"Музей"</string>
     <string name="find">"Поиск"</string>
     <string name="find_title">"Поиск|святых"</string>

@@ -26,6 +26,7 @@ class Ways(private val gallery: Gallery) {
         Way(R.string.time, Icon.TIME, View.TIME),
         Way(R.string.places, Icon.PLACE, View.PLACES),
         Way(R.string.traditions, Icon.TRADITION, View.TRADITIONS),
+        if (gallery.archive.sky != null) Way(R.string.constellation, Icon.CONSTELLATION, View.CONSTELLATION) else null,
         if (gallery.archive.museum != null) Way(R.string.museum, Icon.MUSEUM, View.MUSEUM) else null,
         Way(R.string.find, Icon.FIND, View.FIND)
     )

@@ -32,6 +32,8 @@ class Speed(private val stage: Stage, private val done: (String) -> Unit) {
             { stage.back() },
             { stage.open(Stop.Gallery(View.PLACES)) },
             { stage.open(Stop.Gallery(View.TRADITIONS)) },
+            { stage.open(Stop.Gallery(View.CONSTELLATION)) },
+            { stage.open(Stop.Gallery(View.CONSTELLATION, archive.sky?.lives?.maxByOrNull { it.value.stars.size }?.key)) },
             { stage.open(Stop.Shelf()) },
             { stage.home() },
             { stage.gallery.spin(-6) },

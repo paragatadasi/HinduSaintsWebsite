@@ -24,6 +24,18 @@ enum class Icon(build: Path.() -> Unit) {
         moveTo(24f, 35f); cubicTo(34f, 34f, 40f, 27f, 39.5f, 17.5f); cubicTo(35.5f, 18f, 32.5f, 19.5f, 30.2f, 22f)
         moveTo(13f, 40f); lineTo(35f, 40f)
     }),
+    /** Stars and the threads between them. */
+    CONSTELLATION({
+        addCircle(11f, 14f, 3.6f, Path.Direction.CW)
+        addCircle(26f, 24f, 5.4f, Path.Direction.CW)
+        addCircle(39f, 11f, 3.6f, Path.Direction.CW)
+        addCircle(36f, 39f, 3.6f, Path.Direction.CW)
+        addCircle(11f, 35f, 3.6f, Path.Direction.CW)
+        moveTo(14.2f, 16f); lineTo(21.4f, 21f)
+        moveTo(30f, 20.2f); lineTo(36.4f, 13.6f)
+        moveTo(29f, 28.6f); lineTo(34f, 36f)
+        moveTo(21.4f, 27f); lineTo(14.2f, 33f)
+    }),
     /** A front with columns. */
     MUSEUM({
         moveTo(7f, 18f); lineTo(24f, 8f); lineTo(41f, 18f); close()

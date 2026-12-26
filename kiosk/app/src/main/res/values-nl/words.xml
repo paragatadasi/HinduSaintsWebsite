@@ -6,6 +6,13 @@
     <string name="time">"Tijd"</string>
     <string name="places">"Plaatsen"</string>
     <string name="traditions">"Tradities"</string>
+    <string name="constellation">"Sterrenbeeld"</string>
+    <string name="constellation_title">"Het|sterrenbeeld"</string>
+    <string name="constellation_hint">"Elke draad verbindt twee levens. Raak een gezicht aan om er een te volgen."</string>
+    <string name="bond_meeting">"Een ontmoeting"</string>
+    <string name="bond_teacher">"Goeroe en leerling"</string>
+    <string name="bond_one">"Als één vereerd"</string>
+    <string name="bond_other">"Een verbinding"</string>
     <string name="museum">"Museum"</string>
     <string name="find">"Zoeken"</string>
     <string name="find_title">"Zoek|een heilige"</string>

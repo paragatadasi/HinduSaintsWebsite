@@ -63,6 +63,8 @@ class SaintScene(stage: Stage, private val person: Stop.Person, from: Origin?) :
     private val reading = Words.heading(if (post == null && reels.isNotEmpty()) R.string.the_reels else R.string.the_post, 58f, 560f)
     private val meeting = Words.heading(R.string.meet_next, 58f)
     private val link = Type.sans(28f)
+    private val connected = stage.archive?.sky?.lives?.containsKey(saint) == true
+    private val sky = Words[R.string.constellation]
     private val reasons = saint.kin.map { kin -> kin.reason?.let { TextBlock(Words.reason(it), Type.italic(28f, Palette.SOFT), KIN - 6f, 1) } }
     private val qr = Qr(stage.images, "${stage.site}/saints/${saint.id}")
     private val take = fittingText(Words[R.string.take], 640f, 50f, 38f, 2, spacing = 1.02f) { Type.serif(it) }
@@ -251,6 +253,10 @@ class SaintScene(stage: Stage, private val person: Stop.Person, from: Origin?) :
 
     private fun drawKin(canvas: Canvas) {
         meeting.draw(canvas, Screen.EDGE, kinTop + 44f, 1f)
+        if (connected) {
+            Cover.drawArrow(canvas, Screen.WIDTH - Screen.EDGE, kinTop + 33f, 34f, Palette.CLAY, 2.4f)
+            canvas.drawText(sky, Screen.WIDTH - Screen.EDGE - 48f - link.measureText(sky), kinTop + 42f, link)
+        }
         saint.kin.forEachIndexed { index, kin ->
             val left = Screen.EDGE + index * KIN_PITCH - others.position
             if (left > Screen.WIDTH || left < -KIN) return@forEachIndexed
@@ -279,6 +285,7 @@ class SaintScene(stage: Stage, private val person: Stop.Person, from: Origin?) :
         // The heading of the post opens it as well.
         val heading = cells.isNotEmpty() && calm && at in postTop - 20f..pagesTop - 10f
         val visit = finder != null && calm && x > finder.left && at in finder.above..finder.below
+        val follow = connected && calm && saint.kin.isNotEmpty() && x > Screen.WIDTH / 2 && at in kinTop - 24f..kinCovers - 10f
         scroll.hold()
         val grip = object : Grip() {
             private var decided = false
@@ -319,6 +326,7 @@ class SaintScene(stage: Stage, private val person: Stop.Person, from: Origin?) :
             override fun tap(x: Float, y: Float) {
                 when {
                     visit -> stage.open(Stop.Gallery(View.MUSEUM, saint))
+                    follow -> stage.open(Stop.Gallery(View.CONSTELLATION, saint))
                     page >= 0 -> cells[page].let { stage.open(Stop.Reading(it.post, it.page), pageAt(page), page = it.page) }
                     heading -> cells[if (post == null) 0 else reels.size].let { stage.open(Stop.Reading(it.post), pageAt(cells.indexOf(it)).takeIf { place -> place.inSight }) }
                     kin != null -> stage.open(Stop.Person(kin.saint), kinAt(saint.kin.indexOf(kin)))

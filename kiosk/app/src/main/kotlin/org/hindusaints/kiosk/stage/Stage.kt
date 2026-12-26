@@ -174,7 +174,7 @@ class Stage(context: Context, val images: Images, val art: Art, val cinema: Cine
     private fun lookAgain(stop: Stop.Gallery, instantly: Boolean = false) {
         val left = gallery.view != stop.view
         gallery.arrange(stop.view, instantly)
-        if (left) gallery.point(stop)
+        if (left) gallery.point(stop) else gallery.show(stop)
     }
 
     /** What the visitor returns to is already there when the page in front of it leaves. */
