@@ -128,8 +128,11 @@ await Promise.all(Object.entries(art).map(async ([src, { width, height, alt, kin
 
 // Only the finished library knows whether a circle is complete, and it cannot be built from files with mistakes.
 if (!problems.length) {
-  const { circles } = buildLibrary(false);
-  for (const { slug, status } of editorial.circles) if (status === "published" && !circles.some((circle) => circle.slug === slug)) problems.push(`editorial/circles ${slug}: is published, but does not appear before everybody in it has a published relation`);
+  const [live, preview] = [false, true].map((drafts) => new Set(buildLibrary(drafts).circles.map(({ slug }) => slug)));
+  for (const { slug, status } of editorial.circles) {
+    if (!preview.has(slug)) problems.push(`editorial/circles ${slug}: somebody in it is not connected with anybody else in it`);
+    else if (status === "published" && !live.has(slug)) problems.push(`editorial/circles ${slug}: is published, but does not appear before everybody in it has a published relation with somebody else in it`);
+  }
 }
 
 const count = Object.entries({ ...editorial, art: Object.keys(art) }).map(([name, list]) => `${list.length} ${name}`).join(", ");

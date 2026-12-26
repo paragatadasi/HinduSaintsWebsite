@@ -97,12 +97,14 @@ export function arrange(scene: Scene, given: Shape): Arranged {
   const isFirst = (slug: string) => circle || steps.get(slug)! < 2;
   const [first, others] = [people.filter(isFirst), people.filter((slug) => !isFirst(slug))];
   let shape = { ...given, height: heightFor([...first, ...others.slice(0, BEHIND)], steps, scene, given) };
-  const seat = () => seated(place(first, steps, scene, shape), others, steps, scene, shape);
+  const seat = (standing = place(first, steps, scene, shape)) => seated(standing, others, steps, scene, shape);
 
   let boxes = place(people, steps, scene, shape);
-  if (isCrowded(boxes, shape)) boxes = seat();
-  // Where all of them have long names, that may still be too low.
-  for (let tries = 0; isCrowded(boxes, shape) && tries < 8; tries += 1) {
+  if (isCrowded(boxes, shape)) boxes = others.length ? seat() : seat(boxes);
+  // Where all of them have long names, or hardly anybody behind them finds a place, that is still too low.
+  const least = Math.min(SEEN, others.filter((slug) => steps.get(slug) === 2).length);
+  const isTooLow = () => isCrowded(boxes, shape) || boxes.filter(({ step }) => step === 2).length < least;
+  for (let tries = 0; isTooLow() && tries < 8; tries += 1) {
     shape = { ...shape, height: 1.08 * shape.height };
     boxes = seat();
   }
@@ -142,7 +144,8 @@ function seated(standing: Box[], waiting: string[], steps: Map<string, number>, 
   for (const box of around.toSorted((one, other) => room(other) - room(one))) {
     if (all.some((other) => touches(box, other))) {
       // A name may also stand on the other side of the face, or in fewer or more lines.
-      const forms = [box.name!, ...waysToWrite(nameOf(box.slug))].flatMap((name) => [box.above, !box.above].map((above) => turned({ ...box, name, half: halfOf(box, name, shape) }, above, shape)));
+      const others = waysToWrite(nameOf(box.slug)).filter((name) => name.length !== box.name!.length);
+      const forms = [box.name!, ...others].flatMap((name) => [box.above, !box.above].map((above) => turned({ ...box, name, half: halfOf(box, name, shape) }, above, shape)));
       all.push(freePlace(forms, [box], all, scene, shape)?.box ?? box);
     } else all.push(box);
   }
@@ -167,9 +170,12 @@ function freePlace(forms: Box[], near: Box[], all: Box[], { ties, chart }: Scene
   const threads = all.flatMap((one, index) => all.slice(index + 1).flatMap((other) => (isTied(one, other) ? [thread(one, other)] : [])));
   let best: { box: Box; lack: number; cost: number } | undefined;
   for (const form of forms) {
+    // One box moves through all places, and is copied only where it could stay.
+    const box = { ...form };
     for (let x = EDGE + form.half; x <= 100 - EDGE - form.half; x += STRIDE) {
       for (let y = EDGE + form.up; y <= shape.height - EDGE - form.down; y += STRIDE) {
-        const box = { ...form, x, y };
+        box.x = x;
+        box.y = y;
         const way = near.reduce((sum, other) => sum + Math.hypot(x - other.x, y - other.y), 0) / near.length;
         if ((best && way >= best.cost) || all.some((other) => touches(box, other))) continue;
         let lack = 0;
@@ -181,7 +187,7 @@ function freePlace(forms: Box[], near: Box[], all: Box[], { ties, chart }: Scene
         if (threads.some(([from, to]) => isWorse(from, to, box))) continue;
         const own = all.filter((other) => isTied(box, other)).map((other) => thread(box, other));
         if (own.some(([from, to]) => [...all, box].some((other) => isWorse(from, to, other)))) continue;
-        best = { box, lack, cost: way + THROUGH * lack };
+        best = { box: { ...box }, lack, cost: way + THROUGH * lack };
       }
     }
   }
@@ -190,6 +196,8 @@ function freePlace(forms: Box[], near: Box[], all: Box[], { ties, chart }: Scene
 
 /** However many stand around the middle, so many of those behind them come in. More only where their threads stay clear. */
 const BEHIND = 4;
+/** Fewer than this would look as if nobody led on. */
+const SEEN = 3;
 /** How finely a free place is looked for, what a thread through a name is worth in length, and how little of it is clear. */
 const [STRIDE, THROUGH, CLEAR] = [1.5, 8, 0.5];
 
@@ -394,7 +402,10 @@ export function overlap(one: Sides, other: Sides, gap = GAP) {
 }
 type Sides = Pick<Box, "x" | "y" | "half" | "up" | "down">;
 
-const touches = (one: Box, other: Box) => Math.min(...overlap(one, other).slice(2)) > GAP / 2;
+/** The same as `overlap` measures. This is asked most often of all, so it makes nothing. */
+const touches = (one: Box, other: Box) =>
+  one.half + other.half + GAP - Math.abs(other.x - one.x) > GAP / 2 &&
+  (one.up + one.down + other.up + other.down) / 2 + GAP - Math.abs(other.y + (other.down - other.up) / 2 - one.y - (one.down - one.up) / 2) > GAP / 2;
 
 function isCrowded(boxes: Box[], { height }: Shape) {
   return boxes.some((one, index) => boxes.slice(index + 1).some((other) => touches(one, other))) || boxes.some(({ x, y, half, up, down }) => x < half || x > 100 - half || y < up || y > height - down);

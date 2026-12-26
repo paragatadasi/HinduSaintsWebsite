@@ -44,7 +44,9 @@
   justify-items: center;
   align-content: start;
   gap: 0.55em;
-  width: 5em;
+  /* Wider only where one word of a name is. */
+  width: min-content;
+  min-width: 5em;
   line-height: 1.25;
   text-align: center;
   transition: color var(--quick);

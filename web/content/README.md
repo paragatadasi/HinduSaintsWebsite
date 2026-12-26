@@ -97,7 +97,8 @@ In the text:
 
 `editorial/circles.json` holds the groups that can be chosen in *Lives intertwined*. A profile offers only those the saint
 belongs to. Seen from all lives, each circle with a `heart` is there from the start: the face of that saint, with the title
-of the circle below. `major` makes it one of the few large ones. Everybody in a circle needs at least one connection.
+of the circle below. `major` makes it one of the few large ones. Everybody in a circle needs a
+connection with somebody else in it.
 
 ## A picture
 

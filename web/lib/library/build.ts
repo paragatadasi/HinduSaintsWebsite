@@ -223,9 +223,9 @@ export function buildLibrary(drafts = isPreview, { archive, editorial, art: desc
   }
 
   const relations = relationsOf(saints, archive.saints, shown(editorial.relations));
-  // Nobody stands in the sky without a thread. A circle waits until everybody in it has one on this stage.
-  const connected = new Set(relations.flatMap(({ between }) => between));
-  const circles: Circle[] = shown(editorial.circles).filter((circle) => circle.saints.every((slug) => connected.has(slug))).map(({ slug, title, note, heart, major, saints: members }) => ({ slug, title, note, heart, major, saints: members })).toSorted((left, right) => inAlphabet(left.title, right.title));
+  // Nobody stands in the sky without a thread. A circle waits until everybody in it is connected with somebody else in it on this stage.
+  const isWoven = (members: string[]) => { const inside = new Set(relations.filter(({ between }) => between.every((slug) => members.includes(slug))).flatMap(({ between }) => between)); return members.every((slug) => inside.has(slug)); };
+  const circles: Circle[] = shown(editorial.circles).filter((circle) => isWoven(circle.saints)).map(({ slug, title, note, heart, major, saints: members }) => ({ slug, title, note, heart, major, saints: members })).toSorted((left, right) => inAlphabet(left.title, right.title));
 
   const replaced = new Set(Object.values(described).flatMap(({ replaces }) => replaces ?? []));
 
