@@ -2025,11 +2025,11 @@
     "note": "A temple with steps and a wall, at dawn. A layer of the landscapes that move (lib/design/landscape.ts). Painted for this site, no real place. Design package of 26 December 2026: art/dawn-temple.webp."
   },
   "/art/land/dawn-flag.webp": {
-    "width": 1774,
-    "height": 888,
+    "width": 840,
+    "height": 420,
     "alt": "",
     "kind": "scene",
-    "note": "The cloth of an orange flag. A layer of the landscapes that move (lib/design/landscape.ts). Painted for this site, no real place. Design package of 26 December 2026: art/dawn-flag.webp."
+    "note": "The cloth of an orange flag, as wide as it is ever drawn (components/landscape/flutter.ts). A layer of the landscapes that move (lib/design/landscape.ts). Painted for this site, no real place. Design package of 26 December 2026: art/dawn-flag.webp."
   },
   "/art/land/dawn-field.webp": {
     "width": 2172,

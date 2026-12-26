@@ -1,7 +1,7 @@
 /**
  * Keeps the design in one place. `npm run design:check` fails when a stylesheet has a colour, a font or a length of its
  * own, when a component styles inline, or when words on a ground are too faint to read. It also finds an effect that
- * could return something by accident. AGENTS.md explains the rules.
+ * could return something by accident, and a rule that would slow down every page. AGENTS.md explains the rules.
  */
 import { globSync, readFileSync } from "node:fs";
 
@@ -27,6 +27,7 @@ for (const { file, text } of styles.filter((style) => !SOURCES.includes(style.fi
   find(file, rules, /(?<![\w-])\d*\.?\d+(?:px|rem)\b/g, "a length belongs in styles/tokens.css (em, %, cqw and fr are fine here)");
   find(file, rules, /font-family:(?!\s*var)[^;]*/g, "there is one family, and it is in the type tokens");
   find(file, css.replace(/@media \(hover: hover\) \{(?:[^{}]*\{[^{}]*\})*[^{}]*\}/g, (block) => block.replace(/[^\n]/g, " ")), /[^\s{},]*:hover[^{,]*/g, "belongs into @media (hover: hover). On a touch screen it would stay after the finger has gone");
+  find(file, rules, /(?<![\w.-])(?:html|:root|body):has\([^{]*\[(?:style|hidden|class|aria-)[^{]*/g, "every movement on a page would ask this again, and each time the browser looks at all of it anew. Let the part say it with an attribute of its own");
   for (const [media] of css.matchAll(/@media[^{]*\d+px[^{]*/g)) if (![...media.matchAll(/\d+px/g)].every(([width]) => WIDTHS.includes(width))) problems.push(`${file}  ${media.trim()}  only ${WIDTHS.join(" and ")} change the layout`);
 }
 

@@ -32,8 +32,11 @@
     }
   }
 
-  /* Pages somebody visited before are still in the document, hidden. Their ribbon does not count. */
-  html:has([data-ribbon]:not([style*="display: none"], [style*="display: none"] *)) {
+  /*
+   * A ribbon says itself whether its page is shown (components/frame/ribbon.tsx). A question about the style of anything would
+   * be asked again whenever something on the page moves, and each time the browser would look at the whole page anew.
+   */
+  html:has([data-ribbon]) {
     --clear: calc(var(--height-header) + var(--height-ribbon) + var(--space-6));
   }
 

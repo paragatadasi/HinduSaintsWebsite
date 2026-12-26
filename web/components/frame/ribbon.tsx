@@ -34,12 +34,20 @@ type Props = {
 export function Ribbon({ base, label, parts, back, children }: Props) {
   const here = useSelectedLayoutSegment();
   const start = useRef<HTMLDivElement>(null);
+  const ribbon = useRef<HTMLElement>(null);
   const chosen = useRef(false);
   /** How far somebody had read in a part when they chose another. */
   const read = useRef(new Map<string | null, number>());
 
   /** How far it is until the ribbon stands below the header. Less than nothing for whoever is further down already. */
   const toStart = () => start.current!.getBoundingClientRect().top - Number.parseFloat(getComputedStyle(start.current!.nextElementSibling!).top);
+
+  // A page somebody left stays in the document, hidden. Its ribbon keeps nothing clear of itself any more (styles/base.css).
+  useLayoutEffect(() => {
+    const element = ribbon.current;
+    element?.setAttribute("data-ribbon", "");
+    return () => element?.removeAttribute("data-ribbon");
+  }, []);
 
   // A part that was chosen begins right below the ribbon. Whoever comes back to one finds the line they left it at.
   useLayoutEffect(() => {
@@ -73,7 +81,7 @@ export function Ribbon({ base, label, parts, back, children }: Props) {
   return (
     <>
       <div ref={start} />
-      <nav aria-label={label} className={styles.ribbon} data-ribbon>
+      <nav ref={ribbon} aria-label={label} className={styles.ribbon} data-ribbon>
         <ul className={`type-action ${styles.parts}`} style={vars({ "--parts": parts.length })}>
           {parts.map(({ segment, label: part, icon }) => (
             <li key={part}>

@@ -22,8 +22,8 @@
   pointer-events: none;
 }
 
-/* On Home it comes after the small sun. */
-:root:has([data-arrival]:not([hidden])) .band {
+/* On Home it comes after the small sun. The rule asks for nothing that changes elsewhere on a page, like `hidden` (styles/base.css). */
+:root:has([data-arrival]) .band {
   display: none;
 }
 

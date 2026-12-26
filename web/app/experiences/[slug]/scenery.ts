@@ -1,4 +1,4 @@
-import { flutter } from "@/components/landscape/flutter";
+import { clothOf, flutter } from "@/components/landscape/flutter";
 import { between, ease, GUESTS, orbIn, poseIn, sceneAt, type Pose, type View } from "@/lib/design/landscape";
 import { overTwin, placed, scenesOf, sunAt, sunOfGate, type Cut, type Disc, type Part, type Scene, type WalkView } from "@/lib/design/pilgrimages";
 
@@ -31,7 +31,7 @@ const PATIENCE = 1000;
 export function sceneryOf(world: HTMLElement, slug: string) {
   const scenes = scenesOf(slug), end = scenes.length - 1, temple = slug === "ashtavinayak";
   const skies = [...world.querySelectorAll<HTMLElement>("[data-sky]")], stars = world.querySelector<HTMLElement>("[data-night]")!, cuts = world.querySelector<HTMLElement>("[data-lines]")!;
-  const cloths = new Map<string, HTMLImageElement>(), painted: number[] = [];
+  const cloths = new Map<string, ImageBitmap | undefined>(), painted: number[] = [];
   let view: WalkView, sets: Drawn[] = [], origin: Origin | undefined;
 
   /** What was written last. Nothing is written twice. */
@@ -188,6 +188,13 @@ export function sceneryOf(world: HTMLElement, slug: string) {
     return Promise.race([Promise.all(pictures.map((picture) => picture.decode().catch(() => undefined))), new Promise((resolve) => setTimeout(resolve, PATIENCE))]);
   }
 
+  /** Where nothing moves by itself, the moment it is there is the one time it is drawn. */
+  async function fetchCloth(src: string, now: number) {
+    cloths.set(src, undefined);
+    cloths.set(src, await clothOf(src).catch(() => undefined));
+    wave(now);
+  }
+
   /** The cloth of the flags, as it is at this moment. Says whether there was one to draw. */
   function wave(now: number) {
     let any = false;
@@ -195,15 +202,8 @@ export function sceneryOf(world: HTMLElement, slug: string) {
       if (element.style.visibility === "hidden") continue;
       for (const canvas of element.querySelectorAll<HTMLCanvasElement>("[data-cloth]")) {
         const src = canvas.dataset.cloth!;
-        let cloth = cloths.get(src);
-        if (!cloth) {
-          cloth = new Image();
-          // Where nothing moves by itself, this is the one time it is drawn.
-          cloth.addEventListener("load", () => wave(now), { once: true });
-          cloth.src = src;
-          cloths.set(src, cloth);
-        }
-        flutter(canvas, cloth, now + index * 400);
+        if (!cloths.has(src)) void fetchCloth(src, now);
+        flutter(canvas, cloths.get(src), now + index * 400);
         any = true;
       }
     }

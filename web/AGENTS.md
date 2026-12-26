@@ -85,6 +85,11 @@ somebody else's words, and never write "coming soon".
   Never copy them into state: take what the address says from the props of your page (`app/search/`).
 - **A hidden page is still a neighbour in the document**, behind the page that is shown. `:last-child` and `:has(+ …)`
   can meet it, and so can `:has()` on `html`. Let a part of a page look back at the one before it (`band.module.css`).
+- **A rule about the whole page is asked all the time.** With `[hidden]` or `[style…]` inside `html:has(…)`, every step of a
+  carousel made the browser look at all of Home anew, and scrolling stuttered. Let the part say what it is with an attribute
+  of its own, and take it away in the cleanup (`components/frame/ribbon.tsx`). `npm run design:check` finds such rules.
+- **A canvas unpacks an `<img>` in the moment it draws it**, and whoever scrolls just then feels it. `clothOf`
+  (`components/landscape/flutter.ts`) unpacks a picture beforehand, beside the page.
 - **A record morphs once on a page.** Two `<Morph>` of the same record have one name, and the change to another page fails.
   Where it stands a second time, leave `<Morph>` out.
 - `next dev` loads nothing ahead. Judge speed and the growing covers only with `npm run build && npm start`.
