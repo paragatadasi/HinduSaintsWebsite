@@ -2,7 +2,8 @@
 status: draft
 title: "Gopis, sakhis *and manjaris*"
 opening: What is the difference between gopis, sakhis and manjaris?
-picture: /art/journal/gopis-sakhis-and-manjaris.webp
+ground: marigold
+picture: /art/posters/essays/gopis-sakhis-and-manjaris.webp
 posted: 2026-09-30
 saints: [sri-lalita-sakhi-dasi, mirabai, rupa-goswami, sri-jiva-goswami]
 places: [vraj]

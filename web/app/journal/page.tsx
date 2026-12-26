@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 import { Action } from "@/components/actions/action";
 import { Band } from "@/components/frame/band";
-import { EssayPrint } from "@/components/pictures/essay-print";
+import { Morph } from "@/components/pictures/morph";
+import { Poster } from "@/components/pictures/poster";
 import { Empty } from "@/components/states/empty";
 import { PageOpening } from "@/components/type/page-opening";
-import { plain } from "@/lib/design/titles";
 import { getEssays } from "@/lib/library";
 
 export const metadata: Metadata = { title: "The Journal", description: "Essays and reflections on the saints, the newest first." };
@@ -21,9 +21,9 @@ export default async function JournalPage() {
     <>
       <PageOpening title="The *Journal*" />
       <Band>
-        <ul className="row">
+        <ul className="wall-posters">
           {essays.map((essay, index) => (
-            <li key={essay.slug}><EssayPrint essay={essay} over={essay.collections[0] && plain(essay.collections[0].title)} first={index < 4} /></li>
+            <li key={essay.slug}><Morph of="reading" slug={essay.slug}><Poster reading={essay} first={index < 4} /></Morph></li>
           ))}
         </ul>
       </Band>

@@ -1,9 +1,3 @@
-/* As large as its own pixels allow (--own), as wide as the text, and never so high that the text is out of sight. */
-.picture {
-  width: min(100%, var(--width-reading), 1.25 * var(--own), 62svh * var(--ratio));
-  margin-block: var(--space-3);
-}
-
 .essay,
 .text {
   display: grid;

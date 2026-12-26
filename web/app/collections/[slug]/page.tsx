@@ -8,7 +8,7 @@ import { Remember } from "@/components/frame/remember";
 import { Passages } from "@/components/reading/passages";
 import { Prose } from "@/components/reading/prose";
 import { Sources } from "@/components/reading/sources";
-import { EssayShelf, LineShelf, PrintShelf, SaintShelf } from "@/components/shelves/shelf";
+import { LineShelf, PrintShelf, ReadingShelf, SaintShelf } from "@/components/shelves/shelf";
 import { Stories } from "@/components/shelves/stories";
 import { DraftMark } from "@/components/states/draft-mark";
 import { worldOf } from "@/lib/design/pilgrimages";
@@ -39,7 +39,7 @@ export default async function CollectionPage({ params }: PageProps<"/collections
     <>
       <PosterOpening reading={collection} lead={opening}><Save item={item} /></PosterOpening>
       <Band width="reading"><Passages page={item}><Prose text={text} initial /></Passages></Band>
-      <EssayShelf title="*Essays*" essays={essays} />
+      <ReadingShelf title="*Essays*" readings={essays} />
       <Stories readings={stories} headed />
       {pilgrimage && <Way of={pilgrimage} />}
       <SaintShelf title="Key *saints*" saints={saints.filter((saint) => saint.href)} />

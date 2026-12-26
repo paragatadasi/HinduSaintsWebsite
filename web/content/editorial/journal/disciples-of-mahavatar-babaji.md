@@ -2,7 +2,8 @@
 status: draft
 title: "Disciples of *Mahavatar Babaji*"
 opening: Like their master, these great teachers quietly worked for the welfare of the world.
-picture: /art/journal/disciples-of-mahavatar-babaji.webp
+ground: sky
+picture: /art/posters/essays/disciples-of-mahavatar-babaji.webp
 posted: 2026-11-29
 saints: [mahavatar-kriya-babaji, sri-yogi-s-a-a-ramaiah, sri-swami-dharmaraj-bharati-mouni-baba]
 places: [badrinath]

@@ -2,7 +2,8 @@
 status: draft
 title: "Women *of Kriya*"
 opening: Three women. Three generations. Three lenses into the world of Kriya.
-picture: /art/journal/women-of-kriya.webp
+ground: rose
+picture: /art/posters/essays/women-of-kriya.webp
 posted: 2026-12-03
 saints: [sri-paramahamsa-yogananda, sri-lahiri-mahasaya, mahavatar-kriya-babaji]
 traditions: [kriya-yoga]

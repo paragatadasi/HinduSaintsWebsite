@@ -1,8 +1,10 @@
 ---
 status: draft
 title: "A lifetime of *loving service*"
+about: Gopala Bhatta Goswami
 opening: "From Mahaprabhu’s loving embrace in childhood to the miraculous appearance of Sri Radha-Ramana in Vrindavan: a life of devotion, surrender, and divine grace."
-picture: /art/journal/a-lifetime-of-loving-service.webp
+ground: marigold
+picture: /art/posters/essays/a-lifetime-of-loving-service.webp
 posted: 2026-11-06
 saints: [sri-gopala-bhatta-goswami, sri-chaitanya-mahaprabhu, rupa-goswami]
 places: [vrindavan, sri-rangam]

@@ -2,7 +2,8 @@
 status: draft
 title: "The ones who *followed the call*"
 opening: The devoted companions who dropped everything to follow Chaitanya Mahaprabhu and build his movement.
-picture: /art/journal/the-ones-who-followed-the-call.webp
+ground: sky
+picture: /art/posters/essays/the-ones-who-followed-the-call.webp
 posted: 2026-10-29
 saints: [sri-chaitanya-mahaprabhu, rupa-goswami, sanatana-goswami, raghunatha-dasa-goswami, sri-gopala-bhatta-goswami, sri-jiva-goswami, swarupa-damodara-goswami, sri-srinivasa-acharya]
 places: [vrindavan, vraj]

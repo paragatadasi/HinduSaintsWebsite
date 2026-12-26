@@ -2,7 +2,8 @@
 status: draft
 title: "The companions of *divine love*"
 opening: A journey into the world of Srimati Radharani and the beloved sakhis who serve, protect and nourish Her eternal love for Krishna.
-picture: /art/journal/the-companions-of-divine-love.webp
+ground: blush
+picture: /art/posters/essays/the-companions-of-divine-love.webp
 posted: 2026-09-29
 saints: [rupa-goswami, swarupa-damodara-goswami, sri-chaitanya-mahaprabhu]
 places: [vrindavan]

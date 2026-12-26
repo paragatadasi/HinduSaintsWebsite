@@ -4,7 +4,6 @@ import { Band } from "@/components/frame/band";
 import { Scene } from "@/components/frame/scene";
 import { Encounter } from "@/components/movement/encounter";
 import { Crop } from "@/components/pictures/crop";
-import { EssayPrint } from "@/components/pictures/essay-print";
 import { Morph } from "@/components/pictures/morph";
 import { Poster } from "@/components/pictures/poster";
 import { PullQuote } from "@/components/reading/pull-quote";
@@ -80,8 +79,8 @@ export default async function HomePage() {
       {essays.length > 0 && (
         <Band>
           <SectionHead title="From the *Journal*"><Action href="/journal" tone="accent">All essays</Action></SectionHead>
-          <ul className={`row ${styles.essays}`}>
-            {essays.slice(0, 3).map((essay) => <li key={essay.slug}><EssayPrint essay={essay} /></li>)}
+          <ul className="wall-posters">
+            {assorted(essays.slice(0, 4)).map((essay) => <li key={essay.slug}><Morph of="reading" slug={essay.slug}><Poster reading={essay} /></Morph></li>)}
           </ul>
         </Band>
       )}

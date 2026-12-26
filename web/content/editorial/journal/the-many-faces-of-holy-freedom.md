@@ -2,7 +2,8 @@
 status: draft
 title: "The many faces *of holy freedom*"
 opening: "The avadhoot is not the only kind of radically liberated being. Across different traditions, different flavors of liberation are honored."
-picture: /art/journal/the-many-faces-of-holy-freedom.webp
+ground: indigo
+picture: /art/posters/essays/the-many-faces-of-holy-freedom.webp
 posted: 2026-08-17
 saints: [dattatreya-girnar, sri-meher-baba, sri-avadhoota-sri-agni-baba-garu, sri-mayamma]
 traditions: [datta-sampradaya, nath-sampradaya]

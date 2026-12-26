@@ -2,7 +2,8 @@
 status: draft
 title: "The path of action *with awareness*"
 opening: For thousands of years, this secret science was kept closely guarded. Today, it is available to all sincere seekers.
-picture: /art/journal/the-path-of-action-with-awareness.webp
+ground: vermilion
+picture: /art/posters/essays/the-path-of-action-with-awareness.webp
 posted: 2026-11-24
 saints: [mahavatar-kriya-babaji, sri-lahiri-mahasaya, sri-paramahamsa-yogananda, sri-yogi-s-a-a-ramaiah, sri-swami-dharmaraj-bharati-mouni-baba, adi-shankaracharya, sri-kabir-devji]
 places: [amarnath]

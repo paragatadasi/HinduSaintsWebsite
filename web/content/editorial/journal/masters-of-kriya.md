@@ -2,7 +2,8 @@
 status: draft
 title: "Masters *of Kriya*"
 opening: The lineage of Lahiri Mahasaya, and a small selection of the lives he touched.
-picture: /art/journal/masters-of-kriya.webp
+ground: plum
+picture: /art/posters/essays/masters-of-kriya.webp
 posted: 2026-11-26
 saints: [sri-lahiri-mahasaya, sri-swami-sriyukteshwar-giri, sri-paramahamsa-yogananda, sri-swami-keshavanandji, sri-hariharananda-giri, mahavatar-kriya-babaji]
 traditions: [kriya-yoga]

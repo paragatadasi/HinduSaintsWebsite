@@ -54,6 +54,7 @@ test("a title breaks where its two voices meet", () => {
   assert.deepEqual(lines("A song of Rang Avadhoot"), ["A song of", "Rang Avadhoot"]);
   assert.deepEqual(lines("At the Holy Mother’s table"), ["At the Holy", "Mother’s table"]);
   assert.deepEqual(lines("Why does Ganesha create obstacles?"), ["Why does", "Ganesha create", "obstacles?"]);
+  assert.deepEqual(lines("The companions of *divine love*"), ["The companions of", "*divine love*"]);
   assert.equal(plain("Keep Shama *with you*"), "Keep Shama with you");
 });
 

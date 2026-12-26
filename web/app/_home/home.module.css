@@ -65,12 +65,3 @@
   display: grid;
   gap: var(--space-6);
 }
-
-/* ---------------------------------------------------------------- the journal */
-
-/* Where only two of them fit beside each other, the third would be alone. */
-@media (720px <= width < 1080px) {
-  .essays > :nth-child(3) {
-    display: none;
-  }
-}

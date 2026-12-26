@@ -1,8 +1,10 @@
 ---
 status: draft
 title: "Sweet like sugar *and brave like steel*"
+about: Mata Sahib Kaur
 opening: "Mata Sahib Kaur Ji represents a motherhood rooted not only in compassion, but also in the strength to protect and guide others."
-picture: /art/journal/sweet-like-sugar-and-brave-like-steel.webp
+ground: marigold
+picture: /art/posters/essays/sweet-like-sugar-and-brave-like-steel.webp
 posted: 2026-10-13
 saints: [mata-sahib-kaur-ji, sri-guru-gobind-singh-ji-patna-bihar]
 traditions: [sikhi]

@@ -354,6 +354,9 @@
     --sun-light: #ce5a3d;
     --on-sun: #fff5e0;
     --star: #f3be75;
+    /* What stands in the painted landscapes besides the sun (components/landscape/). */
+    --moon: #f8ecc9;
+    --pole: #3b2417;
   }
 
   /* The sun that rises at the foot of a sheet somebody points at. On the red grounds it is golden, or nobody would see it. */

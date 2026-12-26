@@ -196,9 +196,13 @@ export const CollectionNote = People.extend(Origin.shape).extend({
 
 export const EssayNote = People.extend(Origin.shape).extend({
   status: Status,
+  /** The name on the poster, where the essay is about one person. Every other poster says that it is an essay. */
+  about: z.string().min(1).optional(),
   title: Title,
   /** Enough of the opening to decide whether to read on. */
   opening: z.string().min(1),
+  /** The main colour of the poster, as for a story. */
+  ground: PosterGround,
   picture: ArtPath,
   posted: z.iso.date().optional(),
   echoes: z.array(z.string().startsWith("/")).default([])

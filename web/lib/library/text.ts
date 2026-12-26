@@ -34,6 +34,10 @@ export function withNotes(written: string): { markdown: string; notes: string[] 
 
 export const firstWords = (markdown: string) => sentences(plainText(markdown), 150);
 
+/** What stands below the title of a text. Where the text itself begins with the same words, nobody has to read them twice. */
+export const leadOf = ({ opening, text }: { opening?: string; text: { markdown: string } }) =>
+  opening && !plainText(text.markdown).startsWith(plainText(opening)) ? opening : undefined;
+
 /** The first sentence or two, never cut in the middle of one. "A. C. Bhaktivedanta" and "c. 1838" are not the end of any. */
 export function sentences(text: string, most: number) {
   const all = text.match(/(?:[^.!?]|(?<=(?:^|[^\p{L}])(?:\p{L}|ca|St|Dr|Mrs?|No|vol|pp))\.|\.(?=\d))+(?:[.!?]+["”’)]*\s*|$)/gu) ?? [text];

@@ -45,9 +45,8 @@
     gap: var(--space-3);
   }
 
-  /* Essays and lines of further reading: three, two on a tablet, and one below the other on a phone. */
-  .row,
-  .pairs {
+  /* Lines of further reading: three, two on a tablet, and one below the other on a phone. */
+  .row {
     display: grid;
     gap: var(--space-7) var(--gap-cards);
   }
@@ -69,7 +68,7 @@
   }
 
   /* In a list everything is as high as its neighbours. */
-  :is(.wall, .wall-prints, .wall-posters, .row, .pairs) > li {
+  :is(.wall, .wall-prints, .wall-posters, .row) > li {
     display: grid;
   }
 
@@ -87,8 +86,7 @@
       gap: var(--space-5);
     }
 
-    .row,
-    .pairs {
+    .row {
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 

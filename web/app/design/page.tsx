@@ -20,7 +20,6 @@ import { Rail } from "@/components/movement/rail";
 import { Arch } from "@/components/pictures/arch";
 import { Cover } from "@/components/pictures/cover";
 import { Crop } from "@/components/pictures/crop";
-import { EssayPrint } from "@/components/pictures/essay-print";
 import { Face } from "@/components/pictures/face";
 import { Film } from "@/components/pictures/film";
 import { Gallery } from "@/components/pictures/gallery";
@@ -165,7 +164,7 @@ export default async function DesignPage() {
       </Band>
 
       <SaintShelf title="A shelf of *saints*" saints={wall.slice(5, 11)} tool={<Action href="/saints" arrow="right">All saints</Action>} />
-      <ReadingShelf title="A shelf of *readings*" readings={[...stories.slice(0, 2), ...essays.slice(0, 1), ...collections.slice(0, 1)]} />
+      <ReadingShelf title="A shelf of *readings*" readings={[...stories.slice(0, 1), ...essays.slice(0, 2), ...collections.slice(0, 1)]} />
       <PrintShelf title="Places and *traditions*" places={[...printed.slice(0, 5), unprinted[0]]} traditions={traditions.filter(({ picture }) => picture).slice(0, 2)} />
       <LineShelf title="A shelf of *lines*" lines={await getLines([baba, stories[0], essays[0], printed[0], traditions[0], collections[0]])} />
       <Around of={stories.find(({ echoes, collections: weeks }) => echoes.length && weeks.length) ?? stories[0]} people="In this *story*" />
@@ -174,10 +173,6 @@ export default async function DesignPage() {
       <Stories readings={stories.slice(0, 1)} />
       <People saints={hard.slice(4, 6)} />
 
-      <Band>
-        <SectionHead title="From the *Journal*" />
-        <ul className="row">{essays.slice(0, 3).map((essay) => <li key={essay.slug}><EssayPrint essay={essay} /></li>)}</ul>
-      </Band>
       <Band width="wide"><Rail title="A *rail*">{stories.slice(0, 7).map((story) => <div key={story.slug} className={styles.onRail}><Poster reading={story} /></div>)}</Rail></Band>
       {many && <Band><Gallery title="A *gallery*" name={many.name} pictures={many.gallery} /></Band>}
 

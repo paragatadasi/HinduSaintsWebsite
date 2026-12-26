@@ -2,7 +2,8 @@
 status: published
 title: "What love needs *in the moment*"
 opening: The sakhis are not merely companions in Vraja.
-picture: /art/journal/what-love-needs-in-the-moment-3.webp
+ground: plum
+picture: /art/posters/essays/what-love-needs-in-the-moment.webp
 posted: 2026-10-03
 saints: [rupa-goswami]
 places: [vraj]
