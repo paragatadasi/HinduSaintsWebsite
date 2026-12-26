@@ -46,6 +46,7 @@ class Finder(private val museum: Museum, private val vitrine: Vitrine, cover: Co
 
     private val way = PathMeasure()
     private val walked = Path()
+    private val goal = FloatArray(2)
     private val going = Anim(0f)
     private val paint = Paint(Paint.ANTI_ALIAS_FLAG)
 
@@ -85,6 +86,12 @@ class Finder(private val museum: Museum, private val vitrine: Vitrine, cover: Co
         walked.rewind()
         way.getSegment(0f, way.length * ramp(gone, 0f, 0.85f), walked, true)
         canvas.drawPath(walked, line.apply { color = strong.withAlpha(alpha) })
+        if (way.length > 0f) {
+            // Where the way ends is as clear as where it begins.
+            way.getPosTan(way.length, goal, null)
+            paint.color = strong.withAlpha(alpha)
+            canvas.drawCircle(goal[0], goal[1], 7f * ramp(gone, 0.75f, 1f), paint)
+        }
         if (here != null) {
             val x = (here.left + Museum.HERE) * cell
             paint.color = strong.withAlpha(alpha)
