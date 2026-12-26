@@ -8,7 +8,7 @@ import styles from "./site-header.module.css";
 /** Stays above every page. All six ways in are always visible, on a phone too. */
 export function SiteHeader() {
   return (
-    <header className={`site-header ${styles.header}`} data-ground={choices.frame}>
+    <header className={`site-header ${styles.header}`} data-ground="paper">
       <div className={styles.inside}>
         <PageLink later href="/" className={styles.brand}><Mark className={styles.mark} /><span>Hindu <em>saints</em></span></PageLink>
         <SiteNav />

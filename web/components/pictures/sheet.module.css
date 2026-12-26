@@ -19,6 +19,11 @@
   --veil: 0.9;
 }
 
+/* A name of three lines begins higher, so the picture sinks sooner. */
+:where(.sheet:has(.line:nth-child(3))) {
+  --fade-from: 57cqw;
+}
+
 .sheet {
   container-type: inline-size;
   /* Picture, fades and words lie on each other in this order: 0, 1, 2. */

@@ -1,6 +1,5 @@
 import { Action } from "@/components/actions/action";
 import { PageLink } from "@/components/actions/page-link";
-import { choices } from "@/lib/design/choices";
 import { SITE } from "@/lib/site";
 import { Mark } from "./mark";
 import styles from "./site-footer.module.css";
@@ -15,7 +14,7 @@ const WAYS: Array<{ title: string; to: Array<[label: string, href: string]> }> =
 /** Ends every page: who we are, everything there is, and what the law asks for. */
 export function SiteFooter() {
   return (
-    <footer className={styles.footer} data-ground={choices.frame}>
+    <footer className={styles.footer} data-ground="paper">
       <div className={styles.top}>
         <div className={styles.name}>
           <PageLink later href="/" className={styles.brand}><Mark className={styles.mark} /><span>Hindu <em>saints</em></span></PageLink>
