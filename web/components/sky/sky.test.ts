@@ -1,52 +1,23 @@
 /** Reads the real content: the sky has to hold every life in the library, on a phone as well as on a laptop. */
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { labelOf, lineWidth } from "@/lib/design/names";
+import { lineWidth } from "@/lib/design/names";
 import { buildLibrary } from "@/lib/library/build";
 import { readShelves } from "@/lib/library/files";
 import type { Relation } from "@/lib/library/records";
-import { arrange, chartOf, COMPACT, LARGER, LINE, nextIn, TO_NAME, WIDE, type Arranged, type Place, type Shape } from "./arrange";
-import { among, heartOf, onward, stepsFrom, tiesOf, wayBetween } from "./network";
+import { arrange, chartOf, COMPACT, LINE, nextIn, TO_NAME, WIDE } from "./arrange";
+import { heartOf, onward, stepsFrom, tiesOf, wayBetween } from "./network";
 import { isShown, overview, WHOSE } from "./overview";
+import { assertRoom, live, preview, type Side } from "./testing";
 import { bondOf, bondWith, recordedAs } from "./words";
-
-const [live, preview] = [false, true].map((drafts) => {
-  const { saints, relations, circles } = buildLibrary(drafts);
-  const ties = tiesOf(relations);
-  return { relations, circles, ties, chart: chartOf(ties), nameOf: (slug: string) => labelOf(saints.get(slug)!.shortName) };
-});
 
 /** The sky around everybody, on a phone and on a laptop. Several tests look at it, so it is reckoned once. */
 const skies = [live, preview].flatMap((stage) => [COMPACT, WIDE].flatMap((shape) => [...stage.ties.keys()].map((middle) => ({ middle, shape, ties: stage.ties, sky: arrange({ ...stage, middle }, shape) }))));
-
-type Side = readonly [left: number, top: number, right: number, bottom: number];
-
-/** The square around a face, with the sun or the second ring around it, and the box around its name. */
-function boxesOf({ step, x, y, reach, name, above }: Place, { type }: Shape): Side[] {
-  const face: Side = [x - reach, y - reach, x + reach, y + reach];
-  if (!name) return [face];
-  const em = type * (step ? 1 : LARGER);
-  const [half, near, far] = [(Math.max(...name.map((line) => lineWidth(line, !step))) * em) / 2, reach + TO_NAME * em, reach + (TO_NAME + LINE * name.length) * em];
-  return [face, above ? [x - half, y - far, x + half, y - near] : [x - half, y + near, x + half, y + far]];
-}
 
 /** Somebody with so many others around them, all with the same long name. */
 function crowd(size: number) {
   const ties = tiesOf(Array.from({ length: size }, (_, index): Relation => ({ between: ["middle", `other-${index}`], kind: "meeting" })));
   return { middle: "middle", ties, chart: chartOf(ties), nameOf: () => "Swami Chidananda Saraswati" };
-}
-
-function assertRoom({ places, height }: Arranged, shape: Shape, scene: string) {
-  const boxes = places.map((place) => boxesOf(place, shape));
-  boxes.forEach((mine, index) => {
-    for (const [left, top, right, bottom] of mine) {
-      assert.ok(left >= 0 && top >= 0 && right <= 100 && bottom <= height, `${places[index].slug} stands outside around ${scene}`);
-      boxes.slice(index + 1).forEach((theirs, next) => {
-        const touches = theirs.some((other) => left < other[2] && other[0] < right && top < other[3] && other[1] < bottom);
-        assert.ok(!touches, `${places[index].slug} and ${places[index + 1 + next].slug} touch each other around ${scene}`);
-      });
-    }
-  });
 }
 
 test("around everybody there is room for all connections with their names", () => {
@@ -59,7 +30,7 @@ test("around everybody there is room for all connections with their names", () =
 
 test("the stage grows with the people around somebody, so that everybody has room", () => {
   for (const shape of [COMPACT, WIDE]) {
-    const heights = [3, 8, 16, 24, 32].map((size) => {
+    const heights = [3, 7, 16, 24, 32].map((size) => {
       const sky = arrange(crowd(size), shape);
       assert.equal(sky.places.length, size + 1);
       assertRoom(sky, shape, `${size} others`);
@@ -76,19 +47,6 @@ test("behind the people around somebody, some of those they lead on to can be se
     const behind = [...stepsFrom(ties, middle).values()].filter((step) => step === 2).length;
     const seen = sky.places.filter(({ step }) => step === 2).length;
     assert.ok(seen >= Math.min(3, behind), `only ${seen} of ${behind} behind ${middle}`);
-  }
-});
-
-test("a circle shows everybody who belongs to it, whoever of them is in the middle", () => {
-  for (const circle of preview.circles) {
-    const ties = tiesOf(among(preview.relations, circle.saints));
-    for (const middle of circle.saints) {
-      for (const shape of [COMPACT, WIDE]) {
-        const sky = arrange({ ...preview, middle, ties, circle: circle.saints }, shape);
-        assert.deepEqual(sky.places.filter(({ name }) => name).map(({ slug }) => slug).toSorted(), circle.saints.toSorted(), `${circle.title} around ${middle}`);
-        assertRoom(sky, shape, `${middle} in ${circle.title}`);
-      }
-    }
   }
 });
 

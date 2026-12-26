@@ -74,7 +74,7 @@
 
 @media (width >= 1080px) {
   .wake {
-    --stage: min(var(--wide), var(--sky) * 100 / var(--high));
+    --stage: min(var(--wide), max(var(--need), var(--left) * 100 / var(--high)));
   }
 }
 

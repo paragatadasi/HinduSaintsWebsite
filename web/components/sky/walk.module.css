@@ -171,14 +171,15 @@
 
 @media (width >= 1080px) {
   .world {
-    --side: calc(var(--space-7) + min(18em, 28cqw) + var(--gutter));
+    /* A name never becomes smaller than the least size, so the stage has to be this wide for the room arrange.ts gives it. The panel and the edge leave it that. */
+    --need: calc(var(--least) * 100 / var(--wide-type));
+    --side: calc(var(--space-7) + clamp(13.5em, 100cqw - var(--need) - var(--space-7) - 2 * var(--gutter), min(18em, 28cqw)) + var(--gutter));
     --waves: 100cqw;
     --shore: calc(var(--sea) + var(--still, 1) * 3cqw);
-    --from: var(--gutter);
+    --from: clamp(var(--space-4), 100cqw - var(--need) - var(--side), var(--gutter));
     --wide: calc(100cqw - var(--from) - var(--side));
-    /* What is left of the screen, but never so low that the faces become small. */
+    /* What is left of the screen. A sky that needs more is higher, and a page can scroll. */
     --left: calc(100svh - var(--taken) - var(--rows) * var(--row) - var(--shore));
-    --sky: max(24em, var(--left));
     grid-template-columns: minmax(0, 1fr) var(--side);
   }
 
@@ -190,7 +191,7 @@
 
   .wide {
     aspect-ratio: auto;
-    height: max(var(--left), min(24em, var(--wide) * var(--high) / 100));
+    height: max(var(--left), min(var(--wide), var(--need)) * var(--high) / 100);
     transition: height var(--slow) var(--settle);
   }
 
