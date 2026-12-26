@@ -17,7 +17,7 @@ const FAILURES = {
   often: "Too many feedback notes were submitted recently. Please try again in a few minutes."
 };
 
-type Draft = Partial<Written> & { category?: string; /** The same for every try, so the note arrives once. */ key?: string };
+type Draft = Partial<Written> & { category?: string; /** The same for every try, so the note arrives once. With other words it is another note. */ key?: string };
 
 /** What somebody has begun to write stays as long as the site is open, one draft for each page. A sheet is closed quickly. */
 const drafts = new Map<string, Draft>();
@@ -45,7 +45,7 @@ export function FeedbackForm({ page, onSent }: Props) {
   };
 
   const onInput = ({ target }: FormEvent<HTMLFormElement>) => {
-    drafts.set(whose, { ...drafts.get(whose), ...written() });
+    drafts.set(whose, written());
     const { name } = target as HTMLInputElement;
     if (name in problems) setProblems({ ...problems, [name]: undefined });
   };
@@ -79,8 +79,9 @@ export function FeedbackForm({ page, onSent }: Props) {
   };
 
   return (
+    // With method="dialog" nothing happens to a note that is sent before this script is there. It would stand in the address otherwise.
     // oxlint-disable-next-line jsx-a11y/no-noninteractive-element-interactions -- Cmd or Ctrl and Enter, from any field
-    <form ref={form} className={styles.form} noValidate onInput={onInput} onSubmit={onSubmit} onKeyDown={onKeyDown}>
+    <form ref={form} method="dialog" className={styles.form} noValidate onInput={onInput} onSubmit={onSubmit} onKeyDown={onKeyDown}>
       <Picks question="What is this about?" name="category" options={[...TOPICS]} first={draft.category ?? TOPICS[0].value} />
       <LongField label="Feedback" name="message" lines={4} maxLength={LONGEST.message} required placeholder="Share a correction, source, spelling note, or other feedback." defaultValue={draft.message} problem={problems.message} />
       <Field label="Supporting source" optional name="source" type="url" maxLength={LONGEST.source} autoComplete="off" placeholder="Link to a source" defaultValue={draft.source} problem={problems.source} />
