@@ -90,7 +90,7 @@ Though she was understood as the centerpoint of their spiritual circle, Ma never
 
 As she explained, “Hari and Hara are One, so the kriyas that were being manifested in this body earlier were only enhanced by taking the Name of Hara.”
 
-Eventually, Bholanath began to nurse a secret wish to take sannyas himself (though when he first expressed this to Ma, he became upset at how easily she accepted it — the dynamic of their relationship still admitted this grey area).
+Eventually, Bholanath began to nurse a secret wish to take sannyas himself (though when he first expressed this to Ma, he became upset at how easily she accepted it — the dynamic of their relationship still admitted this gray area).
 
 When they went to Manasarovar together, Ma began to spontaneously chant the sannyas mantra and offered it to Bholanath. Initially, he replied that he had better mantras to chant. Ma shrugged and indicated her body had said what it felt — the rest was up to him.
 

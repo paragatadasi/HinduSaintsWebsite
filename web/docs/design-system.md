@@ -122,3 +122,4 @@ With reduced motion nothing travels, and everything still works.
 Plain and warm. A title names, an action promises exactly what happens ("Walk to eight temples", never "Discover more"),
 and an empty state offers a way on. No exclamation marks, no "coming soon", no explanation of the page on the page.
 Diacritics, names and quotations stay as their source has them.
+The spelling is American, as in our posts: traveled, honored, center.

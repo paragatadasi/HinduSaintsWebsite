@@ -53,7 +53,7 @@ His guru smiled.
 
 ## The messenger
 
-Then Raicharan began travelling. He sang. He danced. He wept. He embraced people. He distributed the Name.
+Then Raicharan began traveling. He sang. He danced. He wept. He embraced people. He distributed the Name.
 
 The disciple who had wanted to remain beside his guru gradually became the messenger of his guru’s heart.
 

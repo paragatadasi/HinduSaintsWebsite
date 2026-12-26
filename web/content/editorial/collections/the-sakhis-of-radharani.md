@@ -86,11 +86,11 @@ Lalita’s service is to bring Radha and Krishna together and facilitate Their l
 
 ## Visakha Devi
 
-*The Wise Counsellor of Radha*
+*The Wise Counselor of Radha*
 
 Visakha Devi is traditionally described as being born at the very same moment as Radha and is renowned for her intelligence, eloquence and exceptional understanding of the Divine Couple’s feelings.
 
-Visakha is a trusted counsellor and messenger for Radha and Krishna as she understands Their moods deeply. An expert in music, poetry, languages, diplomacy and the fine arts, she expresses her devotion through understanding and facilitating divine love.
+Visakha is a trusted counselor and messenger for Radha and Krishna as she understands Their moods deeply. An expert in music, poetry, languages, diplomacy and the fine arts, she expresses her devotion through understanding and facilitating divine love.
 
 Her greatest joy is not in seeking attention for herself, but in using her intelligence, words and artistic gifts to understand Radha and Krishna and help Their love to flourish.
 

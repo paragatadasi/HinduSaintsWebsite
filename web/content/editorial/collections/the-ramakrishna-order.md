@@ -67,7 +67,7 @@ Sri Ramakrishna’s disciples formed the living foundation of the Ramakrishna Or
 
 ![Swami Vivekananda](saint:sri-swami-vivekananda)
 
-Narendranath Datta was Sri Ramakrishna’s foremost disciple and later became known as Swami Vivekananda. After the Master’s passing in 1886, he helped bring the young disciples together at the Baranagar monastery before setting out as a wandering monk across India. Witnessing both its spiritual heritage and widespread poverty, he later travelled to America in 1893, where his historic address at the Parliament of Religions in Chicago introduced Vedanta to a vast international audience.
+Narendranath Datta was Sri Ramakrishna’s foremost disciple and later became known as Swami Vivekananda. After the Master’s passing in 1886, he helped bring the young disciples together at the Baranagar monastery before setting out as a wandering monk across India. Witnessing both its spiritual heritage and widespread poverty, he later traveled to America in 1893, where his historic address at the Parliament of Religions in Chicago introduced Vedanta to a vast international audience.
 
 ## Swami Brahmananda
 
@@ -81,7 +81,7 @@ Rakhal Chandra Ghosh was regarded by Sri Ramakrishna as his spiritual son. Drawn
 
 *President of Math & Mission*
 
-Taraknath Ghosal was a direct monastic disciple of Sri Ramakrishna and became known as Swami Shivananda, affectionately called Mahapurush Maharaj. He travelled to Ceylon (Sri Lanka) to spread Vedanta and later became the second President of the Ramakrishna Math and Mission. Known for his deep spiritual realization and loving care for monks and devotees, he once prayed on hearing young monks laugh together: “Master! Make them blissful.” He passed away on 20 February 1934.
+Taraknath Ghosal was a direct monastic disciple of Sri Ramakrishna and became known as Swami Shivananda, affectionately called Mahapurush Maharaj. He traveled to Ceylon (Sri Lanka) to spread Vedanta and later became the second President of the Ramakrishna Math and Mission. Known for his deep spiritual realization and loving care for monks and devotees, he once prayed on hearing young monks laugh together: “Master! Make them blissful.” He passed away on 20 February 1934.
 
 ## A Living Legacy
 

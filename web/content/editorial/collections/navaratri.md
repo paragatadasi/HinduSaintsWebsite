@@ -47,11 +47,11 @@ Akka Mahadevi was one of the most celebrated women mystics of medieval Karnataka
 
 Chandraghanta Devi is the aspect of the Mother that brings strength and steadiness on our spiritual path. Bearing weapons, she removes fear from the devotee, fortifying the heart with courage and imbuing the mind with unshakable faith.
 
-Her name combines *candra* (moon), symbolising a calm and steady mind turned towards the Divine, and *ghanta* (bell), whose unchanging resonance reflects the constant remembrance of the Divine Name within the heart. Though the mind swings between joy and sorrow, the bell’s sound remains steady, calling us back to the Divine within.
+Her name combines *candra* (moon), symbolizing a calm and steady mind turned towards the Divine, and *ghanta* (bell), whose unchanging resonance reflects the constant remembrance of the Divine Name within the heart. Though the mind swings between joy and sorrow, the bell’s sound remains steady, calling us back to the Divine within.
 
 She doesn’t tell us that life won’t be full of challenges, but that we will have the strength to overcome them.
 
-Mata Sahib Kaur Ji was the spiritual wife of Guru Gobind Singh Ji. Born during the late seventeenth century, a turbulent period in Punjab marked by conflict between the Mughal authorities and the Sikh community, as well as religious persecution, she became revered as the Mother of the Khalsa, a community founded on spiritual devotion, equality, courage, and the defence of righteousness.
+Mata Sahib Kaur Ji was the spiritual wife of Guru Gobind Singh Ji. Born during the late seventeenth century, a turbulent period in Punjab marked by conflict between the Mughal authorities and the Sikh community, as well as religious persecution, she became revered as the Mother of the Khalsa, a community founded on spiritual devotion, equality, courage, and the defense of righteousness.
 
 Like Ma Chandraghanta, whose divine motherhood is inseparable from her warrior spirit, Mata Sahib Kaur Ji represents a motherhood rooted not only in compassion, but also in the strength to protect and guide others through adversity.
 
@@ -117,7 +117,7 @@ After the fierce darkness of Kalaratri, the eighth night of Navaratri opens into
 
 As Brahmacharini Devi, Parvati left behind the comfort of her home and withdrew into the mountains. There she performed intense tapasya for Lord Shiva. Heat, cold, wind and rain passed over her. Her body became covered in dust and marked by austerity.
 
-When her tapasya reached fulfilment, Shiva himself came to wash away the dust that had gathered through the years.
+When her tapasya reached fulfillment, Shiva himself came to wash away the dust that had gathered through the years.
 
 Beneath it appeared an extraordinary radiance. Parvati shone white like the moon, white like conch shell, white like the purest flower. She was revealed as Mahagauri — the Great Radiant One.
 
@@ -149,4 +149,4 @@ Dussehra, also known as Vijayadashami, marks the culmination of the nine days of
 
 By surrendering our pride, fear and attachments, we create space for humility, love and bhakti to flourish. The greatest victory is when God’s love triumphs within our hearts, guiding us closer to Him through complete surrender.
 
-For Vena Bai, remembrance of Shri Ram was the very essence of spiritual life. Through her abhangs, kirtans and teachings, she encouraged others to make the Divine Name the centre of their lives. Her words remind us that sincere remembrance, offered with love and bhakti, can transform the heart and bring us closer to God.
+For Vena Bai, remembrance of Shri Ram was the very essence of spiritual life. Through her abhangs, kirtans and teachings, she encouraged others to make the Divine Name the center of their lives. Her words remind us that sincere remembrance, offered with love and bhakti, can transform the heart and bring us closer to God.
