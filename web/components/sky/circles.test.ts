@@ -5,15 +5,15 @@ import { arrange, COMPACT, WIDE } from "./arrange";
 import { among, tiesOf } from "./network";
 import { assertRoom, preview } from "./testing";
 
-test("a circle shows everybody who belongs to it, whoever of them is in the middle", () => {
-  for (const circle of preview.circles) {
-    const ties = tiesOf(among(preview.relations, circle.saints));
-    for (const middle of circle.saints) {
+for (const { slug, saints } of preview.circles) {
+  test(`${slug} shows everybody who belongs to it, whoever of them is in the middle`, () => {
+    const ties = tiesOf(among(preview.relations, saints));
+    for (const middle of saints) {
       for (const shape of [COMPACT, WIDE]) {
-        const sky = arrange({ ...preview, middle, ties, circle: circle.saints }, shape);
-        assert.deepEqual(sky.places.filter(({ name }) => name).map(({ slug }) => slug).toSorted(), circle.saints.toSorted(), `${circle.title} around ${middle}`);
-        assertRoom(sky, shape, `${middle} in ${circle.title}`);
+        const sky = arrange({ ...preview, middle, ties, circle: saints }, shape);
+        assert.deepEqual(sky.places.filter(({ name }) => name).map((place) => place.slug).toSorted(), saints.toSorted(), `around ${middle}`);
+        assertRoom(sky, shape, `${middle} in ${slug}`);
       }
     }
-  }
-});
+  });
+}

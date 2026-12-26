@@ -206,7 +206,7 @@
 @media (width >= 720px) {
   .whose {
     display: block;
-    font-size: calc(var(--whose) * 1em);
+    font-size: max(var(--least), var(--whose) * 1em);
     font-style: italic;
     opacity: 0.8;
   }

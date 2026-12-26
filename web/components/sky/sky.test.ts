@@ -7,7 +7,7 @@ import { readShelves } from "@/lib/library/files";
 import type { Relation } from "@/lib/library/records";
 import { arrange, chartOf, COMPACT, LINE, nextIn, TO_NAME, WIDE } from "./arrange";
 import { heartOf, onward, stepsFrom, tiesOf, wayBetween } from "./network";
-import { isShown, overview, WHOSE } from "./overview";
+import { isShown, overview } from "./overview";
 import { assertRoom, live, preview, type Side } from "./testing";
 import { bondOf, bondWith, recordedAs } from "./words";
 
@@ -68,9 +68,9 @@ test("all lives are seen at once: every circle with a face and its title, and ev
 
     const boxes = places.map(({ slug, x, y, reach, name }, index): Side[] => {
       const whose = shape === WIDE && preview.nameOf(slug) !== circles[index].title ? preview.nameOf(slug) : "";
-      const half = (Math.max(...name!.map((line) => lineWidth(line, false)), lineWidth(whose, true) * WHOSE) * shape.type) / 2;
+      const half = (Math.max(...name!.map((line) => lineWidth(line, false)), lineWidth(whose, true)) * shape.type) / 2;
       const top = y + reach + TO_NAME * shape.type;
-      return [[x - reach, y - reach, x + reach, y + reach], [x - half, top, x + half, top + LINE * (name!.length + (whose ? WHOSE : 0)) * shape.type]];
+      return [[x - reach, y - reach, x + reach, y + reach], [x - half, top, x + half, top + LINE * (name!.length + (whose ? 1 : 0)) * shape.type]];
     });
     boxes.forEach((mine, index) => {
       for (const [left, top, right, bottom] of mine) {
