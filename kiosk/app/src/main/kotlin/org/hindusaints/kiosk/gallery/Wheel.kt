@@ -51,7 +51,7 @@ class Wheel(gallery: Gallery) : Arrangement(gallery) {
     private val sun get() = SUN * Screen.fit
 
     private val poster = Poster(gallery.stage)
-    private val mosaic = Mosaic(gallery.stage)
+    private val mosaic = Mosaic(gallery.stage, poster)
 
     init {
         fan.poster = { canvas, saint, left, top, wide, high, stays -> poster.draw(canvas, saint, left, top, wide, high, gallery.rest.value, if (stays) since / STAY else 1f) }

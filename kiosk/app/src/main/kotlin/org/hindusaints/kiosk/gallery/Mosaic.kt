@@ -5,7 +5,6 @@ import android.graphics.Canvas
 import android.graphics.ColorMatrix
 import android.graphics.ColorMatrixColorFilter
 import android.graphics.Paint
-import android.graphics.Rect
 import android.graphics.RectF
 import org.hindusaints.kiosk.content.Saint
 import org.hindusaints.kiosk.core.Ease
@@ -25,8 +24,11 @@ import kotlin.math.pow
 /**
  * The saint on the resting screen turns out to be one of many: the view draws back until all of them
  * together are a picture of the Guru or a deity, and the name of the museum appears above it.
+ *
+ * The portrait on the cover is the portrait in the picture. It never jumps or gives way to another one: while the
+ * view already draws back, its colours turn into ink, and the colour of the cover clears like a mist, with all the others behind it.
  */
-class Mosaic(private val stage: Stage) {
+class Mosaic(private val stage: Stage, private val poster: Poster) {
     private class Sheet(val name: String, val saint: Saint, val picture: Bitmap, val flight: Flight)
 
     private var sheet: Sheet? = null
@@ -42,8 +44,8 @@ class Mosaic(private val stage: Stage) {
     val running get() = time >= 0f
 
     private val paint = Paint(Paint.FILTER_BITMAP_FLAG)
-    private val print = Paint(Paint.FILTER_BITMAP_FLAG).apply { colorFilter = ColorMatrixColorFilter(inks()) }
-    private val part = Rect()
+    private val print = Paint(Paint.FILTER_BITMAP_FLAG)
+    private val inks = ColorMatrixColorFilter(inks())
     private val area = RectF()
     private val upright = Type.serif(SIZE, NIGHT)
     private val leaning = Type.italic(SIZE, NIGHT)
@@ -53,11 +55,16 @@ class Mosaic(private val stage: Stage) {
         if (asked === saint) return
         asked = saint
         sheet = null
-        val name = turns.firstOrNull { stage.art.mosaics[it]?.containsKey(saint.id) == true } ?: return
-        val spot = stage.art.mosaics.getValue(name).getValue(saint.id)
+        val start = RectF().also(stage.printer.cover(saint)::placeResting)
+        // The part of the portrait the picture shows, where the cover has it on the screen.
+        val wide = min(start.width(), start.height() / SHAPE)
+        val left = start.centerX() - wide / 2
+        fun flight(spot: FloatArray) = Flight(SHEET_WIDE, SHEET_HIGH, spot[0], spot[1], spot[2], left, start.top, wide, Screen.WIDTH, Screen.height)
+        val name = turns.firstOrNull { name -> stage.art.mosaics[name]?.get(saint.id)?.let { flight(it).inside } == true } ?: return
+        val flight = flight(stage.art.mosaics.getValue(name).getValue(saint.id))
         thread(name = "mosaic", priority = Thread.MIN_PRIORITY) {
             val picture = stage.art.mosaic(name) ?: return@thread
-            stage.post { if (asked === saint) sheet = Sheet(name, saint, picture, Flight(picture.width.toFloat(), picture.height.toFloat(), spot[0], spot[1], spot[2], Screen.WIDTH, Screen.height)) }
+            stage.post { if (asked === saint) sheet = Sheet(name, saint, picture, flight) }
         }
     }
 
@@ -70,14 +77,14 @@ class Mosaic(private val stage: Stage) {
         return true
     }
 
-    /** Hides everything behind it. */
-    val covers get() = time in APPEAR..LAST
+    /** Hides everything behind it. It draws the cover it begins with by itself. */
+    val covers get() = time in 0f..LAST
 
     /** Moves on. Gives true once, when the next cover can take its place behind the picture. */
     fun step(): Boolean {
         val before = time
         time += Frame.step
-        val still = time in APPEAR..SET_OFF || time in SET_OFF + TRAVEL..LAST && time > TITLED
+        val still = time in SET_OFF + TRAVEL..LAST && time > TITLED
         if (still) Frame.drift() else Frame.wake()
         if (time > LAST + LEAVE) end()
         return before <= LAST && (time > LAST || time < 0f)
@@ -93,30 +100,53 @@ class Mosaic(private val stage: Stage) {
     fun draw(canvas: Canvas, alpha: Float) {
         val sheet = sheet ?: return
         if (time < 0f) return
-        val seen = alpha * ramp(time, 0f, APPEAR) * (1f - ramp(time, LAST, LAST + LEAVE))
+        val seen = alpha * (1f - ramp(time, LAST, LAST + LEAVE))
         if (seen <= 0.004f) return
         val flight = sheet.flight
         flight.at(Ease.inOut(((time - SET_OFF) / TRAVEL).coerceIn(0f, 1f)))
         canvas.save()
         canvas.clipRect(0f, 0f, Screen.WIDTH, Screen.height)
+        val cover = stage.printer.cover(sheet.saint)
+        paint.alpha = (255 * seen).toInt()
+        area.set(flight.x, flight.y, flight.x + flight.scale * SHEET_WIDE, flight.y + flight.scale * SHEET_HIGH)
+        canvas.drawBitmap(sheet.picture, null, area, paint)
+        // The colour of the cover becomes clear where it is, like a mist, and the others are behind it.
+        val mist = 1f - ramp(time, CLEARING, CLEAR)
+        if (mist > 0f) canvas.drawColor(cover.ground.color.withAlpha(seen * mist))
         val portrait = stage.images.get(Look.HERO, sheet.saint.portrait, urgent = true)
         // Close by, the saint's own picture is sharp. Further away it settles into its place among the others.
-        val near = if (portrait == null) 0f else ramp(flight.scale / flight.nearest, 0.22f, 0.9f)
-        if (near < 1f) {
-            paint.alpha = (255 * seen).toInt()
-            area.set(flight.x, flight.y, flight.x + flight.scale * sheet.picture.width, flight.y + flight.scale * sheet.picture.height)
-            canvas.drawBitmap(sheet.picture, null, area, paint)
-        }
+        val near = if (portrait == null) 0f else ramp(flight.scale / flight.nearest, 0.22f, 0.8f)
         if (portrait != null && near > 0f) {
-            val wide = min(portrait.width.toFloat(), portrait.height / SHAPE)
-            val left = (portrait.width - wide) / 2
-            part.set(left.toInt(), 0, (left + wide).toInt(), (wide * SHAPE).toInt())
-            print.alpha = (255 * seen * near).toInt()
-            area.set(flight.spotX, flight.spotY, flight.spotX + flight.spotWide, flight.spotY + flight.spotWide * SHAPE)
-            canvas.drawBitmap(portrait, part, area, print)
+            val ink = ramp(time, SET_OFF, INKED)
+            canvas.save()
+            follow(canvas, flight)
+            cover.placeResting(area)
+            // The cover shows a little more to the left and right than the picture has room for.
+            val side = (area.width() - flight.spotWide * flight.nearest / flight.scale) / 2 * ink
+            canvas.clipRect(area.left + side, area.top, area.right - side, area.top + flight.spotWide * SHAPE * flight.nearest / flight.scale)
+            if (ink < 1f) {
+                print.colorFilter = cover.print.filter
+                print.alpha = (255 * seen * near).toInt()
+                canvas.drawBitmap(portrait, null, area, print)
+            }
+            if (ink > 0f) {
+                print.colorFilter = inks
+                print.alpha = (255 * seen * near * ink).toInt()
+                canvas.drawBitmap(portrait, null, area, print)
+            }
+            if (mist > 0f) cover.drawRestingVeils(canvas, Screen.height, seen * mist)
+            canvas.restore()
         }
+        if (time < SILENT && alpha >= 1f) poster.draw(canvas, sheet.saint, 0f, 0f, Screen.WIDTH, Screen.height, 1f, 1f, 1f - ramp(time, 0f, SILENT), picture = false)
         drawTitle(canvas, seen)
         canvas.restore()
+    }
+
+    /** From where things lay when the view set off to where they are now. */
+    private fun follow(canvas: Canvas, flight: Flight) {
+        val by = flight.scale / flight.nearest
+        canvas.translate(flight.x - flight.startX * by, flight.y - flight.startY * by)
+        canvas.scale(by, by)
     }
 
     /** The name of the museum is a name, so it is the same in every language. */
@@ -159,10 +189,18 @@ class Mosaic(private val stage: Stage) {
         /** Height of a portrait in a mosaic, as part of its width. */
         const val SHAPE = 4f / 3f
 
-        // In seconds: the portrait is there, the view sets off and travels, the name begins and is there, all of it leaves.
-        const val APPEAR = 0.9f
-        const val SET_OFF = 1.8f
-        const val TRAVEL = 9f
+        /** The size of every picture in the folder. */
+        const val SHEET_WIDE = 2160f
+        const val SHEET_HIGH = 3840f
+
+        // In seconds: the words are gone, the view sets off and travels, the portrait is in ink, the colour of
+        // the cover begins to clear and is gone, the name begins and is there, all of it leaves.
+        const val SILENT = 0.8f
+        const val SET_OFF = 0.3f
+        const val TRAVEL = 10f
+        const val INKED = 2.4f
+        const val CLEARING = 0.6f
+        const val CLEAR = 3.2f
         const val TITLE = 9.4f
         const val TITLED = 11f
         const val LAST = 22f
@@ -171,32 +209,35 @@ class Mosaic(private val stage: Stage) {
 }
 
 /**
- * The way from one portrait, which fills the screen, back to the whole picture. It is one straight zoom,
- * equally fast to the eye all along, and never shows anything beyond the edge of the picture.
+ * The way from one portrait, where the cover has it on the screen, back to the whole picture. It is one straight zoom,
+ * equally fast to the eye all along. When it is [inside], it never shows anything beyond the edge of the picture.
  */
-class Flight(wide: Float, high: Float, private val left: Float, private val top: Float, private val width: Float, private val screenWide: Float, private val screenHigh: Float) {
+class Flight(private val wide: Float, private val high: Float, private val left: Float, private val top: Float, private val width: Float, fromLeft: Float, fromTop: Float, fromWide: Float, private val screenWide: Float, private val screenHigh: Float) {
     private val whole = max(screenWide / wide, screenHigh / high)
 
-    /** The scale at which the portrait fills the screen. */
-    val nearest = max(screenWide / width, screenHigh / (width * 4f / 3f))
-    private val endX = wide / 2
-    private val endY = high / 2
-    private val startX = left + width / 2
-    private val startY = top + width * 2f / 3f
+    /** The scale at which the portrait is as large as on the cover, and where the picture then lies. */
+    val nearest = fromWide / width
+    val startX = fromLeft - left * nearest
+    val startY = fromTop - top * nearest
+    private val endX = (screenWide - wide * whole) / 2
+    private val endY = (screenHigh - high * whole) / 2
+
+    /** The picture fills the screen from the beginning. It then does all the way, because every edge moves in one direction. */
+    val inside get() = startX <= 0.5f && startY <= 0.5f && startX + wide * nearest >= screenWide - 0.5f && startY + high * nearest >= screenHigh - 0.5f
 
     var scale = nearest
         private set
-    var x = 0f
+    var x = startX
         private set
-    var y = 0f
+    var y = startY
         private set
 
     /** [part] is 0 at the portrait and 1 at the whole picture. */
     fun at(part: Float) {
         scale = nearest * (whole / nearest).pow(part)
-        val away = (1f / scale - 1f / nearest) / (1f / whole - 1f / nearest)
-        x = screenWide / 2 - (startX + (endX - startX) * away) * scale
-        y = screenHigh / 2 - (startY + (endY - startY) * away) * scale
+        val away = (nearest - scale) / (nearest - whole)
+        x = startX + (endX - startX) * away
+        y = startY + (endY - startY) * away
     }
 
     /** Where the portrait is on the screen now, and how wide. */

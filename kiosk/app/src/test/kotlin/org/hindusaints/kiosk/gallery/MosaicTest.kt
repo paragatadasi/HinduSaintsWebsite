@@ -13,11 +13,14 @@ class MosaicTest {
     private val folder = File("src/main/assets/mosaic")
     private val places = Json.parse(File(folder, "places.json").readText()).asMap()
 
+    /** As a cover has its portrait on the resting screen: a little wider than the screen, and higher than its upper edge. */
+    private fun flight(spot: List<Float>, high: Float, top: Float) = Flight(2160f, 3840f, spot[0], spot[1], spot[2], -32f, top, 1144f, 1080f, high)
+
     @Test
     fun `the view never leaves the picture, wherever the saint stands`() {
-        for (high in floatArrayOf(1920f, 2100f)) for ((_, saints) in places) for ((id, spot) in saints.asMap()) {
-            val (left, top, width) = spot.asList().map { it.asNumber()!! }
-            val flight = Flight(2160f, 3840f, left, top, width, 1080f, high)
+        for (high in floatArrayOf(1920f, 2100f)) for (top in floatArrayOf(0f, -100f)) for ((_, saints) in places) for ((id, spot) in saints.asMap()) {
+            val flight = flight(spot.asList().map { it.asNumber()!! }, high, top)
+            if (!flight.inside) continue
             var last = Float.MAX_VALUE
             for (step in 0..50) {
                 flight.at(step / 50f)
@@ -30,15 +33,22 @@ class MosaicTest {
     }
 
     @Test
-    fun `it begins with the saint filling the screen and ends with the whole picture`() {
-        val flight = Flight(2160f, 3840f, 480f, 960f, 240f, 1080f, 1920f)
+    fun `it begins with the portrait where the cover has it and ends with the whole picture`() {
+        val flight = flight(listOf(480f, 960f, 240f), 1920f, -40f)
         flight.at(0f)
-        assertTrue(flight.spotX <= 0.1f && flight.spotX + flight.spotWide >= 1079.9f)
-        assertTrue(flight.spotY <= 0.1f && flight.spotY + flight.spotWide * 4 / 3 >= 1919.9f)
+        assertEquals(-32f, flight.spotX, 0.1f)
+        assertEquals(-40f, flight.spotY, 0.1f)
+        assertEquals(1144f, flight.spotWide, 0.1f)
         flight.at(1f)
         assertEquals(0.5f, flight.scale, 0.0001f)
         assertEquals(0f, flight.x, 0.1f)
         assertEquals(0f, flight.y, 0.1f)
+    }
+
+    @Test
+    fun `every saint begins at least one`() {
+        val begun = places.values.flatMap { saints -> saints.asMap().filterValues { spot -> flight(spot.asList().map { it.asNumber()!! }, 2100f, -100f).inside }.keys }.toSet()
+        assertEquals(places.values.flatMap { it.asMap().keys }.toSet(), begun)
     }
 
     @Test
