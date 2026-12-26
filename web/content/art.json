@@ -659,6 +659,14 @@
     "focus": { "x": 50, "y": 50 },
     "note": "Painted for this site with an image model on 26 December 2026, in the manner of the study's prints. Not an old print. Building and landscape need a check against real pictures before publication."
   },
+  "/art/prints/tradition-kriya-yoga.webp": {
+    "width": 1254,
+    "height": 1254,
+    "alt": "Sunrise over broad snow peaks. In front of them a path climbs a green hillside to a small cave with a light in it. Print.",
+    "kind": "print",
+    "focus": { "x": 55, "y": 45 },
+    "note": "Painted for this site with an image model on 26 December 2026, in the manner of the study's prints. Not an old print. The forested hills beyond Ranikhet, where tradition places Mahavatar Babaji. Landscape needs a check against real pictures before publication."
+  },
   "/art/prints/tradition-nath-sampradaya.webp": {
     "width": 1254,
     "height": 1254,
@@ -1181,12 +1189,12 @@
     "focus": { "x": 50, "y": 20 },
     "note": "Painted for this site with an image model on 26 December 2026. No saint is portrayed."
   },
-  "/art/posters/collections/the-kriya-yoga-tradition.webp": {
+  "/art/posters/collections/the-kriya-yoga-tradition-2.webp": {
     "width": 1200,
     "height": 1800,
-    "alt": "Lahiri Mahasaya looks at us. Behind him, a golden flame in one brushstroke. Old photograph.",
-    "kind": "photograph",
-    "focus": { "x": 50, "y": 16 },
+    "alt": "Mahavatar Babaji looks at us, his long hair falling into the dark. Behind him, a golden flame in one brushstroke. Old drawing.",
+    "kind": "print",
+    "focus": { "x": 50, "y": 20 },
     "note": "From the archive of hindusaints.org. Cut out of its background and printed in one ink on 26 December 2026. Nothing about the person was changed. The brushstroke behind it was painted with an image model."
   },
   "/art/posters/collections/lovers-of-the-divine-name.webp": {
@@ -1638,7 +1646,7 @@
     "focus": { "x": 50, "y": 30 },
     "note": "Painted for this site with an image model on 26 December 2026. No saint is portrayed."
   },
-  "/art/posters/stories/the-call-of-the-divine-mother.webp": {
+  "/art/posters/stories/the-call-of-the-divine-mother-2.webp": {
     "width": 1200,
     "height": 1800,
     "alt": "Swami Keshavanandji with long matted locks and a white beard. Old photograph.",
@@ -2204,7 +2212,7 @@
     "focus": { "x": 50, "y": 28 },
     "note": "From the archive of hindusaints.org. Cut out of its background and printed in one ink on 26 December 2026. Nothing about the person was changed. The brushstroke behind it was painted with an image model."
   },
-  "/art/posters/essays/generations-of-grace.webp": {
+  "/art/posters/stories/generations-of-grace.webp": {
     "width": 1200,
     "height": 1800,
     "alt": "A high stack of old notebooks bound in cloth, tied with a white string.",
@@ -2494,6 +2502,150 @@
     "focus": { "x": 72, "y": 55 },
     "note": "From the design package of 26 December 2026 (art/in-sitaram-night.webp). Painted for this site with an image model: an idea of Puri, not a record of the place. The saint is seen from behind and has no face."
   },
+  "/art/rooms/arunachala-dawn.webp": {
+    "width": 1774,
+    "height": 887,
+    "alt": "A painting of Ramana Maharshi from behind, sitting on a rock and looking over the water to the hill of Arunachala and the temple at its foot",
+    "kind": "scene",
+    "focus": { "x": 72, "y": 55 },
+    "note": "Painted for this site with an image model on 26 December 2026: an idea of Arunachala, not a record of the place. The saint is seen from behind and has no face."
+  },
+  "/art/rooms/arunachala-dusk.webp": {
+    "width": 1774,
+    "height": 887,
+    "alt": "A painting of Ramana Maharshi from behind, sitting on a rock and looking over the water to the hill of Arunachala and the temple at its foot, where the great lamp burns on the summit",
+    "kind": "scene",
+    "focus": { "x": 72, "y": 55 },
+    "note": "Painted for this site with an image model on 26 December 2026: an idea of Arunachala, not a record of the place. The saint is seen from behind and has no face."
+  },
+  "/art/rooms/arunachala-night.webp": {
+    "width": 1774,
+    "height": 887,
+    "alt": "A painting of Ramana Maharshi from behind, sitting on a rock and looking over the water to the hill of Arunachala and the temple at its foot, where the great lamp burns on the summit",
+    "kind": "scene",
+    "focus": { "x": 72, "y": 55 },
+    "note": "Painted for this site with an image model on 26 December 2026: an idea of Arunachala, not a record of the place. The saint is seen from behind and has no face."
+  },
+  "/art/rooms/kanyakumari-dawn.webp": {
+    "width": 1774,
+    "height": 887,
+    "alt": "A painting of Swami Vivekananda from behind, sitting on the rock in the sea and looking toward the temple of Kanyakumari on the shore",
+    "kind": "scene",
+    "focus": { "x": 72, "y": 55 },
+    "note": "Painted for this site with an image model on 26 December 2026: an idea of Kanyakumari, not a record of the place. The saint is seen from behind and has no face."
+  },
+  "/art/rooms/kanyakumari-dusk.webp": {
+    "width": 1774,
+    "height": 887,
+    "alt": "A painting of Swami Vivekananda from behind, sitting on the rock in the sea and looking toward the temple of Kanyakumari on the shore",
+    "kind": "scene",
+    "focus": { "x": 72, "y": 55 },
+    "note": "Painted for this site with an image model on 26 December 2026: an idea of Kanyakumari, not a record of the place. The saint is seen from behind and has no face."
+  },
+  "/art/rooms/kanyakumari-night.webp": {
+    "width": 1774,
+    "height": 887,
+    "alt": "A painting of Swami Vivekananda from behind, sitting on the rock in the sea and looking toward the temple of Kanyakumari on the shore",
+    "kind": "scene",
+    "focus": { "x": 72, "y": 55 },
+    "note": "Painted for this site with an image model on 26 December 2026: an idea of Kanyakumari, not a record of the place. The saint is seen from behind and has no face."
+  },
+  "/art/rooms/jayrambati-dawn.webp": {
+    "width": 1774,
+    "height": 887,
+    "alt": "A painting of Sarada Devi from behind, sitting under a mango tree and looking over the pond to the thatched cottages of Jayrambati",
+    "kind": "scene",
+    "focus": { "x": 72, "y": 55 },
+    "note": "Painted for this site with an image model on 26 December 2026: an idea of Jayrambati, not a record of the place. The saint is seen from behind and has no face."
+  },
+  "/art/rooms/jayrambati-dusk.webp": {
+    "width": 1774,
+    "height": 887,
+    "alt": "A painting of Sarada Devi from behind, sitting under a mango tree and looking over the pond to the thatched cottages of Jayrambati",
+    "kind": "scene",
+    "focus": { "x": 72, "y": 55 },
+    "note": "Painted for this site with an image model on 26 December 2026: an idea of Jayrambati, not a record of the place. The saint is seen from behind and has no face."
+  },
+  "/art/rooms/jayrambati-night.webp": {
+    "width": 1774,
+    "height": 887,
+    "alt": "A painting of Sarada Devi from behind, sitting under a mango tree and looking over the pond to the thatched cottages of Jayrambati",
+    "kind": "scene",
+    "focus": { "x": 72, "y": 55 },
+    "note": "Painted for this site with an image model on 26 December 2026: an idea of Jayrambati, not a record of the place. The saint is seen from behind and has no face."
+  },
+  "/art/rooms/varanasi-dawn.webp": {
+    "width": 1774,
+    "height": 887,
+    "alt": "A painting of Lahiri Mahasaya from behind, sitting under a pipal tree and looking over the Ganga to the ghats of Varanasi",
+    "kind": "scene",
+    "focus": { "x": 72, "y": 55 },
+    "note": "Painted for this site with an image model on 26 December 2026: an idea of Varanasi, not a record of the place. The saint is seen from behind and has no face."
+  },
+  "/art/rooms/varanasi-dusk.webp": {
+    "width": 1774,
+    "height": 887,
+    "alt": "A painting of Lahiri Mahasaya from behind, sitting under a pipal tree and looking over the Ganga to the ghats of Varanasi",
+    "kind": "scene",
+    "focus": { "x": 72, "y": 55 },
+    "note": "Painted for this site with an image model on 26 December 2026: an idea of Varanasi, not a record of the place. The saint is seen from behind and has no face."
+  },
+  "/art/rooms/varanasi-night.webp": {
+    "width": 1774,
+    "height": 887,
+    "alt": "A painting of Lahiri Mahasaya from behind, sitting under a pipal tree and looking over the Ganga to the ghats of Varanasi",
+    "kind": "scene",
+    "focus": { "x": 72, "y": 55 },
+    "note": "Painted for this site with an image model on 26 December 2026: an idea of Varanasi, not a record of the place. The saint is seen from behind and has no face."
+  },
+  "/art/rooms/kainchi-dawn.webp": {
+    "width": 1774,
+    "height": 887,
+    "alt": "A painting of Neem Karoli Baba from behind, sitting on a wooden bench in a plaid blanket and looking over the water to the temples of Kainchi in the hills",
+    "kind": "scene",
+    "focus": { "x": 72, "y": 55 },
+    "note": "Painted for this site with an image model on 26 December 2026: an idea of Kainchi, not a record of the place. The saint is seen from behind and has no face."
+  },
+  "/art/rooms/kainchi-dusk.webp": {
+    "width": 1774,
+    "height": 887,
+    "alt": "A painting of Neem Karoli Baba from behind, sitting on a wooden bench in a plaid blanket and looking over the water to the temples of Kainchi in the hills",
+    "kind": "scene",
+    "focus": { "x": 72, "y": 55 },
+    "note": "Painted for this site with an image model on 26 December 2026: an idea of Kainchi, not a record of the place. The saint is seen from behind and has no face."
+  },
+  "/art/rooms/kainchi-night.webp": {
+    "width": 1774,
+    "height": 887,
+    "alt": "A painting of Neem Karoli Baba from behind, sitting on a wooden bench in a plaid blanket and looking over the water to the temples of Kainchi in the hills",
+    "kind": "scene",
+    "focus": { "x": 72, "y": 55 },
+    "note": "Painted for this site with an image model on 26 December 2026: an idea of Kainchi, not a record of the place. The saint is seen from behind and has no face."
+  },
+  "/art/rooms/meherabad-dawn.webp": {
+    "width": 1774,
+    "height": 887,
+    "alt": "A painting of Meher Baba from behind, sitting under a neem tree and looking over the water to the small domed shrine on the hill of Meherabad",
+    "kind": "scene",
+    "focus": { "x": 72, "y": 55 },
+    "note": "Painted for this site with an image model on 26 December 2026: an idea of Meherabad, not a record of the place. The saint is seen from behind and has no face."
+  },
+  "/art/rooms/meherabad-dusk.webp": {
+    "width": 1774,
+    "height": 887,
+    "alt": "A painting of Meher Baba from behind, sitting under a neem tree and looking over the water to the small domed shrine on the hill of Meherabad",
+    "kind": "scene",
+    "focus": { "x": 72, "y": 55 },
+    "note": "Painted for this site with an image model on 26 December 2026: an idea of Meherabad, not a record of the place. The saint is seen from behind and has no face."
+  },
+  "/art/rooms/meherabad-night.webp": {
+    "width": 1774,
+    "height": 887,
+    "alt": "A painting of Meher Baba from behind, sitting under a neem tree and looking over the water to the small domed shrine on the hill of Meherabad",
+    "kind": "scene",
+    "focus": { "x": 72, "y": 55 },
+    "note": "Painted for this site with an image model on 26 December 2026: an idea of Meherabad, not a record of the place. The saint is seen from behind and has no face."
+  },
   "/art/pond/water-wide.webp": {
     "width": 1672,
     "height": 942,
@@ -2593,12 +2745,14 @@
     "note": "From the design package of 26 December 2026 (art/lotus-white.webp). Painted for this site. No real place. One of three on the same sheet, all cut alike, so one opens into the next."
   },
   "/art/portraits/sri-swami-vivekananda-photograph.webp": {
-    "width": 478,
-    "height": 636,
-    "alt": "Photograph of Swami Vivekananda in a dark turban and a light robe",
+    "width": 931,
+    "height": 1278,
+    "alt": "Swami Vivekananda in a turban, his arms folded, looks to the side. Beside him his signature and two lines in his own hand. Old photograph.",
     "kind": "photograph",
-    "focus": { "x": 50, "y": 18 },
-    "note": "From the design package of 26 December 2026 (art/sit-vivek.webp), cut and toned there. The portrait of the archive is a coloured print, so he is met with this photograph on /sit. Photographer and rights still to be confirmed."
+    "credit": "Taken in Chicago in September 1893",
+    "origin": "https://commons.wikimedia.org/wiki/File:Swami_Vivekananda-1893-09-signed.jpg",
+    "face": [0.476, 0.3656, 0.2305, 0.2203],
+    "note": "For Sit with me. Public domain. He wrote on it: “One infinite pure and holy – beyond thought beyond qualities I bow down to thee.” It replaces the photograph of the design package, which was small and without a known origin."
   },
   "/art/ashtavinayak/figure-01.webp": {
     "width": 900,
@@ -3175,22 +3329,6 @@
     "kind": "scene",
     "note": "The worn print of a disc: the shape of the sun and the moon in the landscapes that move (components/landscape/land.module.css). Drawn from art/worn.svg of the design package of 26 December 2026."
   },
-  "/art/scenes/door-ashtavinayak.webp": {
-    "width": 1227,
-    "height": 1180,
-    "alt": "",
-    "kind": "scene",
-    "focus": { "x": 50, "y": 100 },
-    "note": "From the design package of 26 December 2026 (the card of the pilgrimage under Experiences, made of art/hill-dusk.webp and art/open-e1.webp). Painted for this site with an image model: an idea of the temple in Morgaon at dusk, not a record of it. The upper part is empty for words."
-  },
-  "/art/scenes/door-twelve-forests.webp": {
-    "width": 1227,
-    "height": 1180,
-    "alt": "",
-    "kind": "scene",
-    "focus": { "x": 50, "y": 100 },
-    "note": "From the design package of 26 December 2026 (the card of the pilgrimage under Experiences, made of art/vraj-dusk.webp and art/wood-dusk.webp). Painted for this site with an image model. No real place. The upper part is empty for words."
-  },
   "/art/posters/essays/the-nine-nights-of-the-mother.webp": {
     "width": 1200,
     "height": 1800,
@@ -3253,5 +3391,131 @@
     "face": [0.4991, 0.422, 0.3629, 0.3629],
     "ground": "oxblood",
     "toned": true
+  },
+  "/art/portraits/sri-shirdi-sai-baba-photograph.webp": {
+    "width": 1600,
+    "height": 2139,
+    "alt": "Shirdi Sai Baba sits on a large stone before a wall, one leg over the other and a cloth tied around his head. Old photograph.",
+    "kind": "photograph",
+    "credit": "Taken in Shirdi about 1915, photographer unknown",
+    "origin": "https://commons.wikimedia.org/wiki/File:Shirdi_sai2.jpg",
+    "face": [0.4623, 0.2396, 0.1375, 0.1105],
+    "note": "For Sit with me. Public domain. Cut to the edge of the print."
+  },
+  "/art/portraits/sri-paramahansa-ramakrishna-photograph.webp": {
+    "width": 1328,
+    "height": 1666,
+    "alt": "Sri Ramakrishna sits cross-legged, his fingers folded in his lap, his eyes half closed and his lips parted. Old photograph.",
+    "kind": "photograph",
+    "credit": "Abinash Chandra Dna",
+    "origin": "https://commons.wikimedia.org/wiki/File:Ramakrishna.jpg",
+    "face": [0.531, 0.1798, 0.2119, 0.191],
+    "note": "For Sit with me. Public domain. Cut to the edge of the print."
+  },
+  "/art/portraits/sri-sarada-devi-photograph.webp": {
+    "width": 628,
+    "height": 846,
+    "alt": "Sri Sarada Devi sits cross-legged in a white sari, her long hair over one shoulder and her hands in her lap. Old photograph.",
+    "kind": "photograph",
+    "credit": "RKM Archives, CC BY-SA 2.5",
+    "origin": "https://commons.wikimedia.org/wiki/File:Sri_Ma_Sarada_Devi.jpg",
+    "face": [0.4547, 0.3041, 0.1323, 0.1407],
+    "note": "For Sit with me. The same photograph as the coloured portrait of her profile, without the colour. Cut to the edge of the print."
+  },
+  "/art/portraits/sri-lahiri-mahasaya-photograph.webp": {
+    "width": 1190,
+    "height": 1458,
+    "alt": "Lahiri Mahasaya sits cross-legged on a mat, his fingers folded and his eyes almost closed. Old photograph.",
+    "kind": "photograph",
+    "credit": "Taken before 1895, photographer unknown",
+    "origin": "https://commons.wikimedia.org/wiki/File:Lahiri_Mahasaya.jpg",
+    "face": [0.5055, 0.2084, 0.1914, 0.191],
+    "note": "For Sit with me. Public domain. Cut to the edge of the print."
+  },
+  "/art/portraits/sri-meher-baba-photograph.webp": {
+    "width": 922,
+    "height": 1174,
+    "alt": "Meher Baba in a white shirt, his long hair loose, light falling through leaves behind him. Old photograph.",
+    "kind": "photograph",
+    "credit": "Gulab M. Shah, Toka 1928",
+    "origin": "https://commons.wikimedia.org/wiki/File:LP_018_1928_India_Toka_Meher_Baba_by_Gulab_M._Shah.jpg",
+    "face": [0.4598, 0.4908, 0.3716, 0.3819],
+    "note": "For Sit with me. Public domain. The portrait of his profile looks painted over, so he is met with this one."
+  },
+  "/art/portraits/sri-vijay-krishna-goswami-photograph.webp": {
+    "width": 1600,
+    "height": 2044,
+    "alt": "Vijay Krishna Goswami sits cross-legged with a long beard, matted hair and several strings of beads. Old photograph.",
+    "kind": "photograph",
+    "credit": "Taken before 1899, photographer unknown",
+    "origin": "https://commons.wikimedia.org/wiki/File:Prabhupad_Bijoy_Krishna_Goswamiji.jpg",
+    "face": [0.4664, 0.1812, 0.1608, 0.1618],
+    "note": "For Sit with me. Public domain. The file has 4961 × 6375 px."
+  },
+  "/art/portraits/sri-gondavalekar-maharaj-photograph.webp": {
+    "width": 1600,
+    "height": 2204,
+    "alt": "Gondavalekar Maharaj sits cross-legged with a garland, his arm on a rest and a string of prayer beads in his hand. His sandals stand before him. Old photograph.",
+    "kind": "photograph",
+    "credit": "Shri Brahmachaitanya Gondavalekar Maharaj Sansthan, CC BY-SA 4.0",
+    "origin": "https://commons.wikimedia.org/wiki/File:Shri_Brahmachaitanya_Maharaj_Gondavalekar.jpg",
+    "face": [0.4875, 0.1542, 0.1716, 0.1407],
+    "note": "For Sit with me. The file has 2625 × 3600 px. Cut to the edge of the print."
+  },
+  "/art/portraits/sri-ramana-maharishi-photograph.webp": {
+    "width": 672,
+    "height": 996,
+    "alt": "Ramana Maharshi with short white hair and a white beard looks up with a faint smile. Old photograph.",
+    "kind": "photograph",
+    "credit": "G. G. Welling, 1948",
+    "origin": "https://commons.wikimedia.org/wiki/File:Sri_Ramana_Maharshi_-_Portrait_-_G._G_Welling_-_1948.jpg",
+    "face": [0.5, 0.4096, 0.4225, 0.3414],
+    "note": "For Sit with me. Public domain. The round mark at the upper right is on the print."
+  },
+  "/art/portraits/sri-swami-sriyukteshwar-giri-photograph.webp": {
+    "width": 920,
+    "height": 1494,
+    "alt": "Sri Yukteswar stands in a light robe, one hand holding its folds, with white hair and a short white beard. Old photograph.",
+    "kind": "photograph",
+    "credit": "From the first edition of Autobiography of a Yogi, 1946",
+    "origin": "https://commons.wikimedia.org/wiki/File:Swami_Sri_Yukteswar_Pose.jpg",
+    "face": [0.4904, 0.1924, 0.2423, 0.1914],
+    "note": "For Sit with me. Public domain. Photographer unknown."
+  },
+  "/art/portraits/sri-bhagavan-nityananda-photograph.webp": {
+    "width": 1600,
+    "height": 2021,
+    "alt": "Bhagavan Nityananda sits cross-legged on a striped blanket, his eyes closed. Old photograph.",
+    "kind": "photograph",
+    "face": [0.5354, 0.1848, 0.201, 0.1806],
+    "note": "For Sit with me. A picture of the archive (gallery of his profile). The portrait there is in colour, and it is not known whether it was coloured later. Photographer and rights still to be confirmed."
+  },
+  "/art/portraits/bhaktisiddhanta-sarasvati-thakura-goswami-photograph.webp": {
+    "width": 848,
+    "height": 1182,
+    "alt": "Bhaktisiddhanta Sarasvati in round glasses sits cross-legged, wrapped in a white cloth. Old photograph.",
+    "kind": "photograph",
+    "credit": "The Harmonist, July 1931, photographer unknown",
+    "origin": "https://commons.wikimedia.org/wiki/File:Bhaktisiddhanta3cr.jpg",
+    "face": [0.5, 0.2094, 0.2009, 0.1709],
+    "note": "For Sit with me. Public domain. The portrait of his profile is coloured, this one is not."
+  },
+  "/art/portraits/sri-mirra-alfassa-photograph.webp": {
+    "width": 616,
+    "height": 807,
+    "alt": "Mirra Alfassa, the Mother, leans forward and smiles below an embroidered head cloth. Old photograph.",
+    "kind": "photograph",
+    "face": [0.6177, 0.3414, 0.3142, 0.2398],
+    "note": "For Sit with me. The portrait of the archive, without the man who sits behind her. Photographer and rights still to be confirmed."
+  },
+  "/art/portraits/sri-swami-shivananda-saraswati-photograph.webp": {
+    "width": 1420,
+    "height": 1790,
+    "alt": "Swami Sivananda sits smiling above the wide Ganges, a garland around his neck and his hands on his knees. Old photograph.",
+    "kind": "photograph",
+    "credit": "SivanandaEurope, CC BY-SA 4.0",
+    "origin": "https://commons.wikimedia.org/wiki/File:Swami_Sivananda_Swami_Vishnudevananda_am_Ganges.jpg",
+    "face": [0.6198, 0.225, 0.145, 0.13],
+    "note": "For Sit with me. Cut from a photograph in which Swami Vishnudevananda stands beside him. The portrait of his profile has a painted sky."
   }
 }
