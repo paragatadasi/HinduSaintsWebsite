@@ -7,10 +7,10 @@ What came up while building, for the people who can answer it. A slug leads to i
 
 ### Before a draft is published
 
-The team approved the profiles and the connections on 25 December 2026, and 20 stories, one essay and one pilgrimage on the
-26th. Still drafts: 37 stories, 10 films, 31 essays, 15 collections, 1 pilgrimage, 28 places, 13 traditions and 13 circles, the
-pictures of 27 more places and 5 more traditions, and five lives, which wait outside the repository (`content/README.md`).
-Other drafts wait in `content/later/`.
+The team approved the profiles and the connections on 25 December 2026, and 20 stories, one essay, one pilgrimage, ten sayings
+for the Lotus Pond and 15 circles on the 26th. Still drafts: 37 stories, 10 films, 31 essays, 15 collections, 1 pilgrimage,
+28 places, 13 traditions and 3 circles, the pictures of 27 more places and 5 more traditions, and five lives, which wait
+outside the repository (`content/README.md`). Other drafts wait in `content/later/`.
 
 The editors read, change and approve them on a review page outside this repository. What they change comes back into
 `content/editorial/`, and what they approve becomes `published`. The questions below stand on that page, too.
@@ -40,9 +40,6 @@ on the review page. This concerns more than one text:
 
 **In other texts:**
 
-- **Ten sayings for the Lotus Pond** wait in the notes of their saints (`status: draft` below `words`): Hazrat Babajan, Lahiri
-  Mahasaya, Meher Baba, Narayan Maharaj, Bholanath, Sathya Sai Baba, Swami Kaleshwar, Vivekananda, Upasani Maharaj and Vijay
-  Krishna Goswami. The review page has the question that belongs to each. Until then these saints are silent at the pond.
 - **The sources of Shirdi Sai Baba's life:** seven came with the final design. Do they support what the chapters say, and
   should our own posts stand among them? The reel of 9 October 2026 is now found only there.
 - **Some words have only our own post as their source:** two of Shirdi Sai Baba, one each of Haridasa Thakur, Sitaramdas
@@ -51,22 +48,22 @@ on the review page. This concerns more than one text:
 - **Names in more than one spelling.** Titles come from the archive, and its own texts often spell them differently: Haridas
   and Haridasa, Vijay and Bijoy Krishna, Maharishi and Maharshi, SriYukteshwar and Yukteswar, "Annamacharua" and
   Annamacharya, Dharmaraj and Dharamraj, Chakrabarti and Chakravorty. The short names here follow the texts.
-- **Only 14 of 265 saints have words of their own**, so most rooms of *Sit with me* are silent: a name, a face, the water.
+- **Only 24 of 265 saints have words of their own**, so most rooms of *Sit with me* are silent: a name, a face, the water.
 
 ### The circles
 
-13 of the 17 circles in *Lives intertwined* are new and still drafts. Who belongs to one follows from the connections and the
-biographies, the titles and the sentences below them are new. Please look at these:
+15 of the 18 circles in *Lives intertwined* are approved. Three were made or widened after that, at the team's wish, and wait on
+the review page, each with everybody who belongs to it:
 
-- **The Sikh Gurus** shows all ten. Guru Har Rai and Guru Har Krishan came last, with four connections that are drafts too.
-- **Divine partnerships** has four couples. Kuladananda Brahmachari, whom the week also told of, was a disciple and is not
-  among them.
-- **The circle around Dattatreya** is published, and its second sentence is new: it had spoken of a ring in the drawing.
+- **Incarnations of Dattatreya:** him and twelve others. One of our own posts or lives calls each of them so.
+- **The Datta tradition:** the same thirteen, and thirteen who belong to it as gurus, disciples, poets or wandering monks.
+- **Poets of bhakti:** 42 who sang in eight languages. Andal is the only Alvar in the library. The Sikh Gurus are poets, too, but
+  have a circle of their own, and Shyama Shastri and Vyasatirtha belong to *Songs of the South*.
 
 ### The relations
 
-326 of the 365 were looked up on 25 and 26 December 2026. Each has a link to where it is told, and a second reader compared nearly
-all of them with their sources. All are published but four between the Sikh Gurus. This is left for a curator:
+All 389 are published, and each has a link to where it is told: 319 lead to sources outside, 25 to a life on our own site, 45
+only to one of our posts. This is left for a curator:
 
 - **Tradition and history differ,** and the words say so. Is the tone right? Samarth Ramdas and Shivaji, Ramananda with
   Kabir and Ravidas, Guru Nanak with Kabir and Ravidas, Mirabai and Ravidas, Dnyaneshwar and Namdev, Surdas and
@@ -74,15 +71,13 @@ all of them with their sources. All are published but four between the Sikh Guru
 - **The loosest ones.** Srinivasa Ramanujan and Ramanuja share a name, Neem Karoli Baba and Bhagavan Nityananda the story of
   a train. Sombari Baba, Baba Hari Dass and Neem Karoli Baba are linked with `sri-haidakhan-babaji` through the earlier
   Haidakhan Baba, whom devotees see returned in him.
-- **39 have only our own post as their source.** The link below them leads to Instagram.
 - **One side only.** Swami Rama's meetings with Swami Brahmananda Saraswati, Ramana Maharshi and Sri Aurobindo are known from
   his own memoirs, and the words say so. Sathya Sai Baba's visit to Swami Shivananda is told by his biographer Kasturi.
 - **What kind of line?** Swami Samarth and Shirdi Sai Baba are "revered as one", while the words below tell of a dream.
   Ramakrishna and Tota Puri Baba of Puri, and Guru Nanak with Kabir and with Ravidas, are only "a connection".
 - **Taken as the same person:** the "Deohara Baba" of Swami Kriyananda's preface as Devraha Baba.
-- **Alone, or nearly.** For `sri-sindhu-tai-sapkal` nothing sound was found. One person each: `sri-ballu-mama`,
-  `sri-jalaram-babaji`, `sri-pamban-swamigal`, `sri-ramalinga-swami`, `sri-shiva-bala-yogi-maharaj`, `shyama-shastri`,
-  `sri-siyaram-baba-of-khargone-madhya-pradesh`, `sri-srinivasa-ramanujan-iyengar`.
+- **Alone, or nearly.** 72 saints have no connection yet, so they do not stand in the constellation, and some 60 have only one.
+  For `sri-sindhu-tai-sapkal` nothing sound was found.
 - **People who might deserve a page,** because several saints meet in them: Gopinath Kaviraj (6 relations), Vasudevananda
   Saraswati, Purandara Dasa and Tyagaraja (4 each). Yogi Ramsuratkumar and Siddhi Ma are not here at all yet.
 
@@ -166,16 +161,13 @@ picture has to be found.
   prints of places and traditions, the night sea. No saint is portrayed in them. The prints of real places need the eye of
   somebody who knows them. Belur Math was corrected, because the study's print showed another building.
 - **The four painted places of *Step Inside*** (`public/art/rooms/`) came with the final design and were made with an image
-  model. The saints are seen from behind, and no face was painted: of Shirdi Sai Baba one sees an ear and the beard. Is that
-  right for each of the four? Somebody who knows Dakshineswar, Manasarovar and Puri should look at the temples, the mountain
-  and the shore.
+  model. The saints are seen from behind, and no face was painted. Somebody who knows Dakshineswar, Manasarovar and Puri should
+  look at the temples, the mountain and the shore.
 - **Real places in the new paintings:** the way to Morgaon at dusk on the door to the pilgrimage is an idea, and the forest on
   the other door is no real place (`public/art/scenes/door-*.webp`).
 - **The pictures of both pilgrimages** (`public/art/ashtavinayak/`, `public/art/twelve-forests/`) came with the final design
-  and were made with an image model. Somebody who knows them should look at faces, hands and ornaments of the eight murtis and
-  the twelve lilas. The temples are simplified, and the groves are no real places.
-- **Two saints are drawn in the forests:** Dhruv in Madhuvana and Lokanath Goswami in Khadiravana. Everywhere else no saint is
-  painted anew. Does the team want to keep these two?
+  and were made with an image model. The eight murtis and the twelve lilas are on the review page, for somebody who knows their
+  faces, hands and ornaments. The temples are simplified, and the groves are no real places.
 - **Photographs in *Sit with me*** are 330 to 720 px wide and fill half of a laptop. Larger scans would help Shirdi Sai Baba,
   Upasani Maharaj and Swami Kaleshwar most.
 - **Small photographs on About:** Vivekananda (476 px wide), Bholanath (666) and Gondavalekar Maharaj (720). Larger scans would
@@ -186,8 +178,6 @@ picture has to be found.
 
 ## For Legal and IT
 
-- **Two long quotations** close the pilgrimages: Terry Pratchett, *A Hat Full of Sky*, and David L. Haberman, *Journey Through
-  the Twelve Forests*. They are whole there, so somebody has to say whether that is allowed.
 - **The rights** to all pictures, among them the new photograph of Vivekananda in *Sit with me*, and to what the ten films use: the first clip and the music of `avadhoots-today`, the
   recording in `on-the-swing`, the music of the others.
 - **Seven reels since 30 July 2026 are missing here,** because Instagram does not hand them out, probably because of licensed

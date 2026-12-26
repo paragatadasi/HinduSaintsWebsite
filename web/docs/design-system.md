@@ -49,7 +49,7 @@ One colour, one large thing, and the title set into the picture. Bold and quiet 
 - A story, an essay and a collection open with their poster (`<PosterOpening>`): on a phone as wide as the page, on a laptop
   beside the words. An essay that is about one saint has the name on its poster, all others say "Essay".
 - A saint is shown as somebody has photographed, drawn or painted them, cut out and printed in one ink, never as a machine
-  imagines them. Everything else, a stroke, an object, an animal, may be painted.
+  imagines them. Everything else, a stroke, an object, an animal, may be painted. In a painted scene a saint is seen from behind.
 - Arranged by hand, not by a grid: large, cut off by an edge, never in the middle.
 
 How to make the picture of a new one: `content/README.md`, "The picture of a poster".

@@ -64,6 +64,11 @@ Decided by the team on 26 December 2026.
 - **Lives intertwined opens with all lives at once,** as faces for the circles and stars for everybody else. Six saints who
   stand for the largest circles are in focus. A profile offers only the circles this saint belongs to, and none if there
   are none. While fewer than five circles are published, one life stands in the middle from the start, as before.
+- **Dattatreya has two circles:** those whom devotees revere as him, and everybody who belongs to the Datta tradition. The poets
+  of bhakti come from all over India, the Alvars, Nayanmars and Varkaris among them.
+- **Where a painting made for this site needs a saint, they are seen from behind.** Dhruv and Lokanath Goswami in the twelve
+  forests stay as they are.
+- **The long quotations that close the two pilgrimages stay,** with author and book below them.
 
 ## Open
 
