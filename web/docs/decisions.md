@@ -117,8 +117,9 @@ A decision that is made moves up in this file. Rejected answers are not kept in 
 - **The pilgrimages have no shutter any more.** It stuttered on phones. Now the land passes by, and nothing in it is painted
   anew while somebody walks. The teal evening is a little darker below than in the study, so that the words on it can be read.
 - **Quotations at the end of a pilgrimage are whole there,** and nowhere cut to a line that fits.
-- **In the fan of saints a card rises where it is** when a mouse points at it. In the study only the middle one answered. A second
-  version, in which the card turns to the middle, was built for comparison: there the card leaves the mouse that asked for it.
+- **The fan of saints turns to the one a mouse rests on.** The editor tried two versions on 26 December 2026. In the other one the
+  card rose where it was and opened with one click, but it did not show that there are more saints than can be seen. The one
+  that turns asks for a little more: the card leaves the mouse, and whoever wants to open it follows it to the middle.
 - **With a mouse in Safari the page bounces at its ends.** To keep them still, as everywhere else, would stop the wheel over
   every deck and landscape there (WebKit bug 281300). See `styles/base.css`.
 - **Nothing filters the wall of saints.** For 164 of 265 no tradition is recorded, so a filter would hide most of them.

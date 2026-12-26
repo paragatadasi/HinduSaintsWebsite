@@ -147,19 +147,14 @@
   text-decoration-color: currentColor;
 }
 
-/* What only one cover of a deck shows: the one in front, or the one a mouse points at. */
+/* What only the cover in front of a deck shows. */
 .ahead {
   opacity: 0;
   transition: opacity var(--calm);
 }
 
-[data-front="true"] .ahead,
-[data-risen="true"] .ahead {
+[data-front="true"] .ahead {
   opacity: 1;
-}
-
-[data-risen="false"] .ahead {
-  opacity: 0;
 }
 
 /* The covers on the right of a fan lie half under the one before them. Their words move out from there. */

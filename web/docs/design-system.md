@@ -95,9 +95,10 @@ closer, half a sun rises at its foot, and what it promises is underlined. Under 
 a light where it is touched. Covers, posters and prints do so already. A new kind of sheet gets the class `forward` and
 `<Answer />` as its last child (`components/pictures/answer.tsx`).
 
-In a fan of covers a mouse draws a card out as a hand does: the card rises where it is, straightens and comes to the front, its
-neighbors make room, and one click opens it. Nothing turns under a resting mouse, so whoever is meant never runs away. To
-turn the fan somebody pulls it, scrolls sideways, or takes the arrows. A finger and the keyboard bring a card to the middle first.
+A fan of covers and the turntable of the collections turn to the card a mouse rests on. So somebody who looks around finds more
+and more of them, and sees that there are more than fit on the screen. A mouse that only passes means nobody, and after a turn it
+has to move on before it can mean the card that lies below it then. The card in the middle opens. Pulling, two fingers on a
+trackpad, the arrows and a click turn them, too, and a finger brings a card to the middle first.
 
 In the sky (`components/sky/sky.module.css`) the faces travel by `translate` and `scale`, and the threads follow them. Three rules
 keep that calm on a phone:
