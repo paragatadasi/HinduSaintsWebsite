@@ -70,7 +70,7 @@ somebody else's words, and never write "coming soon".
 - **Words on buttons promise exactly what happens.** An action that is explained nearby is named badly.
 - **Say what something is evidence of.** A photograph, a painting and a drawn scene are different things
   (`PictureKind`), and so are a meeting, a teacher, a devotion and a mere association (`RelationKind`).
-- **Never** generate or alter a picture of a saint: crop it, print it in one ink, or leave it. No picture of Guruji
+- **Never** generate or alter a picture of a saint: crop it, cut it out of its background, print it in one ink, or leave it. No picture of Guruji
   (Paramahamsa Vishwananda) at all. No quotation without its source. Nothing about the museum's rooms or relics.
 
 ## What is easy to get wrong here

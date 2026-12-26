@@ -186,6 +186,20 @@
   }
 }
 
+/* Whose face it is, below the title of the circle. A phone has only room for the title. */
+.whose {
+  display: none;
+}
+
+@media (width >= 720px) {
+  .whose {
+    display: block;
+    font-size: calc(var(--whose) * 1em);
+    font-style: italic;
+    opacity: 0.8;
+  }
+}
+
 @keyframes appear {
   0%,
   35% {
@@ -258,16 +272,67 @@
   opacity: 0;
 }
 
+/* The thread of somebody new waits until their face has nearly arrived. */
+.thread[data-new] {
+  animation: appear var(--slow);
+}
+
+/* ------------------------------------------------------------ all lives at once */
+
+.everybody {
+  transition: opacity var(--calm), visibility var(--calm);
+}
+
+.everybody[data-gone] {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.lines,
+.dots {
+  fill: none;
+  stroke: var(--thread);
+  vector-effect: non-scaling-stroke;
+}
+
+.lines {
+  opacity: 0.24;
+}
+
+.dots {
+  --wide: 2.4;
+  stroke-width: calc(var(--wide) + var(--more, 0));
+  stroke-linecap: round;
+}
+
+.dots[data-size="1"] {
+  --wide: 3.4;
+}
+
+.dots[data-size="2"] {
+  --wide: 4.6;
+}
+
+.bright > .lines {
+  stroke-width: 1.6;
+  opacity: 1;
+}
+
+.bright > .dots {
+  --more: 3;
+}
+
 /* ------------------------------------------------------------ whoever comes */
 
-/* A new face comes along with all others. Its thread shows once it has arrived. */
+/* A new face comes along with all others. */
 @starting-style {
   .stage[data-moved] .place {
     translate: calc((var(--x) - var(--shift-x)) * 1cqw) calc((var(--y) - var(--shift-y)) * 1cqw);
     opacity: 0;
   }
 
-  .stage[data-moved] .thread {
-    opacity: 0;
+  /* Whoever was a star grows out of it. */
+  .stage[data-moved] .place[data-star] .disc {
+    scale: 0.06;
   }
 }

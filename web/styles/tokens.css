@@ -207,8 +207,112 @@
   }
 
   /*
-   * Three grounds that belong to paintings, and to nothing else. The first two are the pigments the pictures of the
-   * pilgrimages were painted on, so a picture ends where its ground goes on. The third is the water of the lotus pond.
+   * The grounds of posters. They have to be seen from afar, so they are stronger than the grounds above, about as strong as
+   * the red sun. The picture of a poster stands on exactly its ground (one of these, parchment, forest or celadon), so
+   * nobody sees where it ends and the page goes on.
+   */
+  [data-ground="marigold"] {
+    --surface: #e9ab50;
+    --raised: #f5d08f;
+    --text: #2a1d14;
+    --quiet: #5a3216;
+    --accent: #7c2414;
+    --line: rgb(89 52 35 / 0.3);
+    --marked: rgb(172 64 44 / 0.2);
+    color-scheme: light;
+  }
+
+  [data-ground="blush"] {
+    --surface: #e7b69f;
+    --raised: #f4d6c6;
+    --text: #2a1d14;
+    --quiet: #5f3224;
+    --accent: #862819;
+    --line: rgb(89 52 35 / 0.3);
+    --marked: rgb(172 64 44 / 0.2);
+    color-scheme: light;
+  }
+
+  [data-ground="clay"] {
+    --surface: #d08859;
+    --raised: #e8b591;
+    --text: #2a1d14;
+    --quiet: #46230f;
+    --accent: #561607;
+    --line: rgb(89 52 35 / 0.3);
+    --marked: rgb(172 64 44 / 0.2);
+    color-scheme: light;
+  }
+
+  [data-ground="sky"] {
+    --surface: #90baca;
+    --raised: #d5e6ea;
+    --text: #1f2a30;
+    --quiet: #2b4550;
+    --accent: #741e10;
+    --line: rgb(31 42 48 / 0.28);
+    --marked: rgb(172 64 44 / 0.2);
+    color-scheme: light;
+  }
+
+  [data-ground="vermilion"] {
+    --surface: #b94a32;
+    --raised: #a53f29;
+    --text: #fff5e0;
+    --quiet: #fff0d6;
+    --accent: #fff2c2;
+    --line: rgb(255 236 204 / 0.36);
+    --marked: rgb(255 226 160 / 0.32);
+    color-scheme: dark;
+  }
+
+  [data-ground="rose"] {
+    --surface: #a22e4e;
+    --raised: #8d2241;
+    --text: #fbeedb;
+    --quiet: #f8dccf;
+    --accent: #f8d68c;
+    --line: rgb(255 230 188 / 0.26);
+    --marked: rgb(246 213 144 / 0.28);
+    color-scheme: dark;
+  }
+
+  [data-ground="plum"] {
+    --surface: #481a38;
+    --raised: #5b2748;
+    --text: #f8ecd6;
+    --quiet: #e8cfd8;
+    --accent: #f3cb85;
+    --line: rgb(255 230 188 / 0.26);
+    --marked: rgb(246 213 144 / 0.28);
+    color-scheme: dark;
+  }
+
+  [data-ground="indigo"] {
+    --surface: #162b54;
+    --raised: #223a68;
+    --text: #f8ecd6;
+    --quiet: #cbd7e4;
+    --accent: #f3be75;
+    --line: rgb(255 230 188 / 0.26);
+    --marked: rgb(246 213 144 / 0.28);
+    color-scheme: dark;
+  }
+
+  [data-ground="petrol"] {
+    --surface: #18585e;
+    --raised: #114a4f;
+    --text: #f8ecd6;
+    --quiet: #d3e4dc;
+    --accent: #f5d08f;
+    --line: rgb(255 230 188 / 0.26);
+    --marked: rgb(246 213 144 / 0.28);
+    color-scheme: dark;
+  }
+
+  /*
+   * Three more grounds that belong to paintings. The first two are the pigments the pictures of the pilgrimages were
+   * painted on. The third is the water of the lotus pond, and the lightest green of the posters.
    */
   [data-ground="terracotta"] {
     --surface: #b5552d;

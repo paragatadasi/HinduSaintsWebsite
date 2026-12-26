@@ -6,7 +6,7 @@ Two shelves, a drawer, and a list of pictures.
 | --- | --- | --- |
 | `archive/` | Everything hindusaints.org publishes today: saints, places, traditions, posts | `npm run content:pull`. Never edit it by hand |
 | `editorial/` | New writing for this site: stories, collections, essays, pilgrimages, notes on saints, relationships | People, one Markdown file each |
-| `later/` | Drafts that wait: 22 stories, 7 collections and 2 essays from the design study. The site does not read them. Whoever brings one back moves it to `editorial/` and gives it a new picture | Nobody, for now |
+| `later/` | Drafts that wait: 16 stories, 7 collections and 2 essays, nearly all from the design study. The site does not read them. Whoever brings one back moves it to `editorial/` and gives it a new picture | Nobody, for now |
 | `art.json` | Every picture in `public/art`: size, what it shows, what kind of picture it is, credit | Whoever adds a picture |
 
 `lib/library/schema.ts` says exactly which fields each record has, and `npm run content:check` checks every file,
@@ -21,6 +21,13 @@ Every editorial file has a `status`.
 
 Everything that came from the design study is a draft. Moving it here did not review it.
 
+### A life that nobody has approved yet
+
+The repository is public, so such a life stays out of it. `editorial/saints/guru-angad-dev-ji.draft.md` lies beside
+`guru-angad-dev-ji.md`, git ignores it, and on the preview it takes the place of the note. The live site and a fresh copy
+of the repository keep to the note. Once the life is approved, it becomes `guru-angad-dev-ji.md` with `status: published`,
+and the `.draft.md` goes.
+
 ## A Markdown file
 
 The file's name is its address: `editorial/stories/the-potters-test.md` is `/stories/the-potters-test`.
@@ -31,10 +38,9 @@ status: draft
 title: "The potter’s *test*"
 subtitle: "Gora Kumbhar tapped the saints on the head like clay pots, and told Namdev he was still raw."
 form: read
-over: Gora Kumbhar
-ground: ochre
-picture: /art/posters/the-potters-test.webp
-saints: [sri-namdev-maharaj, sant-sri-gora-kumbhar]
+ground: clay
+picture: /art/posters/stories/the-potters-test.webp
+saints: [sant-sri-gora-kumbhar, sri-namdev-maharaj]
 traditions: [varkari]
 source:
   title: Hindu Saints, 24 February 2026
@@ -44,6 +50,16 @@ source:
 
 Namdev was once in the company of great saints.
 ```
+
+The first of its `saints` is the name on the poster of a story. A saint with a long name has a `shortName` for it. Where a
+story is about somebody who is no saint here, such as Ma Shailaputri, `about` gives the name.
+
+Where a text rests on more than one source, `sources` is a list of them, beside or instead of `source`.
+
+`ground` is the colour of the poster, and also the tag for it: parchment, marigold, blush, clay, vermilion, rose, plum,
+indigo, sky, petrol, forest or celadon. Home mixes the posters so that two neighbours never have the same one, and avoids
+two that look alike. Stories, places and traditions stand in the order of the alphabet everywhere else, by the first word
+that is not The, A or An.
 
 In the text:
 
@@ -63,21 +79,44 @@ In the text:
 | In the note of | Write | For |
 | --- | --- | --- |
 | a saint | `moments`: a `place`, a sentence, and the `chapters` of the life that tell of it | What stands beside the map of this life |
-| a collection | `pilgrimage: twelve-forests` | Its stops at the end of the collection, each of them a way in |
+| a collection | `essays` and `stories`, each a list of slugs | What stands on its page, in this order. The text of the collection itself is short: about one paragraph |
+| a collection | `pilgrimage: twelve-forests` | Its stops below the stories, each of them a way in |
+| a story to watch | `film.src` | The film: `/media/…` is one of the live site, `/films/…` lies in `public/films/` |
 | a story to watch | `film.still` | One picture out of the film, seen before it plays |
+| a story to watch | `film.captions` | Subtitles as WebVTT. A film in which somebody speaks needs them, unless its words are in the picture |
 | a tradition | `banner` | The picture its own page opens with, where that is not its print |
+
+## Circles
+
+`editorial/circles.json` holds the groups that can be chosen in *Lives intertwined*. A profile offers only those the saint
+belongs to. Seen from all lives, each circle with a `heart` is there from the start: the face of that saint, with the title
+of the circle below. `major` makes it one of the few large ones. Everybody in a circle needs at least one connection.
 
 ## A picture
 
-Put it in `public/art/` as WebP, twice as large as anybody sees it: 800 px wide for posters, prints and arches, 2400 px for
-scenes and banners. Many of today's pictures come from the study and are much smaller. `art.json` notes which ones.
-
-The artwork of a story or a collection is square. What it shows lies in the upper 60 %, below is only the colour of its
-`ground`, because the title is printed there. Its `focus` is therefore near the top (`y: 8`), so a wide cut begins there.
+Put it in `public/art/` as WebP, twice as large as anybody sees it: 800 px wide for prints and arches, 1200 px for posters,
+2400 px for scenes and banners. Many of today's pictures come from the study and are much smaller. `art.json` notes which ones.
 
 Describe it in `art.json`: its size, `alt` for people who cannot see it, its `kind`, who made it and under which licence
 (`credit`), and the page it comes from (`origin`). Where a face or another heart of the picture has to stay in sight,
 `focus` says where it is, in percent from the left and from the top.
+
+### The picture of a poster
+
+It belongs in `public/art/posters/`, 1200 × 1800 px, without any words. The site sets the title on it, as real text.
+
+- **One colour.** The whole picture stands on the exact colour of its `ground` (`styles/tokens.css`), up to every edge.
+- **One large thing**, seen from close by, cut off by an edge if it likes, never in the middle and never symmetrical.
+- **A saint is never generated.** Where a good original exists, it is cut out and printed in one ink: a photograph, or else a
+  drawing, a print or a painting somebody made. A single brushstroke may stand behind it. Where there is none, the poster
+  shows a thing from the story.
+- **Room for the title** at the foot, over the lower third. If the picture leaves it elsewhere, `title` in `art.json` says
+  where: `x` and `y` of its lower left corner, its `width`, all in percent, and how many `lines` fit.
+- `focus` says which part a wide cut shows: `y: 0` is the upper end, `y: 100` the lower one.
+
+A story or a collection without such a poster can have any other picture. It then stands above the title and sinks into
+the ground. While the poster of a draft is not painted yet, `/art/posters/blank.webp` stands in for it. `content:check`
+refuses to publish a story with that one.
 
 **A better version gets a new name**, such as `the-potters-test-2.webp`, and the text gets the new name, too. Under the
 old one, browsers go on showing the old picture for a month.

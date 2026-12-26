@@ -23,6 +23,8 @@ export function readShelves() {
     },
     editorial: {
       saints: readNotes("editorial/saints", schema.SaintNote),
+      /** Lives that nobody has approved yet. On the preview, <slug>.draft.md takes the place of <slug>.md, and git leaves it out. */
+      saintDrafts: readNotes("editorial/saints", schema.SaintNote, /^[a-z0-9-]+\.draft\.md$/),
       stories: readNotes("editorial/stories", schema.StoryNote),
       collections: readNotes("editorial/collections", schema.CollectionNote),
       journal: readNotes("editorial/journal", schema.EssayNote),
@@ -55,7 +57,7 @@ function readNotes<T extends z.ZodType>(folder: string, shape: T, names = /^[a-z
 function readNote<T extends z.ZodType>(file: string, shape: T): Note<z.infer<T>> {
   const [, head = "", body = ""] = /^---\n([\s\S]*?)\n---\n?([\s\S]*)$/.exec(readFileSync(path.join(ROOT, file), "utf8")) ?? [];
   if (!head) throw new Error(`content/${file} has no front matter between two lines of ---`);
-  return { ...(check(file, shape, parse(head)) as object), slug: path.basename(file, ".md"), body: body.trim() } as Note<z.infer<T>>;
+  return { ...(check(file, shape, parse(head)) as object), slug: path.basename(file, ".md").replace(/\.draft$/, ""), body: body.trim() } as Note<z.infer<T>>;
 }
 
 function readJson<T extends z.ZodType>(file: string, shape: T): z.infer<T> {

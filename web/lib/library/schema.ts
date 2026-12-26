@@ -16,8 +16,11 @@ const Slug = z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/, "lower case letters,
 /** A title in two voices. The words between asterisks lean: "Keep Shama *with you*". */
 const Title = z.string().min(1).regex(/^[^*]*(?:\*[^*\s][^*]*\*[^*]*)?$/, "at most one phrase between asterisks may lean");
 
-/** The colours a cover, a poster or a print is set on. Values and pairings live in styles/tokens.css. */
+/** The colours a cover or a print is set on. Values and pairings live in styles/tokens.css. */
 export const Ground = z.enum(["parchment", "oxblood", "ochre", "teal", "forest", "night"]);
+
+/** The colours a poster is printed on: stronger ones, because it has to be seen from afar. */
+export const PosterGround = z.enum(["parchment", "marigold", "blush", "clay", "vermilion", "rose", "plum", "indigo", "sky", "petrol", "forest", "celadon"]);
 
 /** The colours the pictures of a pilgrimage are painted on (lib/design/pilgrimages.ts). */
 export type Pigment = "terracotta" | "madder";
@@ -49,7 +52,9 @@ export const Picture = z.object({
   /** Where to look when the picture is cropped. */
   focus: Point.optional(),
   /** The face, as fractions of the picture: centre x, centre y, width, height. Lets every portrait meet the eye alike. */
-  face: z.tuple([z.number(), z.number(), z.number(), z.number()]).optional()
+  face: z.tuple([z.number(), z.number(), z.number(), z.number()]).optional(),
+  /** Where the title stands on the picture of a poster, if not at its foot: its lower left corner, its width in percent, and at most how many lines. */
+  title: Point.extend({ width: z.number().positive().max(100), lines: z.number().int().positive() }).optional()
 });
 
 /** A portrait knows which cover it makes, decided by the same rule as in the museum (lib/design/cover-ground.ts). */
@@ -113,8 +118,8 @@ export const ArchivePost = z.object({
 /** `picture` names a file in public/, described once in content/art.json. */
 const ArtPath = z.string().regex(/^\/art\/[a-z0-9/-]+\.(?:webp|jpg|svg)$/);
 
-/** Where a text comes from, and what was done to it. Shown at its end. */
-const Origin = z.object({ source: Source.optional() });
+/** Where a text comes from and what was done to it, then whatever else it rests on. Shown at its end. */
+const Origin = z.object({ source: Source.optional(), sources: z.array(Source).default([]) });
 
 /** Adds to a published saint, or introduces one who has no published record yet. Everything here is optional. */
 export const SaintNote = Origin.extend({
@@ -137,7 +142,6 @@ export const SaintNote = Origin.extend({
   moments: z.array(z.object({ place: Slug, text: z.string().min(1), chapters: z.array(z.string()).default([]) })).default([]),
   traditions: z.array(Slug).optional(),
   words: z.array(Words).optional(),
-  sources: z.array(Source).optional(),
   /** The question or sentence that opens *Sit with me*. Original writing, never presented as the saint's words. */
   invitation: z.string().optional(),
   /** What the profile calls its first chapter: "His *life*", "Her *life*". Without it, "The *life*": nobody guesses. */
@@ -149,7 +153,7 @@ export const Film = z.object({
   /** What is seen before it plays: one picture out of the film. */
   still: ArtPath,
   seconds: z.number().positive(),
-  /** WebVTT. A film with speech needs it before it can be published. */
+  /** WebVTT. A film with speech needs it before it can be published, unless its words are in the picture. */
   captions: z.string().startsWith("/films/").optional()
 });
 
@@ -161,31 +165,31 @@ const People = z.object({
 
 export const StoryNote = People.extend(Origin.shape).extend({
   status: Status,
+  /** The poster carries the name of the first of its `saints`. If the story is about somebody else, such as the Divine Mother, it carries this one. */
+  about: z.string().min(1).optional(),
   title: Title,
   subtitle: z.string().optional(),
   /** The poster promises one of the two, and the page keeps the promise. */
   form: z.enum(["read", "watch"]),
-  /** The line in small capitals on the poster: whose story, or where. */
-  over: z.string().optional(),
-  ground: Ground,
+  /** The main colour of the poster. It decides which posters may hang beside it (lib/design/assortment.ts). */
+  ground: PosterGround,
   picture: ArtPath,
   film: Film.optional(),
-  /** Paths of other readings that answer this one, such as "/journal/when-the-disciple-is-far-away". */
+  /** Paths of other readings that answer this one, such as "/journal/what-love-needs-in-the-moment". */
   echoes: z.array(z.string().startsWith("/")).default([]),
   posted: z.iso.date().optional()
-}).refine((story) => story.form === "read" || story.film, "a story to watch needs its film");
+}).refine((story) => story.form === "read" || story.film, "a story to watch needs its film").refine((story) => story.about ?? story.saints[0], "the poster needs a name: one of the `saints`, or `about`");
 
 export const CollectionNote = People.extend(Origin.shape).extend({
   status: Status,
   title: Title,
   tagline: z.string().optional(),
-  ground: Ground,
+  ground: PosterGround,
   picture: ArtPath,
-  banner: ArtPath.optional(),
   order: z.number().int(),
-  /** Each story appears once, in the order it is meant to be read. */
+  /** In the order they are meant to be read. The text of the collection itself is only the way in. */
+  essays: z.array(Slug).default([]),
   stories: z.array(Slug).default([]),
-  readings: z.array(z.string().startsWith("/")).default([]),
   /** The pilgrimage that came out of the same week. Its stops stand at the end. */
   pilgrimage: Slug.optional()
 });
@@ -210,8 +214,7 @@ export const PlaceNote = Origin.extend({
   /** One or two sentences for the map and the print. */
   summary: z.string().optional(),
   saints: z.array(Slug).default([]),
-  traditions: z.array(Slug).default([]),
-  order: z.number().int().optional()
+  traditions: z.array(Slug).default([])
 });
 
 export const TraditionNote = Origin.extend({
@@ -226,8 +229,7 @@ export const TraditionNote = Origin.extend({
   ground: Ground.optional(),
   summary: z.string().optional(),
   saints: z.array(Slug).default([]),
-  places: z.array(Slug).default([]),
-  order: z.number().int().optional()
+  places: z.array(Slug).default([])
 });
 
 /**
@@ -250,12 +252,16 @@ export const RelationNote = z.object({
   source: Source.optional()
 });
 
-/** A way to filter the network. Membership never proves that two people met. */
+/** A tradition, a place or an idea that some lives share. Membership never proves that two people met. */
 export const CircleNote = z.object({
   slug: Slug,
   status: Status,
   title: z.string().min(1),
   note: z.string().optional(),
+  /** Whose face stands for the circle where all lives are seen at once. Without one, only the saints in it lead there. */
+  heart: Slug.optional(),
+  /** One of the few that are seen first, and larger. */
+  major: z.boolean().optional(),
   saints: z.array(Slug).min(2)
 });
 
@@ -295,6 +301,7 @@ export const Art = z.record(ArtPath, Picture.omit({ src: true }).extend({
 
 export type Status = z.infer<typeof Status>;
 export type Ground = z.infer<typeof Ground>;
+export type PosterGround = z.infer<typeof PosterGround>;
 export type Picture = z.infer<typeof Picture>;
 export type Portrait = z.infer<typeof Portrait>;
 export type DateOf = z.infer<typeof DateOf>;

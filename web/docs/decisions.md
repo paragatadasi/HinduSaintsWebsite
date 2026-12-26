@@ -21,7 +21,7 @@ Decided by the team on 25 December 2026.
 
 - **Profiles and connections** are approved and published.
 - **Twenty stories**, picked from the posts because they need next to no editing. The other drafts wait.
-- **One collection for each theme week**, with the text of the post that opened it. More can follow later.
+- **One collection for each theme week.** More can follow later.
 - **My Journey is off** until Legal has agreed to it: `choices.journey` in `lib/design/choices.ts`. Nothing is stored in the
   browser meanwhile.
 - **Imprint and privacy policy** are the live site's (`lib/site.ts`). Cookie settings and the contact form are with the
@@ -29,10 +29,27 @@ Decided by the team on 25 December 2026.
 - **Editors keep the live site's admin.** How the two come together is decided after the launch.
 - **Pictures of the archive** come from the live site. Rights and credits are settled after the launch.
 - **Prints of places and traditions** keep their designs. Larger versions, and prints for those without one, are painted in
-  the same manner. Stories and collections get new artwork in the painted manner of the posters, never a saint's face.
+  the same manner.
 - A person without a portrait gets a traditional painting or print, about 800 px wide and with its origin.
 - **Portraits that had been questioned stay,** 18 of them, because words, several people or an artist's hand are in the
   picture. So do the sandals of Sri Padmanabhacharya Ji Phalhari, the only picture there is.
+
+Decided by the team on 26 December 2026.
+
+- **The poster of a story names its saint,** never the place: the first of the story's `saints`.
+- **Home mixes the stories by colour,** so that two neighbours never have the same one. The `ground` of a story is the tag for
+  its main colour, and `lib/design/assortment.ts` puts them in order.
+- **Posters of stories and collections** have one strong colour, one large thing and the title in the picture. Where a good
+  photograph, drawing or old print of the saint exists, it is that one, cut out and printed in one ink. A face is never
+  generated. The colours are about as strong as the red sun ([design-system.md](design-system.md), "Posters").
+- **Stories, places and traditions stand in the order of the alphabet.** The, A and An do not count.
+- **The text of a collection is an overview,** about one paragraph. What the carousels of its week tell stands in it as
+  essays, or as stories where they tell stories. *Navaratri* keeps its chapters, one for each night.
+- **The page of a place or a tradition begins with the place or the tradition itself,** and then tells of its saints.
+- **Reels are stories to watch.** The first ones are those since 30 July 2026.
+- **Lives intertwined opens with all lives at once,** as faces for the circles and stars for everybody else. Six saints who
+  stand for the largest circles are in focus. A profile offers only the circles this saint belongs to, and none if there
+  are none. While fewer than five circles are published, one life stands in the middle from the start, as before.
 
 ## Open
 

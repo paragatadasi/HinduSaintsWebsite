@@ -61,6 +61,7 @@ const VOICES = {
   body: "Descriptions and captions.", action: "What can be touched", small: "15 October 1918", caps: "Story · Shirdi"
 };
 const GROUNDS = ["paper", "parchment", "sand", "oxblood", "ochre", "teal", "forest", "night", "terracotta", "madder", "celadon"];
+const POSTER_GROUNDS = ["marigold", "blush", "clay", "vermilion", "rose", "plum", "indigo", "sky", "petrol"];
 const ICONS: IconName[] = ["arrow-left", "arrow-right", "arrow-down", "arrow-out", "search", "bookmark", "bookmark-filled", "play", "close", "again", "plus", "life", "connections", "places", "stories", "experiences", "lotus"];
 
 /** Covers that are hard to set: the longest name, the shortest, no face found, no portrait at all. */
@@ -78,6 +79,7 @@ export default async function DesignPage() {
   const baba = hard[0];
   const blank: Saint = { ...saints[4], slug: "blank", portrait: undefined };
   const [stories, collections, essays, places, traditions] = await Promise.all([getStories(), getCollections(), getEssays(), getPlaces(), getTraditions()]);
+  const [printed, unprinted] = [places.filter(({ picture }) => picture), places.filter(({ picture }) => !picture)];
   const film = stories.find((story) => story.film);
   const life = await getSaint("sri-shirdi-sai-baba");
   const many = await getSaint("sri-chaitanya-mahaprabhu");
@@ -97,7 +99,7 @@ export default async function DesignPage() {
       <Band>
         <SectionHead title="All *grounds*" />
         <div className={styles.grounds}>
-          {GROUNDS.map((ground) => (
+          {[...GROUNDS, ...POSTER_GROUNDS].map((ground) => (
             <div key={ground} data-ground={ground} className={styles.ground}>
               <p className="type-caps quiet">{ground}</p>
               <p className="type-heading">Keep Shama <em>with you</em></p>
@@ -143,7 +145,7 @@ export default async function DesignPage() {
 
       <Band>
         <SectionHead title="Something to *choose*" />
-        <Choosing places={places.slice(0, 8).flatMap(({ slug, name, href, region, summary, picture }) => (picture ? [{ slug, name, href, region, summary, picture }] : []))} />
+        <Choosing places={printed.slice(0, 8).flatMap(({ slug, name, href, region, summary, picture }) => (picture ? [{ slug, name, href, region, summary, picture }] : []))} />
       </Band>
 
       <Band>
@@ -164,17 +166,17 @@ export default async function DesignPage() {
 
       <SaintShelf title="A shelf of *saints*" saints={wall.slice(5, 11)} tool={<Action href="/saints" arrow="right">All saints</Action>} />
       <ReadingShelf title="A shelf of *readings*" readings={[...stories.slice(0, 2), ...essays.slice(0, 1), ...collections.slice(0, 1)]} />
-      <PrintShelf title="Places and *traditions*" places={[...places.slice(0, 5), places.at(-1)!]} traditions={traditions.slice(0, 2)} />
-      <LineShelf title="A shelf of *lines*" lines={await getLines([baba, stories[0], essays[0], places[0], traditions[0], collections[0]])} />
+      <PrintShelf title="Places and *traditions*" places={[...printed.slice(0, 5), unprinted[0]]} traditions={traditions.filter(({ picture }) => picture).slice(0, 2)} />
+      <LineShelf title="A shelf of *lines*" lines={await getLines([baba, stories[0], essays[0], printed[0], traditions[0], collections[0]])} />
       <Around of={stories.find(({ echoes, collections: weeks }) => echoes.length && weeks.length) ?? stories[0]} people="In this *story*" />
       <SaintShelf title="An empty shelf is not there" saints={[]} />
-      <Band><SectionHead title="Without a *picture*" /><Names of={traditions.slice(6, 12).map(({ href, name, saints: people }) => ({ href, name, note: people[0]?.name, saints: people }))} /></Band>
+      <Band><SectionHead title="Without a *picture*" /><Names of={traditions.filter(({ picture }) => !picture).slice(0, 6).map(({ href, name, saints: people }) => ({ href, name, note: people[0]?.name, saints: people }))} /></Band>
       <Stories readings={stories.slice(0, 1)} />
       <People saints={hard.slice(4, 6)} />
 
       <Band>
         <SectionHead title="From the *Journal*" />
-        <div className="row">{essays.slice(0, 3).map((essay) => <EssayPrint key={essay.slug} title={essay.title} href={essay.href} over={essay.promise} opening={essay.opening ?? ""} picture={essay.picture} />)}</div>
+        <ul className="row">{essays.slice(0, 3).map((essay) => <li key={essay.slug}><EssayPrint essay={essay} /></li>)}</ul>
       </Band>
       <Band width="wide"><Rail title="A *rail*">{stories.slice(0, 7).map((story) => <div key={story.slug} className={styles.onRail}><Poster reading={story} /></div>)}</Rail></Band>
       {many && <Band><Gallery title="A *gallery*" name={many.name} pictures={many.gallery} /></Band>}

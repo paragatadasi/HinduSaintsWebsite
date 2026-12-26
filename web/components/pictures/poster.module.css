@@ -1,24 +1,63 @@
-/* Artwork is square. The more lines a title has, the higher the picture begins to sink. */
+/*
+ * A poster is two wide and three high. Its picture was made for it: it fills the sheet, its ground goes on to every
+ * edge, and it leaves a calm place for the title. Any other picture stands above the title and sinks into the ground.
+ */
 .poster {
-  --fade-from: calc(59cqw - 6cqw * var(--lines));
-  --fade-over: 44cqw;
+  --shape: 2 / 3;
+  --border: 7cqw;
+  --fade-from: 150cqw;
   --veil: 0;
 }
 
-/* A strip of the ground stays free above the picture, so the small line never lies on somebody's forehead. */
-.headed {
-  --from: 9cqw;
-  --fade-from: calc(67cqw - 6cqw * var(--lines));
-  --fade-over: 40cqw;
+.picture {
+  aspect-ratio: var(--shape);
+}
+
+.sinking {
+  --from: 11cqw;
+  --fade-from: 72cqw;
+  --fade-over: 38cqw;
   --veil: 1;
 }
 
-.picture {
+.sinking .picture {
   aspect-ratio: 1;
 }
 
+.over,
+.title,
 .promise {
-  display: inline-flex;
+  position: absolute;
+  left: var(--border);
+  /* Above the picture and the fades of the sheet. */
+  z-index: 2;
+}
+
+.over {
+  top: 5.6cqw;
+  right: 3cqw;
+  font-size: max(3.7cqw, var(--least));
+  line-height: 1.25;
+  /* On a small poster the letters move together before the line would break. */
+  letter-spacing: clamp(0.05em, 1cqw - 0.06em, 0.2em);
+  text-transform: uppercase;
+}
+
+/* --x and --y are the lower left corner of a title that stands elsewhere, in percent of the poster. */
+.title {
+  left: calc(1cqw * var(--x, 7));
+  bottom: max(14cqw, 5.6cqw + 1.7 * var(--least), 150cqw - 1.5cqw * var(--y, 100));
+  /* --size is the largest type in which the longest line still fits, as a part of the width. */
+  font-size: max(calc(var(--size) * 100cqw), var(--least));
+  line-height: 0.98;
+  letter-spacing: -0.045em;
+}
+
+.promise {
+  bottom: 5.6cqw;
+  display: flex;
   align-items: center;
-  gap: 0.35em;
+  gap: 0.4em;
+  font-size: max(4.7cqw, var(--least));
+  line-height: 1.2;
 }

@@ -12,7 +12,7 @@ import styles from "./to-watch.module.css";
 
 /** The film first, and what there is to know about it beside it. */
 export async function ToWatch({ story, film }: { story: Story; film: FilmRecord }) {
-  const { slug, href, title, kind, promise, text, saints, source } = story;
+  const { slug, href, title, kind, promise, text, saints, sources } = story;
   const others = (await getStories()).filter((other) => other.film && other.slug !== slug);
   return (
     <>
@@ -26,7 +26,7 @@ export async function ToWatch({ story, film }: { story: Story; film: FilmRecord 
             {saints.flatMap(({ slug: saint, href: page, shortName }) => (page ? <Action key={saint} href={page} tone="accent">Meet {shortName}</Action> : []))}
             <Save item={{ href, title, kind }} />
           </div>
-          <Sources sources={source ? [source] : []} />
+          <Sources sources={sources} />
         </div>
       </div>
       <ReadingShelf title="More to *watch*" readings={others} tool={<Action href="/stories#watch" arrow="right">All films</Action>} />

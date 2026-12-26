@@ -1,9 +1,6 @@
 /** What connects two lives, in words that never say more than somebody recorded. */
 import type { Relation, RelationKind } from "@/lib/library/records";
 
-/** Among all the others a name stands without its "Sri", because nearly every one of them would begin with it. */
-export const labelOf = (name: string) => name.replace(/^(?:(?:Sri|Shri|Shree)\s+)+(?=\p{L})/iu, "");
-
 /** What each kind of line stands for, in the order in which they are listed. */
 export const KINDS: Record<RelationKind, string> = {
   meeting: "A meeting",

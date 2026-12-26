@@ -15,7 +15,7 @@ import { DraftMark } from "@/components/states/draft-mark";
 import { PageOpening } from "@/components/type/page-opening";
 import { plain } from "@/lib/design/titles";
 import { vars } from "@/lib/design/vars";
-import { getCollections, getEssay, getEssays } from "@/lib/library";
+import { getEssay, getEssays } from "@/lib/library";
 import { paramsOf } from "@/lib/params";
 import { shared } from "@/lib/share";
 import styles from "./essay.module.css";
@@ -34,10 +34,9 @@ export async function generateMetadata({ params }: PageProps<"/journal/[slug]">)
 export default async function EssayPage({ params }: PageProps<"/journal/[slug]">) {
   const essay = await getEssay((await params).slug);
   if (!essay) notFound();
-  const { slug, href, title, kind, text, picture, saints, source, draft } = essay;
+  const { slug, href, title, kind, text, picture, saints, sources, draft } = essay;
   const item = { href, title, kind };
   const saint = saints.find((person) => person.href);
-  const collections = (await getCollections()).filter(({ readings }) => readings.some((reading) => reading.href === href));
   return (
     <>
       <PageOpening title={title} over={`${text.minutes} min read`}>
@@ -52,11 +51,11 @@ export default async function EssayPage({ params }: PageProps<"/journal/[slug]">
           <div className={styles.text}>
             <Passages page={item}><Prose text={text} initial /></Passages>
             <Save item={item} />
-            <Sources sources={source ? [source] : []} />
+            <Sources sources={sources} />
           </div>
         </div>
       </Band>
-      <Around of={{ ...essay, collections }} people="People in this *essay*" />
+      <Around of={essay} people="People in this *essay*" />
       <Remember reading={href} />
       {draft && <DraftMark />}
     </>

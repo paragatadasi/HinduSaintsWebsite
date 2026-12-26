@@ -1,6 +1,6 @@
 ---
 title: By the Yamuna
-subtitle: Sri Krishna
+subtitle: Sit with Sri Krishna
 verse: The path of the Ban Yatra is circular; in the end it goes nowhere.
 verseSource: "David L. Haberman, *Journey Through the Twelve Forests*"
 picture: /art/twelve-forests/13.webp

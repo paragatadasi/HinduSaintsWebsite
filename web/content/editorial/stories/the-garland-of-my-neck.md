@@ -1,11 +1,10 @@
 ---
-status: draft
+status: published
 title: "The garland *of my neck*"
-subtitle: "A disabled boy was left at the door of a gurdwara, and for a whole day nobody came forward."
+subtitle: "A disabled boy was left at the door of a gurdwara. For a whole day nobody came forward."
 form: read
-over: Bhagat Puran Singh
-ground: ochre
-picture: /art/posters/the-garland-of-my-neck.webp
+ground: blush
+picture: /art/posters/stories/the-garland-of-my-neck.webp
 saints: [bhagat-puran-singh-rajewal]
 traditions: [sikhi]
 posted: 2026-04-08
@@ -19,9 +18,11 @@ Bhagat Puran Singh served at Gurdwara Dehra Sahib in Lahore. On a moonless night
 
 At first, no one took responsibility.
 
-As Bhagat Ji explained, “No one came forward to clean him. I also kept watching… watching the helpless boy and my own reactions.
-
-“By evening, after defecating countless times, the poor boy was feeling very weak. My eyes became teary and a deep sadness filled my soul. An anxiety coursed through my being and I felt the restless energy in me transforming itself into a decision.”
+> “No one came forward to clean him. I also kept watching… watching the helpless boy and my own reactions.
+>
+> By evening, after defecating countless times, the poor boy was feeling very weak. My eyes became teary and a deep sadness filled my soul. An anxiety coursed through my being and I felt the restless energy in me transforming itself into a decision.”
+>
+> — Bhagat Puran Singh
 
 The next day Bhagat Ji bathed the child, dressed him in clean clothes, and carried him on his back to the Gurdwara. In the main prayer hall, he cried as he prayed, “Oh dear Guru! As your true disciple, a Gursikh, I adopt this boy as my own.”
 

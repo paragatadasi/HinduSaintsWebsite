@@ -1,7 +1,7 @@
 ---
 status: published
-shortName: Bijoy Krishna Goswami
-alsoKnownAs: [Gosaiji]
+shortName: Vijay Krishna Goswami
+alsoKnownAs: [Gosaiji, Bijoy Krishna Goswami]
 summary: |-
   Bijoy Krishna Goswami, known as Gosaiji, joined the Brahmo Samaj, and his dedication to this cause was wholehearted. He traveled tirelessly across the land, often going without food or shelter, driven by one blazing desire: to awaken in people’s hearts the truth he had realized within himself.
 

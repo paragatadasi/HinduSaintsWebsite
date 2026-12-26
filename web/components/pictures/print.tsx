@@ -24,6 +24,9 @@ type Props = {
   first?: boolean;
 } & ({ href: string; onChoose?: undefined } | { href?: undefined; onChoose: () => void });
 
+/** How wide a line of the title may be, as a part of the print. */
+const ROOM = 0.79;
+
 /** A place or a tradition: a square print above a field of colour. The same for both, so the next step looks familiar. */
 export function Print({ title, ground, picture, over, action, chosen, href, onChoose, sizes = "(width < 720px) 44vw, 21rem", first }: Props) {
   const print = picture && <span className={styles.picture}><Picture of={picture} fill sizes={sizes} first={first} decorative /></span>;
@@ -32,7 +35,7 @@ export function Print({ title, ground, picture, over, action, chosen, href, onCh
       {print && href ? <Morph of="print" slug={slugOf(href)!}>{print}</Morph> : print ?? <span className={styles.blank}><Icon name="lotus" /></span>}
       <span className={styles.field}>
         {over && <em className={styles.over}>{over}</em>}
-        <strong className={styles.title} style={vars({ "--size": Math.min(0.104, 0.98 * arrangeTitle(plain(title)).size), "--widest": widestWord(title) })}><Lean>{title}</Lean></strong>
+        <strong className={styles.title} style={vars({ "--size": Math.min(0.104, arrangeTitle(plain(title), ROOM).size), "--widest": widestWord(title) })}><Lean>{title}</Lean></strong>
         <span className={styles.action}>{action}</span>
       </span>
     </>

@@ -7,9 +7,10 @@ What came up while building, for the people who can answer it. A slug leads to i
 
 ### Before a draft is published
 
-The team approved the profiles and the connections on 25 December 2026. Still drafts: 20 stories, 15 collections, 2 essays,
-2 pilgrimages with 22 stops, 28 places and 13 traditions. 12 of the places and 7 of the traditions have no text yet, only a
-name and a print. The other drafts of the design study wait in `content/later/`.
+The team approved the profiles and the connections on 25 December 2026, and 20 stories, one essay and one pilgrimage on the
+26th. Still drafts: 37 stories, 10 films, 30 essays, 15 collections, 1 pilgrimage, 28 places, 13 traditions and 13 circles, the
+pictures of 27 more places and 5 more traditions, and five lives, which wait outside the repository (`content/README.md`).
+Other drafts wait in `content/later/`.
 
 The editors read, change and approve them on a review page outside this repository. What they change comes back into
 `content/editorial/`, and what they approve becomes `published`. The questions below stand on that page, too.
@@ -24,34 +25,43 @@ The editors read, change and approve them on a review page outside this reposito
 - `the-blindfolded-goldsmith`: without the closing quotation, for which no verse was found.
 - `the-calf-at-the-kirtan` tells of a child bride and a beating, as Bahina Bai does in her autobiography.
 
-**The collections** are the posts that opened the 15 theme weeks. Please decide:
+**The essays and stories of the collections** are the carousels of the 15 theme weeks, and the introductions of places and
+traditions rest on our posts and on the sources below each text. What has to be decided about one of them stands beside it
+on the review page. This concerns more than one text:
 
-- `the-sai-tradition`: does the anonymous story of a suicide attempt stay? Is "Raja di Raja" meant, or "Rajadhiraja"?
-- `navaratri`: the week had no opening post, so this is put together from the first words of its ten posts. Only the first two
-  sentences are new. Karmabai is a devotee of Jagannath here, and of Krishna in her story.
-- `the-six-goswamis-of-vrindavan`: two Goswamis are called Rati Manjari. The post says that the sultan relented, while in the
-  Caitanya-caritamrita (Madhya 20) Sanatana pays his jail keeper.
-- `the-sakhis-of-radharani`: two people are identified with Visakha.
-- `the-ganapatyas`: the pilgrimage is called annual. Other posts say monthly.
-- `saints-of-vraj`: what does "associated with the family of Mirabai" mean for Hita Harivansh?
-- `avadhoots`: *The Wayfarers* is the book of William Donkin. The post does not name him.
+- **Translations without a translator, and words without a book.** About forty verses, songs and sayings. A post can leave
+  that open, a website should name them. The longest are the play in `the-cintamani-jewel`, the poems of Andal and Akka
+  Mahadevi, and the dialogues of `a-lifetime-of-loving-service` and `at-the-gurus-feet`.
+- **Two passages tell of somebody who wants to end their life:** `the-man-and-his-mission` and
+  `a-life-in-divine-conversations`.
+- **Sivananda or Shivananda,** Kolkata or Calcutta, Vena Bai or Venabai: the texts follow their posts.
+- **What our own texts tell in two ways:** how Sanatana Goswami left the sultan's prison, how often Morya Gosavi walked to
+  Morgaon, where Chaitanya Mahaprabhu was born, on which day Swami Vijnanananda passed away (25 April 1938, not the 5th).
 
 **In other texts:**
 
 - **Some words have only our own post as their source:** two of Shirdi Sai Baba, one each of Haridasa Thakur, Sitaramdas
   Omkarnath (also on Home), Gondavalekar Maharaj, Mahavatar Babaji and Yogmaya Devi.
 - **Incomplete:** the verse in `what-love-needs-in-the-moment` lacks its last quarter.
-- **Texts that do not describe their subject:** the places Puri, Dakshineswar and Kedgaon Bet, the traditions Gaudiya
-  Vaishnavism and Dattatreya. In `haridwar` the sentence about the Kumbha of 1938 has no source.
 - **Names in more than one spelling.** Titles come from the archive, and its own texts often spell them differently: Haridas
   and Haridasa, Vijay and Bijoy Krishna, Maharishi and Maharshi, SriYukteshwar and Yukteswar, "Annamacharua" and
   Annamacharya, Dharmaraj and Dharamraj, Chakrabarti and Chakravorty. The short names here follow the texts.
 - **Only 14 of 265 saints have words of their own**, so most rooms of *Sit with me* are silent: a name, a face, the water.
 
+### The circles
+
+13 of the 17 circles in *Lives intertwined* are new and still drafts. Who belongs to one follows from the connections and the
+biographies, the titles and the sentences below them are new. Please look at these:
+
+- **The Sikh Gurus** shows all ten. Guru Har Rai and Guru Har Krishan came last, with four connections that are drafts too.
+- **Divine partnerships** has four couples. Kuladananda Brahmachari, whom the week also told of, was a disciple and is not
+  among them.
+- **The circle around Dattatreya** is published, and its second sentence is new: it had spoken of a ring in the drawing.
+
 ### The relations
 
-322 of the 361 were looked up on 25 December 2026. Each has a link to where it is told, and a second reader compared nearly
-all of them with their sources. They are published. This is left for a curator:
+326 of the 365 were looked up on 25 and 26 December 2026. Each has a link to where it is told, and a second reader compared nearly
+all of them with their sources. All are published but four between the Sikh Gurus. This is left for a curator:
 
 - **Tradition and history differ,** and the words say so. Is the tone right? Samarth Ramdas and Shivaji, Ramananda with
   Kabir and Ravidas, Guru Nanak with Kabir and Ravidas, Mirabai and Ravidas, Dnyaneshwar and Namdev, Surdas and
@@ -78,7 +88,6 @@ all of them with their sources. They are published. This is left for a curator:
   who lived long after him.
 - **Rang Avadhoot's line** "With every breath, he chants God's name" comes from a song about a yogi. Beside his face it
   seems to describe him.
-- **The circle around Dattatreya** speaks of "a second ring", which only the study's drawing had.
 
 ### The archive
 
@@ -108,8 +117,9 @@ These need a change in the database of the live site, not here.
   wandering monk", "Calcutta or Master Mahasaya", "Addya Peth/ Chittagong OR Calcutta?".
 - **Places listed more than once,** which divides their saints: Puri five times, Pune, Navadwip, Bangalore and Bengaluru,
   Burdwan and Bardwan. "Puri/Navadwip" and "Rajkot / Virpur" are two towns each.
-- **211 of 272 places have no position,** so the map cannot show them. 256 have no region.
-- **Lives:** 217 of the 250 saints have a full biography and 32 only a short account. `sri-surendra-prashad-pandey` has
+- **211 of 272 places have no position,** so the map cannot show them. 227 have no region, and 218 no picture. 17 of the
+  35 traditions have no picture either. Nearly all of them have one saint.
+- **Lives:** 219 of the 250 saints have a full biography and 30 only a short account. `sri-surendra-prashad-pandey` has
   neither.
 - **Links:** 9 of 46 sources answer "not found", and four more could not be reached.
 
@@ -141,19 +151,23 @@ picture has to be found.
 
 ## For the designer
 
-- **The new pictures** were painted with an image model on 26 December 2026, after the prints and posters of the study: 20
-  stories, 15 collections, 2 essays, 32 prints of places and traditions, the night sea. No saint is portrayed in them. The
-  prints of real places need the eye of somebody who knows them. Belur Math was corrected, because the study's print showed
-  another building.
+- **The posters** were made on 26 December 2026. 27 of the 82 show a saint: 21 photographs, three old prints, two
+  paintings and a pencil drawing, all of them existing pictures, cut out and printed in one ink. The objects and animals on the
+  others were painted with an image model. `kind`, `credit`, `origin` and `note` in `content/art.json` say which is which.
+- **The other new pictures** were painted with an image model on the same day, after the prints of the study: 2 essays, 64
+  prints of places and traditions, the night sea. No saint is portrayed in them. The prints of real places need the eye of
+  somebody who knows them. Belur Math was corrected, because the study's print showed another building.
 - **Still small:** the fourth scene of the Panorama with its round print and arch (883, 437 and 369 px wide) and the twelve
   forests (763).
-- **Few pictures have a credit yet:** only the portraits from Wikimedia Commons. `credit` in `content/art.json` shows it below
+- **Few pictures have a credit yet:** only the portraits and posters with a picture from Wikimedia Commons. `credit` in `content/art.json` shows it below
   a picture, and `origin` leads to where it comes from.
 
 ## For Legal and IT
 
-- **The rights** to all pictures. The two films wait in `content/later/`: the clips and music of the first come from another
-  video, and it still needs captions.
+- **The rights** to all pictures, and to what the ten films use: the first clip and the music of `avadhoots-today`, the
+  recording in `on-the-swing`, the music of the others.
+- **Seven reels since 30 July 2026 are missing here,** because Instagram does not hand them out, probably because of licensed
+  music: 30 July, 3, 15 and 21 August, 5 September, 9 October and 18 November. The team would need the original files.
 - **The credit of the map** of India: Bharatlas, LGD_States, 2024, CC0 or CC BY 4.0. No exact address is recorded.
 - **What the law asks for:** see [decisions.md](decisions.md), "Before this can replace the live site".
 - **The live site runs on Next.js 15,** which receives security fixes until 31 January 2027.

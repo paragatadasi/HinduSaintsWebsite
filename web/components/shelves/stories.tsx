@@ -9,12 +9,12 @@ import { ReadingShelf } from "./shelf";
 
 const GO_ON = { Story: "Read the story", Film: "Watch the film", Journal: "Read the essay", Collection: "Open the collection" };
 
-/** What is told about a place or a tradition. One or two begin here with their first words, more stand as a wall. */
-export function Stories({ readings }: { readings: Reading[] }) {
+/** What is told about a place or a tradition, or in a collection. One or two begin here with their first words, more stand as a wall. */
+export function Stories({ readings, headed }: { readings: Reading[]; headed?: boolean }) {
   if (readings.length > 2) return <ReadingShelf title="*Stories*" readings={readings} />;
   if (!readings.length) return null;
   return (
-    <Introduced label="Stories">
+    <Introduced label="Stories" headed={headed}>
       {readings.map((reading) => (
         <Introduction
           key={reading.href}

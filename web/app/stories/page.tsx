@@ -8,9 +8,9 @@ import { Empty } from "@/components/states/empty";
 import { PageOpening } from "@/components/type/page-opening";
 import { plain } from "@/lib/design/titles";
 import { getCollections, getEssays, getStories, type Story } from "@/lib/library";
-import { CollectionPlate } from "./collection-plate";
 import { JournalLine } from "./journal-line";
 import { StoryWall } from "./story-wall";
+import styles from "./stories.module.css";
 
 const LEAD = "Read stories from the lives of the saints.";
 
@@ -26,11 +26,13 @@ export default async function StoriesPage() {
       </PageOpening>
       {(collections.length > 0 || essays.length > 0) && (
         <Band width="wide">
-          {collections.length > 0 && <Rail title="Collections" id="collections">{collections.map((collection, index) => <CollectionPlate key={collection.slug} collection={collection} first={index < 4} />)}</Rail>}
+          {collections.length > 0 && <Rail title="Collections" id="collections">{collections.map((collection, index) => (
+            <div key={collection.slug} className={styles.collection}><Morph of="reading" slug={collection.slug}><Poster reading={collection} sizes="(width < 720px) 52vw, 16rem" first={index < 5} /></Morph></div>
+          ))}</Rail>}
           {essays.length > 0 && <JournalLine essays={essays} />}
         </Band>
       )}
-      {stories.length > 0 && <StoryWall stories={stories.toSorted(newestFirst).map((story) => ({ ...findable(story), key: story.slug, film: story.kind === "Film", card: <Morph of="reading" slug={story.slug}><Poster reading={story} sizes="(width < 720px) 45vw, 20rem" /></Morph> }))} />}
+      {stories.length > 0 && <StoryWall stories={stories.map((story) => ({ ...findable(story), key: story.slug, film: story.kind === "Film", card: <Morph of="reading" slug={story.slug}><Poster reading={story} sizes="(width < 720px) 45vw, 20rem" /></Morph> }))} />}
     </>
   );
 }
@@ -41,8 +43,6 @@ const NothingYet = () => (
     <Action href="/saints" arrow="right" tone="accent">Meet the saints</Action>
   </Empty>
 );
-
-const newestFirst = (left: Story, right: Story) => (right.posted ?? "").localeCompare(left.posted ?? "");
 
 /** Somebody may remember the title, whose story it is, or where it happens. */
 const findable = ({ title, over, saints, places, traditions }: Story) => ({

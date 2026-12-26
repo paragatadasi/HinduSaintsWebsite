@@ -4,7 +4,7 @@
  */
 import type { Route } from "next";
 import type { Chapter } from "@/lib/design/anchors";
-import type { ArchivePost, DateOf, Film as FilmNote, Ground, Picture, Pigment, Portrait, RelationKind, Source, Words } from "./schema";
+import type { ArchivePost, DateOf, Film as FilmNote, Ground, Picture, Pigment, Portrait, PosterGround, RelationKind, Source, Words } from "./schema";
 
 export type { ArchivePost as Post, DateOf, Ground, Picture, Portrait, RelationKind, Source, Words };
 
@@ -80,13 +80,13 @@ export type Reading = {
   kind: "Story" | "Film" | "Journal" | "Collection";
   /** In two voices: "Keep Shama *with you*". */
   title: string;
-  /** The small line on its poster: whose story, or where. */
+  /** The small line on its poster: whose story it is, or that it is a collection. */
   over?: string;
-  /** What a touch promises: "Read · 2 min", "Watch · 1:06", "Open collection". */
+  /** What a touch promises: "Read the story", "Watch · 1:06", "Open the collection". */
   promise: string;
   /** One sentence, or the first lines. */
   opening?: string;
-  ground: Ground;
+  ground: PosterGround;
   picture: Picture;
   draft: boolean;
 };
@@ -97,7 +97,7 @@ export type Line = {
   title: string;
   /** What it is, and how long it takes: "Journal · 7 min read". */
   over: string;
-  ground: Ground | Pigment;
+  ground: Ground | PosterGround | Pigment;
   picture?: Picture;
   portrait?: Portrait;
 };
@@ -107,9 +107,11 @@ export type Around = { saints: Saint[]; places: Place[]; traditions: Tradition[]
 
 export type Film = Omit<FilmNote, "still"> & { still: Picture };
 
-export type Story = Reading & Around & { text: Text; film?: Film; echoes: Line[]; collections: Reading[]; source?: Source; posted?: string };
-export type Essay = Reading & Around & { text: Text; echoes: Line[]; source?: Source; posted?: string };
-export type Collection = Reading & Around & { text: Text; banner: Picture; stories: Reading[]; readings: Line[]; pilgrimage?: Pilgrimage; source?: Source };
+/** What stories and essays have in common. `sources` begins with the post a text comes from. */
+type Told = Reading & Around & { text: Text; echoes: Line[]; collections: Reading[]; sources: Source[]; posted?: string };
+export type Story = Told & { film?: Film };
+export type Essay = Told;
+export type Collection = Reading & Around & { text: Text; essays: Essay[]; stories: Story[]; pilgrimage?: Pilgrimage; sources: Source[] };
 
 export type Place = Ref & {
   /** "Maharashtra" */
@@ -124,7 +126,7 @@ export type Place = Ref & {
   text?: Text;
   saints: Saint[];
   traditions: Ref[];
-  source?: Source;
+  sources: Source[];
   draft: boolean;
 };
 
@@ -140,7 +142,7 @@ export type Tradition = Ref & {
   text?: Text;
   saints: Saint[];
   places: Ref[];
-  source?: Source;
+  sources: Source[];
   draft: boolean;
 };
 
@@ -172,7 +174,7 @@ export type Pilgrimage = Around & {
   /** In walking order. The last one is always the Return. */
   stops: Stop[];
   echoes: Line[];
-  source?: Source;
+  sources: Source[];
   draft: boolean;
 };
 
@@ -185,4 +187,4 @@ export type Relation = {
   account?: string;
   source?: Source;
 };
-export type Circle = { slug: string; title: string; note?: string; saints: string[] };
+export type Circle = { slug: string; title: string; note?: string; heart?: string; major?: boolean; saints: string[] };

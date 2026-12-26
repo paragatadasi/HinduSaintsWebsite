@@ -85,6 +85,9 @@ export function hasRoomFor(line: string, picture: Pick<Picture, "width" | "heigh
   return end < head.left || 0.124 < head.top;
 }
 
+/** Whether a picture was made as a poster: two wide and three high, on a ground of its own, with a calm place for the title. */
+export const fillsPoster = ({ width, height }: Pick<Picture, "width" | "height">) => Math.abs(width / height - 2 / 3) < 0.02;
+
 /** Whether a portrait has enough pixels for a cover or an opening. One that has not is still good as a small round face. */
 export const fillsCover = (picture: Pick<Picture, "width" | "height" | "face" | "focus">) => framePicture(picture, FRAMINGS.cover).w * picture.width >= 120;
 

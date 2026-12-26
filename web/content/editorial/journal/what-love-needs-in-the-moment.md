@@ -1,5 +1,5 @@
 ---
-status: draft
+status: published
 title: "What love needs *in the moment*"
 opening: The sakhis are not merely companions in Vraja.
 picture: /art/journal/what-love-needs-in-the-moment-3.webp

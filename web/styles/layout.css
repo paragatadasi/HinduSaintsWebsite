@@ -46,7 +46,8 @@
   }
 
   /* Essays and lines of further reading: three, two on a tablet, and one below the other on a phone. */
-  .row {
+  .row,
+  .pairs {
     display: grid;
     gap: var(--space-7) var(--gap-cards);
   }
@@ -68,7 +69,7 @@
   }
 
   /* In a list everything is as high as its neighbours. */
-  :is(.wall, .wall-prints, .wall-posters, .row) > li {
+  :is(.wall, .wall-prints, .wall-posters, .row, .pairs) > li {
     display: grid;
   }
 
@@ -86,8 +87,14 @@
       gap: var(--space-5);
     }
 
-    .row {
+    .row,
+    .pairs {
       grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    /* Whatever is alone in its row has all of it. */
+    .row > :only-child {
+      grid-column: 1 / -1;
     }
   }
 

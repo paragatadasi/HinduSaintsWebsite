@@ -1,9 +1,11 @@
 /** Reads the real content, because the promise is about that: what an editor has not published never leaves the preview. */
 import assert from "node:assert/strict";
 import { test } from "node:test";
+import { labelOf } from "@/lib/design/names";
 import { buildLibrary, profileOf } from "./build";
 import { readShelves } from "./files";
 import { ArchiveSaint } from "./schema";
+import { inAlphabet } from "./text";
 
 const { archive, editorial, art } = readShelves();
 const live = buildLibrary(false);
@@ -32,7 +34,7 @@ test("not one word of a draft is on the live stage, unless something published s
   const everything = JSON.stringify([...live.saints.keys()].map((slug) => profileOf(live, slug)));
   const published = JSON.stringify([archive, Object.values(editorial).flatMap((shelf) => shelf.filter(isPublic))]);
   const isLeaked = (words: string) => everything.includes(words) && !published.includes(words);
-  const drafts = [...editorial.saints, ...editorial.stories, ...editorial.journal, ...editorial.collections, ...editorial.pilgrimages].filter((note) => !isPublic(note) && note.body.length > 80);
+  const drafts = [...editorial.saints, ...editorial.saintDrafts, ...editorial.stories, ...editorial.journal, ...editorial.collections, ...editorial.pilgrimages].filter((note) => !isPublic(note) && note.body.length > 80);
   for (const { slug, body } of drafts) {
     const words = JSON.stringify(body.split("\n")[0].slice(0, 80)).slice(1, -1);
     assert.ok(!isLeaked(words), `${slug} is a draft, and the live stage shows it`);
@@ -43,6 +45,32 @@ test("not one word of a draft is on the live stage, unless something published s
 test("every address the library hands out leads to one of its own records", () => {
   for (const [address, line] of live.lines) assert.equal(address, line.href);
   for (const saint of live.saints.values()) for (const { href } of [...saint.places, ...saint.traditions]) assert.ok(live.lines.has(href), `${saint.slug} names ${href}`);
+});
+
+test("a story carries the name of its first saint, or of whom it is about, never that of a place", () => {
+  const { stories, saints, places } = buildLibrary(true);
+  const placeNames = new Set([...places.values()].map(({ name }) => name));
+  for (const { slug, about, saints: [first] } of editorial.stories) {
+    const { over } = stories.get(slug)!;
+    assert.equal(over, about ?? labelOf(saints.get(first)!.shortName));
+    assert.ok(!placeNames.has(over!), slug);
+  }
+});
+
+test("an essay and a story lead back to every collection they stand in, and before everybody no collection holds a draft", () => {
+  for (const library of [buildLibrary(true), live]) {
+    for (const collection of library.collections.values()) {
+      for (const told of [...collection.essays, ...collection.stories]) assert.ok(told.collections.includes(collection), `${told.slug} does not know ${collection.slug}`);
+    }
+  }
+  for (const { essays, stories } of live.collections.values()) assert.ok([...essays, ...stories].every(({ draft }) => !draft));
+});
+
+test("lists stand in the order of the alphabet, as in a library: The, A and An do not count", () => {
+  assert.deepEqual(["Two *peacocks*", "The jug of *fragrant oil*", "Karmabai’s *khichari*", "A song", "An ant", "Theatre"].toSorted(inAlphabet), ["An ant", "The jug of *fragrant oil*", "Karmabai’s *khichari*", "A song", "Theatre", "Two *peacocks*"]);
+  const { stories, places, traditions } = buildLibrary(true);
+  const titles = [[...stories.values()].map(({ title }) => title), [...places.values()].map(({ name }) => name), [...traditions.values()].map(({ name }) => name)];
+  for (const shelf of titles) assert.deepEqual(shelf, shelf.toSorted(inAlphabet));
 });
 
 test("a saint with nothing but a name still has a profile", () => {
@@ -57,6 +85,14 @@ test("whoever is published gets a profile, even if a note says that they have no
   assert.equal(buildLibrary(true).saints.get(slug)!.href, undefined);
   const record = ArchiveSaint.parse({ slug, name, sortName: name });
   assert.ok(profileOf(buildLibrary(true, { archive: { ...archive, saints: [...archive.saints, record] }, art, editorial }), slug));
+});
+
+test("a life that nobody has approved yet is on the preview, and the live stage keeps the note before it", () => {
+  const before = editorial.saints.find((note) => !note.page && isPublic(note))!;
+  const life = { ...before, status: "draft" as const, page: true, body: "## A chapter\n\nNobody has approved this yet." };
+  const shelves = { archive, art, editorial: { ...editorial, saintDrafts: [life] } };
+  assert.match(profileOf(buildLibrary(true, shelves), life.slug)!.life!.markdown, /Nobody has approved/);
+  assert.equal(profileOf(buildLibrary(false, shelves), life.slug), undefined);
 });
 
 test("an opening does not say what the life says right below it", () => {

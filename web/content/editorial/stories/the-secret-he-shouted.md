@@ -1,11 +1,10 @@
 ---
-status: draft
+status: published
 title: "The secret *he shouted*"
 subtitle: "Ramanuja promised to keep the mantra to himself, then climbed the temple steps and gave it to everyone."
 form: read
-over: Sri Ramanujacharya
-ground: oxblood
-picture: /art/posters/the-secret-he-shouted.webp
+ground: petrol
+picture: /art/posters/stories/the-secret-he-shouted.webp
 saints: [sri-ramanujacharya]
 places: [tamil-nadu]
 traditions: [sri-vaishnava]
@@ -16,8 +15,18 @@ source:
   note: From the carousel, slides 7–8, lightly edited
 ---
 
-Ramanuja sought to receive the secret eight-syllable mantra, “Om Namo Narayanaya”, from Thirukottiyur Nambigal, who made him promise not to share it.
+Ramanuja sought to receive the secret eight-syllable mantra *Om Namo Narayanaya* from Gosthipurna. But Gosthipurna did not feel he was ready.
 
-But Ramanuja, moved by compassion, climbed the temple steps and shouted the mantra publicly, so that all people, regardless of caste, could attain salvation.
+Again and again, Ramanuja asked, and again and again he was declined.
 
-When the guru rebuked him, Ramanuja humbly replied, “If I go to hell for revealing the mantra, but many others are saved, it is worth it.” Touched by this selflessness, the guru embraced him as a true saint.
+Seventeen times he was declined before Gosthipurna relented. But the guru made him promise not to share it, declaring that hell awaited him if he broke this promise.
+
+Ramanuja solemnly accepted these terms.
+
+Then, he climbed the temple steps, gathered all the people with the promise of precious jewels and riches, and shouted the mantra publicly, so that all people, regardless of caste, could attain salvation.
+
+The people who had come expecting material wealth became so absorbed in bliss that they forgot entirely about the material jewels and riches they had expected.
+
+Only Gosthipurna was not pleased with the turn of events. When the guru rebuked him, Ramanuja humbly replied, “If I go to hell for revealing the mantra, but many others are saved, it is worth it.”
+
+Touched by this sincerity and selflessness, the guru embraced him as a true saint.

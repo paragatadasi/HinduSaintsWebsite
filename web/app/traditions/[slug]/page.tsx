@@ -35,7 +35,7 @@ const ROW = 4;
 export default async function TraditionPage({ params }: PageProps<"/traditions/[slug]">) {
   const tradition = await getTradition((await params).slug);
   if (!tradition) notFound();
-  const { slug, href, name, text, saints, source, draft } = tradition;
+  const { slug, href, name, text, saints, sources, draft } = tradition;
   const [allPlaces, traditions, readings] = await Promise.all([getPlaces(), getTraditions(), getReadingsAbout("traditions", slug)]);
   const places = allPlaces.filter((place) => tradition.places.some((own) => own.slug === place.slug)).slice(0, ROW);
   // Whichever comes next in the list, so that going on from page to page leads through all of them.
@@ -49,7 +49,7 @@ export default async function TraditionPage({ params }: PageProps<"/traditions/[
       <People saints={saints} first={!tradition.banner} />
       <PrintShelf title={places.length ? "Places and *traditions*" : "More *traditions*"} places={places} traditions={others} />
       <Further what="traditions" slug={slug} />
-      {source && <Band width="reading"><Sources sources={[source]} /></Band>}
+      {sources.length > 0 && <Band width="reading"><Sources sources={sources} /></Band>}
       {draft && <DraftMark />}
     </>
   );

@@ -4,6 +4,7 @@ import { Band } from "@/components/frame/band";
 import { EssayPrint } from "@/components/pictures/essay-print";
 import { Empty } from "@/components/states/empty";
 import { PageOpening } from "@/components/type/page-opening";
+import { plain } from "@/lib/design/titles";
 import { getEssays } from "@/lib/library";
 
 export const metadata: Metadata = { title: "The Journal", description: "Essays and reflections on the saints, the newest first." };
@@ -21,8 +22,8 @@ export default async function JournalPage() {
       <PageOpening title="The *Journal*" />
       <Band>
         <ul className="row">
-          {essays.map(({ slug, href, title, opening = "", picture, text }, index) => (
-            <li key={slug}><EssayPrint title={title} href={href} over={`${text.minutes} min read`} opening={opening} picture={picture} first={index < 4} /></li>
+          {essays.map((essay, index) => (
+            <li key={essay.slug}><EssayPrint essay={essay} over={essay.collections[0] && plain(essay.collections[0].title)} first={index < 4} /></li>
           ))}
         </ul>
       </Band>

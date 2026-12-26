@@ -36,19 +36,19 @@ export async function generateMetadata({ params }: PageProps<"/places/[slug]">):
 export default async function PlacePage({ params }: PageProps<"/places/[slug]">) {
   const place = await getPlace((await params).slug);
   if (!place) notFound();
-  const { slug, href, summary, text, saints, traditions, source, draft } = place;
+  const { slug, href, text, saints, traditions, sources, draft } = place;
   const [places, allTraditions, readings] = await Promise.all([getPlaces(), getTraditions(), getReadingsAbout("places", slug)]);
   const { title } = nameOfPlace(place);
   const own = allTraditions.filter((tradition) => traditions.some((named) => named.slug === tradition.slug));
   return (
     <>
       <Opening place={place} places={places} />
-      {text && <Band width="reading"><Passages page={{ href, title, kind: "Place" }}><Prose text={{ ...text, markdown: textAfter(summary, text.markdown) }} /></Passages></Band>}
+      {text && <Band width="reading"><Passages page={{ href, title, kind: "Place" }}><Prose text={text} /></Passages></Band>}
       <Stories readings={readings.filter(({ kind }) => kind !== "Collection")} />
       <People saints={saints} first={!place.picture} />
       <PrintShelf title={own.length ? "Places and *traditions*" : "More *places*"} traditions={own} places={printsNear(place, places).slice(0, ROW - own.length)} />
       <Further what="places" slug={slug} />
-      {source && summary && <Band width="reading"><Sources sources={[source]} /></Band>}
+      {sources.length > 0 && <Band width="reading"><Sources sources={sources} /></Band>}
       {draft && <DraftMark />}
     </>
   );
@@ -75,17 +75,6 @@ function Opening({ place, places }: { place: Place; places: Place[] }) {
       {save}
     </Hero>
   );
-}
-
-/** The opening has already said the first sentence. The text goes on from there. */
-function textAfter(opening = "", markdown: string) {
-  let read = 0;
-  for (const letter of opening) {
-    while (markdown[read] === "*") read += 1;
-    if (markdown[read] !== letter) return markdown;
-    read += 1;
-  }
-  return markdown.slice(read);
 }
 
 const countOf = (saints: number) => (saints === 1 ? "1 saint" : `${saints} saints`);

@@ -1,13 +1,14 @@
 /** Reads the real content: the sky has to hold every life in the library, on a phone as well as on a laptop. */
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { lineWidth } from "@/lib/design/names";
+import { labelOf, lineWidth } from "@/lib/design/names";
 import { buildLibrary } from "@/lib/library/build";
 import { readShelves } from "@/lib/library/files";
 import type { Relation } from "@/lib/library/records";
 import { arrange, chartOf, COMPACT, LARGER, LINE, nextIn, TO_NAME, WIDE, type Arranged, type Place, type Shape } from "./arrange";
 import { among, heartOf, stepsFrom, tiesOf, wayBetween } from "./network";
-import { bondOf, bondWith, labelOf, recordedAs } from "./words";
+import { isShown, overview, WHOSE } from "./overview";
+import { bondOf, bondWith, recordedAs } from "./words";
 
 const [live, preview] = [false, true].map((drafts) => {
   const { saints, relations, circles } = buildLibrary(drafts);
@@ -78,17 +79,57 @@ test("behind the people around somebody, some of those they lead on to can be se
   }
 });
 
-test("a circle shows everybody who belongs to it", () => {
-  const hearts = preview.circles.map((circle) => {
-    const middle = heartOf(circle, preview.relations);
-    for (const shape of [COMPACT, WIDE]) {
-      const sky = arrange({ ...preview, middle, ties: tiesOf(among(preview.relations, circle.saints)), circle: circle.saints }, shape);
-      assert.deepEqual(sky.places.filter(({ name }) => name).map(({ slug }) => slug).toSorted(), circle.saints.toSorted());
-      assertRoom(sky, shape, circle.title);
+test("a circle shows everybody who belongs to it, whoever of them is in the middle", () => {
+  for (const circle of preview.circles) {
+    const ties = tiesOf(among(preview.relations, circle.saints));
+    for (const middle of circle.saints) {
+      for (const shape of [COMPACT, WIDE]) {
+        const sky = arrange({ ...preview, middle, ties, circle: circle.saints }, shape);
+        assert.deepEqual(sky.places.filter(({ name }) => name).map(({ slug }) => slug).toSorted(), circle.saints.toSorted(), `${circle.title} around ${middle}`);
+        assertRoom(sky, shape, `${middle} in ${circle.title}`);
+      }
     }
-    return middle;
-  });
-  assert.deepEqual(hearts, ["sri-meher-baba", "dattatreya-girnar", "sri-shirdi-sai-baba", "sri-shirdi-sai-baba"]);
+  }
+});
+
+test("a circle opens around the saint who stands for it, or else around whoever has most connections in it", () => {
+  const { circles, relations } = preview;
+  for (const circle of circles.filter(isShown)) assert.equal(heartOf(circle, relations), circle.heart);
+  assert.equal(heartOf(circles.find(({ slug }) => slug === "in-shirdi")!, relations), "sri-shirdi-sai-baba");
+});
+
+test("all lives are seen at once: every circle with a face and its title, and everybody else as a star", () => {
+  const circles = preview.circles.filter(isShown);
+  assert.ok(circles.length > 9);
+  for (const shape of [COMPACT, WIDE]) {
+    const { places, stars, height } = overview(circles, preview, shape);
+    assert.deepEqual(places.map(({ circle }) => circle), circles.map(({ slug }) => slug));
+    assert.deepEqual([...places.map(({ slug }) => slug), ...Object.keys(stars)].toSorted(), [...preview.ties.keys()].toSorted());
+
+    const boxes = places.map(({ slug, x, y, size, name }, index): Side[] => {
+      const whose = shape === WIDE && preview.nameOf(slug) !== circles[index].title ? preview.nameOf(slug) : "";
+      const half = (Math.max(...name!.map((line) => lineWidth(line, false)), lineWidth(whose, true) * WHOSE) * shape.type) / 2;
+      const top = y + size / 2 + TO_NAME * shape.type;
+      return [[x - size / 2, y - size / 2, x + size / 2, y + size / 2], [x - half, top, x + half, top + LINE * (name!.length + (whose ? WHOSE : 0)) * shape.type]];
+    });
+    boxes.forEach((mine, index) => {
+      for (const [left, top, right, bottom] of mine) {
+        assert.ok(left >= 0 && top >= 0 && right <= 100 && bottom <= height, `${places[index].slug} stands outside`);
+        boxes.slice(index + 1).forEach((theirs, next) => assert.ok(!theirs.some((other) => left < other[2] && other[0] < right && top < other[3] && other[1] < bottom), `${places[index].slug} and ${places[index + 1 + next].slug} touch each other`));
+      }
+    });
+    for (const [slug, [x, y]] of Object.entries(stars)) {
+      assert.ok(x >= 0 && x <= 100 && y >= 0 && y <= height, `the star of ${slug} stands outside`);
+      places.forEach((face, index) => {
+        const [left, top, right, bottom] = boxes[index][1];
+        assert.ok(Math.hypot(x - face.x, y - face.y) > face.size / 2 && (x < left || x > right || y < top || y > bottom), `${face.slug} hides the star of ${slug}`);
+      });
+    }
+
+    const reached = new Set([places[0].slug]);
+    for (const slug of reached) for (const way of [[1, 0], [-1, 0], [0, 1], [0, -1]] as const) reached.add(nextIn(places, slug, [...way]) ?? slug);
+    assert.equal(reached.size, places.length);
+  }
 });
 
 test("everybody has one place around the same life, whichever way somebody came", () => {

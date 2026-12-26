@@ -1,12 +1,11 @@
 ---
-status: draft
+status: published
 title: "The potter’s *test*"
 subtitle: "Gora Kumbhar tapped the saints on the head like clay pots, and told Namdev he was still raw."
 form: read
-over: Gora Kumbhar
-ground: ochre
-picture: /art/posters/the-potters-test.webp
-saints: [sri-namdev-maharaj, sant-sri-gora-kumbhar]
+ground: clay
+picture: /art/posters/stories/the-potters-test.webp
+saints: [sant-sri-gora-kumbhar, sri-namdev-maharaj]
 traditions: [varkari]
 posted: 2026-02-24
 source:
@@ -29,4 +28,4 @@ Outraged, Namdev told him to remove his feet. Visoba answered, “Put my feet wh
 
 Namdev moved Visoba’s feet, but wherever he placed them, another Lingam appeared.
 
-In that moment, Namdev realized the truth of divine omnipresence.
+In that moment, Namdev realized the truth of divine omnipresence, and he accepted Visoba Khechar as his guru.

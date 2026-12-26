@@ -14,8 +14,10 @@ const config: NextConfig = {
   poweredByHeader: false,
   // It would lie on the ribbon in every screenshot.
   devIndicators: false,
-  // Addresses of the first website that people have saved.
   redirects: async () => [
+    // Films are large. The browser fetches them where they lie, instead of having them carried through this server.
+    { source: "/media/instagram-video/:path*", destination: `${mediaOrigin}/media/instagram-video/:path*`, permanent: false },
+    // Addresses of the first website that people have saved.
     { source: "/places", destination: "/map", permanent: true },
     { source: "/sampradayas/:slug*", destination: "/traditions/:slug*", permanent: true },
     { source: "/saints/random", destination: "/encounter", permanent: true }

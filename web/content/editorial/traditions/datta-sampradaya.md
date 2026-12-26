@@ -1,13 +1,27 @@
 ---
 status: draft
 name: Dattatreya tradition
-over: Gujarat
 picture: /art/prints/nareshwar-2.webp
 ground: night
-summary: Sri Rang Avadhoot was a saint-poet belonging to the Dattatreya tradition and is credited with greatly expanding its influence in the state of Gujarat.
+summary: "In Dattatreya, devotees worship Brahma, Vishnu and Shiva as one. He is the first Guru of this tradition: he learned from everyone and everything, and many saints are seen as his return."
 saints: [sri-rang-avadhoot]
-order: 6
-source:
-  title: Hindu Saints, 21 August 2026
-  href: https://www.instagram.com/reel/DcTmdwMNbtv/
+sources:
+  - title: Hindu Saints, 21 August 2026
+    href: https://www.instagram.com/reel/DcTmdwMNbtv/
+  - title: Hindu Saints, 6 October 2026
+    href: https://www.instagram.com/p/DeJ1NQODVAy/
+  - title: Hindu Saints, 8 October 2026
+    href: https://www.instagram.com/p/DeOpYK7DQm1/
+  - title: Hindu Saints, 23 December 2026
+    href: https://www.instagram.com/p/DhSvn3Smv1M/
+  - title: Dattatreya, Wikipedia
+    href: https://en.wikipedia.org/wiki/Dattatreya
+  - title: Narsobawadi, Wikipedia
+    href: https://en.wikipedia.org/wiki/Narsobawadi
 ---
+
+His birth is told in many ways. In one story, Brahma, Vishnu and Shiva came to test Mata Anasuya, wife of the sage Atri. She sprinkled water over them, they turned into babies, and she nursed them as her own. Amazed by her purity, they offered to be born together as her son: *Datta*, the one who was given. The world was his teacher: the patient earth, the moon, even a python.
+
+One line of his incarnations leads to Sripada Srivallabha and on to Sri Narasimha Saraswati. Devotees turn to the *Guru Charitra*, the book of his life, for daily inspiration. In Narsobawadi, his home for twelve years, they bow to his *padukas*, the sandals that stand for his presence.
+
+Sri Rang Avadhoot was a saint-poet belonging to the Dattatreya tradition and is credited with greatly expanding its influence in the state of Gujarat. His *Datta Bavani*, a hymn of 52 lines, is still sung in many houses, especially on Thursdays. Swami Akkalkot Maharaj, who lived under a banyan tree, is believed to be an incarnation of Dattatreya.

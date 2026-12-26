@@ -21,7 +21,7 @@ export function useDeck(count: number, start = 0): DeckState {
   return useMemo(() => ({ count, at, index: around(at, count), turn, turnTo }), [count, at, turn, turnTo]);
 }
 
-/** Something else that is chosen on the same page: what it is beside a name, and who hears what an address says about it. */
+/** Something else that is chosen on the same page: what it is beside a name, and who hears what an address says about it. More than one stand behind each other, with a colon between them. */
 type Second = { beside: (name: string) => string | undefined; onAsked: (value: string | undefined, name: string) => void };
 
 /**
@@ -49,12 +49,12 @@ export function useNamedDeck(slugs: readonly string[], start = 0, second?: Secon
   useEffect(() => {
     const look = () => {
       const asked = location.hash.slice(1);
-      const [name, value] = asked.split(":");
+      const [name, ...more] = asked.split(":");
       const found = named.split(" ").indexOf(name);
       if (found < 0) return;
       written.current = asked;
       turnTo(found);
-      onAsked(value, name);
+      onAsked(more.join(":") || undefined, name);
     };
     look();
     addEventListener("hashchange", look);
