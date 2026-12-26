@@ -1,0 +1,124 @@
+.hours {
+  grid-area: 6 / 1;
+  z-index: 1;
+  justify-self: center;
+  width: min(78cqw, var(--width-cover));
+  padding-bottom: max(var(--space-3), env(safe-area-inset-bottom, 0));
+  transition: opacity var(--calm);
+}
+
+.hours[inert] {
+  opacity: 0;
+}
+
+/* Each name stands over its place on the line, so the outer two reach past its ends. */
+.names {
+  display: flex;
+  justify-content: space-between;
+  margin-inline: calc(-0.9 * var(--size-touch));
+}
+
+.names > button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35em;
+  min-width: calc(1.8 * var(--size-touch));
+  min-height: var(--size-touch);
+  transition: color var(--quick);
+}
+
+.names > button[aria-pressed="true"] {
+  color: var(--accent);
+}
+
+@media (hover: hover) {
+  .names > button:hover {
+    color: var(--accent);
+  }
+}
+
+/* Every quarter has a longer stroke. */
+.rule {
+  position: relative;
+  height: calc(0.7 * var(--size-touch));
+  container-type: inline-size;
+}
+
+.rule::before,
+.rule::after {
+  content: "";
+  position: absolute;
+  inset: 50% 0 auto;
+  height: 0.2em;
+  translate: 0 -50%;
+  background: repeating-linear-gradient(90deg, var(--quiet) 0 var(--hairline), transparent var(--hairline) calc((100% - var(--hairline)) / 48));
+}
+
+.rule::after {
+  height: 0.55em;
+  background: repeating-linear-gradient(90deg, var(--text) 0 var(--hairline), transparent var(--hairline) calc((100% - var(--hairline)) / 8));
+}
+
+/* It moves as slowly as the light does, but never lags behind a finger. */
+.stone {
+  position: absolute;
+  top: 50%;
+  z-index: 1;
+  width: 0.65em;
+  aspect-ratio: 1;
+  margin: -0.325em;
+  border-radius: var(--round);
+  background-color: var(--on-sun);
+  box-shadow: 0 0 0.3em var(--star), 0 0 0.8em var(--star), 0 0 1.4em var(--star);
+  translate: calc(50cqw * var(--hour));
+  transition: translate calc(1.3 * var(--slow)) ease-in-out;
+  pointer-events: none;
+}
+
+.hours[data-held] .stone {
+  transition: none;
+}
+
+.rule > input {
+  position: absolute;
+  inset: 50% -0.5em auto;
+  width: calc(100% + 1em);
+  height: var(--size-touch);
+  translate: 0 -50%;
+  opacity: 0;
+  cursor: ew-resize;
+  touch-action: pan-y;
+}
+
+.rule:has(:focus-visible) {
+  outline: var(--stroke) solid var(--accent);
+  outline-offset: 0.2em;
+}
+
+@media (orientation: landscape) {
+  .hours {
+    grid-area: 3 / 2;
+    align-self: end;
+    width: clamp(var(--width-tile) * 1.55, 20cqw, var(--width-cover));
+    margin-right: calc(var(--gutter) + 0.5 * var(--size-touch));
+    padding-bottom: var(--space-4);
+  }
+
+  .names > button {
+    flex-direction: column;
+    gap: 0.3em;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hours {
+    animation: appear var(--slow) ease-out var(--calm) backwards;
+  }
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+}

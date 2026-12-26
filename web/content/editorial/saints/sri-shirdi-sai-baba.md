@@ -34,23 +34,48 @@ words:
       href: https://www.instagram.com/p/DP0T9acDPIp/
       note: Slide 10. Attributed to Baba in the original carousel
 sources:
-  - title: Sai Samartha Satcharita · 15, verse 70
+  - part: Under the neem tree
+    title: Sri Sai Satcharita, chapter 4
+    href: https://saibaba.org/wp-content/uploads/saisatcharita/satcharitra/sai4.html
+    by: Hemadpant · saibaba.org
+    note: Baba is first seen in Shirdi, a boy of sixteen under the neem tree. Nobody knew his parents or his birthplace.
+  - part: Under the neem tree, Dwarkamai
+    title: Sri Sai Satcharita, chapter 5
+    href: https://saibaba.org/wp-content/uploads/saisatcharita/satcharitra/sai5.html
+    by: Hemadpant · saibaba.org
+    note: He returns with Chand Patil’s wedding party. Mahalsapati greets him as “Sai”. He makes the old masjid his home and keeps the dhuni burning.
+  - part: Dwarkamai
+    title: Sri Sai Satcharita, chapter 8
+    href: https://saibaba.org/wp-content/uploads/saisatcharita/satcharitra/sai8.html
+    by: Hemadpant · saibaba.org
+    note: Baba begs for his food in the village, Bayajibai carries meals to him in the woods, and he sleeps in the masjid.
+  - part: Sit with me
+    title: Sai Samartha Satcharita · 15, verse 70
     href: https://sai.org.in/sites/default/files/sai-samarth-charita-english-chapter15.pdf#page=6
-    note: Further reading on Baba’s teachings
-  - title: Baba and the devotees who tended the seed
-    href: https://www.instagram.com/p/DeJ1NQODVAy/
-    note: Hindu Saints, 6 October 2026
-  - title: The people who walked with Baba
-    href: https://www.instagram.com/p/DeL9N8sDXGo/
-    note: Hindu Saints, 7 October 2026
-  - title: Shama, Hemadpant and Kakasaheb
-    href: https://www.instagram.com/p/DeOpYK7DQm1/
-    note: Hindu Saints, 8 October 2026
-  - title: Paramahamsa Vishwananda recounts Baba’s ways
+    by: sai.org.in, PDF
+    note: The verse about the hearts of all beings.
+  - part: Vijayadashami, Nine coins
+    title: Sri Sai Satcharita, chapter 42
+    href: https://saibaba.org/wp-content/uploads/saisatcharita/satcharitra/sai42.html
+    by: Hemadpant · saibaba.org
+    note: His passing on Vijayadashami, 15 October 1918, and the nine rupees he gave to Laxmibai Shinde.
+  - part: Connections, Meher Baba
+    title: Lord Meher, page 169
+    href: https://www.lordmeher.org/rev/index.jsp?nextPage=169&pageBase=page.jsp
+    by: lordmeher.org
+    note: The young Merwan, later known as Meher Baba, bows before Sai Baba in Shirdi.
+  - part: Connections, Dattatreya
+    title: Datta Parampara
+    href: https://www.saidattanj.org/DattaParampara.aspx
+    by: Sai Datta Peetham · saidattanj.org
+    note: A lineage in which devotees honor Sai Baba as a form of Dattatreya.
+  - part: To watch
+    title: Paramahamsa Vishwananda recounts Baba’s ways
     href: https://www.instagram.com/reel/DeRYSglN2Uu/
     note: Hindu Saints, 9 October 2026
 lifeTitle: "His *life*"
 source:
+  part: His life
   title: Hindu Saints, 15 October 2025
   href: https://www.instagram.com/p/DP0T9acDPIp/
   note: The life story follows slides 3–13. The headings are reading aids. The cover gives 1838 as the birth year. The precise date and accounts of Baba’s early life vary. Slide 6 prints 1958. The original caption corrects the year of Baba’s permanent return to Shirdi to 1858. The slide is preserved as printed.

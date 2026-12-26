@@ -1,0 +1,81 @@
+/* It already has the colour of the page that comes. */
+.rising {
+  /* The side of that page with the photograph (app/sit/[slug]/room.module.css). */
+  --side: 100%;
+  --middle: 28%;
+  position: fixed;
+  inset: 0;
+  z-index: var(--layer-notice);
+  background-color: transparent;
+}
+
+.rising::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at calc(100% - var(--side) / 2) var(--middle), var(--raised), var(--surface) 46svh);
+  animation: brighten calc(1.6 * var(--slow)) ease-in-out both;
+}
+
+.place {
+  position: absolute;
+  top: var(--middle);
+  right: 0;
+  display: grid;
+  justify-items: center;
+  width: var(--side);
+}
+
+.flower {
+  /* It is open from now on. */
+  --up: 1;
+  display: block;
+  width: min(62vw, 34svh);
+  margin-top: calc(-0.3 * min(62vw, 34svh));
+}
+
+.name {
+  position: absolute;
+  top: calc(var(--middle) + 20svh);
+  right: 0;
+  width: var(--side);
+  padding-inline: var(--gutter);
+  text-align: center;
+  text-wrap: balance;
+  animation: say calc(1.6 * var(--slow)) ease-in-out both;
+}
+
+@media (orientation: landscape) {
+  .rising {
+    --side: min(50vw, 80svh);
+    --middle: 42%;
+  }
+
+  .flower {
+    width: min(44vw, 58svh);
+    margin-top: calc(-0.3 * min(44vw, 58svh));
+  }
+}
+
+@keyframes brighten {
+  from {
+    opacity: 0;
+  }
+
+  60%,
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes say {
+  from,
+  25% {
+    opacity: 0;
+  }
+
+  60%,
+  to {
+    opacity: 1;
+  }
+}
