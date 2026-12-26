@@ -2439,5 +2439,261 @@
     "face": [0.482, 0.29, 0.205, 0.164],
     "ground": "forest",
     "toned": false
+  },
+  "/art/prints/puducherry.webp": {
+    "width": 1254,
+    "height": 1254,
+    "alt": "Yellow houses with shutters and red bougainvillea by the sea. A raft of logs lies on the beach. Print.",
+    "kind": "print",
+    "focus": { "x": 40, "y": 48 },
+    "note": "Painted for this site with an image model on 26 December 2026, in the manner of the study's prints. Not an old print. Building and landscape need a check against real pictures before publication."
+  },
+  "/art/prints/guntur.webp": {
+    "width": 1254,
+    "height": 1254,
+    "alt": "Red chilies dry in the sun as far as the hills, with palm trees on both sides. Print.",
+    "kind": "print",
+    "focus": { "x": 50, "y": 48 },
+    "note": "Painted for this site with an image model on 26 December 2026, in the manner of the study's prints. Not an old print. Building and landscape need a check against real pictures before publication."
+  },
+  "/art/prints/girnar.webp": {
+    "width": 1254,
+    "height": 1254,
+    "alt": "Stone steps climb past a white temple to a small shrine on the highest rock, above the clouds. Print.",
+    "kind": "print",
+    "focus": { "x": 60, "y": 45 },
+    "note": "Painted for this site with an image model on 26 December 2026, in the manner of the study's prints. Not an old print. Building and landscape need a check against real pictures before publication."
+  },
+  "/art/prints/govardhan.webp": {
+    "width": 1254,
+    "height": 1254,
+    "alt": "Cows and a calf drink from a stepped pond below a long red hill. A peacock looks on. Print.",
+    "kind": "print",
+    "focus": { "x": 48, "y": 60 },
+    "note": "Painted for this site with an image model on 26 December 2026, in the manner of the study's prints. Not an old print. Building and landscape need a check against real pictures before publication."
+  },
+  "/art/prints/gokul.webp": {
+    "width": 1254,
+    "height": 1254,
+    "alt": "Cows and a calf wade through the river beside red stone steps with domed pavilions. Print.",
+    "kind": "print",
+    "focus": { "x": 45, "y": 55 },
+    "note": "Painted for this site with an image model on 26 December 2026, in the manner of the study's prints. Not an old print. Building and landscape need a check against real pictures before publication."
+  },
+  "/art/prints/auroville.webp": {
+    "width": 1254,
+    "height": 1254,
+    "alt": "The golden sphere of the Matrimandir behind a great banyan tree. Print.",
+    "kind": "print",
+    "focus": { "x": 62, "y": 58 },
+    "note": "Painted for this site with an image model on 26 December 2026, in the manner of the study's prints. Not an old print. Building and landscape need a check against real pictures before publication."
+  },
+  "/art/prints/bhadrachalam.webp": {
+    "width": 1254,
+    "height": 1254,
+    "alt": "A white temple tower above the steps of a wide river. Boats pass below. Print.",
+    "kind": "print",
+    "focus": { "x": 40, "y": 45 },
+    "note": "Painted for this site with an image model on 26 December 2026, in the manner of the study's prints. Not an old print. Building and landscape need a check against real pictures before publication."
+  },
+  "/art/prints/paithan.webp": {
+    "width": 1254,
+    "height": 1254,
+    "alt": "A small shrine and old houses above long stone steps by the river. A donkey stands at the top. Print.",
+    "kind": "print",
+    "focus": { "x": 45, "y": 52 },
+    "note": "Painted for this site with an image model on 26 December 2026, in the manner of the study's prints. Not an old print. Building and landscape need a check against real pictures before publication."
+  },
+  "/art/prints/dhaka.webp": {
+    "width": 1254,
+    "height": 1254,
+    "alt": "Four small temples with striped towers under a banyan tree, beside a lotus pond and a river with boats. Print.",
+    "kind": "print",
+    "focus": { "x": 32, "y": 60 },
+    "note": "Painted for this site with an image model on 26 December 2026, in the manner of the study's prints. Not an old print. Building and landscape need a check against real pictures before publication."
+  },
+  "/art/prints/virpur.webp": {
+    "width": 1254,
+    "height": 1254,
+    "alt": "Rows of people sit in a courtyard for a shared meal. Three large pots steam over the fire. Print.",
+    "kind": "print",
+    "focus": { "x": 55, "y": 62 },
+    "note": "Painted for this site with an image model on 26 December 2026, in the manner of the study's prints. Not an old print. Building and landscape need a check against real pictures before publication."
+  },
+  "/art/prints/katyayani-peeth.webp": {
+    "width": 1254,
+    "height": 1254,
+    "alt": "A temple hall at night with a bell and a row of oil lamps, under a thin moon. Red hibiscus blooms in front. Print.",
+    "kind": "print",
+    "focus": { "x": 50, "y": 74 },
+    "note": "Painted for this site with an image model on 26 December 2026, in the manner of the study's prints. Not an old print. Building and landscape need a check against real pictures before publication."
+  },
+  "/art/prints/shegaon.webp": {
+    "width": 1254,
+    "height": 1254,
+    "alt": "Pilgrims in white with orange flags walk through fields of cotton to a white temple. Print.",
+    "kind": "print",
+    "focus": { "x": 60, "y": 55 },
+    "note": "Painted for this site with an image model on 26 December 2026, in the manner of the study's prints. Not an old print. Building and landscape need a check against real pictures before publication."
+  },
+  "/art/prints/kanyakumari.webp": {
+    "width": 1254,
+    "height": 1254,
+    "alt": "A stone hall with many pillars on a rock in the sea. The sun sets on one side, and the moon rises on the other. Print.",
+    "kind": "print",
+    "focus": { "x": 52, "y": 48 },
+    "note": "Painted for this site with an image model on 26 December 2026, in the manner of the study's prints. Not an old print. Building and landscape need a check against real pictures before publication."
+  },
+  "/art/prints/pashupatinath.webp": {
+    "width": 1254,
+    "height": 1254,
+    "alt": "The golden roofs of the Pashupatinath temple above the river. Monkeys sit on small shrines on the near bank. Print.",
+    "kind": "print",
+    "focus": { "x": 62, "y": 48 },
+    "note": "Painted for this site with an image model on 26 December 2026, in the manner of the study's prints. Not an old print. Building and landscape need a check against real pictures before publication."
+  },
+  "/art/prints/sri-rangam.webp": {
+    "width": 1254,
+    "height": 1254,
+    "alt": "The great gate tower of Srirangam among palms by the river. A round boat lies on the water. Print.",
+    "kind": "print",
+    "focus": { "x": 40, "y": 45 },
+    "note": "Painted for this site with an image model on 26 December 2026, in the manner of the study's prints. Not an old print. Building and landscape need a check against real pictures before publication."
+  },
+  "/art/prints/kathmandu.webp": {
+    "width": 1254,
+    "height": 1254,
+    "alt": "Pigeons rise from a brick square in front of a temple with three roofs. Snowy mountains stand behind. Print.",
+    "kind": "print",
+    "focus": { "x": 62, "y": 45 },
+    "note": "Painted for this site with an image model on 26 December 2026, in the manner of the study's prints. Not an old print. Building and landscape need a check against real pictures before publication."
+  },
+  "/art/prints/ganeshpuri.webp": {
+    "width": 1254,
+    "height": 1254,
+    "alt": "Steam rises from three stone basins by a stream, with a small white temple and a green hill behind. It is raining. Print.",
+    "kind": "print",
+    "focus": { "x": 55, "y": 52 },
+    "note": "Painted for this site with an image model on 26 December 2026, in the manner of the study's prints. Not an old print. Building and landscape need a check against real pictures before publication."
+  },
+  "/art/prints/miraj.webp": {
+    "width": 1254,
+    "height": 1254,
+    "alt": "An instrument maker at work, seen from behind, beside a row of sitars and hanging gourds. Print.",
+    "kind": "print",
+    "focus": { "x": 50, "y": 68 },
+    "note": "Painted for this site with an image model on 26 December 2026, in the manner of the study's prints. Not an old print. Building and landscape need a check against real pictures before publication."
+  },
+  "/art/prints/nepal.webp": {
+    "width": 1254,
+    "height": 1254,
+    "alt": "Rhododendrons in bloom above terraced fields, with thatched houses and snowy mountains. Print.",
+    "kind": "print",
+    "focus": { "x": 50, "y": 50 },
+    "note": "Painted for this site with an image model on 26 December 2026, in the manner of the study's prints. Not an old print. Building and landscape need a check against real pictures before publication."
+  },
+  "/art/prints/maharashtra.webp": {
+    "width": 1254,
+    "height": 1254,
+    "alt": "A path winds between flooded rice fields toward green mountains with waterfalls and a hill fort. It is raining. Print.",
+    "kind": "print",
+    "focus": { "x": 60, "y": 45 },
+    "note": "Painted for this site with an image model on 26 December 2026, in the manner of the study's prints. Not an old print. Building and landscape need a check against real pictures before publication."
+  },
+  "/art/prints/tamil-nadu.webp": {
+    "width": 1254,
+    "height": 1254,
+    "alt": "An oxcart passes under a row of palmyra palms. White egrets stand in the rice field. Print.",
+    "kind": "print",
+    "focus": { "x": 55, "y": 58 },
+    "note": "Painted for this site with an image model on 26 December 2026, in the manner of the study's prints. Not an old print. Building and landscape need a check against real pictures before publication."
+  },
+  "/art/prints/karnataka.webp": {
+    "width": 1254,
+    "height": 1254,
+    "alt": "The ruins of a pillared hall between red boulders, by a river. A man paddles a round boat. Print.",
+    "kind": "print",
+    "focus": { "x": 55, "y": 50 },
+    "note": "Painted for this site with an image model on 26 December 2026, in the manner of the study's prints. Not an old print. Building and landscape need a check against real pictures before publication."
+  },
+  "/art/prints/assam.webp": {
+    "width": 1254,
+    "height": 1254,
+    "alt": "A long thatched prayer hall on an island in a wide river, with a boat in front of it. A rhinoceros stands in the tall grass. Print.",
+    "kind": "print",
+    "focus": { "x": 55, "y": 58 },
+    "note": "Painted for this site with an image model on 26 December 2026, in the manner of the study's prints. Not an old print. Building and landscape need a check against real pictures before publication."
+  },
+  "/art/prints/rajasthan.webp": {
+    "width": 1254,
+    "height": 1254,
+    "alt": "A fort on a hill above the desert. Three women carry water jars, and a camel rests under a tree. Print.",
+    "kind": "print",
+    "focus": { "x": 50, "y": 65 },
+    "note": "Painted for this site with an image model on 26 December 2026, in the manner of the study's prints. Not an old print. Building and landscape need a check against real pictures before publication."
+  },
+  "/art/prints/andhra-pradesh.webp": {
+    "width": 1254,
+    "height": 1254,
+    "alt": "A river winds between steep wooded hills. A mango tree full of fruit stands on the rocks in front. Print.",
+    "kind": "print",
+    "focus": { "x": 60, "y": 55 },
+    "note": "Painted for this site with an image model on 26 December 2026, in the manner of the study's prints. Not an old print. Building and landscape need a check against real pictures before publication."
+  },
+  "/art/prints/kerala.webp": {
+    "width": 1254,
+    "height": 1254,
+    "alt": "A lamp burns in front of a house by the water, under coconut palms, as the sun goes down. Print.",
+    "kind": "print",
+    "focus": { "x": 35, "y": 58 },
+    "note": "Painted for this site with an image model on 26 December 2026, in the manner of the study's prints. Not an old print. Building and landscape need a check against real pictures before publication."
+  },
+  "/art/prints/tradition-ramdasi-sampradaya.webp": {
+    "width": 1254,
+    "height": 1254,
+    "alt": "An orange flag beside a small shrine with a lamp. A yogi’s armrest and an orange bag lean on its steps. Print.",
+    "kind": "print",
+    "focus": { "x": 72, "y": 62 },
+    "note": "Painted for this site with an image model on 26 December 2026, in the manner of the study's prints. Not an old print. Building and landscape need a check against real pictures before publication."
+  },
+  "/art/prints/tradition-sikhi.webp": {
+    "width": 1254,
+    "height": 1254,
+    "alt": "A rebab lies on the rim of a well among fields of yellow mustard. A white gurdwara stands in the distance. Print.",
+    "kind": "print",
+    "focus": { "x": 45, "y": 68 },
+    "note": "Painted for this site with an image model on 26 December 2026, in the manner of the study's prints. Not an old print. Building and landscape need a check against real pictures before publication."
+  },
+  "/art/prints/tradition-rama-bhakta.webp": {
+    "width": 1254,
+    "height": 1254,
+    "alt": "A hut of leaves in the forest by a stream, with a bow and a quiver leaning on a tree. A spotted deer looks back. Print.",
+    "kind": "print",
+    "focus": { "x": 60, "y": 68 },
+    "note": "Painted for this site with an image model on 26 December 2026, in the manner of the study's prints. Not an old print. Building and landscape need a check against real pictures before publication."
+  },
+  "/art/prints/tradition-jaiguru-sampradaya.webp": {
+    "width": 1254,
+    "height": 1254,
+    "alt": "People in white sing around a lamp in an open hut by the river, under a full moon. Print.",
+    "kind": "print",
+    "focus": { "x": 38, "y": 70 },
+    "note": "Painted for this site with an image model on 26 December 2026, in the manner of the study's prints. Not an old print. Building and landscape need a check against real pictures before publication."
+  },
+  "/art/prints/tradition-avadhoot-sampradaya.webp": {
+    "width": 1254,
+    "height": 1254,
+    "alt": "A path leads past a great banyan tree across an open plain. A begging bowl lies among its roots. Print.",
+    "kind": "print",
+    "focus": { "x": 38, "y": 60 },
+    "note": "Painted for this site with an image model on 26 December 2026, in the manner of the study's prints. Not an old print. Building and landscape need a check against real pictures before publication."
+  },
+  "/art/prints/sri-ramanama-kshetram.webp": {
+    "width": 1254,
+    "height": 1254,
+    "alt": "High stacks of handwritten books in red and yellow cloth between stone pillars. A tanpura leans against them, and a lamp burns on the floor. Print.",
+    "kind": "print",
+    "focus": { "x": 55, "y": 55 },
+    "note": "Painted for this site with an image model on 26 December 2026, in the manner of the study's prints. Not an old print. Building and landscape need a check against real pictures before publication."
   }
 }
