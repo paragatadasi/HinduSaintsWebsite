@@ -11,6 +11,9 @@ The team approved the profiles and the connections on 25 December 2026. Still dr
 2 pilgrimages with 22 stops, 28 places and 13 traditions. 12 of the places and 7 of the traditions have no text yet, only a
 name and a print. The other drafts of the design study wait in `content/later/`.
 
+The editors read, change and approve them on a review page outside this repository. What they change comes back into
+`content/editorial/`, and what they approve becomes `published`. The questions below stand on that page, too.
+
 **The stories** come from our own posts, lightly edited. Where a source disagrees with the post, the text follows the source:
 
 - `two-rupees-from-akkalkot`: epilepsy, not leprosy (Sai Satcharitra, chapter 26).
