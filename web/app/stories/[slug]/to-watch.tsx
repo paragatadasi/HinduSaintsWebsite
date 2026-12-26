@@ -10,13 +10,13 @@ import { vars } from "@/lib/design/vars";
 import type { Film as FilmRecord, Story } from "@/lib/library";
 import styles from "./to-watch.module.css";
 
-/** The film first, and what there is to know about it beside it. On a phone the film fills the screen, with its title on it. */
+/** The film, and what there is to know about it beside it. On a phone the film fills the screen, with its title on it, and the text comes up over it. */
 export function ToWatch({ story, film }: { story: Story; film: FilmRecord }) {
   const { slug, href, title, kind, promise, text, saints, sources } = story;
   return (
     <div className={`page ${styles.watch}`}>
       <Morph of="reading" slug={slug}><div className={styles.film} style={vars({ "--ratio": film.still.width / film.still.height })}><Film film={film} title={plain(title)} fills /></div></Morph>
-      <div className={styles.words}>
+      <div className={styles.words} data-ground="paper">
         <div className={styles.name}>
           <p className="type-caps quiet">{promise}</p>
           <h1 className="type-hero"><Lean>{title}</Lean></h1>

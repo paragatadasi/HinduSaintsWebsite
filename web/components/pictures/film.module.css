@@ -55,8 +55,6 @@
   }
 
   .fills[data-begun] {
-    /* The mark of a draft would lie on the controls, so the film goes over that as well. */
-    z-index: calc(var(--layer-notice) + 1);
     height: 100svh;
   }
 
@@ -69,13 +67,9 @@
     filter: blur(1.4em) brightness(0.55);
   }
 
-  /* Nothing plays yet: the still may lose a little at its edges, and its lower part is dark enough for words. */
+  /* Nothing plays yet: the still may lose a little at its edges. */
   .fills:not([data-begun]) video {
     object-fit: cover;
-  }
-
-  .fills .cover {
-    background: linear-gradient(transparent 42%, rgb(from var(--shade) r g b / 0.42) 62%, rgb(from var(--shade) r g b / 0.86));
   }
 }
 

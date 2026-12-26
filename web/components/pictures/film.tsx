@@ -12,7 +12,8 @@ type Props = {
   title: string;
   /**
    * On a phone it takes the whole screen: at first below the header, with its still from edge to edge, and over the header
-   * as soon as it plays. Its page leaves the sides of the screen to it, and lays the title on the still.
+   * as soon as it plays. It is the first thing on its page, which leaves the sides of the screen to it, keeps it in place
+   * while the text goes by, and lays the title on the still.
    */
   fills?: boolean;
 };
@@ -53,10 +54,10 @@ export function Film({ film: { src, still, captions }, title, fills }: Props) {
     return () => film.pause();
   }, []);
 
-  // From now on it is as high as the screen, and comes to the top of it.
+  // From now on it is as high as the screen, and the page goes to where it begins.
   useLayoutEffect(() => {
     if (!begun || !fills || !matchMedia("(width < 720px)").matches) return;
-    const fill = () => scrollTo({ top: frame.current!.getBoundingClientRect().top + scrollY, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" });
+    const fill = () => scrollTo({ top: frame.current!.closest("main")!.getBoundingClientRect().top + scrollY, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" });
     fill();
     // A browser that is still loading the page goes to the top of it once more when it is ready.
     let later: ReturnType<typeof setTimeout>;
