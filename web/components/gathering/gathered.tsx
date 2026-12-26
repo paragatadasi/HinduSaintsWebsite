@@ -36,7 +36,7 @@ export function Gathered({ of, segment, door }: Props) {
       )}
       {/* Alone on its page, a saint needs no heading. */}
       {part?.what === "saints" && (parts.length > 1 ? <Part title="Saints"><People saints={saints} moments={moments} /></Part> : <Band label="Saints"><People saints={saints} moments={moments} /></Band>)}
-      {part?.what === "others" && <Part title={throughSaints ? "Places of its *saints*" : part.label}><PrintWall of={others} /></Part>}
+      {part?.what === "others" && <Part title={kind === "Place" ? `Related *${part.label.toLowerCase()}*` : throughSaints ? "Places of its *saints*" : part.label}><PrintWall of={others} /></Part>}
       {part?.what === "stories" && <Part title={headOf(told)}><Told of={told} /></Part>}
       {part?.what === "experiences" && <Doors of={doors!} more={door} />}
     </>

@@ -219,7 +219,7 @@ export default async function DesignPage() {
       <LineShelf title="A shelf of *lines*" lines={await getLines([baba, stories[0], essays[0], printed[0], traditions[0], collections[0]])} />
       <Around of={stories.find(({ echoes, collections: weeks }) => echoes.length && weeks.length) ?? stories[0]} />
       <LineShelf title="An empty shelf is not there" lines={[]} />
-      <Band><SectionHead title="Without a *picture*" /><Names of={traditions.filter(({ picture }) => !picture).slice(0, 6).map(({ href, name, saints: people }) => ({ href, name, note: people[0]?.name, saints: people }))} /></Band>
+      <Band><SectionHead title="Without a *picture*" /><Names of={traditions.filter(({ picture }) => !picture).slice(0, 6)} /></Band>
 
       <Band><Rail title="A *rail*">{stories.slice(0, 7).map((story) => <div key={story.slug} className={styles.onRail}><Poster reading={story} /></div>)}</Rail></Band>
       {many && <Band><Gallery title="A *gallery*" name={many.name} pictures={many.gallery} /></Band>}

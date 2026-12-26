@@ -65,6 +65,15 @@ test("the longer text of a place waits until somebody has approved it, on the pr
   for (const { slug, status } of editorial.places) assert.ok(status === "published" || !places.get(slug)!.text, slug);
 });
 
+test("a place leads to the traditions named for it, and then to all others its saints belong to, none of them twice", () => {
+  const library = buildLibrary(true);
+  for (const { slug, traditions, saints } of library.places.values()) {
+    const others = gatheringOf(library, "places", slug)!.others.map((one) => one.slug), named = traditions.map((one) => one.slug);
+    assert.deepEqual(others.toSorted(), [...new Set([...named, ...saints.flatMap((saint) => saint.traditions.map((one) => one.slug))])].toSorted(), slug);
+    assert.deepEqual(others.slice(0, named.length).toSorted(), named.toSorted(), slug);
+  }
+});
+
 test("every address the library hands out leads to one of its own records", () => {
   for (const [address, line] of live.lines) assert.equal(address, line.href);
   for (const saint of live.saints.values()) for (const { href } of [...saint.places, ...saint.traditions]) assert.ok(live.lines.has(href), `${saint.slug} names ${href}`);
