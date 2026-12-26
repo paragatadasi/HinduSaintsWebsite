@@ -1,7 +1,9 @@
 # Why the entrance screen works as it does
 
-The design is locked for the test in the museum (25 December 2026). Until the team asks for
-more, only problems are fixed.
+The design is locked since the test in the museum (25 December 2026). Until the team asks for
+more, only problems are fixed. After that test it asked for what is new here since 26 December:
+the opening in one movement, reels on the whole screen, the constellation, names without a page
+in the search, the drawing of Babaji, and a screen that is off at night.
 
 The screen stands at the entrance of the museum. It is taller than most people,
 its processor is slow, and visitors come alone or in groups, with a minute to
@@ -46,7 +48,8 @@ saint after another fills the whole screen and invites the next person. Any touc
 keeps the place.
 
 **One of many.** On the resting screen a saint's cover turns into ink, and the view draws back
-until that saint is one small portrait among all of them. Together they are a picture of
+in one movement (the portrait never jumps or changes its size on the way: it is the same one in the
+picture) until that saint is one small portrait among all of them. Together they are a picture of
 Paramahamsa Vishwananda or of a deity, in two inks on paper, and "Saints of India *Museum*" appears
 above it. A touch at any moment leads to the card of the saint it began with. There are nine
 pictures, shown in turn, in `app/src/main/assets/mosaic`; `places.json` says where each saint
@@ -65,8 +68,10 @@ Missing dates or texts are left out instead of being filled in.
 
 A reel plays by itself when it has opened, because whoever touched it asked for it.
 It plays once: at the end the page turns to the saint and to more posts, so the
-screen never loops in an empty hall. It plays from the tablet, inside its page, and
-while it runs the screen does not ask whether anybody is there.
+screen never loops in an empty hall. It plays from the tablet and fills the whole screen,
+the lower panel included. A touch pauses it and shows its title, the way out and a line to
+jump along; pulling it down makes it part of its page again. While it runs the screen does not ask
+whether anybody is there.
 
 ## How it looks
 
@@ -110,6 +115,15 @@ change only when the team asks for it.
 Touching it opens the museum with the same way and, where a shelf is recorded, the vitrine from
 the front, its shelves lettered from the top down.
 
+**The constellation is the website's sky on paper.** It shows who met, taught or is revered as one
+with whom. First all lives are there at once, gathered around the circles they belong to. A touched
+face comes into the middle as a cover before the sun, the others move to their places around it with
+the threads still in their hands, and below stands what connects the two, in the website's words. So a
+visitor walks from life to life, and Back walks the same way home. Each kind of bond has its own line,
+and the line is shown beside its name, so nobody needs a legend. Who stands where is worked out by
+the website's own code (`content/build-constellation.mts`), so somebody who is on the left there is on
+the left here. Only relations and circles the website has published are in it.
+
 **The museum is a plan, not a list.** The rooms are seen from above, as small squares
 with narrow aisles, and the free paper goes around them. Beside the plan stand the map of
 India and the names of the regions. A finger on a vitrine or a region brings its saints
@@ -121,9 +135,12 @@ stands in it. That can be the home of a teacher or a family, where a saint never
 Birthplaces and other connections stay out, and where nothing is decided nothing lights
 up. The rule is the curators' own (`docs/museum-placement-learning-2026-11-01.md`).
 
-The figure in the cave is a sign to find one's way by, drawn in a few lines and without a
-face (`content/cave.svg`). It is the only figure that is drawn: portraits of the saints
-are always existing pictures. Plan, towns and regions come from a private file,
+**Whoever stands in the museum can be found.** The search also names those who have no page yet, and
+a touch leads to their vitrine. These names come from the private plan and are only shown here.
+
+Mahavatar Babaji sits in his cave at the top of the plan, a line drawing after his portrait on the
+website (`content/cave.svg`). A touch leads to his page. The team asked for it, and it is the only
+figure that is drawn: portraits of the saints are always existing pictures. Plan, towns and regions come from a private file,
 `museum.json`. Without it the page and its entry do not exist. Who stands where can also
 come from the website.
 
@@ -145,7 +162,7 @@ is getting. Names of files and fields made earlier may still say it.
   depth made the whole page feel slow, at a full 60 pictures a second.
 - A thrown page glides as far on every screen. Android reckons with the pixels of a
   phone, and on a tall panel the same hand passes far fewer of them.
-- When nothing moves, the screen draws less often, and black hours draw nothing.
+- When nothing moves, the screen draws less often, and at night it is off.
 - Nothing is fetched while somebody waits. The network is only for the import.
 
 On emulators with Android 7.1 and 11 the app typically needs about 0.6 ms of its

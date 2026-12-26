@@ -98,6 +98,11 @@ Nothing in a portrait is generated, retouched or cut out.
 
 ## Log
 
+- **26 December.** After the test in the museum: your constellation is in the app, arranged by
+  your own `components/sky` for a tall screen and drawn on paper (`kiosk/content/build-constellation.mts`
+  reads `relations.json` and `circles.json`). If you change what `arrange` or `overview` return, that
+  script needs the same change. The app also plays the ten reels from your stories on the whole screen, and
+  `kiosk/app/src/main/assets/traditions.json` lists 45 members your traditions do not name yet, with reasons.
 - **25 December, plan chosen.** Eighteen versions of the small plan on a saint's page were
   compared side by side on up to fourteen saints, very long names included. The choice: a
   square glass panel in the colour of the cover, attached to the right side of the screen,

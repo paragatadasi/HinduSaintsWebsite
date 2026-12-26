@@ -19,7 +19,7 @@ npm run kiosk
 
 This builds the app from source and opens it on a virtual tablet as tall as the
 one in the museum. The mouse is your finger. The first time it also collects the
-saints and pictures from the public website, about 415 MB, which takes several
+saints and pictures from the public website, about 600 MB, which takes several
 minutes.
 
 Leave it running: a saved file is on the screen moments later, and so is
@@ -37,7 +37,7 @@ On a phone everything looks small: the app is drawn for a 55-inch screen.
 
 ## Put it on the tablet
 
-The tablet needs Android 7 or newer, 1 GB of free space, **no Google or other
+The tablet needs Android 7 or newer, 2 GB of free space, **no Google or other
 account** and no other kiosk app that controls it. Otherwise Android refuses to
 lock the tablet to this app.
 
@@ -71,10 +71,14 @@ Hold the lower left corner for three seconds and enter the PIN.
 | Start over after | How long nobody touches the screen before it asks "Still looking?" and then rests. |
 | Height of the lower panel | Raise it when the screen stands low, so nobody has to bend down. |
 | Sound of reels | Off plays them silently. How loud they are is set in Android's settings. |
-| Dark at night | The resting screen is black during these hours. A touch lights it. |
+| Off at night | The screen turns off at 23:00 and on again at 5:30, German time. Both can be changed in half hours. |
 | Measure speed | Walks through the busiest scenes and says how smooth they were. |
 | Android settings | Leaves the app until somebody presses Home. |
 | Unlock this tablet for other uses | Gives the tablet back. The app can then be removed. Locking it again needs the script. |
+
+For the night, set a screen timeout in Android's own settings (Display, 30 minutes or less). The app
+keeps the screen on by day whatever that says. With "Never", the screen turns black at night but its
+light may stay on.
 
 If the PIN is forgotten, connect the tablet to the computer again and run the
 line below. The panel then asks for a new PIN.
@@ -102,6 +106,13 @@ connect the new one while Android's settings are open.
   the team and put it into `kiosk/app/src/pack/assets/pack`. Without it the app has no
   museum page and no vitrines.
 - `GET /api/kiosk/museum` says who has moved since. It answers only with the museum key.
+- Two files in `app/src/main/assets` complete what the website says. `traditions.json` names members it
+  does not tag yet, with a reason for each: founders above all. It only adds, and a line can go once the
+  website says the same. `constellation.json` holds who is connected with whom. After a change of
+  `relations.json` or `circles.json` in `web/content/editorial`, or of the saints, make it again:
+  `npx tsx --tsconfig web/tsconfig.json kiosk/content/build-constellation.mts`.
+- Reels the website already shows but does not hand out yet are read from its stories by
+  `content/reels.ts` and come with the pack.
 - A build made with `-Ppack` carries the whole archive, so the first start needs
   no network either.
 
@@ -115,7 +126,7 @@ This is the version for the museum. To try or change the app, `npm run kiosk` is
 Needs JDK 21 and the Android SDK (`ANDROID_HOME`), and Node for the pack.
 
 ```sh
-npx tsx kiosk/content/build-pack.mts   # the archive, about 415 MB, into app/src/pack
+npx tsx kiosk/content/build-pack.mts   # the archive, about 600 MB, into app/src/pack
 cd kiosk
 ./gradlew :app:testDebugUnitTest       # no device needed
 ./gradlew :app:assembleRelease -Ppack  # app/build/outputs/apk/release/app-release.apk
