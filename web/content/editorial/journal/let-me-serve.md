@@ -2,7 +2,8 @@
 status: draft
 title: "Let me *serve*"
 opening: "Great saints make the same remarkable plea: to serve the servants of the servants of the Lord."
-picture: /art/journal/let-me-serve.webp
+ground: sky
+picture: /art/posters/essays/let-me-serve.webp
 posted: 2026-12-16
 saints: [sri-eknath-maharaj, sri-tukaram, guru-ram-das-ji, sri-chaitanya-mahaprabhu]
 places: [pandharpur]

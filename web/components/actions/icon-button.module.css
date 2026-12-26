@@ -5,7 +5,12 @@
   height: var(--size-touch);
   font: var(--type-action);
   color: var(--text);
-  transition: color var(--quick), opacity var(--quick);
+  transition: color var(--quick), opacity var(--quick), scale var(--quick);
+}
+
+/* Whatever is pressed gives a little. */
+.button:not(:disabled):active {
+  scale: 0.94;
 }
 
 .button svg:is([data-name="arrow-right"], [data-name="arrow-left"]) {

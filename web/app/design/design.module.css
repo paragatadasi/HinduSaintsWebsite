@@ -44,16 +44,26 @@
 }
 
 .water {
-  --ring: var(--text);
-  --glow: var(--marked);
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-7);
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(var(--size-sun), 1fr));
+  gap: var(--space-7) var(--space-5);
+  padding: var(--space-7) var(--space-6) var(--space-8);
 }
 
 .decks {
   display: grid;
   gap: var(--space-8);
+}
+
+.dissolving {
+  display: grid;
+  justify-self: center;
+  gap: var(--space-3);
+  width: min(100%, 26em);
+  padding: var(--space-5);
+  color: var(--text);
+  background-color: var(--surface);
 }
 
 .onRail {

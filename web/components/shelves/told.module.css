@@ -1,0 +1,46 @@
+/* One or two posters stand in the middle of the page. */
+.told {
+  display: grid;
+  gap: var(--space-7);
+  width: min(100%, 2.17 * var(--width-poster));
+}
+
+.first {
+  display: grid;
+  grid-template-columns: repeat(var(--count), minmax(0, var(--width-poster)));
+  justify-content: center;
+  gap: var(--space-6) var(--gap-cards);
+}
+
+.reading {
+  display: grid;
+  align-content: start;
+  gap: var(--space-2);
+}
+
+.over {
+  margin-top: var(--space-3);
+}
+
+.rest {
+  display: grid;
+  row-gap: var(--space-1);
+  padding-top: var(--space-5);
+  border-top: var(--hairline) solid var(--line);
+}
+
+@media (width >= 720px) {
+  .first {
+    column-gap: var(--space-7);
+  }
+
+  /* A long list has two columns, and all the room it needs for them. */
+  .rest[data-many] {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: var(--space-7);
+  }
+
+  .told:has(> .rest[data-many]) {
+    width: min(100%, 2.85 * var(--width-poster));
+  }
+}

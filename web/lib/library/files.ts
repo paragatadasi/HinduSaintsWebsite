@@ -11,8 +11,6 @@ const ROOT = path.join(process.cwd(), "content");
 /** What a Markdown file holds: its front matter, its text, and its name as the slug. */
 export type Note<T> = T & { slug: string; body: string };
 
-export type Shelves = ReturnType<typeof readShelves>;
-
 export function readShelves() {
   return {
     archive: {

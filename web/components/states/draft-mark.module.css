@@ -10,6 +10,13 @@
   animation: leave var(--slow) 5s forwards;
 }
 
+@media (width < 720px) {
+  .high {
+    top: calc(var(--height-header) + var(--space-4));
+    bottom: auto;
+  }
+}
+
 @keyframes leave {
   to {
     opacity: 0;

@@ -6,6 +6,8 @@ import { titleOn } from "@/lib/design/titles";
 import { vars } from "@/lib/design/vars";
 import type { Reading } from "@/lib/library/records";
 import { toWatch } from "@/lib/params";
+import { Answer } from "./answer";
+import answer from "./answer.module.css";
 import { Picture } from "./picture";
 import styles from "./poster.module.css";
 import sheet from "./sheet.module.css";
@@ -23,11 +25,12 @@ type Props = {
 export function Poster({ reading: { title, href, ground, picture, over, promise, kind }, sizes = "(width < 720px) 65vw, 22rem", first }: Props) {
   const { lines, size, place } = titleOn(picture, title);
   return (
-    <PageLink href={kind === "Film" ? toWatch(href) : href} className={clsx(sheet.sheet, styles.poster, !fillsPoster(picture) && styles.sinking)} data-ground={ground}>
+    <PageLink href={kind === "Film" ? toWatch(href) : href} className={clsx(sheet.sheet, answer.forward, styles.poster, !fillsPoster(picture) && styles.sinking)} data-ground={ground}>
       <span className={`${sheet.picture} ${styles.picture}`}><Picture of={picture} fill sizes={sizes} first={first} decorative /></span>
       {over && <span className={styles.over}>{over}</span>}
       <strong className={styles.title} style={vars({ "--size": size, "--x": place?.x, "--y": place?.y })}><TitleLines lines={lines} /></strong>
-      <span className={styles.promise}>{kind === "Film" && <Icon name="play" />}{promise}{kind !== "Film" && <Icon name="arrow-right" />}</span>
+      <span className={`${sheet.promise} ${styles.promise}`}>{kind === "Film" && <Icon name="play" />}{promise}{kind !== "Film" && <Icon name="arrow-right" />}</span>
+      <Answer />
     </PageLink>
   );
 }

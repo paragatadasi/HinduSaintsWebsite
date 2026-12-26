@@ -4,14 +4,17 @@ import { Action } from "@/components/actions/action";
 import { Band } from "@/components/frame/band";
 import { Gallery } from "@/components/pictures/gallery";
 import { Notes } from "@/components/reading/notes";
-import { Outline } from "@/components/reading/outline";
+import { Outlined } from "@/components/reading/outlined";
 import { Passages } from "@/components/reading/passages";
 import { Prose } from "@/components/reading/prose";
 import { PullQuote } from "@/components/reading/pull-quote";
 import { Sources } from "@/components/reading/sources";
 import { Empty } from "@/components/states/empty";
 import { SectionHead } from "@/components/type/section-head";
+import type { Chapter } from "@/lib/design/anchors";
+import { plain } from "@/lib/design/titles";
 import { getSaint, type Profile, type Words } from "@/lib/library";
+import { areListed } from "@/lib/sources";
 import styles from "./life.module.css";
 
 /** The first part of a profile: the life of a saint, words they really said, where both come from, and pictures. */
@@ -37,26 +40,27 @@ function Life({ saint: { href, name, shortName, words, sources }, life }: { sain
   const sayings = words.filter(({ text }) => !life.markdown.includes(text));
   return (
     <Band label={`The life of ${name}`} id="life">
-      <div className={styles.life}>
-        <aside className={styles.outline}><Outline chapters={life.chapters} /></aside>
-        <div className={styles.text}>
-          <SectionHead title={life.title} />
-          <Passages page={{ href: href!, title: name, kind: "Saint" }}>
-            <div className={clsx(styles.parts, short && styles.short)}>
-              {spread(life.markdown, sayings).map((part, index) => (
-                typeof part === "string"
-                  ? <Prose key={index} text={{ ...life, markdown: part }} initial={index === 0 && !short} level={3} />
-                  : <PullQuote key={index} words={part} by={shortName} />
-              ))}
-            </div>
-          </Passages>
-          <Notes notes={life.notes} />
-          <Sources sources={sources} />
-        </div>
-      </div>
+      <Outlined chapters={outlineOf(life, sources)} title="In this biography">
+        <SectionHead title={life.title} />
+        <Passages page={{ href: href!, title: name, kind: "Saint" }}>
+          <div className={clsx(styles.parts, short && styles.short)}>
+            {spread(life.markdown, sayings).map((part, index) => (
+              typeof part === "string"
+                ? <Prose key={index} text={{ ...life, markdown: part }} initial={index === 0 && !short} level={3} />
+                : <PullQuote key={index} words={part} by={shortName} />
+            ))}
+          </div>
+        </Passages>
+        <Notes notes={life.notes} />
+        <Sources sources={sources} level={3} />
+      </Outlined>
     </Band>
   );
 }
+
+/** Its beginning, its chapters and its sources. A life without chapters needs no outline. */
+const outlineOf = ({ title, chapters }: NonNullable<Profile["life"]>, sources: Profile["sources"]): Chapter[] =>
+  chapters.length > 1 ? [{ id: "life", title: plain(title) }, ...chapters, ...(areListed(sources) ? [{ id: "sources", title: "Sources" }] : [])] : [];
 
 /** Often there is a post already, before anybody has written the life. */
 const Untold = ({ saint: { href, name, shortName, posts } }: { saint: Profile }) => (

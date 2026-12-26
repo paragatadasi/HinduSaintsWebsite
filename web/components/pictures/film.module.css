@@ -1,12 +1,15 @@
+/* The film has the proportions it was made in (--ratio), so there are no dark bars beside it. */
 .film {
   position: relative;
-  aspect-ratio: 9 / 16;
+  aspect-ratio: var(--ratio);
   overflow: hidden;
   /* A link to the film shows its page from the top. */
   scroll-margin-top: 100vh;
 }
 
 .film video {
+  position: relative;
+  display: block;
   width: 100%;
   height: 100%;
   object-fit: contain;
@@ -40,5 +43,45 @@
 @media (hover: hover) {
   .cover:hover .play {
     scale: 1.08;
+  }
+}
+
+/* On a phone: the whole screen. Below the header first, and above it as soon as the film plays. */
+@media (width < 720px) {
+  .fills {
+    container-type: size;
+    aspect-ratio: auto;
+    height: calc(100svh - var(--height-header));
+  }
+
+  .fills[data-begun] {
+    /* The mark of a draft would lie on the controls, so the film goes over that as well. */
+    z-index: calc(var(--layer-notice) + 1);
+    height: 100svh;
+  }
+
+  /* Where a screen has other proportions than the film, its own still goes on around it, out of focus. */
+  .fills::before {
+    content: "";
+    position: absolute;
+    inset: -12%;
+    background: var(--still) center / cover;
+    filter: blur(1.4em) brightness(0.55);
+  }
+
+  /* Nothing plays yet: the still may lose a little at its edges, and its lower part is dark enough for words. */
+  .fills:not([data-begun]) video {
+    object-fit: cover;
+  }
+
+  .fills .cover {
+    background: linear-gradient(transparent 42%, rgb(from var(--shade) r g b / 0.42) 62%, rgb(from var(--shade) r g b / 0.86));
+  }
+}
+
+/* A screen a little shorter than the film cuts a few lines at the top and at the foot, where never any words are. */
+@container (9 / 16 <= aspect-ratio <= 3 / 5) {
+  .fills[data-tall] video {
+    object-fit: cover;
   }
 }

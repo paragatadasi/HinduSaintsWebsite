@@ -1,14 +1,4 @@
 {
-  "/art/portraits/sri-shirdi-sai-baba-close.webp": {
-    "width": 1440,
-    "height": 871,
-    "alt": "Shirdi Sai Baba in a headcloth rests his head on one hand and looks at the camera. Old photograph.",
-    "kind": "photograph",
-    "face": [0.5097, 0.7176, 0.1569, 0.2595],
-    "ground": "parchment",
-    "toned": true,
-    "note": "The photograph of sri-shirdi-sai-baba-2.webp, closer and sharper. Published post of 15 October 2025: hindusaints.org/media/instagram-media/2026-06-17/dp0t9acdpip-10-ed0e4051-4bee-42e0-881d-fa43515e0ce9.jpg, rows 0–871 of 1800. A quotation begins below. 1440 × 871 px: a larger original is needed for anything wider."
-  },
   "/art/portraits/sri-paramahansa-ramakrishna-2.webp": {
     "width": 384,
     "height": 616,
@@ -225,23 +215,7 @@
     "alt": "The eight forms of Ganesha of the Ashtavinayak in two rows, among green leaves and white flowers.",
     "kind": "painting",
     "focus": { "x": 50, "y": 40 },
-    "note": "Slide 1 of the post “Ashtavinayak”, 17 September 2026. Study: originals/eight-1.jpg, rows 0–1360 of 1800, as the study's opening shows it. The title stands below. The spots of the stops are percentages of this crop. Whole slide: scan-opening.webp."
-  },
-  "/art/ashtavinayak/scan-opening.webp": {
-    "width": 1440,
-    "height": 1800,
-    "alt": "The eight forms of Ganesha of the Ashtavinayak in two rows, among green leaves. Below them the title: “A visual pilgrimage. Ashtavinayak”.",
-    "kind": "slide",
-    "focus": { "x": 50, "y": 35 },
-    "note": "Slide 1 of the post “Ashtavinayak”, 17 September 2026. Study: originals/eight-1.jpg. The opening shows rows 0–1360 (opening.webp)."
-  },
-  "/art/ashtavinayak/blossom.webp": {
-    "width": 956,
-    "height": 430,
-    "alt": "",
-    "kind": "painting",
-    "focus": { "x": 50, "y": 20 },
-    "note": "Hangs above every stop. Slide 3 of the post “Ashtavinayak”, 17 September 2026. Study: originals/eight-3.jpg, columns 234–1190, rows 0–430. Leaves and flowers on the ground of the slides, rgb(181 85 45). Only 956 × 430 px: a larger original is needed."
+    "note": "Slide 1 of the post “Ashtavinayak”, 17 September 2026. Study: originals/eight-1.jpg, rows 0–1360 of 1800, as the study's opening shows it. The title stands below. The spots of the stops are percentages of this crop."
   },
   "/art/ashtavinayak/01.webp": {
     "width": 1440,
@@ -249,15 +223,7 @@
     "alt": "Mayureshwar, the first form of Ganesha, among lotuses and sweets. A peacock stands beside him.",
     "kind": "painting",
     "focus": { "x": 48, "y": 55 },
-    "note": "Slide 4 of the post “Ashtavinayak”, 17 September 2026. Study: originals/eight-4.jpg, rows 1165–1800, the part the reading shows. Whole slide with its text: scan-01.webp. Its ground is rgb(181 85 45). 1440 × 635 px: a larger original is needed for anything wider."
-  },
-  "/art/ashtavinayak/scan-01.webp": {
-    "width": 1440,
-    "height": 1800,
-    "alt": "The whole slide on Mayureshwar, with its text above the painting. Mayureshwar, the first form of Ganesha, among lotuses and sweets. A peacock stands beside him.",
-    "kind": "slide",
-    "focus": { "x": 50, "y": 80 },
-    "note": "Slide 4 of the post “Ashtavinayak”, 17 September 2026. Study: originals/eight-4.jpg. The reading shows rows 1165–1800 (01.webp)."
+    "note": "Slide 4 of the post “Ashtavinayak”, 17 September 2026. Study: originals/eight-4.jpg, rows 1165–1800, the part the reading shows. Its ground is rgb(181 85 45). 1440 × 635 px: a larger original is needed for anything wider."
   },
   "/art/ashtavinayak/02.webp": {
     "width": 1440,
@@ -265,15 +231,7 @@
     "alt": "Siddhivinayak between two sages. Morya Gosavi holds a staff with a flag, Veda Vyasa writes in a manuscript.",
     "kind": "painting",
     "focus": { "x": 49, "y": 50 },
-    "note": "Slide 5 of the post “Ashtavinayak”, 17 September 2026. Study: originals/eight-5.jpg, rows 1060–1800, the part the reading shows. Whole slide with its text: scan-02.webp. Its ground is rgb(181 85 45). 1440 × 740 px: a larger original is needed for anything wider."
-  },
-  "/art/ashtavinayak/scan-02.webp": {
-    "width": 1440,
-    "height": 1800,
-    "alt": "The whole slide on Siddhivinayak, with its text above the painting. Siddhivinayak between two sages. Morya Gosavi holds a staff with a flag, Veda Vyasa writes in a manuscript.",
-    "kind": "slide",
-    "focus": { "x": 50, "y": 80 },
-    "note": "Slide 5 of the post “Ashtavinayak”, 17 September 2026. Study: originals/eight-5.jpg. The reading shows rows 1060–1800 (02.webp)."
+    "note": "Slide 5 of the post “Ashtavinayak”, 17 September 2026. Study: originals/eight-5.jpg, rows 1060–1800, the part the reading shows. Its ground is rgb(181 85 45). 1440 × 740 px: a larger original is needed for anything wider."
   },
   "/art/ashtavinayak/03.webp": {
     "width": 1440,
@@ -281,15 +239,7 @@
     "alt": "The boy Ballal sits with closed eyes and folded hands beside Ballaleshwar.",
     "kind": "painting",
     "focus": { "x": 50, "y": 55 },
-    "note": "Slide 6 of the post “Ashtavinayak”, 17 September 2026. Study: originals/eight-6.jpg, rows 1180–1800, the part the reading shows. Whole slide with its text: scan-03.webp. Its ground is rgb(181 85 45). 1440 × 620 px: a larger original is needed for anything wider."
-  },
-  "/art/ashtavinayak/scan-03.webp": {
-    "width": 1440,
-    "height": 1800,
-    "alt": "The whole slide on Ballaleshwar, with its text above the painting. The boy Ballal sits with closed eyes and folded hands beside Ballaleshwar.",
-    "kind": "slide",
-    "focus": { "x": 50, "y": 80 },
-    "note": "Slide 6 of the post “Ashtavinayak”, 17 September 2026. Study: originals/eight-6.jpg. The reading shows rows 1180–1800 (03.webp)."
+    "note": "Slide 6 of the post “Ashtavinayak”, 17 September 2026. Study: originals/eight-6.jpg, rows 1180–1800, the part the reading shows. Its ground is rgb(181 85 45). 1440 × 620 px: a larger original is needed for anything wider."
   },
   "/art/ashtavinayak/04.webp": {
     "width": 1440,
@@ -297,15 +247,7 @@
     "alt": "The sage Gritsamada meditates beside Varadvinayak, who wears a garland of flowers.",
     "kind": "painting",
     "focus": { "x": 50, "y": 50 },
-    "note": "Slide 7 of the post “Ashtavinayak”, 17 September 2026. Study: originals/eight-7.jpg, rows 1060–1800, the part the reading shows. Whole slide with its text: scan-04.webp. Its ground is rgb(181 85 45). 1440 × 740 px: a larger original is needed for anything wider."
-  },
-  "/art/ashtavinayak/scan-04.webp": {
-    "width": 1440,
-    "height": 1800,
-    "alt": "The whole slide on Varadvinayak, with its text above the painting. The sage Gritsamada meditates beside Varadvinayak, who wears a garland of flowers.",
-    "kind": "slide",
-    "focus": { "x": 50, "y": 80 },
-    "note": "Slide 7 of the post “Ashtavinayak”, 17 September 2026. Study: originals/eight-7.jpg. The reading shows rows 1060–1800 (04.webp)."
+    "note": "Slide 7 of the post “Ashtavinayak”, 17 September 2026. Study: originals/eight-7.jpg, rows 1060–1800, the part the reading shows. Its ground is rgb(181 85 45). 1440 × 740 px: a larger original is needed for anything wider."
   },
   "/art/ashtavinayak/05.webp": {
     "width": 1440,
@@ -313,15 +255,7 @@
     "alt": "Kapila Muni, his right hand in a red cloth bag for prayer beads, sits beside Chintamani.",
     "kind": "painting",
     "focus": { "x": 50, "y": 55 },
-    "note": "Slide 8 of the post “Ashtavinayak”, 17 September 2026. Study: originals/eight-8.jpg, rows 1230–1800, the part the reading shows. Whole slide with its text: scan-05.webp. Its ground is rgb(181 85 45). 1440 × 570 px: a larger original is needed for anything wider."
-  },
-  "/art/ashtavinayak/scan-05.webp": {
-    "width": 1440,
-    "height": 1800,
-    "alt": "The whole slide on Chintamani, with its text above the painting. Kapila Muni, his right hand in a red cloth bag for prayer beads, sits beside Chintamani.",
-    "kind": "slide",
-    "focus": { "x": 50, "y": 80 },
-    "note": "Slide 8 of the post “Ashtavinayak”, 17 September 2026. Study: originals/eight-8.jpg. The reading shows rows 1230–1800 (05.webp)."
+    "note": "Slide 8 of the post “Ashtavinayak”, 17 September 2026. Study: originals/eight-8.jpg, rows 1230–1800, the part the reading shows. Its ground is rgb(181 85 45). 1440 × 570 px: a larger original is needed for anything wider."
   },
   "/art/ashtavinayak/06.webp": {
     "width": 1440,
@@ -329,15 +263,7 @@
     "alt": "Parvati rests one hand on the head of Girijatmaj.",
     "kind": "painting",
     "focus": { "x": 50, "y": 50 },
-    "note": "Slide 9 of the post “Ashtavinayak”, 17 September 2026. Study: originals/eight-9.jpg, rows 1025–1800, the part the reading shows. Whole slide with its text: scan-06.webp. Its ground is rgb(181 85 45). 1440 × 775 px: a larger original is needed for anything wider."
-  },
-  "/art/ashtavinayak/scan-06.webp": {
-    "width": 1440,
-    "height": 1800,
-    "alt": "The whole slide on Girijatmaj, with its text above the painting. Parvati rests one hand on the head of Girijatmaj.",
-    "kind": "slide",
-    "focus": { "x": 50, "y": 80 },
-    "note": "Slide 9 of the post “Ashtavinayak”, 17 September 2026. Study: originals/eight-9.jpg. The reading shows rows 1025–1800 (06.webp)."
+    "note": "Slide 9 of the post “Ashtavinayak”, 17 September 2026. Study: originals/eight-9.jpg, rows 1025–1800, the part the reading shows. Its ground is rgb(181 85 45). 1440 × 775 px: a larger original is needed for anything wider."
   },
   "/art/ashtavinayak/07.webp": {
     "width": 1440,
@@ -345,15 +271,7 @@
     "alt": "The demon Vighnasura kneels with folded hands before Vighneshwar.",
     "kind": "painting",
     "focus": { "x": 50, "y": 55 },
-    "note": "Slide 10 of the post “Ashtavinayak”, 17 September 2026. Study: originals/eight-10.jpg, rows 1050–1800, the part the reading shows. Whole slide with its text: scan-07.webp. The text between the ornaments is cut out and transparent: set the picture on the slide's own ground, rgb(181 85 45). 1440 × 750 px: a larger original is needed for anything wider."
-  },
-  "/art/ashtavinayak/scan-07.webp": {
-    "width": 1440,
-    "height": 1800,
-    "alt": "The whole slide on Vighneshwar, with its text above the painting. The demon Vighnasura kneels with folded hands before Vighneshwar.",
-    "kind": "slide",
-    "focus": { "x": 50, "y": 80 },
-    "note": "Slide 10 of the post “Ashtavinayak”, 17 September 2026. Study: originals/eight-10.jpg. The reading shows rows 1050–1800 (07.webp)."
+    "note": "Slide 10 of the post “Ashtavinayak”, 17 September 2026. Study: originals/eight-10.jpg, rows 1050–1800, the part the reading shows. The text between the ornaments is cut out and transparent: set the picture on the slide's own ground, rgb(181 85 45). 1440 × 750 px: a larger original is needed for anything wider."
   },
   "/art/ashtavinayak/08.webp": {
     "width": 1440,
@@ -361,15 +279,7 @@
     "alt": "Narada with his instrument and Shiva with folded hands sit on either side of Mahaganapati.",
     "kind": "painting",
     "focus": { "x": 50, "y": 60 },
-    "note": "Slide 11 of the post “Ashtavinayak”, 17 September 2026. Study: originals/eight-11.jpg, rows 1180–1800, the part the reading shows. Whole slide with its text: scan-08.webp. The text between the ornaments is cut out and transparent: set the picture on the slide's own ground, rgb(181 85 45). 1440 × 620 px: a larger original is needed for anything wider."
-  },
-  "/art/ashtavinayak/scan-08.webp": {
-    "width": 1440,
-    "height": 1800,
-    "alt": "The whole slide on Mahaganapati, with its text above the painting. Narada with his instrument and Shiva with folded hands sit on either side of Mahaganapati.",
-    "kind": "slide",
-    "focus": { "x": 50, "y": 80 },
-    "note": "Slide 11 of the post “Ashtavinayak”, 17 September 2026. Study: originals/eight-11.jpg. The reading shows rows 1180–1800 (08.webp)."
+    "note": "Slide 11 of the post “Ashtavinayak”, 17 September 2026. Study: originals/eight-11.jpg, rows 1180–1800, the part the reading shows. The text between the ornaments is cut out and transparent: set the picture on the slide's own ground, rgb(181 85 45). 1440 × 620 px: a larger original is needed for anything wider."
   },
   "/art/ashtavinayak/09.webp": {
     "width": 1440,
@@ -387,29 +297,13 @@
     "focus": { "x": 55, "y": 35 },
     "note": "Slide 1 of the post “The Twelve Forests of Vraj”, 7 September 2026. Study: originals/groves-1.jpg, whole, as the study's opening shows it. The title belongs to the artwork. The spots of the stops are percentages of the whole picture."
   },
-  "/art/twelve-forests/blossom.webp": {
-    "width": 856,
-    "height": 348,
-    "alt": "",
-    "kind": "painting",
-    "focus": { "x": 50, "y": 20 },
-    "note": "Hangs above every stop. Slide 4 of the post “The Twelve Forests of Vraj”, 7 September 2026. Study: originals/groves-4.jpg, columns 294–1150, rows 0–348. Leaves and flowers on the ground of the slides, rgb(155 35 63). Only 856 × 348 px: a larger original is needed."
-  },
   "/art/twelve-forests/01.webp": {
     "width": 1440,
     "height": 980,
     "alt": "The child Krishna dips his hand into a pot of honey, and the boy Dhruv sits before him with folded hands. On the left a man in yellow stands with raised arms, on the right Vishnu rides on the eagle Garuda.",
     "kind": "painting",
     "focus": { "x": 52, "y": 55 },
-    "note": "Slide 6 of the post “The Twelve Forests of Vraj”, 7 September 2026. Study: originals/groves-6.jpg, rows 820–1800, the part the reading shows. Whole slide with its text: scan-01.webp. The text between the ornaments is cut out and transparent: set the picture on the slide's own ground, rgb(155 35 63)."
-  },
-  "/art/twelve-forests/scan-01.webp": {
-    "width": 1440,
-    "height": 1800,
-    "alt": "The whole slide on Madhuvana, with its text above the painting. The child Krishna dips his hand into a pot of honey, and the boy Dhruv sits before him with folded hands. On the left a man in yellow stands with raised arms, on the right Vishnu rides on the eagle Garuda.",
-    "kind": "slide",
-    "focus": { "x": 50, "y": 80 },
-    "note": "Slide 6 of the post “The Twelve Forests of Vraj”, 7 September 2026. Study: originals/groves-6.jpg. The reading shows rows 820–1800 (01.webp)."
+    "note": "Slide 6 of the post “The Twelve Forests of Vraj”, 7 September 2026. Study: originals/groves-6.jpg, rows 820–1800, the part the reading shows. The text between the ornaments is cut out and transparent: set the picture on the slide's own ground, rgb(155 35 63)."
   },
   "/art/twelve-forests/02.webp": {
     "width": 1440,
@@ -417,15 +311,7 @@
     "alt": "Krishna and Balaram throw donkey demons into the air among palm trees while the cowherd boys watch.",
     "kind": "painting",
     "focus": { "x": 50, "y": 45 },
-    "note": "Slide 7 of the post “The Twelve Forests of Vraj”, 7 September 2026. Study: originals/groves-7.jpg, rows 920–1800, the part the reading shows. Whole slide with its text: scan-02.webp. The text between the ornaments is cut out and transparent: set the picture on the slide's own ground, rgb(155 35 63). 1440 × 880 px: a larger original is needed for anything wider."
-  },
-  "/art/twelve-forests/scan-02.webp": {
-    "width": 1440,
-    "height": 1800,
-    "alt": "The whole slide on Talavana, with its text above the painting. Krishna and Balaram throw donkey demons into the air among palm trees while the cowherd boys watch.",
-    "kind": "slide",
-    "focus": { "x": 50, "y": 80 },
-    "note": "Slide 7 of the post “The Twelve Forests of Vraj”, 7 September 2026. Study: originals/groves-7.jpg. The reading shows rows 920–1800 (02.webp)."
+    "note": "Slide 7 of the post “The Twelve Forests of Vraj”, 7 September 2026. Study: originals/groves-7.jpg, rows 920–1800, the part the reading shows. The text between the ornaments is cut out and transparent: set the picture on the slide's own ground, rgb(155 35 63). 1440 × 880 px: a larger original is needed for anything wider."
   },
   "/art/twelve-forests/03.webp": {
     "width": 1440,
@@ -433,15 +319,7 @@
     "alt": "Radha and Krishna sit on a large white lotus among swans. An old sage sits on the left bank, Vallabhacharya with a written page on the right.",
     "kind": "painting",
     "focus": { "x": 48, "y": 50 },
-    "note": "Slide 8 of the post “The Twelve Forests of Vraj”, 7 September 2026. Study: originals/groves-8.jpg, rows 890–1800, the part the reading shows. Whole slide with its text: scan-03.webp. The text between the ornaments is cut out and transparent: set the picture on the slide's own ground, rgb(155 35 63)."
-  },
-  "/art/twelve-forests/scan-03.webp": {
-    "width": 1440,
-    "height": 1800,
-    "alt": "The whole slide on Kumudavana, with its text above the painting. Radha and Krishna sit on a large white lotus among swans. An old sage sits on the left bank, Vallabhacharya with a written page on the right.",
-    "kind": "slide",
-    "focus": { "x": 50, "y": 80 },
-    "note": "Slide 8 of the post “The Twelve Forests of Vraj”, 7 September 2026. Study: originals/groves-8.jpg. The reading shows rows 890–1800 (03.webp)."
+    "note": "Slide 8 of the post “The Twelve Forests of Vraj”, 7 September 2026. Study: originals/groves-8.jpg, rows 890–1800, the part the reading shows. The text between the ornaments is cut out and transparent: set the picture on the slide's own ground, rgb(155 35 63)."
   },
   "/art/twelve-forests/04.webp": {
     "width": 1440,
@@ -449,15 +327,7 @@
     "alt": "Indra bows before Krishna and the cow Surabhi at the water.",
     "kind": "painting",
     "focus": { "x": 50, "y": 50 },
-    "note": "Slide 9 of the post “The Twelve Forests of Vraj”, 7 September 2026. Study: originals/groves-9.jpg, rows 1320–1800, the part the reading shows. Whole slide with its text: scan-04.webp. The text between the ornaments is cut out and transparent: set the picture on the slide's own ground, rgb(155 35 63). 1440 × 480 px: a larger original is needed for anything wider."
-  },
-  "/art/twelve-forests/scan-04.webp": {
-    "width": 1440,
-    "height": 1800,
-    "alt": "The whole slide on Kamyavana, with its text above the painting. Indra bows before Krishna and the cow Surabhi at the water.",
-    "kind": "slide",
-    "focus": { "x": 50, "y": 80 },
-    "note": "Slide 9 of the post “The Twelve Forests of Vraj”, 7 September 2026. Study: originals/groves-9.jpg. The reading shows rows 1320–1800 (04.webp)."
+    "note": "Slide 9 of the post “The Twelve Forests of Vraj”, 7 September 2026. Study: originals/groves-9.jpg, rows 1320–1800, the part the reading shows. The text between the ornaments is cut out and transparent: set the picture on the slide's own ground, rgb(155 35 63). 1440 × 480 px: a larger original is needed for anything wider."
   },
   "/art/twelve-forests/05.webp": {
     "width": 1440,
@@ -465,15 +335,7 @@
     "alt": "Krishna stands by the cow Bahula and her calf. Across the pond a tiger leaps, and an old man sits with folded hands.",
     "kind": "painting",
     "focus": { "x": 45, "y": 50 },
-    "note": "Slide 10 of the post “The Twelve Forests of Vraj”, 7 September 2026. Study: originals/groves-10.jpg, rows 975–1800, the part the reading shows. Whole slide with its text: scan-05.webp. The text between the ornaments is cut out and transparent: set the picture on the slide's own ground, rgb(155 35 63). 1440 × 825 px: a larger original is needed for anything wider."
-  },
-  "/art/twelve-forests/scan-05.webp": {
-    "width": 1440,
-    "height": 1800,
-    "alt": "The whole slide on Bahulavana, with its text above the painting. Krishna stands by the cow Bahula and her calf. Across the pond a tiger leaps, and an old man sits with folded hands.",
-    "kind": "slide",
-    "focus": { "x": 50, "y": 80 },
-    "note": "Slide 10 of the post “The Twelve Forests of Vraj”, 7 September 2026. Study: originals/groves-10.jpg. The reading shows rows 975–1800 (05.webp)."
+    "note": "Slide 10 of the post “The Twelve Forests of Vraj”, 7 September 2026. Study: originals/groves-10.jpg, rows 975–1800, the part the reading shows. The text between the ornaments is cut out and transparent: set the picture on the slide's own ground, rgb(155 35 63). 1440 × 825 px: a larger original is needed for anything wider."
   },
   "/art/twelve-forests/06.webp": {
     "width": 1440,
@@ -481,15 +343,7 @@
     "alt": "Balaram and Krishna play their flutes by the river, with cows and cowherd boys around them.",
     "kind": "painting",
     "focus": { "x": 50, "y": 50 },
-    "note": "Slide 11 of the post “The Twelve Forests of Vraj”, 7 September 2026. Study: originals/groves-11.jpg, rows 850–1800, the part the reading shows. Whole slide with its text: scan-06.webp. Its ground is rgb(155 35 63)."
-  },
-  "/art/twelve-forests/scan-06.webp": {
-    "width": 1440,
-    "height": 1800,
-    "alt": "The whole slide on Bhadravana, with its text above the painting. Balaram and Krishna play their flutes by the river, with cows and cowherd boys around them.",
-    "kind": "slide",
-    "focus": { "x": 50, "y": 80 },
-    "note": "Slide 11 of the post “The Twelve Forests of Vraj”, 7 September 2026. Study: originals/groves-11.jpg. The reading shows rows 850–1800 (06.webp)."
+    "note": "Slide 11 of the post “The Twelve Forests of Vraj”, 7 September 2026. Study: originals/groves-11.jpg, rows 850–1800, the part the reading shows. Its ground is rgb(155 35 63)."
   },
   "/art/twelve-forests/07.webp": {
     "width": 1440,
@@ -497,15 +351,7 @@
     "alt": "Krishna places a small deity in the outstretched hands of Lokanath Goswami.",
     "kind": "painting",
     "focus": { "x": 45, "y": 50 },
-    "note": "Slide 12 of the post “The Twelve Forests of Vraj”, 7 September 2026. Study: originals/groves-12.jpg, rows 950–1800, the part the reading shows. Whole slide with its text: scan-07.webp. The text between the ornaments is cut out and transparent: set the picture on the slide's own ground, rgb(155 35 63). 1440 × 850 px: a larger original is needed for anything wider."
-  },
-  "/art/twelve-forests/scan-07.webp": {
-    "width": 1440,
-    "height": 1800,
-    "alt": "The whole slide on Khadiravana, with its text above the painting. Krishna places a small deity in the outstretched hands of Lokanath Goswami.",
-    "kind": "slide",
-    "focus": { "x": 50, "y": 80 },
-    "note": "Slide 12 of the post “The Twelve Forests of Vraj”, 7 September 2026. Study: originals/groves-12.jpg. The reading shows rows 950–1800 (07.webp)."
+    "note": "Slide 12 of the post “The Twelve Forests of Vraj”, 7 September 2026. Study: originals/groves-12.jpg, rows 950–1800, the part the reading shows. The text between the ornaments is cut out and transparent: set the picture on the slide's own ground, rgb(155 35 63). 1440 × 850 px: a larger original is needed for anything wider."
   },
   "/art/twelve-forests/08.webp": {
     "width": 1440,
@@ -513,15 +359,7 @@
     "alt": "The women of Gokul bathe the baby Krishna in a basin hung with garlands.",
     "kind": "painting",
     "focus": { "x": 50, "y": 50 },
-    "note": "Slide 13 of the post “The Twelve Forests of Vraj”, 7 September 2026. Study: originals/groves-13.jpg, rows 900–1800, the part the reading shows. Whole slide with its text: scan-08.webp. The text between the ornaments is cut out and transparent: set the picture on the slide's own ground, rgb(155 35 63)."
-  },
-  "/art/twelve-forests/scan-08.webp": {
-    "width": 1440,
-    "height": 1800,
-    "alt": "The whole slide on Mahavana, with its text above the painting. The women of Gokul bathe the baby Krishna in a basin hung with garlands.",
-    "kind": "slide",
-    "focus": { "x": 50, "y": 80 },
-    "note": "Slide 13 of the post “The Twelve Forests of Vraj”, 7 September 2026. Study: originals/groves-13.jpg. The reading shows rows 900–1800 (08.webp)."
+    "note": "Slide 13 of the post “The Twelve Forests of Vraj”, 7 September 2026. Study: originals/groves-13.jpg, rows 900–1800, the part the reading shows. The text between the ornaments is cut out and transparent: set the picture on the slide's own ground, rgb(155 35 63)."
   },
   "/art/twelve-forests/09.webp": {
     "width": 1440,
@@ -529,15 +367,7 @@
     "alt": "Radha, Krishna and the gopis in a long wooden boat among lotuses.",
     "kind": "painting",
     "focus": { "x": 50, "y": 50 },
-    "note": "Slide 14 of the post “The Twelve Forests of Vraj”, 7 September 2026. Study: originals/groves-14.jpg, rows 870–1800, the part the reading shows. Whole slide with its text: scan-09.webp. Its ground is rgb(155 35 63)."
-  },
-  "/art/twelve-forests/scan-09.webp": {
-    "width": 1440,
-    "height": 1800,
-    "alt": "The whole slide on Lohavana, with its text above the painting. Radha, Krishna and the gopis in a long wooden boat among lotuses.",
-    "kind": "slide",
-    "focus": { "x": 50, "y": 80 },
-    "note": "Slide 14 of the post “The Twelve Forests of Vraj”, 7 September 2026. Study: originals/groves-14.jpg. The reading shows rows 870–1800 (09.webp)."
+    "note": "Slide 14 of the post “The Twelve Forests of Vraj”, 7 September 2026. Study: originals/groves-14.jpg, rows 870–1800, the part the reading shows. Its ground is rgb(155 35 63)."
   },
   "/art/twelve-forests/10.webp": {
     "width": 1440,
@@ -545,15 +375,7 @@
     "alt": "Lakshmi sits on a pink lotus between two white peacocks.",
     "kind": "painting",
     "focus": { "x": 50, "y": 45 },
-    "note": "Slide 15 of the post “The Twelve Forests of Vraj”, 7 September 2026. Study: originals/groves-15.jpg, rows 980–1800, the part the reading shows. Whole slide with its text: scan-10.webp. Its ground is rgb(155 35 63). 1440 × 820 px: a larger original is needed for anything wider."
-  },
-  "/art/twelve-forests/scan-10.webp": {
-    "width": 1440,
-    "height": 1800,
-    "alt": "The whole slide on Bilvavana, with its text above the painting. Lakshmi sits on a pink lotus between two white peacocks.",
-    "kind": "slide",
-    "focus": { "x": 50, "y": 80 },
-    "note": "Slide 15 of the post “The Twelve Forests of Vraj”, 7 September 2026. Study: originals/groves-15.jpg. The reading shows rows 980–1800 (10.webp)."
+    "note": "Slide 15 of the post “The Twelve Forests of Vraj”, 7 September 2026. Study: originals/groves-15.jpg, rows 980–1800, the part the reading shows. Its ground is rgb(155 35 63). 1440 × 820 px: a larger original is needed for anything wider."
   },
   "/art/twelve-forests/11.webp": {
     "width": 1440,
@@ -561,15 +383,7 @@
     "alt": "Brahma marries the children Radha and Krishna under a great banyan.",
     "kind": "painting",
     "focus": { "x": 50, "y": 45 },
-    "note": "Slide 16 of the post “The Twelve Forests of Vraj”, 7 September 2026. Study: originals/groves-16.jpg, rows 875–1800, the part the reading shows. Whole slide with its text: scan-11.webp. Its ground is rgb(155 35 63)."
-  },
-  "/art/twelve-forests/scan-11.webp": {
-    "width": 1440,
-    "height": 1800,
-    "alt": "The whole slide on Bhandiravana, with its text above the painting. Brahma marries the children Radha and Krishna under a great banyan.",
-    "kind": "slide",
-    "focus": { "x": 50, "y": 80 },
-    "note": "Slide 16 of the post “The Twelve Forests of Vraj”, 7 September 2026. Study: originals/groves-16.jpg. The reading shows rows 875–1800 (11.webp)."
+    "note": "Slide 16 of the post “The Twelve Forests of Vraj”, 7 September 2026. Study: originals/groves-16.jpg, rows 875–1800, the part the reading shows. Its ground is rgb(155 35 63)."
   },
   "/art/twelve-forests/12.webp": {
     "width": 1440,
@@ -577,15 +391,7 @@
     "alt": "Vrinda Devi holds a small bird. A deer, a rabbit and a peacock have come to her.",
     "kind": "painting",
     "focus": { "x": 50, "y": 50 },
-    "note": "Slide 17 of the post “The Twelve Forests of Vraj”, 7 September 2026. Study: originals/groves-17.jpg, rows 1090–1800, the part the reading shows. Whole slide with its text: scan-12.webp. The text between the ornaments is cut out and transparent: set the picture on the slide's own ground, rgb(155 35 63). 1440 × 710 px: a larger original is needed for anything wider."
-  },
-  "/art/twelve-forests/scan-12.webp": {
-    "width": 1440,
-    "height": 1800,
-    "alt": "The whole slide on Vrindavana, with its text above the painting. Vrinda Devi holds a small bird. A deer, a rabbit and a peacock have come to her.",
-    "kind": "slide",
-    "focus": { "x": 50, "y": 80 },
-    "note": "Slide 17 of the post “The Twelve Forests of Vraj”, 7 September 2026. Study: originals/groves-17.jpg. The reading shows rows 1090–1800 (12.webp)."
+    "note": "Slide 17 of the post “The Twelve Forests of Vraj”, 7 September 2026. Study: originals/groves-17.jpg, rows 1090–1800, the part the reading shows. The text between the ornaments is cut out and transparent: set the picture on the slide's own ground, rgb(155 35 63). 1440 × 710 px: a larger original is needed for anything wider."
   },
   "/art/twelve-forests/13.webp": {
     "width": 1440,
@@ -602,230 +408,6 @@
     "kind": "print",
     "focus": { "x": 62, "y": 55 },
     "note": "Opens Home. Study: blockprint.png (2172 × 724), whole width, no filter. Made for the study: no real place. 2000 × 667 px: a larger original is needed for anything wider."
-  },
-  "/art/scenes/panorama-river-bank.webp": {
-    "width": 883,
-    "height": 438,
-    "alt": "An oil lamp burns on stone steps by a lake full of lotuses. The full moon stands above a temple on the far shore.",
-    "kind": "scene",
-    "focus": { "x": 55, "y": 50 },
-    "note": "Panorama, fourth scene. Study: repose.webp, row 2, column 2; its left side fades out: linear-gradient(90deg, transparent, .133 at 15%, .733 at 33%, black at 46%). Only 883 × 438 px: a larger original is needed."
-  },
-  "/art/scenes/panorama-river-bank-round.webp": {
-    "width": 437,
-    "height": 437,
-    "alt": "A temple on the far shore of a lake full of lotuses, at night.",
-    "kind": "scene",
-    "focus": { "x": 50, "y": 50 },
-    "note": "Panorama, round print of the fourth scene. Study: repose.webp, columns 1136–1573, rows 448–885. Only 437 × 437 px: a larger original is needed."
-  },
-  "/art/scenes/arch-ashtavinayak.webp": {
-    "width": 980,
-    "height": 1175,
-    "alt": "Forms of Ganesha in two rows, among green leaves and white flowers.",
-    "kind": "painting",
-    "focus": { "x": 50, "y": 45 },
-    "note": "Paper Theatre, first arch. Study: originals/eight-1.jpg, columns 230–1210, rows 59–1234 (shown enlarged 1.47 times)."
-  },
-  "/art/scenes/arch-twelve-forests.webp": {
-    "width": 980,
-    "height": 1175,
-    "alt": "The Yamuna flows between lotus petals with scenes from the forests of Vraj.",
-    "kind": "painting",
-    "focus": { "x": 50, "y": 45 },
-    "note": "Paper Theatre, second arch. Study: originals/groves-1.jpg, columns 230–1210, rows 59–1234 (shown enlarged 1.47 times)."
-  },
-  "/art/scenes/arch-river.webp": {
-    "width": 369,
-    "height": 437,
-    "alt": "A temple on the far shore of a lake full of lotuses, at night.",
-    "kind": "scene",
-    "focus": { "x": 50, "y": 50 },
-    "note": "Paper Theatre, fourth arch. Study: repose.webp, columns 1180–1549, rows 448–885. Only 369 × 437 px: a larger original is needed."
-  },
-  "/art/scenes/stars.webp": {
-    "width": 1536,
-    "height": 1024,
-    "alt": "",
-    "kind": "scene",
-    "focus": { "x": 50, "y": 50 },
-    "note": "Ground of Lives Intertwined: a dark blue night sky with a crescent moon at the top left and a small temple at the bottom right. Study: skyprint.webp, stretched to the whole area under linear-gradient(rgba(4 30 42 / .22), rgba(3 24 39 / .14))."
-  },
-  "/art/scenes/lotus-pond.webp": {
-    "width": 1536,
-    "height": 1024,
-    "alt": "",
-    "kind": "scene",
-    "focus": { "x": 50, "y": 50 },
-    "note": "Ground of the pond: pale green water, with lotus leaves, buds and two flowers painted around its edge. Study: lotus.png, stretched to 1440 × 792."
-  },
-  "/art/scenes/sitting-dawn-wash.webp": {
-    "width": 882,
-    "height": 439,
-    "alt": "Seen from behind, a man in white with a headcloth sits under a flowering tree by a lake. The sun rises, and a small temple stands on the far shore.",
-    "kind": "scene",
-    "focus": { "x": 72, "y": 55 },
-    "note": "Sitting with Baba, version “lotus wash”, morning. Study: repose.webp, row 1, column 1. The study means Shirdi Sai Baba, seen from behind. Generated for the study. Only 882 × 439 px: a larger original is needed."
-  },
-  "/art/scenes/sitting-dusk-wash.webp": {
-    "width": 883,
-    "height": 439,
-    "alt": "Seen from behind, a man in white with a headcloth sits under a flowering tree by a lake. The sky is pink, the sun sets behind the hills.",
-    "kind": "scene",
-    "focus": { "x": 72, "y": 55 },
-    "note": "Sitting with Baba, version “lotus wash”, evening. Study: repose.webp, row 1, column 2. The study means Shirdi Sai Baba, seen from behind. Generated for the study. Only 883 × 439 px: a larger original is needed."
-  },
-  "/art/scenes/sitting-night-wash.webp": {
-    "width": 882,
-    "height": 438,
-    "alt": "Seen from behind, a man in white with a headcloth sits under a flowering tree by a lake at night, under a full moon.",
-    "kind": "scene",
-    "focus": { "x": 72, "y": 55 },
-    "note": "Sitting with Baba, version “lotus wash”, night. Study: repose.webp, row 2, column 1. The study means Shirdi Sai Baba, seen from behind. Generated for the study. Only 882 × 438 px: a larger original is needed."
-  },
-  "/art/scenes/sitting-river-wash.webp": {
-    "width": 883,
-    "height": 438,
-    "alt": "An oil lamp burns on stone steps by a lake full of lotuses. The full moon stands above a temple on the far shore.",
-    "kind": "scene",
-    "focus": { "x": 60, "y": 55 },
-    "note": "Sitting with the other saints, version “lotus wash”. Study: repose.webp, row 2, column 2. The same picture as panorama-river-bank.webp. Only 883 × 438 px: a larger original is needed."
-  },
-  "/art/scenes/sitting-dawn-painting.webp": {
-    "width": 1774,
-    "height": 887,
-    "alt": "Seen from behind, a man in white with a headcloth sits on a stone under a great old tree and looks over a village at sunrise.",
-    "kind": "scene",
-    "focus": { "x": 70, "y": 55 },
-    "note": "Sitting with Baba, the original painting, morning. Study: dawn.png. The study means Shirdi Sai Baba, seen from behind. Generated for the study. 1774 × 887 px: a larger original is needed for anything wider."
-  },
-  "/art/scenes/sitting-dusk-painting.webp": {
-    "width": 1774,
-    "height": 887,
-    "alt": "Seen from behind, a man with a headcloth sits on a stone under a great old tree. The evening sky is red, and lights go on in the village below.",
-    "kind": "scene",
-    "focus": { "x": 70, "y": 55 },
-    "note": "Sitting with Baba, the original painting, evening. Study: dusk.png. The study means Shirdi Sai Baba, seen from behind. Generated for the study. 1774 × 887 px: a larger original is needed for anything wider."
-  },
-  "/art/scenes/sitting-night-painting.webp": {
-    "width": 1774,
-    "height": 887,
-    "alt": "Seen from behind, a man in white with a headcloth sits on a stone under a great old tree at night. A small lamp burns at his feet, and the windows of the village are lit.",
-    "kind": "scene",
-    "focus": { "x": 60, "y": 50 },
-    "note": "Sitting with Baba, the original painting, night. Study: night.png. On the card “Experiences” of his profile, in the study at 63% 50% under linear-gradient(rgba(7 21 36 / .25), rgba(7 21 36 / .58)). The study means Shirdi Sai Baba, seen from behind. Generated for the study. 1774 × 887 px: a larger original is needed for anything wider."
-  },
-  "/art/scenes/sitting-river-painting.webp": {
-    "width": 1774,
-    "height": 887,
-    "alt": "An oil lamp and white flowers on stone steps by a wide river at night. A bright star stands above the lit temples on the other bank.",
-    "kind": "scene",
-    "focus": { "x": 70, "y": 60 },
-    "note": "Sitting with the other saints, the original painting. Study: river.png. Generated for the study. 1774 × 887 px: a larger original is needed for anything wider."
-  },
-  "/art/scenes/forest-01.webp": {
-    "width": 763,
-    "height": 507,
-    "alt": "Krishna lets honey run from his hand into a pot. Dhruv sits opposite him with folded hands. A peacock and a deer are near.",
-    "kind": "painting",
-    "focus": { "x": 45, "y": 50 },
-    "note": "The Twelve Forests, stop 1, version “lotus wash”. Study: vana0.webp, row 1, column 1. Only 763 × 507 px: a larger original is needed."
-  },
-  "/art/scenes/forest-02.webp": {
-    "width": 763,
-    "height": 507,
-    "alt": "Krishna and Balaram throw two donkey demons into the air among palm trees.",
-    "kind": "painting",
-    "focus": { "x": 50, "y": 45 },
-    "note": "The Twelve Forests, stop 2, version “lotus wash”. Study: vana0.webp, row 1, column 2. Only 763 × 507 px: a larger original is needed."
-  },
-  "/art/scenes/forest-03.webp": {
-    "width": 763,
-    "height": 507,
-    "alt": "Radha and Krishna sit on a large pink lotus between two white swans.",
-    "kind": "painting",
-    "focus": { "x": 48, "y": 45 },
-    "note": "The Twelve Forests, stop 3, version “lotus wash”. Study: vana0.webp, row 2, column 1. Only 763 × 507 px: a larger original is needed."
-  },
-  "/art/scenes/forest-04.webp": {
-    "width": 763,
-    "height": 507,
-    "alt": "Indra kneels before Krishna with folded hands. The cow Surabhi and her calf stand beside Krishna, a white elephant behind Indra.",
-    "kind": "painting",
-    "focus": { "x": 50, "y": 50 },
-    "note": "The Twelve Forests, stop 4, version “lotus wash”. Study: vana0.webp, row 2, column 2. Only 763 × 507 px: a larger original is needed."
-  },
-  "/art/scenes/forest-05.webp": {
-    "width": 763,
-    "height": 507,
-    "alt": "Krishna stands by the cow Bahula and her calf. Across the pond a tiger leaps.",
-    "kind": "painting",
-    "focus": { "x": 35, "y": 45 },
-    "note": "The Twelve Forests, stop 5, version “lotus wash”. Study: vana1.webp, row 1, column 1. Only 763 × 507 px: a larger original is needed."
-  },
-  "/art/scenes/forest-06.webp": {
-    "width": 763,
-    "height": 507,
-    "alt": "Balaram and Krishna sit on the grass and play their flutes, cows around them.",
-    "kind": "painting",
-    "focus": { "x": 52, "y": 45 },
-    "note": "The Twelve Forests, stop 6, version “lotus wash”. Study: vana1.webp, row 1, column 2. Only 763 × 507 px: a larger original is needed."
-  },
-  "/art/scenes/forest-07.webp": {
-    "width": 763,
-    "height": 507,
-    "alt": "Krishna places a small deity in the outstretched hands of the old Lokanath Goswami. A woman with folded hands stands behind Krishna.",
-    "kind": "painting",
-    "focus": { "x": 52, "y": 50 },
-    "note": "The Twelve Forests, stop 7, version “lotus wash”. Study: vana1.webp, row 2, column 1. Only 763 × 507 px: a larger original is needed."
-  },
-  "/art/scenes/forest-08.webp": {
-    "width": 763,
-    "height": 507,
-    "alt": "Six women bathe the baby Krishna in a golden basin hung with garlands.",
-    "kind": "painting",
-    "focus": { "x": 55, "y": 50 },
-    "note": "The Twelve Forests, stop 8, version “lotus wash”. Study: vana1.webp, row 2, column 2. Only 763 × 507 px: a larger original is needed."
-  },
-  "/art/scenes/forest-09.webp": {
-    "width": 763,
-    "height": 507,
-    "alt": "Krishna plays the flute in a long wooden boat. Radha and four gopis sit around him.",
-    "kind": "painting",
-    "focus": { "x": 54, "y": 45 },
-    "note": "The Twelve Forests, stop 9, version “lotus wash”. Study: vana2.webp, row 1, column 1. The Return shows it once more. Only 763 × 507 px: a larger original is needed."
-  },
-  "/art/scenes/forest-10.webp": {
-    "width": 763,
-    "height": 507,
-    "alt": "Lakshmi sits on a pink lotus between two white peacocks.",
-    "kind": "painting",
-    "focus": { "x": 50, "y": 45 },
-    "note": "The Twelve Forests, stop 10, version “lotus wash”. Study: vana2.webp, row 1, column 2. Only 763 × 507 px: a larger original is needed."
-  },
-  "/art/scenes/forest-11.webp": {
-    "width": 763,
-    "height": 507,
-    "alt": "Brahma sits under a banyan. Before him the children Radha and Krishna are married beside a small fire, with four gopis watching.",
-    "kind": "painting",
-    "focus": { "x": 52, "y": 50 },
-    "note": "The Twelve Forests, stop 11, version “lotus wash”. Study: vana2.webp, row 2, column 1. Only 763 × 507 px: a larger original is needed."
-  },
-  "/art/scenes/forest-12.webp": {
-    "width": 763,
-    "height": 507,
-    "alt": "Vrinda Devi sits on a stone with a small bird on her hand. A deer, a rabbit and a peacock look at her.",
-    "kind": "painting",
-    "focus": { "x": 52, "y": 45 },
-    "note": "The Twelve Forests, stop 12, version “lotus wash”. Study: vana2.webp, row 2, column 2. Only 763 × 507 px: a larger original is needed."
-  },
-  "/art/scenes/about-lamp.webp": {
-    "width": 1859,
-    "height": 846,
-    "alt": "An oil lamp floats on dark green water in a bowl of leaves, among marigolds, jasmine and red petals.",
-    "kind": "scene",
-    "focus": { "x": 78, "y": 50 },
-    "note": "About, version “lamp”: the opening, cover at 70% 48%. Study: offering-lamp.png. Generated for the study. 1859 × 846 px: a larger original is needed for anything wider."
   },
   "/art/scenes/about-anandamayi-ma.webp": {
     "width": 1440,
@@ -860,22 +442,6 @@
     "kind": "photograph",
     "face": [0.4098, 0.4017, 0.3659, 0.3084],
     "note": "About, version “photographs”. The published portrait, hindusaints.org/media/media/2026-08-01/sri-ramani-mohan-chakrabarti-bholanath-portrait-e39fe700-b55e-4345-8a4d-2f1ea2ee2f23.jpg. The study has it in 666 × 790 px. The page may as well use the portrait of the saint's own record. Only 666 × 790 px: a larger original is needed."
-  },
-  "/art/scenes/about-lahiri-mahasaya.webp": {
-    "width": 875,
-    "height": 1057,
-    "alt": "Lahiri Mahasaya sits cross-legged and bare-chested, his hands folded in his lap. Old photograph.",
-    "kind": "photograph",
-    "face": [0.5197, 0.2059, 0.203, 0.1681],
-    "note": "About, version “photographs”. The published portrait, hindusaints.org/media/media/2026-08-02/sri-lahiri-mahasaya-portrait-d6732d60-dae0-476b-a855-efe136e68b60.jpg. The study has it in 829 × 1000 px. The page may as well use the portrait of the saint's own record. Only 875 × 1057 px: a larger original is needed."
-  },
-  "/art/scenes/cave.webp": {
-    "width": 920,
-    "height": 613,
-    "alt": "View out of a dark cave over still water. Small oil lamps burn on the rocks on both sides.",
-    "kind": "scene",
-    "focus": { "x": 50, "y": 55 },
-    "note": "The study's quiet page (#quiet): cave.webp. Made for the study. Only 920 × 613 px: a larger original is needed."
   },
   "/art/prints/vraj-2.webp": {
     "width": 1254,
@@ -1137,14 +703,6 @@
     "width": 1254,
     "height": 1254,
     "alt": "Wooden sandals with three white flowers on a stone at the edge of a path. Far off, somebody in white walks away through the fields towards the rising sun.",
-    "kind": "scene",
-    "focus": { "x": 50, "y": 50 },
-    "note": "Painted for this site with an image model on 26 December 2026. No saint is portrayed."
-  },
-  "/art/journal/what-love-needs-in-the-moment-3.webp": {
-    "width": 1254,
-    "height": 1254,
-    "alt": "A carved low table under a flowering tree by a river: a half-strung garland, sandalwood paste, a mirror, a yellow cloth and a peacock feather. Two anklets lie in the grass, and a boat hung with flowers waits at the bank.",
     "kind": "scene",
     "focus": { "x": 50, "y": 50 },
     "note": "Painted for this site with an image model on 26 December 2026. No saint is portrayed."
@@ -1730,246 +1288,6 @@
     "kind": "photograph",
     "focus": { "x": 50, "y": 18 },
     "note": "From the archive of hindusaints.org. Cut out of its background and printed in one ink on 26 December 2026. Nothing about the person was changed."
-  },
-  "/art/journal/the-oneness.webp": {
-    "width": 1254,
-    "height": 1254,
-    "alt": "Many pots and bowls of water stand in a courtyard at night, and the same moon shines in each of them.",
-    "kind": "scene",
-    "focus": { "x": 50, "y": 50 },
-    "note": "Painted for this site with an image model on 26 December 2026. No saint is portrayed."
-  },
-  "/art/journal/the-path-of-action-with-awareness.webp": {
-    "width": 1254,
-    "height": 1254,
-    "alt": "A folded cloth and a small lamp on a stone under a banyan tree, beside a river that comes from snowy mountains.",
-    "kind": "scene",
-    "focus": { "x": 50, "y": 50 },
-    "note": "Painted for this site with an image model on 26 December 2026. No saint is portrayed."
-  },
-  "/art/journal/the-land-where-he-walked.webp": {
-    "width": 1254,
-    "height": 1254,
-    "alt": "Footprints lead along a sandy river bank. A peacock sits on a kadamba branch above them, and temples rise in the mist.",
-    "kind": "scene",
-    "focus": { "x": 50, "y": 50 },
-    "note": "Painted for this site with an image model on 26 December 2026. No saint is portrayed."
-  },
-  "/art/journal/the-ones-who-followed-the-call.webp": {
-    "width": 1254,
-    "height": 1254,
-    "alt": "A turban, embroidered shoes and a velvet cushion lie beside a forest path, and bare footprints lead away from them.",
-    "kind": "scene",
-    "focus": { "x": 50, "y": 50 },
-    "note": "Painted for this site with an image model on 26 December 2026. No saint is portrayed."
-  },
-  "/art/journal/marriages-that-became-missions.webp": {
-    "width": 1254,
-    "height": 1254,
-    "alt": "Two pairs of wooden sandals, one large and one small, stand before an open door where two lamps burn.",
-    "kind": "scene",
-    "focus": { "x": 50, "y": 50 },
-    "note": "Painted for this site with an image model on 26 December 2026. No saint is portrayed."
-  },
-  "/art/journal/the-many-faces-of-holy-freedom.webp": {
-    "width": 1254,
-    "height": 1254,
-    "alt": "A brown dog sleeps on a country road at dawn, beside a stick and a bowl turned upside down.",
-    "kind": "scene",
-    "focus": { "x": 50, "y": 50 },
-    "note": "Painted for this site with an image model on 26 December 2026. No saint is portrayed."
-  },
-  "/art/journal/one-being-countless-faces.webp": {
-    "width": 1254,
-    "height": 1254,
-    "alt": "Two doves, a deer, a snake and a lotus around an old tree by the water, under a full moon.",
-    "kind": "scene",
-    "focus": { "x": 50, "y": 50 },
-    "note": "Painted for this site with an image model on 26 December 2026. No saint is portrayed."
-  },
-  "/art/journal/the-ones-who-found-him-in-his-name.webp": {
-    "width": 1254,
-    "height": 1254,
-    "alt": "A clay drum and a pair of cymbals lie on a mat in a courtyard full of footprints.",
-    "kind": "scene",
-    "focus": { "x": 50, "y": 50 },
-    "note": "Painted for this site with an image model on 26 December 2026. No saint is portrayed."
-  },
-  "/art/journal/generations-of-grace.webp": {
-    "width": 1254,
-    "height": 1254,
-    "alt": "Stacks of bound books fill a dark room. One lies open beside a lamp, filled with red writing.",
-    "kind": "scene",
-    "focus": { "x": 50, "y": 50 },
-    "note": "Painted for this site with an image model on 26 December 2026. No saint is portrayed."
-  },
-  "/art/journal/let-me-serve.webp": {
-    "width": 1254,
-    "height": 1254,
-    "alt": "A brick with two footprints lies on a river bank at dusk. A temple stands on the other side.",
-    "kind": "scene",
-    "focus": { "x": 50, "y": 50 },
-    "note": "Painted for this site with an image model on 26 December 2026. No saint is portrayed."
-  },
-  "/art/journal/in-the-shelter-of-the-name.webp": {
-    "width": 1254,
-    "height": 1254,
-    "alt": "A string of prayer beads hangs on an old hollow tree by the sea, with a mat between its roots.",
-    "kind": "scene",
-    "focus": { "x": 50, "y": 50 },
-    "note": "Painted for this site with an image model on 26 December 2026. No saint is portrayed."
-  },
-  "/art/journal/the-sweetest-service.webp": {
-    "width": 1254,
-    "height": 1254,
-    "alt": "A tigress lies with two cubs before a cave in the rain. A pot of milk stands on a stone.",
-    "kind": "scene",
-    "focus": { "x": 50, "y": 50 },
-    "note": "Painted for this site with an image model on 26 December 2026. No saint is portrayed."
-  },
-  "/art/journal/the-teachings-of-radharamana-charan-das.webp": {
-    "width": 1254,
-    "height": 1254,
-    "alt": "Nine small leaf boats with flowers and a flame drift on dark water.",
-    "kind": "scene",
-    "focus": { "x": 50, "y": 50 },
-    "note": "Painted for this site with an image model on 26 December 2026. No saint is portrayed."
-  },
-  "/art/journal/in-the-service-of-the-lord.webp": {
-    "width": 1254,
-    "height": 1254,
-    "alt": "An orange scarf flies over a cliff and a deep valley under storm clouds.",
-    "kind": "scene",
-    "focus": { "x": 50, "y": 50 },
-    "note": "Painted for this site with an image model on 26 December 2026. No saint is portrayed."
-  },
-  "/art/journal/devotees-of-lord-ganesha.webp": {
-    "width": 1254,
-    "height": 1254,
-    "alt": "White modaks, red hibiscus and a small mouse on a leaf, on the steps of a temple at sunset.",
-    "kind": "scene",
-    "focus": { "x": 50, "y": 50 },
-    "note": "Painted for this site with an image model on 26 December 2026. No saint is portrayed."
-  },
-  "/art/journal/masters-of-kriya.webp": {
-    "width": 1254,
-    "height": 1254,
-    "alt": "Small lamps burn on the steps of a lane that leads down to the Ganges.",
-    "kind": "scene",
-    "focus": { "x": 50, "y": 50 },
-    "note": "Painted for this site with an image model on 26 December 2026. No saint is portrayed."
-  },
-  "/art/journal/disciples-of-mahavatar-babaji.webp": {
-    "width": 1254,
-    "height": 1254,
-    "alt": "Trails of footprints cross the snow from several sides to a cave that glows in the mountains.",
-    "kind": "scene",
-    "focus": { "x": 50, "y": 50 },
-    "note": "Painted for this site with an image model on 26 December 2026. No saint is portrayed."
-  },
-  "/art/journal/women-of-kriya.webp": {
-    "width": 1254,
-    "height": 1254,
-    "alt": "A cloth cradle swings in a quiet room beside a lamp, its veil lifted by the wind.",
-    "kind": "scene",
-    "focus": { "x": 50, "y": 50 },
-    "note": "Painted for this site with an image model on 26 December 2026. No saint is portrayed."
-  },
-  "/art/journal/the-18-siddhars.webp": {
-    "width": 1254,
-    "height": 1254,
-    "alt": "Bundles of palm leaves and a mortar with herbs lie on a rock above the sea.",
-    "kind": "scene",
-    "focus": { "x": 50, "y": 50 },
-    "note": "Painted for this site with an image model on 26 December 2026. No saint is portrayed."
-  },
-  "/art/journal/a-living-tradition.webp": {
-    "width": 1254,
-    "height": 1254,
-    "alt": "A white swan swims among lotuses toward the rising sun.",
-    "kind": "scene",
-    "focus": { "x": 50, "y": 50 },
-    "note": "Painted for this site with an image model on 26 December 2026. No saint is portrayed."
-  },
-  "/art/journal/the-man-and-his-mission.webp": {
-    "width": 1254,
-    "height": 1254,
-    "alt": "A fire burns in the corner of an old mud-walled mosque at night, with lamps around it and rain outside.",
-    "kind": "scene",
-    "focus": { "x": 50, "y": 50 },
-    "note": "Painted for this site with an image model on 26 December 2026. No saint is portrayed."
-  },
-  "/art/journal/many-lives-many-ways-one-devotion.webp": {
-    "width": 1254,
-    "height": 1254,
-    "alt": "Five different boats, each with a small light, cross the Ganges toward a white temple.",
-    "kind": "scene",
-    "focus": { "x": 50, "y": 50 },
-    "note": "Painted for this site with an image model on 26 December 2026. No saint is portrayed."
-  },
-  "/art/journal/the-devotees-of-shirdi-sai-baba.webp": {
-    "width": 1254,
-    "height": 1254,
-    "alt": "Nine pairs of shoes, all different, wait on the step before an open door.",
-    "kind": "scene",
-    "focus": { "x": 50, "y": 50 },
-    "note": "Painted for this site with an image model on 26 December 2026. No saint is portrayed."
-  },
-  "/art/journal/the-companions-of-divine-love.webp": {
-    "width": 1254,
-    "height": 1254,
-    "alt": "Garlands, a mirror, a peacock fan and a veena lie ready on a low table by the river in the moonlight.",
-    "kind": "scene",
-    "focus": { "x": 50, "y": 50 },
-    "note": "Painted for this site with an image model on 26 December 2026. No saint is portrayed."
-  },
-  "/art/journal/gopis-sakhis-and-manjaris.webp": {
-    "width": 1254,
-    "height": 1254,
-    "alt": "A tulsi plant in a clay pot stands in a courtyard under the full moon, with a flute beside it.",
-    "kind": "scene",
-    "focus": { "x": 50, "y": 50 },
-    "note": "Painted for this site with an image model on 26 December 2026. No saint is portrayed."
-  },
-  "/art/journal/a-life-in-divine-conversations.webp": {
-    "width": 1254,
-    "height": 1254,
-    "alt": "A small hut of leaves on a hill above the Yamuna, with a patched quilt and two flat breads on a leaf.",
-    "kind": "scene",
-    "focus": { "x": 50, "y": 50 },
-    "note": "Painted for this site with an image model on 26 December 2026. No saint is portrayed."
-  },
-  "/art/journal/a-lifetime-of-loving-service.webp": {
-    "width": 1254,
-    "height": 1254,
-    "alt": "Twelve smooth black stones lie in an open basket in a window at dawn, with tiny silk clothes beside them.",
-    "kind": "scene",
-    "focus": { "x": 50, "y": 50 },
-    "note": "Painted for this site with an image model on 26 December 2026. No saint is portrayed."
-  },
-  "/art/journal/at-the-gurus-feet.webp": {
-    "width": 1254,
-    "height": 1254,
-    "alt": "A low desk with palm leaves and a pen stands under an old tree, with a fan and a pot of sweet rice beside it.",
-    "kind": "scene",
-    "focus": { "x": 50, "y": 50 },
-    "note": "Painted for this site with an image model on 26 December 2026. No saint is portrayed."
-  },
-  "/art/journal/sweet-like-sugar-and-brave-like-steel.webp": {
-    "width": 1254,
-    "height": 1254,
-    "alt": "A steel sword lies across an iron bowl of water in which white sugar drops dissolve.",
-    "kind": "scene",
-    "focus": { "x": 50, "y": 50 },
-    "note": "Painted for this site with an image model on 26 December 2026. No saint is portrayed."
-  },
-  "/art/journal/a-heart-drawn-to-sri-ram.webp": {
-    "width": 1254,
-    "height": 1254,
-    "alt": "An old book lies open at a window, and a road leads over the hills into the evening.",
-    "kind": "scene",
-    "focus": { "x": 50, "y": 50 },
-    "note": "Painted for this site with an image model on 26 December 2026. No saint is portrayed."
   },
   "/art/films/till-death-do-us-part.webp": {
     "width": 720,
@@ -2703,5 +2021,1226 @@
     "kind": "print",
     "focus": { "x": 55, "y": 55 },
     "note": "Painted for this site with an image model on 26 December 2026, in the manner of the study's prints. Not an old print. Building and landscape need a check against real pictures before publication."
+  },
+  "/art/land/dawn-hills.webp": {
+    "width": 2172,
+    "height": 724,
+    "alt": "",
+    "kind": "scene",
+    "note": "Hills at dawn. A layer of the landscapes that move (lib/design/landscape.ts), its ends torn in the file. Painted for this site, no real place. Design package of 26 December 2026: art/dawn-hills.webp."
+  },
+  "/art/land/dawn-ground.webp": {
+    "width": 2172,
+    "height": 724,
+    "alt": "",
+    "kind": "scene",
+    "note": "The ground a temple stands on, at dawn. A layer of the landscapes that move (lib/design/landscape.ts), its ends torn in the file. Painted for this site, no real place. Design package of 26 December 2026: art/dawn-ground.webp."
+  },
+  "/art/land/dawn-tree.webp": {
+    "width": 1254,
+    "height": 1254,
+    "alt": "",
+    "kind": "scene",
+    "note": "A tree at dawn. A layer of the landscapes that move (lib/design/landscape.ts). Painted for this site, no real place. Design package of 26 December 2026: art/dawn-tree.webp."
+  },
+  "/art/land/dawn-temple.webp": {
+    "width": 1536,
+    "height": 1024,
+    "alt": "",
+    "kind": "scene",
+    "note": "A temple with steps and a wall, at dawn. A layer of the landscapes that move (lib/design/landscape.ts). Painted for this site, no real place. Design package of 26 December 2026: art/dawn-temple.webp."
+  },
+  "/art/land/dawn-flag.webp": {
+    "width": 1774,
+    "height": 888,
+    "alt": "",
+    "kind": "scene",
+    "note": "The cloth of an orange flag. A layer of the landscapes that move (lib/design/landscape.ts). Painted for this site, no real place. Design package of 26 December 2026: art/dawn-flag.webp."
+  },
+  "/art/land/dawn-field.webp": {
+    "width": 2172,
+    "height": 724,
+    "alt": "",
+    "kind": "scene",
+    "note": "Wheat in front of everything, at dawn. A layer of the landscapes that move (lib/design/landscape.ts), its ends torn in the file. Painted for this site, no real place. Design package of 26 December 2026: art/dawn-field.webp."
+  },
+  "/art/land/day-far.webp": {
+    "width": 2172,
+    "height": 724,
+    "alt": "",
+    "kind": "scene",
+    "note": "The far shore of a pond by day. A layer of the landscapes that move (lib/design/landscape.ts), its ends torn in the file. Painted for this site, no real place. Design package of 26 December 2026: art/day-far.webp."
+  },
+  "/art/land/day-water.webp": {
+    "width": 2172,
+    "height": 724,
+    "alt": "",
+    "kind": "scene",
+    "note": "Water with lotus leaves by day. A layer of the landscapes that move (lib/design/landscape.ts), its ends torn in the file. Painted for this site, no real place. Design package of 26 December 2026: art/day-water.webp."
+  },
+  "/art/land/day-lotus.webp": {
+    "width": 1254,
+    "height": 1254,
+    "alt": "",
+    "kind": "scene",
+    "note": "A large lotus close to the eye. A layer of the landscapes that move (lib/design/landscape.ts), its right side torn in the file. Painted for this site, no real place. Design package of 26 December 2026: art/day-lotus.webp."
+  },
+  "/art/land/day-print.webp": {
+    "width": 900,
+    "height": 1124,
+    "alt": "",
+    "kind": "scene",
+    "note": "The Lotus Pond by day, a whole print. A layer of the landscapes that move (lib/design/landscape.ts). Painted for this site, no real place. Design package of 26 December 2026: art/day-print.webp."
+  },
+  "/art/land/dusk-far.webp": {
+    "width": 2172,
+    "height": 724,
+    "alt": "",
+    "kind": "scene",
+    "note": "Trees far away at dusk. A layer of the landscapes that move (lib/design/landscape.ts), its ends torn in the file. Painted for this site, no real place. Design package of 26 December 2026: art/dusk-far.webp."
+  },
+  "/art/land/dusk-river.webp": {
+    "width": 2172,
+    "height": 724,
+    "alt": "",
+    "kind": "scene",
+    "note": "A river between trees at dusk. A layer of the landscapes that move (lib/design/landscape.ts), its ends torn in the file. Painted for this site, no real place. Design package of 26 December 2026: art/dusk-river.webp."
+  },
+  "/art/land/dusk-tree.webp": {
+    "width": 1920,
+    "height": 1024,
+    "alt": "",
+    "kind": "scene",
+    "note": "A peacock in a tree, for wide windows. A layer of the landscapes that move (lib/design/landscape.ts). Its right side, which was cut straight, is torn in the file. Painted for this site, no real place. Design package of 26 December 2026: art/dusk-tree.webp."
+  },
+  "/art/land/dusk-tall.webp": {
+    "width": 1024,
+    "height": 1536,
+    "alt": "",
+    "kind": "scene",
+    "note": "A peacock in a tree, for tall windows. A layer of the landscapes that move (lib/design/landscape.ts). Its right side, which was cut straight, is torn in the file. Painted for this site, no real place. Design package of 26 December 2026: art/dusk-tall.webp."
+  },
+  "/art/land/sea-far.webp": {
+    "width": 2172,
+    "height": 724,
+    "alt": "",
+    "kind": "scene",
+    "note": "The sea at night, further away. A layer of the landscapes that move (lib/design/landscape.ts), its ends torn in the file. Painted for this site, no real place. Design package of 26 December 2026: art/sea-far.webp."
+  },
+  "/art/land/sea-near.webp": {
+    "width": 2172,
+    "height": 724,
+    "alt": "",
+    "kind": "scene",
+    "note": "Waves close to the eye, at night. A layer of the landscapes that move (lib/design/landscape.ts), its ends torn in the file. Painted for this site, no real place. Design package of 26 December 2026: art/sea-near.webp."
+  },
+  "/art/land/night-leaves.webp": {
+    "width": 1536,
+    "height": 1024,
+    "alt": "",
+    "kind": "scene",
+    "note": "Leaves of a pipal tree at night, for wide windows. A layer of the landscapes that move (lib/design/landscape.ts). Its right side, which was cut straight, is torn in the file. Painted for this site, no real place. Design package of 26 December 2026: art/night-leaves.webp."
+  },
+  "/art/land/night-tall.webp": {
+    "width": 1024,
+    "height": 1536,
+    "alt": "",
+    "kind": "scene",
+    "note": "Leaves of a pipal tree at night, for tall windows. A layer of the landscapes that move (lib/design/landscape.ts). Its right side, which was cut straight, is torn in the file. Painted for this site, no real place. Design package of 26 December 2026: art/night-tall.webp."
+  },
+  "/art/posters/essays/a-heart-drawn-to-sri-ram.webp": {
+    "width": 1200,
+    "height": 1800,
+    "alt": "A red and golden bow, drawn, with an arrow that points up.",
+    "kind": "scene",
+    "focus": { "x": 50, "y": 10 },
+    "note": "Painted for this site with an image model on 26 December 2026. No saint is portrayed."
+  },
+  "/art/posters/essays/a-life-in-divine-conversations.webp": {
+    "width": 1200,
+    "height": 1800,
+    "alt": "Coarse white salt on a large green leaf.",
+    "kind": "scene",
+    "focus": { "x": 50, "y": 14 },
+    "note": "Painted for this site with an image model on 26 December 2026. No saint is portrayed."
+  },
+  "/art/posters/essays/a-lifetime-of-loving-service.webp": {
+    "width": 1200,
+    "height": 1800,
+    "alt": "A black shaligram stone. In its opening lies a golden spiral, and on it a tulsi leaf.",
+    "kind": "scene",
+    "focus": { "x": 50, "y": 12 },
+    "note": "Painted for this site with an image model on 26 December 2026. No saint is portrayed."
+  },
+  "/art/posters/essays/a-living-tradition.webp": {
+    "width": 1200,
+    "height": 1800,
+    "alt": "Swami Vivekananda, with a turban, looks to the side. Old photograph.",
+    "kind": "photograph",
+    "focus": { "x": 50, "y": 20 },
+    "note": "From the archive of hindusaints.org. Cut out of its background and printed in one ink on 26 December 2026. Nothing about the person was changed."
+  },
+  "/art/posters/essays/at-the-gurus-feet.webp": {
+    "width": 1200,
+    "height": 1800,
+    "alt": "A broom of long golden grass, tied with a red thread.",
+    "kind": "scene",
+    "focus": { "x": 50, "y": 12 },
+    "note": "Painted for this site with an image model on 26 December 2026. No saint is portrayed."
+  },
+  "/art/posters/essays/devotees-of-lord-ganesha.webp": {
+    "width": 1200,
+    "height": 1800,
+    "alt": "A mouse sits up and holds a modak, the sweet that Ganesha loves.",
+    "kind": "scene",
+    "focus": { "x": 50, "y": 20 },
+    "note": "Painted for this site with an image model on 26 December 2026. No saint is portrayed."
+  },
+  "/art/posters/essays/disciples-of-mahavatar-babaji.webp": {
+    "width": 1200,
+    "height": 1800,
+    "alt": "Yogi S. A. A. Ramaiah, with a long white beard, looks at us. Behind him, a mountain in one red brushstroke. Photograph.",
+    "kind": "photograph",
+    "focus": { "x": 50, "y": 28 },
+    "note": "From the archive of hindusaints.org. Cut out of its background and printed in one ink on 26 December 2026. Nothing about the person was changed. The brushstroke behind it was painted with an image model."
+  },
+  "/art/posters/essays/generations-of-grace.webp": {
+    "width": 1200,
+    "height": 1800,
+    "alt": "A high stack of old notebooks bound in cloth, tied with a white string.",
+    "kind": "scene",
+    "focus": { "x": 50, "y": 14 },
+    "note": "Painted for this site with an image model on 26 December 2026. No saint is portrayed."
+  },
+  "/art/posters/essays/gopis-sakhis-and-manjaris.webp": {
+    "width": 1200,
+    "height": 1800,
+    "alt": "A branch of tulsi with small lilac blossoms.",
+    "kind": "scene",
+    "focus": { "x": 50, "y": 24 },
+    "note": "Painted for this site with an image model on 26 December 2026. No saint is portrayed."
+  },
+  "/art/posters/essays/in-the-service-of-the-lord.webp": {
+    "width": 1200,
+    "height": 1800,
+    "alt": "A long orange cloth blows in the wind.",
+    "kind": "scene",
+    "focus": { "x": 50, "y": 20 },
+    "note": "Painted for this site with an image model on 26 December 2026. No saint is portrayed."
+  },
+  "/art/posters/essays/in-the-shelter-of-the-name.webp": {
+    "width": 1200,
+    "height": 1800,
+    "alt": "Brahmachaitanya Gondavalekar Maharaj, with garlands and a mala, sits upright. Old photograph.",
+    "kind": "photograph",
+    "focus": { "x": 50, "y": 14 },
+    "note": "From the archive of hindusaints.org. Cut out of its background and printed in one ink on 26 December 2026. Nothing about the person was changed."
+  },
+  "/art/posters/essays/let-me-serve.webp": {
+    "width": 1200,
+    "height": 1800,
+    "alt": "An old brick, worn hollow in the middle. A sprig of tulsi lies on it.",
+    "kind": "scene",
+    "focus": { "x": 50, "y": 34 },
+    "note": "Painted for this site with an image model on 26 December 2026. No saint is portrayed."
+  },
+  "/art/posters/essays/many-lives-many-ways-one-devotion.webp": {
+    "width": 1200,
+    "height": 1800,
+    "alt": "Twelve young monks and friends, some standing and some sitting in front of them. Old photograph.",
+    "kind": "photograph",
+    "credit": "Photographer unknown, 1887. Public domain",
+    "origin": "https://commons.wikimedia.org/wiki/File:Vivekananda_Baranagar_1887.jpg",
+    "focus": { "x": 50, "y": 30 },
+    "note": "Swami Vivekananda and his brother disciples at Baranagar Math on 30 January 1887. Cut out of its background and printed in one ink on 26 December 2026. Nothing about the person was changed."
+  },
+  "/art/posters/essays/marriages-that-became-missions.webp": {
+    "width": 1200,
+    "height": 1800,
+    "alt": "A red cloth and a white one, tied together in a knot.",
+    "kind": "scene",
+    "focus": { "x": 50, "y": 8 },
+    "note": "Painted for this site with an image model on 26 December 2026. No saint is portrayed."
+  },
+  "/art/posters/essays/masters-of-kriya.webp": {
+    "width": 1200,
+    "height": 1800,
+    "alt": "Paramahansa Yogananda, his long dark hair loose, looks at us. Old photograph.",
+    "kind": "photograph",
+    "focus": { "x": 50, "y": 30 },
+    "note": "From the archive of hindusaints.org. Cut out of its background and printed in one ink on 26 December 2026. Nothing about the person was changed."
+  },
+  "/art/posters/essays/one-being-countless-faces.webp": {
+    "width": 1200,
+    "height": 1800,
+    "alt": "The moon. One side of it is lit, and the whole of it can be seen.",
+    "kind": "scene",
+    "focus": { "x": 50, "y": 16 },
+    "note": "Painted for this site with an image model on 26 December 2026. No saint is portrayed."
+  },
+  "/art/posters/essays/sweet-like-sugar-and-brave-like-steel.webp": {
+    "width": 1200,
+    "height": 1800,
+    "alt": "A double-edged sword stands in a dark iron bowl of water with white sweets in it.",
+    "kind": "scene",
+    "focus": { "x": 50, "y": 22 },
+    "note": "Painted for this site with an image model on 26 December 2026. No saint is portrayed."
+  },
+  "/art/posters/essays/the-18-siddhars.webp": {
+    "width": 1200,
+    "height": 1800,
+    "alt": "A golden cobra raises its hood. Small jewels shine on it.",
+    "kind": "scene",
+    "focus": { "x": 50, "y": 16 },
+    "note": "Painted for this site with an image model on 26 December 2026. No saint is portrayed."
+  },
+  "/art/posters/essays/the-companions-of-divine-love.webp": {
+    "width": 1200,
+    "height": 1800,
+    "alt": "A veena painted with golden leaves.",
+    "kind": "scene",
+    "focus": { "x": 50, "y": 24 },
+    "note": "Painted for this site with an image model on 26 December 2026. No saint is portrayed."
+  },
+  "/art/posters/essays/the-devotees-of-shirdi-sai-baba.webp": {
+    "width": 1200,
+    "height": 1800,
+    "alt": "A basket with flat breads, aubergines, green chilies, an onion and fresh leaves.",
+    "kind": "scene",
+    "focus": { "x": 50, "y": 22 },
+    "note": "Painted for this site with an image model on 26 December 2026. No saint is portrayed."
+  },
+  "/art/posters/essays/the-land-where-he-walked.webp": {
+    "width": 1200,
+    "height": 1800,
+    "alt": "A peacock looks back over its long tail.",
+    "kind": "scene",
+    "focus": { "x": 50, "y": 14 },
+    "note": "Painted for this site with an image model on 26 December 2026. No saint is portrayed."
+  },
+  "/art/posters/essays/the-man-and-his-mission.webp": {
+    "width": 1200,
+    "height": 1800,
+    "alt": "Shirdi Sai Baba, with a cloth tied around his head, rests his head on his hand and looks at us. Old photograph.",
+    "kind": "photograph",
+    "focus": { "x": 50, "y": 26 },
+    "note": "From the archive of hindusaints.org. Cut out of its background and printed in one ink on 26 December 2026. Nothing about the person was changed."
+  },
+  "/art/posters/essays/the-many-faces-of-holy-freedom.webp": {
+    "width": 1200,
+    "height": 1800,
+    "alt": "A red and white kite flies on a loose string.",
+    "kind": "scene",
+    "focus": { "x": 50, "y": 14 },
+    "note": "Painted for this site with an image model on 26 December 2026. No saint is portrayed."
+  },
+  "/art/posters/essays/the-oneness.webp": {
+    "width": 1200,
+    "height": 1800,
+    "alt": "One red brushstroke closes into a ring.",
+    "kind": "scene",
+    "focus": { "x": 50, "y": 30 },
+    "note": "Painted for this site with an image model on 26 December 2026. No saint is portrayed."
+  },
+  "/art/posters/essays/the-ones-who-followed-the-call.webp": {
+    "width": 1200,
+    "height": 1800,
+    "alt": "A red turban with a jewel has come undone. Its end hangs down.",
+    "kind": "scene",
+    "focus": { "x": 50, "y": 24 },
+    "note": "Painted for this site with an image model on 26 December 2026. No saint is portrayed."
+  },
+  "/art/posters/essays/the-ones-who-found-him-in-his-name.webp": {
+    "width": 1200,
+    "height": 1800,
+    "alt": "A clay drum with a red strap, seen from its larger side.",
+    "kind": "scene",
+    "focus": { "x": 50, "y": 24 },
+    "note": "Painted for this site with an image model on 26 December 2026. No saint is portrayed."
+  },
+  "/art/posters/essays/the-path-of-action-with-awareness.webp": {
+    "width": 1200,
+    "height": 1800,
+    "alt": "A young pipal tree with all of its fine white roots.",
+    "kind": "scene",
+    "focus": { "x": 50, "y": 14 },
+    "note": "Painted for this site with an image model on 26 December 2026. No saint is portrayed."
+  },
+  "/art/posters/essays/the-sweetest-service.webp": {
+    "width": 1200,
+    "height": 1800,
+    "alt": "Two tiger cubs play with each other.",
+    "kind": "scene",
+    "focus": { "x": 50, "y": 32 },
+    "note": "Painted for this site with an image model on 26 December 2026. No saint is portrayed."
+  },
+  "/art/posters/essays/the-teachings-of-radharamana-charan-das.webp": {
+    "width": 1200,
+    "height": 1800,
+    "alt": "A small clay lamp burns in a bowl of leaves, among rose petals and jasmine.",
+    "kind": "scene",
+    "focus": { "x": 50, "y": 24 },
+    "note": "Painted for this site with an image model on 26 December 2026. No saint is portrayed."
+  },
+  "/art/posters/essays/what-love-needs-in-the-moment.webp": {
+    "width": 1200,
+    "height": 1800,
+    "alt": "A round red hand fan with embroidered flowers and a yellow frill.",
+    "kind": "scene",
+    "focus": { "x": 50, "y": 14 },
+    "note": "Painted for this site with an image model on 26 December 2026. No saint is portrayed."
+  },
+  "/art/posters/essays/women-of-kriya.webp": {
+    "width": 1200,
+    "height": 1800,
+    "alt": "A tall brass lamp with one small flame.",
+    "kind": "scene",
+    "focus": { "x": 50, "y": 16 },
+    "note": "Painted for this site with an image model on 26 December 2026. No saint is portrayed."
+  },
+  "/art/rooms/shirdi-dawn.webp": {
+    "width": 1774,
+    "height": 887,
+    "alt": "A painting of Shirdi Sai Baba from behind, sitting under a neem tree and looking over the water to Shirdi",
+    "kind": "scene",
+    "focus": { "x": 72, "y": 55 },
+    "note": "From the design package of 26 December 2026 (art/in-sai-dawn.webp). Painted for this site with an image model: an idea of Shirdi, not a record of the place. The saint is seen from behind and has no face."
+  },
+  "/art/rooms/shirdi-dusk.webp": {
+    "width": 1774,
+    "height": 887,
+    "alt": "A painting of Shirdi Sai Baba from behind, sitting under a neem tree and looking over the water to Shirdi",
+    "kind": "scene",
+    "focus": { "x": 72, "y": 55 },
+    "note": "From the design package of 26 December 2026 (art/in-sai-dusk.webp). Painted for this site with an image model: an idea of Shirdi, not a record of the place. The saint is seen from behind and has no face."
+  },
+  "/art/rooms/shirdi-night.webp": {
+    "width": 1774,
+    "height": 887,
+    "alt": "A painting of Shirdi Sai Baba from behind, sitting under a neem tree and looking over the water to Shirdi",
+    "kind": "scene",
+    "focus": { "x": 72, "y": 55 },
+    "note": "From the design package of 26 December 2026 (art/in-sai-night.webp). Painted for this site with an image model: an idea of Shirdi, not a record of the place. The saint is seen from behind and has no face."
+  },
+  "/art/rooms/dakshineswar-dawn.webp": {
+    "width": 1774,
+    "height": 887,
+    "alt": "A painting of Sri Ramakrishna from behind, sitting under a banyan and looking over the Ganga to the Kali temple of Dakshineswar",
+    "kind": "scene",
+    "focus": { "x": 72, "y": 55 },
+    "note": "From the design package of 26 December 2026 (art/in-ram-dawn.webp). Painted for this site with an image model: an idea of Dakshineswar, not a record of the place. The saint is seen from behind and has no face."
+  },
+  "/art/rooms/dakshineswar-dusk.webp": {
+    "width": 1774,
+    "height": 887,
+    "alt": "A painting of Sri Ramakrishna from behind, sitting under a banyan and looking over the Ganga to the Kali temple of Dakshineswar",
+    "kind": "scene",
+    "focus": { "x": 72, "y": 55 },
+    "note": "From the design package of 26 December 2026 (art/in-ram-dusk.webp). Painted for this site with an image model: an idea of Dakshineswar, not a record of the place. The saint is seen from behind and has no face."
+  },
+  "/art/rooms/dakshineswar-night.webp": {
+    "width": 1774,
+    "height": 887,
+    "alt": "A painting of Sri Ramakrishna from behind, sitting under a banyan and looking over the Ganga to the Kali temple of Dakshineswar",
+    "kind": "scene",
+    "focus": { "x": 72, "y": 55 },
+    "note": "From the design package of 26 December 2026 (art/in-ram-night.webp). Painted for this site with an image model: an idea of Dakshineswar, not a record of the place. The saint is seen from behind and has no face."
+  },
+  "/art/rooms/manasarovar-dawn.webp": {
+    "width": 1774,
+    "height": 887,
+    "alt": "A painting of Anandamayi Ma from behind, sitting on the shore of Lake Manasarovar and looking toward Mount Kailash",
+    "kind": "scene",
+    "focus": { "x": 72, "y": 55 },
+    "note": "From the design package of 26 December 2026 (art/in-ma-dawn.webp). Painted for this site with an image model: an idea of Manasarovar, not a record of the place. The saint is seen from behind and has no face."
+  },
+  "/art/rooms/manasarovar-dusk.webp": {
+    "width": 1774,
+    "height": 887,
+    "alt": "A painting of Anandamayi Ma from behind, sitting on the shore of Lake Manasarovar and looking toward Mount Kailash",
+    "kind": "scene",
+    "focus": { "x": 72, "y": 55 },
+    "note": "From the design package of 26 December 2026 (art/in-ma-dusk.webp). Painted for this site with an image model: an idea of Manasarovar, not a record of the place. The saint is seen from behind and has no face."
+  },
+  "/art/rooms/manasarovar-night.webp": {
+    "width": 1774,
+    "height": 887,
+    "alt": "A painting of Anandamayi Ma from behind, sitting on the shore of Lake Manasarovar and looking toward Mount Kailash",
+    "kind": "scene",
+    "focus": { "x": 72, "y": 55 },
+    "note": "From the design package of 26 December 2026 (art/in-ma-night.webp). Painted for this site with an image model: an idea of Manasarovar, not a record of the place. The saint is seen from behind and has no face."
+  },
+  "/art/rooms/puri-dawn.webp": {
+    "width": 1774,
+    "height": 887,
+    "alt": "A painting of Sitaramdas Omkarnath from behind, sitting by the water at Puri and looking toward the temple of Jagannath",
+    "kind": "scene",
+    "focus": { "x": 72, "y": 55 },
+    "note": "From the design package of 26 December 2026 (art/in-sitaram-dawn.webp). Painted for this site with an image model: an idea of Puri, not a record of the place. The saint is seen from behind and has no face."
+  },
+  "/art/rooms/puri-dusk.webp": {
+    "width": 1774,
+    "height": 887,
+    "alt": "A painting of Sitaramdas Omkarnath from behind, sitting by the water at Puri and looking toward the temple of Jagannath",
+    "kind": "scene",
+    "focus": { "x": 72, "y": 55 },
+    "note": "From the design package of 26 December 2026 (art/in-sitaram-dusk.webp). Painted for this site with an image model: an idea of Puri, not a record of the place. The saint is seen from behind and has no face."
+  },
+  "/art/rooms/puri-night.webp": {
+    "width": 1774,
+    "height": 887,
+    "alt": "A painting of Sitaramdas Omkarnath from behind, sitting by the water at Puri and looking toward the temple of Jagannath",
+    "kind": "scene",
+    "focus": { "x": 72, "y": 55 },
+    "note": "From the design package of 26 December 2026 (art/in-sitaram-night.webp). Painted for this site with an image model: an idea of Puri, not a record of the place. The saint is seen from behind and has no face."
+  },
+  "/art/pond/water-wide.webp": {
+    "width": 1672,
+    "height": 942,
+    "alt": "",
+    "kind": "scene",
+    "note": "From the design package of 26 December 2026 (art/pond-day-wide.webp). Painted for this site. No real place."
+  },
+  "/art/pond/water-tall.webp": {
+    "width": 941,
+    "height": 1672,
+    "alt": "",
+    "kind": "scene",
+    "note": "From the design package of 26 December 2026 (art/pond-day-tall.webp). Painted for this site. No real place. The same water for screens that are higher than wide."
+  },
+  "/art/pond/leaf-1.webp": {
+    "width": 460,
+    "height": 246,
+    "alt": "",
+    "kind": "scene",
+    "note": "From the design package of 26 December 2026 (art/pad-1.webp). Painted for this site. No real place."
+  },
+  "/art/pond/leaf-2.webp": {
+    "width": 460,
+    "height": 254,
+    "alt": "",
+    "kind": "scene",
+    "note": "From the design package of 26 December 2026 (art/pad-2.webp). Painted for this site. No real place."
+  },
+  "/art/pond/leaf-3.webp": {
+    "width": 460,
+    "height": 258,
+    "alt": "",
+    "kind": "scene",
+    "note": "From the design package of 26 December 2026 (art/pad-3.webp). Painted for this site. No real place."
+  },
+  "/art/pond/leaf-4.webp": {
+    "width": 460,
+    "height": 260,
+    "alt": "",
+    "kind": "scene",
+    "note": "From the design package of 26 December 2026 (art/pad-4.webp). Painted for this site. No real place."
+  },
+  "/art/pond/leaf-5.webp": {
+    "width": 460,
+    "height": 258,
+    "alt": "",
+    "kind": "scene",
+    "note": "From the design package of 26 December 2026 (art/pad-5.webp). Painted for this site. No real place."
+  },
+  "/art/pond/leaf-6.webp": {
+    "width": 460,
+    "height": 252,
+    "alt": "",
+    "kind": "scene",
+    "note": "From the design package of 26 December 2026 (art/pad-6.webp). Painted for this site. No real place."
+  },
+  "/art/pond/lotus-pink-bud.webp": {
+    "width": 640,
+    "height": 380,
+    "alt": "",
+    "kind": "scene",
+    "note": "From the design package of 26 December 2026 (art/lotus-pink.webp). Painted for this site. No real place. One of three on the same sheet, all cut alike, so one opens into the next."
+  },
+  "/art/pond/lotus-pink-half.webp": {
+    "width": 640,
+    "height": 380,
+    "alt": "",
+    "kind": "scene",
+    "note": "From the design package of 26 December 2026 (art/lotus-pink.webp). Painted for this site. No real place. One of three on the same sheet, all cut alike, so one opens into the next."
+  },
+  "/art/pond/lotus-pink-open.webp": {
+    "width": 640,
+    "height": 380,
+    "alt": "",
+    "kind": "scene",
+    "note": "From the design package of 26 December 2026 (art/lotus-pink.webp). Painted for this site. No real place. One of three on the same sheet, all cut alike, so one opens into the next."
+  },
+  "/art/pond/lotus-white-bud.webp": {
+    "width": 640,
+    "height": 380,
+    "alt": "",
+    "kind": "scene",
+    "note": "From the design package of 26 December 2026 (art/lotus-white.webp). Painted for this site. No real place. One of three on the same sheet, all cut alike, so one opens into the next."
+  },
+  "/art/pond/lotus-white-half.webp": {
+    "width": 640,
+    "height": 380,
+    "alt": "",
+    "kind": "scene",
+    "note": "From the design package of 26 December 2026 (art/lotus-white.webp). Painted for this site. No real place. One of three on the same sheet, all cut alike, so one opens into the next."
+  },
+  "/art/pond/lotus-white-open.webp": {
+    "width": 640,
+    "height": 380,
+    "alt": "",
+    "kind": "scene",
+    "note": "From the design package of 26 December 2026 (art/lotus-white.webp). Painted for this site. No real place. One of three on the same sheet, all cut alike, so one opens into the next."
+  },
+  "/art/portraits/sri-swami-vivekananda-photograph.webp": {
+    "width": 478,
+    "height": 636,
+    "alt": "Photograph of Swami Vivekananda in a dark turban and a light robe",
+    "kind": "photograph",
+    "focus": { "x": 50, "y": 18 },
+    "note": "From the design package of 26 December 2026 (art/sit-vivek.webp), cut and toned there. The portrait of the archive is a coloured print, so he is met with this photograph on /sit. Photographer and rights still to be confirmed."
+  },
+  "/art/ashtavinayak/figure-01.webp": {
+    "width": 900,
+    "height": 900,
+    "alt": "Mayureshwar, a red murti of Ganesha crowned with leaves and flowers. A peacock stands beside him.",
+    "kind": "painting",
+    "note": "The murti of Mayureshwar in the style of a print, cut out. It stands in the sun at its stop of the Ashtavinayak Yatra (lib/design/pilgrimages.ts). Painted for this site after the slides of 17 September 2026. Somebody who knows the murti should confirm face, hands and ornaments. Design package of 26 December 2026: art/fg-e1.webp."
+  },
+  "/art/ashtavinayak/figure-02.webp": {
+    "width": 900,
+    "height": 900,
+    "alt": "Siddhivinayak, a red murti of Ganesha seated under a golden arch, with white flowers at his feet.",
+    "kind": "painting",
+    "note": "The murti of Siddhivinayak in the style of a print, cut out. It stands in the sun at its stop of the Ashtavinayak Yatra (lib/design/pilgrimages.ts). Painted for this site after the slides of 17 September 2026. Somebody who knows the murti should confirm face, hands and ornaments. Design package of 26 December 2026: art/fg-e2.webp."
+  },
+  "/art/ashtavinayak/figure-03.webp": {
+    "width": 900,
+    "height": 900,
+    "alt": "Ballaleshwar, a broad red murti of Ganesha with a silver crown and a garland of flowers.",
+    "kind": "painting",
+    "note": "The murti of Ballaleshwar in the style of a print, cut out. It stands in the sun at its stop of the Ashtavinayak Yatra (lib/design/pilgrimages.ts). Painted for this site after the slides of 17 September 2026. Somebody who knows the murti should confirm face, hands and ornaments. Design package of 26 December 2026: art/fg-e3.webp."
+  },
+  "/art/ashtavinayak/figure-04.webp": {
+    "width": 900,
+    "height": 900,
+    "alt": "Varadvinayak, a red murti of Ganesha with leaves on his head and a long garland.",
+    "kind": "painting",
+    "note": "The murti of Varadvinayak in the style of a print, cut out. It stands in the sun at its stop of the Ashtavinayak Yatra (lib/design/pilgrimages.ts). Painted for this site after the slides of 17 September 2026. Somebody who knows the murti should confirm face, hands and ornaments. Design package of 26 December 2026: art/fg-e4.webp."
+  },
+  "/art/ashtavinayak/figure-05.webp": {
+    "width": 900,
+    "height": 900,
+    "alt": "Chintamani, a smooth red murti of Ganesha with a small garland above his eyes.",
+    "kind": "painting",
+    "note": "The murti of Chintamani in the style of a print, cut out. It stands in the sun at its stop of the Ashtavinayak Yatra (lib/design/pilgrimages.ts). Painted for this site after the slides of 17 September 2026. Somebody who knows the murti should confirm face, hands and ornaments. Design package of 26 December 2026: art/fg-e5.webp."
+  },
+  "/art/ashtavinayak/figure-06.webp": {
+    "width": 900,
+    "height": 900,
+    "alt": "Girijatmaj, a red murti of Ganesha shaped like the rock of his cave, with a long garland.",
+    "kind": "painting",
+    "note": "The murti of Girijatmaj in the style of a print, cut out. It stands in the sun at its stop of the Ashtavinayak Yatra (lib/design/pilgrimages.ts). Painted for this site after the slides of 17 September 2026. Somebody who knows the murti should confirm face, hands and ornaments. Design package of 26 December 2026: art/fg-e6.webp."
+  },
+  "/art/ashtavinayak/figure-07.webp": {
+    "width": 900,
+    "height": 900,
+    "alt": "Vighneshwar, a red murti of Ganesha set with small flowers, with a garland around his face.",
+    "kind": "painting",
+    "note": "The murti of Vighneshwar in the style of a print, cut out. It stands in the sun at its stop of the Ashtavinayak Yatra (lib/design/pilgrimages.ts). Painted for this site after the slides of 17 September 2026. Somebody who knows the murti should confirm face, hands and ornaments. Design package of 26 December 2026: art/fg-e7.webp."
+  },
+  "/art/ashtavinayak/figure-08.webp": {
+    "width": 900,
+    "height": 900,
+    "alt": "Mahaganapati, a red murti of Ganesha set with small flowers, with a long garland.",
+    "kind": "painting",
+    "note": "The murti of Mahaganapati in the style of a print, cut out. It stands in the sun at its stop of the Ashtavinayak Yatra (lib/design/pilgrimages.ts). Painted for this site after the slides of 17 September 2026. Somebody who knows the murti should confirm face, hands and ornaments. Design package of 26 December 2026: art/fg-e8.webp."
+  },
+  "/art/twelve-forests/figure-10.webp": {
+    "width": 900,
+    "height": 600,
+    "alt": "Lakshmi sits on a pink lotus between two white peacocks.",
+    "kind": "painting",
+    "note": "The lila of Bilvavana in the style of a print, cut out. It belongs to the walk through the Twelve Forests (lib/design/pilgrimages.ts). Painted for this site after the slides of 7 September 2026. Somebody who knows the lilas should confirm faces, hands and ornaments. Design package of 26 December 2026: art/fg-g10.webp."
+  },
+  "/art/twelve-forests/figure-11.webp": {
+    "width": 900,
+    "height": 600,
+    "alt": "Brahma marries the children Radha and Krishna beside a small fire.",
+    "kind": "painting",
+    "note": "The lila of Bhandiravana in the style of a print, cut out. It belongs to the walk through the Twelve Forests (lib/design/pilgrimages.ts). Painted for this site after the slides of 7 September 2026. Somebody who knows the lilas should confirm faces, hands and ornaments. Design package of 26 December 2026: art/fg-g11.webp."
+  },
+  "/art/twelve-forests/figure-12.webp": {
+    "width": 900,
+    "height": 600,
+    "alt": "Vrinda Devi holds a small bird. A deer and a peacock rest beside her.",
+    "kind": "painting",
+    "note": "The lila of Vrindavana in the style of a print, cut out. It belongs to the walk through the Twelve Forests (lib/design/pilgrimages.ts). Painted for this site after the slides of 7 September 2026. Somebody who knows the lilas should confirm faces, hands and ornaments. Design package of 26 December 2026: art/fg-g12.webp."
+  },
+  "/art/twelve-forests/figure-00.webp": {
+    "width": 900,
+    "height": 900,
+    "alt": "Krishna plays his flute. He wears a peacock feather, a crown of flowers and garlands of lotus.",
+    "kind": "painting",
+    "note": "Krishna in the sun of the first and the last scene in the style of a print, cut out. It belongs to the walk through the Twelve Forests (lib/design/pilgrimages.ts). Painted for this site after the slides of 7 September 2026. Somebody who knows the lilas should confirm faces, hands and ornaments. Design package of 26 December 2026: art/fg-g0.webp."
+  },
+  "/art/twelve-forests/figure-01.webp": {
+    "width": 900,
+    "height": 600,
+    "alt": "The child Krishna dips his hand into a pot of honey. The boy Dhruv sits before him with folded hands.",
+    "kind": "painting",
+    "note": "The lila of Madhuvana in the style of a print, cut out. It belongs to the walk through the Twelve Forests (lib/design/pilgrimages.ts). Painted for this site after the slides of 7 September 2026. Somebody who knows the lilas should confirm faces, hands and ornaments. Design package of 26 December 2026: art/fg-g1.webp."
+  },
+  "/art/twelve-forests/figure-02.webp": {
+    "width": 900,
+    "height": 600,
+    "alt": "Krishna and Balaram throw the donkey demons into the air.",
+    "kind": "painting",
+    "note": "The lila of Talavana in the style of a print, cut out. It belongs to the walk through the Twelve Forests (lib/design/pilgrimages.ts). Painted for this site after the slides of 7 September 2026. Somebody who knows the lilas should confirm faces, hands and ornaments. Design package of 26 December 2026: art/fg-g2.webp."
+  },
+  "/art/twelve-forests/figure-03.webp": {
+    "width": 900,
+    "height": 600,
+    "alt": "Radha and Krishna sit on a large white flower between two swans.",
+    "kind": "painting",
+    "note": "The lila of Kumudavana in the style of a print, cut out. It belongs to the walk through the Twelve Forests (lib/design/pilgrimages.ts). Painted for this site after the slides of 7 September 2026. Somebody who knows the lilas should confirm faces, hands and ornaments. Design package of 26 December 2026: art/fg-g3.webp."
+  },
+  "/art/twelve-forests/figure-04.webp": {
+    "width": 900,
+    "height": 600,
+    "alt": "Indra bows with folded hands before Krishna and the cow Surabhi.",
+    "kind": "painting",
+    "note": "The lila of Kamyavana in the style of a print, cut out. It belongs to the walk through the Twelve Forests (lib/design/pilgrimages.ts). Painted for this site after the slides of 7 September 2026. Somebody who knows the lilas should confirm faces, hands and ornaments. Design package of 26 December 2026: art/fg-g4.webp."
+  },
+  "/art/twelve-forests/figure-05.webp": {
+    "width": 900,
+    "height": 600,
+    "alt": "Krishna stands beside the cow Bahula and her calf.",
+    "kind": "painting",
+    "note": "The lila of Bahulavana in the style of a print, cut out. It belongs to the walk through the Twelve Forests (lib/design/pilgrimages.ts). Painted for this site after the slides of 7 September 2026. Somebody who knows the lilas should confirm faces, hands and ornaments. Design package of 26 December 2026: art/fg-g5.webp."
+  },
+  "/art/twelve-forests/figure-06.webp": {
+    "width": 900,
+    "height": 600,
+    "alt": "Balaram and Krishna walk with a cow and play their flutes.",
+    "kind": "painting",
+    "note": "The lila of Bhadravana in the style of a print, cut out. It belongs to the walk through the Twelve Forests (lib/design/pilgrimages.ts). Painted for this site after the slides of 7 September 2026. Somebody who knows the lilas should confirm faces, hands and ornaments. Design package of 26 December 2026: art/fg-g6.webp."
+  },
+  "/art/twelve-forests/figure-07.webp": {
+    "width": 900,
+    "height": 600,
+    "alt": "Krishna places a small deity in the hands of Lokanath Goswami.",
+    "kind": "painting",
+    "note": "The lila of Khadiravana in the style of a print, cut out. It belongs to the walk through the Twelve Forests (lib/design/pilgrimages.ts). Painted for this site after the slides of 7 September 2026. Lokanath Goswami is drawn too, after the painting on the slide. Somebody who knows the lilas should confirm faces, hands and ornaments. Design package of 26 December 2026: art/fg-g7.webp."
+  },
+  "/art/twelve-forests/figure-08.webp": {
+    "width": 900,
+    "height": 600,
+    "alt": "The child Krishna eats butter from a pot, with his arm around a calf.",
+    "kind": "painting",
+    "note": "The lila of Mahavana in the style of a print, cut out. It belongs to the walk through the Twelve Forests (lib/design/pilgrimages.ts). Painted for this site after the slides of 7 September 2026. Somebody who knows the lilas should confirm faces, hands and ornaments. Design package of 26 December 2026: art/fg-g8.webp."
+  },
+  "/art/twelve-forests/figure-09.webp": {
+    "width": 900,
+    "height": 600,
+    "alt": "Krishna plays his flute in a long wooden boat with Radha and the gopis.",
+    "kind": "painting",
+    "note": "The lila of Lohavana in the style of a print, cut out. It belongs to the walk through the Twelve Forests (lib/design/pilgrimages.ts). Painted for this site after the slides of 7 September 2026. Somebody who knows the lilas should confirm faces, hands and ornaments. Design package of 26 December 2026: art/fg-g9.webp."
+  },
+  "/art/ashtavinayak/temple-01.webp": {
+    "width": 1360,
+    "height": 906,
+    "alt": "",
+    "kind": "scene",
+    "note": "The temple of Mayureshwar in Morgaon as a simple print: a dome, four towers and two pillars for lamps, a peacock on the wall. Its door is open to the ground behind it (lib/design/pilgrimages.ts). Painted for this site, a simplified view and not a record of the building. Somebody who knows the temple should look at it. Design package of 26 December 2026: art/open-e1.webp."
+  },
+  "/art/ashtavinayak/temple-02.webp": {
+    "width": 1360,
+    "height": 906,
+    "alt": "",
+    "kind": "scene",
+    "note": "The temple of Siddhivinayak in Siddhatek as a simple print: a dark spire on a hill with flat-crowned trees. Its door is open to the ground behind it (lib/design/pilgrimages.ts). Painted for this site, a simplified view and not a record of the building. Somebody who knows the temple should look at it. Design package of 26 December 2026: art/open-e2.webp."
+  },
+  "/art/ashtavinayak/temple-03.webp": {
+    "width": 1360,
+    "height": 906,
+    "alt": "",
+    "kind": "scene",
+    "note": "The temple of Ballaleshwar in Pali as a simple print: two ponds in front, a fort on the rock behind. Its door is open to the ground behind it (lib/design/pilgrimages.ts). Painted for this site, a simplified view and not a record of the building. Somebody who knows the temple should look at it. Design package of 26 December 2026: art/open-e3.webp."
+  },
+  "/art/ashtavinayak/temple-04.webp": {
+    "width": 1360,
+    "height": 906,
+    "alt": "",
+    "kind": "scene",
+    "note": "The temple of Varadvinayak in Mahad as a simple print: a golden dome between palms, elephants beside the steps. Its door is open to the ground behind it (lib/design/pilgrimages.ts). Painted for this site, a simplified view and not a record of the building. Somebody who knows the temple should look at it. Design package of 26 December 2026: art/open-e4.webp."
+  },
+  "/art/ashtavinayak/temple-05.webp": {
+    "width": 1360,
+    "height": 906,
+    "alt": "",
+    "kind": "scene",
+    "note": "The temple of Chintamani in Theur as a simple print: a tiled hall below a large tree with golden fruit. Its door is open to the ground behind it (lib/design/pilgrimages.ts). Painted for this site, a simplified view and not a record of the building. Somebody who knows the temple should look at it. Design package of 26 December 2026: art/open-e5.webp."
+  },
+  "/art/ashtavinayak/temple-06.webp": {
+    "width": 1360,
+    "height": 906,
+    "alt": "",
+    "kind": "scene",
+    "note": "The temple of Girijatmaj in Lenyadri as a simple print: a cave with pillars and lamps on its steps. Its door is open to the ground behind it (lib/design/pilgrimages.ts). Painted for this site, a simplified view and not a record of the building. Somebody who knows the temple should look at it. Design package of 26 December 2026: art/open-e6.webp."
+  },
+  "/art/ashtavinayak/temple-07.webp": {
+    "width": 1360,
+    "height": 906,
+    "alt": "",
+    "kind": "scene",
+    "note": "The temple of Vighneshwar in Ozar as a simple print: a golden dome between two towers of lamps. Its door is open to the ground behind it (lib/design/pilgrimages.ts). Painted for this site, a simplified view and not a record of the building. Somebody who knows the temple should look at it. Design package of 26 December 2026: art/open-e7.webp."
+  },
+  "/art/ashtavinayak/temple-08.webp": {
+    "width": 1360,
+    "height": 906,
+    "alt": "",
+    "kind": "scene",
+    "note": "The temple of Mahaganapati in Ranjangaon as a simple print: a gate with a spire between two old trees. Its door is open to the ground behind it (lib/design/pilgrimages.ts). Painted for this site, a simplified view and not a record of the building. Somebody who knows the temple should look at it. Design package of 26 December 2026: art/open-e8.webp."
+  },
+  "/art/twelve-forests/grove-10.webp": {
+    "width": 1500,
+    "height": 1000,
+    "alt": "",
+    "kind": "scene",
+    "note": "Bilvavana: bilva trees with their fruit and a white peacock. The trees leave an opening for the lila (lib/design/pilgrimages.ts). Painted for this site, no view of the real place. Design package of 26 December 2026: art/pl-g10.webp."
+  },
+  "/art/twelve-forests/grove-11.webp": {
+    "width": 1500,
+    "height": 1000,
+    "alt": "",
+    "kind": "scene",
+    "note": "Bhandiravana: one great banyan with a picnic in its shade. The trees leave an opening for the lila (lib/design/pilgrimages.ts). Painted for this site, no view of the real place. Design package of 26 December 2026: art/pl-g11.webp."
+  },
+  "/art/twelve-forests/grove-12.webp": {
+    "width": 1500,
+    "height": 1000,
+    "alt": "",
+    "kind": "scene",
+    "note": "Vrindavana: flowering trees, a deer and a small pavilion, a tulsi in its pot. The trees leave an opening for the lila (lib/design/pilgrimages.ts). Painted for this site, no view of the real place. Design package of 26 December 2026: art/pl-g12.webp."
+  },
+  "/art/twelve-forests/grove-01.webp": {
+    "width": 1500,
+    "height": 1000,
+    "alt": "",
+    "kind": "scene",
+    "note": "Madhuvana: trees with honeycombs and white flowers. The trees leave an opening for the lila (lib/design/pilgrimages.ts). Painted for this site, no view of the real place. Design package of 26 December 2026: art/pl-g1.webp."
+  },
+  "/art/twelve-forests/grove-02.webp": {
+    "width": 1500,
+    "height": 1000,
+    "alt": "",
+    "kind": "scene",
+    "note": "Talavana: palmyra palms with their fruit. The trees leave an opening for the lila (lib/design/pilgrimages.ts). Painted for this site, no view of the real place. Design package of 26 December 2026: art/pl-g2.webp."
+  },
+  "/art/twelve-forests/grove-03.webp": {
+    "width": 1500,
+    "height": 1000,
+    "alt": "",
+    "kind": "scene",
+    "note": "Kumudavana: white flowers, water lilies and swans. The trees leave an opening for the lila (lib/design/pilgrimages.ts). Painted for this site, no view of the real place. Design package of 26 December 2026: art/pl-g3.webp."
+  },
+  "/art/twelve-forests/grove-04.webp": {
+    "width": 1500,
+    "height": 1000,
+    "alt": "",
+    "kind": "scene",
+    "note": "Kamyavana: blossoming trees below a hill, a waterfall and a pond with steps. The trees leave an opening for the lila (lib/design/pilgrimages.ts). Painted for this site, no view of the real place. Design package of 26 December 2026: art/pl-g4.webp."
+  },
+  "/art/twelve-forests/grove-05.webp": {
+    "width": 1500,
+    "height": 1000,
+    "alt": "",
+    "kind": "scene",
+    "note": "Bahulavana: a cow with her calf, and a well. The trees leave an opening for the lila (lib/design/pilgrimages.ts). Painted for this site, no view of the real place. Design package of 26 December 2026: art/pl-g5.webp."
+  },
+  "/art/twelve-forests/grove-06.webp": {
+    "width": 1500,
+    "height": 1000,
+    "alt": "",
+    "kind": "scene",
+    "note": "Bhadravana: a banyan and a pipal tree, a plough beside them. The trees leave an opening for the lila (lib/design/pilgrimages.ts). Painted for this site, no view of the real place. Design package of 26 December 2026: art/pl-g6.webp."
+  },
+  "/art/twelve-forests/grove-07.webp": {
+    "width": 1500,
+    "height": 1000,
+    "alt": "",
+    "kind": "scene",
+    "note": "Khadiravana: khadira trees with yellow flowers, a palm squirrel. The trees leave an opening for the lila (lib/design/pilgrimages.ts). Painted for this site, no view of the real place. Design package of 26 December 2026: art/pl-g7.webp."
+  },
+  "/art/twelve-forests/grove-08.webp": {
+    "width": 1500,
+    "height": 1000,
+    "alt": "",
+    "kind": "scene",
+    "note": "Mahavana: old trees between small huts, a swing. The trees leave an opening for the lila (lib/design/pilgrimages.ts). Painted for this site, no view of the real place. Design package of 26 December 2026: art/pl-g8.webp."
+  },
+  "/art/twelve-forests/grove-09.webp": {
+    "width": 1500,
+    "height": 1000,
+    "alt": "",
+    "kind": "scene",
+    "note": "Lohavana: trees over the river, a boat with a peacock's head. The trees leave an opening for the lila (lib/design/pilgrimages.ts). Painted for this site, no view of the real place. Design package of 26 December 2026: art/pl-g9.webp."
+  },
+  "/art/land/hill-morning.webp": {
+    "width": 1900,
+    "height": 336,
+    "alt": "",
+    "kind": "scene",
+    "note": "Hills far away, in the morning. A band of land of the two pilgrimages (lib/design/pilgrimages.ts), without its empty sky and with torn ends. Painted for this site, no real place. Design package of 26 December 2026: art/hill-morning.webp."
+  },
+  "/art/land/hill-gold.webp": {
+    "width": 1900,
+    "height": 336,
+    "alt": "",
+    "kind": "scene",
+    "note": "Hills far away, in golden light. A band of land of the two pilgrimages (lib/design/pilgrimages.ts), without its empty sky and with torn ends. Painted for this site, no real place. Design package of 26 December 2026: art/hill-gold.webp."
+  },
+  "/art/land/hill-dusk.webp": {
+    "width": 1900,
+    "height": 336,
+    "alt": "",
+    "kind": "scene",
+    "note": "Hills far away, at dusk. A band of land of the two pilgrimages (lib/design/pilgrimages.ts), without its empty sky and with torn ends. Painted for this site, no real place. Design package of 26 December 2026: art/hill-dusk.webp."
+  },
+  "/art/land/hill-night.webp": {
+    "width": 1900,
+    "height": 336,
+    "alt": "",
+    "kind": "scene",
+    "note": "Hills far away, at night. A band of land of the two pilgrimages (lib/design/pilgrimages.ts), without its empty sky and with torn ends. Painted for this site, no real place. Design package of 26 December 2026: art/hill-night.webp."
+  },
+  "/art/land/hill-first.webp": {
+    "width": 1900,
+    "height": 336,
+    "alt": "",
+    "kind": "scene",
+    "note": "Hills far away, in the first light. A band of land of the two pilgrimages (lib/design/pilgrimages.ts), without its empty sky and with torn ends. Painted for this site, no real place. Design package of 26 December 2026: art/hill-first.webp."
+  },
+  "/art/land/day-hills.webp": {
+    "width": 2172,
+    "height": 369,
+    "alt": "",
+    "kind": "scene",
+    "note": "A table mountain far away by day. A band of land of the two pilgrimages (lib/design/pilgrimages.ts), without its empty sky and with torn ends. Painted for this site, no real place. Design package of 26 December 2026: art/day-hills.webp."
+  },
+  "/art/land/soil-morning.webp": {
+    "width": 1900,
+    "height": 415,
+    "alt": "",
+    "kind": "scene",
+    "note": "Fields with a path, the ground a temple stands on, in the morning. A band of land of the two pilgrimages (lib/design/pilgrimages.ts), without its empty sky and with torn ends. Painted for this site, no real place. Design package of 26 December 2026: art/soil-morning.webp."
+  },
+  "/art/land/soil-gold.webp": {
+    "width": 1900,
+    "height": 415,
+    "alt": "",
+    "kind": "scene",
+    "note": "Fields with a path, the ground a temple stands on, in golden light. A band of land of the two pilgrimages (lib/design/pilgrimages.ts), without its empty sky and with torn ends. Painted for this site, no real place. Design package of 26 December 2026: art/soil-gold.webp."
+  },
+  "/art/land/soil-dusk.webp": {
+    "width": 1900,
+    "height": 415,
+    "alt": "",
+    "kind": "scene",
+    "note": "Fields with a path, the ground a temple stands on, at dusk. A band of land of the two pilgrimages (lib/design/pilgrimages.ts), without its empty sky and with torn ends. Painted for this site, no real place. Design package of 26 December 2026: art/soil-dusk.webp."
+  },
+  "/art/land/soil-night.webp": {
+    "width": 1900,
+    "height": 415,
+    "alt": "",
+    "kind": "scene",
+    "note": "Fields with a path, the ground a temple stands on, at night. A band of land of the two pilgrimages (lib/design/pilgrimages.ts), without its empty sky and with torn ends. Painted for this site, no real place. Design package of 26 December 2026: art/soil-night.webp."
+  },
+  "/art/land/soil-moon.webp": {
+    "width": 1900,
+    "height": 415,
+    "alt": "",
+    "kind": "scene",
+    "note": "Fields with a path, the ground a temple stands on, in the moonlight. A band of land of the two pilgrimages (lib/design/pilgrimages.ts), without its empty sky and with torn ends. Painted for this site, no real place. Design package of 26 December 2026: art/soil-moon.webp."
+  },
+  "/art/land/soil-first.webp": {
+    "width": 1900,
+    "height": 415,
+    "alt": "",
+    "kind": "scene",
+    "note": "Fields with a path, the ground a temple stands on, in the first light. A band of land of the two pilgrimages (lib/design/pilgrimages.ts), without its empty sky and with torn ends. Painted for this site, no real place. Design package of 26 December 2026: art/soil-first.webp."
+  },
+  "/art/land/crop-gold.webp": {
+    "width": 1900,
+    "height": 514,
+    "alt": "",
+    "kind": "scene",
+    "note": "Grain and a stone wall in front of everything, in golden light. A band of land of the two pilgrimages (lib/design/pilgrimages.ts), without its empty sky and with torn ends. Painted for this site, no real place. Design package of 26 December 2026: art/crop-gold.webp."
+  },
+  "/art/land/crop-night.webp": {
+    "width": 1900,
+    "height": 514,
+    "alt": "",
+    "kind": "scene",
+    "note": "Grain and a stone wall in front of everything, at night. A band of land of the two pilgrimages (lib/design/pilgrimages.ts), without its empty sky and with torn ends. Painted for this site, no real place. Design package of 26 December 2026: art/crop-night.webp."
+  },
+  "/art/land/crop-moon.webp": {
+    "width": 1900,
+    "height": 514,
+    "alt": "",
+    "kind": "scene",
+    "note": "Grain and a stone wall in front of everything, in the moonlight. A band of land of the two pilgrimages (lib/design/pilgrimages.ts), without its empty sky and with torn ends. Painted for this site, no real place. Design package of 26 December 2026: art/crop-moon.webp."
+  },
+  "/art/land/crop-first.webp": {
+    "width": 1900,
+    "height": 514,
+    "alt": "",
+    "kind": "scene",
+    "note": "Grain and a stone wall in front of everything, in the first light. A band of land of the two pilgrimages (lib/design/pilgrimages.ts), without its empty sky and with torn ends. Painted for this site, no real place. Design package of 26 December 2026: art/crop-first.webp."
+  },
+  "/art/land/wood-gold.webp": {
+    "width": 1900,
+    "height": 384,
+    "alt": "",
+    "kind": "scene",
+    "note": "The edge of a forest far away, in golden light. A band of land of the two pilgrimages (lib/design/pilgrimages.ts), without its empty sky and with torn ends. Painted for this site, no real place. Design package of 26 December 2026: art/wood-gold.webp."
+  },
+  "/art/land/wood-dusk.webp": {
+    "width": 1900,
+    "height": 384,
+    "alt": "",
+    "kind": "scene",
+    "note": "The edge of a forest far away, at dusk. A band of land of the two pilgrimages (lib/design/pilgrimages.ts), without its empty sky and with torn ends. Painted for this site, no real place. Design package of 26 December 2026: art/wood-dusk.webp."
+  },
+  "/art/land/wood-moon.webp": {
+    "width": 1900,
+    "height": 384,
+    "alt": "",
+    "kind": "scene",
+    "note": "The edge of a forest far away, in the moonlight. A band of land of the two pilgrimages (lib/design/pilgrimages.ts), without its empty sky and with torn ends. Painted for this site, no real place. Design package of 26 December 2026: art/wood-moon.webp."
+  },
+  "/art/land/wood-night.webp": {
+    "width": 1900,
+    "height": 384,
+    "alt": "",
+    "kind": "scene",
+    "note": "The edge of a forest far away, at night. A band of land of the two pilgrimages (lib/design/pilgrimages.ts), without its empty sky and with torn ends. Painted for this site, no real place. Design package of 26 December 2026: art/wood-night.webp."
+  },
+  "/art/land/wood-first.webp": {
+    "width": 1900,
+    "height": 384,
+    "alt": "",
+    "kind": "scene",
+    "note": "The edge of a forest far away, in the first light. A band of land of the two pilgrimages (lib/design/pilgrimages.ts), without its empty sky and with torn ends. Painted for this site, no real place. Design package of 26 December 2026: art/wood-first.webp."
+  },
+  "/art/land/wood-morning.webp": {
+    "width": 1900,
+    "height": 384,
+    "alt": "",
+    "kind": "scene",
+    "note": "The edge of a forest far away, in the morning. A band of land of the two pilgrimages (lib/design/pilgrimages.ts), without its empty sky and with torn ends. Painted for this site, no real place. Design package of 26 December 2026: art/wood-morning.webp."
+  },
+  "/art/land/glade-gold.webp": {
+    "width": 1900,
+    "height": 533,
+    "alt": "",
+    "kind": "scene",
+    "note": "Grass and flowers with a path, in golden light. A band of land of the two pilgrimages (lib/design/pilgrimages.ts), without its empty sky and with torn ends. Painted for this site, no real place. Design package of 26 December 2026: art/glade-gold.webp."
+  },
+  "/art/land/glade-dusk.webp": {
+    "width": 1900,
+    "height": 533,
+    "alt": "",
+    "kind": "scene",
+    "note": "Grass and flowers with a path, at dusk. A band of land of the two pilgrimages (lib/design/pilgrimages.ts), without its empty sky and with torn ends. Painted for this site, no real place. Design package of 26 December 2026: art/glade-dusk.webp."
+  },
+  "/art/land/glade-moon.webp": {
+    "width": 1900,
+    "height": 533,
+    "alt": "",
+    "kind": "scene",
+    "note": "Grass and flowers with a path, in the moonlight. A band of land of the two pilgrimages (lib/design/pilgrimages.ts), without its empty sky and with torn ends. Painted for this site, no real place. Design package of 26 December 2026: art/glade-moon.webp."
+  },
+  "/art/land/glade-night.webp": {
+    "width": 1900,
+    "height": 533,
+    "alt": "",
+    "kind": "scene",
+    "note": "Grass and flowers with a path, at night. A band of land of the two pilgrimages (lib/design/pilgrimages.ts), without its empty sky and with torn ends. Painted for this site, no real place. Design package of 26 December 2026: art/glade-night.webp."
+  },
+  "/art/land/glade-first.webp": {
+    "width": 1900,
+    "height": 533,
+    "alt": "",
+    "kind": "scene",
+    "note": "Grass and flowers with a path, in the first light. A band of land of the two pilgrimages (lib/design/pilgrimages.ts), without its empty sky and with torn ends. Painted for this site, no real place. Design package of 26 December 2026: art/glade-first.webp."
+  },
+  "/art/land/glade-noon.webp": {
+    "width": 1900,
+    "height": 533,
+    "alt": "",
+    "kind": "scene",
+    "note": "Grass and flowers with a path, at noon. A band of land of the two pilgrimages (lib/design/pilgrimages.ts), without its empty sky and with torn ends. Painted for this site, no real place. Design package of 26 December 2026: art/glade-noon.webp."
+  },
+  "/art/land/river-gold.webp": {
+    "width": 1900,
+    "height": 428,
+    "alt": "",
+    "kind": "scene",
+    "note": "The river in front of everything, with a heron, in golden light. A band of land of the two pilgrimages (lib/design/pilgrimages.ts), without its empty sky and with torn ends. Painted for this site, no real place. Design package of 26 December 2026: art/river-gold.webp."
+  },
+  "/art/land/river-dusk.webp": {
+    "width": 1900,
+    "height": 428,
+    "alt": "",
+    "kind": "scene",
+    "note": "The river in front of everything, with a heron, at dusk. A band of land of the two pilgrimages (lib/design/pilgrimages.ts), without its empty sky and with torn ends. Painted for this site, no real place. Design package of 26 December 2026: art/river-dusk.webp."
+  },
+  "/art/land/river-moon.webp": {
+    "width": 1900,
+    "height": 428,
+    "alt": "",
+    "kind": "scene",
+    "note": "The river in front of everything, with a heron, in the moonlight. A band of land of the two pilgrimages (lib/design/pilgrimages.ts), without its empty sky and with torn ends. Painted for this site, no real place. Design package of 26 December 2026: art/river-moon.webp."
+  },
+  "/art/land/river-night.webp": {
+    "width": 1900,
+    "height": 428,
+    "alt": "",
+    "kind": "scene",
+    "note": "The river in front of everything, with a heron, at night. A band of land of the two pilgrimages (lib/design/pilgrimages.ts), without its empty sky and with torn ends. Painted for this site, no real place. Design package of 26 December 2026: art/river-night.webp."
+  },
+  "/art/land/river-first.webp": {
+    "width": 1900,
+    "height": 428,
+    "alt": "",
+    "kind": "scene",
+    "note": "The river in front of everything, with a heron, in the first light. A band of land of the two pilgrimages (lib/design/pilgrimages.ts), without its empty sky and with torn ends. Painted for this site, no real place. Design package of 26 December 2026: art/river-first.webp."
+  },
+  "/art/land/road-green.webp": {
+    "width": 2172,
+    "height": 586,
+    "alt": "",
+    "kind": "scene",
+    "note": "Grain and a stone wall in front of everything, by day. A band of land of the two pilgrimages (lib/design/pilgrimages.ts), without its empty sky and with torn ends. Painted for this site, no real place. Design package of 26 December 2026: art/road-green.webp."
+  },
+  "/art/land/road-river.webp": {
+    "width": 2172,
+    "height": 489,
+    "alt": "",
+    "kind": "scene",
+    "note": "The river in front of everything, with a heron, by day. A band of land of the two pilgrimages (lib/design/pilgrimages.ts), without its empty sky and with torn ends. Painted for this site, no real place. Design package of 26 December 2026: art/road-river.webp."
+  },
+  "/art/land/vraj-grass.webp": {
+    "width": 2172,
+    "height": 608,
+    "alt": "",
+    "kind": "scene",
+    "note": "A meadow with a path by day. A band of land of the two pilgrimages (lib/design/pilgrimages.ts), without its empty sky and with torn ends. Painted for this site, no real place. Design package of 26 December 2026: art/vraj-grass.webp."
+  },
+  "/art/land/vraj-dusk.webp": {
+    "width": 2172,
+    "height": 710,
+    "alt": "",
+    "kind": "scene",
+    "note": "Grass and flowers in front of everything, at dusk, at dusk. A band of land of the two pilgrimages (lib/design/pilgrimages.ts), without its empty sky and with torn ends. Painted for this site, no real place. Design package of 26 December 2026: art/vraj-dusk.webp."
+  },
+  "/art/sky/night.webp": {
+    "width": 1536,
+    "height": 768,
+    "alt": "",
+    "kind": "scene",
+    "focus": { "x": 50, "y": 0 },
+    "note": "From the design package of 26 December 2026 (art/chart-sky.webp). An engraved night, painted for the constellation: no real place and no real stars. It fades out below, where the ground goes on."
+  },
+  "/art/sky/sea.webp": {
+    "width": 3072,
+    "height": 290,
+    "alt": "",
+    "kind": "scene",
+    "note": "From the design package of 26 December 2026 (art/chart-sea.webp). Engraved waves below the constellation, painted for this site: no real sea. Above the waves the picture is empty."
+  },
+  "/art/sky/sun.webp": {
+    "width": 640,
+    "height": 640,
+    "alt": "",
+    "kind": "scene",
+    "note": "From the design package of 26 December 2026 (art/sun-worn.webp). The red sun behind whoever is in focus in the constellation, printed as if with a worn block. Drawn for this site."
+  },
+  "/art/land/worn.webp": {
+    "width": 720,
+    "height": 720,
+    "alt": "",
+    "kind": "scene",
+    "note": "The worn print of a disc: the shape of the sun and the moon in the landscapes that move (components/landscape/land.module.css). Drawn from art/worn.svg of the design package of 26 December 2026."
+  },
+  "/art/scenes/door-ashtavinayak.webp": {
+    "width": 1227,
+    "height": 1180,
+    "alt": "",
+    "kind": "scene",
+    "focus": { "x": 50, "y": 100 },
+    "note": "From the design package of 26 December 2026 (the card of the pilgrimage under Experiences, made of art/hill-dusk.webp and art/open-e1.webp). Painted for this site with an image model: an idea of the temple in Morgaon at dusk, not a record of it. The upper part is empty for words."
+  },
+  "/art/scenes/door-twelve-forests.webp": {
+    "width": 1227,
+    "height": 1180,
+    "alt": "",
+    "kind": "scene",
+    "focus": { "x": 50, "y": 100 },
+    "note": "From the design package of 26 December 2026 (the card of the pilgrimage under Experiences, made of art/vraj-dusk.webp and art/wood-dusk.webp). Painted for this site with an image model. No real place. The upper part is empty for words."
+  },
+  "/art/posters/essays/the-nine-nights-of-the-mother.webp": {
+    "width": 1200,
+    "height": 1800,
+    "alt": "A golden temple bell swings on a red cord.",
+    "kind": "scene",
+    "focus": { "x": 50, "y": 22 },
+    "note": "Painted for this site with an image model on 26 December 2026. No saint is portrayed."
+  },
+  "/art/portraits/karaikkal-ammaiyar.webp": {
+    "width": 1000,
+    "height": 1000,
+    "alt": "Karaikkal Ammaiyar smiles with half-closed eyes, her head shaven, her earlobes long. Old bronze, green with age.",
+    "kind": "statue",
+    "credit": "Bronze from Tamil Nadu, late 13th century, The Metropolitan Museum of Art, CC0",
+    "origin": "https://commons.wikimedia.org/wiki/File:MET_DT7391.jpg",
+    "face": [0.5014, 0.4639, 0.3696, 0.3696],
+    "ground": "forest",
+    "toned": true
+  },
+  "/art/portraits/andal.webp": {
+    "width": 610,
+    "height": 580,
+    "alt": "Andal, her hair tied in a high knot, with long earrings and a necklace. Old bronze.",
+    "kind": "statue",
+    "credit": "Bronze from the Madurai district, 14th century, Los Angeles County Museum of Art, public domain",
+    "origin": "https://commons.wikimedia.org/wiki/File:The_Saint_Andal_LACMA_M.86.94.2.jpg",
+    "face": [0.518, 0.5776, 0.3689, 0.3879],
+    "ground": "parchment",
+    "toned": false
+  },
+  "/art/portraits/akka-mahadevi.webp": {
+    "width": 470,
+    "height": 480,
+    "alt": "Akka Mahadevi looks up, covered in her long hair, prayer beads in one hand. Golden statue.",
+    "kind": "statue",
+    "credit": "Statue at Udathadi, photographed by Amarrg, CC BY-SA 4.0",
+    "origin": "https://commons.wikimedia.org/wiki/File:Akkamahadevi_Udathadi.JPG",
+    "face": [0.5106, 0.2625, 0.2894, 0.2833],
+    "ground": "oxblood",
+    "toned": false
+  },
+  "/art/portraits/molla.webp": {
+    "width": 170,
+    "height": 212,
+    "alt": "Molla in a yellow sari, her long black hair loose, bends over what she is writing. Painting on a stamp.",
+    "kind": "painting",
+    "credit": "Stamp of India Post, 2017, GODL-India",
+    "origin": "https://commons.wikimedia.org/wiki/File:Stamp_of_India_-_2017_-_Colnect_696297_-_Aatukuri_Molla.jpeg",
+    "face": [0.4765, 0.3019, 0.4235, 0.3396],
+    "ground": "parchment",
+    "toned": false
   }
 }

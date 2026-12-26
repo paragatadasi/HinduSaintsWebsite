@@ -1,8 +1,10 @@
 ---
 status: draft
 title: "The *oneness*"
+about: Shirdi Sai Baba
 opening: The stories of Shirdi Sai Baba are a window into a cosmic oneness that transcends boundaries of space, time, and individuality.
-picture: /art/journal/the-oneness.webp
+ground: parchment
+picture: /art/posters/essays/the-oneness.webp
 posted: 2026-10-08
 saints: [sri-shirdi-sai-baba, swami-samarth-maharaj, dattatreya-girnar, sripada-srivallabha, sri-narasimha-saraswati, vasudevananda-saraswati, sri-sathya-sai-baba, sri-shiva-prabhakar, sri-swami-kaleshwar, sri-sai-leela-amma, shama, kakasaheb-dixit]
 places: [shirdi]

@@ -11,6 +11,12 @@ export const KINDS: Record<RelationKind, string> = {
   association: "A connection"
 };
 
+/** What a kind is, where its name leaves it open. */
+export const MEANT: Partial<Record<RelationKind, string>> = {
+  identification: "Devotees see one in the other. The portrait has a second ring.",
+  association: "Something else joins them: a vision, a friendship, a song."
+};
+
 const WITH: Record<RelationKind, string> = {
   meeting: "A meeting with",
   teacher: "A bond of teacher and devotee with",

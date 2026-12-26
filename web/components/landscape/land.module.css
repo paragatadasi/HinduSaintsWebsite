@@ -1,0 +1,256 @@
+/*
+ * What a landscape is made of. The stage around it is as large as the window it is seen through, and `isolation: isolate`
+ * keeps it to itself. Its script places every layer, the sun and the moon (lib/design/landscape.ts); here is only what they are,
+ * and how each moves by itself. While nobody sees the stage, or with less movement, everything stands still: the stage says
+ * data-live while it is in sight.
+ */
+
+.cuts,
+.stars,
+.grain {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.cuts {
+  inset-inline: -4%;
+  background: url("/art/land/cuts.svg") center / cover no-repeat;
+}
+
+.stars {
+  bottom: 18%;
+  container-type: size;
+  background: url("/art/land/stars.svg") center / cover no-repeat;
+  mask-image: linear-gradient(black 55%, transparent);
+}
+
+/* As large as the picture behind it, so each of them has its place among the others. */
+.twinkling {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: max(100cqw, 100cqh * 16 / 7);
+  aspect-ratio: 16 / 7;
+  translate: -50% -50%;
+}
+
+.twinkling svg {
+  position: absolute;
+  top: var(--y);
+  left: var(--x);
+  width: calc(0.875% * var(--size));
+  translate: -50% -50%;
+  overflow: visible;
+  fill: var(--moon);
+  animation: twinkle 5.6s ease-in-out var(--ahead) infinite;
+}
+
+/* An upright window never shows the stars at the sides. Twinkling there would still be work in every frame. */
+@media (max-aspect-ratio: 9/10) {
+  .twinkling [data-side] {
+    display: none;
+  }
+}
+
+.grain {
+  z-index: 300;
+  opacity: 0.16;
+  background: repeating-linear-gradient(4deg, transparent 0 0.12em, rgb(from var(--shade) r g b / 0.13) 0.14em 0.18em);
+}
+
+/* A worn disc, and its light around it. Whoever moves it paints it once, in its largest size. */
+.sun,
+.moon {
+  position: absolute;
+  top: 0;
+  left: 0;
+  border-radius: var(--round);
+  will-change: transform, opacity;
+}
+
+.moon {
+  --orb: var(--moon);
+}
+
+:is(.sun, .moon)::before,
+:is(.sun, .moon)::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+}
+
+.sun::before {
+  inset: -85%;
+  background: radial-gradient(closest-side, var(--orb), transparent);
+  opacity: 0.34;
+}
+
+.moon::before {
+  inset: -110%;
+  background: radial-gradient(closest-side, var(--orb), transparent);
+  opacity: 0.2;
+}
+
+:is(.sun, .moon)::after {
+  background: var(--orb);
+  mask: url("/art/land/worn.webp") center / 100% 100%;
+}
+
+.layer {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  transform-origin: 50% 100%;
+  pointer-events: none;
+  user-select: none;
+  will-change: transform, opacity;
+}
+
+.layer img {
+  max-width: none;
+}
+
+/* Bands of land have torn ends, so two of them meet like paper. Where the file has them already, nothing is cut here. */
+.strip {
+  mask:
+    url("/art/land/edge-l.svg") left / 8% 100% no-repeat,
+    url("/art/land/edge-r.svg") right / 8% 100% no-repeat,
+    linear-gradient(black 0 0) center / 84.4% 100% no-repeat;
+}
+
+/* The dark behind an open door. It reaches a little further than the opening, and lies behind the drawing. */
+.door {
+  position: absolute;
+  bottom: calc(100% * (var(--y) - 0.52 * var(--h)));
+  left: calc(100% * (var(--x) - 0.56 * var(--w)));
+  z-index: -1;
+  width: calc(112% * var(--w));
+  height: calc(104% * var(--h));
+  border-radius: 50% 50% 0 0 / 38% 38% 0 0;
+  background: color-mix(in oklab, var(--shade), black 45%);
+}
+
+.pole {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: max(0.18em, 0.7%);
+  height: 100%;
+  border-radius: 0.2em 0.2em 0 0;
+  background: var(--pole);
+}
+
+.cloth {
+  position: absolute;
+  top: 1%;
+  left: 0;
+  width: 100%;
+  height: auto;
+}
+
+/* How each moves by itself. The wheat bends in the wind, the sea swells, a branch gives under the peacock. */
+.wheat img {
+  transform-origin: 50% 100%;
+  animation: sway 5.2s ease-in-out infinite alternate;
+}
+
+.swell img {
+  animation: swell 9s ease-in-out infinite alternate;
+}
+
+.roll img {
+  animation: roll 6.4s ease-in-out infinite alternate;
+}
+
+.float img {
+  animation: float 7s ease-in-out infinite alternate;
+}
+
+.perch img {
+  transform-origin: 100% 45%;
+  animation: perch 6.5s ease-in-out infinite alternate;
+}
+
+.leaves img {
+  transform-origin: 100% 0;
+  animation: perch 5.4s ease-in-out infinite alternate;
+}
+
+@keyframes twinkle {
+  0%,
+  100% {
+    opacity: 0.95;
+  }
+
+  45% {
+    opacity: 0.35;
+  }
+}
+
+@keyframes sway {
+  from {
+    transform: skewX(-0.8deg);
+  }
+
+  to {
+    transform: skewX(1.5deg);
+  }
+}
+
+@keyframes swell {
+  from {
+    transform: translate(-0.8%, 1.2%);
+  }
+
+  to {
+    transform: translate(0.8%, -1%);
+  }
+}
+
+@keyframes roll {
+  from {
+    transform: translate(1.1%, 2.4%) rotate(-0.35deg);
+  }
+
+  to {
+    transform: translate(-1.1%, -0.8%) rotate(0.35deg);
+  }
+}
+
+@keyframes float {
+  from {
+    transform: translateY(0.7%) rotate(-0.35deg);
+  }
+
+  to {
+    transform: translateY(-0.7%) rotate(0.4deg);
+  }
+}
+
+@keyframes perch {
+  from {
+    transform: rotate(-0.45deg);
+  }
+
+  to {
+    transform: rotate(0.65deg);
+  }
+}
+
+:not([data-live]) > .layer img {
+  animation-play-state: paused;
+}
+
+/* A star begins to twinkle when it is seen. One that began out of sight would stay the page's own work in every frame. */
+:not([data-live]) > .stars svg {
+  animation: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .layer img,
+  .stars svg {
+    animation: none;
+  }
+}

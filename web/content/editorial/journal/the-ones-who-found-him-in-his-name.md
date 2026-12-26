@@ -2,7 +2,8 @@
 status: draft
 title: "The ones who found Him *in His name*"
 opening: What is the power held in the Divine Name that captivated saints across generations and traditions?
-picture: /art/journal/the-ones-who-found-him-in-his-name.webp
+ground: celadon
+picture: /art/posters/essays/the-ones-who-found-him-in-his-name.webp
 posted: 2026-11-17
 saints: [sri-radha-raman-charan-das, sri-srila-krishnadas-babaji, chokhamela, sri-namdev-maharaj, bhaktisiddhanta-sarasvati-thakura-goswami, sri-ramanujacharya, sri-chaitanya-mahaprabhu, sri-guru-arjan-dev-ji]
 places: [pandharpur]

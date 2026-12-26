@@ -3,13 +3,15 @@ import { notFound } from "next/navigation";
 import { Action } from "@/components/actions/action";
 import { Save } from "@/components/actions/save";
 import { Band } from "@/components/frame/band";
+import { Part } from "@/components/frame/part";
 import { PosterOpening } from "@/components/frame/poster-opening";
 import { Remember } from "@/components/frame/remember";
 import { Passages } from "@/components/reading/passages";
 import { Prose } from "@/components/reading/prose";
 import { Sources } from "@/components/reading/sources";
-import { EssayShelf, LineShelf, PrintShelf, SaintShelf } from "@/components/shelves/shelf";
-import { Stories } from "@/components/shelves/stories";
+import { People } from "@/components/shelves/people";
+import { LineShelf } from "@/components/shelves/shelf";
+import { PosterWall, PrintWall } from "@/components/shelves/walls";
 import { DraftMark } from "@/components/states/draft-mark";
 import { worldOf } from "@/lib/design/pilgrimages";
 import { plain } from "@/lib/design/titles";
@@ -28,22 +30,22 @@ export async function generateMetadata({ params }: PageProps<"/collections/[slug
   return { title: plain(title), description: opening, openGraph: shared(picture) };
 }
 
-/** A theme: a few words to enter it, the essays and stories that belong to it, and then whom and where they lead to. */
+/** A theme: a few words to enter it, the essays and stories that belong to it in the order an editor gave them, and then whom and where they lead to. */
 export default async function CollectionPage({ params }: PageProps<"/collections/[slug]">) {
   const collection = await getCollection((await params).slug);
   if (!collection) notFound();
-  const { href, title, kind, opening, text, essays, stories, saints, places, traditions, pilgrimage, draft } = collection;
+  const { href, title, kind, opening, text, essays, stories, places, traditions, pilgrimage, draft } = collection;
   const item = { href, title, kind };
+  const saints = collection.saints.filter((saint) => saint.href);
   const sources = sourcesOf(collection);
   return (
     <>
       <PosterOpening reading={collection} lead={opening}><Save item={item} /></PosterOpening>
       <Band width="reading"><Passages page={item}><Prose text={text} initial /></Passages></Band>
-      <EssayShelf title="*Essays*" essays={essays} />
-      <Stories readings={stories} headed />
+      {essays.length + stories.length > 0 && <Part title={!essays.length ? "Stories" : stories.length ? "Stories and *essays*" : "Essays"}><PosterWall of={[...essays, ...stories]} /></Part>}
       {pilgrimage && <Way of={pilgrimage} />}
-      <SaintShelf title="Key *saints*" saints={saints.filter((saint) => saint.href)} />
-      <PrintShelf title="Places and *traditions*" places={places} traditions={traditions} />
+      {saints.length > 0 && <Part title="Saints"><People saints={saints} /></Part>}
+      {places.length + traditions.length > 0 && <Part title="Places and *traditions*"><PrintWall of={[...places, ...traditions]} /></Part>}
       {sources.length > 0 && <Band width="reading"><Sources sources={sources} /></Band>}
       <Remember reading={href} />
       {draft && <DraftMark />}

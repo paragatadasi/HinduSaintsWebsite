@@ -1,0 +1,224 @@
+/* A printed line of years. Its measures grow with the type: a row of lives, and the lotus above them. */
+.line {
+  --row: 0.16em;
+  --bloom: 1.25em;
+
+  display: grid;
+  gap: var(--space-1);
+  font: var(--type-action);
+}
+
+/* Two lines of a long name fit in here, so nothing below moves while the years go by. */
+.head {
+  display: flex;
+  align-items: center;
+  column-gap: 0.75em;
+  min-height: 2.9em;
+}
+
+.year {
+  flex: none;
+  white-space: nowrap;
+}
+
+.set .year {
+  min-width: 2.2em;
+  font-variant-numeric: tabular-nums;
+}
+
+.back {
+  flex: none;
+  margin-left: auto;
+}
+
+.chart {
+  position: relative;
+  padding-top: var(--bloom);
+}
+
+.lives,
+.ruler {
+  width: 100%;
+  overflow: visible;
+  fill: none;
+  stroke: var(--quiet);
+}
+
+.lives {
+  height: calc(var(--rows) * var(--row));
+}
+
+.lives path {
+  vector-effect: non-scaling-stroke;
+  stroke-width: calc(var(--fine) * var(--hairline));
+  stroke-linecap: round;
+}
+
+.lives .points {
+  stroke-width: calc((var(--fine) + 1.1) * var(--hairline));
+}
+
+.lives g {
+  opacity: 0.55;
+  transition: opacity var(--quick);
+}
+
+.set .lives g {
+  opacity: 0.24;
+}
+
+.set .lives .lit {
+  stroke: var(--accent);
+  opacity: 1;
+}
+
+.ruler {
+  height: 0.5em;
+  margin-top: 0.15em;
+  opacity: 0.72;
+}
+
+.ruler path {
+  vector-effect: non-scaling-stroke;
+}
+
+.centuries {
+  position: relative;
+  height: 1.4em;
+  color: var(--quiet);
+  font: var(--type-small);
+  font-style: italic;
+}
+
+.centuries > span {
+  position: absolute;
+  left: calc(var(--at) * 100%);
+  translate: -50% 0;
+  white-space: nowrap;
+}
+
+/* 15th: the ending is small and stands high, as on the timeline. */
+.ending {
+  position: relative;
+  top: -0.5em;
+  font-size: 0.7em;
+  line-height: 0;
+}
+
+/* The stem stands on the line and crosses the lives of its year. */
+.mark {
+  position: absolute;
+  top: 0;
+  left: calc(var(--at) * 100%);
+  color: var(--quiet);
+  pointer-events: none;
+}
+
+.mark::before {
+  content: "";
+  position: absolute;
+  top: calc(0.9 * var(--bloom));
+  left: calc(-0.5 * var(--hairline));
+  width: var(--hairline);
+  height: calc(0.1 * var(--bloom) + var(--rows) * var(--row) + 0.4em);
+  background-color: currentColor;
+}
+
+.glides .mark {
+  transition: left var(--calm) var(--settle);
+}
+
+.set .mark {
+  color: var(--accent);
+}
+
+.lotus {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: calc(4 / 3 * var(--bloom));
+  max-width: none;
+  height: var(--bloom);
+  border-radius: var(--round);
+  translate: -50% 0;
+  fill: var(--surface);
+  stroke: currentColor;
+  stroke-linejoin: round;
+}
+
+.set .lotus {
+  fill: currentColor;
+  stroke: var(--surface);
+}
+
+.lotus path {
+  transform-box: view-box;
+  transform-origin: 50% 96%;
+  transition: transform var(--calm) var(--settle);
+}
+
+.line:not(.set) .lotus path:nth-child(1) {
+  transform: rotate(52deg) scale(0.7);
+}
+
+.line:not(.set) .lotus path:nth-child(2) {
+  transform: rotate(-52deg) scale(0.7);
+}
+
+.line:not(.set) .lotus path:nth-child(3) {
+  transform: rotate(9deg) scale(0.84);
+}
+
+.line:not(.set) .lotus path:nth-child(4) {
+  transform: rotate(-9deg) scale(0.84);
+}
+
+/* A thumb as wide as a finger. The slider is wider than the drawing by one of them, so its middle is exactly at the year. */
+.chart input {
+  position: absolute;
+  inset: 0 calc(-0.5 * var(--size-touch));
+  z-index: var(--layer-raised);
+  width: calc(100% + var(--size-touch));
+  height: 100%;
+  margin: 0;
+  outline: none;
+  cursor: pointer;
+  touch-action: pan-y;
+  appearance: none;
+}
+
+.chart input::-webkit-slider-runnable-track {
+  height: 100%;
+}
+
+.chart input::-moz-range-track {
+  height: 100%;
+}
+
+.chart input::-webkit-slider-thumb {
+  width: var(--size-touch);
+  height: 100%;
+  cursor: grab;
+  appearance: none;
+}
+
+.chart input::-moz-range-thumb {
+  width: var(--size-touch);
+  height: 100%;
+  border: 0;
+  background: none;
+  cursor: grab;
+}
+
+.chart input:active::-webkit-slider-thumb {
+  cursor: grabbing;
+}
+
+.chart input:active::-moz-range-thumb {
+  cursor: grabbing;
+}
+
+.chart input:focus-visible ~ .mark .lotus {
+  outline: var(--stroke) solid var(--accent);
+  outline-offset: 0.1em;
+}

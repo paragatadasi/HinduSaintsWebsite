@@ -2,7 +2,8 @@
 status: draft
 title: "A living tradition of *realization and service*"
 opening: Through the harmony of the different paths, the Supreme Self is realized.
-picture: /art/journal/a-living-tradition.webp
+ground: vermilion
+picture: /art/posters/essays/a-living-tradition.webp
 posted: 2026-08-10
 saints: [sri-paramahansa-ramakrishna-2, sri-swami-vivekananda, swami-brahmananda]
 places: [belur-math, dakshineswar-in]

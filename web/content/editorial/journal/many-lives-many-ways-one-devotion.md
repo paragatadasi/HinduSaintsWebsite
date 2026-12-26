@@ -2,7 +2,8 @@
 status: draft
 title: "Many lives, many ways, *one devotion*"
 opening: A great Master gathers around him souls of many kinds.
-picture: /art/journal/many-lives-many-ways-one-devotion.webp
+ground: sky
+picture: /art/posters/essays/many-lives-many-ways-one-devotion.webp
 posted: 2026-08-13
 saints: [sri-paramahansa-ramakrishna-2, sri-sarada-devi, sri-mahendranath-gupta, sri-lakshmi-mani-devi, swami-brahmananda, sri-swami-vivekananda]
 places: [dakshineswar-in, belur-math]

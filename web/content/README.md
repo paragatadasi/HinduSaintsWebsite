@@ -54,7 +54,15 @@ Namdev was once in the company of great saints.
 The first of its `saints` is the name on the poster of a story. A saint with a long name has a `shortName` for it. Where a
 story is about somebody who is no saint here, such as Ma Shailaputri, `about` gives the name.
 
-Where a text rests on more than one source, `sources` is a list of them, beside or instead of `source`.
+An essay has a `ground` and a poster, too. Above its title stands "Essay", or the name in `about` if it tells of one saint.
+
+Where a text rests on more than one source, `sources` is a list of them, beside or instead of `source`. `by` says who wrote
+or published it, and `part` what it is for: "Under the neem tree" for a chapter, "Picture" for the picture. One or two stand
+below the text in a quiet line each, and three or more in a list.
+
+Words a saint really said stand in the note of the saint, as `words`: a `text`, and the `source` it was found in. The profile
+and *Sit with me* show them. A quotation with `status: draft` waits for an editor although the note itself is published, and
+only the preview shows it.
 
 `ground` is the colour of the poster, and also the tag for it: parchment, marigold, blush, clay, vermilion, rose, plum,
 indigo, sky, petrol, forest or celadon. Home mixes the posters so that two neighbours never have the same one, and avoids
@@ -78,19 +86,19 @@ In the text:
 
 | In the note of | Write | For |
 | --- | --- | --- |
-| a saint | `moments`: a `place`, a sentence, and the `chapters` of the life that tell of it | What stands beside the map of this life |
+| a saint | `moments`: a `place`, a sentence, and the `chapters` of the life that tell of it | What is said about this saint on the page of that place |
 | a collection | `essays` and `stories`, each a list of slugs | What stands on its page, in this order. The text of the collection itself is short: about one paragraph |
 | a collection | `pilgrimage: twelve-forests` | Its stops below the stories, each of them a way in |
 | a story to watch | `film.src` | The film: `/media/…` is one of the live site, `/films/…` lies in `public/films/` |
 | a story to watch | `film.still` | One picture out of the film, seen before it plays |
 | a story to watch | `film.captions` | Subtitles as WebVTT. A film in which somebody speaks needs them, unless its words are in the picture |
-| a tradition | `banner` | The picture its own page opens with, where that is not its print |
 
 ## Circles
 
 `editorial/circles.json` holds the groups that can be chosen in *Lives intertwined*. A profile offers only those the saint
 belongs to. Seen from all lives, each circle with a `heart` is there from the start: the face of that saint, with the title
-of the circle below. `major` makes it one of the few large ones. Everybody in a circle needs at least one connection.
+of the circle below. `major` makes it one of the few large ones. Everybody in a circle needs a
+connection with somebody else in it.
 
 ## A picture
 
@@ -114,7 +122,7 @@ It belongs in `public/art/posters/`, 1200 × 1800 px, without any words. The sit
   where: `x` and `y` of its lower left corner, its `width`, all in percent, and how many `lines` fit.
 - `focus` says which part a wide cut shows: `y: 0` is the upper end, `y: 100` the lower one.
 
-A story or a collection without such a poster can have any other picture. It then stands above the title and sinks into
+A story, an essay or a collection without such a poster can have any other picture. It then stands above the title and sinks into
 the ground. While the poster of a draft is not painted yet, `/art/posters/blank.webp` stands in for it. `content:check`
 refuses to publish a story with that one.
 

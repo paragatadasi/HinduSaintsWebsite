@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { chaptersOf } from "@/lib/design/anchors";
-import { clock, firstWords, minutesFor, plainText, sentences, withNotes } from "./text";
+import { clock, firstWords, leadOf, minutesFor, plainText, sentences, withNotes } from "./text";
 
 test("sentences are never cut in the middle, and an initial does not end one", () => {
   assert.equal(sentences("He came in 1858. He stayed for sixty years.", 20), "He came in 1858.");
@@ -14,6 +14,8 @@ test("sentences are never cut in the middle, and an initial does not end one", (
 test("a text without its marks", () => {
   assert.equal(plainText("## Under the *neem* tree\n\n![](/art/a.webp)\n\nHe met [Shama](/saints/shama) there.\\\n> Be still."), "Under the neem tree He met Shama there. Be still.");
   assert.equal(firstWords("*Baba* came. He sat."), "Baba came. He sat.");
+  assert.equal(leadOf({ opening: "Baba came. He sat.", text: { markdown: "*Baba* came. He sat. Nobody spoke." } }), undefined);
+  assert.equal(leadOf({ opening: "Nobody spoke.", text: { markdown: "*Baba* came." } }), "Nobody spoke.");
 });
 
 test("reading takes at least a minute, and a film has a clock", () => {

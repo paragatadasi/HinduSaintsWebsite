@@ -1,13 +1,18 @@
-.around,
-.column {
+/* Four fill the page on a laptop, and the next one shows that there are more. */
+.poster {
   display: grid;
-  align-content: start;
+  width: 72cqw;
+}
+
+.around {
+  display: grid;
   gap: var(--space-7);
 }
 
-.group,
+.column,
 .lines {
   display: grid;
+  align-content: start;
   gap: var(--space-5);
 }
 
@@ -15,12 +20,24 @@
   text-wrap: balance;
 }
 
-/* Three columns fill the page. One or two stand in its middle, below the text they belong to. */
 @media (width >= 720px) {
+  .poster {
+    width: calc((100cqw - 2 * var(--gap-cards)) / 3);
+  }
+
   .around {
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--width-cover)), 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: var(--space-8) var(--gap-cards);
-    width: min(100%, var(--columns) / 3 * var(--width-page));
-    margin-inline: auto;
+  }
+}
+
+/* A column is a third of the page, also where there are fewer: all of them begin at the left, below the row of posters. */
+@media (width >= 1080px) {
+  .poster {
+    width: calc((100cqw - 3 * var(--gap-cards)) / 4);
+  }
+
+  .around {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }

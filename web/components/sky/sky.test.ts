@@ -6,7 +6,7 @@ import { buildLibrary } from "@/lib/library/build";
 import { readShelves } from "@/lib/library/files";
 import type { Relation } from "@/lib/library/records";
 import { arrange, chartOf, COMPACT, LARGER, LINE, nextIn, TO_NAME, WIDE, type Arranged, type Place, type Shape } from "./arrange";
-import { among, heartOf, stepsFrom, tiesOf, wayBetween } from "./network";
+import { among, heartOf, onward, stepsFrom, tiesOf, wayBetween } from "./network";
 import { isShown, overview, WHOSE } from "./overview";
 import { bondOf, bondWith, recordedAs } from "./words";
 
@@ -21,9 +21,9 @@ const skies = [live, preview].flatMap((stage) => [COMPACT, WIDE].flatMap((shape)
 
 type Side = readonly [left: number, top: number, right: number, bottom: number];
 
-/** The square around a face, and the box around its name. */
-function boxesOf({ step, x, y, size, reach, name, above }: Place, { type }: Shape): Side[] {
-  const face: Side = [x - size / 2, y - size / 2, x + size / 2, y + size / 2];
+/** The square around a face, with the sun or the second ring around it, and the box around its name. */
+function boxesOf({ step, x, y, reach, name, above }: Place, { type }: Shape): Side[] {
+  const face: Side = [x - reach, y - reach, x + reach, y + reach];
   if (!name) return [face];
   const em = type * (step ? 1 : LARGER);
   const [half, near, far] = [(Math.max(...name.map((line) => lineWidth(line, !step))) * em) / 2, reach + TO_NAME * em, reach + (TO_NAME + LINE * name.length) * em];
@@ -106,11 +106,13 @@ test("all lives are seen at once: every circle with a face and its title, and ev
     assert.deepEqual(places.map(({ circle }) => circle), circles.map(({ slug }) => slug));
     assert.deepEqual([...places.map(({ slug }) => slug), ...Object.keys(stars)].toSorted(), [...preview.ties.keys()].toSorted());
 
-    const boxes = places.map(({ slug, x, y, size, name }, index): Side[] => {
+    assert.deepEqual(places.filter(({ sun }) => sun).map(({ circle }) => circle), circles.filter(({ major }) => major).map(({ slug }) => slug));
+
+    const boxes = places.map(({ slug, x, y, reach, name }, index): Side[] => {
       const whose = shape === WIDE && preview.nameOf(slug) !== circles[index].title ? preview.nameOf(slug) : "";
       const half = (Math.max(...name!.map((line) => lineWidth(line, false)), lineWidth(whose, true) * WHOSE) * shape.type) / 2;
-      const top = y + size / 2 + TO_NAME * shape.type;
-      return [[x - size / 2, y - size / 2, x + size / 2, y + size / 2], [x - half, top, x + half, top + LINE * (name!.length + (whose ? WHOSE : 0)) * shape.type]];
+      const top = y + reach + TO_NAME * shape.type;
+      return [[x - reach, y - reach, x + reach, y + reach], [x - half, top, x + half, top + LINE * (name!.length + (whose ? WHOSE : 0)) * shape.type]];
     });
     boxes.forEach((mine, index) => {
       for (const [left, top, right, bottom] of mine) {
@@ -122,7 +124,7 @@ test("all lives are seen at once: every circle with a face and its title, and ev
       assert.ok(x >= 0 && x <= 100 && y >= 0 && y <= height, `the star of ${slug} stands outside`);
       places.forEach((face, index) => {
         const [left, top, right, bottom] = boxes[index][1];
-        assert.ok(Math.hypot(x - face.x, y - face.y) > face.size / 2 && (x < left || x > right || y < top || y > bottom), `${face.slug} hides the star of ${slug}`);
+        assert.ok(Math.hypot(x - face.x, y - face.y) > face.reach && (x < left || x > right || y < top || y > bottom), `${face.slug} hides the star of ${slug}`);
       });
     }
 
@@ -165,6 +167,18 @@ test("the way between two lives goes from one to the next", () => {
   assert.equal(wayBetween(tiesOf([{ between: ["one", "two"], kind: "meeting" }, { between: ["three", "four"], kind: "meeting" }]), "one", "four"), undefined);
   // Two ways lead to Godavari Mata, through Upasani Maharaj and through Meher Baba. Both ends tell the same.
   assert.deepEqual(wayBetween(ties, "sri-shirdi-sai-baba", "sri-godavari-mata"), wayBetween(ties, "sri-godavari-mata", "sri-shirdi-sai-baba")!.toReversed());
+});
+
+test("the faces beside the words lead on, and never back to whom somebody came from", () => {
+  const { ties, circles } = preview;
+  const next = onward(ties, "sri-meher-baba", "sri-shirdi-sai-baba");
+  assert.deepEqual([...next, "sri-shirdi-sai-baba"].toSorted(), [...ties.get("sri-meher-baba")!.keys()].toSorted());
+  const ways = next.map((slug) => ties.get(slug)!.size);
+  assert.deepEqual(ways, ways.toSorted((one, other) => other - one));
+  // Within a circle, those who belong to it come before everybody else.
+  const masters = circles.find(({ slug }) => slug === "five-perfect-masters")!.saints;
+  const isInside = onward(ties, "sri-meher-baba", undefined, masters).map((slug) => masters.includes(slug));
+  assert.deepEqual(isInside, isInside.toSorted((one, other) => Number(other) - Number(one)));
 });
 
 test("words about a relation say what is recorded, and no more", () => {

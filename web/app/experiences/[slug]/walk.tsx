@@ -1,123 +1,220 @@
 "use client";
 
-import { createContext, useContext, useEffect, useMemo, useRef, type MouseEvent, type ReactNode, type RefObject } from "react";
+import clsx from "clsx";
+import { startTransition, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore, type MouseEvent, type ReactNode } from "react";
 import { flushSync } from "react-dom";
-import { Action } from "@/components/actions/action";
-import { IconButton } from "@/components/actions/icon-button";
-import { useNamedDeck, type DeckState } from "@/components/movement/use-deck";
-import { Way } from "@/components/movement/way";
+import { PageLink } from "@/components/actions/page-link";
+import { Icon } from "@/components/icon";
+import { arriveAt, type Departure } from "@/components/landscape/departure";
+import { Cuts, Grain, Stars } from "@/components/landscape/marks";
+import { keepInAddress } from "@/lib/address";
+import { scenesOf, TALL, walkOf } from "@/lib/design/pilgrimages";
 import { vars } from "@/lib/design/vars";
-import { pauseAt, useJourney } from "@/lib/journey";
+import { pauseAt } from "@/lib/journey";
 import type { Picture } from "@/lib/library/schema";
+import { SceneView } from "./scene-view";
+import { Thread } from "./thread";
 import styles from "./walk.module.css";
+import { setOut, type Walker } from "./walker";
 
-/** What the way has to know about a stop. The Return has no number. */
-type WalkStop = { slug: string; number?: number; title: string; place?: string; picture: Picture };
-
-type State = {
-  pilgrimage: string;
-  stops: WalkStop[];
-  /** Where somebody is. Turning it to another stop also brings the page there. */
-  deck: DeckState;
-  /** Where the reading begins, with the ribbon right below the header. */
-  start: RefObject<HTMLDivElement | null>;
+/** One page of a walk: the opening, a stop, or the last page, which leads back to the first stop. */
+export type Page = {
+  /** Its name in the address. The opening has none, because it is the page itself. */
+  slug?: string;
+  /** 1, 2, 3 … Only the stops have one. */
+  number?: number;
+  title: string;
+  /** Its picture on the thread. The last page has a lotus. */
+  coin?: Picture;
+  /** What is written there, and what stands below it. */
+  words: ReactNode;
+  foot?: ReactNode;
 };
 
-const WalkContext = createContext<State | undefined>(undefined);
-const useWalk = () => useContext(WalkContext)!;
+type Props = {
+  slug: string;
+  title: string;
+  pages: Page[];
+  /** Everything that is drawn on the way, by its address. */
+  pictures: Record<string, Picture>;
+};
+
+/** The keyboard goes on from the way onward, or from the name of the place somebody asked for in a text. */
+type Goal = "onward" | "title";
+
+const watchShape = (changed: () => void) => {
+  const shape = matchMedia(TALL);
+  shape.addEventListener("change", changed);
+  return () => shape.removeEventListener("change", changed);
+};
 
 /**
- * Knows where somebody is on a pilgrimage. Whatever lies inside can lead to a stop with a plain link (#pali): a halo in
- * the picture, a name in a text, the way back to the first one. The stop stands in the address and in My Journey.
+ * One long walk through a painted land. The page is scrolled as every page is, and the stage stays in the window meanwhile, so a
+ * wheel, a finger, a key and a button all lead along the same road (./walker.ts). Each stop has its own address.
  */
-export function Walk({ pilgrimage, stops, children }: Pick<State, "pilgrimage" | "stops"> & { children: ReactNode }) {
-  const deck = useNamedDeck(stops.map(({ slug }) => slug));
-  const start = useRef<HTMLDivElement>(null);
-  const walked = useRef(false);
-  const { index } = deck;
+export function Walk({ slug, title, pages, pictures }: Props) {
+  const scenes = useMemo(() => scenesOf(slug), [slug]), last = pages.length - 1, { called, lines, high, beside } = walkOf(slug);
+  const [place, setPlace] = useState(0);
+  /** The scenes that are there. Whoever walks on finds the next one painted already. */
+  const [near, setNear] = useState([0]);
+  /** Whose words lie open over the picture, on a phone. */
+  const [open, setOpen] = useState<number>();
+  /** The first scene is drawn for this shape of window. While the page grows out of a window of the other one, both are there. */
+  const tall = useSyncExternalStore(watchShape, () => matchMedia(TALL).matches, () => undefined);
+  const [both, setBoth] = useState(false);
 
-  // Whoever only opened the introduction has not begun yet.
-  useEffect(() => {
-    if (index > 0 || walked.current) pauseAt(pilgrimage, stops[index].slug);
-  }, [index, pilgrimage, stops]);
+  const road = useRef<HTMLElement>(null), stage = useRef<HTMLDivElement>(null), view = useRef<HTMLDivElement>(null), world = useRef<HTMLDivElement>(null), onward = useRef<HTMLAnchorElement>(null);
+  const walker = useRef<Walker>(undefined), from = useRef<{ departure?: Departure; at: number }>(undefined), left = useRef<{ hash: string; y: number }>(undefined), goal = useRef<Goal>(undefined);
+  // The server may send the same page a second time while somebody arrives. Only another way begins anew.
+  const way = pages.map((page) => page.slug ?? "").join(" "), names = useMemo(() => way.split(" "), [way]);
+  const named = useCallback((hash: string) => names.findIndex((name) => name && `#${name}` === hash), [names]);
+  const shown = useRef(0);
 
-  const state = useMemo(() => {
-    const turnTo = (stop: number) => {
-      walked.current = true;
-      deck.turnTo(stop);
-      // From the introduction the page walks down. Between two stops there is no way to see, only a new beginning.
-      const mark = start.current!;
-      const deep = mark.getBoundingClientRect().top < mark.nextElementSibling!.getBoundingClientRect().top;
-      mark.scrollIntoView({ behavior: deep || matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" });
+  useLayoutEffect(() => {
+    const around = (at: number, ahead: number) => scenes.map((_, index) => index).filter((index) => index >= at - 1 && index <= at + ahead);
+    const add = (wanted: number[]) => setNear((now) => (wanted.every((one) => now.includes(one)) ? now : [...new Set([...now, ...wanted])].sort((a, b) => a - b)));
+    const made = setOut({
+      road: road.current!, stage: stage.current!, view: view.current!, world: world.current!, slug,
+      onPlace: (at) => {
+        shown.current = at;
+        setPlace(at);
+        setOpen(undefined);
+        // Somebody who opens the page sees its first scene before anything else is fetched.
+        startTransition(() => add(at ? around(at, 1) : [0]));
+      },
+      onNear: (at) => startTransition(() => add(around(at, 1))),
+      onFar: (at) => flushSync(() => add(around(at, 1))),
+      onRest: (at) => {
+        const wanted = around(at, 2);
+        startTransition(() => {
+          setNear((now) => (now.join() === wanted.join() ? now : wanted));
+          setBoth(false);
+        });
+      },
+      onFold: () => setOpen(undefined),
+      onOpen: (at) => flushSync(() => setOpen(at)),
+      onArrive: (at) => {
+        const want = goal.current;
+        goal.current = undefined;
+        // The way onward from here is only there in the next frame.
+        if (want) requestAnimationFrame(() => {
+          const words = stage.current?.querySelectorAll<HTMLElement>("[data-words]")[at];
+          (want === "title" ? words?.querySelector("h2") : onward.current ?? words?.querySelector<HTMLElement>("[data-foot] a"))?.focus({ preventScroll: true });
+        });
+      }
+    });
+    walker.current = made;
+
+    const { hash } = location, asked = named(hash);
+    if (left.current && hash && hash === left.current.hash) made.back(left.current.y);
+    else if (asked > 0) made.start(asked);
+    left.current = undefined;
+
+    // Next brings a new page to its top after this. In the frame that follows, somebody arrives. React may set all of this up twice.
+    const again = from.current && performance.now() - from.current.at < 500 ? from.current.departure : undefined, departure = arriveAt(slug) ?? again;
+    from.current = { departure, at: performance.now() };
+    if (departure) setBoth((departure.from === "arch" || departure.box.width < 720) !== matchMedia(TALL).matches);
+    const arrival = asked > 0 ? 0 : requestAnimationFrame(() => made.arrive(departure));
+    return () => {
+      cancelAnimationFrame(arrival);
+      walker.current = undefined;
+      const y = made.end(), name = names[shown.current];
+      left.current = { hash: name && `#${name}`, y };
     };
-    return { pilgrimage, stops, start, deck: { ...deck, turnTo } };
-  }, [pilgrimage, stops, deck]);
+  }, [named, names, scenes, slug]);
 
+  useLayoutEffect(() => {
+    walker.current?.refit();
+  }, [near, tall, both]);
+
+  // The stop stands in the address, once somebody stays: Safari refuses the hundredth change within half a minute.
+  useEffect(() => {
+    const name = names[place], page = location.pathname;
+    const settled = setTimeout(() => {
+      if (location.pathname !== page) return;
+      if (location.hash !== (name && `#${name}`)) keepInAddress(name || undefined);
+      if (name) pauseAt(slug, name);
+    }, 400);
+    return () => clearTimeout(settled);
+  }, [names, place, slug]);
+
+  useEffect(() => {
+    const look = () => {
+      const asked = named(location.hash);
+      if (asked > 0) walker.current?.go(asked);
+    };
+    addEventListener("hashchange", look);
+    return () => removeEventListener("hashchange", look);
+  }, [named]);
+
+  /** Every way to a stop is a plain link to its address: a coin, the way onward, a name in a text. */
   const follow = (event: MouseEvent<HTMLElement>) => {
-    const link = (event.target as Element).closest("a");
-    const stop = link?.pathname === location.pathname ? stops.findIndex(({ slug }) => link.hash === `#${slug}`) : -1;
-    if (stop < 0 || event.metaKey || event.ctrlKey || event.shiftKey) return;
-    event.preventDefault();
-    event.stopPropagation();
-    const page = event.currentTarget;
-    flushSync(() => state.deck.turnTo(stop));
-    // The link may be gone now, or far above. Reading goes on at the stop.
-    page.querySelector<HTMLElement>('[data-at="here"] h2')?.focus({ preventScroll: true });
+    const stop = () => {
+      event.preventDefault();
+      event.stopPropagation();
+    };
+    if (event.detail && walker.current?.dragged()) return stop();
+    const link = (event.target as Element).closest("a"), to = link?.pathname === location.pathname ? named(link.hash) : -1;
+    if (!link || to < 0 || event.metaKey || event.ctrlKey || event.shiftKey) return;
+    stop();
+    goal.current = link.closest("[data-text]") ? "title" : link.closest("[data-foot]") || (link === onward.current && to === last) ? "onward" : undefined;
+    walker.current?.go(to);
   };
 
-  return <WalkContext value={state}><div onClickCapture={follow}>{children}</div></WalkContext>;
-}
+  const readOn = (at: number) => {
+    if (tall) setOpen(open === at ? undefined : at);
+    else walker.current?.readOn(at);
+  };
 
-/** Offers somebody who comes back the stop they left. Nobody else sees it, and it takes no room, so nothing below it moves. */
-export function GoOn() {
-  const { pilgrimage, stops } = useWalk();
-  const left = useJourney().paused[pilgrimage];
-  const stop = stops.slice(1).find(({ slug, number }) => slug === left && number);
-  return stop && <div className={styles.goOn}><Action href={`#${stop.slug}`} arrow="down" tone="accent">Go on from {stop.place ?? stop.title}</Action></div>;
-}
-
-/** The way with its stops. It stays below the header while people read. */
-export function WayRibbon({ title }: { title: string }) {
-  const { stops, deck, start } = useWalk();
-  const { index, turnTo } = deck;
-  const { number, title: name } = stops[index];
   return (
-    <>
-      <div ref={start} className={styles.start}>{stops.map(({ slug }) => <span key={slug} id={slug} />)}</div>
-      <section className={styles.ribbon} aria-label={title} data-ground="forest" data-ribbon>
-        <div className={`page-wide ${styles.way}`}>
-          <p className={`type-action ${styles.name}`}>{title}</p>
-          <p className="type-action accent" aria-live="polite"><em>{number ? `${number} / ${stops.length - 1} · ${name}` : name}</em></p>
-          <IconButton icon="arrow-left" label="Previous stop" disabled={index === 0} onClick={() => turnTo(index - 1)} />
-          <Way
-            label={`The way of ${title}`}
-            deck={deck}
-            stops={stops.map((stop) => ({ key: stop.slug, name: stop.title, sign: stop.number ? String(stop.number) : "Return", picture: stop.picture }))}
-          />
-          <IconButton icon="arrow-right" label="Next stop" disabled={index === stops.length - 1} onClick={() => turnTo(index + 1)} />
+    <article
+      ref={road}
+      className={styles.road}
+      aria-label={title}
+      style={vars({ "--places": last, "--lines": lines, "--land": high, "--beside": beside })}
+      onClickCapture={follow}
+    >
+      {pages.map(({ slug: name }, index) => name && <span key={name} id={name} className={styles.mark} style={vars({ "--place": index })} data-mark />)}
+      <div ref={stage} className={styles.stage} data-ground="paper">
+        <div ref={view} className={styles.view}>
+          <div ref={world} className={styles.world} aria-hidden="true">
+            <span className={styles.sky} style={vars({ "--above": scenes[0].sky[0], "--below": scenes[0].sky[1] })} data-sky />
+            <span className={styles.sky} data-sky />
+            <span className={styles.lines} data-lines><Cuts /></span>
+            <span className={styles.night} data-night><Stars /></span>
+            {near.map((index) => (
+              <SceneView key={index} index={index} scene={scenes[index]} gate={index === 0 || index === last} shape={both ? "both" : tall === undefined ? undefined : tall ? "tall" : "wide"} pictures={pictures} />
+            ))}
+            <Grain />
+          </div>
+          {pages.map(({ slug: name = "", words, foot }, index) => (
+            <section
+              key={name}
+              className={clsx(styles.words, index === 0 && styles.opening, index === last && styles.closing)}
+              data-words
+              data-ground={scenes[index].ground}
+              data-open={open === index || undefined}
+              style={vars({ "--above": scenes[index].sky[0], "--below": scenes[index].sky[1] })}
+              inert={index > 0}
+            >
+              <div className={styles.frame}><div className={styles.text} data-text>{words}</div></div>
+              <div className={styles.foot} data-foot>
+                <button type="button" className={`type-body accent ${styles.more}`} aria-expanded={tall ? open === index : undefined} onClick={() => readOn(index)}>
+                  <em>{open === index ? "Show less" : "Read more"}</em><Icon name="plus" />
+                </button>
+                {foot}
+              </div>
+            </section>
+          ))}
         </div>
-      </section>
-    </>
-  );
-}
-
-type StopsProps = {
-  ground: string;
-  /** Height of the tallest picture divided by its width. So all stops are equally high, and nothing below them jumps. */
-  tallest: number;
-  /** One element for each stop, made on the server. */
-  children: ReactNode[];
-};
-
-/** The reading: one stop at a time, always in the same place. */
-export function Stops({ ground, tallest, children }: StopsProps) {
-  const { stops, deck: { index } } = useWalk();
-  return (
-    <div className={styles.stops} data-ground={ground} style={vars({ "--tallest": tallest })}>
-      {children.map((stop, place) => (
-        // The next one is there already, unseen, so that its picture has come when somebody goes on.
-        <article key={stops[place].slug} className={styles.stop} data-at={place === index ? "here" : place === index + 1 ? "next" : undefined}>{stop}</article>
-      ))}
-    </div>
+        {place > 0 && place < last && (
+          <PageLink ref={onward} href={`#${pages[place + 1].slug}`} className={`type-action ${styles.next}`} data-ground="paper" aria-label={`Next stop: ${pages[place + 1].title}`}>
+            <span>Next<span className={styles.stop}> stop</span></span><Icon name="arrow-right" />
+          </PageLink>
+        )}
+        <Thread called={called} pages={pages} place={place} onStep={(by) => walker.current?.go(place + by)} />
+        <p className="unseen" aria-live="polite">{pages[place].title}</p>
+      </div>
+    </article>
   );
 }

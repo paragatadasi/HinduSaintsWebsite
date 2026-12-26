@@ -1,0 +1,62 @@
+/* A painted scene as large as what it stands in. ./doorway.tsx says where everything is, as parts of it. */
+.doorway {
+  position: absolute;
+  inset: 0;
+  container-type: inline-size;
+  isolation: isolate;
+  overflow: hidden;
+  background: linear-gradient(var(--above), var(--below) 74%);
+}
+
+.doorway > [data-cuts] {
+  opacity: 0.6;
+}
+
+.doorway > [data-orb] {
+  top: auto;
+  bottom: var(--sun-foot);
+  left: var(--sun-left);
+  width: var(--sun-wide);
+  aspect-ratio: 1;
+}
+
+.doorway > [data-land] {
+  bottom: var(--foot);
+  left: var(--left);
+  width: var(--wide);
+  height: var(--high, auto);
+  /* The pole of a flag is as thick as its letters say. */
+  font-size: 3.5cqw;
+}
+
+/* What is near moves further than what is far away. The other way round, because somebody who leans to the right sees more of the left. */
+.doorway > :is([data-land], [data-orb]) {
+  translate: calc(var(--aside, 0) * var(--near, 0.12) * -9cqw);
+  transition: translate calc(1.35 * var(--calm)) var(--settle);
+}
+
+/* Whoever stands in the sun, with the heart in its middle. */
+.guest {
+  position: absolute;
+  top: calc(50% - 100% * var(--y) * var(--wide));
+  left: calc(50% - 100% * var(--x) * var(--wide));
+  z-index: 1;
+  width: calc(100% * var(--wide));
+}
+
+/* First there is the sky with its sun. The land comes as one, once all of it is there. */
+.guest,
+.doorway > [data-land] > * {
+  opacity: 0;
+  transition: opacity var(--calm);
+}
+
+.doorway[data-here] :is(.guest, [data-land] > *) {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .doorway > :is([data-land], [data-orb]) {
+    translate: none;
+  }
+}

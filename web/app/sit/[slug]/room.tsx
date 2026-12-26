@@ -2,61 +2,107 @@
 
 import { useRouter } from "next/navigation";
 import type { Route } from "next";
-import { useEffect, useLayoutEffect, useRef, useState, type MouseEvent, type ReactNode } from "react";
+import { useEffect, useEffectEvent, useLayoutEffect, useRef, useState, type MouseEvent, type ReactNode } from "react";
 import { flushSync } from "react-dom";
 import { Action } from "@/components/actions/action";
-import { Choices } from "@/components/actions/choices";
 import { PageLink } from "@/components/actions/page-link";
 import { Save } from "@/components/actions/save";
 import { cameFromHere } from "@/components/frame/keeps-focus";
 import { Icon } from "@/components/icon";
 import { useNamedDeck } from "@/components/movement/use-deck";
 import { SourceLine } from "@/components/reading/source-line";
-import { vars } from "@/lib/design/vars";
-import type { Ground, Words } from "@/lib/library/schema";
+import { voiceOf, voiceOfName } from "@/lib/design/sitting";
+import type { Words } from "@/lib/library/schema";
+import { Hours } from "./hours";
+import { Painting, type Painted } from "./painting";
 import styles from "./room.module.css";
 
 type Props = {
   saint: { slug: string; name: string; href: Route };
   words: Words[];
-  ground: Ground;
-  /** Width of the paintings divided by their height, and what the eye rests on in them (lib/design/sitting.ts). */
-  ratio: number;
-  rest: number;
-  scenes: Array<{ name: string; picture: ReactNode; lights: Array<{ x: number; y: number }>; shade: number }>;
-  /** Nobody floats here if the saint sits in the painting. */
-  face?: ReactNode;
-  /** Nothing to read, only a face and its name. So the painting is open from the start. */
-  open: boolean;
-  /** The name, and whatever else there is to say when the library has no words of the saint. */
+  photograph: ReactNode;
+  /** A painted place to step into (lib/design/sitting.ts). */
+  place?: Painted;
+  /** What else there is to say when the library has no words of the saint. */
   children: ReactNode;
 };
 
-/**
- * Sitting with somebody. In silence the words go and the water stays. A touch on the water brings the words back, and
- * "Return" leads to where somebody came from.
- */
-export function Room({ saint: { slug, name, href }, words, ground, ratio, rest, scenes, face, open, children }: Props) {
-  const router = useRouter();
-  const [silent, setSilent] = useState(false);
-  const [time, setTime] = useState(scenes[0].name);
-  const { index, turn } = useNamedDeck(Array.from({ length: Math.max(words.length, 1) }, (_, place) => `words-${place + 1}`));
-  const wayIn = useRef<HTMLButtonElement>(null);
-  const wayOut = useRef<HTMLAnchorElement>(null);
-  const said = words[index];
+/** Stands in the address behind the words, so a link can lead into the painting. */
+const INSIDE = "step-inside";
 
+/**
+ * Sitting with somebody. The Darshan is an open page, their words on one side and their photograph on the other. Step Inside
+ * puts a painted place behind the same words. In silence everything goes but the picture, and a touch brings it back.
+ */
+export function Room({ saint: { slug, name, href }, words, photograph, place, children }: Props) {
+  const router = useRouter();
+  const [inside, setInside] = useState(false);
+  const [silent, setSilent] = useState(false);
+  const [open, setOpen] = useState<number>();
+  const [found, setFound] = useState<readonly number[]>([]);
+  const [hour, setHour] = useState(0);
+  /** The paintings somebody has reached for. They are large, so no other one is fetched. */
+  const [wanted, setWanted] = useState<readonly number[]>([]);
+  const { index, turn } = useNamedDeck(Array.from({ length: Math.max(words.length, 1) }, (_, at) => `words-${at + 1}`), 0, {
+    beside: () => (inside ? INSIDE : undefined),
+    onAsked: (value) => step(value === INSIDE)
+  });
+  const wayOut = useRef<HTMLAnchorElement>(null);
+  const wayIn = useRef<HTMLButtonElement>(null);
+  const back = useRef<HTMLButtonElement>(null);
+  const cue = useRef<HTMLButtonElement>(null);
+  const said = words[index];
+  const passage = inside && open !== undefined ? place?.passages[open] : undefined;
+  const ground = inside ? "teal" : "paper";
+
+  const reach = (...hours: number[]) => setWanted((before) => (hours.every((one) => before.includes(one)) ? before : [...new Set([...before, ...hours])]));
+  const step = (into: boolean) => {
+    if (into && !place) return;
+    if (into) reach(Math.floor(hour), Math.ceil(hour));
+    setInside(into);
+  };
+  const shine = (to: number) => {
+    reach(Math.floor(to), Math.ceil(to));
+    setHour(to);
+  };
+  const read = (which?: number) => {
+    setOpen(which);
+    if (which !== undefined) setFound((before) => (before.includes(which) ? before : [...before, which]));
+  };
+  /** The next light nobody has touched yet, and after the last one round again. */
+  const readNext = () => {
+    const all = place!.passages.map((_, at) => at);
+    read(all.find((at) => !found.includes(at)) ?? ((open ?? -1) + 1) % all.length);
+  };
+  const close = () => {
+    flushSync(() => read(undefined));
+    cue.current?.focus({ preventScroll: true });
+  };
+  /** Into silence, or out of it. The keyboard goes along to what is there now. */
+  const hush = (into: boolean) => {
+    flushSync(() => setSilent(into));
+    scrollTo({ top: 0, behavior: "instant" });
+    (into ? back : wayIn).current?.focus({ preventScroll: true });
+  };
+
+  const onEscape = useEffectEvent(() => {
+    if (silent) hush(false);
+    else if (passage) close();
+    else wayOut.current?.click();
+  });
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key !== "Escape") return;
       // Otherwise the browser takes the key as well, and stops the page that is about to come.
       event.preventDefault();
-      if (!event.repeat) wayOut.current?.click();
+      if (!event.repeat) onEscape();
     };
     addEventListener("keydown", onKeyDown);
     return () => {
       removeEventListener("keydown", onKeyDown);
-      // Whoever comes again is greeted with the words.
+      // Whoever comes again is greeted with the words. The way back leads into the painting, if it was left from there.
       setSilent(false);
+      setInside(false);
     };
   }, []);
 
@@ -68,12 +114,6 @@ export function Room({ saint: { slug, name, href }, words, ground, ratio, rest, 
     };
   }, [ground]);
 
-  /** Into silence, or out of it. The keyboard goes along to what is there now. */
-  const hush = (into: boolean) => {
-    flushSync(() => setSilent(into));
-    (into ? wayOut : wayIn).current?.focus({ preventScroll: true });
-  };
-
   /** Back to where somebody came from. The link itself leads to the saint, for everybody who came here directly. */
   const goBack = (event: MouseEvent) => {
     if (event.metaKey || event.ctrlKey || event.shiftKey || !cameFromHere()) return;
@@ -83,59 +123,57 @@ export function Room({ saint: { slug, name, href }, words, ground, ratio, rest, 
   };
 
   return (
-    <div
-      className={styles.room}
-      data-ground={ground}
-      data-silent={silent || undefined}
-      data-open={open || undefined}
-      data-present={!face || undefined}
-    >
-      <div className={styles.scene} style={vars({ "--shade": scenes.find(({ name: scene }) => scene === time)!.shade })}>
-        <div className={styles.painting} style={vars({ "--ratio": ratio, "--rest": rest })}>
-          {scenes.map(({ name: scene, picture, lights }) => (
-            <div key={scene} className={styles.time} data-now={scene === time || undefined} aria-hidden={scene !== time}>
-              {picture}
-              {lights.map(({ x, y }) => <span key={x} className={styles.light} style={vars({ "--x": x, "--y": y })} />)}
-            </div>
-          ))}
-        </div>
-      </div>
+    <div className={styles.room} data-ground={ground} data-inside={inside || undefined} data-silent={silent || undefined} data-place={place && true}>
+      <div className={styles.photograph}>{photograph}</div>
 
-      <div className={`page-wide type-action ${styles.bar}`} inert={silent}>
-        <PageLink href={href} onClick={goBack} className={styles.close} aria-label="Return" title="Return"><Icon name="close" /></PageLink>
+      <div className={`type-action ${styles.bar}`} inert={silent}>
+        <PageLink ref={wayOut} href={href} onClick={goBack} className={styles.close} aria-label="Close" title="Close"><Icon name="close" /></PageLink>
         <PageLink href={href} className={styles.name}>{name}</PageLink>
         <button ref={wayIn} type="button" className={styles.hush} onClick={() => hush(true)}><Icon name="lotus" />Sit in silence</button>
       </div>
 
-      <div className={`page ${styles.sitting}`}>
-        {face}
-        <div className={styles.fold} inert={silent}>
-          <div key={index} className={styles.words}>
-            {!face && <Icon name="lotus" />}
-            {said ? (
-              <>
-                <blockquote className={voiceOf(said.text)}>{`“${said.text}”`.split("\n").map((line) => <p key={line}>{line}</p>)}</blockquote>
-                <h1 className="type-name accent">{name}</h1>
-                <SourceLine source={said.source} />
-                <div className={styles.actions}>
-                  <Save item={{ href: `/sit/${slug}#words-${index + 1}`, title: name, kind: "Words", words: said.text }} />
-                  {words.length > 1 && <Action arrow="right" onClick={() => turn(1)}>Another saying</Action>}
-                </div>
-              </>
-            ) : children}
+      {place && (
+        <fieldset className={`type-action ${styles.ways}`} aria-label={`Two ways to sit with ${name}`} inert={silent}>
+          <button type="button" aria-pressed={!inside} onClick={() => step(false)}>The Darshan</button>
+          <button type="button" aria-pressed={inside} onPointerEnter={() => reach(0)} onFocus={() => reach(0)} onClick={() => { read(undefined); step(true); }}>Step Inside</button>
+        </fieldset>
+      )}
+
+      {place && wanted.length > 0 && <Painting place={place} wanted={wanted} hour={hour} inside={inside} silent={silent} open={open} onOpen={read} cue={cue} />}
+
+      <div className={styles.words} inert={silent} aria-live="polite">
+        {passage ? (
+          <div key={passage.title} className={styles.passage}>
+            <h2 className="type-title">{passage.title}</h2>
+            <p className="type-body">{passage.text}</p>
+            <div className={styles.follow}>
+              <Action href={passage.link.href} tone="accent" line>{passage.link.words}</Action>
+              <button type="button" className="type-action" onClick={close}><Icon name="close" />Back to the quote</button>
+            </div>
           </div>
-        </div>
+        ) : (
+          <div key={index} className={styles.said}>
+            {said && <blockquote className={voiceOf(said.text)}>{said.text.split("\n").map((line) => <p key={line}>{line}</p>)}</blockquote>}
+            <h1 className={said ? "type-name" : voiceOfName(name)}><PageLink href={href}>{name}</PageLink></h1>
+            {said ? <SourceLine source={said.source} /> : children}
+            {said && <Save item={{ href: `/sit/${slug}#words-${index + 1}`, title: name, kind: "Words", words: said.text }} />}
+            {words.length > 1 && <Action arrow="right" onClick={() => turn(1)}>Another saying</Action>}
+          </div>
+        )}
       </div>
 
-      <div className={`page ${styles.times}`} inert={silent}>
-        {scenes.length > 1 && <Choices label="Time of day" options={scenes.map(({ name: value }) => ({ label: value, value }))} chosen={time} onChoose={setTime} />}
+      <div className={`type-action ${styles.foot}`} inert={silent}>
+        <PageLink href="/experiences/lotus-pond"><Icon name="lotus" />The Lotus Pond</PageLink>
+        {inside && place!.passages.length > 0 && (
+          <button ref={cue} type="button" onClick={readNext}>
+            <span className={styles.dots} aria-hidden>{place!.passages.map(({ title }, at) => <i key={title} data-found={found.includes(at) || undefined} />)}</span>
+            Explore the painting
+          </button>
+        )}
       </div>
+      {inside && <Hours over={place!.name} hour={hour} onReach={reach} onChange={shine} silent={silent} />}
 
-      {silent && <button type="button" className={styles.water} aria-label="Leave the silence" onClick={() => hush(false)} />}
-      <PageLink ref={wayOut} href={href} onClick={goBack} className={`type-action ${styles.return}`} inert={!silent}>Return</PageLink>
+      {silent && <button ref={back} type="button" className={`type-action ${styles.return}`} onClick={() => hush(false)}><span><Icon name="lotus" />Return</span></button>}
     </div>
   );
 }
-
-/** The fewer the words, the larger they are. The lines of a verse need room to stay whole. */
-const voiceOf = (words: string) => (words.length > 130 || words.includes("\n") ? "type-heading" : words.length > 70 ? "type-chapter" : "type-title");

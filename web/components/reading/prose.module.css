@@ -1,8 +1,9 @@
 /*
- * The rhythm of a long text. It is written once, here: a text never carries its own spacing.
+ * The rhythm of a long text. It is written once, here: a text never carries its own spacing. Where there is little room,
+ * --between sets its paragraphs closer.
  */
 .prose > * + * {
-  margin-top: 1.05em;
+  margin-top: var(--between, 1.05em);
 }
 
 .prose > :is(h2, h3) {

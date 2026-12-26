@@ -1,0 +1,61 @@
+/* Whoever places it says how bright they are: --strength. */
+.lights {
+  position: absolute;
+  inset: 0;
+  overflow: clip;
+  container-type: size;
+  pointer-events: none;
+}
+
+.lights > i {
+  position: absolute;
+  top: calc(1% * var(--from));
+  left: calc(1% * var(--x));
+  width: calc(var(--size) * var(--size-touch));
+  aspect-ratio: 1;
+  margin: calc(-0.5 * var(--size) * var(--size-touch));
+  border-radius: var(--round);
+  background: radial-gradient(closest-side, var(--on-sun) 7%, var(--star) 14%, rgb(from var(--star) r g b / 0.6) 24%, rgb(from var(--star) r g b / 0.24) 46%, transparent 86%);
+  opacity: var(--strength, 1);
+  translate: 0 calc(-1cqh * var(--way) * var(--gone));
+}
+
+/* On a phone there is room for two in three. */
+@media (width < 720px) {
+  .lights > i:nth-child(3n) {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .lights > i {
+    animation: rise calc(var(--life) * var(--slow)) linear calc(-1 * var(--gone) * var(--life) * var(--slow)) infinite, sway calc(14 * var(--slow)) ease-in-out calc(-20 * var(--gone) * var(--slow)) infinite alternate;
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    translate: 0 0;
+  }
+
+  8%,
+  86% {
+    opacity: var(--strength, 1);
+  }
+
+  to {
+    opacity: 0;
+    translate: 0 calc(-1cqh * var(--way));
+  }
+}
+
+@keyframes sway {
+  from {
+    transform: translateX(calc(-1cqw * var(--sway))) scale(0.94);
+  }
+
+  to {
+    transform: translateX(calc(1cqw * var(--sway))) scale(1.06);
+  }
+}

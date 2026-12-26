@@ -1,19 +1,32 @@
 # Decisions
 
-What the team has settled, what is open, and where a different answer would go. The source is the handoff of the design
-study `saints-testing` (December 2026) unless a line says otherwise.
+What the team has settled, what is open, and where a different answer would go. The source is the final handoff of the
+design study (`saints-testing`, 26 December 2026) unless a line says otherwise. Where things differ, this is the order: what
+the team said later, then the prototype and its notes, then the first brief.
 
 ## Settled
 
-- Five ways in: Stories, Saints, Traditions, Maps, Experiences. Search beside them. About and the Journal in the footer, the
-  Journal also on Home and in Stories.
-- Home's collections turn like a wheel. Rows of stories run straight.
-- Every saint has the same profile: Life, Connections, Places, Stories, Experiences. A part without content is not there,
-  and neither is its link.
-- Panorama on Home, paper theatre on Experiences, prints for the Journal.
-- *Sit with me* leads straight to that saint.
-- No accounts, no tracking.
-- The dedication on About is text until the team supplies its own artwork.
+- **Six ways in:** Saints, Stories, Traditions, Map, Experiences, About. Search beside them. The Journal is in the footer, on
+  Home and in Stories. Header and footer are ivory.
+- **Home** begins with the ghats at sunrise and a fan of six saints. Collections turn like a wheel, stories run straight, and
+  the page ends with the Journal. Nothing is quoted there.
+- **The experiences are four hours of one day:** the eight temples at dawn, the Lotus Pond by day, the twelve forests at dusk,
+  the constellation at night. Home shows them as one landscape, *Experiences* as a row of arches, both in this order.
+- **Every saint has the same profile:** Life, Connections, Stories, Experiences ([profile.md](profile.md)). A part without
+  content is not there, and neither is its link. Place and tradition are links in the opening, and the map shows all places.
+- **A place and a tradition have a ribbon, too.** Each kind of page ends in its own way: a story, a film and an essay with
+  *More like this* and up to three quiet lists, a saint without any list.
+- **Sit with me is the Lotus Pond.** For four saints there is a second way, *Step inside*: a painted place at dawn, dusk and
+  night.
+- **Lives intertwined is the Constellation of Saints,** above open water. A line shows in which of six ways two lives are
+  joined. How far apart two saints stand says nothing about rank.
+- **Both pilgrimages are one walk along a road.** It begins inside the picture that was pressed. Scrolling walks, and so do
+  the thread of coins, *Next stop* and the arrow keys. Each stop has its own hour of the day, and whoever comes back to the
+  first temple sees it as it was in the morning. A second tap on *Next stop* hurries the walk and leaves no stop out.
+- **The map shows portraits beside their places.** A year on the line below says who was living then, not where.
+- **Search** finds what people have forgotten the name of: it reads the texts, too, and quotes the sentence that answers.
+- **About** opens with five photographs to turn. Its dedication is text until the team supplies its own artwork.
+- **No accounts, no tracking,** and nothing about a visit is saved.
 
 ## For the launch
 
@@ -24,8 +37,7 @@ Decided by the team on 25 December 2026.
 - **One collection for each theme week.** More can follow later.
 - **My Journey is off** until Legal has agreed to it: `choices.journey` in `lib/design/choices.ts`. Nothing is stored in the
   browser meanwhile.
-- **Imprint and privacy policy** are the live site's (`lib/site.ts`). Cookie settings and the contact form are with the
-  designer.
+- **Imprint and privacy policy** are the live site's (`lib/site.ts`).
 - **Editors keep the live site's admin.** How the two come together is decided after the launch.
 - **Pictures of the archive** come from the live site. Rights and credits are settled after the launch.
 - **Prints of places and traditions** keep their designs. Larger versions, and prints for those without one, are painted in
@@ -39,59 +51,54 @@ Decided by the team on 26 December 2026.
 - **The poster of a story names its saint,** never the place: the first of the story's `saints`.
 - **Home mixes the stories by colour,** so that two neighbours never have the same one. The `ground` of a story is the tag for
   its main colour, and `lib/design/assortment.ts` puts them in order.
-- **Posters of stories and collections** have one strong colour, one large thing and the title in the picture. Where a good
-  photograph, drawing or old print of the saint exists, it is that one, cut out and printed in one ink. A face is never
+- **Posters of stories, collections and essays** have one strong colour, one large thing and the title in the picture. Where a
+  good photograph, drawing or old print of the saint exists, it is that one, cut out and printed in one ink. A face is never
   generated. The colours are about as strong as the red sun ([design-system.md](design-system.md), "Posters").
 - **Stories, places and traditions stand in the order of the alphabet.** The, A and An do not count.
 - **The text of a collection is an overview,** about one paragraph. What the carousels of its week tell stands in it as
-  essays, or as stories where they tell stories. *Navaratri* keeps its chapters, one for each night.
+  essays, or as stories where they tell stories.
 - **The page of a place or a tradition begins with the place or the tradition itself,** and then tells of its saints.
-- **Reels are stories to watch.** The first ones are those since 30 July 2026.
+- **Reels are stories to watch.** The first ones are those since 30 July 2026. On a phone a film fills the whole screen while
+  it plays.
+- **Home shows stories before collections.** Everywhere else collections come first, as in the study.
 - **Lives intertwined opens with all lives at once,** as faces for the circles and stars for everybody else. Six saints who
   stand for the largest circles are in focus. A profile offers only the circles this saint belongs to, and none if there
   are none. While fewer than five circles are published, one life stands in the middle from the start, as before.
+- **Dattatreya has two circles:** those whom devotees revere as him, and everybody who belongs to the Datta tradition. The poets
+  of bhakti come from all over India, the Alvars, Nayanmars and Varkaris among them.
+- **Where a painting made for this site needs a saint, they are seen from behind.** Dhruv and Lokanath Goswami in the twelve
+  forests stay as they are.
+- **The long quotations that close the two pilgrimages stay,** with author and book below them.
 
 ## Open
 
-The testing edition had a control for each of these. This site has the default, and one place to change it.
-
-| Question | Today | Other answers | Where |
-| --- | --- | --- | --- |
-| Header and footer | ivory | dark green | `lib/design/choices.ts` |
-| Places of a saint | paper map | following a life, globe | `app/saints/[slug]/places/life.tsx` |
-| Twelve Forests | folio | lotus wash | `lib/design/pilgrimages.ts` |
-| About | photographs | illustrated | `app/about/opening.tsx` |
-| Lives intertwined | starry sky | decided together with *Sit with me* | `components/sky/worlds.ts` |
-| Sit with me | lotus wash | decided together with *Lives intertwined* | `lib/design/sitting.ts` |
+| Question | Today | Who |
+| --- | --- | --- |
+| Contact | The footer leads to the form of the live site. Its letters arrive at the team's desk there, which this site does not have | IT |
+| Cookie settings | Not there. The study shows them, but this site sets no cookies and counts no visits, so there is nothing to choose | Legal |
+| My Journey | Off, see above | Legal |
 
 A decision that is made moves up in this file. Rejected answers are not kept in the code.
-
-## What the next edition of the study changes
-
-The designers are still working on it (25 December 2026). **Nothing of it is built here**, and nothing should be before
-they say that it is finished. This is what it would touch, so that nobody builds further on what is about to change.
-
-| The next edition | Here |
-| --- | --- |
-| About stands in the header | `components/frame/sections.ts` |
-| The footer also carries cookie settings, contact and Instagram | `components/frame/site-footer.tsx` |
-| The Panorama is one landscape that moves from dawn to night, with the Lotus Pond as its day | `app/_home/panorama.tsx` |
-| Lives intertwined hangs above open water, and the starry sky is decided | `components/sky/worlds.ts` |
-| Both pilgrimages begin inside the picture that was pressed. Three ways of walking are compared | `app/experiences/[slug]/` |
-
-It leaves open: the colour of the header and footer, how Home's collections turn, the places of a saint, *Sit with me*,
-About, and the way through the pilgrimages.
 
 ## How this site differs from the study
 
 - **It is written from scratch.** The study was one page of scripts for trying ideas. Its measurements, colours and words are
   here, its code is not.
-- **Every part of a profile has an address**, so it can be shared and the way back works.
-- **All saints have covers**, not a chosen few. Their colours follow the rule the museum's app uses.
+- **Every part of a profile, a place or a tradition has an address**, so it can be shared and the way back works.
+- **The first part of a place or a tradition is its own text**, before its saints, as the team asked. A profile has no part
+  for places: they are links in the opening, and what a saint did there stands on the page of the place. The old address
+  `/saints/…/places` leads to the profile.
+- **All saints have covers**, not a chosen few. Their colours follow the rule the museum's app uses. The six in the fan stand
+  in an order in which no two neighbours have the same one.
 - **The footer stands on the line of the header.** In the study they were 36 px apart.
 - **Words on covers, prints and dates are larger** than in the study wherever they were below 12 px.
 - **Pune is not among the places of Baba's life.** The study showed it there because Hazrat Babajan lived there. On this
   site a place belongs to a saint only if it is part of that life.
+- **The pilgrimages have no shutter any more.** It stuttered on phones. Now the land passes by, and nothing in it is painted
+  anew while somebody walks. The teal evening is a little darker below than in the study, so that the words on it can be read.
+- **Quotations at the end of a pilgrimage are whole there,** and nowhere cut to a line that fits.
+- **With a mouse in Safari the page bounces at its ends.** To keep them still, as everywhere else, would stop the wheel over
+  every deck and landscape there (WebKit bug 281300). See `styles/base.css`.
 - **Nothing filters the wall of saints.** For 164 of 265 no tradition is recorded, so a filter would hide most of them.
   Search finds everybody, also by their other names.
 
@@ -104,14 +111,14 @@ About, and the way through the pilgrimages.
 
 ## Before this can replace the live site
 
-1. An editor reads the drafts and sets each to `published` ([to-review.md](to-review.md)). Without that the live stage shows the archive only.
-   Texts of drafts never reach the live stage. Their pictures do: `public/art/` is part of every build, and whoever knows
+1. An editor reads the drafts and sets each to `published` ([to-review.md](to-review.md)). Without that the live stage shows
+   the archive only. Texts of drafts never reach the live stage. Their pictures do: `public/art/` is part of every build, and whoever knows
    a name can open one. Take out what has not been approved.
 2. The team answers the open questions above.
 3. Until the two admins come together, what editors change on the live site reaches this one with `npm run content:pull`.
-4. **What the law asks for.** The footer has the live site's imprint and privacy policy. The live site also has cookie settings
-   and a contact form for corrections (`/contact`), and the designer is working on both. This site sets no cookies, stores
-   nothing in the browser and counts no visits, so it needs a cookie notice only once that changes.
+4. **What the law asks for.** The footer has the live site's imprint and privacy policy. This site sets no cookies, stores
+   nothing in the browser and counts no visits, so it needs a cookie notice only once that changes. *Contact us* leads to the
+   form of the live site (`/contact`). It has to stay there, or be built here, when this site takes over the address.
 5. Old addresses: `/saints/…`, `/places/…`, `/traditions/…`, `/map` and `/about` are the same here, and `next.config.ts`
    redirects the ones that changed.
 6. Pictures of the archive (`/media/…`) are files of the live site, which this site passes on. Before it takes over the

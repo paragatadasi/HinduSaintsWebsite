@@ -1,15 +1,4 @@
-.watch {
-  display: grid;
-  gap: var(--space-6);
-  padding-top: var(--space-7);
-}
-
-/* The whole film is always in sight, together with its name on a phone. */
-.film {
-  justify-self: center;
-  width: min(100%, 38svh);
-}
-
+.name,
 .caption {
   display: grid;
   gap: var(--space-5);
@@ -21,19 +10,65 @@
   gap: 0 var(--space-5);
 }
 
+/* On a phone the film has the whole screen (components/pictures/film.module.css). */
+@media (width < 720px) {
+  .watch {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "film" "name" "caption";
+  }
+
+  .film {
+    grid-area: film;
+    margin-inline: calc(-1 * var(--gutter));
+  }
+
+  .words {
+    display: contents;
+  }
+
+  .name {
+    grid-area: name;
+    margin-top: var(--space-7);
+  }
+
+  .caption {
+    grid-area: caption;
+    margin-top: var(--space-5);
+  }
+
+  /* Its title lies on the still, and goes to the text as soon as the film plays. */
+  .watch:not(:has([data-begun])) .name {
+    --quiet: var(--on-sun);
+    z-index: var(--layer-raised);
+    grid-area: film;
+    align-self: end;
+    gap: var(--space-3);
+    margin: 0;
+    padding-bottom: var(--space-6);
+    color: var(--on-sun);
+    pointer-events: none;
+  }
+}
+
+/* The whole film is always in sight, and what there is to know about it stands beside it. */
 @media (width >= 720px) {
   .watch {
+    display: grid;
     grid-template-columns: 1fr 1.12fr;
     gap: var(--space-9);
+    padding-top: var(--space-7);
   }
 
   .film {
     justify-self: end;
-    width: min(100%, 46svh, 1.5 * var(--width-cover));
+    width: min(100%, 82svh * var(--ratio), 1.5 * var(--width-cover));
   }
 
-  .caption {
+  .words {
+    display: grid;
     align-self: center;
+    gap: var(--space-5);
     max-width: var(--width-lead);
   }
 }

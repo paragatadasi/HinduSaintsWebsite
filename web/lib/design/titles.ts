@@ -26,7 +26,9 @@ const LARGEST = [0.184, 0.174, 0.13, 0.104];
 const TRACKING = -0.045;
 
 /** What makes a break worse, in type size. The leaning phrase wants lines of its own more than anything else. */
-const COST = { mixedLine: 0.026, splitPhrase: 0.011, splitName: 0.017, moreThanTwoLines: 0.006, hangingWord: 0.012 };
+const COST = { mixedLine: 0.026, splitPhrase: 0.011, splitName: 0.017, moreThanTwoLines: 0.006, hangingWord: 0.012, lonelyWord: 0.04 };
+/** Never at the end of a line, and still less alone in one. */
+const LITTLE = /^(?:a|an|the|of|and|to|at|with|for|in|sri|swami)$/i;
 
 export type ArrangedTitle = { lines: Part[][]; size: number };
 
@@ -71,8 +73,9 @@ function costOf(lines: Part[][]) {
     if (last.leans && next.leans) cost += COST.splitPhrase;
     // "Rang Avadhoot" is one person.
     if (!last.leans && !next.leans && /^\p{Lu}.*\p{L}$/u.test(last.text) && /^\p{Lu}/u.test(next.text)) cost += COST.splitName;
-    if (last.leans === next.leans && /^(?:a|an|the|of|and|to|at|with|for|in|sri|swami)$/i.test(last.text)) cost += COST.hangingWord;
+    if (last.leans === next.leans && LITTLE.test(last.text)) cost += COST.hangingWord;
   });
+  if (lines.length > 2) cost += COST.lonelyWord * lines.filter((line) => line.length === 1 && LITTLE.test(line[0].text)).length;
   return cost;
 }
 

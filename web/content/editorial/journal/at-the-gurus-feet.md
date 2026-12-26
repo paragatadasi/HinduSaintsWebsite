@@ -1,8 +1,10 @@
 ---
 status: draft
 title: "At the *guru’s feet*"
+about: Jiva Goswami
 opening: "Although gifted with extraordinary intelligence, Sri Jiva Goswami began with the simplest services."
-picture: /art/journal/at-the-gurus-feet.webp
+ground: indigo
+picture: /art/posters/essays/at-the-gurus-feet.webp
 posted: 2026-11-08
 saints: [sri-jiva-goswami, rupa-goswami, sri-nityananda-prabhu, sri-chaitanya-mahaprabhu, mirabai]
 places: [vrindavan]

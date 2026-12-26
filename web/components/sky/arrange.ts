@@ -25,8 +25,8 @@ export type Shape = {
 };
 
 /** A phone, and everything from 720 pixels on. walk.module.css knows the same two. */
-export const COMPACT: Shape = { height: 106, faces: [21, 12.3, 9.4, 8.6], type: 3.2, touch: 11.3, most: 17 };
-export const WIDE: Shape = { height: 70, faces: [15, 8.9, 6, 4.8], type: 1.7, touch: 4.5, most: 23 };
+export const COMPACT: Shape = { height: 106, faces: [19.5, 12.3, 9.4, 8.6], type: 3.2, touch: 11.3, most: 17 };
+export const WIDE: Shape = { height: 54, faces: [15, 8.6, 6, 4.9], type: 1.66, touch: 4.9, most: 23 };
 
 export type Place = {
   slug: string;
@@ -35,8 +35,10 @@ export type Place = {
   x: number;
   y: number;
   size: number;
-  /** From the middle of the face to where its name may begin: beyond the light, or a second ring. */
+  /** From the middle of the face to where its name may begin: beyond the sun, or a second ring. */
   reach: number;
+  /** The red sun stands behind it: whoever is in the middle, or in focus among all lives. */
+  sun: boolean;
   /** Has a second ring, because devotees revere this life and the one in the middle as one. */
   ring: boolean;
   /** The lines of the name, for whoever carries one. */
@@ -67,8 +69,8 @@ export const GROWN = 1.3;
 export const LARGER = 1.45;
 /** From there to the name, and from line to line, in parts of the type size. */
 export const [TO_NAME, LINE] = [0.4, 1.2];
-/** How far the light around the middle and a second ring reach, in parts of the face. No world's light goes further. */
-const [LIGHT, RING] = [1.4, 1.18];
+/** How wide the sun behind a face is, and a second ring around it, in parts of the face (light.module.css, sky.module.css). */
+export const [SUN, RING] = [1.5, 1.18];
 /** Every thread hangs a little: where the handle of its curve lies, in parts of its length. */
 export const HANG = 0.07;
 
@@ -95,12 +97,14 @@ export function arrange(scene: Scene, given: Shape): Arranged {
   const isFirst = (slug: string) => circle || steps.get(slug)! < 2;
   const [first, others] = [people.filter(isFirst), people.filter((slug) => !isFirst(slug))];
   let shape = { ...given, height: heightFor([...first, ...others.slice(0, BEHIND)], steps, scene, given) };
-  const seat = () => seated(place(first, steps, scene, shape), others, steps, scene, shape);
+  const seat = (standing = place(first, steps, scene, shape)) => seated(standing, others, steps, scene, shape);
 
   let boxes = place(people, steps, scene, shape);
-  if (isCrowded(boxes, shape)) boxes = seat();
-  // Where all of them have long names, that may still be too low.
-  for (let tries = 0; isCrowded(boxes, shape) && tries < 8; tries += 1) {
+  if (isCrowded(boxes, shape)) boxes = others.length ? seat() : seat(boxes);
+  // Where all of them have long names, or hardly anybody behind them finds a place, that is still too low.
+  const least = Math.min(SEEN, others.filter((slug) => steps.get(slug) === 2).length);
+  const isTooLow = () => isCrowded(boxes, shape) || boxes.filter(({ step }) => step === 2).length < least;
+  for (let tries = 0; isTooLow() && tries < 8; tries += 1) {
     shape = { ...shape, height: 1.08 * shape.height };
     boxes = seat();
   }
@@ -114,7 +118,7 @@ export function arrange(scene: Scene, given: Shape): Arranged {
     if (found) boxes = [...boxes, found.box];
   }
   // Whoever carries no name says it when somebody comes near, towards the middle of the stage.
-  const places = boxes.map(({ slug, step, x, y, size, reach, ring, name, above }) => ({ slug, step, x: round(x), y: round(y), size: round(size), reach: round(reach), ring, name, above: name ? above : y > shape.height / 2 }));
+  const places = boxes.map(({ slug, step, x, y, size, reach, sun, ring, name, above }) => ({ slug, step, x: round(x), y: round(y), size: round(size), reach: round(reach), sun, ring, name, above: name ? above : y > shape.height / 2 }));
   return { places, height: round(shape.height) };
 }
 
@@ -140,7 +144,8 @@ function seated(standing: Box[], waiting: string[], steps: Map<string, number>, 
   for (const box of around.toSorted((one, other) => room(other) - room(one))) {
     if (all.some((other) => touches(box, other))) {
       // A name may also stand on the other side of the face, or in fewer or more lines.
-      const forms = [box.name!, ...waysToWrite(nameOf(box.slug))].flatMap((name) => [box.above, !box.above].map((above) => turned({ ...box, name, half: halfOf(box, name, shape) }, above, shape)));
+      const others = waysToWrite(nameOf(box.slug)).filter((name) => name.length !== box.name!.length);
+      const forms = [box.name!, ...others].flatMap((name) => [box.above, !box.above].map((above) => turned({ ...box, name, half: halfOf(box, name, shape) }, above, shape)));
       all.push(freePlace(forms, [box], all, scene, shape)?.box ?? box);
     } else all.push(box);
   }
@@ -165,15 +170,24 @@ function freePlace(forms: Box[], near: Box[], all: Box[], { ties, chart }: Scene
   const threads = all.flatMap((one, index) => all.slice(index + 1).flatMap((other) => (isTied(one, other) ? [thread(one, other)] : [])));
   let best: { box: Box; lack: number; cost: number } | undefined;
   for (const form of forms) {
+    // One box moves through all places, and is copied only where it could stay.
+    const box = { ...form };
     for (let x = EDGE + form.half; x <= 100 - EDGE - form.half; x += STRIDE) {
       for (let y = EDGE + form.up; y <= shape.height - EDGE - form.down; y += STRIDE) {
-        const box = { ...form, x, y };
+        box.x = x;
+        box.y = y;
         const way = near.reduce((sum, other) => sum + Math.hypot(x - other.x, y - other.y), 0) / near.length;
         if ((best && way >= best.cost) || all.some((other) => touches(box, other))) continue;
+        let lack = 0;
+        // This is tried thousands of times on a phone, so it ends as soon as somewhere else is better.
+        const isWorse = (from: Box, to: Box, other: Box) => {
+          lack += Math.hypot(...wayOut(from, to, other));
+          return best !== undefined && way + THROUGH * lack >= best.cost;
+        };
+        if (threads.some(([from, to]) => isWorse(from, to, box))) continue;
         const own = all.filter((other) => isTied(box, other)).map((other) => thread(box, other));
-        const lacks = [...threads.map(([from, to]) => wayOut(from, to, box)), ...own.flatMap(([from, to]) => [...all, box].map((other) => wayOut(from, to, other)))];
-        const lack = lacks.reduce((sum, one) => sum + Math.hypot(...one), 0);
-        if (!best || way + THROUGH * lack < best.cost) best = { box, lack, cost: way + THROUGH * lack };
+        if (own.some(([from, to]) => [...all, box].some((other) => isWorse(from, to, other)))) continue;
+        best = { box: { ...box }, lack, cost: way + THROUGH * lack };
       }
     }
   }
@@ -182,6 +196,8 @@ function freePlace(forms: Box[], near: Box[], all: Box[], { ties, chart }: Scene
 
 /** However many stand around the middle, so many of those behind them come in. More only where their threads stay clear. */
 const BEHIND = 4;
+/** Fewer than this would look as if nobody led on. */
+const SEEN = 3;
 /** How finely a free place is looked for, what a thread through a name is worth in length, and how little of it is clear. */
 const [STRIDE, THROUGH, CLEAR] = [1.5, 8, 0.5];
 
@@ -192,8 +208,8 @@ function boxOf(slug: string, step: number, larger: number, { middle, ties, nameO
   const name = isNamed ? linesOf(nameOf(slug)) : undefined;
   const type = shape.type * (step ? 1 : LARGER);
   const ring = step === 1 && ties.get(middle)!.get(slug)!.kind === "identification";
-  const reach = (size / 2) * (step ? (ring ? RING : 1) : LIGHT);
-  return turned({ slug, step, x: 0, y: 0, size, reach, ring, name, above: false, type, half: halfOf({ step, reach, type }, name, shape), up: 0, down: 0 }, false, shape);
+  const reach = (size / 2) * (step ? (ring ? RING : 1) : SUN);
+  return turned({ slug, step, x: 0, y: 0, size, reach, sun: !step, ring, name, above: false, type, half: halfOf({ step, reach, type }, name, shape), up: 0, down: 0 }, false, shape);
 }
 
 /** How far a face or its name reaches to the sides. */
@@ -310,9 +326,14 @@ function makeRoom(boxes: Box[], lines: Lines, { height }: Shape) {
         const [from, to, far] = [...line, Math.max(...line)].map((index) => boxes[index]);
         boxes.forEach((box, index) => {
           if (box === far) return;
-          const [awayX, awayY] = wayOut(from, to, box).map((way) => way * 0.5);
-          if (index && !line.includes(index)) Object.assign(box, { x: box.x + awayX, y: box.y + awayY });
-          Object.assign(far, { x: far.x - awayX, y: far.y - awayY });
+          const [awayX, awayY] = wayOut(from, to, box);
+          if (!awayX && !awayY) return;
+          if (index && !line.includes(index)) {
+            box.x += awayX / 2;
+            box.y += awayY / 2;
+          }
+          far.x -= awayX / 2;
+          far.y -= awayY / 2;
         });
       }
     }
@@ -337,27 +358,34 @@ function makeRoom(boxes: Box[], lines: Lines, { height }: Shape) {
   }
 }
 
-/** How far a face with its name has to go so that a thread passes beside it. A thread that begins there only avoids the name. */
+/**
+ * How far a face with its name has to go so that a thread passes beside it. A thread that begins there only avoids the
+ * name. This is asked some hundred thousand times for one sky, so it makes nothing it does not need.
+ */
 function wayOut(from: Box, to: Box, box: Box): Point {
-  const { x, y, name, above, half, up, down } = box;
   const [dx, dy] = [to.x - from.x, to.y - from.y];
-  const length = Math.hypot(dx, dy) || 1;
+  const length = Math.sqrt(dx * dx + dy * dy) || 1;
   const [acrossX, acrossY] = [-dy / length, dx / length];
-  const words = (above ? up : down) - box.reach;
-  // The face is round, its name is a box above or below it.
-  const parts = [...(box === from || box === to ? [] : [{ x, y, reach: box.reach }]), ...(name ? [{ x, y: y + (above ? -1 : 1) * (box.reach + words / 2), reach: Math.abs(acrossX) * half * 0.9 + (Math.abs(acrossY) * words) / 2 }] : [])];
-  let way: Point = [0, 0];
+  let way = NOWHERE;
   let lacking = 0;
-  for (const part of parts) {
-    const along = ((part.x - from.x) * dx + (part.y - from.y) * dy) / length ** 2;
-    const beside = (part.x - from.x) * acrossX + (part.y - from.y) * acrossY - 2 * along * (1 - along) * HANG * length;
-    const lacks = part.reach + GAP / 2 - Math.abs(beside);
-    if (along < 0.05 || along > 0.95 || lacks <= lacking) continue;
+  const pass = (x: number, y: number, reach: number) => {
+    const along = ((x - from.x) * dx + (y - from.y) * dy) / (length * length);
+    if (along < 0.05 || along > 0.95) return;
+    const beside = (x - from.x) * acrossX + (y - from.y) * acrossY - 2 * along * (1 - along) * HANG * length;
+    const lacks = reach + GAP / 2 - Math.abs(beside);
+    if (lacks <= lacking) return;
     lacking = lacks;
-    way = [Math.sign(beside || 1) * acrossX * lacks, Math.sign(beside || 1) * acrossY * lacks];
+    way = beside < 0 ? [-acrossX * lacks, -acrossY * lacks] : [acrossX * lacks, acrossY * lacks];
+  };
+  // The face is round, its name is a box above or below it.
+  if (box !== from && box !== to) pass(box.x, box.y, box.reach);
+  if (box.name) {
+    const words = (box.above ? box.up : box.down) - box.reach;
+    pass(box.x, box.y + (box.above ? -1 : 1) * (box.reach + words / 2), Math.abs(acrossX) * box.half * 0.9 + (Math.abs(acrossY) * words) / 2);
   }
   return way;
 }
+const NOWHERE: Point = [0, 0];
 
 /** Few people do not fill the stage. They stand in its middle together. */
 function centred(boxes: Box[], { height }: Shape): Box[] {
@@ -374,7 +402,10 @@ export function overlap(one: Sides, other: Sides, gap = GAP) {
 }
 type Sides = Pick<Box, "x" | "y" | "half" | "up" | "down">;
 
-const touches = (one: Box, other: Box) => Math.min(...overlap(one, other).slice(2)) > GAP / 2;
+/** The same as `overlap` measures. This is asked most often of all, so it makes nothing. */
+const touches = (one: Box, other: Box) =>
+  one.half + other.half + GAP - Math.abs(other.x - one.x) > GAP / 2 &&
+  (one.up + one.down + other.up + other.down) / 2 + GAP - Math.abs(other.y + (other.down - other.up) / 2 - one.y - (one.down - one.up) / 2) > GAP / 2;
 
 function isCrowded(boxes: Box[], { height }: Shape) {
   return boxes.some((one, index) => boxes.slice(index + 1).some((other) => touches(one, other))) || boxes.some(({ x, y, half, up, down }) => x < half || x > 100 - half || y < up || y > height - down);

@@ -39,6 +39,7 @@ test("not one word of a draft is on the live stage, unless something published s
     const words = JSON.stringify(body.split("\n")[0].slice(0, 80)).slice(1, -1);
     assert.ok(!isLeaked(words), `${slug} is a draft, and the live stage shows it`);
   }
+  for (const { slug, words } of editorial.saints) for (const { text, status } of words ?? []) if (status === "draft") assert.ok(profileOf(live, slug)?.words.every((shown) => shown.text !== text), `“${text}” waits for an editor, and the live stage shows it for ${slug}`);
   for (const { between, account, status } of editorial.relations) if (status === "draft" && account) assert.ok(!isLeaked(JSON.stringify(account).slice(1, -1)), `the account of ${between.join(" and ")} is a draft`);
 });
 

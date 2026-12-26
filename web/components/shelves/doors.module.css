@@ -1,0 +1,83 @@
+.doors {
+  display: grid;
+  gap: var(--space-5) var(--space-7);
+  width: min(100%, 2.55 * var(--width-poster));
+}
+
+.large {
+  isolation: isolate;
+  position: relative;
+  display: grid;
+  aspect-ratio: 6 / 5;
+  overflow: hidden;
+  outline-offset: 0.25em;
+}
+
+.picture {
+  position: absolute;
+  inset: 0;
+  scale: var(--closer);
+  transition: scale var(--calm) var(--settle);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .picture {
+    scale: none;
+  }
+}
+
+/* The painting grows a little calmer towards its foot, and the words can be read everywhere. */
+.words {
+  z-index: 1;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: var(--space-3);
+  padding: var(--space-5);
+  text-align: center;
+  text-wrap: balance;
+  background: linear-gradient(color-mix(in srgb, var(--surface) 25%, transparent), color-mix(in srgb, var(--surface) 58%, transparent));
+}
+
+/* A landscape has an empty sky, and the words stand in it. */
+.high .words {
+  align-content: start;
+  padding-top: 10%;
+  background: none;
+}
+
+.door {
+  display: grid;
+  gap: var(--space-2);
+  padding-block: var(--space-5);
+}
+
+.others > li + li {
+  border-top: var(--hairline) solid var(--line);
+}
+
+.door strong {
+  transition: color var(--quick);
+}
+
+@media (hover: hover) {
+  .door:hover strong {
+    color: var(--accent);
+  }
+}
+
+@media (width >= 720px) {
+  .doors {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: center;
+  }
+
+  .alone {
+    grid-template-columns: minmax(0, 1fr);
+    width: min(100%, 1.2 * var(--width-poster));
+  }
+
+  .large {
+    aspect-ratio: 26 / 25;
+  }
+}

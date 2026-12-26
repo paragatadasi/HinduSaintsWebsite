@@ -19,10 +19,6 @@
   .action:hover {
     color: var(--accent);
   }
-
-  .accent:hover {
-    color: var(--text);
-  }
 }
 
 .action:disabled {

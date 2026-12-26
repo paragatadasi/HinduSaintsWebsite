@@ -3,22 +3,19 @@ import { notFound } from "next/navigation";
 import { Action } from "@/components/actions/action";
 import { Save } from "@/components/actions/save";
 import { Band } from "@/components/frame/band";
+import { PosterOpening } from "@/components/frame/poster-opening";
 import { Remember } from "@/components/frame/remember";
-import { Morph } from "@/components/pictures/morph";
-import { Picture } from "@/components/pictures/picture";
-import { Outline } from "@/components/reading/outline";
+import { Outlined } from "@/components/reading/outlined";
 import { Passages } from "@/components/reading/passages";
 import { Prose } from "@/components/reading/prose";
 import { Sources } from "@/components/reading/sources";
 import { Around } from "@/components/shelves/around";
 import { DraftMark } from "@/components/states/draft-mark";
-import { PageOpening } from "@/components/type/page-opening";
 import { plain } from "@/lib/design/titles";
-import { vars } from "@/lib/design/vars";
 import { getEssay, getEssays } from "@/lib/library";
+import { leadOf } from "@/lib/library/text";
 import { paramsOf } from "@/lib/params";
 import { shared } from "@/lib/share";
-import styles from "./essay.module.css";
 
 export const ensureStatic = "navigation";
 export const generateStaticParams = async () => paramsOf(await getEssays());
@@ -30,32 +27,27 @@ export async function generateMetadata({ params }: PageProps<"/journal/[slug]">)
   return { title: plain(title), description: opening, openGraph: shared(picture) };
 }
 
-/** An essay opens like a page of a magazine: how long it takes, its title, its picture. Then nothing disturbs the text. */
+/** An essay opens with its poster, as a story does. Then nothing disturbs the text. */
 export default async function EssayPage({ params }: PageProps<"/journal/[slug]">) {
   const essay = await getEssay((await params).slug);
   if (!essay) notFound();
-  const { slug, href, title, kind, text, picture, saints, sources, draft } = essay;
+  const { href, title, kind, over, text, saints, sources, draft } = essay;
   const item = { href, title, kind };
-  const saint = saints.find((person) => person.href);
+  // Whom to sit with is clear only where the essay tells of one saint. Then the name also stands on its poster.
+  const saint = over !== "Essay" || saints.length === 1 ? saints.find((person) => person.href) : undefined;
   return (
     <>
-      <PageOpening title={title} over={`${text.minutes} min read`}>
-        <Morph of="reading" slug={slug}>
-          <div className={styles.picture} style={vars({ "--own": `${picture.width}px`, "--ratio": picture.width / picture.height })}><Picture of={picture} sizes="(width < 720px) 90vw, 41rem" first /></div>
-        </Morph>
+      <PosterOpening reading={essay} note={`${text.minutes} min read`} lead={leadOf(essay)}>
         {saint && <Action href={`/sit/${saint.slug}`} tone="accent">Sit with <em>{saint.shortName}</em></Action>}
-      </PageOpening>
+      </PosterOpening>
       <Band>
-        <div className={styles.essay}>
-          <aside className={styles.outline}><Outline chapters={text.chapters} /></aside>
-          <div className={styles.text}>
-            <Passages page={item}><Prose text={text} initial /></Passages>
-            <Save item={item} />
-            <Sources sources={sources} />
-          </div>
-        </div>
+        <Outlined chapters={text.chapters} title="In this essay">
+          <Passages page={item}><Prose text={text} initial /></Passages>
+          <Save item={item} />
+          <Sources sources={sources} />
+        </Outlined>
       </Band>
-      <Around of={essay} people="People in this *essay*" />
+      <Around of={essay} />
       <Remember reading={href} />
       {draft && <DraftMark />}
     </>

@@ -7,11 +7,11 @@
  */
 import "server-only";
 import type { Route } from "next";
-import { buildLibrary, profileOf, type Library } from "./build";
+import { buildLibrary, gatheringOf, profileOf, type Library } from "./build";
 import { EXPERIENCES, type Experience } from "./experiences";
 import { contentVersion } from "./files";
 import { plain } from "@/lib/design/titles";
-import type { Circle, Line, Picture, Reading, Relation, Saint } from "./records";
+import type { Circle, Collection, Essay, Line, Picture, Pilgrimage, Relation, Saint, Story } from "./records";
 import { find, prepare, type Findable } from "./search";
 import { plainText } from "./text";
 
@@ -25,9 +25,9 @@ export const getSaint = async (slug: string) => profileOf(library(), slug);
 /** Some saints in the order asked for. Whoever cannot be shown is left out. */
 export const pickSaints = async (slugs: readonly string[]) => slugs.flatMap((slug) => library().saints.get(slug) ?? []);
 
-/** The six in the fan on Home and Saints. The last names step in while others are still drafts. */
+/** The six in the fan on Home and Saints, no two neighbours in the same colour. The last names step in while others are still drafts. */
 export const getGreeting = async () => (await pickSaints(GREETING)).slice(0, 6);
-const GREETING = ["sri-shirdi-sai-baba", "sri-sarada-devi", "sri-swami-vivekananda", "sri-gondavalekar-maharaj", "sri-paramahansa-ramakrishna-2", "sri-anandamoyi-ma", "sri-ramana-maharishi", "sri-neem-karoli-baba"];
+const GREETING = ["sri-shirdi-sai-baba", "sri-sarada-devi", "sri-gondavalekar-maharaj", "sri-swami-vivekananda", "sri-paramahansa-ramakrishna-2", "sri-anandamoyi-ma", "sri-ramana-maharishi", "sri-neem-karoli-baba"];
 
 export const getStories = async () => [...library().stories.values()];
 export const getStory = async (slug: string) => library().stories.get(slug);
@@ -40,6 +40,8 @@ export const getPlaces = async () => [...library().places.values()];
 export const getPlace = async (slug: string) => library().places.get(slug);
 export const getTraditions = async () => [...library().traditions.values()];
 export const getTradition = async (slug: string) => library().traditions.get(slug);
+/** A place or a tradition with everything that belongs to it. */
+export const getGathering = async (kind: "places" | "traditions", slug: string) => gatheringOf(library(), kind, slug);
 
 export const getPilgrimages = async () => [...library().pilgrimages.values()];
 export const getPilgrimage = async (slug: string) => library().pilgrimages.get(slug);
@@ -50,9 +52,8 @@ export async function getExperiences(): Promise<Experience[]> {
   return EXPERIENCES.filter(({ slug, pilgrimage }) => !pilgrimage || pilgrimages.has(slug)).map((experience) => ({
     ...experience,
     href: `/experiences/${experience.slug}` as Route,
-    scene: art(experience.scene),
     print: art(experience.print),
-    arch: art(experience.arch)
+    arch: experience.arch ? art(experience.arch) : undefined
   }));
 }
 
@@ -62,12 +63,6 @@ export const getNetwork = async (): Promise<{ saints: Saint[]; relations: Relati
   const connected = new Set(relations.flatMap(({ between }) => between));
   return { saints: [...saints.values()].filter(({ slug }) => connected.has(slug)), relations, circles };
 };
-
-/** Every reading that names a saint, a place or a tradition, stories first. */
-export async function getReadingsAbout(what: "saints" | "places" | "traditions", slug: string): Promise<Reading[]> {
-  const { stories, collections, essays } = library();
-  return [...stories.values(), ...essays.values(), ...collections.values()].filter((reading) => (reading[what] as Array<{ slug: string }>).some((record) => record.slug === slug));
-}
 
 /** Any records as quiet lines, for the end of a text. Whoever has no page is left out. */
 export const getLines = async (records: Array<{ href?: string }>): Promise<Line[]> => records.flatMap(({ href }) => (href ? (library().lines.get(href) ?? []) : []));
@@ -97,23 +92,34 @@ function library() {
   return built.library;
 }
 
-function indexOf({ lines, saints, records, notes, stories, essays, collections, pilgrimages, places, traditions }: Library) {
+/** A heading ends like a sentence, or it would run into the words below it. */
+const wordsIn = (texts: Array<string | undefined>) => plainText(texts.join("\n").replace(/^#+ .*(?<![.?!])$/gm, "$&."));
+
+/** Of two that answer a question equally well, the one that stands further up here is shown first. */
+function indexOf({ lines, saints, records, notes, stories, essays, collections, pilgrimages, places, traditions, art }: Library) {
   type Entry = Findable & { line: Line };
   const names = (named: Array<{ name: string }>) => named.map(({ name }) => name);
   const add = (href: string | undefined, more: Pick<Findable, "names" | "about" | "text">): Entry[] => {
     const line = href && lines.get(href);
     return line ? [{ title: plain(line.title), line, ...more }] : [];
   };
+  const read = (reading: Story | Essay | Collection | Pilgrimage) => add(reading.href, {
+    // On Home and on Experiences a pilgrimage has a second name.
+    names: EXPERIENCES.filter(({ slug }) => reading.href === `/experiences/${slug}`).map(({ name }) => name),
+    about: [...names(reading.saints), ...names(reading.places), ...names(reading.traditions)],
+    text: wordsIn([reading.text.markdown, ...("stops" in reading ? reading.stops.map((stop) => `${plain(stop.title)}. ${stop.text.markdown}`) : [])])
+  });
   return prepare([
+    ...[...collections.values()].flatMap(read),
     ...[...saints.values()].flatMap((saint) => add(saint.href, {
       names: [saint.shortName, ...saint.alsoKnownAs],
       about: [...names(saint.places), ...names(saint.traditions)],
-      text: plainText([notes.get(saint.slug)?.body, records.get(saint.slug)?.life ?? saint.summary].join("\n"))
+      text: wordsIn([notes.get(saint.slug)?.body, records.get(saint.slug)?.life ?? saint.summary])
     })),
-    ...[...stories.values(), ...essays.values(), ...collections.values(), ...pilgrimages.values()].flatMap((reading) => add(reading.href, {
-      about: [...names(reading.saints), ...names(reading.places), ...names(reading.traditions)],
-      text: plainText([reading.text.markdown, ...("stops" in reading ? reading.stops.map((stop) => `${plain(stop.title)}. ${stop.text.markdown}`) : [])].join("\n"))
-    })),
+    ...[...stories.values(), ...essays.values(), ...pilgrimages.values()].flatMap(read),
+    ...EXPERIENCES.filter(({ pilgrimage }) => !pilgrimage).map(({ slug, title, name, lines: words, print }): Entry => (
+      { title: plain(title), names: [name], text: words, line: { href: `/experiences/${slug}` as Route, title, over: "Experience", ground: "night", picture: art(print) } }
+    )),
     ...[...places.values()].flatMap((place) => add(place.href, { about: [place.region ?? "", ...names(place.saints)], text: place.summary })),
     ...[...traditions.values()].flatMap((tradition) => add(tradition.href, { about: names(tradition.saints), text: tradition.summary }))
   ]);

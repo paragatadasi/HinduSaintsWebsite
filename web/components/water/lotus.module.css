@@ -1,0 +1,73 @@
+/*
+ * The frame of a flower, the same for a bud and for an open one, so one becomes the other without a jump. Everything that
+ * happens follows --up, which the link around it sets (styles/base.css).
+ */
+.lotus {
+  position: relative;
+  display: block;
+  aspect-ratio: 32 / 19;
+}
+
+.lotus > *,
+.flower > * {
+  position: absolute;
+  inset: 0;
+}
+
+.lotus > .leaf {
+  inset: 49% auto auto 10%;
+  width: 86%;
+  opacity: 0.95;
+}
+
+.lotus > .glow {
+  inset: -18% -17.5% -42%;
+  background: radial-gradient(closest-side, var(--raised), rgb(from var(--star) r g b / 0.34) 44%, transparent);
+  opacity: calc(0.36 + 0.64 * var(--up));
+  scale: calc(1 + 0.12 * var(--up));
+  transition: opacity var(--calm), scale var(--calm);
+}
+
+.flower {
+  scale: calc(1 + 0.16 * var(--up));
+  transform-origin: 50% 96%;
+  transition: scale var(--calm) var(--settle);
+}
+
+.flower > * {
+  opacity: calc(1 - var(--up));
+  scale: calc(1 + 0.2 * var(--up));
+  transform-origin: 50% 96%;
+  transition: opacity var(--calm), scale var(--calm) var(--settle);
+}
+
+.flower > .opened {
+  opacity: var(--up);
+  scale: calc(0.72 + 0.28 * var(--up));
+}
+
+[data-form="open"] .opened {
+  opacity: 1;
+  scale: calc(0.84 + 0.16 * var(--up));
+}
+
+[data-risen] > :is(.glow, .flower) {
+  visibility: hidden;
+}
+
+/* It sways a little on the water. */
+@media (prefers-reduced-motion: no-preference) {
+  .flower {
+    animation: sway calc(6.5 * var(--slow)) ease-in-out calc(var(--late, 0) * -1 * var(--slow)) infinite alternate;
+  }
+}
+
+@keyframes sway {
+  from {
+    transform: translateY(1.6%) rotate(-1.1deg);
+  }
+
+  to {
+    transform: translateY(-2.2%) rotate(1.3deg);
+  }
+}

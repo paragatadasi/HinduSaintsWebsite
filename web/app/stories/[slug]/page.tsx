@@ -27,10 +27,9 @@ export default async function StoryPage({ params }: PageProps<"/stories/[slug]">
   return (
     <>
       {story.film ? <ToWatch story={story} film={story.film} /> : <ToRead story={story} />}
-      {/* The people of a film are already named beside it. */}
-      <Around of={story.film ? { ...story, saints: [] } : story} people="In this *story*" />
+      <Around of={story} />
       <Remember reading={story.href} />
-      {story.draft && <DraftMark />}
+      {story.draft && <DraftMark high={Boolean(story.film)} />}
     </>
   );
 }

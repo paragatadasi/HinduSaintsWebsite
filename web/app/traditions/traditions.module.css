@@ -1,8 +1,10 @@
-/* The prints are not wider than they are sharp, so three of them stand in the middle. */
+/* A wall of large prints, two beside each other on a phone and three on everything wider. */
 .prints {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--space-5) var(--gap-wall);
+  gap: var(--gap-wall);
+  width: min(100%, var(--width-wall));
+  margin-inline: auto;
 }
 
 .prints > li {
@@ -11,8 +13,6 @@
 
 @media (width >= 720px) {
   .prints {
-    grid-template-columns: repeat(3, minmax(0, var(--width-poster)));
-    justify-content: center;
-    gap: var(--space-6) var(--space-5);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }

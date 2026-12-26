@@ -2,7 +2,8 @@
 status: draft
 title: "The 18 *Siddhars*"
 opening: The mysterious community behind the foundations of Tamil culture — the ones who walked on water and still strove for something higher.
-picture: /art/journal/the-18-siddhars.webp
+ground: forest
+picture: /art/posters/essays/the-18-siddhars.webp
 posted: 2026-12-06
 traditions: [kriya-yoga]
 source:

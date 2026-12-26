@@ -1,8 +1,10 @@
 ---
 status: draft
 title: "The man *and his mission*"
+about: Shirdi Sai Baba
 opening: At the heart of the Sai tradition is Shirdi Sai Baba himself.
-picture: /art/journal/the-man-and-his-mission.webp
+ground: petrol
+picture: /art/posters/essays/the-man-and-his-mission.webp
 posted: 2026-10-06
 saints: [sri-shirdi-sai-baba, mahalsapati, shama, das-ganu, tatya, laxmibai-shinde, sri-upasani-maharaj, sri-meher-baba]
 places: [shirdi]

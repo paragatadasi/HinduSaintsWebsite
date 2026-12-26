@@ -1,199 +1,249 @@
-/*
- * The painting has leaves, buds and flowers all around its edge. They keep their shape and their corner at every size,
- * because only the water between them gives way: the picture is a border, cut where nothing grows.
- */
+/* The water fills the page below the header. Everything lies in one cell of a grid, one on top of the other. */
 .pond {
-  --wide: max(100vw, var(--width-reading));
   position: relative;
   isolation: isolate;
+  display: grid;
+  min-height: max(14 * var(--size-touch), 100svh - var(--height-header));
   overflow: clip;
-  /* Its middle, where there is only water. It shows where the pond is much higher than the painting. */
-  background-image: var(--painting);
-  background-position: center;
-  background-size: max(180vw, 2 * var(--width-reading)) auto;
+  container-type: inline-size;
+  text-align: center;
+  /* By day the lights of the evening are faint. */
+  --strength: 0.8;
 }
 
-.pond::before {
+.pond > * {
+  grid-area: 1 / 1;
+}
+
+.water,
+.water > span {
+  position: absolute;
+  inset: 0;
+}
+
+.water {
+  z-index: -1;
+}
+
+.wide {
+  display: none;
+}
+
+/* The painting is there twice, once from each of its edges, so its corners are there on every screen. In the open water one goes over into the other. */
+.tall + .tall {
+  mask-image: linear-gradient(transparent 42%, black 58%);
+}
+
+.wide + .wide {
+  mask-image: linear-gradient(90deg, transparent 42%, black 58%);
+}
+
+/* ---------------------------------------------------------------- the words */
+
+.name,
+.call {
+  z-index: 2;
+  display: grid;
+  justify-items: center;
+  pointer-events: none;
+  /* The colour of the water around the letters keeps them clear of its lines. */
+  text-shadow: 0 0 0.6em var(--surface), 0 0 0.25em var(--surface);
+}
+
+.name {
+  align-self: start;
+  gap: var(--space-1);
+  margin-top: 11svh;
+}
+
+.call {
+  align-self: end;
+  padding-bottom: var(--space-4);
+}
+
+.call button {
+  pointer-events: auto;
+}
+
+/* ---------------------------------------------------------------- the lilies */
+
+.lilies {
+  position: absolute;
+  inset: 27% 5% 19%;
+  z-index: 1;
+}
+
+.leaf,
+.flower {
+  position: absolute;
+  top: calc(1% * var(--tall-y));
+  left: calc(1% * var(--tall-x));
+}
+
+.leaf {
+  width: calc(15cqw * var(--near));
+  translate: -50% -50%;
+  opacity: 0.82;
+}
+
+.flower {
+  --size: calc(20cqw * var(--near));
+  z-index: var(--layer);
+}
+
+/* A finger needs less than the whole flower, and its neighbour is close. */
+.flower > a {
+  position: absolute;
+  display: block;
+  width: calc(0.6 * var(--size));
+  min-width: var(--size-touch);
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  border-radius: var(--round);
+}
+
+.flower > a:active {
+  opacity: 1;
+}
+
+.flower > a > span {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: var(--size);
+  translate: -50% -66%;
+}
+
+@media (hover: hover) {
+  .flower:hover {
+    z-index: 200;
+  }
+}
+
+.flower:focus-within {
+  z-index: 200;
+}
+
+@media (width >= 720px) and (orientation: landscape) {
+  .wide {
+    display: block;
+  }
+
+  .tall {
+    display: none;
+  }
+
+  .name {
+    margin-top: var(--space-7);
+  }
+
+  .lilies {
+    inset: 23% 12% 19%;
+  }
+
+  .leaf,
+  .flower {
+    top: calc(1% * var(--wide-y));
+    left: calc(1% * var(--wide-x));
+  }
+
+  .leaf {
+    width: calc(8.4cqw * var(--near));
+  }
+
+  .flower {
+    --size: calc(clamp(1.9 * var(--size-touch), 10.2cqw, 1.7 * var(--size-sun)) * var(--near));
+  }
+}
+
+/* The leaves drift, and the flowers come one after the other. */
+@media (prefers-reduced-motion: no-preference) {
+  .leaf {
+    animation: drift calc(10.5 * var(--slow)) ease-in-out calc(-1 * var(--late) * var(--slow)) infinite alternate;
+  }
+
+  .flower {
+    animation: arrive calc(1.45 * var(--slow)) var(--settle) calc(mod(var(--place) * 126, 900) * 1ms) backwards;
+  }
+}
+
+@keyframes drift {
+  from {
+    transform: translate(-2%, 1%);
+  }
+
+  to {
+    transform: translate(4%, -2%);
+  }
+}
+
+@keyframes arrive {
+  from {
+    opacity: 0;
+    scale: 0.5;
+  }
+}
+
+/* ---------------------------------------------------------------- finding a name */
+
+.name,
+.lilies,
+.call {
+  transition: opacity var(--calm);
+}
+
+.pond[data-finding] > :is(.name, .lilies, .call) {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.names {
+  z-index: 3;
+  display: grid;
+  align-content: start;
+  justify-items: center;
+  gap: var(--space-3);
+  padding-block: var(--space-6) var(--space-8);
+  animation: appear var(--calm) ease-out;
+}
+
+/* A veil of light over the water, so names can be read on it. */
+.names::before {
   content: "";
   position: absolute;
   inset: 0;
   z-index: -1;
-  border-image: var(--painting) 67% 22% 23% 22% fill / calc(0.4467 * var(--wide)) calc(0.22 * var(--wide)) calc(0.1533 * var(--wide));
-  mask-image: linear-gradient(black calc(0.39 * var(--wide)), transparent calc(0.4467 * var(--wide)), transparent calc(100% - 0.1533 * var(--wide)), black calc(100% - 0.12 * var(--wide)));
+  background: linear-gradient(rgb(from var(--raised) r g b / 0.68), rgb(from var(--raised) r g b / 0.84));
 }
 
-.water {
+.field {
+  width: min(100%, var(--width-cover) + var(--size-sun));
+  margin-block: var(--space-2) var(--space-3);
+}
+
+.names > ul {
   display: grid;
-  gap: var(--space-8);
-  padding-block: calc(0.15 * var(--wide)) calc(0.17 * var(--wide));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--width-cover) - var(--size-touch)), 1fr));
+  gap: 0 var(--space-6);
+  width: 100%;
 }
 
-.words {
+.names > ul a {
   display: grid;
-  gap: var(--space-5);
-  max-width: var(--width-reading);
-}
-
-.words > .meditation {
-  display: grid;
-  gap: 1em;
-}
-
-/* What the pond is called stands close to its name. */
-.words > h1 {
-  margin-top: calc(-0.6 * var(--space-5));
-}
-
-.verse {
-  display: grid;
-  gap: var(--space-1);
-  justify-items: start;
-  margin-top: var(--space-4);
-}
-
-/* ---------------------------------------------------------------- the one somebody sits beside */
-
-.companion {
-  scroll-margin-block: var(--space-7);
-}
-
-.companion > div {
-  position: relative;
-  display: grid;
-  justify-items: center;
-  gap: var(--space-5);
-  max-width: var(--width-lead);
-  margin-inline: auto;
-  text-align: center;
-  --ring: var(--raised);
-  --glow: rgb(from var(--raised) r g b / 0.55);
-  animation: rise calc(1.4 * var(--slow)) var(--settle) backwards;
-}
-
-/* The light on the water. It is brightest around the face, and reaches everything that is said about them. */
-.companion > div::before {
-  content: "";
-  position: absolute;
-  inset: -12% -18%;
-  z-index: -1;
-  background: radial-gradient(closest-side, var(--raised), rgb(from var(--raised) r g b / 0.7) 60%, transparent);
-}
-
-.companion > div > :first-child {
-  width: calc(2 * var(--size-sun));
-}
-
-.companion h2 {
-  margin-top: var(--space-2);
-}
-
-.companion p {
-  text-wrap: balance;
-}
-
-/* A ring runs out on the water, and after a while another one. */
-@media (prefers-reduced-motion: no-preference) {
-  .companion > div > :first-child::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    border: var(--hairline) solid var(--ring);
-    border-radius: var(--round);
-    animation: ripple calc(8 * var(--slow)) ease-out infinite;
-  }
-}
-
-@keyframes ripple {
-  from {
-    opacity: 0.9;
-  }
-
-  70%,
-  to {
-    scale: 1.7;
-    opacity: 0;
-  }
-}
-
-@keyframes rise {
-  from {
-    opacity: 0;
-    translate: 0 0.8em;
-  }
-}
-
-/* ---------------------------------------------------------------- everybody at the edge */
-
-.face {
-  display: grid;
-  justify-items: center;
-  align-content: start;
-  gap: var(--space-4);
-  width: calc(1.2 * var(--size-sun));
-  /* Room for the ring, and for the way up and down. */
-  padding: var(--space-2);
-  text-align: center;
-  text-wrap: balance;
+  place-content: center;
+  min-height: calc(1.15 * var(--size-touch));
+  border-top: var(--hairline) solid var(--line);
   transition: color var(--quick);
 }
 
-.face > :first-child {
-  --ring: var(--line);
-  --ring-width: var(--hairline);
-  transition: box-shadow var(--calm);
-}
-
 @media (hover: hover) {
-  .face:hover {
+  .names > ul a:hover {
     color: var(--accent);
   }
 }
 
-.face[aria-pressed="true"] {
-  color: var(--accent);
-  font-style: italic;
-}
-
-.face[aria-pressed="true"] > :first-child {
-  --ring: var(--star);
-  --ring-width: var(--stroke);
-}
-
-/* They float. Each one has its own time, and none of them goes further than a finger is wide. */
-@media (prefers-reduced-motion: no-preference) {
-  .face > :first-child {
-    animation: float calc(3.6 * var(--slow)) ease-in-out calc(var(--place) * -1.7 * var(--slow)) infinite alternate;
-  }
-}
-
-@keyframes float {
+@keyframes appear {
   from {
-    translate: 0 -0.22em;
-  }
-
-  to {
-    translate: 0 0.22em;
-  }
-}
-
-/* Beside the bud that grows there. */
-@media (width < 720px) {
-  .water {
-    padding-inline: var(--space-3);
-  }
-}
-
-@media (width >= 1080px) {
-  .pond::before {
-    mask-image: none;
-  }
-
-  .water {
-    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
-    align-items: center;
-    /* The edge of the water is just in sight. */
-    min-height: min(55vw, 100svh - var(--height-header) - var(--space-6));
-    /* A little more below, where the lotus grows. */
-    padding-block: calc(0.1 * var(--wide)) calc(0.12 * var(--wide));
+    opacity: 0;
   }
 }

@@ -6,7 +6,6 @@
 .sky {
   position: relative;
   container-type: size;
-  display: grid;
   place-items: center;
   overflow: clip;
 }
@@ -61,7 +60,7 @@
 }
 
 .disc {
-  --ring: var(--edge, var(--accent));
+  --ring: var(--thread);
   --ring-width: calc(1.4 * var(--hairline) * var(--largest) / var(--size));
   position: absolute;
   inset: 50% auto auto 50%;
@@ -71,31 +70,13 @@
   transition: scale var(--slow) var(--settle);
 }
 
-.disc > * {
+.disc > :last-child {
   position: relative;
 }
 
-/* The light belongs to whoever is in the middle. Everybody has one, so it can go on where somebody is chosen. */
-.disc > [data-light] {
-  position: absolute;
-  inset: 0;
-  border-radius: var(--round);
-  opacity: 0;
-  scale: 0.7;
-  transition: opacity var(--calm), scale var(--slow) var(--settle);
-}
-
-.disc > [data-light]::before,
-.disc > [data-light]::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: var(--round);
-}
-
-.place[data-step="0"] [data-light] {
-  opacity: 1;
-  scale: 1;
+/* Between a face and the sun behind it lies a line of the night. */
+[data-sun] .disc {
+  --ring: var(--deep);
 }
 
 /* Further away it is darker. The veil hides the threads behind a face, which a transparent face would not. */
@@ -104,17 +85,17 @@
   position: absolute;
   inset: 0;
   border-radius: var(--round);
-  background-color: var(--shade);
+  background-color: var(--deep);
   opacity: 0;
   transition: opacity var(--calm);
 }
 
-[data-step="2"] .disc::after {
-  opacity: 0.34;
+[data-step="2"]:not([data-named="true"]) .disc::after {
+  opacity: 0.24;
 }
 
-[data-step="3"] .disc::after {
-  opacity: 0.55;
+[data-step="3"]:not([data-named="true"]) .disc::after {
+  opacity: 0.44;
 }
 
 .face:focus-visible .disc::after {
@@ -148,7 +129,7 @@
   font-size: max(var(--least), var(--type) * 1cqw);
   line-height: var(--line-height);
   text-align: center;
-  text-shadow: 0 0 0.15em var(--shade), 0 0 0.35em var(--shade), 0 0 0.7em var(--shade);
+  text-shadow: 0 0 0.15em var(--deep), 0 0 0.35em var(--deep), 0 0 0.7em var(--deep);
   transition: opacity var(--quick);
 }
 
@@ -167,23 +148,54 @@
   letter-spacing: -0.02em;
 }
 
-/* Only those beside the middle carry a name, and everybody in a circle. The others say it when somebody comes near. */
+/* Only those beside the middle carry a name, and everybody in a circle. The others are only read aloud, and named on a slip of paper. */
 [data-named="false"] .name {
-  padding: 0.2em 0.6em;
-  border-radius: var(--round);
-  background-color: color-mix(in srgb, var(--shade) 88%, transparent);
   opacity: 0;
   pointer-events: none;
 }
 
-.face:focus-visible .name {
-  opacity: 1;
+/*
+ * Whoever somebody points at, on a slip of paper: the name, and what connects them with the middle. Nobody can point with
+ * a finger. There a face is touched, comes into the middle, and the words beside the sky say it.
+ */
+.slip {
+  --away: calc(var(--reach) * 1cqw + 0.7em);
+  position: absolute;
+  inset: 0 auto auto 0;
+  display: none;
+  width: max-content;
+  max-width: 17em;
+  padding: 0.55em 1.1em 0.65em;
+  translate: clamp((1 - var(--x)) * 1cqw, -50%, (99 - var(--x)) * 1cqw - 100%) calc(-100% - var(--away));
+  text-align: center;
+  box-shadow: var(--shadow-float);
+  pointer-events: none;
+  animation: slip var(--quick);
+}
+
+.slip[data-below] {
+  translate: clamp((1 - var(--x)) * 1cqw, -50%, (99 - var(--x)) * 1cqw - 100%) var(--away);
+}
+
+.face:focus-visible + .slip {
+  display: grid;
 }
 
 @media (hover: hover) {
-  .face:hover .name {
-    opacity: 1;
+  .face:hover + .slip {
+    display: grid;
   }
+}
+
+@keyframes slip {
+  from {
+    opacity: 0;
+  }
+}
+
+/* The way to whoever is pointed at stays, and everything else steps back. */
+.stage[data-looking] .place:not([data-lit], [inert]) {
+  opacity: 0.42;
 }
 
 /* Whose face it is, below the title of the circle. A phone has only room for the title. */
@@ -253,22 +265,26 @@
 }
 
 .thread[data-reach="0"] {
-  opacity: 0.85;
+  opacity: 0.9;
 }
 
 .thread[data-reach="1"] {
-  opacity: 0.5;
+  opacity: 0.6;
 }
 
 .thread:is([data-reach="2"], [data-reach="beside"]) {
-  opacity: 0.3;
+  opacity: 0.38;
 }
 
-.thread[data-lit] {
+.stage[data-looking] .thread {
+  opacity: 0.18;
+}
+
+.stage .thread[data-lit] {
   opacity: 1;
 }
 
-.thread[data-gone] {
+.stage .thread[data-gone] {
   opacity: 0;
 }
 
@@ -296,7 +312,12 @@
 }
 
 .lines {
-  opacity: 0.24;
+  opacity: 0.3;
+  transition: opacity var(--calm);
+}
+
+.stage[data-looking] .lines {
+  opacity: 0.16;
 }
 
 .dots {
@@ -313,7 +334,7 @@
   --wide: 4.6;
 }
 
-.bright > .lines {
+.stage .bright > .lines {
   stroke-width: 1.6;
   opacity: 1;
 }

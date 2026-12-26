@@ -1,44 +1,108 @@
+/* On a phone a door stands beside its words, on anything wider above them. */
 .door {
   display: grid;
-  justify-items: center;
-  align-content: start;
-  gap: var(--space-3);
-  text-align: center;
+  grid-template-columns: min(40%, 10.5em) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(1em, 5.8vw, 2.4em);
+}
+
+/* The door gives way under a finger, so nothing has to fade. */
+.door:active {
+  opacity: 1;
+}
+
+.door:focus-visible {
+  outline-offset: 0.6em;
+}
+
+.frame {
+  position: relative;
+  isolation: isolate;
+  container-type: inline-size;
+  display: block;
+  aspect-ratio: 17 / 20;
+  perspective: 60em;
+}
+
+/* The floor it stands on. */
+.frame::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: auto -12% -3%;
+  height: 6%;
+  background: radial-gradient(closest-side, rgb(from var(--shade) r g b / 0.28), transparent);
 }
 
 .arch {
-  container-type: inline-size;
-  position: relative;
-  display: block;
-  width: 100%;
-  aspect-ratio: 5 / 6;
-  margin-bottom: var(--space-4);
+  position: absolute;
+  inset: 0;
   overflow: hidden;
-  border-radius: 50% 50% 0 0 / 41.7% 41.7% 0 0;
+  border-radius: 50% 50% 0 0 / 40% 40% 0 0;
+  transform-origin: 50% 100%;
+  transform: translateY(calc(-0.15em * var(--up))) rotateY(calc(-12deg * var(--aside, 0) * var(--up))) scale(calc(1 + 0.02 * var(--up) - 0.033 * var(--press)));
+  transition: transform calc(1.35 * var(--calm)) var(--settle);
 }
 
-.arch img {
-  transition: scale var(--slow) var(--settle);
-}
-
-@media (hover: hover) {
-  .door:hover .arch img {
-    scale: 1.035;
-  }
-}
-
-/* A thin gold line follows the opening. */
+/* A thin line of light follows the opening. */
 .arch::after {
   content: "";
   position: absolute;
-  inset: 3.4cqw 3.4cqw 0;
-  border: var(--hairline) solid rgb(from var(--star) r g b / 0.65);
-  border-bottom: 0;
+  inset: 2.5%;
+  border: var(--hairline) solid rgb(from var(--on-sun) r g b / 0.5);
   border-radius: inherit;
+}
+
+.words {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-3);
+}
+
+/* The leaning words of a title stay together: "The Twelve / Forests of Vraj". */
+.words em {
+  white-space: nowrap;
+}
+
+/* As large as the words of the shortest title need, and never more than the room beside the door. */
+.words strong {
+  font-size: clamp(1.1em, 6.1vw, 1.7em);
+  text-wrap: balance;
 }
 
 .action {
   padding-bottom: 0.15em;
-  border-bottom: var(--hairline) solid currentColor;
-  color: var(--accent);
+  border-bottom: var(--hairline) solid color-mix(in srgb, currentColor 48%, transparent);
+  color: color-mix(in srgb, var(--quiet), var(--accent) calc(100% * var(--up)));
+  transition: color var(--quick);
+}
+
+@media (width >= 720px) {
+  .door {
+    grid-template-columns: minmax(0, 1fr);
+    align-content: start;
+    gap: var(--space-6);
+    text-align: center;
+  }
+
+  .words {
+    justify-items: center;
+  }
+
+  /* All invitations are on one line, whether a title needs one line or two. */
+  .words strong {
+    min-height: 2.28em;
+    font-size: clamp(1em, 2.6vw, 1.66em);
+  }
+
+  .action {
+    font-size: clamp(0.75em, 1.9vw, 0.93em);
+    white-space: nowrap;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .arch {
+    transform: none;
+  }
 }

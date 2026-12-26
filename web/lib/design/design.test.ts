@@ -3,7 +3,7 @@ import { existsSync, readFileSync } from "node:fs";
 import { test } from "node:test";
 import type { PosterGround } from "@/lib/library/schema";
 import { assorted } from "./assortment";
-import { endOfFace, FRAMINGS, framePicture, hasRoomFor, liftOf } from "./framing";
+import { endOfFace, FRAMINGS, framePicture, liftOf } from "./framing";
 import { GROUND_COLOURS, GROUNDS, inkMatrix, PAPER, toneMatrix } from "./grounds";
 import { arrangeName, leaningName } from "./names";
 import { arrangeTitle, plain } from "./titles";
@@ -54,6 +54,7 @@ test("a title breaks where its two voices meet", () => {
   assert.deepEqual(lines("A song of Rang Avadhoot"), ["A song of", "Rang Avadhoot"]);
   assert.deepEqual(lines("At the Holy Mother’s table"), ["At the Holy", "Mother’s table"]);
   assert.deepEqual(lines("Why does Ganesha create obstacles?"), ["Why does", "Ganesha create", "obstacles?"]);
+  assert.deepEqual(lines("The companions of *divine love*"), ["The companions of", "*divine love*"]);
   assert.equal(plain("Keep Shama *with you*"), "Keep Shama with you");
 });
 
@@ -69,16 +70,6 @@ test("in an endless row of posters no two neighbours have the same colour", () =
   assert.deepEqual([mixed("clay clay"), mixed("indigo")], [["clay", "clay"], ["indigo"]]);
   // Vermilion and clay are both orange from afar, so something else hangs between them.
   assert.equal(mixed("vermilion clay sky plum").join(" ").match(/vermilion clay|clay vermilion/), null);
-});
-
-test("a label stands beside a head or above it, never on it", () => {
-  const someone = (face?: [number, number, number, number]) => ({ width: 1000, height: 1250, face });
-  // Far away, with sky above the head.
-  assert.ok(hasRoomFor("Shirdi", someone([0.5, 0.5, 0.06, 0.05])));
-  // Close: a short word fits beside the head, a long one does not.
-  assert.ok(hasRoomFor("Puri", someone([0.7, 0.2, 0.3, 0.24])));
-  assert.ok(!hasRoomFor("Dakshineswar", someone([0.7, 0.2, 0.3, 0.24])));
-  assert.ok(!hasRoomFor("Puri", someone()));
 });
 
 test("a window never leaves the picture and keeps its proportions", () => {

@@ -21,15 +21,17 @@ type Props = {
   initial?: boolean;
   /** Which level the chapters of this text have on its page. */
   level?: 2 | 3;
+  /** A few lines beside a picture are set a little closer than a text people sit down to read. */
+  voice?: "reading" | "body";
 };
 
 const SAFE = { ...defaultSchema, protocols: { ...defaultSchema.protocols, src: [...(defaultSchema.protocols?.src ?? []), "saint"] } };
 
 /** A long text from Markdown. content/README.md says what can be written, everything else is taken out. */
-export function Prose({ text: { markdown, saints = {}, pictures = {} }, initial, level = 2 }: Props) {
+export function Prose({ text: { markdown, saints = {}, pictures = {} }, initial, level = 2, voice = "reading" }: Props) {
   const components = elementsFor({ saints, pictures, level });
   return (
-    <div className={clsx("type-reading", styles.prose, initial && hasRoom(markdown) && styles.initial)}>
+    <div className={clsx(`type-${voice}`, styles.prose, initial && hasRoom(markdown) && styles.initial)}>
       <Markdown components={components} remarkPlugins={[remarkGfm]} rehypePlugins={[[rehypeSanitize, SAFE]]} urlTransform={(url) => (url.startsWith("saint:") ? url : defaultUrlTransform(url))}>{markdown}</Markdown>
     </div>
   );

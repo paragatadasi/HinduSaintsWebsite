@@ -1,55 +1,131 @@
 "use client";
 
-import { useEffect, useRef, type ReactNode } from "react";
-import { Band } from "@/components/frame/band";
-import { Rail } from "@/components/movement/rail";
-import { useNamedDeck } from "@/components/movement/use-deck";
+import { useRouter } from "next/navigation";
+import type { Route } from "next";
+import { useEffect, useMemo, useRef, useState, type MouseEvent, type ReactNode } from "react";
+import { flushSync } from "react-dom";
+import { Action } from "@/components/actions/action";
+import { PageLink } from "@/components/actions/page-link";
+import { SearchField } from "@/components/actions/search-field";
+import { floatingLights } from "@/components/water/floating";
+import { Lights } from "@/components/water/lights";
+import { Lotus, type Lilies } from "@/components/water/lotus";
+import { Ripples } from "@/components/water/ripples";
+import { FLOWERS, LEAVES, type OnWater } from "@/lib/design/pond";
 import { vars } from "@/lib/design/vars";
+import { find, prepare } from "@/lib/library/search";
 import styles from "./pond.module.css";
+import { Rising } from "./rising";
 
 type Props = {
-  painting: string;
-  saints: Array<{ slug: string; name: string; face: ReactNode; beside: ReactNode }>;
-  /** The meditation. */
+  saints: Array<{ slug: string; name: string; sortName: string; names: string[] }>;
+  lilies: Lilies;
+  /** The same water for a screen that is wider than high, seen from the left and from the right, and for a phone, from above and from below. */
+  water: { wide: ReactNode[]; tall: ReactNode[] };
+  /** What the pond is called. */
   children: ReactNode;
 };
 
-/** The water with one face on it, and everybody else at its edge. Whoever is called comes closer. */
-export function Pond({ painting, saints, children }: Props) {
-  const { index, turnTo } = useNamedDeck(saints.map(({ slug }) => slug));
-  const water = useRef<HTMLDivElement>(null);
-  const chosen = saints[index];
+/** A few lights, faint by day. None of them passes behind the words in the middle. */
+const LIGHTS = floatingLights(24, (x) => (Math.abs(x - 50) < 18 ? [84, 24] : [103, 1]));
 
-  // The one who came closer keeps a place at the edge, and the shelf shows it.
-  const edge = useRef<HTMLButtonElement>(null);
-  useEffect(() => {
-    const place = edge.current?.parentElement;
-    place?.parentElement?.scrollTo({ left: place.offsetLeft - (place.parentElement.clientWidth - place.clientWidth) / 2 });
-  }, [index]);
+/**
+ * The pond. Whoever has a mouse sees a name at each lotus. The one that is chosen crosses the water, opens, and gives its light
+ * to the page of that saint. Without movement the page simply opens.
+ */
+export function Pond({ saints, lilies, water, children }: Props) {
+  const router = useRouter();
+  const [called, setCalled] = useState<string>();
+  const [finding, setFinding] = useState(false);
+  const [question, setQuestion] = useState("");
+  /** The flower somebody has chosen, and where it lay in the window. */
+  const [rising, setRising] = useState<{ slug: string; from: DOMRect }>();
+  const places = useRef(new Map<string, HTMLAnchorElement>());
+  const field = useRef<HTMLInputElement>(null);
+  const wayIn = useRef<HTMLDivElement>(null);
 
-  const call = (place: number) => {
-    turnTo(place);
-    water.current?.scrollIntoView({ block: "nearest", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" });
+  const shelf = useMemo(() => prepare(saints.map((saint) => ({ ...saint, title: saint.name }))), [saints]);
+  const found = question.trim() ? find(shelf, question) : saints.toSorted((one, other) => one.sortName.localeCompare(other.sortName));
+  const nameOf = (slug?: string) => saints.find((saint) => saint.slug === slug)?.name;
+
+  // Whoever comes back finds the pond as it was before.
+  useEffect(() => () => {
+    setRising(undefined);
+    setCalled(undefined);
+    setFinding(false);
+    setQuestion("");
+  }, []);
+
+  const look = (into: boolean) => {
+    flushSync(() => setFinding(into));
+    setQuestion("");
+    scrollTo({ top: 0, behavior: "instant" });
+    if (!into) wayIn.current?.querySelector("button")?.focus({ preventScroll: true });
+    // Under a finger the keyboard would cover the names.
+    else if (matchMedia("(hover: hover)").matches) field.current?.focus({ preventScroll: true });
   };
 
+  const choose = (event: MouseEvent, slug: string) => {
+    if (event.metaKey || event.ctrlKey || event.shiftKey || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    event.preventDefault();
+    if (finding) look(false);
+    setRising({ slug, from: places.current.get(slug)!.firstElementChild!.getBoundingClientRect() });
+  };
+
+  const flowers = FLOWERS.filter(({ slug }) => nameOf(slug));
   return (
-    <>
-      <div className={styles.pond} data-ground="celadon" style={vars({ "--painting": `url(${painting})` })}>
-        <div className={`page ${styles.water}`}>
-          <div className={styles.words}>{children}</div>
-          <div ref={water} className={styles.companion} aria-live="polite">{chosen && <div key={chosen.slug}>{chosen.beside}</div>}</div>
-        </div>
+    <div className={styles.pond} data-ground="celadon" data-finding={finding || undefined}>
+      <div className={styles.water}>
+        {water.wide.map((side, at) => <span key={at} className={styles.wide}>{side}</span>)}
+        {water.tall.map((side, at) => <span key={at} className={styles.tall}>{side}</span>)}
       </div>
-      <Band ground="forest">
-        <Rail title="At the water’s *edge*">
-          {saints.map(({ slug, name, face }, place) => (
-            <button key={slug} ref={place === index ? edge : undefined} type="button" className={`type-small ${styles.face}`} aria-pressed={place === index} style={vars({ "--place": place })} onClick={() => call(place)}>
-              {face}
-              <span>{name}</span>
-            </button>
+      <Ripples />
+      <Lights of={LIGHTS} />
+
+      <div className={styles.name} inert={finding}>{children}</div>
+      <div className={styles.lilies} inert={finding}>
+        {LEAVES.map(({ leaf, near, ...at }, place) => <span key={place} className={styles.leaf} style={vars({ ...placeOf(at), "--near": near, "--late": (place * 1.37) % 7 })}>{lilies.leaves[leaf]}</span>)}
+        <ul aria-label="Choose a saint">
+          {flowers.map((flower, place) => (
+            <li key={flower.slug} className={styles.flower} style={vars({ ...placeOf(flower), "--near": flower.near, "--late": (place * 0.83) % 6, "--place": place, "--layer": Math.round(flower.wide[1] + 5) })}>
+              <PageLink
+                ref={(link) => { if (link) places.current.set(flower.slug, link); }}
+                href={`/sit/${flower.slug}`}
+                aria-label={`Sit with ${nameOf(flower.slug)}`}
+                onClick={(event) => choose(event, flower.slug)}
+                onMouseEnter={() => setCalled(flower.slug)}
+                onMouseLeave={() => setCalled(undefined)}
+                onFocusCapture={() => setCalled(flower.slug)}
+                onBlur={() => setCalled(undefined)}
+              >
+                <Lotus flower={flower} lilies={lilies} risen={flower.slug === rising?.slug} />
+              </PageLink>
+            </li>
           ))}
-        </Rail>
-      </Band>
-    </>
+        </ul>
+      </div>
+      <div ref={wayIn} className={styles.call} inert={finding}>
+        <p className="type-heading"><em>{nameOf(called) ?? "Choose a lotus"}</em></p>
+        <Action tone="accent" onClick={() => look(true)}>Find a name</Action>
+      </div>
+
+      {finding && (
+        <div role="presentation" className={`page ${styles.names}`} onKeyDown={({ key }) => { if (key === "Escape") look(false); }}>
+          <Action arrow="left" tone="accent" onClick={() => look(false)}>All lotuses</Action>
+          <h2 className="type-title">Find a <em>name</em></h2>
+          <div className={styles.field}><SearchField ref={field} label="Search the saints" value={question} onChange={({ target: { value } }) => setQuestion(value)} /></div>
+          <ul>{found.map(({ slug, name }) => <li key={slug}><PageLink href={`/sit/${slug}`} className="type-name" onClick={(event) => choose(event, slug)}>{name}</PageLink></li>)}</ul>
+          {!found.length && <p className="type-body">Try a shorter name or another spelling.</p>}
+        </div>
+      )}
+
+      {rising && (
+        <Rising from={rising.from} name={nameOf(rising.slug)!} onThere={() => router.push(`/sit/${rising.slug}` as Route)}>
+          <Lotus flower={{ hue: FLOWERS.find(({ slug }) => slug === rising.slug)!.hue, form: "half" }} lilies={lilies} />
+        </Rising>
+      )}
+    </div>
   );
 }
+
+const placeOf = ({ wide, tall }: OnWater) => ({ "--wide-x": wide[0], "--wide-y": wide[1], "--tall-x": tall[0], "--tall-y": tall[1] });

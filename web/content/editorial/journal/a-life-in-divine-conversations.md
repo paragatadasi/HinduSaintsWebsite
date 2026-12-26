@@ -1,8 +1,10 @@
 ---
 status: draft
 title: "A life in *divine conversations*"
+about: Sanatana Goswami
 opening: Conversations with his brothers, his spiritual master, and even Krishna Himself reveal Sanatana Goswami’s humility and unwavering faith.
-picture: /art/journal/a-life-in-divine-conversations.webp
+ground: vermilion
+picture: /art/posters/essays/a-life-in-divine-conversations.webp
 posted: 2026-10-31
 saints: [sanatana-goswami, rupa-goswami, sri-chaitanya-mahaprabhu]
 places: [vrindavan, vraj, puri]

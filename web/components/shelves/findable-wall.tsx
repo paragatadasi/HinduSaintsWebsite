@@ -31,7 +31,7 @@ export function FindableWall({ title, label, items, wall, tool, none, id, also =
   const shelf = useMemo(() => prepare(items), [items]);
   const shown = asked ? find(shelf, asked, Infinity) : items;
   return (
-    <Band id={id} width={wall === "wall-posters" ? "wide" : "page"}>
+    <Band id={id}>
       {also.map((other) => <span key={other} id={other} className={styles.mark} />)}
       <SectionHead title={title}>
         <search className={styles.search}><SearchField label={label} value={question} onChange={(event) => setQuestion(event.target.value)} /></search>

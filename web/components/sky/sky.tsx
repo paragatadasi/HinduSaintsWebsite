@@ -1,16 +1,17 @@
 "use client";
 
 import clsx from "clsx";
-import { useEffect, useMemo, useState, type KeyboardEvent } from "react";
+import { useEffect, useMemo, useState, type KeyboardEvent, type PointerEvent } from "react";
 import { Medallion } from "@/components/pictures/medallion";
 import { vars } from "@/lib/design/vars";
 import type { Circle, Ground, Portrait, Relation } from "@/lib/library/records";
-import { arrange, GROWN, HANG, LARGER, LINE, nextIn, TO_NAME, type Arranged, type Place, type Scene, type Shape } from "./arrange";
+import { arrange, GROWN, HANG, LARGER, LINE, nextIn, TO_NAME, WIDE, type Arranged, type Place, type Scene, type Shape } from "./arrange";
+import { Sun, Wake } from "./light";
 import { among, wayBetween } from "./network";
 import { linesIn, WHOSE, type Overview } from "./overview";
 import styles from "./sky.module.css";
 import { Strand } from "./thread";
-import { bondWith, listed } from "./words";
+import { bondOf, bondWith, listed } from "./words";
 
 /** Somebody with a face in the sky. */
 export type Face = { slug: string; label: string; ground: Ground; portrait?: Portrait };
@@ -36,8 +37,8 @@ const ARROWS: Record<string, [number, number]> = { ArrowRight: [1, 0], ArrowLeft
 
 /**
  * A web of faces, with one life in the middle or with all of them at once. Where everybody stands comes from arrange.ts
- * and overview.ts, how it is lit from the world around it. This only draws it, and moves it when somebody else comes into
- * the middle.
+ * and overview.ts. This only draws it, and moves it when somebody else comes into the middle. The red sun goes along, and
+ * so does its light on the water.
  */
 export function Sky({ scene, shape, arranged, all, people, relations, circles, hint, onChoose, className }: Props) {
   const { middle, before, ties, nameOf } = scene;
@@ -52,17 +53,27 @@ export function Sky({ scene, shape, arranged, all, people, relations, circles, h
   const first = middle ?? places[0].slug;
   const reached = focused && !isGone(focused) && shown.has(focused) ? focused : first;
 
+  /** Whoever somebody points at, and the way from there to the middle. Everybody else steps back meanwhile. */
+  const seen = pointed && pointed !== middle && shown.has(pointed) && !isGone(pointed) ? pointed : undefined;
+  const way = seen && ((middle && wayBetween(ties, seen, middle)) || [seen]);
   /** The circle somebody points at, while all lives are seen at once. */
-  const circle = middle ? undefined : circles.find(({ heart }) => heart === pointed);
+  const circle = middle ? undefined : circles.find(({ heart }) => heart === seen);
   const inside = circle && among(relations, circle.saints);
-  const lit = new Set(inside?.map(({ between }) => pairOf(...between)) ?? [before, pointed].flatMap((slug) => pairsOf(slug && middle && shown.has(slug) ? wayBetween(ties, slug, middle) : undefined)));
+  const cameAlong = before && middle && shown.has(before) ? wayBetween(ties, before, middle) : undefined;
+  const lit = new Set(inside?.map(({ between }) => pairOf(...between)) ?? pairsOf(way || cameAlong));
 
   /** What is read aloud after a name, because the threads cannot be. */
-  const bond = ({ slug, step }: Place) => {
-    if (!step) return "in the middle";
-    const way = middle && wayBetween(ties, slug, middle);
-    if (!middle || !way) return "";
-    return way.length > 2 ? `through ${listed(way.slice(1, -1).map(nameOf))}` : bondWith(ties.get(slug)!.get(middle)!, slug, nameOf(middle));
+  const bond = ({ slug }: Place) => {
+    if (slug === middle) return "in the middle";
+    const from = middle && wayBetween(ties, slug, middle);
+    if (!middle || !from) return "";
+    return from.length > 2 ? `through ${listed(from.slice(1, -1).map(nameOf))}` : bondWith(ties.get(slug)!.get(middle)!, slug, nameOf(middle));
+  };
+  /** The same for the eyes, in as few words as can be. */
+  const inShort = (place: Place) => {
+    if (circle) return `${circle.saints.length} lives`;
+    const relation = middle && ties.get(place.slug)?.get(middle);
+    return relation ? bondOf(relation, place.slug) : bond(place);
   };
 
   const onKeyDown = (event: KeyboardEvent<HTMLElement>) => {
@@ -73,69 +84,83 @@ export function Sky({ scene, shape, arranged, all, people, relations, circles, h
   };
 
   return (
-    <div className={clsx(styles.sky, className)} style={vars({ "--high": height, "--type": shape.type, "--largest": GROWN * shape.faces[0], "--larger": LARGER, "--line-height": LINE, "--to-name": TO_NAME, "--whose": WHOSE })}>
-      <div className={styles.stage} data-moved={hasMoved || undefined} style={vars({ "--shift-x": shift[0], "--shift-y": shift[1] })}>
-        <svg className={styles.threads} viewBox="0 0 100 100" aria-hidden="true">
-          {all && (
-            <g className={styles.everybody} data-gone={Boolean(middle) || undefined}>
-              <Everybody all={all} relations={relations} />
-              {inside && <g className={styles.bright}><Everybody all={all} relations={inside} who={circle!.saints} /></g>}
-            </g>
-          )}
-          {relations.map(({ between: [one, other], kind }) => {
-            const [from, to] = [shown.get(one), shown.get(other)];
-            if (!from || !to) return null;
-            const pair = pairOf(one, other);
-            return (
-              <g key={pair} className={styles.thread} data-reach={from.step === to.step || !middle ? "beside" : Math.min(from.step, to.step)} data-lit={lit.has(pair) || undefined} data-gone={isGone(one) || isGone(other) || undefined} data-new={isNew(one) || isNew(other) || undefined} style={vars({ "--from-x": from.x, "--from-y": from.y, "--to-x": to.x, "--to-y": to.y })}>
-                <Strand kind={kind} d={`M0 0Q.5 ${HANG} 1 0`} />
+    <>
+      <div className={clsx(styles.sky, className)} style={vars({ "--high": height, "--type": shape.type, "--largest": GROWN * shape.faces[0], "--larger": LARGER, "--line-height": LINE, "--to-name": TO_NAME, "--whose": WHOSE })}>
+        <div className={styles.stage} data-moved={hasMoved || undefined} data-looking={Boolean(seen) || undefined} style={vars({ "--shift-x": shift[0], "--shift-y": shift[1] })}>
+          <svg className={styles.threads} viewBox="0 0 100 100" aria-hidden="true">
+            {all && (
+              <g className={styles.everybody} data-gone={Boolean(middle) || undefined}>
+                <Everybody all={all} relations={relations} />
+                {inside && <g className={styles.bright}><Everybody all={all} relations={inside} who={circle!.saints} /></g>}
               </g>
-            );
-          })}
-        </svg>
-        <ul className={styles.faces} aria-label={middle ? `Lives around ${nameOf(middle)}` : "Circles of lives"}>
-          {[...people.keys()].flatMap((slug) => shown.get(slug) ?? []).map((place) => {
-            const { slug, step, x, y, size, reach, ring, name, above } = place;
-            const { label, portrait, ground } = people.get(slug)!;
-            const stands = circles.find((other) => other.slug === place.circle);
-            const star = cameFrom[slug];
-            return (
-              <li key={slug} className={styles.place} data-step={step} data-named={Boolean(name)} data-star={Boolean(star) || undefined} inert={isGone(slug)} style={vars({ "--x": x, "--y": y, "--size": size, "--reach": reach, "--above": above ? 1 : 0, ...(star && { "--shift-x": x - star[0], "--shift-y": y - star[1] }) })}>
-                <button
-                  type="button"
-                  className={styles.face}
-                  data-slug={slug}
-                  tabIndex={slug === reached ? 0 : -1}
-                  aria-current={slug === middle ? "true" : undefined}
-                  aria-describedby={slug === first ? hint : undefined}
-                  onClick={() => onChoose(slug)}
-                  onKeyDown={onKeyDown}
-                  onFocus={() => {
-                    setFocused(slug);
-                    setPointed(slug);
-                  }}
-                  onBlur={() => setPointed(undefined)}
-                  onPointerEnter={() => setPointed(slug)}
-                  onPointerLeave={() => setPointed(undefined)}
-                >
-                  <span className={styles.disc} data-ring={ring || undefined}>
-                    <span data-light />
-                    <Medallion portrait={portrait} name={label} ground={ground} size="100%" />
-                  </span>
-                  <span key={stands ? "circle" : step ? "around" : "middle"} className={styles.name}>
-                    {(name ?? [label]).map((line, index) => <span key={line} className={styles.line}>{index > 0 && " "}{line}</span>)}
-                    {stands && stands.title !== label && <span className={styles.whose}> {label}</span>}
-                    <span className="unseen">, {stands ? `${stands.saints.length} lives` : bond(place)}</span>
-                  </span>
-                </button>
-              </li>
-            );
-          })}
-        </ul>
+            )}
+            {relations.map(({ between: [one, other], kind }) => {
+              const [from, to] = [shown.get(one), shown.get(other)];
+              if (!from || !to) return null;
+              const pair = pairOf(one, other);
+              return (
+                <g key={pair} className={styles.thread} data-reach={from.step === to.step || !middle ? "beside" : Math.min(from.step, to.step)} data-lit={lit.has(pair) || undefined} data-gone={isGone(one) || isGone(other) || undefined} data-new={isNew(one) || isNew(other) || undefined} style={vars({ "--from-x": from.x, "--from-y": from.y, "--to-x": to.x, "--to-y": to.y })}>
+                  <Strand kind={kind} d={`M0 0Q.5 ${HANG} 1 0`} />
+                </g>
+              );
+            })}
+          </svg>
+          <ul className={styles.faces} aria-label={middle ? `Lives around ${nameOf(middle)}` : "Circles of lives"}>
+            {[...people.keys()].flatMap((slug) => shown.get(slug) ?? []).map((place) => {
+              const { slug, step, x, y, size, reach, sun, ring, name, above } = place;
+              const { label, portrait } = people.get(slug)!;
+              const stands = circles.find((other) => other.slug === place.circle);
+              const star = cameFrom[slug];
+              return (
+                <li key={slug} className={styles.place} data-step={step} data-sun={sun || undefined} data-named={Boolean(name)} data-lit={(way && way.includes(slug)) || undefined} data-star={Boolean(star) || undefined} inert={isGone(slug)} style={vars({ "--x": x, "--y": y, "--size": size, "--reach": reach, "--above": above ? 1 : 0, ...(star && { "--shift-x": x - star[0], "--shift-y": y - star[1] }) })}>
+                  <button
+                    type="button"
+                    className={styles.face}
+                    data-slug={slug}
+                    tabIndex={slug === reached ? 0 : -1}
+                    aria-current={slug === middle ? "true" : undefined}
+                    aria-describedby={slug === first ? hint : undefined}
+                    onClick={() => onChoose(slug)}
+                    onKeyDown={onKeyDown}
+                    onFocus={() => {
+                      setFocused(slug);
+                      setPointed(slug);
+                    }}
+                    onBlur={() => setPointed(undefined)}
+                    // Only a pointer that moves means somebody. Faces also come to rest below one that does not, and a finger moves the page.
+                    onPointerMove={({ pointerType }: PointerEvent) => pointerType !== "touch" && setPointed(slug)}
+                    onPointerLeave={({ pointerType }: PointerEvent) => pointerType !== "touch" && setPointed(undefined)}
+                  >
+                    <span className={styles.disc} data-ring={ring || undefined}>
+                      <Sun />
+                      <Medallion portrait={portrait} name={label} ground="night" size="100%" />
+                    </span>
+                    <span key={stands ? "circle" : step ? "around" : "middle"} className={styles.name}>
+                      {(name ?? [label]).map((line, index) => <span key={line} className={styles.line}>{index > 0 && " "}{line}</span>)}
+                      {stands && stands.title !== label && <span className={styles.whose}> {label}</span>}
+                      <span className="unseen">, {stands ? `${stands.saints.length} lives` : bond(place)}</span>
+                    </span>
+                  </button>
+                  {slug === seen && (
+                    <span className={styles.slip} data-ground="paper" data-below={y - reach < SLIP || undefined} aria-hidden="true">
+                      <strong className="type-name">{label}</strong>
+                      <span className="type-small quiet">{inShort(place)}</span>
+                    </span>
+                  )}
+                </li>
+              );
+            })}
+          </ul>
+        </div>
       </div>
-    </div>
+      {all?.places.map(({ slug, x, sun }) => sun && <Wake key={slug} x={x} high={all.height} wide={shape === WIDE} gone={Boolean(middle)} small />)}
+      <Wake x={middle ? places[0].x : 50} high={height} wide={shape === WIDE} gone={!middle} />
+    </>
   );
 }
+
+/** How much room the slip of paper above a face needs there, in parts of the stage. Without it, it hangs below. */
+const SLIP = 9;
 
 function Everybody({ all, relations, who }: { all: Overview; relations: Relation[]; who?: string[] }) {
   const { threads, dots } = useMemo(() => linesIn(all, relations, who), [all, relations, who]);

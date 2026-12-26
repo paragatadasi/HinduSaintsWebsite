@@ -1,0 +1,21 @@
+.side {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+}
+
+.print {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  filter: var(--ink);
+}
+
+/* A very small file would come apart at this size. It is shown as what it is, a small print that lies on the paper. */
+.small > .print {
+  width: min(62%, var(--most));
+  height: auto;
+  aspect-ratio: 4 / 5;
+  box-shadow: var(--shadow-print);
+}

@@ -92,7 +92,7 @@ for (const note of [...editorial.saints, ...editorial.saintDrafts]) {
 for (const [folder, notes] of [["stories", editorial.stories], ["collections", editorial.collections], ["journal", editorial.journal], ["places", editorial.places], ["traditions", editorial.traditions], ["pilgrimages", editorial.pilgrimages]] as const) {
   for (const note of notes) {
     const file = `editorial/${folder}/${note.slug}`;
-    people(file, note); picture(file, note.picture, "banner" in note ? note.banner : undefined); text(file, note.body, note.status);
+    people(file, note); picture(file, note.picture); text(file, note.body, note.status);
     if ("echoes" in note) linked(file, note.echoes);
     if ("essays" in note) known(file, note.essays, slugs(editorial.journal), "essay");
     if ("pilgrimage" in note && note.pilgrimage) known(file, [note.pilgrimage], slugs(editorial.pilgrimages), "pilgrimage");
@@ -128,8 +128,11 @@ await Promise.all(Object.entries(art).map(async ([src, { width, height, alt, kin
 
 // Only the finished library knows whether a circle is complete, and it cannot be built from files with mistakes.
 if (!problems.length) {
-  const { circles } = buildLibrary(false);
-  for (const { slug, status } of editorial.circles) if (status === "published" && !circles.some((circle) => circle.slug === slug)) problems.push(`editorial/circles ${slug}: is published, but does not appear before everybody in it has a published relation`);
+  const [live, preview] = [false, true].map((drafts) => new Set(buildLibrary(drafts).circles.map(({ slug }) => slug)));
+  for (const { slug, status } of editorial.circles) {
+    if (!preview.has(slug)) problems.push(`editorial/circles ${slug}: somebody in it is not connected with anybody else in it`);
+    else if (status === "published" && !live.has(slug)) problems.push(`editorial/circles ${slug}: is published, but does not appear before everybody in it has a published relation with somebody else in it`);
+  }
 }
 
 const count = Object.entries({ ...editorial, art: Object.keys(art) }).map(([name, list]) => `${list.length} ${name}`).join(", ");

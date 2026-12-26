@@ -10,5 +10,5 @@ export default async function ConnectionsPage({ params }: PageProps<"/saints/[sl
   const { slug } = await params;
   const saint = await getSaint(slug);
   if (!saint?.connections.length) notFound();
-  return <Lives title="Lives *intertwined*" world="stars" start={slug} profile />;
+  return <Lives of={slug} />;
 }

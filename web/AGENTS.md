@@ -15,14 +15,14 @@ npm run build    # only what is published. SITE_STAGE=preview adds the drafts
 Pictures of the archive come from the live website. Before you open pages again and again, keep them on this computer
 (`npm run content:pictures`): it is faster, and the live website is spared.
 
-`/design` shows every component in all its states, with real records.
+`/design` shows the components that many pages share, in all their states and with real records.
 
 ## Where things are
 
 | Folder | What is in it |
 | --- | --- |
 | `app/` | One folder for each address. A page asks the library for a record and arranges components |
-| `components/` | `actions` to touch · `pictures` to see · `movement` decks, rails, ways · `reading` texts · `shelves` sections of records · `frame` what a page is made of · `type` titles · `states` empty and draft · `map` India on paper · `sky` lives and their threads · `water` who floats on it |
+| `components/` | `actions` to touch · `pictures` to see · `movement` decks, rails, ways · `reading` texts · `shelves` sections of records · `gathering` the parts of a place or a tradition · `frame` what a page is made of · `type` titles · `states` empty and draft · `map` India on paper · `sky` lives and their threads · `water` who floats on it · `landscape` layers of paper that move together |
 | `styles/` | `tokens.css` every raw value · `type.css` twelve voices · `layout.css` widths and walls · `motion.css` from page to page |
 | `lib/library/` | Content, ready to show. `index.ts` lists every question a page may ask, `records.ts` what it gets back |
 | `lib/design/` | Rules that need arithmetic: where a name breaks, how a portrait is cropped, which ink it is printed in |
@@ -34,10 +34,11 @@ Pictures of the archive come from the live website. Before you open pages again 
 
 1. Ask the library: `const saint = await getSaint(slug); if (!saint) notFound();`. Nothing in `app/` or `components/`
    reads a file or knows about drafts.
-2. Open with `<Hero>` (a record), `<PageOpening>` (words alone) or `<Scene>` (a landscape). One `h1` for each page.
+2. Open with `<Hero>` (a saint), `<PrintOpening>` (a place or a tradition), `<PosterOpening>` (anything to read),
+   `<PageOpening>` (words alone) or `<Scene>` (a landscape). One `h1` for each page.
 3. Stack `<Band>`s. They alone decide how much air is between the parts of a page and how wide a part is.
-4. Fill them with components. For lists of records there are shelves (`components/shelves/shelf.tsx`), and an empty
-   shelf is not there at all.
+4. Fill them with components. For lists of records there are shelves and walls (`components/shelves/`), and an empty one
+   is not there at all.
 5. Write a stylesheet beside the page only for how *this* page arranges things.
 6. Give it `metadata`, and `openGraph: shared(picture)` if it has a picture: what a page says there replaces all that the
    layout says. Where the address has a slug, also `generateStaticParams` with `paramsOf()` and
@@ -70,8 +71,9 @@ somebody else's words, and never write "coming soon".
 - **Words on buttons promise exactly what happens.** An action that is explained nearby is named badly.
 - **Say what something is evidence of.** A photograph, a painting and a drawn scene are different things
   (`PictureKind`), and so are a meeting, a teacher, a devotion and a mere association (`RelationKind`).
-- **Never** generate or alter a picture of a saint: crop it, cut it out of its background, print it in one ink, or leave it. No picture of Guruji
-  (Paramahamsa Vishwananda) at all. No quotation without its source. Nothing about the museum's rooms or relics.
+- **Never** generate or alter a picture of a saint: crop it, cut it out of its background, print it in one ink, or leave it. In
+  a painted scene a saint is seen from behind. No picture of Guruji (Paramahamsa Vishwananda) at all. No quotation without
+  its source. Nothing about the museum's rooms or relics.
 
 ## What is easy to get wrong here
 
@@ -81,6 +83,8 @@ somebody else's words, and never write "coming soon".
   Never copy them into state: take what the address says from the props of your page (`app/search/`).
 - **A hidden page is still a neighbour in the document**, behind the page that is shown. `:last-child` and `:has(+ …)`
   can meet it, and so can `:has()` on `html`. Let a part of a page look back at the one before it (`band.module.css`).
+- **A record morphs once on a page.** Two `<Morph>` of the same record have one name, and the change to another page fails.
+  Where it stands a second time, leave `<Morph>` out.
 - `next dev` loads nothing ahead. Judge speed and the growing covers only with `npm run build && npm start`.
 - `searchParams`, `cookies()` and anything random need `<Suspense>` around them. Everything else is built once.
 - There are no route options such as `dynamic` or `revalidate` in this setup. They break the build.

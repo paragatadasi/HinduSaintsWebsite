@@ -42,6 +42,12 @@ export function around(ties: Ties, slug: string, kinds: string[]): Array<[slug: 
   return [...ties.get(slug)!].toSorted(([one, { kind }], [other, { kind: otherKind }]) => kinds.indexOf(kind) - kinds.indexOf(otherKind) || ways(other) - ways(one));
 }
 
+/** Who leads on from one life: whoever is connected with most others first, and in a circle those who belong to it. The way somebody came is not among them. */
+export function onward(ties: Ties, slug: string, before?: string, circle: string[] = []): string[] {
+  const worth = (other: string) => ties.get(other)!.size + (circle.includes(other) ? ties.size : 0);
+  return [...ties.get(slug)!.keys()].filter((other) => other !== before).toSorted((one, other) => worth(other) - worth(one));
+}
+
 /** Only the relations between these people. */
 export const among = (relations: Relation[], people: string[]) => relations.filter(({ between }) => between.every((slug) => people.includes(slug)));
 

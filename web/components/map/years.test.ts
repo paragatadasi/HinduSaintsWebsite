@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { aliveIn, lifeOf, nameOfYear, turningYears } from "./years";
+import { aliveIn, lifeOf, nameOfYear } from "./years";
 
 const year = (value: number) => ({ text: String(value), year: value });
 
@@ -18,11 +18,6 @@ test("a single recorded year says nothing about any other", () => {
 test("without a year nobody is alive in any", () => {
   assert.equal(aliveIn(lifeOf({}), 1900), false);
   assert.equal(aliveIn(lifeOf({ born: { text: "15th century" } }), 1450), false);
-});
-
-test("the slider stops wherever a life begins or ends", () => {
-  const lives = [lifeOf({ born: year(1836), samadhi: year(1886) }), lifeOf({ born: year(-563), samadhi: year(-483) }), lifeOf({ born: year(1886) }), lifeOf({})];
-  assert.deepEqual(turningYears(lives), [-563, -483, 1836, 1886]);
 });
 
 test("a year before the common era says so", () => {

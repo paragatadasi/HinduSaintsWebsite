@@ -13,6 +13,7 @@ import { Morph } from "@/components/pictures/morph";
 import { Disclosure } from "@/components/reading/disclosure";
 import { Lean } from "@/components/type/lean";
 import type { CenturyRow } from "@/lib/centuries";
+import { choices } from "@/lib/design/choices";
 import { fillsCover } from "@/lib/design/framing";
 import { leaningName } from "@/lib/design/names";
 import type { Ground, Portrait } from "@/lib/library/schema";
@@ -80,7 +81,7 @@ export function Timeline({ people, rows, first }: { people: Person[]; rows: Row[
         <h1 className="type-title"><Lean>Through the *centuries*</Lean></h1>
         <div className={styles.lives}>
           <Centuries ref={centuries} rows={rows} people={people} chosen={index} onChoose={turnTo} />
-          <p className="type-body quiet"><em>The saints you meet keep their colours.</em></p>
+          {choices.journey && <p className="type-body quiet"><em>The saints you meet keep their colours.</em></p>}
           <Disclosure title="How to read the timeline">
             <div className={`type-body ${styles.help}`}>
               <p>A saint may appear in more than one century. A single recorded year places a life in that century alone. Undated lives have their own row.</p>
@@ -100,8 +101,8 @@ export function Timeline({ people, rows, first }: { people: Person[]; rows: Row[
             actions={(
               <>
                 {about && <p className={`type-body ${styles.about}`}>{about}</p>}
-                <Action href={href} tone="accent">View profile</Action>
-                {place && <Action href={place.href}>{place.name}{place.onMap && <span className={styles.where}> on the map</span>}</Action>}
+                <Action href={href} tone="accent" line>View profile</Action>
+                {place && <Action href={place.href} tone="quiet" line>{place.name}{place.onMap && <span className={styles.where}> on the map</span>}</Action>}
               </>
             )}
           />
