@@ -21,6 +21,15 @@
     -webkit-text-size-adjust: 100%;
   }
 
+  /* With a mouse, Safari would not scroll the page any more over whatever also feels a trackpad (WebKit bug 281300). Only Safari has this font. */
+  @supports (font: -apple-system-body) {
+    @media (hover: hover) and (pointer: fine) {
+      html {
+        overscroll-behavior-y: auto;
+      }
+    }
+  }
+
   /* Pages somebody visited before are still in the document, hidden. Their ribbon does not count. */
   html:has([data-ribbon]:not([style*="display: none"], [style*="display: none"] *)) {
     --clear: calc(var(--height-header) + var(--height-ribbon) + var(--space-6));

@@ -40,6 +40,26 @@
     gap: var(--space-3);
   }
 
+  /*
+   * Covers or prints below a heading that stands in the middle of the page. What is left over for the last row stands in
+   * the middle, too. --across says how many fill a row on a laptop.
+   */
+  .wall-middle {
+    --beside: 2;
+    --between: var(--gap-wall);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--between);
+    width: min(100%, var(--width-wall));
+    margin-inline: auto;
+  }
+
+  .wall-middle > li {
+    flex: none;
+    width: calc((99.9% - (var(--beside) - 1) * var(--between)) / var(--beside));
+  }
+
   /* Lines of further reading: three, two on a tablet, and one below the other on a phone. */
   .row {
     display: grid;
@@ -63,7 +83,7 @@
   }
 
   /* In a list everything is as high as its neighbours. */
-  :is(.wall, .wall-prints, .wall-posters, .row) > li {
+  :is(.wall, .wall-prints, .wall-posters, .wall-middle, .row) > li {
     display: grid;
   }
 
@@ -81,6 +101,11 @@
       gap: var(--space-5);
     }
 
+    .wall-middle {
+      --beside: 3;
+      --between: var(--space-5);
+    }
+
     .row {
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
@@ -92,6 +117,10 @@
   }
 
   @media (width >= 1080px) {
+    .wall-middle {
+      --beside: var(--across, 4);
+    }
+
     .row {
       grid-template-columns: repeat(3, minmax(0, 1fr));
     }

@@ -26,7 +26,7 @@ export const PosterGround = z.enum(["parchment", "marigold", "blush", "clay", "v
 export type Pigment = "terracotta" | "madder";
 
 /** What a part of a page can lie on: the page itself, the warm band of quotations, or a cover colour. */
-export type PageGround = z.infer<typeof Ground> | "paper" | "sand";
+export type PageGround = z.infer<typeof Ground> | "paper" | "sand" | "linen" | "charcoal";
 
 /** Percent of the picture's width and height. */
 const Point = z.object({ x: z.number().min(0).max(100), y: z.number().min(0).max(100) });
@@ -63,10 +63,21 @@ export const Portrait = Picture.extend({ ground: Ground, toned: z.boolean() });
 /** `text` is what people read ("c. 1838", "12 November 1898"); `year` is what the timeline and the filters use. */
 export const DateOf = z.object({ text: z.string().min(1), year: z.number().int().optional(), uncertain: z.boolean().optional() });
 
-export const Source = z.object({ title: z.string().min(1), href: z.url().optional(), note: z.string().optional() });
+export const Source = z.object({
+  title: z.string().min(1),
+  href: z.url().optional(),
+  /** Who wrote it, and where it can be read. */
+  by: z.string().optional(),
+  /** Which part of the text it supports: a chapter, or two. */
+  part: z.string().optional(),
+  note: z.string().optional()
+});
 
-/** Words somebody really said or wrote. `source` is required: the site never shows a quotation it cannot trace. */
-export const Words = z.object({ text: z.string().min(1), original: z.string().optional(), source: Source });
+/**
+ * Words somebody really said or wrote. `source` is required: the site never shows a quotation it cannot trace. With
+ * `status: draft` they wait for an editor in a note that is published, and only the preview shows them.
+ */
+export const Words = z.object({ text: z.string().min(1), original: z.string().optional(), source: Source, status: Status.optional() });
 
 /* ------------------------------------------------------------------ the archive: published today */
 
@@ -226,10 +237,8 @@ export const TraditionNote = Origin.extend({
   name: z.string().min(1),
   /** The leaning line above the name: a place, or what the tradition is devoted to. */
   over: z.string().optional(),
-  /** Its print. */
+  /** Its print. Its own page opens with it, too. */
   picture: ArtPath.optional(),
-  /** What its own page opens with, if that is not the print. */
-  banner: ArtPath.optional(),
   ground: Ground.optional(),
   summary: z.string().optional(),
   saints: z.array(Slug).default([]),
@@ -274,6 +283,7 @@ export const PilgrimageNote = People.extend(Origin.shape).extend({
   status: Status,
   title: Title,
   over: z.string(),
+  /** The words of the first step: "Walk to the first temple". */
   invitation: z.string(),
   picture: ArtPath,
   echoes: z.array(z.string().startsWith("/")).default([])
@@ -283,11 +293,11 @@ export const StopNote = z.object({
   title: Title,
   subtitle: z.string().optional(),
   place: z.string().optional(),
-  /** A line from the reading or from scripture, set large beside the picture. */
+  /** A line from the reading or from scripture. The last page of the walk shows it large, with its source. At a stop it is only kept. */
   verse: z.string().optional(),
   verseSource: z.string().optional(),
   picture: ArtPath,
-  /** Where this stop lies in the opening picture, so it can be chosen there. Percent. */
+  /** Where this stop lies in the opening picture. That part of it is its coin on the thread. Percent. */
   spot: Point.optional(),
   saints: z.array(Slug).default([]),
   echoes: z.array(z.string().startsWith("/")).default([])

@@ -60,18 +60,38 @@ export type Profile = Saint & {
   lead?: string;
   /** `notes` are what a reader should know about a sentence of it, in the order of their marks. */
   life?: Text & { title: string; notes: string[] };
-  /** What happened at a place, by its slug, and the chapters of the life that tell of it. */
-  moments: Record<string, { text: string; chapters: Chapter[] }>;
   words: Words[];
   gallery: Picture[];
   sources: Source[];
   connections: Connection[];
-  stories: Reading[];
+  told: Told;
   posts: ArchivePost[];
-  pilgrimages: Pilgrimage[];
+  doors?: Doors;
   /** Opens *Sit with me*. Original writing, never the saint's words. */
   invitation?: string;
 };
+
+/** Everything that is told about a saint, a place or a tradition: two posters to begin with, and the rest. */
+export type Told = { first: Reading[]; rest: Reading[] };
+
+/** A way into something that is not a text: a room to sit in, a pilgrimage or one of its stops, the map. */
+export type Door = {
+  href: Route;
+  /** What it is, or whose. */
+  over: string;
+  title: string;
+};
+
+/** A door that can stand large: a painting, and a line about what waits there. */
+export type PaintedDoor = Door & {
+  words?: string;
+  picture: Picture;
+  ground: Ground | PosterGround;
+  /** The words stand in the sky of a landscape, and not in its middle. */
+  high?: boolean;
+};
+
+export type Doors = { first: PaintedDoor; others: Door[] };
 
 /** A story, a film, an essay or a collection: whatever can be read or watched. */
 export type Reading = {
@@ -108,9 +128,8 @@ export type Around = { saints: Saint[]; places: Place[]; traditions: Tradition[]
 export type Film = Omit<FilmNote, "still"> & { still: Picture };
 
 /** What stories and essays have in common. `sources` begins with the post a text comes from. */
-type Told = Reading & Around & { text: Text; echoes: Line[]; collections: Reading[]; sources: Source[]; posted?: string };
-export type Story = Told & { film?: Film };
-export type Essay = Told;
+export type Essay = Reading & Around & { text: Text; echoes: Line[]; collections: Reading[]; sources: Source[]; posted?: string };
+export type Story = Essay & { film?: Film };
 export type Collection = Reading & Around & { text: Text; essays: Essay[]; stories: Story[]; pilgrimage?: Pilgrimage; sources: Source[] };
 
 export type Place = Ref & {
@@ -135,8 +154,6 @@ export type Tradition = Ref & {
   over?: string;
   /** Its print. */
   picture?: Picture;
-  /** What its own page opens with. */
-  banner?: Picture;
   ground: Ground;
   summary?: string;
   text?: Text;
@@ -144,6 +161,19 @@ export type Tradition = Ref & {
   places: Ref[];
   sources: Source[];
   draft: boolean;
+};
+
+/** A place or a tradition with everything that belongs to it, for the parts of its page. */
+export type Gathering = Pick<Place & Tradition, "slug" | "href" | "name" | "text" | "saints" | "sources"> & {
+  kind: "Place" | "Tradition";
+  /** What some of its saints did at this place, by their slug, and the chapters of their lives that tell of it. */
+  moments: Record<string, { text: string; chapters: Chapter[] }>;
+  /** The traditions of a place, or the places of a tradition. */
+  others: Array<Place | Tradition>;
+  /** Nobody has named a place of this tradition yet, so these are the places of its saints. */
+  throughSaints?: boolean;
+  told: Told;
+  doors?: Doors;
 };
 
 export type Stop = {

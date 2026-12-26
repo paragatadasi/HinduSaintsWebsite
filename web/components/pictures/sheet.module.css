@@ -83,27 +83,10 @@
   );
 }
 
-.over,
 .words {
   position: absolute;
   inset-inline: var(--border);
   z-index: 2;
-}
-
-.over {
-  top: 7cqw;
-  font-size: max(4.5cqw, var(--least));
-  line-height: 1.2;
-  /* On a small sheet the letters move together before the line would break. */
-  letter-spacing: clamp(0.05em, 0.8cqw - 0.05em, 0.13em);
-  text-transform: uppercase;
-}
-
-.sheet .over {
-  right: 3cqw;
-}
-
-.words {
   bottom: 7.4cqw;
   display: grid;
   gap: 3.6cqw;

@@ -8,17 +8,19 @@ import { useRail } from "./use-rail";
 
 type Props = {
   title: string;
+  /** Below a long text (<SectionHead>). */
+  quiet?: boolean;
   id?: string;
   /** One element for each thing on the rail. They decide themselves how wide they are. */
   children: ReactNode[];
 };
 
-/** A shelf that runs on beyond the edge. It has a beginning and an end, and scrolls like everything else on the device. */
-export function Rail({ title, id, children }: Props) {
+/** A shelf that runs on beyond the edge of the screen. It has a beginning and an end, and scrolls like everything else on the device. */
+export function Rail({ title, quiet, id, children }: Props) {
   const { rail, ends, move, fits } = useRail<HTMLUListElement>();
   return (
     <section className={styles.shelf} aria-label={title.replaceAll("*", "")}>
-      <SectionHead title={title} id={id}>
+      <SectionHead title={title} quiet={quiet} id={id}>
         <span className={styles.arrows} hidden={fits}>
           <IconButton ring icon="arrow-left" label="Back" disabled={ends.start} onClick={() => move(-1)} />
           <IconButton ring icon="arrow-right" label="Further" disabled={ends.end} onClick={() => move(1)} />

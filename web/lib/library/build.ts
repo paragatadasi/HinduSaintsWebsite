@@ -7,8 +7,10 @@ import type { Route } from "next";
 import { chaptersOf } from "@/lib/design/anchors";
 import { labelOf, leaningName } from "@/lib/design/names";
 import { isPreview } from "@/lib/stage";
+import { doorsOf, type Host } from "./doors";
 import { readShelves } from "./files";
-import type { Around, Circle, Collection, Essay, Line, Pilgrimage, Place, Profile, Reading, Ref, Relation, Saint, Story, Text, Tradition } from "./records";
+import { toBeginWith } from "./order";
+import type { Around, Circle, Collection, Essay, Gathering, Line, Pilgrimage, Place, Profile, Reading, Ref, Relation, Saint, Story, Text, Tradition } from "./records";
 import type { DateOf, Ground, Picture, RelationKind, Source } from "./schema";
 import { clock, firstWords, inAlphabet, minutesFor, named, plainText, sentences, withNotes } from "./text";
 
@@ -37,7 +39,7 @@ export function buildLibrary(drafts = isPreview, { archive, editorial, art: desc
     [...archive[kind], ...shown<{ slug: string; saints: string[]; status: "draft" | "published" }>(editorial[kind])].filter(({ saints }) => saints.includes(saint)).map(({ slug }) => slug);
 
   // Published records say who somebody is. Notes add to them, and introduce people the archive does not have.
-  const notes = new Map([...shown(editorial.saints), ...(drafts ? editorial.saintDrafts : [])].map((note) => [note.slug, note]));
+  const notes = new Map([...shown(editorial.saints), ...(drafts ? editorial.saintDrafts : [])].map((note) => [note.slug, { ...note, words: note.words?.filter(({ status }) => drafts || status !== "draft") }]));
   const records = new Map(archive.saints.map((record) => [record.slug, record]));
   const everybody = [...new Set([...records.keys(), ...notes.keys()])].map((slug): Saint => {
     const [record, note] = [records.get(slug), notes.get(slug)];
@@ -105,14 +107,12 @@ export function buildLibrary(drafts = isPreview, { archive, editorial, art: desc
 
   const traditions = new Map([...names.traditions].map(([slug, name]): Tradition => {
     const [record, note] = [archive.traditions.find((tradition) => tradition.slug === slug), traditionNotes.get(slug)];
-    const banner = note?.banner ?? note?.picture;
     return {
       slug,
       name,
       href: `/traditions/${slug}` as Route,
       over: note?.over,
       picture: note?.picture ? art(note.picture) : undefined,
-      banner: banner ? art(banner) : undefined,
       ground: note?.ground ?? lot(slug),
       summary: note?.summary,
       text: note?.body && saysMore(note.body, note.summary) ? text(note.body) : undefined,
@@ -234,35 +234,80 @@ export function buildLibrary(drafts = isPreview, { archive, editorial, art: desc
 
 const lineOf = ({ href, title, kind, ground, picture }: Reading): Line => ({ href, title, over: kind, ground, picture });
 
+/** Every reading that names a saint, a place or a tradition, stories first. */
+const readingsAbout = ({ stories, essays, collections }: Library, kind: keyof Around, slug: string) =>
+  [...stories.values(), ...essays.values(), ...collections.values()].filter((reading) => (reading[kind] as Array<{ slug: string }>).some((record) => record.slug === slug));
+
+const walksTo = ({ pilgrimages }: Library, kind: keyof Around, slug: string) =>
+  [...pilgrimages.values()].filter((pilgrimage) => (pilgrimage[kind] as Array<{ slug: string }>).some((record) => record.slug === slug));
+
+/** Somebody to sit with. */
+const hostOf = ({ notes, relations }: Library, { slug, shortName, portrait }: Saint): Host => {
+  const note = notes.get(slug);
+  const whose = /^(?:his|her)\b/.exec(note?.lifeTitle?.toLowerCase() ?? "")?.[0] as Host["whose"];
+  return { slug, shortName, portrait, words: note?.words ?? [], invitation: note?.invitation, whose, connected: relations.some(({ between }) => between.includes(slug)) };
+};
+
 /** Everything one saint's pages show. */
-export function profileOf({ records, notes, saints, stories, collections, essays, pilgrimages, relations, archive, replaced, text }: Library, slug: string): Profile | undefined {
+export function profileOf(library: Library, slug: string): Profile | undefined {
+  const { records, notes, saints, relations, archive, replaced, text } = library;
   const [saint, record, note] = [saints.get(slug), records.get(slug), notes.get(slug)];
   if (!saint?.href) return undefined;
   // A life written for this site comes first, then the long account of the archive, then the short ones.
   const written = note?.body || record?.life || record?.summary || note?.summary;
   const life = written ? withNotes(written) : undefined;
-  const names = (reading: Story | Essay | Collection) => reading.saints.some((other) => other.slug === slug);
-  const chapters = note?.body ? chaptersOf(note.body) : [];
   return {
     ...saint,
     lead: leadFrom(note?.summary ?? record?.summary, written),
     life: life && { ...text(life.markdown), title: note?.lifeTitle ?? "The *life*", notes: life.notes },
-    moments: Object.fromEntries((note?.moments ?? []).map((moment) => [moment.place, { text: moment.text, chapters: chapters.filter(({ title }) => moment.chapters.includes(title)) }])),
     words: note?.words ?? [],
     // An editor may have chosen another portrait. The one of the archive is then among the pictures.
     gallery: [...(note?.portrait && record?.portrait ? [record.portrait] : []), ...(record?.gallery ?? [])].filter(({ src }) => !replaced.has(src)),
-    sources: uniqueSources([note?.source, ...(note?.sources ?? []), ...(record?.sources ?? []), saint.portrait?.credit ? { title: `Portrait: ${saint.portrait.credit}`, href: saint.portrait.origin } : undefined]),
+    sources: uniqueSources([
+      ...(note?.sources ?? []),
+      note?.source,
+      ...(record?.sources ?? []).map((source) => ({ part: "Further reading", ...source })),
+      saint.portrait?.credit ? { part: "Portrait", title: saint.portrait.credit, href: saint.portrait.origin } : undefined
+    ]),
     connections: relations.flatMap(({ between: [one, other], kind, account, source }) => {
       const them = saints.get(one === slug ? other : one);
       if ((one !== slug && other !== slug) || !them) return [];
       return { saint: them, kind, account, source, as: record?.related.find((related) => related.slug === them.slug)?.as };
     }),
-    stories: [...stories.values(), ...essays.values(), ...collections.values()].filter(names),
+    told: toBeginWith(readingsAbout(library, "saints", slug), "saints", slug),
     posts: archive.posts.filter((post) => post.saints.includes(slug)),
-    pilgrimages: [...pilgrimages.values()].filter((pilgrimage) => pilgrimage.saints.some((other) => other.slug === slug)),
+    doors: doorsOf({ of: { kind: "saints", slug }, hosts: [hostOf(library, saint)], walks: walksTo(library, "saints", slug), art: library.art }),
     invitation: note?.invitation
   };
 }
+
+/** Everything the page of a place or a tradition shows. */
+export function gatheringOf(library: Library, kind: "places" | "traditions", slug: string): Gathering | undefined {
+  const { notes, places, traditions, art } = library;
+  const record = library[kind].get(slug);
+  if (!record) return undefined;
+  const { href, name, text, sources, saints } = record;
+  const among = <Record extends { slug: string }>(shelf: Map<string, Record>, refs: Ref[]) => [...shelf.values()].filter((one) => refs.some((ref) => ref.slug === one.slug));
+  const own = "scope" in record ? among(traditions, record.traditions) : among(places, record.places);
+  const throughSaints = kind === "traditions" && !own.length;
+  return {
+    kind: kind === "places" ? "Place" : "Tradition",
+    slug, href, name, text, sources, saints,
+    moments: Object.fromEntries(saints.flatMap((saint) => {
+      const note = notes.get(saint.slug);
+      const moment = kind === "places" ? note?.moments.find(({ place }) => place === slug) : undefined;
+      return note && moment ? [[saint.slug, { text: moment.text, chapters: chaptersOf(note.body).filter(({ title }) => moment.chapters.includes(title)) }]] : [];
+    })),
+    others: throughSaints ? eachPrintOnce(among(places, saints.flatMap((saint) => saint.places))) : own,
+    throughSaints,
+    told: toBeginWith(readingsAbout(library, kind, slug), kind, slug),
+    doors: doorsOf({ of: { kind, slug }, hosts: saints.filter((saint) => saint.href).map((saint) => hostOf(library, saint)), walks: walksTo(library, kind, slug), art })
+  };
+}
+
+/** Places somebody can picture. The archive knows a few of them under two names, and both have the same print. */
+const eachPrintOnce = (places: Place[]) =>
+  places.filter(({ scope, picture }, index) => scope === "place" && picture && places.findIndex((other) => other.picture?.src === picture.src) === index);
 
 /** The relations somebody wrote about, and those the archive only names. An account always wins over a bare name. */
 function relationsOf(saints: Map<string, Saint>, records: Array<{ slug: string; related: Array<{ slug: string; as: string }> }>, written: Array<Relation>): Relation[] {

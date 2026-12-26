@@ -20,7 +20,9 @@ const config: NextConfig = {
     // Addresses of the first website that people have saved.
     { source: "/places", destination: "/map", permanent: true },
     { source: "/sampradayas/:slug*", destination: "/traditions/:slug*", permanent: true },
-    { source: "/saints/random", destination: "/encounter", permanent: true }
+    { source: "/saints/random", destination: "/encounter", permanent: true },
+    // Places had a part of their own in a profile. Now they stand in its opening.
+    { source: "/saints/:slug/places", destination: "/saints/:slug", permanent: true }
   ],
   // The archive's pictures are files of the live website. A copy in public/media/ (npm run content:pictures) comes first.
   rewrites: async () => ({ fallback: [{ source: "/media/:path*", destination: `${mediaOrigin}/media/:path*` }] }),

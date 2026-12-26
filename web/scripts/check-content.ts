@@ -92,7 +92,7 @@ for (const note of [...editorial.saints, ...editorial.saintDrafts]) {
 for (const [folder, notes] of [["stories", editorial.stories], ["collections", editorial.collections], ["journal", editorial.journal], ["places", editorial.places], ["traditions", editorial.traditions], ["pilgrimages", editorial.pilgrimages]] as const) {
   for (const note of notes) {
     const file = `editorial/${folder}/${note.slug}`;
-    people(file, note); picture(file, note.picture, "banner" in note ? note.banner : undefined); text(file, note.body, note.status);
+    people(file, note); picture(file, note.picture); text(file, note.body, note.status);
     if ("echoes" in note) linked(file, note.echoes);
     if ("essays" in note) known(file, note.essays, slugs(editorial.journal), "essay");
     if ("pilgrimage" in note && note.pilgrimage) known(file, [note.pilgrimage], slugs(editorial.pilgrimages), "pilgrimage");

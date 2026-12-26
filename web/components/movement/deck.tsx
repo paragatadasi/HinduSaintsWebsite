@@ -14,8 +14,10 @@ type Props = {
    * fan      covers held in a hand. The front one opens, the others come forward.
    * turning  the same on a turntable, for the collections on Home. A resting pointer brings a card forward, too.
    * row      posters side by side, straight. Each of them opens at once.
+   * dissolve photographs above each other, as large as the place they are given. One sinks into the ground while the next
+   *          comes out of it.
    */
-  shape: "fan" | "turning" | "row";
+  shape: "fan" | "turning" | "row" | "dissolve";
   cards: Array<{ key: string; name: string; card: ReactNode }>;
 };
 
@@ -27,7 +29,7 @@ const TOUCHED = 6;
 /** A thumb moves in an arc. Only somebody who goes up or down much more than sideways wants to scroll the page. */
 const STEEP = 1.3;
 /** Seconds a card keeps flying after a throw. A row of many posters is made for going through quickly. */
-const THROW = { fan: 0.16, turning: 0.16, row: 0.28 };
+const THROW = { fan: 0.16, turning: 0.16, row: 0.28, dissolve: 0.16 };
 /** Milliseconds. Whoever holds a card still before letting go does not throw it. */
 const STILL = 80;
 
@@ -51,6 +53,11 @@ export function Deck({ deck, label, shape, cards }: Props) {
     stage.current?.querySelector<HTMLElement>('[data-front="true"] :is(a, button)')?.focus({ preventScroll: true });
   }, [index]);
 
+  /** Pixels a hand moves for one turn. Photographs above each other need no way as long as they are wide. */
+  const wayOf = (element: Element) => element.firstElementChild!.clientWidth * (shape === "dissolve" ? 0.5 : 1);
+  /** Nobody leafs through photographs that dissolve: one pull brings the next one and never a third. */
+  const within = (by: number) => (shape === "dissolve" ? Math.min(1, Math.max(-1, by)) : by);
+
   /** Shows the deck between two cards while a hand holds it. React knows only where it comes to rest. */
   const show = (value: number, held: boolean) => {
     stage.current?.toggleAttribute("data-held", held);
@@ -66,7 +73,7 @@ export function Deck({ deck, label, shape, cards }: Props) {
   const onPointerDown = ({ isPrimary, button, clientX: x, clientY: y, timeStamp: time, currentTarget }: PointerEvent<HTMLElement>) => {
     if (!isPrimary || button !== 0) return;
     pulled.current = false;
-    const card = currentTarget.firstElementChild!.clientWidth * (shape === "turning" ? 0.72 : 1);
+    const card = wayOf(currentTarget) * (shape === "turning" ? 0.72 : 1);
     hand.current = { x, y, card, moved: 0, speed: 0, last: { x, time }, held: false };
   };
   const onPointerMove = ({ buttons, clientX: x, clientY: y, timeStamp: time, currentTarget, pointerId }: PointerEvent<HTMLElement>) => {
@@ -74,7 +81,7 @@ export function Deck({ deck, label, shape, cards }: Props) {
     if (!buttons) hand.current = null;
     const now = hand.current;
     if (!now) return;
-    now.moved = (now.x - x) / now.card;
+    now.moved = within((now.x - x) / now.card);
     if (!now.held) {
       const across = Math.abs(x - now.x);
       const along = Math.abs(y - now.y);
@@ -92,7 +99,7 @@ export function Deck({ deck, label, shape, cards }: Props) {
     hand.current = null;
     if (!now?.held) return;
     if (type === "pointercancel") return rest(0);
-    rest(landing((now.x - x) / now.card, time - now.last.time > STILL ? 0 : now.speed, THROW[shape]));
+    rest(within(landing((now.x - x) / now.card, time - now.last.time > STILL ? 0 : now.speed, THROW[shape])));
   };
 
   const onKeyDown = (event: KeyboardEvent) => {
@@ -112,7 +119,7 @@ export function Deck({ deck, label, shape, cards }: Props) {
       if (event.ctrlKey || Math.abs(event.deltaX) <= Math.abs(event.deltaY)) return;
       event.preventDefault();
       const now = pull.current;
-      now.by += event.deltaX / element.firstElementChild!.clientWidth;
+      now.by = within(now.by + event.deltaX / wayOf(element));
       show(at + now.by, true);
       clearTimeout(now.settle);
       now.settle = setTimeout(() => {
@@ -142,7 +149,7 @@ export function Deck({ deck, label, shape, cards }: Props) {
   // Hands and keys move the deck as a whole. What can be opened inside it is a link or a button of its own.
   /* oxlint-disable jsx-a11y/no-noninteractive-element-interactions */
   return (
-    <section className={styles.deck} aria-label={label} aria-roledescription="carousel" onKeyDown={onKeyDown}>
+    <section className={shape === "dissolve" ? styles.whole : undefined} aria-label={label} aria-roledescription="carousel" onKeyDown={onKeyDown}>
       <ul
         ref={stage}
         className={`${styles.stage} ${styles[shape]}`}
@@ -167,7 +174,7 @@ export function Deck({ deck, label, shape, cards }: Props) {
           return (
             <li key={key} className={styles.card} style={vars({ "--i": position })} data-front={front}>
               <div inert={shape === "row" ? offset > REACH : !front}>{card}</div>
-              {shape !== "row" && !front && offset <= REACH && (
+              {(shape === "fan" || shape === "turning") && !front && offset <= REACH && (
                 <button type="button" className={styles.forward} tabIndex={-1} aria-label={`Bring ${name} forward`} onClick={() => turnTo(position)} onPointerMove={onHover(position)} />
               )}
             </li>
