@@ -45,6 +45,21 @@ class ArchiveTest {
         assertNull(archive.saint("kabir")!!.post)
     }
 
+    @Test fun `the app adds films and members, and the website has the last word`() {
+        val reels = """{"stories": [{"id": "reel", "postedAt": "2999-01-01", "title": "A film", "slides": ["/art/films/a.webp"], "video": "/media/a.mp4", "saints": ["mira", "gone"]}]}"""
+        val members = """{"traditions": [{"id": "bhakti", "name": "Bhakti", "saints": {"kabir": "why", "gone": "why"}}, {"id": "newer", "name": "Newer", "saints": {"mira": "why"}}, {"id": "empty", "name": "Empty", "saints": {"gone": "why"}}]}"""
+        val more = Archive.read(SAMPLE, reels = reels, members = members)
+        assertEquals(listOf("reel", "new", "old"), more.posts.map { it.id })
+        assertEquals("A film", more.posts[0].title)
+        assertEquals(listOf("reel"), more.saint("mira")!!.reels.map { it.id })
+        assertEquals("new", more.saint("mira")!!.post!!.id)
+        assertEquals(listOf("bhakti", "newer"), more.traditions.map { it.id })
+        assertEquals(setOf("mira", "kabir"), more.traditions[0].saints.map { it.id }.toSet())
+        assertEquals(archive.traditions[0].saints.map { it.id }, Archive.read(SAMPLE, reels = "broken", members = "[]").traditions[0].saints.map { it.id })
+        val told = Archive.read(SAMPLE, reels = reels.replace("\"reel\"", "\"old\""))
+        assertEquals(1, told.posts.count { it.id == "old" })
+    }
+
     @Test fun `a picture that cannot be fetched leaves no empty page`() {
         val less = sample(setOf("/media/m2.jpg", "/media/g1.jpg", "/media/mira.jpg"))
         assertEquals(listOf("/media/m1.jpg"), less.post("new")!!.slides)

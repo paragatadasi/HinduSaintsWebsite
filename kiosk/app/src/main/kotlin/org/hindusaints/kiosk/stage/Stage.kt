@@ -307,6 +307,7 @@ class Stage(context: Context, val images: Images, val art: Art, val cinema: Cine
             return gallery.awaken(x, y)
         }
         if (gallery.rest.value > 0.4f) return null
+        front?.takeIf { it.full > 0.5f }?.let { return it.grip(x, y) }
         if (y >= Screen.dockTop - 4f) {
             if (languages.hide()) return null
             return dock.grip(x, y)
@@ -381,7 +382,7 @@ class Stage(context: Context, val images: Images, val art: Art, val cinema: Cine
         // A film ends with its page, however the visitor leaves it.
         if (cinema.owner != null && cinema.owner !== front) post { if (cinema.owner !== this.front) cinema.stop() }
         languages.draw(canvas)
-        dock.draw(canvas, 1f - gallery.rest.value)
+        dock.draw(canvas, (1f - gallery.rest.value) * (1f - (scenes.lastOrNull()?.full ?: 0f)))
         ripples.draw(canvas)
         pause.draw(canvas)
 

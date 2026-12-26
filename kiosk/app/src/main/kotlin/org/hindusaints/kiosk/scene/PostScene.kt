@@ -2,10 +2,13 @@ package org.hindusaints.kiosk.scene
 
 import android.graphics.Bitmap
 import android.graphics.Canvas
+import android.graphics.LinearGradient
 import android.graphics.Paint
 import android.graphics.RectF
+import android.graphics.Shader
 import android.os.SystemClock
 import org.hindusaints.kiosk.R
+import org.hindusaints.kiosk.core.Anim
 import org.hindusaints.kiosk.core.Frame
 import org.hindusaints.kiosk.core.Grip
 import org.hindusaints.kiosk.core.Palette
@@ -30,6 +33,7 @@ import org.hindusaints.kiosk.stage.Stage
 import org.hindusaints.kiosk.stage.Stop
 import kotlin.math.abs
 import kotlin.math.floor
+import kotlin.math.max
 import kotlin.math.min
 import kotlin.math.roundToInt
 
@@ -37,7 +41,8 @@ import kotlin.math.roundToInt
  * An Instagram post, read like a book. Pages follow the finger one to one, the arrows sit at hand
  * height, and the line below them can be dragged to leaf through quickly.
  *
- * A reel is a post with one page that plays by itself once it has opened. The line then runs through the film.
+ * A reel is a post with one page. Its film takes the whole screen and plays by itself. A finger that pulls it down, the
+ * cross, or its end make it a page again, and a touch on that page brings it back. The line then runs through the film.
  */
 class PostScene(stage: Stage, private val reading: Stop.Reading, from: Origin?) : Scene(stage, reading, from) {
     private val post = reading.post
@@ -58,6 +63,18 @@ class PostScene(stage: Stage, private val reading: Stop.Reading, from: Origin?) 
 
     /** One more after the last page, for where to go next. */
     private val last = pages.size
+
+    /** 1 while the film has the whole screen, 0 while it is a page. */
+    private val fill = Spring(if (film && reading.page == 0) 1f else 0f, 13f, 0.0006f)
+    override val full get() = if (film) fill.value.coerceIn(0f, 1f) * open.value.coerceIn(0f, 1f) else 0f
+
+    /** What is written on the film shows for a moment after every touch. */
+    private var touched = SystemClock.uptimeMillis()
+    private val chrome = Anim(0f)
+    private val large = fittingText(post.title, Screen.WIDTH - 2 * Screen.EDGE - 120f, 58f, 40f, 2, spacing = 1.06f) { Type.serif(it) }
+    private val times = Type.serif(34f)
+    private val shade = Paint()
+    private val low get() = Screen.dockTop + 70f
 
     private val turn = Spring(reading.page.toFloat(), 16f, 0.0006f)
     private val goal get() = turn.target.roundToInt()
@@ -104,6 +121,9 @@ class PostScene(stage: Stage, private val reading: Stop.Reading, from: Origin?) 
     override fun step() {
         if (!film) return
         val mine = cinema.owner === this
+        val shown = full > 0.5f && (!cinema.running || SystemClock.uptimeMillis() - touched < READING)
+        if (chrome.target != (if (shown) 1f else 0f)) chrome.to(if (shown) 1f else 0f, 350f)
+        if (mine && (chrome.running || !fill.still)) cinema.invalidate()
         when {
             !begun && covers && goal == 0 && turn.still -> begin()
             mine && goal != 0 && cinema.running -> {
@@ -119,11 +139,56 @@ class PostScene(stage: Stage, private val reading: Stop.Reading, from: Origin?) 
 
     private fun begin() {
         begun = true
-        cinema.play(post, this) { if (goal == 0) turnTo(last) }
+        touched = SystemClock.uptimeMillis()
+        cinema.play(post, this) {
+            fill.to(0f)
+            if (goal == 0) turnTo(last)
+        }
+        cinema.words = ::drawOnFilm
     }
 
-    /** A touch on the film stops it, and the next one lets it go on. */
-    private fun touchFilm() = if (cinema.owner !== this) begin() else if (cinema.running) cinema.pause() else cinema.resume()
+    /** A touch on the page gives the film the whole screen again. */
+    private fun enlarge() {
+        fill.to(1f)
+        if (cinema.owner !== this) begin() else cinema.resume()
+    }
+
+    /** There a touch stops it, and the next one lets it go on. */
+    private fun touchFilm() {
+        touched = SystemClock.uptimeMillis()
+        if (cinema.owner !== this) begin() else if (cinema.running) cinema.pause() else cinema.resume()
+    }
+
+    /** The title, a way out, and how far the film is. */
+    private fun drawOnFilm(canvas: Canvas) {
+        val shown = chrome.value * full
+        if (shown <= 0.004f) return
+        for ((shader, top, bottom) in listOf(Triple(ABOVE, 0f, 330f), Triple(BELOW, low - 260f, Screen.height))) {
+            shade.shader = shader
+            shade.alpha = (255 * shown).toInt()
+            canvas.save()
+            canvas.translate(0f, top)
+            canvas.scale(1f, bottom - top)
+            canvas.drawRect(0f, 0f, Screen.WIDTH, 1f, shade)
+            canvas.restore()
+        }
+        val color = Palette.CREAM.withAlpha(shown)
+        large.draw(canvas, Screen.EDGE, 62f, shown, Palette.CREAM)
+        paint.color = color
+        paint.strokeWidth = 4f
+        val x = Screen.WIDTH - Screen.EDGE - 24f
+        for (side in floatArrayOf(-1f, 1f)) canvas.drawLine(x - 22f, 92f - 22f * side, x + 22f, 92f + 22f * side, paint)
+        if (cinema.length <= 0) return
+        val seen = (cinema.position / cinema.length.toFloat()).coerceIn(0f, 1f)
+        canvas.drawTextRight(clock(cinema.position), LEFT - 30f, low + 12f, times.apply { this.color = color })
+        canvas.drawText(clock(cinema.length), RIGHT + 30f, low + 12f, times)
+        paint.color = Palette.CREAM.withAlpha(shown * 0.4f)
+        canvas.drawRect(LEFT, low - 1.5f, RIGHT, low + 1.5f, paint)
+        paint.color = color
+        val end = LEFT + seen * (RIGHT - LEFT)
+        canvas.drawRect(LEFT, low - 3f, end, low + 3f, paint)
+        canvas.drawCircle(end, low, 14f, paint)
+    }
 
     override fun left() {
         if (cinema.owner === this) cinema.stop()
@@ -142,15 +207,32 @@ class PostScene(stage: Stage, private val reading: Stop.Reading, from: Origin?) 
         val alpha = ramp(part, 0f, 0.7f)
         paint.color = Palette.PAPER.withAlpha(alpha)
         canvas.drawRect(0f, 0f, Screen.WIDTH, Screen.height, paint)
+        darken(canvas)
         drawPages(canvas, part)
-        drawAround(canvas, ramp(part, 0.45f, 1f))
+        drawAround(canvas, ramp(part, 0.45f, 1f) * (1f - full))
     }
 
     private fun drawAll(canvas: Canvas) {
         paint.color = Palette.PAPER
         canvas.drawRect(0f, 0f, Screen.WIDTH, Screen.height, paint)
+        darken(canvas)
         drawPages(canvas, 1f)
-        drawAround(canvas, 1f)
+        drawAround(canvas, (1f - 1.6f * full).coerceAtLeast(0f))
+    }
+
+    /** A film that is not as tall as the screen lies on black. */
+    private fun darken(canvas: Canvas) {
+        if (full <= 0.004f) return
+        paint.color = NIGHT.withAlpha(full)
+        canvas.drawRect(0f, 0f, Screen.WIDTH, Screen.height, paint)
+    }
+
+    /** The whole screen, or as much of it as the film fills. Next to nothing is cut off to avoid thin borders. */
+    private fun whole(ratio: Float): Origin {
+        val high = Screen.WIDTH * ratio
+        val tall = if (abs(high - Screen.height) < Screen.height * 0.06f) max(high, Screen.height) else min(high, Screen.height)
+        val broad = tall / ratio
+        return Origin((Screen.WIDTH - broad) / 2, (Screen.height - tall) / 2, (Screen.WIDTH + broad) / 2, (Screen.height + tall) / 2)
     }
 
     /** The page the visitor touched swells to its full size, and its neighbours come in from the sides. */
@@ -170,12 +252,13 @@ class PostScene(stage: Stage, private val reading: Stop.Reading, from: Origin?) 
             val high = min(room, wide * ratio)
             val broad = high / ratio
             val inset = (wide - broad) / 2
-            val full = Origin(left + inset, HEADER + (room - high) / 2, left + inset + broad, HEADER + (room + high) / 2)
+            val page = Origin(left + inset, HEADER + (room - high) / 2, left + inset + broad, HEADER + (room + high) / 2)
+            val full = if (film && index == 0 && fill.value > 0f) Origin.between(page, whole(ratio), fill.value) else page
             val from = origin
             val place = if (part < 1f && index == middle && from != null) Origin.between(from, full, part) else full
             val alpha = if (part >= 1f) 1f else if (index == middle && from != null) (if (closing) min(1f, part * 6f) else 1f) else part
             area.set(place.left, place.top, place.right, place.bottom)
-            if (part >= 1f && index == middle) stage.printer.shadow(canvas, area.left, area.top, area.width(), area.height(), 0.8f)
+            if (part >= 1f && index == middle) stage.printer.shadow(canvas, area.left, area.top, area.width(), area.height(), 0.8f * (1f - this.full))
             if (bitmap == null) {
                 paint.color = Palette.SHADE.withAlpha(alpha)
                 canvas.drawRect(area, paint)
@@ -247,6 +330,7 @@ class PostScene(stage: Stage, private val reading: Stop.Reading, from: Origin?) 
     }
 
     override fun grip(x: Float, y: Float): Grip? {
+        if (full > 0.5f) return gripFilm(x, y)
         if (y > line - 50f) return if (watching) Wind().also { it.at(x) } else Leaf().also { it.at(x) }
         if (y > pager - 74f) {
             val by = if (x < 540f) -1 else 1
@@ -271,6 +355,28 @@ class PostScene(stage: Stage, private val reading: Stop.Reading, from: Origin?) 
         }
     }
 
+    private fun gripFilm(x: Float, y: Float): Grip {
+        val written = chrome.value > 0.5f
+        touched = SystemClock.uptimeMillis()
+        if (written && abs(y - low) < 70f) return Wind().also { it.at(x) }
+        val out = written && y < 190f && x > Screen.WIDTH - 200f
+        return object : Grip() {
+            private var pulled = 0f
+
+            override fun drag(x: Float, y: Float, dx: Float, dy: Float) {
+                pulled += dy
+                if (pulled > 0f) fill.set((1f - pulled / 1100f).coerceIn(0.55f, 1f))
+            }
+
+            override fun release(vx: Float, vy: Float) = fill.to(if (pulled > 0f && (pulled > 220f || vy > 700f)) 0f else 1f)
+            override fun tap(x: Float, y: Float) = if (out) fill.to(0f) else touchFilm()
+
+            override fun end() {
+                if (fill.target != 0f) fill.to(1f)
+            }
+        }
+    }
+
     /** Dragging along the line leafs through the pages. */
     private inner class Leaf : Grip() {
         fun at(x: Float) = turnTo(((x - LEFT) / (RIGHT - LEFT) * (last + 1)).toInt().coerceIn(0, last))
@@ -285,7 +391,12 @@ class PostScene(stage: Stage, private val reading: Stop.Reading, from: Origin?) 
             if (cinema.owner !== this@PostScene) begin() else cinema.pause()
         }
 
-        fun at(x: Float) = cinema.seek(((x - LEFT) / (RIGHT - LEFT) * cinema.length).toInt().coerceIn(0, (cinema.length - 200).coerceAtLeast(0)))
+        fun at(x: Float) {
+            touched = SystemClock.uptimeMillis()
+            seek(x)
+        }
+
+        private fun seek(x: Float) = cinema.seek(((x - LEFT) / (RIGHT - LEFT) * cinema.length).toInt().coerceIn(0, (cinema.length - 200).coerceAtLeast(0)))
         override fun drag(x: Float, y: Float, dx: Float, dy: Float) = at(x)
 
         override fun end() {
@@ -336,7 +447,7 @@ class PostScene(stage: Stage, private val reading: Stop.Reading, from: Origin?) 
             if (held) return turnTo(turn.value.roundToInt())
             if (action != null) return action.invoke()
             if (goal != start || SystemClock.uptimeMillis() - since > RESTING) return
-            if (watching && x in (Screen.WIDTH - filmWide) / 2..(Screen.WIDTH + filmWide) / 2) return touchFilm()
+            if (watching && x in (Screen.WIDTH - filmWide) / 2..(Screen.WIDTH + filmWide) / 2) return enlarge()
             // The sides of a page turn it, as people expect from the same post on their phone.
             if (x > Screen.WIDTH * 0.62f) turnTo(goal + 1) else if (x < Screen.WIDTH * 0.38f) turnTo(goal - 1)
         }
@@ -384,21 +495,21 @@ class PostScene(stage: Stage, private val reading: Stop.Reading, from: Origin?) 
         }
 
         private val left get() = (Screen.WIDTH - wide) / 2
-        private val large get() = Origin(left, coverTop, left + SAINT, coverTop + SAINT * Atlas.SHAPE)
+        private val meet get() = Origin(left, coverTop, left + SAINT, coverTop + SAINT * Atlas.SHAPE)
         private fun coverAt(index: Int) = Origin(left + index * PITCH, coversTop, left + index * PITCH + COVER_WIDE, coversTop + COVER_HIGH)
 
         fun place(stop: Stop): Origin? = when {
-            stop is Stop.Person && stop.saint === saint -> large
+            stop is Stop.Person && stop.saint === saint -> meet
             stop is Stop.Reading -> posts.indexOf(stop.post).takeIf { it >= 0 }?.let(::coverAt)
             else -> null
         }
 
         /** What lies there, and what a tap on it does. */
         fun touched(x: Float, y: Float): Pair<Origin, () -> Unit>? {
-            if (saint != null && x in large.left..large.right && y in large.top..large.bottom) {
+            if (saint != null && x in meet.left..meet.right && y in meet.top..meet.bottom) {
                 stage.images.get(Look.HERO, saint.portrait, urgent = true)
                 stage.images.get(Look.WORDS, saint.id, urgent = true)
-                return large to { stage.open(Stop.Person(saint), large) }
+                return meet to { stage.open(Stop.Person(saint), meet) }
             }
             for (index in posts.indices) {
                 val at = coverAt(index)
@@ -413,6 +524,12 @@ class PostScene(stage: Stage, private val reading: Stop.Reading, from: Origin?) 
 
     companion object {
         private const val HEADER = 158f
+        private const val NIGHT = 0xFF14100D.toInt()
+
+        /** How long the words stay on a film that plays, in milliseconds. */
+        private const val READING = 3500L
+        private val ABOVE = LinearGradient(0f, 0f, 0f, 1f, NIGHT.withAlpha(0.72f), NIGHT.withAlpha(0f), Shader.TileMode.CLAMP)
+        private val BELOW = LinearGradient(0f, 0f, 0f, 1f, NIGHT.withAlpha(0f), NIGHT.withAlpha(0.78f), Shader.TileMode.CLAMP)
 
         /** The saint's face beside the title. */
         private val FACE = Origin(Screen.EDGE, 42f, Screen.EDGE + 70f, 42f + 70f * Atlas.SHAPE, close = true)

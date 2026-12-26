@@ -78,10 +78,11 @@ class Post(
     val slides: List<String>,
     val saints: List<Saint>,
     /** Public path of a reel's film on the website. */
-    val film: String? = null
+    val film: String? = null,
+    name: String? = null
 ) {
-    /** The saint's name, or the first line of the caption for posts about a theme. */
-    val title: String = saints.firstOrNull()?.name ?: caption?.lineSequence()?.firstOrNull { it.length > 3 }?.trim() ?: "Post"
+    /** Its own title, the saint's name, or the first line of the caption for posts about a theme. */
+    val title: String = name ?: saints.firstOrNull()?.name ?: caption?.lineSequence()?.firstOrNull { it.length > 3 }?.trim() ?: "Post"
 }
 
 /** Everything the screen can show, read from content.json. */
@@ -125,8 +126,12 @@ class Archive(
         const val FORMAT = 1
         private const val KIN = 8
 
-        /** Pictures in [without] could not be fetched. They are left out, so nobody turns to an empty page. */
-        fun read(text: String, without: Set<String> = emptySet()): Archive {
+        /**
+         * Pictures in [without] could not be fetched. They are left out, so nobody turns to an empty page.
+         * [reels] and [members] are what the app knows beyond the website: films, and who else belongs to a tradition.
+         * They only add. As soon as the website says the same, its word counts.
+         */
+        fun read(text: String, without: Set<String> = emptySet(), reels: String? = null, members: String? = null): Archive {
             val root = Json.parse(text).asMap()
             if (root["format"].asNumber()?.toInt() != FORMAT) throw UnknownFormat()
 
@@ -155,6 +160,7 @@ class Archive(
 
             val traditions = root["traditions"].asList().map { it.asMap() }
                 .mapNotNull { row -> Triple(row["id"].asText() ?: return@mapNotNull null, row["name"].asText() ?: return@mapNotNull null, members(row["saints"])) }
+                .let { known -> joined(known, members, byId) }
                 .filter { it.third.isNotEmpty() }
                 .mapIndexed { index, (id, name, members) -> Tradition(index, id, name, members) }
             saints.forEach { saint -> saint.traditions = traditions.filter { saint in it.saints } }
@@ -166,11 +172,15 @@ class Archive(
                 }
 
             // Archives made before the website had stories of its own call the posts that.
-            val posts = (root["posts"] ?: root["stories"]).asList().map { it.asMap() }
+            val told = (root["posts"] ?: root["stories"]).asList().map { it.asMap() }
+            val more = extra(reels)["stories"].asList().map { it.asMap() }.filter { reel -> told.none { it["id"] == reel["id"] && it["video"].asText() != null } }
+            val fresh = more.mapTo(HashSet()) { it["id"] }
+            // Both are sorted already, and a post without a date stays where the website has it.
+            val posts = (if (more.isEmpty()) told else (told.filter { it["id"] !in fresh } + more).sortedByDescending { it["postedAt"].asText().orEmpty() })
                 .map { row -> row to row["slides"].asList().mapNotNull { it.asText() }.filter { it !in without } }
                 .filter { (row, slides) -> row["id"].asText() != null && slides.isNotEmpty() }
                 .mapIndexed { index, (row, slides) ->
-                    Post(index, row["id"].asText()!!, row["url"].asText().orEmpty(), row["postedAt"].asText(), row["caption"].asText(), slides, members(row["saints"]), row["video"].asText())
+                    Post(index, row["id"].asText()!!, row["url"].asText().orEmpty(), row["postedAt"].asText(), row["caption"].asText(), slides, members(row["saints"]), row["video"].asText(), row["title"].asText())
                 }
             posts.filter { it.film == null }.forEach { post -> post.saints.forEach { if (it.post == null) it.post = post } }
             saints.forEach { saint -> saint.reels = posts.filter { it.film != null && saint in it.saints } }
@@ -184,6 +194,17 @@ class Archive(
                 saint.kin = connect(saint, known, saints)
             }
             return Archive(root["version"].asText().orEmpty(), root["site"].asText().orEmpty(), saints, traditions, places, posts)
+        }
+
+        /** A file that came with the app. If it cannot be read, the website's content is still there. */
+        private fun extra(text: String?): Map<String, Any?> = text?.let { runCatching { Json.parse(it).asMap() }.getOrNull() }.orEmpty()
+
+        /** Adds the members the app knows of to the website's traditions, and those that are missing altogether. */
+        private fun joined(known: List<Triple<String, String, List<Saint>>>, members: String?, byId: Map<String, Saint>): List<Triple<String, String, List<Saint>>> {
+            val more = extra(members)["traditions"].asList().map { it.asMap() }.associateBy { it["id"].asText().orEmpty() }
+            fun of(row: Map<String, Any?>?) = row?.get("saints").asMap().keys.mapNotNull { byId[it] }
+            return known.map { (id, name, saints) -> Triple(id, name, (saints + of(more[id])).distinct().sortedBy { it.index }) } +
+                more.filterKeys { id -> known.none { it.first == id } }.map { (id, row) -> Triple(id, row["name"].asText().orEmpty(), of(row)) }.filter { it.second.isNotEmpty() }
         }
 
         /**

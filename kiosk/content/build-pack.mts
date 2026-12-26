@@ -18,6 +18,7 @@ import { parseArgs, promisify } from "node:util";
 import sharp from "sharp";
 import type { KioskContent, KioskImage } from "../../lib/kiosk-content";
 import { collectFromPages, inParallel } from "./from-pages";
+import { readReels } from "./reels";
 
 export const SIZES = {
   hero: { width: 1080, height: 1350, quality: 82 },
@@ -31,6 +32,7 @@ type Face = [x: number, y: number, width: number, height: number, confidence: nu
 type FaceReport = Record<string, { w: number; h: number; faces: Face[] }>;
 
 const here = path.dirname(fileURLToPath(import.meta.url));
+const web = path.join(here, "../../web");
 const run = promisify(execFile);
 const DOWNLOADS = 6;
 
@@ -48,6 +50,7 @@ const started = Date.now();
 const content = options.from
   ? await fetchContent(options.from)
   : await collectFromPages(options.site, options.cache);
+const reels = (await readReels(web)).filter((reel) => !content.stories.some((story) => story.id === reel.id && story.video));
 const slideStories = options.stories ? content.stories.slice(0, Number(options.stories)) : content.stories;
 
 const jobs = new Map<string, { role: Role; src: string; focus?: KioskImage["focus"] }>();
@@ -58,7 +61,8 @@ for (const saint of content.saints) {
   need("face", saint.portrait.src, saint.portrait.focus);
 }
 content.stories.forEach((story) => need("cover", story.slides[0]));
-slideStories.forEach((story) => story.slides.forEach((slide) => need("slide", slide)));
+reels.forEach((reel) => need("cover", reel.slides[0]));
+[...slideStories, ...reels].forEach((story) => story.slides.forEach((slide) => need("slide", slide)));
 
 const sources = [...new Set([...jobs.values()].map((job) => job.src))];
 await inParallel(sources, DOWNLOADS, async (src) => { await sourceFile(src); });
@@ -69,8 +73,8 @@ for (const { portrait } of content.saints) {
   if (portrait) faceInHero[keyOf(portrait.src)] = await locateFace(portrait);
 }
 
-// Films of reels go in as they are. A pack read from the pages has none: only the endpoint names them.
-const films = content.stories.flatMap((story) => story.video ? [story.video] : []);
+// Films of reels go in as they are.
+const films = [...content.stories, ...reels].flatMap((story) => story.video ? [story.video] : []);
 await inParallel(films, 2, async (src) => {
   const target = path.join(options.out, "film", `${keyOf(src)}.mp4`);
   if (await exists(target)) return;
@@ -90,6 +94,7 @@ await inParallel([...jobs], os.availableParallelism(), async ([name, job]) => {
 });
 
 await writeFile(path.join(options.out, "content.json"), JSON.stringify(content));
+await writeFile(path.join(options.out, "reels.json"), JSON.stringify({ stories: reels }));
 await writeFile(path.join(options.out, "faces.json"), JSON.stringify(faceInHero));
 await removeStale(new Set([...jobs.keys(), ...films.map((src) => `film/${keyOf(src)}.mp4`)]));
 console.log(`Pack ${content.version}: ${content.saints.length} saints, ${content.stories.length} stories, ${jobs.size} images (${made} new), ${films.length} films in ${((Date.now() - started) / 1000).toFixed(1)} s`);
@@ -225,7 +230,9 @@ async function detectFaces(srcs: string[]): Promise<FaceReport> {
 }
 
 async function sourceFile(src: string) {
-  if (!src.startsWith("/media/") || src.includes("..")) throw new Error(`Unexpected image path: ${src}`);
+  if (!/^\/(media|films|art\/films)\//.test(src) || src.includes("..")) throw new Error(`Unexpected path: ${src}`);
+  // The website keeps its own films and stills in the repository.
+  if (!src.startsWith("/media/")) return path.join(web, "public", src);
   const file = path.join(options.cache, "files", src);
   if (await exists(file)) return file;
   const response = await fetch(options.site + encodeURI(src));

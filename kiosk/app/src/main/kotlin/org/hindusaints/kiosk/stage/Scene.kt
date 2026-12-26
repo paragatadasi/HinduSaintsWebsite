@@ -34,6 +34,9 @@ abstract class Scene(protected val stage: Stage, val stop: Stop, var origin: Ori
     var closing = false
         private set
 
+    /** How far the page has taken the whole screen, the dock included. Every touch is then its own. */
+    open val full get() = 0f
+
     /** Hides everything beneath, which then need not be drawn. */
     val covers get() = !closing && open.still && open.value >= 1f
     val gone get() = closing && open.still
