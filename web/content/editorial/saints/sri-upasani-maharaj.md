@@ -1,6 +1,7 @@
 ---
 status: published
 shortName: Upasani Maharaj
+photograph: /art/portraits/sri-upasani-maharaj-photograph.webp
 words:
   - text: Always remember God and He will do all good by you.
     status: published

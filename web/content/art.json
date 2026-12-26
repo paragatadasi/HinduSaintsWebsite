@@ -3591,5 +3591,35 @@
     "kind": "photograph",
     "focus": { "x": 50, "y": 20 },
     "note": "One of the ten photographs side by side on About. Archive, the published portrait. Cut around the face as in the design study (sit-sitaram.webp): columns 304–989, rows 0–848. All ten are printed in the same warm black and white, nothing else has changed."
+  },
+  "/art/portraits/sri-swami-kaleshwar-photograph.webp": {
+    "width": 1300,
+    "height": 1460,
+    "alt": "Swami Kaleshwar in a white shirt, his head a little to the side, looks at the visitor. Color photograph.",
+    "kind": "photograph",
+    "credit": "Press office of his ashram in Penukonda, CC BY-SA 4.0",
+    "origin": "https://commons.wikimedia.org/wiki/File:Sri_Kaleshawr_top.tiff",
+    "face": [0.5115, 0.5075, 0.4154, 0.4534],
+    "note": "For Sit with me. The file has 2373 × 1696 px and names the press office of Penukonda as its source. The person who put it on Wikimedia Commons in 2010 released it under CC BY-SA 4.0, so the credit has to be shown. Commons holds no letter of the ashram about it. Cut inside the edge of the print."
+  },
+  "/art/portraits/sri-upasani-maharaj-photograph.webp": {
+    "width": 750,
+    "height": 717,
+    "alt": "Upasani Maharaj sits on the step of a veranda, a rough cloth around his waist, leaning on one arm. Old photograph.",
+    "kind": "photograph",
+    "credit": "Taken about 1930, photographer unknown",
+    "origin": "https://commons.wikimedia.org/wiki/File:Upasni_18.jpg",
+    "face": [0.51, 0.2315, 0.1453, 0.198],
+    "note": "For Sit with me. Public domain: he died in 1941, and for photographs taken in India before 1958 the term ended 50 years after they were made. The scan came to Wikimedia Commons from meherbabatravels.com. Cut to the edge of the print."
+  },
+  "/art/portraits/sri-hazrat-babajan-photograph.webp": {
+    "width": 726,
+    "height": 928,
+    "alt": "Hazrat Babajan sits on the ground beside a tree, dressed in white, her cheek on her hand. Old photograph.",
+    "kind": "photograph",
+    "credit": "Taken before 1931, photographer unknown",
+    "origin": "https://commons.wikimedia.org/wiki/File:Hazrat_Babajan_2.jpg",
+    "face": [0.4966, 0.2683, 0.2135, 0.1961],
+    "note": "For Sit with me. Public domain: she died in 1931, and for photographs taken in India before 1958 the term ended 50 years after they were made. The same photograph is a plate with her name in the Meher Baba Journal, vol. 1, no. 4 (February 1939). The dots are those of the printed page."
   }
 }
