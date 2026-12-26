@@ -11,8 +11,8 @@ type Props = {
   /** What the cards are: "Saints". */
   label: string;
   /**
-   * fan      covers held in a hand. The front one opens, the others come forward.
-   * turning  the same on a turntable, for the collections on Home. A resting pointer brings a card forward, too.
+   * fan      covers held in a hand. The front one opens, the others come forward when they are touched or a mouse rests on them.
+   * turning  the same on a turntable, for the collections on Home.
    * row      posters side by side, straight. Each of them opens at once.
    * dissolve photographs above each other, as large as the place they are given. One sinks into the ground while the next
    *          comes out of it.
@@ -33,6 +33,13 @@ const THROW = { fan: 0.16, turning: 0.16, row: 0.28, dissolve: 0.16 };
 /** Milliseconds. Whoever holds a card still before letting go does not throw it. */
 const STILL = 80;
 
+/** Milliseconds a mouse rests on a card until it means it. */
+const MEANT = 140;
+/** Pixels. A hand that rests still trembles a little. */
+const TREMBLE = 4;
+/** Pixels a mouse goes on after a turn, before it can mean the card that lies below it now. */
+const ONWARD = 28;
+
 /**
  * Cards of which one lies in front. The deck follows the finger, the arrow keys, a trackpad and its own controls.
  * All of its geometry is in the stylesheet and follows from one number, --at.
@@ -45,13 +52,19 @@ export function Deck({ deck, label, shape, cards }: Props) {
   /** The last touch was a pull. The click that Safari makes of it, some time later, must not open a card. */
   const pulled = useRef(false);
   const focusFollows = useRef(false);
-  const turnedFrom = useRef({ x: 0, y: 0 });
+  /** Where the mouse is, the card it is about to ask for, and where it was when the deck last turned. */
+  const mouse = useRef<{ x: number; y: number; asks?: ReturnType<typeof setTimeout>; turned: { x: number; y: number } }>({ x: 0, y: 0, turned: { x: 0, y: 0 } });
 
   useEffect(() => {
     if (!focusFollows.current) return;
     focusFollows.current = false;
     stage.current?.querySelector<HTMLElement>('[data-front="true"] :is(a, button)')?.focus({ preventScroll: true });
   }, [index]);
+
+  useEffect(() => {
+    const { current: now } = mouse;
+    return () => clearTimeout(now.asks);
+  }, []);
 
   /** Pixels a hand moves for one turn. Photographs above each other need no way as long as they are wide. */
   const wayOf = (element: Element) => element.firstElementChild!.clientWidth * (shape === "dissolve" ? 0.5 : 1);
@@ -70,17 +83,42 @@ export function Deck({ deck, label, shape, cards }: Props) {
     if (by) turn(by);
   };
 
+  /** Whatever turned the deck has brought another card under the mouse, which did not ask for that one. */
+  const turned = (x: number, y: number) => {
+    clearTimeout(mouse.current.asks);
+    mouse.current.turned = { x, y };
+  };
+  /**
+   * The deck turns to the card a mouse rests on, so whoever looks around finds more and more of them. A finger cannot point,
+   * and neither does a mouse that lies still while the page scrolls below it.
+   */
+  const pointAt = ({ pointerType, buttons, movementX, movementY, clientX: x, clientY: y, target, currentTarget }: PointerEvent<HTMLElement>) => {
+    const now = mouse.current;
+    if ((shape !== "fan" && shape !== "turning") || pointerType === "touch" || buttons || !(movementX || movementY)) return;
+    if (Math.hypot(x - now.x, y - now.y) < TREMBLE) return;
+    clearTimeout(now.asks);
+    [now.x, now.y] = [x, y];
+    const card = [...currentTarget.children].findIndex((one) => one.contains(target as Node) && getComputedStyle(one).opacity !== "0");
+    if (card < 0 || card === index || Math.hypot(x - now.turned.x, y - now.turned.y) < ONWARD) return;
+    now.asks = setTimeout(() => {
+      turned(x, y);
+      turnTo(card);
+    }, MEANT);
+  };
+
   const onPointerDown = ({ isPrimary, button, clientX: x, clientY: y, timeStamp: time, currentTarget }: PointerEvent<HTMLElement>) => {
+    clearTimeout(mouse.current.asks);
     if (!isPrimary || button !== 0) return;
     pulled.current = false;
     const card = wayOf(currentTarget) * (shape === "turning" ? 0.72 : 1);
     hand.current = { x, y, card, moved: 0, speed: 0, last: { x, time }, held: false };
   };
-  const onPointerMove = ({ buttons, clientX: x, clientY: y, timeStamp: time, currentTarget, pointerId }: PointerEvent<HTMLElement>) => {
+  const onPointerMove = (event: PointerEvent<HTMLElement>) => {
+    const { buttons, clientX: x, clientY: y, timeStamp: time, currentTarget, pointerId } = event;
     // Whoever let go outside of the deck, before it moved, does not hold it any more.
     if (!buttons) hand.current = null;
     const now = hand.current;
-    if (!now) return;
+    if (!now) return pointAt(event);
     now.moved = within((now.x - x) / now.card);
     if (!now.held) {
       const across = Math.abs(x - now.x);
@@ -94,10 +132,11 @@ export function Deck({ deck, label, shape, cards }: Props) {
     now.last = { x, time };
     show(at + now.moved, true);
   };
-  const onPointerUp = ({ type, clientX: x, timeStamp: time }: PointerEvent<HTMLElement>) => {
+  const onPointerUp = ({ type, clientX: x, clientY: y, timeStamp: time }: PointerEvent<HTMLElement>) => {
     const now = hand.current;
     hand.current = null;
     if (!now?.held) return;
+    turned(x, y);
     if (type === "pointercancel") return rest(0);
     rest(within(landing((now.x - x) / now.card, time - now.last.time > STILL ? 0 : now.speed, THROW[shape])));
   };
@@ -108,6 +147,7 @@ export function Deck({ deck, label, shape, cards }: Props) {
     if (!by) return;
     event.preventDefault();
     focusFollows.current = true;
+    turned(mouse.current.x, mouse.current.y);
     turn(by);
   };
 
@@ -118,6 +158,7 @@ export function Deck({ deck, label, shape, cards }: Props) {
     const onWheel = (event: WheelEvent) => {
       if (event.ctrlKey || Math.abs(event.deltaX) <= Math.abs(event.deltaY)) return;
       event.preventDefault();
+      turned(event.clientX, event.clientY);
       const now = pull.current;
       now.by = within(now.by + event.deltaX / wayOf(element));
       show(at + now.by, true);
@@ -139,13 +180,6 @@ export function Deck({ deck, label, shape, cards }: Props) {
     return () => element?.removeEventListener("touchmove", onTouchMove);
   }, []);
 
-  /** On a turntable cards also pass under a pointer that rests. Only one that really moves chooses. */
-  const onHover = (card: number) => ({ pointerType, clientX: x, clientY: y, buttons }: PointerEvent) => {
-    if (shape !== "turning" || pointerType !== "mouse" || buttons || Math.hypot(x - turnedFrom.current.x, y - turnedFrom.current.y) < 28) return;
-    turnedFrom.current = { x, y };
-    turnTo(card);
-  };
-
   // Hands and keys move the deck as a whole. What can be opened inside it is a link or a button of its own.
   /* oxlint-disable jsx-a11y/no-noninteractive-element-interactions */
   return (
@@ -158,6 +192,7 @@ export function Deck({ deck, label, shape, cards }: Props) {
         onPointerMove={onPointerMove}
         onPointerUp={onPointerUp}
         onPointerCancel={onPointerUp}
+        onPointerLeave={() => clearTimeout(mouse.current.asks)}
         onTransitionEnd={({ propertyName, currentTarget }) => propertyName === "--at" && currentTarget.toggleAttribute("data-let-go", false)}
         onClickCapture={(event) => {
           // A key that opens a card also makes a click, but one without a pointer.
@@ -175,7 +210,16 @@ export function Deck({ deck, label, shape, cards }: Props) {
             <li key={key} className={styles.card} style={vars({ "--i": position })} data-front={front}>
               <div inert={shape === "row" ? offset > REACH : !front}>{card}</div>
               {(shape === "fan" || shape === "turning") && !front && offset <= REACH && (
-                <button type="button" className={styles.forward} tabIndex={-1} aria-label={`Bring ${name} forward`} onClick={() => turnTo(position)} onPointerMove={onHover(position)} />
+                <button
+                  type="button"
+                  className={styles.forward}
+                  tabIndex={-1}
+                  aria-label={`Bring ${name} forward`}
+                  onClick={({ clientX, clientY }) => {
+                    turned(clientX, clientY);
+                    turnTo(position);
+                  }}
+                />
               )}
             </li>
           );

@@ -29,7 +29,8 @@
 
 /* It lies on the waves at the foot of the whole night (walk.module.css), and goes along with the sun. */
 .wake {
-  --stage: 100cqw;
+  /* As wide as the stage of its sky (sky.module.css). */
+  --stage: min(var(--wide), max(var(--need), var(--left) * 100 / var(--high)));
   position: absolute;
   inset: auto auto 0 0;
   width: calc(1.45 * var(--sea));
@@ -70,12 +71,6 @@
   width: 100%;
   height: 100%;
   fill: var(--sun-light);
-}
-
-@media (width >= 1080px) {
-  .wake {
-    --stage: min(var(--wide), max(var(--need), var(--left) * 100 / var(--high)));
-  }
 }
 
 @media (prefers-reduced-motion: no-preference) {

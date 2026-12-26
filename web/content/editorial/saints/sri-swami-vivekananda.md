@@ -2,6 +2,7 @@
 status: published
 shortName: Swami Vivekananda
 alsoKnownAs: [Narendranath]
+photograph: /art/portraits/sri-swami-vivekananda-photograph.webp
 words:
   - text: Love opens the most impossible gates; love is the gate to all the secrets of the universe.
     status: published

@@ -1,6 +1,6 @@
 ---
-status: draft
-title: "The path of action *with awareness*"
+status: published
+title: The tree of *Kriya*
 opening: For thousands of years, this secret science was kept closely guarded. Today, it is available to all sincere seekers.
 ground: vermilion
 picture: /art/posters/essays/the-path-of-action-with-awareness.webp
@@ -13,8 +13,6 @@ source:
   href: "https://www.instagram.com/p/DgH01I-DXl3/"
   note: The first carousel of Kriya Week, lightly edited
 ---
-
-For thousands of years, this secret science was kept closely guarded. Today, it is available to all sincere seekers.
 
 > “There is no separation for us, my beloved child. Wherever you are, whenever you call me, I shall be with you instantly.”
 >

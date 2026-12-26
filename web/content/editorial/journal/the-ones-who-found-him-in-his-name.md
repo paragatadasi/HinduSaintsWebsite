@@ -1,5 +1,5 @@
 ---
-status: draft
+status: published
 title: "The ones who found Him *in His name*"
 opening: What is the power held in the Divine Name that captivated saints across generations and traditions?
 ground: celadon

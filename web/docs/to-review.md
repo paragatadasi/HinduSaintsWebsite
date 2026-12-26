@@ -7,10 +7,10 @@ What came up while building, for the people who can answer it. A slug leads to i
 
 ### Before a draft is published
 
-The team approved the profiles and the connections on 25 December 2026, and 20 stories, one essay, one pilgrimage, ten sayings
-for the Lotus Pond and 15 circles on the 26th. Still drafts: 37 stories, 10 films, 31 essays, 15 collections, 1 pilgrimage,
-28 places, 13 traditions and 3 circles, the pictures of 27 more places and 5 more traditions, and five lives, which wait
-outside the repository (`content/README.md`). Other drafts wait in `content/later/`.
+The team approved the profiles and the connections on 25 December 2026. On the 26th it approved 23 stories, 3 films, 10 essays,
+2 collections, one pilgrimage, 15 places, 15 circles, ten sayings, and the lives of five Sikh Gurus and of Sanatana Goswami.
+Still drafts: 35 stories, 7 films, 18 essays, 11 collections, 1 pilgrimage, 13 places, 13 traditions, 3 circles and 15 quotations, and the
+pictures of 27 more places and 5 more traditions. Other drafts wait in `content/later/`.
 
 The editors read, change and approve them on a review page outside this repository. What they change comes back into
 `content/editorial/`, and what they approve becomes `published`. The questions below stand on that page, too.
@@ -25,30 +25,38 @@ The editors read, change and approve them on a review page outside this reposito
 - `the-blindfolded-goldsmith`: without the closing quotation, for which no verse was found.
 - `the-calf-at-the-kirtan` tells of a child bride and a beating, as Bahina Bai does in her autobiography.
 
-**The essays and stories of the collections** are the carousels of the 15 theme weeks, and the introductions of places and
+**The essays and stories of the collections** are the carousels of our theme weeks, and the introductions of places and
 traditions rest on our posts and on the sources below each text. What has to be decided about one of them stands beside it
 on the review page. This concerns more than one text:
 
 - **Translations without a translator, and words without a book.** About forty verses, songs and sayings. A post can leave
-  that open, a website should name them. The longest are the play in `the-cintamani-jewel`, the poems of Andal and Akka
-  Mahadevi, and the dialogues of `a-lifetime-of-loving-service` and `at-the-gurus-feet`.
-- **Two passages tell of somebody who wants to end their life:** `the-man-and-his-mission` and
-  `a-life-in-divine-conversations`.
+  that open, a website should name them. The longest are the play in `the-cintamani-jewel` and the poems of Andal and Akka
+  Mahadevi. The dialogues of `a-lifetime-of-loving-service` and `at-the-gurus-feet` wait in `content/later/` for the same reason,
+  together with the collection on the six Goswamis.
+- **One passage tells of somebody who wants to end their life:** in `the-man-and-his-mission`. The one in the life of
+  `sanatana-goswami` has been approved.
+- **Approved, and a question about a fact is still open:** `the-18-siddhars` (the Muycas, or Muisca, lived in what is now
+  Colombia, not in Chile), `disciples-of-mahavatar-babaji` (the dates of Swami Dharamraj do not add up),
+  `the-ones-who-found-him-in-his-name` (was Krishna Das Babaji initiated as Sadhikananda or as Swadhikarananda Das?),
+  `in-the-shelter-of-the-name` (when the prostitute was sent to Haridasa Thakur), and the story `generations-of-grace` (how many
+  books there are, and who Master E.K. is), which the team wants to leave as it is for now.
 - **Sivananda or Shivananda,** Kolkata or Calcutta, Vena Bai or Venabai: the texts follow their posts.
-- **What our own texts tell in two ways:** how Sanatana Goswami left the sultan's prison, how often Morya Gosavi walked to
-  Morgaon, where Chaitanya Mahaprabhu was born, on which day Swami Vijnanananda passed away (25 April 1938, not the 5th).
+- **What our own texts tell in two ways:** how often Morya Gosavi walked to Morgaon, where Chaitanya Mahaprabhu was born, on
+  which day Swami Vijnanananda passed away (25 April 1938, not the 5th).
 
 **In other texts:**
 
-- **The sources of Shirdi Sai Baba's life:** seven came with the final design. Do they support what the chapters say, and
-  should our own posts stand among them? The reel of 9 October 2026 is now found only there.
+- **The sources of Shirdi Sai Baba's life:** seven came with the final design. Do they support what the chapters say?
 - **Some words have only our own post as their source:** two of Shirdi Sai Baba, one each of Haridasa Thakur, Sitaramdas
-  Omkarnath (also on Home), Gondavalekar Maharaj, Mahavatar Babaji and Yogmaya Devi.
+  Omkarnath (also on Home), Gondavalekar Maharaj, Mahavatar Babaji, Yogmaya Devi and Sri Ramakrishna (the tortoise, which his
+  Gospel has in other words). They stand on the profiles without a source, and nowhere in *Sit with me*.
 - **Incomplete:** the verse in `what-love-needs-in-the-moment` lacks its last quarter.
 - **Names in more than one spelling.** Titles come from the archive, and its own texts often spell them differently: Haridas
   and Haridasa, Vijay and Bijoy Krishna, Maharishi and Maharshi, SriYukteshwar and Yukteswar, "Annamacharua" and
   Annamacharya, Dharmaraj and Dharamraj, Chakrabarti and Chakravorty. The short names here follow the texts.
-- **Only 24 of 265 saints have words of their own**, so most rooms of *Sit with me* are silent: a name, a face, the water.
+- **25 saints can be sat with,** 10 of them on the live site until the 15 new quotations are approved. Four of these are for
+  painted places: Ramakrishna, Ramana Maharshi, Neem Karoli Baba and Sitaramdas Omkarnath. The well-known sentence of Bhagavan
+  Nityananda about the heart is a trademark of the SYDA Foundation, so he has a verse of the Chidakasha Gita instead.
 
 ### The circles
 
@@ -63,8 +71,8 @@ the review page, each with everybody who belongs to it:
 
 ### The relations
 
-All 392 are published, and each has a link to where it is told: 322 lead to sources outside, 25 to a life on our own site, 45
-only to one of our posts. This is left for a curator:
+All 397 are published. 327 name a source outside. The other 70 rest on our own lives (25) and posts (45), and because no page
+gives ourselves as a source, they stand without one. This is left for a curator:
 
 - **Tradition and history differ,** and the words say so. Is the tone right? Samarth Ramdas and Shivaji, Ramananda with
   Kabir and Ravidas, Guru Nanak with Kabir and Ravidas, Mirabai and Ravidas, Dnyaneshwar and Namdev, Surdas and
@@ -145,7 +153,7 @@ picture has to be found.
   `sri-mai-swarup-mai-markand` (462), `sri-sri-jagabandhu-moitra` (467), `sri-hazrat-babajan` (480), `sri-shirdi-sai-baba`
   (535), `sri-narsinh-mehta` (619, wider than high). Our own posts show Gajanan Maharaj (a painting), Upasani Maharaj and
   Shirdi Sai Baba larger, but with words on them. Whoever made those posts has the pictures without.
-- **Still missing:** `sri-hit-harivansh`. Among the people without a page: Bhaiji, Dali Bai, Janardan Swami (the stamp with
+- **Still missing:** `sri-hit-harivansh` and `sanatana-goswami`. Among the people without a page: Bhaiji, Dali Bai, Janardan Swami (the stamp with
   this name shows another one, of the 20th century), Mule Maharaj, Ramanand Swami, Swami Tapovan Maharaj, Tukamai, Tulsi
   Amma, Uddana Shivayogi Swami, Vishnu Puri, Visoba Khechar, Vyasatirtha. The sky shows their first letter.
 - **Galleries:** those of `sri-darbesh-nabi-khepa`, `sant-sri-morar-saheb` and `sri-siddheshwar-maharaj` hold wrong or
@@ -154,33 +162,38 @@ picture has to be found.
 
 ## For the designer
 
-- **The posters** of stories, collections and essays were made on 26 December 2026. 33 of the 114 show a saint: 27 photographs,
-  three old prints, two paintings and a pencil drawing, all of them existing pictures, cut out and printed in one ink. The
+- **The posters** of stories, collections and essays were made on 26 December 2026. 33 of the 115 show a saint: 26 photographs,
+  four old prints, two paintings and a pencil drawing, all of them existing pictures, cut out and printed in one ink. The
   objects and animals on the others were painted with an image model. `kind`, `credit`, `origin` and `note` in
   `content/art.json` say which is which.
 - **The other new pictures** were painted with an image model on the same day, after the prints of the study: 2 essays, 64
   prints of places and traditions, the night sea. No saint is portrayed in them. The prints of real places need the eye of
   somebody who knows them. Belur Math was corrected, because the study's print showed another building.
-- **The four painted places of *Step Inside*** (`public/art/rooms/`) came with the final design and were made with an image
-  model. The saints are seen from behind, and no face was painted. Somebody who knows Dakshineswar, Manasarovar and Puri should
-  look at the temples, the mountain and the shore.
-- **Real places in the new paintings:** the way to Morgaon at dusk on the door to the pilgrimage is an idea, and the forest on
-  the other door is no real place (`public/art/scenes/door-*.webp`).
+- **The ten painted places of *Step Inside*** (`public/art/rooms/`) were made with an image model: four came with the final
+  design, and six were painted on 26 December 2026, after photographs of the real places. The saints are seen from behind, and
+  no face was painted. The calm water before each of them belongs to the composition, not to its geography: Kainchi lies on a
+  small river, and Meherabad in a dry plain. Somebody who knows the places should look at them, above all at the temple of
+  Kanyakumari, painted as it may have looked in 1892, and at the colours of Kainchi around 1970. The flame on Arunachala is the
+  Karthigai lamp, which burns there once a year.
 - **The pictures of both pilgrimages** (`public/art/ashtavinayak/`, `public/art/twelve-forests/`) came with the final design
   and were made with an image model. The eight murtis and the twelve lilas are on the review page, for somebody who knows their
   faces, hands and ornaments. The temples are simplified, and the groves are no real places.
-- **Photographs in *Sit with me*** are 330 to 720 px wide and fill half of a laptop. Larger scans would help Shirdi Sai Baba,
-  Upasani Maharaj and Swami Kaleshwar most.
+- **Photographs in *Sit with me*** have 600 pixels or more on their shorter side. The smallest are those of Mirra Alfassa, Sarada
+  Devi, Narayan Maharaj, Bholanath and Ramana Maharshi. Hazrat Babajan (490 px wide), Upasani Maharaj (486) and Swami Kaleshwar
+  (391) have words that are approved, but no photograph large enough. With larger scans they can come back. The one of Sitaramdas
+  Omkarnath cuts off the top of his hair, and no better one was found.
 - **Small photographs on About:** Vivekananda (476 px wide), Bholanath (666) and Gondavalekar Maharaj (720). Larger scans would
-  help on a laptop.
+  help on a laptop. Of Vivekananda and Gondavalekar Maharaj there are larger ones now, but other photographs
+  (`public/art/portraits/*-photograph.webp`).
 - **The six suns of the constellation,** their light on the water, and one tone for all portraits there.
-- **Few pictures have a credit yet:** only the portraits and posters with a picture from Wikimedia Commons. `credit` in `content/art.json` shows it below
-  a picture, and `origin` leads to where it comes from.
+- **Few pictures have a credit yet:** only the portraits, photographs and posters with a picture from Wikimedia Commons. `credit` in
+  `content/art.json` shows it below a picture, and `origin` leads to where it comes from.
 
 ## For Legal and IT
 
-- **The rights** to all pictures, among them the new photograph of Vivekananda in *Sit with me*, and to what the ten films use: the first clip and the music of `avadhoots-today`, the
-  recording in `on-the-swing`, the music of the others.
+- **The rights** to all pictures of the archive, among them those of Bhagavan Nityananda and Mirra Alfassa in *Sit with me*, and to
+  what the ten films use: the first clip and the music of `avadhoots-today`, the recording in `on-the-swing`, the music of the
+  others.
 - **Seven reels since 30 July 2026 are missing here,** because Instagram does not hand them out, probably because of licensed
   music: 30 July, 3, 15 and 21 August, 5 September, 9 October and 18 November. The team would need the original files.
 - **The credit of the map** of India: Bharatlas, LGD_States, 2024, CC0 or CC BY 4.0. No exact address is recorded.

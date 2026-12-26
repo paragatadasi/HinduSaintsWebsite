@@ -8,10 +8,11 @@ import { getEssays, getLines, getStories } from "@/lib/library";
 import { moreLike } from "@/lib/library/order";
 import type { Essay } from "@/lib/library/records";
 import styles from "./around.module.css";
+import { Doors } from "./doors";
 
 const KINDS = { Story: "story", Film: "film", Journal: "essay", Collection: "collection" };
 
-/** The end of a story, a film or an essay: more of what it was like, and then quietly where it belongs and who is in it. */
+/** The end of a story, a film or an essay: the way into the experience it speaks of or to the saint it tells of, more of what it was like, and then quietly where it belongs and who is in it. */
 export async function Around({ of }: { of: Essay }) {
   const others = moreLike(of, [...await getStories(), ...await getEssays()]);
   const columns = [
@@ -21,6 +22,7 @@ export async function Around({ of }: { of: Essay }) {
   ].filter(({ lines }) => lines.length);
   return (
     <>
+      {of.doors && <Band width="full" label="Experience"><Doors of={of.doors} /></Band>}
       {others.length > 0 && (
         <Band lined>
           <Rail title="More like *this*" quiet>

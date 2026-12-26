@@ -2,7 +2,7 @@
 status: draft
 name: Kriya Yoga
 over: Mahavatar Babaji
-picture: /art/prints/varanasi-2.webp
+picture: /art/prints/tradition-kriya-yoga.webp
 ground: oxblood
 summary: "*Kriya* is Sanskrit for action. Kriya Yoga is a way of meditating with the breath and the life force, handed from master to disciple and open to seekers of any path or religion."
 saints: [mahavatar-kriya-babaji, sri-lahiri-mahasaya]

@@ -12,7 +12,7 @@ sources:
     href: https://kasbaganpati.org/about-us/
 ---
 
-A copper plate more than a thousand years old calls the town Punya, which means holy. It is told that Jijabai, the mother of King Shivaji, built the temple of Kasba Ganapati in the 1630s, after an image of Ganesha was found near her house. At the end of the Ganesha festival, this Ganesha leads the procession to the water. In June or July the pilgrims of Sri Dnyaneshwar and Sri Tukaram stop here on their way to Pandharpur.
+A copper plate more than a thousand years old calls the town Punya, which means holy. It is said that Jijabai, the mother of King Shivaji, built the temple of Kasba Ganapati in the 1630s, after an image of Ganesha was found near her house. At the end of the Ganesha festival, this Ganesha leads the procession to the water. In June or July the pilgrims of Sri Dnyaneshwar and Sri Tukaram stop here on their way to Pandharpur.
 
 Sri Hazrat Babajan lived in Pune under a neem tree. Hindus and Muslims, aristocrats and beggars came to her alike. A white marble shrine now stands there, and the trunk of the tree goes up through its roof. Sri Meher Baba, born in the city, often visited her when he was nineteen.
 

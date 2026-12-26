@@ -19,7 +19,7 @@ sources:
     href: https://ashtavinayak.net/morgaon.php
 ---
 
-The village lies on the Karha River, southeast of Pune. Its temple has a high stone wall with a tower at each corner, so from far away it looks like a small fort. In front of the gate sits a great stone Nandi, the bull who usually waits before Shiva. It is told that his cart broke down here on the way to a temple of Shiva, and that nobody could move him again.
+The village lies on the Karha River, southeast of Pune. Its temple has a high stone wall with a tower at each corner, so from far away it looks like a small fort. In front of the gate sits a great stone Nandi, the bull who usually waits before Shiva. It is said that his cart broke down here on the way to a temple of Shiva, and that nobody could move him again.
 
 In one story of the origin of this Ganesha, he defeated the demon Sindhu while seated on a peacock. He then gave this peacock to his brother Kartikeya.
 

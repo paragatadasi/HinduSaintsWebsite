@@ -1,5 +1,5 @@
 ---
-status: draft
+status: published
 title: "The 18 *Siddhars*"
 opening: The mysterious community behind the foundations of Tamil culture — the ones who walked on water and still strove for something higher.
 ground: forest

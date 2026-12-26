@@ -5,7 +5,6 @@ import { Names } from "@/components/shelves/names";
 import { PageOpening } from "@/components/type/page-opening";
 import { SectionHead } from "@/components/type/section-head";
 import { getTraditions } from "@/lib/library";
-import styles from "./traditions.module.css";
 
 export const metadata: Metadata = { title: "Traditions", description: "The lineages and paths the saints belong to." };
 
@@ -19,8 +18,8 @@ export default async function TraditionsPage() {
       <PageOpening title="Traditions" />
       {pictured.length > 0 && (
         <Band label="Traditions with a picture">
-          <ul className={styles.prints}>
-            {pictured.map(({ slug, href, name, over, ground, picture }, index) => <li key={slug}><Print href={href} title={name} over={over} ground={ground} picture={picture} action="Explore" sizes="(width < 720px) 44vw, 27rem" first={index < 6} /></li>)}
+          <ul className="wall">
+            {pictured.map(({ slug, href, name, over, ground, picture }, index) => <li key={slug}><Print href={href} title={name} over={over} ground={ground} picture={picture} action="Explore" sizes="(width < 720px) 44vw, 15rem" first={index < 6} /></li>)}
           </ul>
         </Band>
       )}

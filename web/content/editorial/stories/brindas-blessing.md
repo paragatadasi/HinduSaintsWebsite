@@ -1,5 +1,5 @@
 ---
-status: draft
+status: published
 title: "Brinda’s *blessing*"
 subtitle: "A postman of Banaras could not deliver his letters anymore, and came to ask for a blessing."
 form: watch
@@ -16,7 +16,10 @@ traditions: [kriya-yoga]
 source:
   title: Hindu Saints, 8 December 2026
   href: "https://www.instagram.com/reel/DgsRAsytf3D/"
-  note: The film and its caption, lightly edited. The words of the film are quoted from Paramahamsa Yogananda’s *Autobiography of a Yogi*
+  note: The film and its caption, lightly edited.
+sources:
+  - title: Paramahansa Yogananda, Autobiography of a Yogi, chapter 35
+    href: https://www.gutenberg.org/files/7452/7452-h/7452-h.htm
 ---
 
 Paramahamsa Yogananda’s account of the incident continues:

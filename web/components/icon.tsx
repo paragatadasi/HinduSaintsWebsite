@@ -35,7 +35,9 @@ const DRAWINGS = {
   night: { box: "0 0 32 32", draw: <path d="M14 3a13 13 0 1 0 15 16A12 12 0 0 1 14 3ZM23 3q0 6-5 6 5 0 5 6 0-6 5-6-5 0-5-6Z" /> },
   sun: { box: "0 0 24 24", draw: <><circle cx="12" cy="12" r="5.2" /><path d="M12 4.4L12 1.2M14.9 5L16.1 2M17.4 6.6L19.6 4.4M19 9.1L22 7.9M19.6 12L22.8 12M19 14.9L22 16.1M17.4 17.4L19.6 19.6M14.9 19L16.1 22M12 19.6L12 22.8M9.1 19L7.9 22M6.6 17.4L4.4 19.6M5 14.9L2 16.1M4.4 12L1.2 12M5 9.1L2 7.9M6.6 6.6L4.4 4.4M9.1 5L7.9 2" /></> },
   /** The ornament above words somebody said, and on a cover without a portrait. */
-  lotus: { box: "-54 -29 108 57", draw: <><path d="M0 16V-21M0 16Q-15 -1 0 -25Q15 -1 0 16ZM0 16Q-2 1 -21 -7Q-21 7 0 16ZM0 16Q2 1 21 -7Q21 7 0 16ZM0 16Q15 6 30 9Q14 20 0 16ZM0 16Q-15 6 -30 9Q-14 20 0 16ZM34 14h18m-86 0h-18" /><circle cy="23" r="1.5" fill="currentColor" /></> }
+  lotus: { box: "-54 -29 108 57", draw: <><path d="M0 16V-21M0 16Q-15 -1 0 -25Q15 -1 0 16ZM0 16Q-2 1 -21 -7Q-21 7 0 16ZM0 16Q2 1 21 -7Q21 7 0 16ZM0 16Q15 6 30 9Q14 20 0 16ZM0 16Q-15 6 -30 9Q-14 20 0 16ZM34 14h18m-86 0h-18" /><circle cy="23" r="1.5" fill="currentColor" /></> },
+  /** The same flower alone, small, beside words. */
+  flower: { box: "-31 -27 62 46", draw: <path d="M0 16V-21M0 16Q-15 -1 0 -25Q15 -1 0 16ZM0 16Q-2 1 -21 -7Q-21 7 0 16ZM0 16Q2 1 21 -7Q21 7 0 16ZM0 16Q15 6 30 9Q14 20 0 16ZM0 16Q-15 6 -30 9Q-14 20 0 16Z" /> }
 } satisfies Record<string, Drawing>;
 
 export type IconName = keyof typeof DRAWINGS;

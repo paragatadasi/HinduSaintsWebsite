@@ -1,5 +1,5 @@
 ---
-status: draft
+status: published
 title: "The feast *for two worlds*"
 subtitle: "Ramnath Baba fed hundreds of sadhus from two tiny pots. Then he asked for a hundred more plates."
 form: read

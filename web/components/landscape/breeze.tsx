@@ -7,30 +7,37 @@ import { flutter } from "./flutter";
 const PATIENCE = 1500;
 
 /**
- * The air in a painted scene that nobody walks through, such as the one in an arch. The scene says data-here once all of its
- * pictures can be shown, and data-live while somebody can see it: then its flag flies and everything in it moves by itself.
+ * The air in a painted scene that nobody walks through, such as the one in an arch. Its pictures are fetched when it is less
+ * than a screen away. The scene says data-here once all of them can be shown, and data-live while somebody can see it: then
+ * its flag flies and everything in it moves by itself.
  */
 export function Breeze(props: ComponentProps<"span">) {
   const scene = useRef<HTMLSpanElement>(null);
 
   useLayoutEffect(() => {
     const element = scene.current!, canvas = element.querySelector("canvas"), cloth = new Image(), calm = matchMedia("(prefers-reduced-motion: reduce)");
-    let request = 0, last = 0, gone = false;
-    const pictures = [...element.querySelectorAll("img")];
-    for (const picture of pictures) picture.loading = "eager";
-    if (canvas) {
-      canvas.width = Math.min(840, Math.round(canvas.clientWidth * Math.max(2, devicePixelRatio)));
-      canvas.height = canvas.width / 2;
-      cloth.src = canvas.dataset.cloth!;
-      pictures.push(cloth);
-    }
+    let request = 0, last = 0, late = 0, gone = false;
     const show = () => {
       if (gone) return;
       if (canvas) flutter(canvas, cloth, last);
       element.setAttribute("data-here", "");
     };
-    const late = setTimeout(show, PATIENCE);
-    void Promise.all(pictures.map((picture) => picture.decode().catch(() => undefined))).then(show);
+    const near = new IntersectionObserver((entries) => {
+      if (!entries.at(-1)!.isIntersecting) return;
+      near.disconnect();
+      // A drawing for windows of another shape is not on the screen, and nobody needs it.
+      const pictures = [...element.querySelectorAll("img")].filter((picture) => picture.getClientRects().length);
+      for (const picture of pictures) picture.loading = "eager";
+      if (canvas) {
+        canvas.width = Math.min(840, Math.round(canvas.clientWidth * Math.max(2, devicePixelRatio)));
+        canvas.height = canvas.width / 2;
+        cloth.src = canvas.dataset.cloth!;
+        pictures.push(cloth);
+      }
+      late = window.setTimeout(show, PATIENCE);
+      void Promise.all(pictures.map((picture) => picture.decode().catch(() => undefined))).then(show);
+    }, { rootMargin: "100% 0px" });
+    near.observe(element);
 
     const wave = (now: number) => {
       request = requestAnimationFrame(wave);
@@ -46,6 +53,7 @@ export function Breeze(props: ComponentProps<"span">) {
     return () => {
       gone = true;
       clearTimeout(late);
+      near.disconnect();
       sight.disconnect();
       cancelAnimationFrame(request);
       element.removeAttribute("data-live");

@@ -13,6 +13,11 @@
   scroll-margin-top: 0;
 }
 
+/* The title of a page stands in the middle between its upper edge and what follows (components/type/page-opening.tsx). */
+header:not([data-ground]) + .band:not([data-ground], .lined) {
+  padding-top: var(--space-opening);
+}
+
 .lined {
   border-top: var(--hairline) solid var(--line);
 }

@@ -15,7 +15,7 @@ sources:
     href: https://en.wikipedia.org/wiki/Advaita_Vedanta
 ---
 
-Its roots are in the Upanishads, the last part of the Vedas. The teacher people name first is Sri Adi Shankaracharya. Many scholars place him in the eighth century, some of his monasteries much earlier. It is told that he walked the length and breadth of India, explained the scriptures, and founded four monasteries, one in each direction.
+Its roots are in the Upanishads, the last part of the Vedas. The teacher people name first is Sri Adi Shankaracharya. Many scholars place him in the eighth century, some of his monasteries much earlier. It is said that he walked the length and breadth of India, explained the scriptures, and founded four monasteries, one in each direction.
 
 An old picture for it is the space in a pot. “When the pot is broken, the space within it is absorbed in the infinite space,” says the *Avadhuta Gita*. Students listen to the teaching, think it through, and stay with it in meditation. “One cannot attain the state of Non-Duality without the aid of a spiritual teacher,” said Sri Upasani Maharaj.
 

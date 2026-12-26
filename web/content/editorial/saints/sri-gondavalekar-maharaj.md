@@ -10,6 +10,7 @@ samadhi:
   year: 1913
 summary: Sri Gondavalekar Maharaj was also called early. At the tender age of twelve, he left his small village of Gondavale in search of his spiritual master.
 portrait: /art/portraits/sri-gondavalekar-maharaj.webp
+photograph: /art/portraits/sri-gondavalekar-maharaj-photograph.webp
 places: [gondavale]
 words:
   - text: Remember, where there is the Divine Name, there I live.
@@ -17,6 +18,12 @@ words:
       title: Hindu Saints, 20 November 2026
       href: https://www.instagram.com/p/Df9TVELlvHu/
       note: In the shelter of the Name, slides 12 and 15. The post names no earlier source
+  - text: We completely identify ourselves with our name; so is God completely identified with Nama.
+    status: draft
+    source:
+      title: Discourses of Sri Gondavalekar Maharaj
+      href: https://themotherdivine.com/44/DISCOURSES.html
+      note: In English, in The Mother Divine
 lifeTitle: "His *life*"
 source:
   title: Hindu Saints, 20 November 2026

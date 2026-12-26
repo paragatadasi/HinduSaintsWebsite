@@ -24,6 +24,7 @@ import type { SaintsPlace } from "@/components/map/saints-map";
 import { lifeOf } from "@/components/map/years";
 import { Rail } from "@/components/movement/rail";
 import { Doorway } from "@/components/landscape/doorway";
+import { Entrance } from "@/components/landscape/entrance";
 import { Arch } from "@/components/pictures/arch";
 import { Cover } from "@/components/pictures/cover";
 import { Crop } from "@/components/pictures/crop";
@@ -58,8 +59,10 @@ import { Lights } from "@/components/water/lights";
 import { getLilies } from "@/components/water/lilies";
 import { Lotus } from "@/components/water/lotus";
 import { Ripples } from "@/components/water/ripples";
+import { HOURS } from "@/lib/design/landscape";
 import { leaningName } from "@/lib/design/names";
-import { FLOWERS } from "@/lib/design/pond";
+import { flowersFor } from "@/lib/design/pond";
+import { entranceTo } from "@/lib/library/doors";
 import { firstWords } from "@/lib/library/text";
 import { getArt, getCollections, getEssays, getGreeting, getLines, getPlaces, getSaint, getSaints, getStories, getTraditions, pickSaints, type Place, type Saint } from "@/lib/library";
 import { isPreview } from "@/lib/stage";
@@ -87,6 +90,7 @@ const MAPPED = ["shirdi", "morgaon", "kedgaon-bet-in", "pune-india", "thiruvanan
 export default async function DesignPage() {
   if (!isPreview) notFound();
   const saints = await getSaints();
+  const [lotuses] = flowersFor(saints.flatMap(({ slug, sit, shortName }) => (sit ? [{ slug, sit, name: shortName }] : [])).slice(0, 6));
   const hard = await pickSaints(HARD);
   const wall = [...hard, ...saints.filter(({ slug }) => !HARD.includes(slug)).slice(0, 12)];
   const baba = hard[0];
@@ -128,7 +132,7 @@ export default async function DesignPage() {
         <SectionHead title="Things to *touch*"><Action href="/design" tone="accent">Everything</Action></SectionHead>
         <Row>
           <Action href="/design">Plain</Action><Action href="/design" tone="accent">Accent</Action><Action href="/design" tone="quiet">Quiet</Action><Action href="/design" line>With a line</Action>
-          <Action href="/design" arrow="right">All saints</Action><Action href="/design" arrow="left">Back</Action><Action href="#covers" arrow="down">Read his life</Action><Action href="https://hindusaints.org">Another website</Action><Action disabled arrow="right">Not now</Action>
+          <Action href="/design" arrow="right">All saints</Action><Action href="/design" arrow="left">Back</Action><Action href="#covers" arrow="down">Read his life</Action><Action href="/design" icon="flower" tone="accent">Sit with me</Action><Action href="https://hindusaints.org">Another website</Action><Action disabled arrow="right">Not now</Action>
         </Row>
         <Row><Save item={{ href: "/design", title: "Design system", kind: "Page" }} /><Save bare item={{ href: "/design#bare", title: "Bare", kind: "Page" }} /><IconButton icon="arrow-left" label="Back" /><IconButton icon="arrow-right" label="On" ring /><IconButton icon="close" label="Close" ring disabled /><SunButton><span>Encounter <em>a saint</em></span></SunButton></Row>
         <Row><Choices label="Shown" chosen="/design" options={[{ label: "All", value: "/design" }, { label: "Read", value: "/stories" }, { label: "Watch", value: "/journal" }]} /></Row>
@@ -180,7 +184,7 @@ export default async function DesignPage() {
         <div className={styles.water} data-ground="celadon">
           <Ripples />
           <Lights of={floatingLights(16)} />
-          {FLOWERS.slice(0, 6).map((flower) => <PageLink key={flower.slug} href={`/sit/${flower.slug}`} aria-label={`Sit with ${flower.slug}`}><Lotus flower={flower} lilies={lilies} /></PageLink>)}
+          {lotuses.map((flower) => <PageLink key={flower.slug} href={flower.sit} aria-label={`Sit with ${flower.name}`}><Lotus flower={flower} lilies={lilies} /></PageLink>)}
         </div>
       </Band>
 
@@ -189,7 +193,6 @@ export default async function DesignPage() {
       <Part title="Places and *traditions*"><PrintWall of={[...printed.slice(5, 8), unprinted[0]]} /></Part>
       <Part title="Stories and *essays*"><PosterWall of={[...stories.slice(0, 1), ...essays.slice(0, 2), ...collections.slice(0, 1)]} /></Part>
       {life && <Part title={headOf(life.told)}><Told of={life.told} /></Part>}
-      {life?.doors && <Part title="Experiences"><Doors of={life.doors} /></Part>}
       <LineShelf title="A shelf of *lines*" lines={await getLines([baba, stories[0], essays[0], printed[0], traditions[0], collections[0]])} />
       <Around of={stories.find(({ echoes, collections: weeks }) => echoes.length && weeks.length) ?? stories[0]} />
       <LineShelf title="An empty shelf is not there" lines={[]} />
@@ -211,6 +214,10 @@ export default async function DesignPage() {
         <SectionHead title="From *Instagram*" />
         {life?.posts.slice(0, 1).map((post) => <Post key={post.id} post={post} />)}
       </Band>
+
+      {/* The way into an experience: a room with its painting and quiet links below it, then the four hours of the day */}
+      {life?.doors && <Band width="full" label="A room to enter"><Doors of={life.doors} /></Band>}
+      {HOURS.map((hour) => <Band key={hour} width="full" label="A landscape to enter"><Entrance of={entranceTo(hour)!} /></Band>)}
 
       <Band width="full" label="A landscape">
         <Scene ground="paper" picture={await getArt("/art/scenes/river.webp")}>
@@ -234,7 +241,7 @@ export default async function DesignPage() {
           lead={saint.summary && firstWords(saint.summary)}
           facts={[{ label: "Place", value: saint.places[0]?.name }, { label: "Tradition", value: saint.traditions[0]?.name }].filter((fact) => fact.value)}
         >
-          <Action href="#text" arrow="down">Read his life</Action><Action href="/design">Sit with me</Action><Save bare item={{ href: `/design#${saint.slug}`, title: saint.name, kind: "Saint" }} />
+          <Action href="#text" arrow="down" tone="accent">Read his life</Action><Action href="/design" icon="flower" tone="accent">Sit with me</Action><Save bare item={{ href: `/design#${saint.slug}`, title: saint.name, kind: "Saint" }} />
         </Hero>
       ))}
 
@@ -244,7 +251,7 @@ export default async function DesignPage() {
         </Passages>
         <PullQuote words={{ text: "What is new in the world? *Nothing.*\nWhat is old in the world? *Nothing.*", source: { title: "A source is always named" } }} by="Shirdi Sai Baba" />
         <Notes notes={["Another source gives 1854.", "One account says that it was *evening*."]} />
-        <Sources sources={[stories[0].sources[0]]} />
+        <Sources sources={(stories.find(({ sources }) => sources.length)?.sources ?? []).slice(0, 1)} />
       </Band>
       <Band>
         <Outlined chapters={[{ id: "text", title: "Every kind of text" }, { id: "sources", title: "Sources" }]} title="In this biography">

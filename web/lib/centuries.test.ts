@@ -1,39 +1,35 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { byCentury, centuriesOf, ordinalOf } from "./centuries";
+import { byCentury, centuryOf, ordinalOf } from "./centuries";
 
 const year = (value: number) => ({ text: String(value), year: value });
 
-test("a life stands in every century between its two dates", () => {
-  assert.deepEqual(centuriesOf({ born: year(1838), samadhi: year(1918) }), [19, 20]);
-  assert.deepEqual(centuriesOf({ born: year(1486), samadhi: year(1534) }), [15, 16]);
-  assert.deepEqual(centuriesOf({ born: year(1801), samadhi: year(1900) }), [19]);
-  assert.deepEqual(centuriesOf({ born: year(-563), samadhi: year(-483) }), [-6, -5]);
-  assert.deepEqual(centuriesOf({ born: year(-20), samadhi: year(30) }), [-1, 1]);
+test("a year belongs to the century it ends", () => {
+  assert.deepEqual([1801, 1900, 1901, 2000, 2001, 1, -1, -483, -563].map((value) => centuryOf(year(value))), [19, 19, 20, 20, 21, 1, -1, -5, -6]);
 });
 
-test("a single date places a life in that century alone", () => {
-  assert.deepEqual(centuriesOf({ samadhi: year(1918) }), [20]);
-  assert.deepEqual(centuriesOf({ born: year(1480) }), [15]);
+test("an approximate year and a century in words count, and what names no time does not", () => {
+  assert.equal(centuryOf({ text: "c. 1547", year: 1547, uncertain: true }), 16);
+  assert.equal(centuryOf({ text: "15th Century" }), 15);
+  assert.equal(centuryOf({ text: "Early 19th century" }), 19);
+  assert.equal(centuryOf({ text: "early 1600s" }), 17);
+  assert.equal(centuryOf({ text: "on the day of the full moon" }), undefined);
+  assert.equal(centuryOf(), undefined);
 });
 
-test("a century in words counts, and what names no time does not", () => {
-  assert.deepEqual(centuriesOf({ born: { text: "15th Century" }, samadhi: { text: "15th Century" } }), [15]);
-  assert.deepEqual(centuriesOf({ born: { text: "early 1600s" }, samadhi: year(1650) }), [17]);
-  assert.deepEqual(centuriesOf({ born: { text: "Early 19th century" }, samadhi: year(1878) }), [19]);
-  assert.deepEqual(centuriesOf({ born: { text: "on the day of the full moon" } }), []);
-  assert.deepEqual(centuriesOf({}), []);
-});
-
-test("the oldest century comes first, and everybody without a date last", () => {
-  const [ma, buddha, unknown, kabir] = [{ born: year(1896), samadhi: year(1982) }, { born: year(-563), samadhi: year(-483) }, {}, { born: year(1398) }];
-  assert.deepEqual(byCentury([ma, buddha, unknown, kabir]), [
-    { century: -6, saints: [buddha] },
+test("everybody stands once, where their samadhi is, and the undated stand last", () => {
+  const ma = { born: year(1896), samadhi: year(1982) };
+  const buddha = { born: year(-563), samadhi: year(-483) };
+  const sai = { born: year(1838), samadhi: year(1918) };
+  const kanhopatra = { born: { text: "15th Century" }, samadhi: { text: "15th Century" } };
+  const unknown = {};
+  const andal = { born: { text: "9th century" } };
+  const kabir = { born: year(1398) };
+  assert.deepEqual(byCentury([ma, unknown, kabir, sai, andal, buddha, kanhopatra]), [
     { century: -5, saints: [buddha] },
-    { century: 14, saints: [kabir] },
-    { century: 19, saints: [ma] },
-    { century: 20, saints: [ma] },
-    { saints: [unknown] }
+    { century: 15, saints: [kanhopatra] },
+    { century: 20, saints: [sai, ma] },
+    { century: undefined, saints: [andal, kabir, unknown] }
   ]);
 });
 

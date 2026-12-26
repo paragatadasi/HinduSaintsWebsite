@@ -1,5 +1,5 @@
 ---
-status: draft
+status: published
 name: Belur Math
 region: West Bengal
 at: { latitude: 22.633, longitude: 88.356 }
@@ -19,9 +19,9 @@ sources:
     href: https://belurmath.org/the-math-complex/
 ---
 
-Huge trees line the path from the gate. Swami Vivekananda wished for a temple of Sri Ramakrishna with hall and shrine under one roof, as in a church, and a dome, as in a mosque. He did not live to see it. Swami Vijnanananda, an engineer, drew the plan and dedicated the temple in 1938. Its pillars and arched ceiling recall a Buddhist cave.
+Huge trees line the path from the gate. In the courtyard stands the mango tree under which Swami Vivekananda sat in the mornings, on a canvas cot, writing letters and talking with people. On 4 July 1902 he left his body in the room beside it, at just 39.
 
-In the courtyard stands the mango tree under which Vivekananda sat in the mornings, on a canvas cot, writing letters and talking with people. On 4 July 1902 he left his body in the room beside it, at just 39.
+Vivekananda had wished for a temple of Sri Ramakrishna with hall and shrine under one roof (as in a church) and a dome (as in a mosque). He did not live to see it. Swami Vijnanananda, an engineer, drew the plan and dedicated the temple in 1938. Its pillars and arched ceiling recall a Buddhist cave.
 
 Swami Brahmananda, the first President of the order, had two of the big trees planted. Swami Shivananda once saw Ramakrishna in a vision, walking in the courtyard. From then on he had it swept with care, so that nothing would prick the Master’s feet.
 

@@ -1,5 +1,5 @@
 ---
-status: draft
+status: published
 name: Navadwip
 region: West Bengal
 picture: /art/prints/navadwip.webp
@@ -16,8 +16,10 @@ sources:
 
 Students of Sanskrit and logic came here for centuries, and people called the town the Oxford of Bengal. The goddess Porama has her seat in the hollow of a huge banyan tree.
 
-Chaitanya was born in 1486, under a full moon eclipse, while the town called out the name of God, “Haribol”. At fourteen he had the sharpest mind in Navadwip. People do not agree where his parents’ house stood, here or across the water in Mayapur, for the river has changed its bed.
+Chaitanya was born here in 1486, under a full moon eclipse, while the town called out the name of God, “Haribol”. At fourteen he had the sharpest mind in Navadwip. People do not agree where his parents’ house stood, here or across the water in Mayapur, for the river has changed its bed.
 
 At twenty-four he became a monk and left. His wife, Sri Vishnupriya Devi, stayed. She set aside one grain of rice for each *mala* (round of prayer beads) that she chanted, and ate nothing else. A neem wood image of him in the town is believed to be hers.
 
-Sri Gaura Kishor Das Babaji cooked here in pots that others had thrown away. In a small house in town, it is told, four little images of Krishna appeared one by one, and Sri Subadra Dasi, who had lost her children, bought them marbles to play with.
+Sri Gaura Kishor Das Babaji cooked here in pots that others had thrown away.
+
+In a small house in town, it is said, four little *murtis* of Krishna appeared one by one, and Sri Subadra Dasi, who had lost her children, bought them marbles to play with.

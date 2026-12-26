@@ -2,6 +2,7 @@
 status: published
 shortName: Bholanath
 alsoKnownAs: [Ramani Mohan Chakravorty]
+photograph: portrait
 sources:
   - title: Bholanath, anandamayi.org
     href: https://www.anandamayi.org/bholanath-pitaji/

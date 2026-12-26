@@ -1,5 +1,5 @@
 ---
-status: draft
+status: published
 title: "In the shelter *of the name*"
 opening: The Divine Name is a sufficient path in itself, capable of giving what even severe austerities cannot.
 ground: clay
@@ -91,7 +91,7 @@ Though he personally spread the Hare Krishna mahamantra and repeatedly heard the
 >
 > — Sri Gondavalekar Maharaj
 
-Sri Gondavalekar Maharaj was also called early. At the tender age of twelve, he left his small village of [Gondavale](/places/gondavale) in search of his spiritual master.
+Sri Gondavalekar Maharaj was also called early. At the tender age of twelve, he left his small village of Gondavale in search of his spiritual master.
 
 He found him in Sri Tukaram Chaitanya, fondly known as Sri Tukamai. After nine months of intense service, on the auspicious day of Ramnavami, Sri Tukamai blessed his young disciple with the Name — the Name of Ram.
 

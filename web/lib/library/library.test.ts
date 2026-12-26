@@ -2,7 +2,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { labelOf } from "@/lib/design/names";
-import { buildLibrary, profileOf } from "./build";
+import { buildLibrary, gatheringOf, profileOf } from "./build";
 import { readShelves } from "./files";
 import { ArchiveSaint } from "./schema";
 import { inAlphabet } from "./text";
@@ -31,16 +31,38 @@ test("whatever editors publish first, nobody stands on the live stage as a draft
 });
 
 test("not one word of a draft is on the live stage, unless something published says the same", () => {
-  const everything = JSON.stringify([...live.saints.keys()].map((slug) => profileOf(live, slug)));
+  // Everything a page can show, and each record once: a collection and its essays name each other.
+  const seen = new Set<object>();
+  const once = (_: string, value: unknown) => { if (typeof value !== "object" || !value) return value; if (seen.has(value)) return undefined; seen.add(value); return value; };
+  const texts = [live.stories, live.essays, live.collections, live.pilgrimages].flatMap((shelf) => [...shelf.values()]);
+  const gatherings = (["places", "traditions"] as const).flatMap((kind) => [...live[kind].keys()].map((slug) => gatheringOf(live, kind, slug)));
+  const everything = JSON.stringify([[...live.saints.keys()].map((slug) => profileOf(live, slug)), texts, gatherings], once);
+  assert.ok(texts.every(({ text: { markdown } }) => everything.includes(JSON.stringify(markdown.slice(0, 80)).slice(1, -1))));
   const published = JSON.stringify([archive, Object.values(editorial).flatMap((shelf) => shelf.filter(isPublic))]);
   const isLeaked = (words: string) => everything.includes(words) && !published.includes(words);
-  const drafts = [...editorial.saints, ...editorial.saintDrafts, ...editorial.stories, ...editorial.journal, ...editorial.collections, ...editorial.pilgrimages].filter((note) => !isPublic(note) && note.body.length > 80);
+  const drafts = [...editorial.saints, ...editorial.saintDrafts, ...editorial.stories, ...editorial.journal, ...editorial.collections, ...editorial.pilgrimages, ...editorial.places, ...editorial.traditions].filter((note) => !isPublic(note) && note.body.length > 80);
   for (const { slug, body } of drafts) {
     const words = JSON.stringify(body.split("\n")[0].slice(0, 80)).slice(1, -1);
     assert.ok(!isLeaked(words), `${slug} is a draft, and the live stage shows it`);
   }
   for (const { slug, words } of editorial.saints) for (const { text, status } of words ?? []) if (status === "draft") assert.ok(profileOf(live, slug)?.words.every((shown) => shown.text !== text), `“${text}” waits for an editor, and the live stage shows it for ${slug}`);
   for (const { between, account, status } of editorial.relations) if (status === "draft" && account) assert.ok(!isLeaked(JSON.stringify(account).slice(1, -1)), `the account of ${between.join(" and ")} is a draft`);
+});
+
+test("no page gives a post or a page of our own as a source", () => {
+  const library = buildLibrary(true);
+  const texts = [library.stories, library.essays, library.collections, library.pilgrimages].flatMap((shelf) => [...shelf.values()]);
+  const gatherings = [...[...library.places.keys()].map((slug) => gatheringOf(library, "places", slug)), ...[...library.traditions.keys()].map((slug) => gatheringOf(library, "traditions", slug))];
+  const profiles = [...library.saints.keys()].flatMap((slug) => profileOf(library, slug) ?? []);
+  const named = [...texts, ...gatherings, ...profiles].flatMap((record) => record?.sources ?? []);
+  named.push(...[...library.relations, ...profiles.flatMap(({ words }) => words)].flatMap(({ source }) => source ?? []));
+  assert.ok(named.length > 100);
+  assert.deepEqual(named.filter(({ title, href = "" }) => href.includes("instagram.com") || title.includes("Hindu Saints")), []);
+});
+
+test("the longer text of a place waits until somebody has approved it, on the preview as well", () => {
+  const { places } = buildLibrary(true);
+  for (const { slug, status } of editorial.places) assert.ok(status === "published" || !places.get(slug)!.text, slug);
 });
 
 test("every address the library hands out leads to one of its own records", () => {

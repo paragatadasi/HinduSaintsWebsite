@@ -1,5 +1,5 @@
 ---
-status: draft
+status: published
 title: "In the service *of the Lord*"
 opening: "A guessing game of saints: can you guess them from the stories of their exceptional service?"
 ground: petrol

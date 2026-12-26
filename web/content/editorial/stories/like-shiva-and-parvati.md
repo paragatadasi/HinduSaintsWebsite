@@ -1,5 +1,5 @@
 ---
-status: draft
+status: published
 title: "Like Shiva *and Parvati*"
 subtitle: Every day the couple went into a room that no one else could enter. Out of curiosity, a woman peeped inside.
 form: read
@@ -13,7 +13,9 @@ source:
   note: The carousel, lightly edited
 ---
 
-[Yogmaya Devi](/saints/sri-yogmaya-devi) saw her husband as Guru and Deity, and she worshipped him daily. He was the saint [Vijay Krishna Goswami](/saints/sri-vijay-krishna-goswami), known as Gosaiji. Srimati Yogmaya Guha, who tells what she saw, calls the two of them Ma Thakurani and Goswamiji.
+[Yogmaya Devi](/saints/sri-yogmaya-devi) was married to the saint [Vijay Krishna Goswami](/saints/sri-vijay-krishna-goswami), known as Gosaiji. She saw her husband as Guru and Deity, and she worshipped him daily.
+
+Srimati Yogmaya Guha, a disciple, described a revealing encounter she witnessed between them. (In this account, she calls the two of them Ma Thakurani and Goswamiji.)
 
 > “I saw every day that Ma Thakurani entered a room with flowers and sandal paste.
 >

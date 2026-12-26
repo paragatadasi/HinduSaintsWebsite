@@ -20,7 +20,7 @@ sources:
     href: https://varanasi.nic.in/about-district/
 ---
 
-The Ganga turns north here, and the old city on its west bank faces the rising sun. More than eighty *ghats*, flights of stone steps, lead down to the water, where pilgrims bathe and pray. Behind them stands the temple of Kashi Vishwanath, Shiva as ruler of the universe. It is told that Parvati hid her earrings at Manikarnika, the ghat of cremation, to keep Shiva at home. He still asks every soul that leaves whether it has seen them.
+The Ganga turns north here, and the old city on its west bank faces the rising sun. More than eighty *ghats*, flights of stone steps, lead down to the water, where pilgrims bathe and pray. Behind them stands the temple of Kashi Vishwanath, Shiva as ruler of the universe. It is said that Parvati hid her earrings at Manikarnika, the ghat of cremation, to keep Shiva at home. He still asks every soul that leaves whether it has seen them.
 
 Sri Kabir, the weaver, is said to have lain on these steps early one morning. Swami Ramananda, coming to bathe, stepped on him and cried “Ram, Ram, Ram,” and Kabir took this as his mantra.
 

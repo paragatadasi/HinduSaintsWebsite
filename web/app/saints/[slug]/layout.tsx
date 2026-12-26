@@ -39,7 +39,7 @@ export async function generateMetadata({ params }: LayoutProps<"/saints/[slug]">
 export default async function SaintLayout({ params, children }: LayoutProps<"/saints/[slug]">) {
   const saint = await getSaint((await params).slug);
   if (!saint) notFound();
-  const { slug, name, shortName, ground, portrait, born, samadhi, lead, life, places, traditions, draft } = saint;
+  const { slug, name, shortName, ground, portrait, born, samadhi, lead, life, places, traditions, sit, draft } = saint;
   const href = `/saints/${slug}`;
   // "his life", "her life", or "the life" where nobody has said which.
   const theLife = life && { href: `${href}#life`, words: plain(life.title).toLowerCase() };
@@ -55,8 +55,8 @@ export default async function SaintLayout({ params, children }: LayoutProps<"/sa
         lead={lead}
         facts={[factOf("Place", places), factOf("Tradition", traditions)].filter((fact) => fact !== undefined)}
       >
-        {theLife && <Action href={theLife.href} arrow="down">Read {theLife.words}</Action>}
-        <Action href={`/sit/${slug}`} line>Sit with me</Action>
+        {theLife && <Action href={theLife.href} arrow="down" tone="accent">Read {theLife.words}</Action>}
+        {sit && <Action href={sit} icon="flower" tone="accent">Sit with me</Action>}
         <Save bare item={{ href, title: name, kind: "Saint" }} />
       </Hero>
       <Ribbon base={href} label={`About ${name}`} parts={partsOf(saint)} back={`Back to ${theLife?.words ?? shortName}`}>{children}</Ribbon>

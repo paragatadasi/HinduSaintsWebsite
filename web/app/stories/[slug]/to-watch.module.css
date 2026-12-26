@@ -10,65 +10,77 @@
   gap: 0 var(--space-5);
 }
 
-/* On a phone the film has the whole screen (components/pictures/film.module.css). */
-@media (width < 720px) {
-  .watch {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    grid-template-areas: "film" "name" "caption";
-  }
+/* The film stays where it is until the text about it ends. Then both go on together. */
+.film {
+  --clear: calc(var(--height-header) + var(--space-6));
+  position: sticky;
+}
 
-  .film {
-    grid-area: film;
+.words {
+  display: grid;
+  gap: var(--space-5);
+}
+
+/* On a phone the film has the whole screen (components/pictures/film.module.css), and the text comes up over it. */
+@media (width < 720px) {
+  .film,
+  .words {
     margin-inline: calc(-1 * var(--gutter));
   }
 
+  .film {
+    top: var(--height-header);
+  }
+
   .words {
-    display: contents;
+    position: relative;
+    z-index: var(--layer-raised);
+    padding: var(--space-7) var(--gutter);
   }
 
-  .name {
-    grid-area: name;
-    margin-top: var(--space-7);
+  /* While it plays, the film covers the header, and the mark of a draft as well, which would lie on its controls. */
+  .watch:has([data-begun]) .film {
+    top: 0;
+    z-index: calc(var(--layer-notice) + 1);
   }
 
-  .caption {
-    grid-area: caption;
-    margin-top: var(--space-5);
+  .watch:has([data-begun]) .words {
+    z-index: calc(var(--layer-notice) + 2);
   }
 
-  /* Its title lies on the still, and goes to the text as soon as the film plays. */
+  /* Until then its title lies on the still. It brings the shade it is read on, and goes up with the text. */
   .watch:not(:has([data-begun])) .name {
     --quiet: var(--on-sun);
-    z-index: var(--layer-raised);
-    grid-area: film;
-    align-self: end;
+    position: absolute;
+    inset: auto 0 100%;
+    align-content: end;
     gap: var(--space-3);
-    margin: 0;
-    padding-bottom: var(--space-6);
+    min-height: calc(0.58 * (100svh - var(--height-header)));
+    padding: 0 var(--gutter) var(--space-6);
+    background: linear-gradient(transparent, rgb(from var(--shade) r g b / 0.42) 34%, rgb(from var(--shade) r g b / 0.86));
     color: var(--on-sun);
     pointer-events: none;
   }
 }
 
-/* The whole film is always in sight, and what there is to know about it stands beside it. */
+/* On everything wider it stands beside the text, whole, with the same air above and below. */
 @media (width >= 720px) {
   .watch {
     display: grid;
     grid-template-columns: 1fr 1.12fr;
     gap: var(--space-9);
-    padding-top: var(--space-7);
+    padding-top: var(--space-6);
   }
 
   .film {
+    top: var(--clear);
+    align-self: start;
     justify-self: end;
-    width: min(100%, 82svh * var(--ratio), 1.5 * var(--width-cover));
+    width: min(100%, (100svh - var(--clear) - var(--space-6)) * var(--ratio), 1.5 * var(--width-cover));
   }
 
   .words {
-    display: grid;
     align-self: center;
-    gap: var(--space-5);
     max-width: var(--width-lead);
   }
 }

@@ -5,6 +5,7 @@ import { vars } from "@/lib/design/vars";
 import { widthsOf } from "@/lib/design/widths";
 import type { Ground, Picture } from "@/lib/library/schema";
 import styles from "./crop.module.css";
+import { stampOf } from "./face";
 
 type Props = {
   of: Picture;
@@ -16,11 +17,13 @@ type Props = {
   round?: boolean;
   /** In sight as soon as the page opens (<Picture>). */
   first?: boolean;
+  /** Where the page shows the same person as a <Face>: that small file is there at once, until the right one has come. "only" asks for no other yet. */
+  glimpse?: boolean | "only";
   decorative?: boolean;
 };
 
 /** A person, framed around the face, so everybody meets the visitor at the same height. */
-export function Crop({ of: picture, framing, sizes, print, round, first, decorative }: Props) {
+export function Crop({ of: picture, framing, sizes, print, round, first, glimpse, decorative }: Props) {
   const { x, y, w, h } = framePicture(picture, FRAMINGS[framing]);
   const measures = vars({
     "--ratio": FRAMINGS[framing].ratio,
@@ -32,16 +35,19 @@ export function Crop({ of: picture, framing, sizes, print, round, first, decorat
   });
   return (
     <span className={clsx(styles.crop, round && styles.round)} style={measures} data-low={endOfFace(picture, FRAMINGS[framing]) > 0.62 || undefined}>
-      <Image
-        src={picture.src}
-        alt={decorative ? "" : picture.alt}
-        width={picture.width}
-        height={picture.height}
-        sizes={widthsOf(sizes, 1 / w)}
-        loading={first ? "eager" : "lazy"}
-        fetchPriority={first ? "high" : undefined}
-        className={styles.picture}
-      />
+      {glimpse && <Image src={picture.src} alt="" {...stampOf(picture)} loading="eager" className={styles.picture} />}
+      {glimpse !== "only" && (
+        <Image
+          src={picture.src}
+          alt={decorative ? "" : picture.alt}
+          width={picture.width}
+          height={picture.height}
+          sizes={widthsOf(sizes, 1 / w)}
+          loading={first ? "eager" : "lazy"}
+          fetchPriority={first ? "high" : undefined}
+          className={styles.picture}
+        />
+      )}
     </span>
   );
 }

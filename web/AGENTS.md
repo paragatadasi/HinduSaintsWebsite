@@ -52,8 +52,9 @@ somebody else's words, and never write "coming soon".
 
 - No colour, font, px or rem outside `styles/tokens.css`. Inside a component `em`, `%`, `cqw` and `fr` are fine.
 - Two widths change the layout: `@media (width >= 720px)` and `@media (width >= 1080px)`. Write for a phone first.
-- `:hover` stands in `@media (hover: hover)`. On a touch screen it would stay after the finger has gone. Touches are
-  answered by `styles/base.css`.
+- `:hover` stands in `@media (hover: hover)`, written exactly so. On a touch screen it would stay after the finger has gone.
+  Touches are answered by `styles/base.css`. Some laptops with a touchscreen deny that they have a mouse: `FollowsHand`
+  (`components/frame/follows-hand.tsx`) finds these words in the style sheets and corrects the answer.
 - No `style`, except `style={vars({ "--x": … })}` for a measurement only the data knows.
 - No `<img>`, no `next/image` and no `next/link` in `app/`: use `<Picture>`, `<Crop>`, `<Action>`, `<PageLink>`.
 - Every link leads somewhere. Addresses are typed, and `content:check` follows the ones in texts.
@@ -106,6 +107,12 @@ somebody else's words, and never write "coming soon".
   give up a page that is on its way, so on a slow line the next touch is lost.
 - **Everything works on an iPhone with iOS 16.4**, which some people cannot update. TypeScript knows only the language of
   that time here. It says nothing about newer functions of the browser: ask whether they are there.
+- **Parts of a drawing don't fade by `opacity`** where there are many of them or they are drawn enlarged. Chrome lays each one
+  on a sheet of its own, on a phone up to several screens large. When its memory is full, the rest of the page is missing for
+  whole frames, and it flickers. Fade `stroke-opacity` or `fill-opacity` (`--light` in `components/sky/thread.module.css`). The
+  same goes for a picture inside of a `<Crop>` or a `<Face>`: it is larger than what is seen of it, so fade what is around it.
+- **What others are measured by doesn't grow slowly.** If children use `cqw` or `%`, each frame lays all of them out anew, and
+  they jump at the beginning. Give the container its new size at once and let only the space around it grow.
 - An iPhone paints the strips above and below the page in the colour of `<body>`. A page that fills the whole screen puts
   its ground on `<body>` while it is open (`app/sit/[slug]/room.tsx`).
 - While you work, a page that answers `notFound()` reports an "Invariant … static shell". It is Next's own mistake, and
@@ -126,7 +133,9 @@ Run `npm run check`. Then look, at 390 and at 1440 pixels and once in between, a
 with reduced motion. A screenshot cannot show whether a drag, a filter or the way back works: try them.
 
 Most visitors come with an iPhone. On a Mac with Xcode, `xcrun simctl openurl booted http://localhost:3100/map` opens a page
-in the real Safari of a running simulator, and `xcrun simctl io booted screenshot map.png` photographs it.
+in the real Safari of a running simulator, and `xcrun simctl io booted screenshot map.png` photographs it. Look at what moves on
+Android, too. A page has less memory there. In an emulator `adb reverse tcp:3100 tcp:3100` leads to the same address, and
+`adb shell screenrecord` makes a film to go through frame by frame.
 
 <!-- BEGIN:nextjs-agent-rules -->
 

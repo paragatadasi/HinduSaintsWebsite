@@ -1,9 +1,10 @@
 ---
-status: draft
+status: published
 title: "Generations *of grace*"
-opening: At the Rama Nama Kshetram in Guntur, the name of Ram has been chanted continuously for over 80 years.
+subtitle: "At the Rama Nama Kshetram in Guntur, the name of Ram has been chanted continuously for over 80 years."
+form: read
 ground: indigo
-picture: /art/posters/essays/generations-of-grace.webp
+picture: /art/posters/stories/generations-of-grace.webp
 posted: 2026-11-22
 saints: [sri-ragam-rama-pitchaiah-garu]
 places: [sri-ramanama-kshetram, guntur, bhadrachalam-telangana-india]

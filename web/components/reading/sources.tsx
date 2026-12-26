@@ -6,7 +6,7 @@ import { areListed } from "@/lib/sources";
 import { SourceList } from "./source-list";
 import styles from "./sources.module.css";
 
-/** Where a text comes from. Every text that has sources ends with them. The post a story comes from and the credit of its picture are only two quiet lines. */
+/** Where a text comes from. Every text that has sources ends with them. One or two, such as a book and the credit of a picture, are only quiet lines. */
 export function Sources({ sources, level = 2 }: { sources: Source[]; level?: 2 | 3 }) {
   if (!sources.length) return null;
   if (!areListed(sources)) {

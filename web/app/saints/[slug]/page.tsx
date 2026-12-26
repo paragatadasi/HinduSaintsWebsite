@@ -37,7 +37,7 @@ function Life({ saint: { href, name, shortName, words, sources }, life }: { sain
   // Two or three sentences are not a chapter. They are said larger, and without a large first letter.
   const short = life.markdown.length < 280;
   // A saying that the life itself quotes is not repeated.
-  const sayings = words.filter(({ text }) => !life.markdown.includes(text));
+  const sayings = words.filter(({ text, told }) => !told && !life.markdown.includes(text));
   return (
     <Band label={`The life of ${name}`} id="life">
       <Outlined chapters={outlineOf(life, sources)} title="In this biography">

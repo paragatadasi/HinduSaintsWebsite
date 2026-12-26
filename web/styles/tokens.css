@@ -49,6 +49,7 @@
     --space-7: clamp(2rem, 1.5821rem + 1.714vw, 3.125rem); /*        32 → 50 */
     --space-8: clamp(2.875rem, 2.2714rem + 2.476vw, 4.5rem); /*      46 → 72 */
     --space-9: clamp(3.5rem, 2.6179rem + 3.619vw, 5.875rem); /*      56 → 94, above and below a section */
+    --space-opening: min(var(--space-9), 8svh); /*                   around the title of a page. A low window keeps what follows in sight */
     --space-10: clamp(4.5rem, 3.2rem + 5.333vw, 8rem); /*            72 → 128 */
 
     --gutter: clamp(1.5rem, 0.0143rem + 6.095vw, 6.8rem); /*         24 → 88, and 136 on a very wide screen. Everything begins here */
@@ -73,6 +74,7 @@
     --height-header: 6.25rem; /* 100, in two rows */
     --height-ribbon: 4.75rem; /*  76 */
     --height-panorama: max(34.75rem, 18.5rem + 66vw, min(52rem, 100svh - var(--height-header) - 5.5rem)); /*  the words above, the land below, and all of it on one screen */
+    --height-entrance: max(36rem, 19.5rem + 66vw); /*  the same landscape on a page about something else. What follows below it stays in sight */
 
     /* ---------------------------------------------------------------- edges, depth */
 
@@ -103,6 +105,7 @@
   @media (width >= 720px) {
     :root {
       --height-panorama: clamp(31.25rem, 60vw, 38rem); /*  500 → 608 */
+      --height-entrance: clamp(31.25rem, 40vw, 45rem); /*  500 → 720, and 576 at 1440 */
     }
   }
 

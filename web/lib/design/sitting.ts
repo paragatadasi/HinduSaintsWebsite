@@ -1,10 +1,9 @@
 import type { Picture } from "@/lib/library/schema";
 import { round } from "./framing";
-import { lineWidth } from "./names";
 
 /**
- * What somebody meets when they sit down with a saint: a photograph, and for four of them a painted place to step into. How
- * sitting works is in app/sit/, which knows nothing of these places. A fifth one changes this file and nothing else.
+ * What somebody meets when they sit down with a saint: a photograph, and for ten of them a painted place to step into. How
+ * sitting works is in app/sit/, which knows nothing of these places. Another one changes this file and nothing else.
  */
 
 /** The light over a painted place goes from 0 to 2, and rests at each of these three. */
@@ -17,7 +16,7 @@ export type Passage = {
   title: string;
   /** Taken over from a text of this site, sometimes shortened. Nothing here is told for the first time. */
   text: string;
-  /** Where it goes on. */
+  /** Where it goes on: always a page of this site, never one of our posts. */
   link: { href: string; words: string };
   /** The page its words are from, if that is not the one it leads to. A passage is there only while both of them are. */
   from?: string;
@@ -60,9 +59,9 @@ const PLACES: Record<string, Place> = {
       },
       {
         x: 49.2, y: 84.5,
-        title: "In his words",
-        text: "“What is new in the world? Nothing. What is old in the world? Nothing. Everything has always been and will always be.”",
-        link: { href: "https://www.instagram.com/p/DP0T9acDPIp/", words: "Hindu Saints, 15 October 2025" }
+        title: "Faith and patience",
+        text: "He instructed his devotees to help others, love every living being without any discrimination, and develop two important features of character: faith (shraddha) and patience (saburi).",
+        link: { href: "/saints/sri-shirdi-sai-baba#faith-and-patience", words: "Read about his teachings" }
       }
     ]
   },
@@ -88,9 +87,9 @@ const PLACES: Record<string, Place> = {
       },
       {
         x: 43.2, y: 14.8,
-        title: "The homa bird",
-        text: "He told of a bird that lives so high in the sky that its egg hatches while it is still falling. The moment the young bird sees the earth, it turns and flies up to its mother.",
-        link: { href: "https://www.instagram.com/reel/DcCqDrrMxAG/", words: "Watch the parable" }
+        title: "The white cranes",
+        text: "At the age of six, he experienced his first mystical trance while watching a flock of white cranes moving against a backdrop of dark rainclouds, falling unconscious in ecstasy.",
+        link: { href: "/saints/sri-paramahansa-ramakrishna-2#a-divine-child", words: "Read about his childhood" }
       }
     ]
   },
@@ -148,17 +147,178 @@ const PLACES: Record<string, Place> = {
         link: { href: "/places/puri", words: "Visit Puri" }
       }
     ]
+  },
+  // On one evening of the year a great lamp is lit on the summit. It burns there at dusk and at night, and is the lamp of this place.
+  "sri-ramana-maharishi": {
+    name: "Arunachala",
+    waits: "His darshan, and the hill of Arunachala",
+    paintings: paintingsOf("arunachala"),
+    lamp: { x: 57, y: 20.4 },
+    figure: { x: 71, y: 38.5, width: 16, height: 38.5 },
+    passages: [
+      {
+        x: 57, y: 21.8,
+        title: "The hill",
+        text: "“The mountain of Arunachala is the embodiment of pure Knowledge. To think of It is to be absorbed in It.”",
+        link: { href: "/places/arunachala", words: "Visit Arunachala" },
+        from: "/saints/sri-ramana-maharishi"
+      },
+      {
+        x: 61.6, y: 52.4,
+        title: "He just sits",
+        text: "At the feet of Arunachaleswara Temple, he drops everything. Completely. Identity, ambition, voice. What remains is a young man who doesn’t speak, doesn’t ask, doesn’t reach. He just sits. And is.",
+        link: { href: "/saints/sri-ramana-maharishi#arrival-at-arunachala", words: "Read about his arrival" }
+      },
+      {
+        x: 48, y: 19,
+        title: "A bright meteor",
+        text: "Sri Ramana Maharshi slipped out of the body. And then, as if the sky itself wanted to bow, a bright meteor cut its slow arc across the night and disappeared into Arunachala.",
+        link: { href: "/saints/sri-ramana-maharishi#maha-nirvana-legacy", words: "Read about that evening" }
+      }
+    ]
+  },
+  "sri-swami-vivekananda": {
+    name: "Kanyakumari",
+    waits: "His darshan, and the rock at Kanyakumari",
+    paintings: paintingsOf("kanyakumari"),
+    lamp: { x: 59, y: 49.3 },
+    figure: { x: 67, y: 32.5, width: 22.5, height: 48.5 },
+    passages: [
+      {
+        x: 59, y: 49.2,
+        title: "The goal",
+        text: "“Arise, awake, and stop not till the goal is reached.”",
+        link: { href: "/saints/sri-swami-vivekananda#final-years-burning-bright-leaving-early", words: "Read about his last years" }
+      },
+      {
+        x: 63.3, y: 78.5,
+        title: "The vision",
+        text: "One of the key turning points in his life came at Kanyakumari, where he meditated on a rock. He found a clear mission: to spiritually awaken India and share Vedanta with the world.",
+        link: { href: "/saints/sri-swami-vivekananda#the-vision-at-kanyakumari", words: "Read about the vision" }
+      },
+      {
+        x: 46.5, y: 30,
+        title: "The question",
+        text: "As a young seeker, Narendra carried one burning question: “Have you seen God?” Ramakrishna answered with startling simplicity: “Yes, I see Him more clearly than I see you.”",
+        link: { href: "/saints/sri-paramahansa-ramakrishna-2", words: "Meet Sri Ramakrishna" },
+        from: "/saints/sri-swami-vivekananda"
+      }
+    ]
+  },
+  "sri-sarada-devi": {
+    name: "Jayrambati",
+    waits: "Her darshan, and the village of Jayrambati",
+    paintings: paintingsOf("jayrambati"),
+    lamp: { x: 59.6, y: 52 },
+    figure: { x: 69.5, y: 39.5, width: 18.5, height: 43 },
+    passages: [
+      {
+        x: 59.6, y: 51.8,
+        title: "I have a mother",
+        text: "“I am the mother of the wicked, as I am the mother of the virtuous. Never fear. Whenever you are in distress, just say to yourself, ‘I have a mother.’”",
+        link: { href: "/stories/amjad-her-son", words: "Read The love of a mother" }
+      },
+      {
+        x: 66.2, y: 74,
+        title: "The eight girls",
+        text: "Sarada Devi was having her own spiritual awakening — drawn to meditation and murtis of the Divine Mother, having visions of eight girls mysteriously appearing to help her with her chores.",
+        link: { href: "/journal/marriages-that-became-missions", words: "Read about their life" }
+      },
+      {
+        x: 46.5, y: 66,
+        title: "The Holy Mother",
+        text: "After joining Sri Ramakrishna at Dakshineswar in 1872, she lived a life of deep spiritual practice and selfless service.",
+        link: { href: "/places/dakshineswar-in", words: "Visit Dakshineswar" },
+        from: "/saints/sri-sarada-devi"
+      }
+    ]
+  },
+  "sri-lahiri-mahasaya": {
+    name: "Varanasi",
+    waits: "His darshan, and the ghats of Varanasi",
+    paintings: paintingsOf("varanasi"),
+    lamp: { x: 58.3, y: 51.6 },
+    figure: { x: 69.4, y: 36, width: 18.6, height: 42.5 },
+    passages: [
+      {
+        x: 58.3, y: 51.4,
+        title: "The lamp in the night",
+        text: "He assured Abhoya that her child would survive but gave a specific instruction: the baby would be born at night, and an oil lamp must be kept burning until dawn.",
+        link: { href: "/journal/women-of-kriya", words: "Read about that night" }
+      },
+      {
+        x: 59.3, y: 31,
+        title: "The city of Shiva",
+        text: "Varanasi, also called Kashi, is the city of Shiva on the Ganga. Devotees believe that whoever dies here is freed from the round of birth and death.",
+        link: { href: "/places/varanasi", words: "Visit Varanasi" }
+      },
+      {
+        x: 63.5, y: 78.5,
+        title: "Doing, doing",
+        text: "His emphasis was always on direct experience through practice, summed up in his encouragement: “Banat, banat, ban jai!”—“Doing, doing... at last it is done!”",
+        link: { href: "/saints/sri-lahiri-mahasaya#the-householder-yogi", words: "Read about the householder yogi" }
+      }
+    ]
+  },
+  "sri-meher-baba": {
+    name: "Meherabad",
+    waits: "His darshan, and the hill of Meherabad",
+    paintings: paintingsOf("meherabad"),
+    lamp: { x: 55.7, y: 46.8 },
+    figure: { x: 67.5, y: 37, width: 19, height: 45 },
+    passages: [
+      {
+        x: 55.7, y: 46.6,
+        title: "To wake me up",
+        text: "“I am in everyone’s heart; but I sleep there... To wake me up, you should always call me: ‘Baba! Baba! Baba!’”",
+        link: { href: "/saints/sri-meher-baba#passing-and-presence", words: "Read about his passing and presence" }
+      },
+      {
+        x: 64.5, y: 45.5,
+        title: "Meherabad",
+        text: "In 1924, Meher Baba founded Meherabad near Ahmednagar. Children of all castes and faiths lived and learned together freely. Baba saw this as a vision of humanity’s future.",
+        link: { href: "/saints/sri-meher-baba#meherabad-and-service", words: "Read about Meherabad" }
+      },
+      {
+        x: 46.5, y: 67,
+        title: "Silence",
+        text: "On 10 July 1925, Meher Baba entered his silence, which he maintained for the remaining 44 years of his life. When asked how he would teach, he replied: “I have come not to teach, but to awaken.”",
+        link: { href: "/saints/sri-meher-baba#silence", words: "Read about his silence" }
+      }
+    ]
+  },
+  "sri-neem-karoli-baba": {
+    name: "Kainchi",
+    waits: "His darshan, and the hills of Kainchi",
+    paintings: paintingsOf("kainchi"),
+    lamp: { x: 60.5, y: 51.6 },
+    figure: { x: 67, y: 37.5, width: 22.5, height: 46 },
+    passages: [
+      {
+        x: 60.5, y: 51.4,
+        title: "Temples in the hills",
+        text: "In the early 1950s Baba had his first temple in the hills, which he named Hanumangarh, constructed on the Manora hillside. Over the next two decades Maharajji had temples, and in some places ashrams, constructed in Bhumiadhar, Kainchi, and other places.",
+        link: { href: "/saints/sri-neem-karoli-baba#maharajji-s-early-life", words: "Read about his life" }
+      },
+      {
+        x: 63.8, y: 78.5,
+        title: "The wooden bench",
+        text: "As one devotee described, “He gave no discourses; the briefest, simplest stories were his teachings. Usually he sat or lay on a wooden bench wrapped in a plaid blanket while a few devotees sat around him.”",
+        link: { href: "/stories/feed-me", words: "Read Feed me!" },
+        from: "/saints/sri-neem-karoli-baba"
+      },
+      {
+        x: 47, y: 42.5,
+        title: "One family",
+        text: "“The whole universe is our home and all residing in it belong to our family.”",
+        link: { href: "/saints/sri-neem-karoli-baba#quotes", words: "Read more of his words" }
+      }
+    ]
   }
 };
 
 /** The place to step into. Everybody else is met with their photograph alone. */
 export const placeOf = (slug: string): Place | undefined => PLACES[slug];
-
-/** Where the portrait of the archive is a coloured print, and there is a photograph. */
-const PHOTOGRAPHS: Record<string, `/art/${string}`> = {
-  "sri-swami-vivekananda": "/art/portraits/sri-swami-vivekananda-photograph.webp"
-};
-export const photographOf = (slug: string) => PHOTOGRAPHS[slug];
 
 type Measures = Pick<Picture, "width" | "height" | "face" | "focus">;
 
@@ -183,22 +343,6 @@ export function lookAt({ width, height, face, focus }: Measures) {
 
 /** Which part of the room that is left over has to lie before the picture, so that `point` of it comes to `wanted`. */
 const along = (point: number, wanted: number, times: number) => (times < 1.001 ? 50 : round(Math.min(Math.max((wanted - point * times) / (1 - times), 0), 1) * 100, 1));
-
-/** What a window on a laptop asks for, and how many times larger than its file an old photograph may get before it stops being a face. */
-const HIGH = 900;
-const MOST = 4.2;
-
-/** For a very small file: how wide its print may be, in pixels. All others fill their side of the page. */
-export function widthOfSmall({ width, height }: Measures) {
-  const high = Math.min(height, width / SIDE);
-  return HIGH / high > MOST ? Math.round(high * SIDE * 2.6) : undefined;
-}
-
-/** How large a name may stand there alone. Its longest word has to fit beside the photograph. */
-export function voiceOfName(name: string) {
-  const longest = Math.max(...name.split(/\s+/).map((word) => lineWidth(word, true)));
-  return longest > 6.1 ? "type-title" : longest > 5.1 ? "type-hero" : "type-display";
-}
 
 /** The fewer the words, the larger they are. The lines of a verse need room to stay whole. */
 export const voiceOf = (words: string) =>

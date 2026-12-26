@@ -1,0 +1,247 @@
+/*
+ * One landscape across the whole page. ./entrance.tsx says where every layer stands, in hundredths of this window: on a phone
+ * the words stand above the land, and from a tablet on beside it.
+ */
+.entrance {
+  position: relative;
+  isolation: isolate;
+  container-type: inline-size;
+  display: grid;
+  align-items: start;
+  min-height: var(--height-entrance);
+  overflow: clip;
+}
+
+.words {
+  z-index: var(--layer-raised);
+  display: grid;
+  justify-items: start;
+  width: fit-content;
+  max-width: calc(100% - 2 * var(--gutter));
+  margin-inline: var(--gutter);
+  padding-block: var(--space-6);
+}
+
+.over {
+  margin-bottom: var(--space-3);
+}
+
+.title {
+  max-width: 8.6em;
+  font-size: clamp(1.9em, 9.5cqw, 3.4em);
+}
+
+/* The leaning words of a title stay together: "The Twelve / Forests of Vraj". */
+.title em {
+  white-space: nowrap;
+}
+
+.line {
+  max-width: 37ch;
+  margin-block: var(--space-3) var(--space-1);
+  font: var(--type-body);
+  font-size: min(1em, 4.4cqw);
+  text-wrap: balance;
+}
+
+/* On a phone a tree comes down the right side at dusk and at night. */
+.besidePeacock .line,
+.besideLeaves .line {
+  max-width: 62cqw;
+}
+
+/* The link reaches over all of the land. */
+.enter a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+/* ---------------------------------------------------------------- an hour of the day */
+
+.land {
+  position: absolute;
+  inset: 0;
+  container-type: size;
+  isolation: isolate;
+  overflow: hidden;
+  background: linear-gradient(var(--above, var(--surface)), var(--below, var(--surface)) 74%);
+  pointer-events: none;
+}
+
+.land > [data-cuts] {
+  opacity: 0.6;
+}
+
+.night > [data-cuts] {
+  opacity: 0.12;
+}
+
+.land > :is([data-land], [data-orb]) {
+  display: var(--tall-there, block);
+  top: auto;
+  bottom: var(--tall-foot);
+  left: var(--tall-left);
+  width: var(--tall-wide);
+  height: var(--tall-high, auto);
+}
+
+.land > [data-orb] {
+  aspect-ratio: 1;
+}
+
+/* First there is the sky with its sun. The land comes as one, once all of it is there (./breeze.tsx). */
+.land > [data-land] > * {
+  opacity: 0;
+  transition: opacity var(--calm);
+}
+
+.land[data-here] > [data-land] > * {
+  opacity: 1;
+}
+
+/* Stars only between the words and the sea. */
+.land > [data-stars] {
+  mask-image: linear-gradient(transparent 48%, black 62%, black 80%, transparent);
+}
+
+/* ---------------------------------------------------------------- the painting of a room */
+
+/* It is twice as wide as it is high. On a phone it lies below the words, with whoever sits there and the lamp in sight. */
+.land > .sheet {
+  --across: max(100cqw, 132cqh);
+  position: absolute;
+  bottom: 0;
+  left: clamp(100cqw - var(--across), 50cqw - var(--middle) * var(--across), 0cqw);
+  width: var(--across);
+  aspect-ratio: 2;
+}
+
+.sheet > span {
+  position: absolute;
+  inset: 0;
+}
+
+.lamp {
+  position: absolute;
+  top: calc(1% * var(--y));
+  left: calc(1% * var(--x));
+  width: 7%;
+  aspect-ratio: 1;
+  margin: -3.5%;
+  background: radial-gradient(closest-side, rgb(from var(--on-sun) r g b / 0.8), rgb(from var(--star) r g b / 0.42) 28%, transparent);
+  animation: burn calc(2.3 * var(--slow)) ease-in-out infinite;
+}
+
+.land:not([data-live]) .lamp {
+  animation-play-state: paused;
+}
+
+/* The ground of the words goes over into the painting. */
+.shade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(var(--surface) 34%, transparent 60%);
+}
+
+@keyframes burn {
+  17% {
+    scale: 0.92;
+  }
+
+  31% {
+    scale: 1.05;
+  }
+
+  58% {
+    scale: 0.96;
+  }
+
+  76% {
+    scale: 1.08;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lamp {
+    animation: none;
+  }
+}
+
+/* ---------------------------------------------------------------- from a tablet on the words stand beside the land */
+
+@media (width >= 720px) {
+  .words {
+    width: 52%;
+    max-width: none;
+    margin-inline-start: var(--page-edge);
+  }
+
+  .title {
+    font-size: clamp(2.2em, 4.8cqw, 4.4em);
+  }
+
+  .line {
+    margin-block: var(--space-3) var(--space-1);
+    font-size: 0.93em;
+    line-height: 1.42;
+  }
+
+  /* The words narrow beside the mango tree, the branch of the peacock and the leaves, as on Home (app/_home/panorama.module.css). */
+  .besideTree .line {
+    max-width: max(8.8em, min(26ch, 64.5cqw - 19.8em));
+  }
+
+  .besidePeacock .line {
+    max-width: max(10em, min(32ch, 94cqw - 30em));
+  }
+
+  .besideLeaves .line,
+  .room .line {
+    max-width: 26ch;
+  }
+
+  .land > :is([data-land], [data-orb]) {
+    display: var(--there, block);
+    bottom: var(--foot);
+    left: var(--left);
+    width: var(--wide);
+    height: var(--high, auto);
+  }
+
+  .land > [data-stars] {
+    mask-image: linear-gradient(black 55%, transparent);
+  }
+
+  .land > .sheet {
+    --across: max(100cqw, 200cqh);
+    bottom: 0;
+    left: calc((100cqw - var(--across)) * 0.8);
+    width: var(--across);
+    height: auto;
+  }
+
+  .shade {
+    background: linear-gradient(to right, rgb(from var(--surface) r g b / 0.94) 12%, rgb(from var(--surface) r g b / 0.7) 34%, transparent 62%);
+  }
+}
+
+@media (width >= 1080px) {
+  .words {
+    padding-top: var(--space-7);
+  }
+
+  .over {
+    margin-bottom: var(--space-4);
+  }
+
+  .line {
+    margin-block: var(--space-5) var(--space-3);
+    font-size: clamp(0.93em, 1.4cqw, 1.25em);
+  }
+
+  /* Here all of them have room for two lines. */
+  :is(.entrance, .besideTree, .besidePeacock, .besideLeaves, .room) .line {
+    max-width: 34cqw;
+  }
+}

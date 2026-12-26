@@ -85,18 +85,40 @@ opens. They load before everything else, and all others when somebody comes near
 the target. A deck follows the finger exactly and only then settles. A cover grows into the page it opens (`<Morph>`).
 With reduced motion nothing travels, and everything still works.
 
+On the timeline a finger goes through a crowd (`app/timeline/mingle.ts`, arithmetic in `lib/design/lens.ts`). Up and down it
+scrolls the page. Sideways, or after a short rest, it opens the crowd: the faces around it make room, and whoever is meant
+rises above it as a `Cover`. Lifting opens their page, but only if they could be seen for a moment, so a flick opens nobody.
+A mouse is a finger that always touches, and the arrow keys go from face to face.
+
 Everything printed that opens something answers the hand in one way. The sheet comes forward from the wall, its picture comes
 closer, half a sun rises at its foot, and what it promises is underlined. Under a finger it gives way a little, and there is
 a light where it is touched. Covers, posters and prints do so already. A new kind of sheet gets the class `forward` and
 `<Answer />` as its last child (`components/pictures/answer.tsx`).
 
+A fan of covers and the turntable of the collections turn to the card a mouse rests on. So somebody who looks around finds more
+and more of them, and sees that there are more than fit on the screen. A mouse that only passes means nobody, and after a turn it
+has to move on before it can mean the card that lies below it then. The card in the middle opens. Pulling, two fingers on a
+trackpad, the arrows and a click turn them, too, and a finger brings a card to the middle first.
+
+In the sky (`components/sky/sky.module.css`) the faces travel by `translate` and `scale`, and the threads follow them. Three rules
+keep that calm on a phone:
+
+- A thread fades by `--light`, never by `opacity`. Otherwise every thread is a sheet of its own in the memory of a phone, and
+  nothing is left for the night and the faces: they are missing for whole frames.
+- How large everybody is after a step is known at once. Only the night around them grows or shrinks slowly.
+- A new face waits for its portrait, and a name that changes its lines or its side comes once its face has nearly arrived.
+
 ## Landscapes
 
-The panorama on Home, the arches on Experiences and the two pilgrimages are cut from layers of paper: a band of hills, a tree,
-a temple, a flag. One number decides about everything, the hour of a day or the place on a road: the colours of the sky,
-where the sun stands, how far each layer has passed. So an arrival, a drag, a swipe and a button look the same. The arithmetic is
-in `lib/design/landscape.ts`, the layers and their small movements in `components/landscape/`. They are drawn for this site
-and show no real place, and `art.json` says so for each of them.
+The panorama on Home, the entrances on other pages, the arches on Experiences and the two pilgrimages are cut from layers of
+paper: a band of hills, a tree, a temple, a flag. One number decides about everything, the hour of a day or the place on a road:
+the colours of the sky, where the sun stands, how far each layer has passed. So an arrival, a drag, a swipe and a button look
+the same. The arithmetic is in `lib/design/landscape.ts`, the layers and their small movements in `components/landscape/`. They
+are drawn for this site and show no real place, and `art.json` says so for each of them.
+
+An entrance (`components/landscape/entrance.tsx`) shows one hour of that day in the middle of another page. It is not measured:
+`lib/design/entrance.ts` says the same places in hundredths of its window, so nothing jumps, and a pilgrimage grows out of it as
+it does out of the panorama on Home. The entrance to a room to sit in shows its painting at night.
 
 A pilgrimage (`app/experiences/[slug]/`) is made of a few files with one job each. `lib/design/road.ts` knows how long the
 road is, `lib/design/pilgrimages.ts` what stands where and at which hour, `lib/design/lines.ts` and `words.ts` where a text
@@ -127,14 +149,14 @@ people scroll, on a phone it ends at a whole line, and *Read more* shows it at o
 | parts of a record at their own addresses | `Ribbon`, and `Part` around what one of them holds. A part with nothing in it is not offered, and a single one needs no ribbon |
 | the people of a place or a tradition | `People`. One or two are introduced, more stand as a wall |
 | what is told about a saint, a place or a tradition | `Told`: two posters with their first words, and the rest as links |
-| ways into what is not a text: a room to sit in, a pilgrimage, the pond | `Doors`: one painted door, and up to four more as a list. `lib/library/doors.ts` finds them |
-| all stories and essays, or all places and traditions, of a collection | `PosterWall`, `PrintWall` |
+| ways into what is not a text: a room to sit in, a pilgrimage, the pond | `Doors`: one landscape across the page (`Entrance`), and up to four quiet links below it. `lib/library/doors.ts` decides which experience belongs most closely to the page. There is never a second landscape |
+| all stories and essays, or all places and traditions, of a collection | `PosterWall`, `PrintWall`. A poster on the wall says Story, Essay or Watch, not whose story it is |
 | any other wall below a title in the middle of the page | the class `wall-middle`. Its last row stands in the middle, too |
 | places and traditions without a picture | `Names`, with the faces of their saints |
 | further reading that stays quiet | `LineShelf`, with `getLines(records)` |
 | the end of a story, a film or an essay | `Around`: more like it, and then quietly where it is collected, its people, its places |
-| one saint | `Cover`, with `inDeck` where one card lies in front: only that one shows an arrow. Small and in a sentence: `Medallion`, among hundreds: `Face` |
-| a saint to sit with, as a flower on the water | `Lotus`, with one set of pictures for all of them (`getLilies()`). `lib/design/pond.ts` says who has one, and which |
+| one saint | `Cover`, with `inDeck` where one card lies in front: only that one shows an arrow. Small and in a sentence: `Medallion`, among hundreds: `Face`. With `glimpse` a cover shows that small file until its own has come |
+| a saint to sit with, as a flower on the water | `Lotus`, with one set of pictures for all of them (`getLilies()`). `flowersFor(people)` in `lib/design/pond.ts` says which flower is whose, where it lies, and who comes in the next turn |
 | water, and small lights above it | `Ripples` and `Lights`. They fill the box they stand in |
 | one story, film, essay or collection | `Poster`. Any picture can stand on a poster, one that was made for it fills it |
 | a post from Instagram with its first lines | `Post` |
@@ -144,15 +166,15 @@ people scroll, on a phone it ends at a whole line, and *Read more* shows it at o
 | cards of which one lies in front | `Deck` with `useDeck` and `DeckControls`. `useNamedDeck` where what was chosen should stand in the address (`/map#puri`). `fan` for faces, `turning` for collections, `row` for stories, `dissolve` for photographs above each other. A row without an end is mixed by colour first: `assorted(posters)` |
 | a shelf that runs on beyond the edge | `Rail`, `quiet` at the end of a text |
 | any other window that a finger or a trackpad pulls sideways | `feel()` from `components/movement/hand.ts`. The page still scrolls up and down over it |
-| to choose on a map, a timeline or in the sky | the class `beside`: the picture first, then `Chosen` with the one that was chosen |
+| to choose on a map or in the sky | the class `beside`: the picture first, then `Chosen` with the one that was chosen |
 | the people of what was chosen, inside of `Chosen` | `SmallCovers` |
 | how lives are connected | `Lives`, above open water at night. With a `title` it is the whole constellation and has a bar of its own, with `of` the part of it around one saint |
 | a list or an explanation over the page, until it is put away | `Leaf` |
 | India with the portraits of the saints beside their places | `SaintsMap`. A year on `LivesLine` says who was living then |
 | one place on the map, where it has no print to open with | `PlaceMap` |
 | all pictures of somebody | `Gallery` |
-| a film | `Film`. With `fills` it has the whole screen of a phone while it plays. A link that promises "Watch" goes through `toWatch()` (`lib/params.ts`), and the film begins on arrival |
-| words that do something | `Action`. With an arrow when it leads on, in the accent colour when it is the one thing to do |
+| a film | `Film`. With `fills` it has the whole screen of a phone while it plays, and the text about it comes up over it. A link that promises "Watch" goes through `toWatch()` (`lib/params.ts`), and the film begins on arrival |
+| words that do something | `Action`. With an arrow when it leads on, with the lotus when it leads to sitting with somebody, in the accent colour when it is the one thing to do |
 | a card or a drawing that leads somewhere | `PageLink` around it. `later` if it stands on every page |
 | a drawing that does something | `IconButton` |
 | our sign | `Mark`, beside the name in the header and the footer. The icon of the browser is the same drawing |

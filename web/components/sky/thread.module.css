@@ -5,12 +5,20 @@
   overflow: visible;
 }
 
+/* How strong a line is, from 0 to 1. Whatever holds the line can change it, and it changes smoothly there. */
+@property --light {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 1;
+}
+
 /* In the sky the patterns keep their length wherever a line leads. Beside words every pattern begins and ends with a dash. */
 .strand,
 .between {
   fill: none;
   stroke: var(--thread, var(--accent));
   stroke-width: 1.4;
+  stroke-opacity: var(--light);
 }
 
 :not(.thread) > .strand,
@@ -51,4 +59,6 @@
 .between {
   stroke: var(--deep, var(--surface));
   stroke-width: 1.8;
+  /* It hides the broad line below it even where that is faint. */
+  stroke-opacity: calc(3 * var(--light));
 }

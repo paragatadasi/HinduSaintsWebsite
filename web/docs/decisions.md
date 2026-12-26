@@ -16,8 +16,10 @@ the team said later, then the prototype and its notes, then the first brief.
   content is not there, and neither is its link. Place and tradition are links in the opening, and the map shows all places.
 - **A place and a tradition have a ribbon, too.** Each kind of page ends in its own way: a story, a film and an essay with
   *More like this* and up to three quiet lists, a saint without any list.
-- **Sit with me is the Lotus Pond.** For four saints there is a second way, *Step inside*: a painted place at dawn, dusk and
-  night.
+- **Sit with me is the Lotus Pond.** For ten saints there is a second way, *Step inside*: a painted place at dawn, dusk and
+  night. It is one view at three hours, with a lamp that burns after dark. The saint is seen from behind and known by posture,
+  dress and place. Its three lights tell what a text of this site tells, and lead to a page of this site, never to one of our
+  posts.
 - **Lives intertwined is the Constellation of Saints,** above open water. A line shows in which of six ways two lives are
   joined. How far apart two saints stand says nothing about rank.
 - **Both pilgrimages are one walk along a road.** It begins inside the picture that was pressed. Scrolling walks, and so do
@@ -48,7 +50,8 @@ Decided by the team on 25 December 2026.
 
 Decided by the team on 26 December 2026.
 
-- **The poster of a story names its saint,** never the place: the first of the story's `saints`.
+- **The poster of a story names its saint,** never the place: the first of the story's `saints`. Inside a collection every poster
+  says what it is instead: Story, Essay or Watch.
 - **Home mixes the stories by colour,** so that two neighbours never have the same one. The `ground` of a story is the tag for
   its main colour, and `lib/design/assortment.ts` puts them in order.
 - **Posters of stories, collections and essays** have one strong colour, one large thing and the title in the picture. Where a
@@ -57,10 +60,27 @@ Decided by the team on 26 December 2026.
 - **Stories, places and traditions stand in the order of the alphabet.** The, A and An do not count.
 - **The text of a collection is an overview,** about one paragraph. What the carousels of its week tell stands in it as
   essays, or as stories where they tell stories.
-- **The page of a place or a tradition begins with the place or the tradition itself,** and then tells of its saints.
+- **Dattatreya is an essay** until the rest of that theme week has been posted. The collection waits in `content/later/`.
+- **Kriya Yoga begins with Mahavatar Babaji:** on the poster of its collection, as the heart of its circle, and with a cave in
+  the Himalayas on the print of the tradition.
+- **Somebody can be sat with only if there is a real photograph of them in high quality, and words whose source anybody can
+  open.** At least 20 saints to begin with. Whoever has not got both has no *Sit with me* anywhere: no link, no lotus, no page
+  (`lib/library/sitting.ts`). The pond has room for 16 lotuses, so more people take turns on it, and *Find a name* lists all.
+- **No page gives ourselves as a source.** The files keep from which of our posts a text comes. `lib/sources.ts` leaves out our
+  posts and our own pages wherever sources are named.
+- **The page of a place or a tradition begins with the place or the tradition itself,** and then tells of its saints. The longer
+  text of a place waits until somebody has approved it, on the preview as well. Until then its short introduction stands alone.
+- **Where a page leads to an experience, that experience is a landscape across the page,** as on Home, and there is one at most.
+  On a saint's page their own room comes before a pilgrimage, on the page of a place or a tradition the pilgrimage before the
+  rooms. Everything else is a quiet link below it. The constellation and the pond belong to nobody in particular, so there they
+  are links only. A story, a film or an essay ends with the experience it speaks of. If it speaks of none, it ends with the room
+  of the saint it tells of (`hostAfter` in `lib/library/doors.ts`), and an essay about several saints with none at all.
 - **Reels are stories to watch.** The first ones are those since 30 July 2026. On a phone a film fills the whole screen while
-  it plays.
+  it plays. Everywhere it stays where it is while the text about it goes by, until that text ends.
 - **Home shows stories before collections.** Everywhere else collections come first, as in the study.
+- **The timeline shows every saint once,** in the century of their samadhi. Where none is recorded they stand among the undated,
+  even if their birth is known. It is used like the museum's entrance screen: slide across the faces, and lift to open a page.
+  The museum itself sorts by the middle of a life, so almost half of them stand one century earlier there.
 - **Lives intertwined opens with all lives at once,** as faces for the circles and stars for everybody else. Six saints who
   stand for the largest circles are in focus. A profile offers only the circles this saint belongs to, and none if there
   are none. While fewer than five circles are published, one life stands in the middle from the start, as before.
@@ -97,6 +117,9 @@ A decision that is made moves up in this file. Rejected answers are not kept in 
 - **The pilgrimages have no shutter any more.** It stuttered on phones. Now the land passes by, and nothing in it is painted
   anew while somebody walks. The teal evening is a little darker below than in the study, so that the words on it can be read.
 - **Quotations at the end of a pilgrimage are whole there,** and nowhere cut to a line that fits.
+- **The fan of saints turns to the one a mouse rests on.** The editor tried two versions on 26 December 2026. In the other one the
+  card rose where it was and opened with one click, but it did not show that there are more saints than can be seen. The one
+  that turns asks for a little more: the card leaves the mouse, and whoever wants to open it follows it to the middle.
 - **With a mouse in Safari the page bounces at its ends.** To keep them still, as everywhere else, would stop the wheel over
   every deck and landscape there (WebKit bug 281300). See `styles/base.css`.
 - **Nothing filters the wall of saints.** For 164 of 265 no tradition is recorded, so a filter would hide most of them.

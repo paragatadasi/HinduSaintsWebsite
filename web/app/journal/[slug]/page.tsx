@@ -31,14 +31,12 @@ export async function generateMetadata({ params }: PageProps<"/journal/[slug]">)
 export default async function EssayPage({ params }: PageProps<"/journal/[slug]">) {
   const essay = await getEssay((await params).slug);
   if (!essay) notFound();
-  const { href, title, kind, over, text, saints, sources, draft } = essay;
+  const { href, title, kind, text, host, sources, draft } = essay;
   const item = { href, title, kind };
-  // Whom to sit with is clear only where the essay tells of one saint. Then the name also stands on its poster.
-  const saint = over !== "Essay" || saints.length === 1 ? saints.find((person) => person.href) : undefined;
   return (
     <>
       <PosterOpening reading={essay} note={`${text.minutes} min read`} lead={leadOf(essay)}>
-        {saint && <Action href={`/sit/${saint.slug}`} tone="accent">Sit with <em>{saint.shortName}</em></Action>}
+        {host?.sit && <Action href={host.sit} icon="flower" tone="accent">Sit with <em>{host.shortName}</em></Action>}
       </PosterOpening>
       <Band>
         <Outlined chapters={text.chapters} title="In this essay">

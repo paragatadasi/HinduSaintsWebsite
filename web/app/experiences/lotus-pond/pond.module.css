@@ -65,6 +65,23 @@
   pointer-events: auto;
 }
 
+/* On a phone two ways reach as far as the painted leaves. They fade where the words are. */
+.ways {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0 var(--space-4);
+}
+
+.ways::before {
+  content: "";
+  position: absolute;
+  inset: -10% -14%;
+  z-index: -1;
+  background: radial-gradient(closest-side, var(--surface) 62%, transparent);
+}
+
 /* ---------------------------------------------------------------- the lilies */
 
 .lilies {
@@ -135,6 +152,14 @@
 
   .name {
     margin-top: var(--space-7);
+  }
+
+  .ways {
+    gap: 0 var(--space-5);
+  }
+
+  .ways::before {
+    content: none;
   }
 
   .lilies {
