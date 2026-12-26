@@ -75,3 +75,6 @@ function bestBreak(words: string[], count: number, measure: typeof lineWidth) {
 function breaksWell(lines: string[]) {
   return lines.slice(0, -1).every((line) => !/ (?:of|and)$/.test(line) && line.split("(").length <= line.split(")").length);
 }
+
+/** Among many others, in the sky and on posters, a name stands without its "Sri": nearly every one would begin with it. */
+export const labelOf = (name: string) => name.replace(/^(?:(?:Sant|Sri|Shri|Shree)\s+)+(?=\p{L})/iu, "");

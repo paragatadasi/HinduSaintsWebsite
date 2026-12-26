@@ -8,7 +8,6 @@ ground: parchment
 summary: The first temple of the Ashtavinayak is in Morgaon, the village of peacocks.
 saints: [morya-gosavi, sri-samarth-ramdas]
 traditions: [ganapatyas]
-order: 2
 source:
   title: Hindu Saints, 17 September 2026
   href: https://www.instagram.com/p/DdZDFgplntk/

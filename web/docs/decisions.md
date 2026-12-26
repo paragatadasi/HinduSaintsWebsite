@@ -34,6 +34,16 @@ Decided by the team on 25 December 2026.
 - **Portraits that had been questioned stay,** 18 of them, because words, several people or an artist's hand are in the
   picture. So do the sandals of Sri Padmanabhacharya Ji Phalhari, the only picture there is.
 
+Decided by the team on 26 December 2026.
+
+- **The poster of a story names its saint,** never the place: the first of the story's `saints`.
+- **Home mixes the stories by colour,** so that two neighbours never have the same one. The `ground` of a story is the tag for
+  its main colour, and `lib/design/assortment.ts` puts them in order.
+- **Stories, places and traditions stand in the order of the alphabet.** The, A and An do not count.
+- **Lives intertwined opens with all lives at once,** as faces for the circles and stars for everybody else. Six saints who
+  stand for the largest circles are in focus. A profile offers only the circles this saint belongs to, and none if there
+  are none. While fewer than five circles are published, one life stands in the middle from the start, as before.
+
 ## Open
 
 The testing edition had a control for each of these. This site has the default, and one place to change it.

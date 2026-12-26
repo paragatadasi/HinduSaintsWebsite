@@ -80,7 +80,7 @@ export type Reading = {
   kind: "Story" | "Film" | "Journal" | "Collection";
   /** In two voices: "Keep Shama *with you*". */
   title: string;
-  /** The small line on its poster: whose story, or where. */
+  /** The small line on its poster: whose story it is. */
   over?: string;
   /** What a touch promises: "Read · 2 min", "Watch · 1:06", "Open collection". */
   promise: string;
@@ -185,4 +185,4 @@ export type Relation = {
   account?: string;
   source?: Source;
 };
-export type Circle = { slug: string; title: string; note?: string; saints: string[] };
+export type Circle = { slug: string; title: string; note?: string; heart?: string; major?: boolean; saints: string[] };

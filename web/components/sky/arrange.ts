@@ -7,7 +7,7 @@
 import { lineWidth } from "@/lib/design/names";
 import { stepsFrom, type Ties } from "./network";
 
-type Point = [x: number, y: number];
+export type Point = [x: number, y: number];
 export type Chart = Record<string, Point>;
 
 /** A stage to arrange faces on. All lengths are parts of its width, which is 100. */
@@ -43,6 +43,8 @@ export type Place = {
   name?: string[];
   /** The name stands above the face, so that no line runs through it. */
   above: boolean;
+  /** Where all lives are seen at once: the circle this face stands for. Its title takes the place of the name. */
+  circle?: string;
 };
 
 /** Everybody in their place, and how tall the stage is for them. */
@@ -70,7 +72,7 @@ const [LIGHT, RING] = [1.4, 1.18];
 /** Every thread hangs a little: where the handle of its curve lies, in parts of its length. */
 export const HANG = 0.07;
 
-const EDGE = 1.2;
+export const EDGE = 1.2;
 const GAP = 1.1;
 const UPHILL = -0.24;
 
@@ -81,9 +83,10 @@ type Box = Place & { half: number; up: number; down: number; type: number };
 export function arrange(scene: Scene, given: Shape): Arranged {
   const { middle, ties, circle, before } = scene;
   const steps = stepsFrom(ties, middle);
-  for (const slug of circle ?? []) if (!steps.has(slug)) steps.set(slug, 2);
+  // Nobody is missing in a circle, however long the way to them is there.
+  for (const slug of circle ?? []) steps.set(slug, Math.min(3, steps.get(slug) ?? 2));
   const count = (slug: string) => ties.get(slug)?.size ?? 0;
-  const most = Math.max(given.most, count(middle) + 1 + BEHIND);
+  const most = Math.max(given.most, count(middle) + 1 + BEHIND, circle?.length ?? 0);
   const people = [...steps.keys()]
     .filter((slug) => steps.get(slug)! < 4)
     .toSorted((one, other) => steps.get(one)! - steps.get(other)! || count(other) - count(one) || (one < other ? -1 : 1))
@@ -263,13 +266,13 @@ const NAME = 0.5;
 
 type Lines = Array<readonly [one: number, other: number]>;
 
-const round = (value: number) => Math.round(value * 100) / 100;
-const between = (least: number, value: number, most: number) => Math.max(least, Math.min(most, value));
+export const round = (value: number) => Math.round(value * 100) / 100;
+export const between = (least: number, value: number, most: number) => Math.max(least, Math.min(most, value));
 
-const widest = (lines: string[]) => Math.max(...lines.map((line) => lineWidth(line, false)));
+export const widest = (lines: string[]) => Math.max(...lines.map((line) => lineWidth(line, false)));
 
 /** A short name stands in one line, a long one in two or three. */
-const linesOf = (name: string) => waysToWrite(name).find((lines, index, { length }) => index === length - 1 || widest(lines) < [4.7, 9][index])!;
+export const linesOf = (name: string) => waysToWrite(name).find((lines, index, { length }) => index === length - 1 || widest(lines) < [4.7, 9][index])!;
 
 /** A name in one line, in two and in three. Initials and "Sri" stay with the name they belong to. */
 function waysToWrite(name: string): string[][] {
@@ -365,10 +368,11 @@ function centred(boxes: Box[], { height }: Shape): Box[] {
 }
 
 /** The way from one box to another, and how much they lack to stand beside, and below each other. */
-function overlap(one: Box, other: Box) {
+export function overlap(one: Sides, other: Sides, gap = GAP) {
   const [dx, dy] = [other.x - one.x, other.y + (other.down - other.up) / 2 - one.y - (one.down - one.up) / 2];
-  return [dx, dy, one.half + other.half + GAP - Math.abs(dx), (one.up + one.down + other.up + other.down) / 2 + GAP - Math.abs(dy)];
+  return [dx, dy, one.half + other.half + gap - Math.abs(dx), (one.up + one.down + other.up + other.down) / 2 + gap - Math.abs(dy)];
 }
+type Sides = Pick<Box, "x" | "y" | "half" | "up" | "down">;
 
 const touches = (one: Box, other: Box) => Math.min(...overlap(one, other).slice(2)) > GAP / 2;
 

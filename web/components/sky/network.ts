@@ -45,8 +45,9 @@ export function around(ties: Ties, slug: string, kinds: string[]): Array<[slug: 
 /** Only the relations between these people. */
 export const among = (relations: Relation[], people: string[]) => relations.filter(({ between }) => between.every((slug) => people.includes(slug)));
 
-/** Whoever has the most relations inside a circle stands in its middle. */
-export function heartOf({ saints }: Circle, relations: Relation[]): string {
+/** The saint who stands for a circle is in its middle first. Without one, it is whoever has the most relations inside of it. */
+export function heartOf({ heart: chosen, saints }: Circle, relations: Relation[]): string {
+  if (chosen) return chosen;
   const ties = tiesOf(among(relations, saints));
   const count = (slug: string) => ties.get(slug)?.size ?? 0;
   return saints.reduce((heart, slug) => (count(slug) > count(heart) ? slug : heart));

@@ -3,7 +3,6 @@ status: draft
 title: "The anklet *in the well*"
 subtitle: "Radha asked for her anklet back, and Surdas, who was blind, said he could not be sure it was hers."
 form: read
-over: Sri Surdas
 ground: night
 picture: /art/posters/the-anklet-in-the-well.webp
 saints: [sri-surdasji]

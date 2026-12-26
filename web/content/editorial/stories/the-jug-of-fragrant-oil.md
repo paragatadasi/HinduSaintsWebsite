@@ -3,7 +3,6 @@ status: draft
 title: "The jug of *fragrant oil*"
 subtitle: "Mahaprabhu turned down a gift from Jagadananda, and Jagadananda stopped speaking."
 form: read
-over: Puri
 ground: forest
 picture: /art/posters/the-jug-of-fragrant-oil.webp
 saints: [sri-jagadananda-pandit, sri-chaitanya-mahaprabhu]

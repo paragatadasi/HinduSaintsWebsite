@@ -3,7 +3,6 @@ status: draft
 title: "The garland *of my neck*"
 subtitle: "A disabled boy was left at the door of a gurdwara, and for a whole day nobody came forward."
 form: read
-over: Bhagat Puran Singh
 ground: ochre
 picture: /art/posters/the-garland-of-my-neck.webp
 saints: [bhagat-puran-singh-rajewal]

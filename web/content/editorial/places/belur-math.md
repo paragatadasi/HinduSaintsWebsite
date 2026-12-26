@@ -8,7 +8,6 @@ ground: teal
 summary: On the western bank of the Ganga near Kolkata stands Belur Math, the headquarters of the Ramakrishna Math and Mission.
 saints: [sri-swami-vivekananda, swami-brahmananda]
 traditions: [ramakrishna-order]
-order: 6
 source:
   title: Hindu Saints, 10 August 2026
   href: https://www.instagram.com/p/Db2NodWDdTh/

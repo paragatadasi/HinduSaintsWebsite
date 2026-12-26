@@ -31,10 +31,9 @@ status: draft
 title: "The potter’s *test*"
 subtitle: "Gora Kumbhar tapped the saints on the head like clay pots, and told Namdev he was still raw."
 form: read
-over: Gora Kumbhar
 ground: ochre
 picture: /art/posters/the-potters-test.webp
-saints: [sri-namdev-maharaj, sant-sri-gora-kumbhar]
+saints: [sant-sri-gora-kumbhar, sri-namdev-maharaj]
 traditions: [varkari]
 source:
   title: Hindu Saints, 24 February 2026
@@ -44,6 +43,10 @@ source:
 
 Namdev was once in the company of great saints.
 ```
+
+The first of its `saints` is the name on the poster of a story. `ground` is the colour of the poster, and also the tag for it:
+Home mixes the stories so that two neighbours never have the same one. Stories, places and traditions stand in the order of
+the alphabet everywhere else, by the first word that is not The, A or An.
 
 In the text:
 
@@ -66,6 +69,12 @@ In the text:
 | a collection | `pilgrimage: twelve-forests` | Its stops at the end of the collection, each of them a way in |
 | a story to watch | `film.still` | One picture out of the film, seen before it plays |
 | a tradition | `banner` | The picture its own page opens with, where that is not its print |
+
+## Circles
+
+`editorial/circles.json` holds the groups that can be chosen in *Lives intertwined*. A profile offers only those the saint
+belongs to. Seen from all lives, each circle with a `heart` is there from the start: the face of that saint, with the title
+of the circle below. `major` makes it one of the few large ones. Everybody in a circle needs at least one connection.
 
 ## A picture
 

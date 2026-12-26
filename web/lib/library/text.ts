@@ -44,3 +44,7 @@ export function sentences(text: string, most: number) {
   }
   return taken.trim();
 }
+
+/** For everything that stands in the order of the alphabet. As in a library, "The jug of oil" stands under J. */
+export const inAlphabet = (one: string, other: string) => filed(one).localeCompare(filed(other), "en");
+const filed = (title: string) => title.replaceAll("*", "").replace(/^(?:the|an?)\s+/i, "");

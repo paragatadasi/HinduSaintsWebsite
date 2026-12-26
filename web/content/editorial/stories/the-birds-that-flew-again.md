@@ -3,7 +3,6 @@ status: draft
 title: "The birds that *flew again*"
 subtitle: "Three travellers sat down to eat with Jalaram, with dead birds in their bags."
 form: read
-over: Virpur
 ground: parchment
 picture: /art/posters/the-birds-that-flew-again.webp
 saints: [sri-jalaram-babaji]

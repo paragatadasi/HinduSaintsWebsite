@@ -91,12 +91,12 @@ With reduced motion nothing travels, and everything still works.
 | a small print or an old photograph as the picture of a `Hero` | `Mounted` |
 | the door to an experience | `Arch`, only on Experiences |
 | a few saints and the sun, as on Home and Saints | `Encounter` |
-| cards of which one lies in front | `Deck` with `useDeck` and `DeckControls`. `useNamedDeck` where what was chosen should stand in the address (`/map#puri`). `fan` for faces, `turning` for collections, `row` for stories |
+| cards of which one lies in front | `Deck` with `useDeck` and `DeckControls`. `useNamedDeck` where what was chosen should stand in the address (`/map#puri`). `fan` for faces, `turning` for collections, `row` for stories. A row without an end is mixed by colour first: `assorted(posters)` |
 | a shelf that runs on beyond the edge | `Rail` |
 | a way with its stops | `Way`, `named` when there are only a few |
 | to choose on a map, a timeline or in the sky | the class `beside`: the picture first, then `Chosen` with the one that was chosen |
 | the people of what was chosen, inside of `Chosen` | `SmallCovers` |
-| how lives are connected | `Lives`, in a world of its own (`components/sky/worlds.ts`) |
+| how lives are connected | `Lives`, in a world of its own (`components/sky/worlds.ts`). With a `start` that life is in the middle, without one all lives are seen at once |
 | India with places on it, as high as the screen allows | `IndiaMap`. For the places of one life `PaperMap`, for the opening of a place `PlaceMap`, beside its print `Locator` |
 | all pictures of somebody | `Gallery` |
 | a film | `Film`. A link that promises "Watch" goes through `toWatch()` (`lib/params.ts`), and the film begins on arrival |
@@ -104,6 +104,7 @@ With reduced motion nothing travels, and everything still works.
 | a card or a drawing that leads somewhere | `PageLink` around it. `later` if it stands on every page |
 | a drawing that does something | `IconButton` |
 | one of a few: All, Read, Watch | `Choices` |
+| one of many, in a single line that runs on beyond the edge | `ChoicesLine` |
 | everything of one kind, to look through | `FindableWall` |
 | to bring one of many forward by name | `Finder`: a face in the sky, a place on the map. `tucked` where a phone has only room for its sign |
 | any other field to search with | `SearchField` |

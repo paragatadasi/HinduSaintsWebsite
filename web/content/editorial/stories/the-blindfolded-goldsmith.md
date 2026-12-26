@@ -3,7 +3,6 @@ status: draft
 title: "The blindfolded *goldsmith*"
 subtitle: "Narahari agreed to make an ornament for Vitthala, as long as he never had to look at Him."
 form: read
-over: Pandharpur
 ground: oxblood
 picture: /art/posters/the-blindfolded-goldsmith.webp
 saints: [sri-narahari-sonar-maharaj]

@@ -98,7 +98,14 @@ for (const [folder, notes] of [["stories", editorial.stories], ["collections", e
   }
 }
 for (const relation of editorial.relations) known(`editorial/relations ${relation.between.join(" – ")}`, relation.between, saints, "saint");
-for (const circle of editorial.circles) known(`editorial/circles ${circle.slug}`, circle.saints, saints, "saint");
+for (const { slug, heart, major, saints: members } of editorial.circles) {
+  known(`editorial/circles ${slug}`, members, saints, "saint");
+  // Both stand in the address of the sky.
+  if (saints.has(slug)) problems.push(`editorial/circles ${slug}: a saint has the same slug`);
+  if (heart && !members.includes(heart)) problems.push(`editorial/circles ${slug}: ${heart} is not one of its saints`);
+  if (heart && editorial.circles.some((other) => other.slug !== slug && other.heart === heart)) problems.push(`editorial/circles ${slug}: ${heart} already stands for another circle`);
+  if (major && !heart) problems.push(`editorial/circles ${slug}: nobody can be seen first without a heart`);
+}
 
 await Promise.all(Object.entries(art).map(async ([src, { width, height, alt, kind }]) => {
   const file = path.join("public", src);

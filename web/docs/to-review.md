@@ -8,7 +8,7 @@ What came up while building, for the people who can answer it. A slug leads to i
 ### Before a draft is published
 
 The team approved the profiles and the connections on 25 December 2026. Still drafts: 20 stories, 15 collections, 2 essays,
-2 pilgrimages with 22 stops, 28 places and 13 traditions. 12 of the places and 7 of the traditions have no text yet, only a
+2 pilgrimages with 22 stops, 28 places, 13 traditions and 13 circles. 12 of the places and 7 of the traditions have no text yet, only a
 name and a print. The other drafts of the design study wait in `content/later/`.
 
 The editors read, change and approve them on a review page outside this repository. What they change comes back into
@@ -48,6 +48,16 @@ The editors read, change and approve them on a review page outside this reposito
   Annamacharya, Dharmaraj and Dharamraj, Chakrabarti and Chakravorty. The short names here follow the texts.
 - **Only 14 of 265 saints have words of their own**, so most rooms of *Sit with me* are silent: a name, a face, the water.
 
+### The circles
+
+13 of the 17 circles in *Lives intertwined* are new and still drafts. Who belongs to one follows from the connections and the
+biographies, the titles and the sentences below them are new. Please look at these:
+
+- **The Sikh Gurus** shows eight of the ten. Guru Har Rai and Guru Har Krishan are not here yet.
+- **Divine partnerships** has four couples. Kuladananda Brahmachari, whom the week also told of, was a disciple and is not
+  among them.
+- **The circle around Dattatreya** is published, and its second sentence is new: it had spoken of a ring in the drawing.
+
 ### The relations
 
 322 of the 361 were looked up on 25 December 2026. Each has a link to where it is told, and a second reader compared nearly
@@ -78,7 +88,6 @@ all of them with their sources. They are published. This is left for a curator:
   who lived long after him.
 - **Rang Avadhoot's line** "With every breath, he chants God's name" comes from a song about a yogi. Beside his face it
   seems to describe him.
-- **The circle around Dattatreya** speaks of "a second ring", which only the study's drawing had.
 
 ### The archive
 

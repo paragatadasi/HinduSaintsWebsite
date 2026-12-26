@@ -3,7 +3,6 @@ status: draft
 title: "Two rupees *from Akkalkot*"
 subtitle: "Shirdi Sai Baba spoke of two rupees he had given a visitor before, but the two men had never met."
 form: read
-over: Shirdi
 ground: night
 picture: /art/posters/two-rupees-from-akkalkot.webp
 saints: [sri-shirdi-sai-baba, swami-samarth-maharaj]

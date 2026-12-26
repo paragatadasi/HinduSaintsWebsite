@@ -3,7 +3,6 @@ status: draft
 title: "Four and a half *hours*"
 subtitle: "Madhavdev came to defend the old sacrifice, and a single verse ended the argument."
 form: read
-over: Assam
 ground: teal
 picture: /art/posters/four-and-a-half-hours.webp
 saints: [sri-mahapurusha-madhavdev, sri-mahapurusha-sankardev]

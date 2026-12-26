@@ -3,7 +3,6 @@ status: draft
 title: "The washerman’s *daughter*"
 subtitle: "A king poured away the blessing he had begged for, and someone else received it."
 form: read
-over: Sri Ravidas
 ground: teal
 picture: /art/posters/the-washermans-daughter.webp
 saints: [sri-ravidas]

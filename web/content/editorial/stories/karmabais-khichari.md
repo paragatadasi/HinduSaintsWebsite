@@ -3,7 +3,6 @@ status: draft
 title: "Karmabai’s *khichari*"
 subtitle: "A child was told to feed Krishna before she ate, so she cooked for Him and waited."
 form: read
-over: Rajasthan
 ground: ochre
 picture: /art/posters/karmabais-khichari.webp
 saints: [sri-karmabai-of-kalwa]

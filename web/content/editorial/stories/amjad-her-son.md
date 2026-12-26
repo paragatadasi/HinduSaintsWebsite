@@ -3,7 +3,6 @@ status: draft
 title: "Amjad, *her son*"
 subtitle: "Sarada Devi’s niece would not serve a Muslim guest with kindness, so Sarada Devi served him herself."
 form: read
-over: Sri Sarada Devi
 ground: parchment
 picture: /art/posters/amjad-her-son.webp
 saints: [sri-sarada-devi]

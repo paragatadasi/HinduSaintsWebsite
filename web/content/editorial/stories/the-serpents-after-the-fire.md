@@ -3,7 +3,6 @@ status: draft
 title: "The serpents *after the fire*"
 subtitle: "A childless couple nursed the burnt snakes of their temple, and Nagaraja chose to be born as their son."
 form: read
-over: Mannarasala
 ground: forest
 picture: /art/posters/the-serpents-after-the-fire.webp
 saints: [sri-amma-of-haripad]

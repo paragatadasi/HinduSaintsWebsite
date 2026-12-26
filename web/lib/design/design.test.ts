@@ -1,6 +1,8 @@
 import assert from "node:assert/strict";
 import { existsSync, readFileSync } from "node:fs";
 import { test } from "node:test";
+import type { Ground } from "@/lib/library/schema";
+import { assorted } from "./assortment";
 import { endOfFace, FRAMINGS, framePicture, hasRoomFor, liftOf } from "./framing";
 import { GROUND_COLOURS, GROUNDS, inkMatrix, PAPER, toneMatrix } from "./grounds";
 import { arrangeName, leaningName } from "./names";
@@ -53,6 +55,18 @@ test("a title breaks where its two voices meet", () => {
   assert.deepEqual(lines("At the Holy Mother’s table"), ["At the Holy", "Mother’s table"]);
   assert.deepEqual(lines("Why does Ganesha create obstacles?"), ["Why does", "Ganesha create", "obstacles?"]);
   assert.equal(plain("Keep Shama *with you*"), "Keep Shama with you");
+});
+
+test("in an endless row of posters no two neighbours have the same colour", () => {
+  const mixed = (grounds: string) => assorted(grounds.split(" ").map((ground) => ({ ground: ground as Ground }))).map(({ ground }) => ground);
+  for (const grounds of ["ochre ochre teal teal", "night night night ochre parchment forest", "ochre teal ochre teal parchment night ochre oxblood forest forest", "oxblood ochre oxblood ochre night teal forest night"]) {
+    const row = mixed(grounds);
+    assert.deepEqual(row.toSorted(), grounds.split(" ").toSorted());
+    row.forEach((ground, place) => assert.notEqual(ground, row[(place + 1) % row.length], row.join(" ")));
+  }
+  // What looks well mixed already stays as it came, and so does what cannot be mixed.
+  assert.equal(mixed("ochre teal parchment oxblood night").join(" "), "ochre teal parchment oxblood night");
+  assert.deepEqual([mixed("ochre ochre"), mixed("night")], [["ochre", "ochre"], ["night"]]);
 });
 
 test("a label stands beside a head or above it, never on it", () => {

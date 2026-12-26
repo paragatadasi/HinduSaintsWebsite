@@ -3,7 +3,6 @@ status: draft
 title: "Learn to type and *make tea*"
 subtitle: "A young teacher sailed from South Africa to meet Swami Sivananda, and was not given the teaching he expected."
 form: read
-over: Rishikesh
 ground: parchment
 picture: /art/posters/learn-to-type-and-make-tea.webp
 saints: [sri-sahajananda-saraswati-2]

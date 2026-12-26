@@ -5,12 +5,12 @@
 import "server-only";
 import type { Route } from "next";
 import { chaptersOf } from "@/lib/design/anchors";
-import { leaningName } from "@/lib/design/names";
+import { labelOf, leaningName } from "@/lib/design/names";
 import { isPreview } from "@/lib/stage";
 import { readShelves } from "./files";
-import type { Around, Collection, Essay, Line, Pilgrimage, Place, Profile, Reading, Ref, Relation, Saint, Story, Text, Tradition } from "./records";
+import type { Around, Circle, Collection, Essay, Line, Pilgrimage, Place, Profile, Reading, Ref, Relation, Saint, Story, Text, Tradition } from "./records";
 import type { DateOf, Ground, Picture, RelationKind, Source } from "./schema";
-import { clock, firstWords, minutesFor, named, plainText, sentences, withNotes } from "./text";
+import { clock, firstWords, inAlphabet, minutesFor, named, plainText, sentences, withNotes } from "./text";
 
 export type Library = ReturnType<typeof buildLibrary>;
 
@@ -101,7 +101,7 @@ export function buildLibrary(drafts = isPreview, { archive, editorial, art: desc
       source: note?.source,
       draft: !record && note?.status === "draft"
     }];
-  }).toSorted(([one, left], [other, right]) => (placeNotes.get(one)?.order ?? 999) - (placeNotes.get(other)?.order ?? 999) || left.name.localeCompare(right.name, "en")));
+  }).toSorted(([, left], [, right]) => inAlphabet(left.name, right.name)));
 
   const traditions = new Map([...names.traditions].map(([slug, name]): Tradition => {
     const [record, note] = [archive.traditions.find((tradition) => tradition.slug === slug), traditionNotes.get(slug)];
@@ -121,18 +121,18 @@ export function buildLibrary(drafts = isPreview, { archive, editorial, art: desc
       source: note?.source,
       draft: !record && note?.status === "draft"
     };
-  }).toSorted((left, right) => (traditionNotes.get(left.slug)?.order ?? 999) - (traditionNotes.get(right.slug)?.order ?? 999) || left.name.localeCompare(right.name, "en")).map((tradition) => [tradition.slug, tradition]));
+  }).toSorted((left, right) => inAlphabet(left.name, right.name)).map((tradition) => [tradition.slug, tradition]));
 
   const around = (note: { saints: string[]; places: string[]; traditions: string[] }): Around => ({ saints: pick(saints, note.saints), places: pick(places, note.places), traditions: pick(traditions, note.traditions) });
 
   // Readings name each other, so all of them are made before they are connected.
-  const stories = new Map(shown(editorial.stories).map((note): [string, Story] => [note.slug, {
+  const stories = new Map(shown(editorial.stories).toSorted((left, right) => inAlphabet(left.title, right.title)).map((note): [string, Story] => [note.slug, {
     ...around(note),
     slug: note.slug,
     href: `/stories/${note.slug}` as Route,
     kind: note.form === "watch" ? "Film" : "Story",
     title: note.title,
-    over: note.over,
+    over: labelOf(saints.get(note.saints[0])?.shortName ?? "") || undefined,
     promise: note.form === "watch" ? `Watch · ${clock(note.film!.seconds)}` : `Read · ${minutesFor(note.body)} min`,
     opening: note.subtitle ?? firstWords(note.body),
     ground: note.ground,
@@ -223,7 +223,7 @@ export function buildLibrary(drafts = isPreview, { archive, editorial, art: desc
   const relations = relationsOf(saints, archive.saints, shown(editorial.relations));
   // Nobody stands in the sky without a thread. A circle waits until everybody in it has one on this stage.
   const connected = new Set(relations.flatMap(({ between }) => between));
-  const circles = shown(editorial.circles).filter((circle) => circle.saints.every((slug) => connected.has(slug))).map(({ slug, title, note, saints: members }) => ({ slug, title, note, saints: members }));
+  const circles: Circle[] = shown(editorial.circles).filter((circle) => circle.saints.every((slug) => connected.has(slug))).map(({ slug, title, note, heart, major, saints: members }) => ({ slug, title, note, heart, major, saints: members })).toSorted((left, right) => inAlphabet(left.title, right.title));
 
   const replaced = new Set(Object.values(described).flatMap(({ replaces }) => replaces ?? []));
 

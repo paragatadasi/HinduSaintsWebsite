@@ -10,6 +10,7 @@ import { Poster } from "@/components/pictures/poster";
 import { PullQuote } from "@/components/reading/pull-quote";
 import { Lean } from "@/components/type/lean";
 import { SectionHead } from "@/components/type/section-head";
+import { assorted } from "@/lib/design/assortment";
 import { plain } from "@/lib/design/titles";
 import { getArt, getCollections, getEssays, getExperiences, getGreeting, getSaint, getStories, type Reading, type Story } from "@/lib/library";
 import { shared } from "@/lib/share";
@@ -61,7 +62,7 @@ export default async function HomePage() {
       {stories.length > 0 && (
         <Band>
           <SectionHead title="Stories"><Action href="/stories" tone="accent">All stories</Action></SectionHead>
-          <StoryDeck stories={stories.toSorted(newestFirst).slice(0, MOST).map(cardOf)} />
+          <StoryDeck stories={assorted(stories.toSorted(newestFirst).slice(0, MOST)).map(cardOf)} />
         </Band>
       )}
 
@@ -97,7 +98,7 @@ export default async function HomePage() {
 /** With more names than this, the posters beside them would be out of sight. The others are on Stories. */
 const NAMES = 7;
 
-/** Two dozen posters are enough to look through. All of them are on Stories, in the same order. */
+/** The newest two dozen are enough to look through, mixed by colour. All of them are on Stories. */
 const MOST = 24;
 const newestFirst = (left: Story, right: Story) => (right.posted ?? "").localeCompare(left.posted ?? "");
 

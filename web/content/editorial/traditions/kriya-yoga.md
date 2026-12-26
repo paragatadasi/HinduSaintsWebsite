@@ -10,7 +10,6 @@ summary: |-
   The tree of Kriya Yoga has a branch for each soul.
 saints: [mahavatar-kriya-babaji, sri-lahiri-mahasaya]
 places: [amarnath]
-order: 5
 source:
   title: Hindu Saints, 24 November 2026
   href: https://www.instagram.com/p/DgH01I-DXl3/

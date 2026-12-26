@@ -15,7 +15,7 @@ const VIEWS = [
 
 type View = (typeof VIEWS)[number]["value"];
 
-/** Every story and film, newest first. The posters are made on the server. */
+/** Every story and film, in the order of the alphabet. The posters are made on the server. */
 export function StoryWall({ stories }: { stories: Array<Findable & { key: string; film: boolean; card: ReactNode }> }) {
   const [view, setView] = useState<View>("all-stories");
 

@@ -3,7 +3,6 @@ status: draft
 title: "Twenty-five *questions*"
 subtitle: "Samarth Ramdas asked a young widow whether she understood her book, and she had some questions for him."
 form: read
-over: Vena Bai
 ground: forest
 picture: /art/posters/twenty-five-questions.webp
 saints: [sri-vena-bai-swami, sri-samarth-ramdas]

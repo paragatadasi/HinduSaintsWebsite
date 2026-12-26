@@ -161,12 +161,13 @@ const People = z.object({
 
 export const StoryNote = People.extend(Origin.shape).extend({
   status: Status,
+  /** Whose story it is comes first. The poster carries this name. */
+  saints: z.array(Slug).min(1),
   title: Title,
   subtitle: z.string().optional(),
   /** The poster promises one of the two, and the page keeps the promise. */
   form: z.enum(["read", "watch"]),
-  /** The line in small capitals on the poster: whose story, or where. */
-  over: z.string().optional(),
+  /** The main colour of the poster. It decides which posters may hang beside it (lib/design/assortment.ts). */
   ground: Ground,
   picture: ArtPath,
   film: Film.optional(),
@@ -210,8 +211,7 @@ export const PlaceNote = Origin.extend({
   /** One or two sentences for the map and the print. */
   summary: z.string().optional(),
   saints: z.array(Slug).default([]),
-  traditions: z.array(Slug).default([]),
-  order: z.number().int().optional()
+  traditions: z.array(Slug).default([])
 });
 
 export const TraditionNote = Origin.extend({
@@ -226,8 +226,7 @@ export const TraditionNote = Origin.extend({
   ground: Ground.optional(),
   summary: z.string().optional(),
   saints: z.array(Slug).default([]),
-  places: z.array(Slug).default([]),
-  order: z.number().int().optional()
+  places: z.array(Slug).default([])
 });
 
 /**
@@ -250,12 +249,16 @@ export const RelationNote = z.object({
   source: Source.optional()
 });
 
-/** A way to filter the network. Membership never proves that two people met. */
+/** A tradition, a place or an idea that some lives share. Membership never proves that two people met. */
 export const CircleNote = z.object({
   slug: Slug,
   status: Status,
   title: z.string().min(1),
   note: z.string().optional(),
+  /** Whose face stands for the circle where all lives are seen at once. Without one, only the saints in it lead there. */
+  heart: Slug.optional(),
+  /** One of the few that are seen first, and larger. */
+  major: z.boolean().optional(),
   saints: z.array(Slug).min(2)
 });
 

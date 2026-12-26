@@ -30,7 +30,7 @@ export default async function StoriesPage() {
           {essays.length > 0 && <JournalLine essays={essays} />}
         </Band>
       )}
-      {stories.length > 0 && <StoryWall stories={stories.toSorted(newestFirst).map((story) => ({ ...findable(story), key: story.slug, film: story.kind === "Film", card: <Morph of="reading" slug={story.slug}><Poster reading={story} sizes="(width < 720px) 45vw, 20rem" /></Morph> }))} />}
+      {stories.length > 0 && <StoryWall stories={stories.map((story) => ({ ...findable(story), key: story.slug, film: story.kind === "Film", card: <Morph of="reading" slug={story.slug}><Poster reading={story} sizes="(width < 720px) 45vw, 20rem" /></Morph> }))} />}
     </>
   );
 }
@@ -41,8 +41,6 @@ const NothingYet = () => (
     <Action href="/saints" arrow="right" tone="accent">Meet the saints</Action>
   </Empty>
 );
-
-const newestFirst = (left: Story, right: Story) => (right.posted ?? "").localeCompare(left.posted ?? "");
 
 /** Somebody may remember the title, whose story it is, or where it happens. */
 const findable = ({ title, over, saints, places, traditions }: Story) => ({

@@ -4,6 +4,7 @@
     "status": "published",
     "title": "Five Perfect Masters",
     "note": "Meher Baba named five Perfect Masters of his time. His own meetings with them connect these five lives.",
+    "heart": "sri-meher-baba",
     "saints": [
       "sri-shirdi-sai-baba",
       "sri-hazrat-babajan",
@@ -17,7 +18,8 @@
     "slug": "dattatreya",
     "status": "published",
     "title": "Dattatreya",
-    "note": "The five portraits with a second ring are revered as forms of Dattatreya. Narayan Maharaj and Rang Avadhoot belong to this circle through their devotion.",
+    "note": "Five of these lives are revered as forms of Dattatreya. Narayan Maharaj and Rang Avadhoot belong to this circle through their devotion.",
+    "heart": "dattatreya-girnar",
     "saints": [
       "sri-shirdi-sai-baba",
       "swami-samarth-maharaj",
@@ -57,6 +59,264 @@
       "sri-sai-leela-amma",
       "sri-sathya-sai-baba",
       "sri-swami-kaleshwar"
+    ]
+  },
+  {
+    "slug": "the-sai-tradition",
+    "status": "draft",
+    "title": "The Sai tradition",
+    "note": "Devotees who lived beside Shirdi Sai Baba, and others whose bond with him began long after he left his body.",
+    "heart": "sri-shirdi-sai-baba",
+    "major": true,
+    "saints": [
+      "sri-shirdi-sai-baba",
+      "shama",
+      "mahalsapati",
+      "tatya",
+      "bayajibai",
+      "nanavalli",
+      "nanasaheb-chandorkar",
+      "das-ganu",
+      "kakasaheb-dixit",
+      "laxmibai-shinde",
+      "sri-upasani-maharaj",
+      "sri-sai-leela-amma",
+      "sri-sathya-sai-baba",
+      "sri-swami-kaleshwar"
+    ]
+  },
+  {
+    "slug": "the-varkari-saints",
+    "status": "draft",
+    "title": "The Varkari saints",
+    "note": "Saints who walked to Vitthala in Pandharpur. More than three hundred years lie between Dnyaneshwar and Tukaram.",
+    "heart": "sri-gyaneshwar",
+    "major": true,
+    "saints": [
+      "sri-gyaneshwar",
+      "nivruttinath",
+      "muktabai",
+      "sri-namdev-maharaj",
+      "sant-sri-gora-kumbhar",
+      "sri-janabai",
+      "chokhamela",
+      "sri-kanhopatra-of-pandharpur",
+      "sri-narahari-sonar-maharaj",
+      "visoba-khechar",
+      "sri-eknath-maharaj",
+      "sri-tukaram",
+      "sri-bahina-bai",
+      "sri-jaganade-maharaj"
+    ]
+  },
+  {
+    "slug": "gaudiya-vaishnavas",
+    "status": "draft",
+    "title": "Gaudiya Vaishnavas",
+    "note": "Chaitanya Mahaprabhu, the companions who knew him, and teachers who carried his path on into the twentieth century.",
+    "heart": "sri-chaitanya-mahaprabhu",
+    "major": true,
+    "saints": [
+      "sri-chaitanya-mahaprabhu",
+      "sri-nityananda-prabhu",
+      "sri-haridas-thakur",
+      "rupa-goswami",
+      "sri-jiva-goswami",
+      "sri-gopala-bhatta-goswami",
+      "lokanath-goswami",
+      "swarupa-damodara-goswami",
+      "sri-jagadananda-pandit",
+      "sri-vishnupriya-devi",
+      "sri-srinivasa-acharya",
+      "sri-jagannath-das-babaji",
+      "sri-gaura-kishor-das-babaji",
+      "bhaktisiddhanta-sarasvati-thakura-goswami",
+      "a-c-bhaktivedanta-swami-prabhupada"
+    ]
+  },
+  {
+    "slug": "saints-of-vraj",
+    "status": "draft",
+    "title": "Saints of Vraj",
+    "note": "Poets and teachers who found Krishna in the land of his childhood, around Vrindavan and Govardhan.",
+    "heart": "sri-surdasji",
+    "saints": [
+      "sri-surdasji",
+      "vallabhacharya",
+      "paramananda-dasa",
+      "sri-hit-harivansh",
+      "rupa-goswami",
+      "sri-jiva-goswami",
+      "sri-gopala-bhatta-goswami",
+      "sri-chaitanya-mahaprabhu"
+    ]
+  },
+  {
+    "slug": "the-ramakrishna-order",
+    "status": "draft",
+    "title": "The Ramakrishna Order",
+    "note": "Ramakrishna and Sarada Devi with four who were close to them: two monks, a niece, and the householder who wrote down his words.",
+    "heart": "sri-paramahansa-ramakrishna-2",
+    "major": true,
+    "saints": [
+      "sri-paramahansa-ramakrishna-2",
+      "sri-sarada-devi",
+      "sri-swami-vivekananda",
+      "swami-brahmananda",
+      "sri-mahendranath-gupta",
+      "sri-lakshmi-mani-devi"
+    ]
+  },
+  {
+    "slug": "kriya-yoga",
+    "status": "draft",
+    "title": "Kriya Yoga",
+    "note": "Mahavatar Babaji, Lahiri Mahasaya, and those who carried Kriya Yoga on after them, in India and in the West.",
+    "heart": "sri-paramahamsa-yogananda",
+    "saints": [
+      "sri-paramahamsa-yogananda",
+      "sri-lahiri-mahasaya",
+      "mahavatar-kriya-babaji",
+      "sri-swami-sriyukteshwar-giri",
+      "sri-swami-kriyananda",
+      "sri-hariharananda-giri",
+      "sri-swami-keshavanandji",
+      "sri-durga-mata",
+      "sri-yogi-s-a-a-ramaiah",
+      "sri-motilal-mukhabadhyay-mukarji"
+    ]
+  },
+  {
+    "slug": "the-sikh-gurus",
+    "status": "draft",
+    "title": "The Sikh Gurus",
+    "note": "Eight of the ten Gurus, with Baba Sri Chand, the son of Guru Nanak, and Mata Sahib Kaur, the mother of the Khalsa.",
+    "heart": "guru-nanak-dev-ji",
+    "major": true,
+    "saints": [
+      "guru-nanak-dev-ji",
+      "guru-angad-dev-ji",
+      "sri-guru-amar-das-ji-amritsar",
+      "guru-ram-das-ji",
+      "sri-guru-arjan-dev-ji",
+      "sri-guru-hargobind-ji-amritsar",
+      "guru-tegh-bahadur-ji",
+      "sri-guru-gobind-singh-ji-patna-bihar",
+      "baba-sri-chand",
+      "mata-sahib-kaur-ji"
+    ]
+  },
+  {
+    "slug": "divine-encounters",
+    "status": "draft",
+    "title": "Divine encounters",
+    "note": "Saints who met Anandamayi Ma, and the meetings people still tell of.",
+    "heart": "sri-anandamoyi-ma",
+    "major": true,
+    "saints": [
+      "sri-anandamoyi-ma",
+      "sri-mirra-alfassa",
+      "sri-paramahamsa-yogananda",
+      "swami-ramdas",
+      "sri-indira-devi",
+      "sri-dadaji-dilip-kumar-roy",
+      "sri-swami-chidananda-saraswati",
+      "sri-swami-chinmayananda",
+      "sri-durga-mata",
+      "sri-sitaramdas-omkarnath",
+      "sri-ram-thakur",
+      "sri-neem-karoli-baba",
+      "sri-swami-shivananda-saraswati",
+      "sri-sri-kiranchand-darveshji",
+      "sri-vishudhanand-paramahamsa",
+      "gopinath-kaviraj",
+      "sri-108-ganga-mataji",
+      "sri-swami-kriyananda"
+    ]
+  },
+  {
+    "slug": "at-arunachala",
+    "status": "draft",
+    "title": "At Arunachala",
+    "note": "Lives drawn to the holy hill of Tiruvannamalai. Some came for a few days, others stayed. Not all of them met.",
+    "heart": "sri-ramana-maharishi",
+    "saints": [
+      "sri-ramana-maharishi",
+      "sri-avadhuta-pitchamma",
+      "sri-avadoota-swami-pranavananda",
+      "sri-sri-sri-avatar-digambar-bhagavan-ramakrishnananda",
+      "sadguru-sri-gnanananda-giri",
+      "abhishiktananda",
+      "swami-ramdas",
+      "arunagirinathar",
+      "sri-swami-shivananda-saraswati",
+      "sri-paramahamsa-yogananda",
+      "sri-dadaji-dilip-kumar-roy",
+      "sri-swami-chidananda-saraswati",
+      "sri-swami-chinmayananda"
+    ]
+  },
+  {
+    "slug": "poets-of-bhakti",
+    "status": "draft",
+    "title": "Poets of bhakti",
+    "note": "They sang of God in the language of the people. Old accounts name Ramananda as the teacher of Kabir and Ravidas.",
+    "heart": "sri-kabir-devji",
+    "saints": [
+      "sri-kabir-devji",
+      "sri-ravidas",
+      "ramananda",
+      "mirabai",
+      "sri-dadu-dayal-ji",
+      "sri-narsinh-mehta",
+      "sant-sri-morar-saheb"
+    ]
+  },
+  {
+    "slug": "songs-of-the-south",
+    "status": "draft",
+    "title": "Songs of the South",
+    "note": "Composers of southern India, from Annamacharya to Tyagaraja. Their songs are still sung in temples and concert halls.",
+    "heart": "tyagaraja",
+    "saints": [
+      "tyagaraja",
+      "purandara-dasa",
+      "sri-annamacharua-of-tirumala",
+      "sri-bhakta-ramadasu",
+      "shyama-shastri",
+      "matrusri-tarigonda-vengamamba",
+      "vyasatirtha"
+    ]
+  },
+  {
+    "slug": "in-kumaon",
+    "status": "draft",
+    "title": "In Kumaon",
+    "note": "Saints of the Himalayan foothills around Nainital. Neem Karoli Baba built his ashram at Kainchi, where Sombari Baba had lived before him.",
+    "heart": "sri-neem-karoli-baba",
+    "saints": [
+      "sri-neem-karoli-baba",
+      "sri-sombari-baba",
+      "sri-haidakhan-babaji",
+      "baba-hari-dass",
+      "sri-mahendra-das-baba"
+    ]
+  },
+  {
+    "slug": "divine-partnerships",
+    "status": "draft",
+    "title": "Divine partnerships",
+    "note": "Four marriages. In each of them, two people recognised the Divine in one another.",
+    "heart": "sri-vijay-krishna-goswami",
+    "saints": [
+      "sri-vijay-krishna-goswami",
+      "sri-yogmaya-devi",
+      "sri-paramahansa-ramakrishna-2",
+      "sri-sarada-devi",
+      "sri-anandamoyi-ma",
+      "sri-ramani-mohan-chakrabarti-later-bholanath",
+      "swami-asimananda-saraswati-thakur",
+      "shree-shree-sailabala-devi"
     ]
   }
 ]

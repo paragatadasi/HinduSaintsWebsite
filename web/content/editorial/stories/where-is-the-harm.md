@@ -3,7 +3,6 @@ status: draft
 title: "Where is *the harm?*"
 subtitle: "Vijay Krishna had stopped believing in a God with form, until that God came and asked him for gold ornaments."
 form: read
-over: Vijay Krishna Goswami
 ground: night
 picture: /art/posters/where-is-the-harm.webp
 saints: [sri-vijay-krishna-goswami]

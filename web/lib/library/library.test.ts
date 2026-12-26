@@ -1,9 +1,11 @@
 /** Reads the real content, because the promise is about that: what an editor has not published never leaves the preview. */
 import assert from "node:assert/strict";
 import { test } from "node:test";
+import { labelOf } from "@/lib/design/names";
 import { buildLibrary, profileOf } from "./build";
 import { readShelves } from "./files";
 import { ArchiveSaint } from "./schema";
+import { inAlphabet } from "./text";
 
 const { archive, editorial, art } = readShelves();
 const live = buildLibrary(false);
@@ -43,6 +45,23 @@ test("not one word of a draft is on the live stage, unless something published s
 test("every address the library hands out leads to one of its own records", () => {
   for (const [address, line] of live.lines) assert.equal(address, line.href);
   for (const saint of live.saints.values()) for (const { href } of [...saint.places, ...saint.traditions]) assert.ok(live.lines.has(href), `${saint.slug} names ${href}`);
+});
+
+test("a story carries the name of its first saint, never that of a place", () => {
+  const { stories, saints, places } = buildLibrary(true);
+  const placeNames = new Set([...places.values()].map(({ name }) => name));
+  for (const { slug, saints: [first] } of editorial.stories) {
+    const { over } = stories.get(slug)!;
+    assert.equal(over, labelOf(saints.get(first)!.shortName));
+    assert.ok(!placeNames.has(over!), slug);
+  }
+});
+
+test("lists stand in the order of the alphabet, as in a library: The, A and An do not count", () => {
+  assert.deepEqual(["Two *peacocks*", "The jug of *fragrant oil*", "Karmabai’s *khichari*", "A song", "An ant", "Theatre"].toSorted(inAlphabet), ["An ant", "The jug of *fragrant oil*", "Karmabai’s *khichari*", "A song", "Theatre", "Two *peacocks*"]);
+  const { stories, places, traditions } = buildLibrary(true);
+  const titles = [[...stories.values()].map(({ title }) => title), [...places.values()].map(({ name }) => name), [...traditions.values()].map(({ name }) => name)];
+  for (const shelf of titles) assert.deepEqual(shelf, shelf.toSorted(inAlphabet));
 });
 
 test("a saint with nothing but a name still has a profile", () => {

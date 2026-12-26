@@ -3,7 +3,6 @@ status: draft
 title: "The secret *he shouted*"
 subtitle: "Ramanuja promised to keep the mantra to himself, then climbed the temple steps and gave it to everyone."
 form: read
-over: Sri Ramanujacharya
 ground: oxblood
 picture: /art/posters/the-secret-he-shouted.webp
 saints: [sri-ramanujacharya]
