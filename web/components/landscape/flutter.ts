@@ -5,7 +5,7 @@
 export function flutter(canvas: HTMLCanvasElement, cloth: HTMLImageElement, time: number) {
   const context = canvas.getContext("2d");
   if (!context || !cloth.complete || !cloth.naturalWidth) return;
-  const { width, height } = canvas, strips = 105, wide = width / strips, part = cloth.naturalWidth / strips;
+  const { width, height } = canvas, strips = Math.min(105, Math.ceil(width / 5)), wide = width / strips, part = cloth.naturalWidth / strips;
   context.clearRect(0, 0, width, height);
   for (let index = 0; index < strips; index += 1) {
     const along = index / strips, wave = along * 7.2 - time * 0.0034;

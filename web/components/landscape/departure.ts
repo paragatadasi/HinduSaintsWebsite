@@ -11,6 +11,14 @@ export type Departure = {
   box: DOMRect;
   /** On Home its words become the words of the page: the small line, the title, and the size of its letters in pixels. */
   words?: { over: DOMRect; title: DOMRect; size: number };
+  /** Every picture that was on the page, and the file the browser had chosen for it. The next page shows that until its own is there. */
+  pictures?: Map<string, string>;
+};
+
+/** Which picture an image shows, in whatever size. */
+export const nameOf = ({ currentSrc, src }: HTMLImageElement) => {
+  const { pathname, searchParams } = new URL(currentSrc || src);
+  return searchParams.get("url") ?? pathname;
 };
 
 /** Somebody who waits longer than this has forgotten the picture. */
@@ -18,7 +26,8 @@ const PATIENCE = 6000;
 let last: { departure: Departure; at: number } | undefined;
 
 export const depart = (departure: Departure) => {
-  last = { departure, at: performance.now() };
+  const pictures = new Map([...document.images].filter(({ complete, currentSrc }) => complete && currentSrc).map((image) => [nameOf(image), image.currentSrc]));
+  last = { departure: { ...departure, pictures }, at: performance.now() };
 };
 
 export function arriveAt(slug: string) {

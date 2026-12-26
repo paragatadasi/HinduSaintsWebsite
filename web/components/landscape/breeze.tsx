@@ -1,0 +1,56 @@
+"use client";
+
+import { useLayoutEffect, useRef, type ComponentProps } from "react";
+import { flutter } from "./flutter";
+
+/** Milliseconds. Nobody waits longer for the last piece of a scene. */
+const PATIENCE = 1500;
+
+/**
+ * The air in a painted scene that nobody walks through, such as the one in an arch. The scene says data-here once all of its
+ * pictures can be shown, and data-live while somebody can see it: then its flag flies and everything in it moves by itself.
+ */
+export function Breeze(props: ComponentProps<"span">) {
+  const scene = useRef<HTMLSpanElement>(null);
+
+  useLayoutEffect(() => {
+    const element = scene.current!, canvas = element.querySelector("canvas"), cloth = new Image(), calm = matchMedia("(prefers-reduced-motion: reduce)");
+    let request = 0, last = 0, gone = false;
+    const pictures = [...element.querySelectorAll("img")];
+    for (const picture of pictures) picture.loading = "eager";
+    if (canvas) {
+      canvas.width = Math.min(840, Math.round(canvas.clientWidth * Math.max(2, devicePixelRatio)));
+      canvas.height = canvas.width / 2;
+      cloth.src = canvas.dataset.cloth!;
+      pictures.push(cloth);
+    }
+    const show = () => {
+      if (gone) return;
+      if (canvas) flutter(canvas, cloth, last);
+      element.setAttribute("data-here", "");
+    };
+    const late = setTimeout(show, PATIENCE);
+    void Promise.all(pictures.map((picture) => picture.decode().catch(() => undefined))).then(show);
+
+    const wave = (now: number) => {
+      request = requestAnimationFrame(wave);
+      if (now - last > 30) flutter(canvas!, cloth, last = now);
+    };
+    const sight = new IntersectionObserver((entries) => {
+      const seen = entries.at(-1)!.isIntersecting;
+      element.toggleAttribute("data-live", seen);
+      cancelAnimationFrame(request);
+      if (seen && canvas && !calm.matches) request = requestAnimationFrame(wave);
+    });
+    sight.observe(element);
+    return () => {
+      gone = true;
+      clearTimeout(late);
+      sight.disconnect();
+      cancelAnimationFrame(request);
+      element.removeAttribute("data-live");
+    };
+  }, []);
+
+  return <span ref={scene} aria-hidden {...props} />;
+}

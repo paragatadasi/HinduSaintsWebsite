@@ -1,26 +1,34 @@
 import type { Metadata } from "next";
+import { Doorway } from "@/components/landscape/doorway";
 import { Arch } from "@/components/pictures/arch";
+import { Picture } from "@/components/pictures/picture";
 import { PageOpening } from "@/components/type/page-opening";
+import { hasGuest } from "@/lib/design/landscape";
 import { vars } from "@/lib/design/vars";
 import { getExperiences } from "@/lib/library";
+import { Theatre } from "./theatre";
 import styles from "./theatre.module.css";
 
 export async function generateMetadata(): Promise<Metadata> {
   const experiences = await getExperiences();
-  return { title: "Experiences", description: `${experiences.map(({ invitation }) => invitation).join(". ")}.` };
+  return { title: "Experiences", description: `${experiences.map(({ action }) => action).join(". ")}.` };
 }
 
-/** The paper theatre: every door on one stage, and nothing else. */
+/** The paper theatre: every door on one stage, in the order of a day, and nothing else. The two pilgrimages are alive in theirs. */
 export default async function ExperiencesPage() {
   const experiences = await getExperiences();
   return (
-    <>
+    <div className={styles.theatre}>
       <PageOpening title="Experiences" />
-      <ul className={`page ${styles.stage}`}>
-        {experiences.map(({ slug, href, title, invitation, arch }, index) => (
-          <li key={slug} style={vars({ "--place": index })}><Arch title={title} href={href} picture={arch} action={invitation} sizes="(width < 720px) 45vw, 20rem" /></li>
+      <Theatre>
+        {experiences.map(({ slug, href, title, action, print, arch = print }, index) => (
+          <li key={slug} style={vars({ "--place": index })}>
+            <Arch title={title} href={href} action={action}>
+              {hasGuest(slug) ? <Doorway to={slug} /> : <Picture of={arch} fill sizes="(width < 720px) 36vw, 20vw" first decorative />}
+            </Arch>
+          </li>
         ))}
-      </ul>
-    </>
+      </Theatre>
+    </div>
   );
 }

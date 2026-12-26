@@ -1,78 +1,120 @@
 "use client";
 
 import clsx from "clsx";
-import { useLayoutEffect, useRef, useState, type KeyboardEvent, type ReactNode, type UIEvent } from "react";
+import { useLayoutEffect, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
+import { Action } from "@/components/actions/action";
 import { Icon } from "@/components/icon";
-import { Way } from "@/components/movement/way";
-import type { PageGround, Picture } from "@/lib/library/schema";
+import { depart } from "@/components/landscape/departure";
+import { Lean } from "@/components/type/lean";
+import { hasGuest } from "@/lib/design/landscape";
 import styles from "./panorama.module.css";
+import { runDay } from "./run";
 
-export type World = {
-  key: string;
-  name: string;
-  /** The hour its picture shows: "Dusk". */
+/** An experience, and the hour of the day at which somebody passes it. */
+export type Stop = {
+  slug: string;
+  href: string;
+  hour: number;
+  /** "Dawn", and the short name: "Eight temples". */
   time: string;
-  /** The same landscape as a small round print. */
-  print: Picture;
-  ground: PageGround;
-  sky?: string;
-  /** Its landscape, and its words. */
-  panel: ReactNode;
+  name: string;
+  title: string;
+  lines: string;
+  action: string;
+  print: ReactNode;
+};
+
+type Props = {
+  stops: Stop[];
+  /** The painted day (day.tsx). */
+  children: ReactNode;
 };
 
 /**
- * Worlds side by side in one window. The browser itself scrolls it and lets it come to rest, so a finger and a trackpad
- * work as they do everywhere. The way above only follows the position.
+ * One landscape that goes from dawn to night and closes on itself, with an experience at every hour. It follows a finger and
+ * a trackpad, the arrow keys, the round prints above it and its own button. The script beside this file moves it.
  */
-export function Panorama({ worlds }: { worlds: World[] }) {
-  const strip = useRef<HTMLOListElement>(null);
-  const [index, setIndex] = useState(0);
-  const count = worlds.length;
-  const turnTo = (position: number) => strip.current?.scrollTo({ left: position * strip.current.clientWidth });
+export function Panorama({ stops, children }: Props) {
+  const [chosen, setChosen] = useState(0);
+  const day = useRef<ReturnType<typeof runDay>>(null);
+  const at = useRef(0);
+  const frame = useRef<HTMLDivElement>(null);
+  const route = useRef<HTMLUListElement>(null);
+  const count = stops.length;
+  const focus = (index: number) => route.current?.querySelectorAll("button")[index].focus({ preventScroll: true });
 
-  // Somebody who comes back finds the window where it was. Firefox forgets that while the page is hidden.
-  const left = useRef(0);
   useLayoutEffect(() => {
-    strip.current?.scrollTo({ left: left.current, behavior: "instant" });
-  }, []);
-  const onScroll = ({ currentTarget: { scrollLeft, clientWidth } }: UIEvent) => {
-    left.current = scrollLeft;
-    setIndex(Math.round(scrollLeft / clientWidth));
-  };
+    const element = frame.current!;
+    const running = runDay(element, {
+      stops: stops.map(({ hour }) => hour),
+      at: at.current,
+      onChoose: (index) => {
+        // Whoever was in the words that leave goes on from the way above them.
+        if (document.activeElement?.closest("[data-words]") && element.contains(document.activeElement)) focus(index);
+        at.current = index;
+        setChosen(index);
+      }
+    });
+    day.current = running;
+    return running.end;
+  }, [stops]);
 
-  /** On to the next world, and after the last one to the first. The keyboard goes along, to the same place in it. */
-  const turn = (by: number) => {
-    const position = (index + by + count) % count;
-    const at = document.activeElement;
-    turnTo(position);
-    if (at && strip.current?.contains(at)) strip.current.children[position].querySelector<HTMLElement>(at.tagName)?.focus({ preventScroll: true });
-  };
   const onKeyDown = (event: KeyboardEvent) => {
-    const by = { ArrowRight: 1, ArrowLeft: -1 }[event.key];
-    if (!by || event.altKey || event.ctrlKey || event.metaKey) return;
+    if (event.altKey || event.ctrlKey || event.metaKey) return;
+    const index = { ArrowRight: (chosen + 1) % count, ArrowLeft: (chosen - 1 + count) % count, Home: 0, End: count - 1 }[event.key];
+    if (index === undefined) return;
     event.preventDefault();
-    turn(by);
+    if (event.key.startsWith("Arrow")) day.current?.turn(event.key === "ArrowRight" ? 1 : -1);
+    else day.current?.goTo(index);
+    focus(index);
   };
 
+  /** The page of a pilgrimage grows out of this window, and its words are these. */
+  const setOut = (slug: string) => {
+    const over = frame.current!.querySelector("h2")!, title = frame.current!.querySelectorAll("h3")[chosen];
+    depart({ to: slug, from: "panorama", box: frame.current!.getBoundingClientRect(), words: { over: over.getBoundingClientRect(), title: title.getBoundingClientRect(), size: Number.parseFloat(getComputedStyle(title).fontSize) } });
+  };
+
+  const next = stops[(chosen + 1) % count];
+  // The keys belong to everything in here, and each thing in here can be used without them.
+  /* oxlint-disable jsx-a11y/no-static-element-interactions */
   return (
-    <div className={styles.panorama}>
-      <div className={styles.way}>
-        <Way named label="Experiences" deck={{ count, at: index, index, turn, turnTo }} stops={worlds.map(({ key, name, time, print }) => ({ key, name, sign: time, picture: print }))} />
+    <div className={styles.panorama} onKeyDown={onKeyDown}>
+      <ul ref={route} className={styles.route} aria-label="Choose an experience">
+        {stops.map(({ slug, time, name, print }, index) => (
+          <li key={slug}>
+            <button type="button" className={styles.stop} aria-label={`${time}, ${name}`} aria-pressed={index === chosen} onClick={() => day.current?.goTo(index)}>
+              <span className={styles.print}>{print}</span>
+              <span><em>{time}</em>{name}</span>
+            </button>
+          </li>
+        ))}
+      </ul>
+
+      <div ref={frame} className={styles.window} data-ground="marigold">
+        {children}
+        <div className={styles.copy}>
+          <h2 className={`type-lead ${styles.over}`}><em>Experiences</em> <span className="accent">{two(chosen + 1)} / {two(count)}</span></h2>
+          <div className={styles.pages} aria-live="polite" aria-atomic="true">
+            {stops.map(({ slug, href, hour, title, lines, action, name }, index) => (
+              <div key={slug} className={clsx(styles.words, WIDTHS[hour])} data-words inert={index !== chosen} aria-hidden={index !== chosen}>
+                <h3 className={`type-hero ${styles.title}`}><Lean>{title}</Lean></h3>
+                <p className={styles.lines}>{lines}</p>
+                <Action href={href} line onNavigate={hasGuest(slug) ? () => setOut(slug) : undefined}>{action}<span className="unseen"> · {name}</span></Action>
+              </div>
+            ))}
+          </div>
+        </div>
+        <button type="button" className={`type-action ${styles.next}`} data-ground="paper" aria-label={`Next: ${next.name}`} onClick={() => day.current?.turn(1)}>
+          <span>Next<span className={styles.name}> · {next.name}</span></span>
+          <Icon name="arrow-right" />
+        </button>
       </div>
-      <ol ref={strip} className={styles.strip} onKeyDownCapture={onKeyDown} onScroll={onScroll}>
-        {worlds.map(({ key, ground, sky, panel }, position) => {
-          const { name } = worlds[(position + 1) % count];
-          return (
-            <li key={key} className={clsx(styles.world, sky)} data-ground={ground}>
-              {panel}
-              <button type="button" className={`type-action ${styles.next}`} aria-label={`Next: ${name}`} onClick={() => turn(1)}>
-                <span>Next<span className={styles.name}> · {name}</span></span>
-                <Icon name="arrow-right" />
-              </button>
-            </li>
-          );
-        })}
-      </ol>
     </div>
   );
 }
+
+const two = (value: number) => String(value).padStart(2, "0");
+
+/** What comes down on the right side of an hour, and how much room it leaves for the words. */
+const WIDTHS = [styles.besideTree, undefined, styles.besidePeacock, styles.besideLeaves];

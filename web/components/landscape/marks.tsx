@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import { vars } from "@/lib/design/vars";
 import styles from "./land.module.css";
 
@@ -7,8 +8,10 @@ export const Cuts = () => <span className={styles.cuts} data-cuts />;
 /** The paper itself, over everything. */
 export const Grain = () => <span className={styles.grain} />;
 
-/** The sun or the moon: a worn print with its light around it. Its color is --orb. */
-export const Orb = ({ moon }: { moon?: boolean }) => <span className={moon ? styles.moon : styles.sun} data-orb={moon ? "moon" : "sun"} />;
+/** The sun or the moon: a worn print with its light around it. Its color is `ink`, or --orb. Whoever stands in the sun lies inside of it. */
+export const Orb = ({ moon, ink, children }: { moon?: boolean; ink?: string; children?: ReactNode }) => (
+  <span className={moon ? styles.moon : styles.sun} data-orb={moon ? "moon" : "sun"} style={ink ? vars({ "--orb": ink }) : undefined}>{children}</span>
+);
 
 /** x, y, size, and by how many seconds each is ahead. */
 const TWINKLING = [
@@ -20,13 +23,18 @@ const TWINKLING = [
 
 export const STAR = "M0-9Q.6-.6 7 0Q.6 .6 0 9Q-.6 .6-7 0Q-.6-.6 0-9";
 
-/** The sky at night. Most stars are one picture, and two dozen of them twinkle. */
+/** The part of the sky that an upright window shows, to either side of its middle. */
+const UPRIGHT = 0.215;
+
+/** The sky at night. Most stars are one picture, and two dozen of them twinkle. Each of those is a drawing of its own, so the sky is never painted again. */
 export function Stars() {
   return (
     <span className={styles.stars} data-stars>
-      <svg viewBox="0 0 1600 700" preserveAspectRatio="xMidYMid slice" aria-hidden>
-        {TWINKLING.map(([x, y, size, ahead]) => <path key={`${x} ${y}`} d={STAR} transform={`translate(${x} ${y}) scale(${size})`} style={vars({ "--ahead": `${-ahead}s` })} />)}
-      </svg>
+      <span className={styles.twinkling}>
+        {TWINKLING.map(([x, y, size, ahead]) => (
+          <svg key={`${x} ${y}`} viewBox="-7 -9 14 18" style={vars({ "--x": `${x / 16}%`, "--y": `${y / 7}%`, "--size": size, "--ahead": `${-ahead}s` })} data-side={Math.abs(x / 1600 - 0.5) > UPRIGHT || undefined} aria-hidden><path d={STAR} /></svg>
+        ))}
+      </span>
     </span>
   );
 }

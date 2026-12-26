@@ -1,24 +1,20 @@
 /* ---------------------------------------------------------------- the river */
 
+/* The words stand in the sky of the picture, so what lies below them has its colour. */
+.river > * {
+  --surface: color-mix(in srgb, var(--star) 40%, var(--on-sun));
+}
+
 /* Wherever the picture has to be cut, the sun keeps away from the words. */
 .river img {
   object-position: 20% 55%;
 }
 
+/* On a phone the boat and the temples are both in it. */
 @media (width < 720px) {
-  /* The words stand in the sky of the picture, and the boat and the temples are both in it. */
-  .river > * {
-    --surface: color-mix(in srgb, var(--star) 50%, var(--raised));
-  }
-
   .river img {
     object-position: 81% 55%;
   }
-}
-
-/* "of the saints" is a line of its own at every size. */
-.title em {
-  display: block;
 }
 
 .first {
@@ -57,11 +53,4 @@
     align-items: center;
     justify-content: space-between;
   }
-}
-
-/* ---------------------------------------------------------------- stories */
-
-.stories {
-  display: grid;
-  gap: var(--space-6);
 }
