@@ -13,11 +13,6 @@
     margin-inline: auto;
   }
 
-  .page-wide {
-    width: min(100% - 2 * var(--gutter-wide), var(--width-page) + 2 * var(--gutter) - 2 * var(--gutter-wide));
-    margin-inline: auto;
-  }
-
   /* One column to read in. */
   .page-reading {
     width: min(100% - 2 * var(--gutter), var(--width-reading));

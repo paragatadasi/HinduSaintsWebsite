@@ -66,7 +66,7 @@
 
   .tucked:focus-within {
     position: absolute;
-    inset: var(--space-1) var(--gutter-wide);
+    inset: var(--space-1) var(--gutter);
     z-index: var(--layer-raised);
     width: auto;
     background-color: var(--surface);

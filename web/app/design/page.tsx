@@ -135,7 +135,7 @@ export default async function DesignPage() {
         items={[...wall.slice(0, 6), blank, ...wall.slice(6)].map((saint) => ({ key: saint.slug, title: saint.name, names: saint.alsoKnownAs, card: <Cover saint={saint} /> }))}
       />
 
-      <Band width="wide">
+      <Band>
         <SectionHead title="Every *poster*" />
         <ul className="wall-posters">{[...stories, ...collections].map((reading) => <li key={reading.href}><Poster reading={reading} /></li>)}</ul>
       </Band>
@@ -173,7 +173,7 @@ export default async function DesignPage() {
       <Stories readings={stories.slice(0, 1)} />
       <People saints={hard.slice(4, 6)} />
 
-      <Band width="wide"><Rail title="A *rail*">{stories.slice(0, 7).map((story) => <div key={story.slug} className={styles.onRail}><Poster reading={story} /></div>)}</Rail></Band>
+      <Band><Rail title="A *rail*">{stories.slice(0, 7).map((story) => <div key={story.slug} className={styles.onRail}><Poster reading={story} /></div>)}</Rail></Band>
       {many && <Band><Gallery title="A *gallery*" name={many.name} pictures={many.gallery} /></Band>}
 
       <Band>

@@ -46,7 +46,7 @@
     --space-10: clamp(4.5rem, 3.2rem + 5.333vw, 8rem); /*            72 → 128 */
 
     --gutter: clamp(1.5rem, 0.0143rem + 6.095vw, 5.5rem); /*         24 → 88, beside everything people read */
-    --gutter-wide: clamp(1rem, 0.1643rem + 3.429vw, 3.25rem); /*     16 → 52, beside rows that want to run on */
+    --gutter-wide: var(--gutter);
     --gap-wall: clamp(0.4375rem, 0.3098rem + 0.524vw, 0.7812rem); /*  7 → 12.5, between covers on a wall */
     --gap-cards: clamp(0.875rem, 0.4107rem + 1.905vw, 2.125rem); /*  14 → 34, between things to choose from */
 

@@ -23,7 +23,7 @@ export default async function StoriesPage() {
         {stories.length > 0 && <Action href="#all-stories" arrow="down" tone="accent">Browse all stories</Action>}
       </PageOpening>
       {(collections.length > 0 || essays.length > 0) && (
-        <Band width="wide">
+        <Band>
           {collections.length > 0 && <Rail title="Collections" id="collections">{collections.map((collection, index) => (
             <div key={collection.slug} className={styles.collection}><Morph of="reading" slug={collection.slug}><Poster reading={collection} sizes="(width < 720px) 52vw, 16rem" first={index < 5} /></Morph></div>
           ))}</Rail>}

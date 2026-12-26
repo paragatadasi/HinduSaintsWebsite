@@ -12,7 +12,7 @@
   grid-template: 1fr 1fr / 1fr auto;
   align-items: center;
   height: 100%;
-  padding-inline: var(--gutter-wide);
+  padding-inline: var(--gutter);
 }
 
 .brand {
@@ -103,10 +103,6 @@
 }
 
 @media (width >= 720px) {
-  .inside {
-    padding-inline: var(--gutter);
-  }
-
   .nav {
     justify-content: flex-start;
     gap: var(--space-7);
