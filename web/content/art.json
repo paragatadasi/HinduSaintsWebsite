@@ -2688,6 +2688,14 @@
     "focus": { "x": 38, "y": 60 },
     "note": "Painted for this site with an image model on 26 December 2026, in the manner of the study's prints. Not an old print. Building and landscape need a check against real pictures before publication."
   },
+  "/art/posters/stories/the-feast-for-two-worlds.webp": {
+    "width": 1200,
+    "height": 1800,
+    "alt": "Ramnath Aghori Baba, with a long white beard, large earrings and a crescent drawn on his forehead, looks straight at us. Painting.",
+    "kind": "painting",
+    "focus": { "x": 50, "y": 22 },
+    "note": "From the archive of hindusaints.org. Cut out of its background and printed in one ink on 26 December 2026. Nothing about the person was changed."
+  },
   "/art/prints/sri-ramanama-kshetram.webp": {
     "width": 1254,
     "height": 1254,

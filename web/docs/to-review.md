@@ -8,7 +8,8 @@ What came up while building, for the people who can answer it. A slug leads to i
 ### Before a draft is published
 
 The team approved the profiles and the connections on 25 December 2026, and 20 stories, one essay and one pilgrimage on the
-26th. Still drafts: 36 stories, 10 films, 30 essays, 15 collections, 1 pilgrimage, 28 places, 13 traditions and 13 circles.
+26th. Still drafts: 37 stories, 10 films, 30 essays, 15 collections, 1 pilgrimage, 28 places, 13 traditions and 13 circles, the
+pictures of 27 more places and 5 more traditions, and five lives, which wait outside the repository (`content/README.md`).
 Other drafts wait in `content/later/`.
 
 The editors read, change and approve them on a review page outside this repository. What they change comes back into
@@ -52,15 +53,15 @@ on the review page. This concerns more than one text:
 13 of the 17 circles in *Lives intertwined* are new and still drafts. Who belongs to one follows from the connections and the
 biographies, the titles and the sentences below them are new. Please look at these:
 
-- **The Sikh Gurus** shows eight of the ten. Guru Har Rai and Guru Har Krishan are not here yet.
+- **The Sikh Gurus** shows all ten. Guru Har Rai and Guru Har Krishan came last, with four connections that are drafts too.
 - **Divine partnerships** has four couples. Kuladananda Brahmachari, whom the week also told of, was a disciple and is not
   among them.
 - **The circle around Dattatreya** is published, and its second sentence is new: it had spoken of a ring in the drawing.
 
 ### The relations
 
-322 of the 361 were looked up on 25 December 2026. Each has a link to where it is told, and a second reader compared nearly
-all of them with their sources. They are published. This is left for a curator:
+326 of the 365 were looked up on 25 and 26 December 2026. Each has a link to where it is told, and a second reader compared nearly
+all of them with their sources. All are published but four between the Sikh Gurus. This is left for a curator:
 
 - **Tradition and history differ,** and the words say so. Is the tone right? Samarth Ramdas and Shivaji, Ramananda with
   Kabir and Ravidas, Guru Nanak with Kabir and Ravidas, Mirabai and Ravidas, Dnyaneshwar and Namdev, Surdas and
@@ -116,8 +117,9 @@ These need a change in the database of the live site, not here.
   wandering monk", "Calcutta or Master Mahasaya", "Addya Peth/ Chittagong OR Calcutta?".
 - **Places listed more than once,** which divides their saints: Puri five times, Pune, Navadwip, Bangalore and Bengaluru,
   Burdwan and Bardwan. "Puri/Navadwip" and "Rajkot / Virpur" are two towns each.
-- **211 of 272 places have no position,** so the map cannot show them. 256 have no region.
-- **Lives:** 217 of the 250 saints have a full biography and 32 only a short account. `sri-surendra-prashad-pandey` has
+- **211 of 272 places have no position,** so the map cannot show them. 227 have no region, and 218 no picture. 17 of the
+  35 traditions have no picture either. Nearly all of them have one saint.
+- **Lives:** 219 of the 250 saints have a full biography and 30 only a short account. `sri-surendra-prashad-pandey` has
   neither.
 - **Links:** 9 of 46 sources answer "not found", and four more could not be reached.
 
@@ -149,10 +151,10 @@ picture has to be found.
 
 ## For the designer
 
-- **The posters** were made on 26 December 2026. 14 of the 35 show a saint: eleven photographs, two old prints and
-  a pencil drawing, all of them existing pictures, cut out and printed in one ink. The objects and animals on the others were painted
-  with an image model. `kind`, `credit`, `origin` and `note` in `content/art.json` say which is which.
-- **The other new pictures** were painted with an image model on the same day, after the prints of the study: 2 essays, 32
+- **The posters** were made on 26 December 2026. 27 of the 82 show a saint: 21 photographs, three old prints, two
+  paintings and a pencil drawing, all of them existing pictures, cut out and printed in one ink. The objects and animals on the
+  others were painted with an image model. `kind`, `credit`, `origin` and `note` in `content/art.json` say which is which.
+- **The other new pictures** were painted with an image model on the same day, after the prints of the study: 2 essays, 64
   prints of places and traditions, the night sea. No saint is portrayed in them. The prints of real places need the eye of
   somebody who knows them. Belur Math was corrected, because the study's print showed another building.
 - **Still small:** the fourth scene of the Panorama with its round print and arch (883, 437 and 369 px wide) and the twelve
