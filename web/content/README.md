@@ -54,6 +54,9 @@ Namdev was once in the company of great saints.
 The first of its `saints` is the name on the poster of a story. A saint with a long name has a `shortName` for it. Where a
 story is about somebody who is no saint here, such as Ma Shailaputri, `about` gives the name.
 
+Home shows four essays, a poster with a face and one without in turn. A poster shows a face if the `kind` of its picture in
+`art.json` is anything but `scene`.
+
 An essay has a `ground` and a poster, too. Above its title stands "Essay", or the name in `about` if it tells of one saint.
 
 Where a text rests on more than one source, `sources` is a list of them, beside or instead of `source`. `by` says who wrote
@@ -98,6 +101,8 @@ In the text:
 | a saint | `moments`: a `place`, a sentence, and the `chapters` of the life that tell of it | What is said about this saint on the page of that place |
 | a collection | `essays` and `stories`, each a list of slugs | What stands on its page, in this order. The text of the collection itself is short: about one paragraph |
 | a collection | `pilgrimage: twelve-forests` | Its landscape across the page, below the stories |
+| a pilgrimage | `places` and `traditions`, each a list of slugs | Their *Experiences* begin with its landscape |
+| a stop of a pilgrimage | `at: vrindavan` | The place on the map it lies at, where the two have different names. The page of that place leads to the stop |
 | a story to watch | `film.src` | The film: `/media/…` is one of the live site, `/films/…` lies in `public/films/` |
 | a story to watch | `film.still` | One picture out of the film, seen before it plays |
 | a story to watch | `film.captions` | Subtitles as WebVTT. A film in which somebody speaks needs them, unless its words are in the picture |

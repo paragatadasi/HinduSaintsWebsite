@@ -147,14 +147,14 @@ people scroll, on a phone it ends at a whole line, and *Read more* shows it at o
 | one part of a page | `Band`, `lined` where a text has ended and something else begins |
 | the thin line above a page that can be looked at in more than one way | `Bar`, with `Choices` and one tool |
 | the name of a part, with a tool at the other end | `SectionHead`, `quiet` where it only leads on |
-| parts of a record at their own addresses | `Ribbon`, and `Part` around what one of them holds. A part with nothing in it is not offered, and a single one needs no ribbon |
+| parts of a record at their own addresses | `Ribbon`, and `Part` around what one of them holds. A part with nothing in it is not offered, and a single one needs no ribbon. Once the opening is out of sight the ribbon says whose parts these are, so it needs the `name` |
 | the people of a place or a tradition | `People`. One or two are introduced, more stand as a wall |
 | the large red sun, with a few words on it | `LargeSun`. It sets at the end of About, and `rises` where something has been given |
 | what is told about a saint, a place or a tradition | `Told`: two posters with their first words, and the rest as links |
 | ways into what is not a text: a room to sit in, a pilgrimage, the pond | `Doors`: one landscape across the page (`Entrance`), and up to four quiet links below it. `lib/library/doors.ts` decides which experience belongs most closely to the page. There is never a second landscape |
 | all stories and essays, or all places and traditions, of a collection | `PosterWall`, `PrintWall`. A poster on the wall says Story, Essay or Watch, not whose story it is |
 | any other wall below a title in the middle of the page | the class `wall-middle`. Its last row stands in the middle, too |
-| places and traditions without a picture | `Names`, with the faces of their saints |
+| places and traditions without a picture | `Names`, with the faces of their saints. `PrintWall` sets them below those with one |
 | further reading that stays quiet | `LineShelf`, with `getLines(records)` |
 | the end of a story, a film or an essay | `Around`: more like it, and then quietly where it is collected, its people, its places |
 | the small picture of anything in the library | `Thumb` |
@@ -166,7 +166,7 @@ people scroll, on a phone it ends at a whole line, and *Read more* shows it at o
 | one place or tradition, as a link or as a choice | `Print` |
 | the door to an experience | `Arch`, only on Experiences. In it stands a print, or `Doorway`: the first scene of a pilgrimage |
 | a few saints and the sun, as on Home and Saints | `Encounter` |
-| cards of which one lies in front | `Deck` with `useDeck` and `DeckControls`. `useNamedDeck` where what was chosen should stand in the address (`/map#puri`). `fan` for faces, `turning` for collections, `row` for stories. A row without an end is mixed by colour first: `assorted(posters)` |
+| cards of which one lies in front | `Deck` with `useDeck` and `DeckControls`. `useNamedDeck` where what was chosen should stand in the address (`/map#puri`). `fan` for faces, `turning` for collections, `row` for stories. A row without an end is mixed by colour first: `assorted(posters)`. The first few of many show a face and a thing in turn: `inTurn(posters, 4)` |
 | a shelf that runs on beyond the edge | `Rail`, `quiet` at the end of a text |
 | any other window that a finger or a trackpad pulls sideways | `feel()` from `components/movement/hand.ts`. The page still scrolls up and down over it |
 | to choose on a map or in the sky | the class `beside`: the picture first, then `Chosen` with the one that was chosen |

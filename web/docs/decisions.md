@@ -9,12 +9,13 @@ the team said later, then the prototype and its notes, then the first brief.
 - **Six ways in:** Saints, Stories, Traditions, Map, Experiences, About. Search beside them. The Journal is in the footer, on
   Home and in Stories. Header and footer are ivory.
 - **Home** begins with the ghats at sunrise and a fan of six saints. Collections turn like a wheel, stories run straight, and
-  the page ends with the Journal. Nothing is quoted there.
+  the page ends with the Journal: four essays, whose posters show a saint and a thing in turn. Nothing is quoted there.
 - **The experiences are four hours of one day:** the eight temples at dawn, the Lotus Pond by day, the twelve forests at dusk,
   the constellation at night. Home shows them as one landscape, *Experiences* as a row of arches, both in this order.
 - **Every saint has the same profile:** Life, Connections, Stories, Experiences ([profile.md](profile.md)). A part without
   content is not there, and neither is its link. Place and tradition are links in the opening, and the map shows all places.
-- **A place and a tradition have a ribbon, too.** Each kind of page ends in its own way: a story, a film and an essay with
+- **A place and a tradition have a ribbon, too.** Once the opening of a page is out of sight, its ribbon says whose parts these
+  are: on a laptop at its left, on a phone in place of the small drawings. Each kind of page ends in its own way: a story, a film and an essay with
   *More like this* and up to three quiet lists, a saint without any list.
 - **Sit with me is the Lotus Pond.** For ten saints there is a second way, *Step inside*: a painted place at dawn, dusk and
   night. It is one view at three hours, with a lamp that burns after dark. The saint is seen from behind and known by posture,
@@ -76,9 +77,11 @@ Decided by the team on 26 December 2026.
   posts and our own pages wherever sources are named.
 - **The page of a place or a tradition begins with the place or the tradition itself,** and then tells of its saints. The longer
   text of a place waits until somebody has approved it, on the preview as well. Until then its short introduction stands alone.
+- **A place leads to all traditions its saints belong to.** Those an editor named for it come first. Its page calls them
+  *Related traditions*.
 - **Where a page leads to an experience, that experience is a landscape across the page,** as on Home, and there is one at most.
   On a saint's page their own room comes before a pilgrimage, on the page of a place or a tradition the pilgrimage before the
-  rooms. Everything else is a quiet link below it. The constellation and the pond belong to nobody in particular, so there they
+  rooms. The twelve forests belong to Vraj, Vrindavan, Gokul and Govardhan. Everything else is a quiet link below it. The constellation and the pond belong to nobody in particular, so there they
   are links only. A story, a film or an essay ends with the experience it speaks of. If it speaks of none, it ends with the room
   of the saint it tells of (`hostAfter` in `lib/library/doors.ts`), and an essay about several saints with none at all.
 - **Reels are stories to watch.** The first ones are those since 30 July 2026. On a phone a film fills the whole screen while
