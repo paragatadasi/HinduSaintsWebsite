@@ -5,28 +5,24 @@ import { arrange, chartOf, COMPACT, WIDE, type Shape } from "./arrange";
 import { tiesOf } from "./network";
 import { isShown, overview } from "./overview";
 import { Walk, type Person } from "./walk";
-import { WORLDS, type World } from "./worlds";
 
-type Props = {
-  title: string;
-  world: World;
-  /** Whoever stands in the middle first. Without anybody the sky opens with all lives at once. */
-  start?: string;
-  /** On a profile the opening above has already said who this is. */
-  profile?: boolean;
-};
+type Props =
+  /** The full constellation, below a line with its title. */
+  | { title: string; of?: undefined }
+  /** A saint's own part of it, on their page: they stand in the middle, and only their circles can be chosen. */
+  | { title?: undefined; of: string };
 
 const BABA = "sri-shirdi-sai-baba";
 /** With fewer circles there is not much to choose from, and one life stands in the middle at once. */
 const LEAST = 5;
 
 /**
- * How the lives of the saints are connected: all of them at once, or one life in the middle, whoever belongs to it around
- * it, and beside them what connects two people. Every place that shows it uses this, with another world or another first
- * life.
+ * How the lives of the saints are connected. The full constellation opens with all of them at once and a saint in focus
+ * for every circle. After that one life is in the middle, whoever belongs to it around it, and beside them stands what
+ * connects two people.
  */
-export async function Lives({ title, world, start, profile }: Props) {
-  const { saints, relations, circles } = await getNetwork();
+export async function Lives({ title, of }: Props) {
+  const [{ saints, relations, circles }, night, sea] = await Promise.all([getNetwork(), getArt("/art/sky/night.webp"), getArt("/art/sky/sea.webp")]);
   const ties = tiesOf(relations);
   const chart = chartOf(ties);
   const people = saints.map(({ slug, name, shortName, alsoKnownAs, href, ground, portrait, dates, over, summary }): Person => ({
@@ -40,31 +36,31 @@ export async function Lives({ title, world, start, profile }: Props) {
     about: summary && sentences(plainText(summary), 220)
   }));
   const shown = circles.filter(isShown);
-  const first = start ?? (shown.length < LEAST ? BABA : undefined);
+  const start = of ?? (shown.length < LEAST ? BABA : undefined);
   const scene = { ties, chart, nameOf: (slug: string) => people.find((person) => person.slug === slug)!.label };
   const both = <Sky,>(reckon: (shape: Shape) => Sky) => ({ compact: reckon(COMPACT), wide: reckon(WIDE) });
 
   // The question is about two accounts, so it is only asked where both can be read.
-  const isTold = first === BABA && ["sri-meher-baba", "bayajibai"].every((slug) => ties.get(BABA)!.get(slug)?.account);
-  const opening = isTold ? "A young man bows before a procession in Shirdi. A woman carries bread into the woods. Where do their paths meet?" : people.find(({ slug }) => slug === first)?.about;
+  const isTold = start === BABA && ["sri-meher-baba", "bayajibai"].every((slug) => ties.get(BABA)!.get(slug)?.account);
+  // On their own page everybody has already read who a saint is.
+  const about = of ? undefined : people.find(({ slug }) => slug === start)?.about;
 
   return (
     <Walk
       title={title}
-      world={{ ...WORLDS[world], picture: await getArt(WORLDS[world].picture) }}
+      night={night}
+      sea={sea}
       people={people}
       // Every thread runs from left to right, so all of them hang the same way.
       relations={relations.map(({ between: [one, other], ...relation }): Relation => ({ ...relation, between: chart[one][0] < chart[other][0] ? [one, other] : [other, one] }))}
-      // On a profile only the circles they belong to.
-      circles={profile ? circles.filter((circle) => circle.saints.includes(first!)) : first ? circles : shown}
+      circles={of ? circles.filter((circle) => circle.saints.includes(of)) : start ? circles : shown}
       chart={chart}
-      start={first}
+      start={start}
       // Reckoned here once, because another browser may round differently, and everybody has to begin with the same sky.
-      {...(first
-        ? { places: both((shape) => arrange({ ...scene, middle: first }, shape)) }
+      {...(start
+        ? { places: both((shape) => arrange({ ...scene, middle: start }, shape)) }
         : { all: both((shape) => overview(shown, scene, shape)) })}
-      opening={profile ? undefined : opening}
-      profile={profile}
+      opening={isTold ? "A young man bows before a procession in Shirdi. A woman carries bread into the woods. Where do their paths meet?" : about}
     />
   );
 }

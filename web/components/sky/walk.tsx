@@ -5,20 +5,20 @@ import { useId, useMemo, useRef, useState, useSyncExternalStore, type ReactNode 
 import { ChoicesLine } from "@/components/actions/choices-line";
 import { Finder } from "@/components/actions/finder";
 import { IconButton } from "@/components/actions/icon-button";
-import { Band } from "@/components/frame/band";
+import { PageLink } from "@/components/actions/page-link";
+import { Leaf } from "@/components/frame/leaf";
+import { Icon } from "@/components/icon";
 import { useNamedDeck } from "@/components/movement/use-deck";
 import { Medallion } from "@/components/pictures/medallion";
 import { Picture } from "@/components/pictures/picture";
 import { Lean } from "@/components/type/lean";
-import { SectionHead } from "@/components/type/section-head";
 import { plain } from "@/lib/design/titles";
 import { vars } from "@/lib/design/vars";
 import type { Circle, Picture as PictureRecord, Relation } from "@/lib/library/records";
-import type { PageGround } from "@/lib/library/schema";
 import { COMPACT, WIDE, type Arranged, type Chart } from "./arrange";
 import { among, around, heartOf, stepsFrom, tiesOf } from "./network";
 import type { Overview } from "./overview";
-import { AllLives, OneLife, Panel, readingAll, readingOne, type Told } from "./panel";
+import { AllLives, HowToRead, OneLife, Panel, type Told } from "./panel";
 import { Sky } from "./sky";
 import { Thread } from "./thread";
 import styles from "./walk.module.css";
@@ -27,8 +27,11 @@ import { bondOf, KINDS } from "./words";
 export type Person = Told & { names: string[] };
 
 type Props = {
-  title: string;
-  world: { ground: PageGround; picture: PictureRecord; light: string };
+  /** On the line above the full constellation. A saint's own part of it stands on their page and has no such line. */
+  title?: string;
+  /** What the lives hang in: an engraved night, and the waves below it. */
+  night: PictureRecord;
+  sea: PictureRecord;
   people: Person[];
   relations: Relation[];
   /** The circles that can be chosen here. */
@@ -41,41 +44,39 @@ type Props = {
   all?: { compact: Overview; wide: Overview };
   /** What is read before anybody was chosen. */
   opening?: string;
-  profile?: boolean;
 };
 
-/** Somebody went from one life to another. */
-type Step = { from: string; to: string };
+/** Where somebody stands: who is in the middle, in which circle, and whom they came from. */
+type Stand = { name: string; circle?: string; before?: string };
 
-/** Stands in the address while nobody is in the middle. */
+/** Stands in the address while nobody is in the middle, and for the choice of no circle. */
 const ALL = "all";
 
 /** Everything that can be chosen: a face, a circle, a name. Whoever is in the middle stands in the address. */
-export function Walk({ title, world, people, relations, circles, chart, start, places, all, opening, profile }: Props) {
+export function Walk({ title, night, sea, people, relations, circles, chart, start, places, all, opening }: Props) {
   const hint = useId();
   const top = useRef<HTMLElement>(null);
-  const view = useRef<HTMLDivElement>(null);
+  const skies = useRef<HTMLDivElement>(null);
   const panel = useRef<HTMLDivElement>(null);
-  const list = useRef<HTMLDivElement>(null);
   const known = useMemo(() => new Map(people.map((person) => [person.slug, person])), [people]);
   const slugs = useMemo(() => [...(all ? [ALL] : []), ...known.keys()], [all, known]);
-  const [steps, setSteps] = useState<Step[]>([]);
-  const [entered, setEntered] = useState<string>();
-  const last = steps.at(-1);
-  // Whoever follows an address with one name in it did not come from anybody, and may be led out of a circle.
-  const beforeIn = (name: string) => (last?.to === name ? last.from : undefined);
-  const circleOf = (name: string) => circles.find(({ slug, saints }) => slug === entered && saints.includes(name));
+  const [past, setPast] = useState<Stand[]>([]);
+  const [here, setHere] = useState<Omit<Stand, "name">>({});
+  const [leaf, setLeaf] = useState<"names" | "key">();
+
   // An address can say whom somebody came from, and in which circle they are. What connects the two is then told at once.
+  const circleOf = (name: string) => circles.find(({ slug, saints }) => slug === here.circle && saints.includes(name));
   const deck = useNamedDeck(slugs, start ? slugs.indexOf(start) : 0, {
-    beside: (name) => [beforeIn(name), circleOf(name)?.slug].filter(Boolean).join(":"),
-    onAsked: (asked = "", to) => {
-      const from = asked.split(":").find((slug) => known.has(slug));
-      if (from && (last?.from !== from || last.to !== to)) setSteps([{ from, to }]);
-      setEntered(asked.split(":").find((slug) => circles.some((other) => other.slug === slug)));
+    beside: (name) => [here.before, circleOf(name)?.slug].filter(Boolean).join(":"),
+    onAsked: (asked = "") => {
+      const words = asked.split(":");
+      setHere({ before: words.find((slug) => known.has(slug)), circle: words.find((slug) => circles.some((one) => one.slug === slug)) });
     }
   });
   const name = slugs[deck.index];
-  const [middle, circle, before] = [name === ALL ? undefined : name, circleOf(name), beforeIn(name)];
+  const [middle, circle] = [name === ALL ? undefined : name, circleOf(name)];
+  const before = middle && here.before !== middle ? here.before : undefined;
+  const now: Stand = { name, before, circle: circle?.slug };
 
   const allTies = useMemo(() => tiesOf(relations), [relations]);
   const ties = useMemo(() => (circle ? tiesOf(among(relations, circle.saints)) : allTies), [relations, circle, allTies]);
@@ -84,43 +85,48 @@ export function Walk({ title, world, people, relations, circles, chart, start, p
   const isWide = useIsWide();
 
   /** Somebody always sees who comes into the middle, and how: where that part of the sky is out of sight, the page stands there at once. */
-  const turnTo = (slug = ALL) => {
-    deck.turnTo(slugs.indexOf(slug));
-    const { top: edge, height } = view.current!.getBoundingClientRect();
+  const stand = ({ name: to, ...rest }: Stand) => {
+    setHere(rest);
+    deck.turnTo(slugs.indexOf(to));
+    const { top: edge, height } = skies.current!.getBoundingClientRect();
     const heart = edge + height / 2;
     if (heart < innerHeight / 4 || heart > innerHeight) top.current!.scrollIntoView();
   };
+  const go = (to: Stand) => {
+    setPast([...past, now]);
+    stand(to);
+  };
   const walk = (to: string) => {
-    if (to === middle) {
-      panel.current!.scrollIntoView({ block: "nearest", behavior: calmly() });
-      return;
-    }
-    if (middle) setSteps([...steps, { from: middle, to }]);
-    if (!circle?.saints.includes(to)) setEntered(undefined);
-    turnTo(to);
+    if (to === middle) panel.current!.scrollIntoView({ block: "nearest", behavior: calmly() });
+    // Only within a circle does it stay one.
+    else go({ name: to, before: middle, circle: circle?.saints.includes(to) ? circle.slug : undefined });
   };
   const back = () => {
-    setSteps(steps.slice(0, -1));
-    turnTo(last!.from);
+    setPast(past.slice(0, -1));
+    stand(past.at(-1)!);
+    readAloud();
+  };
+  /** Back to whom somebody came from. An address can name somebody who was never seen here. */
+  const toBefore = () => {
+    if (past.at(-1)?.name === before) return back();
+    stand({ name: before!, circle: circle?.slug });
     readAloud();
   };
   const begin = () => {
-    setSteps([]);
-    setEntered(undefined);
-    turnTo(start);
+    setPast([]);
+    stand({ name: start ?? ALL });
   };
   const enter = (next?: Circle) => {
-    setSteps([]);
-    setEntered(next?.slug);
-    if (!next) return all && turnTo();
-    // On a profile it is one of their own circles, so they stay in its middle.
-    turnTo(profile ? (next.saints.includes(middle!) ? middle : start) : heartOf(next, relations));
+    if (next?.slug === circle?.slug && (next || middle === start)) return;
+    // On a saint's page it is one of their own circles, so they stay in its middle.
+    const heart = next && (title ? heartOf(next, relations) : next.saints.includes(middle!) ? middle! : start!);
+    go({ name: heart ?? start ?? ALL, circle: next?.slug });
   };
   /** Somebody who is not beside the middle already, and was not met on this walk. */
   const surprise = () => {
     const near = middle ? stepsFrom(allTies, middle) : new Map<string, number>();
-    const others = slugs.filter((slug) => slug !== middle);
-    const far = others.filter((slug) => (near.get(slug) ?? 2) > 1 && !steps.some(({ from }) => from === slug));
+    const others = [...known.keys()].filter((slug) => slug !== middle);
+    const far = others.filter((slug) => (near.get(slug) ?? 2) > 1 && !past.some((one) => one.name === slug));
     walk((far.length ? far : others)[Math.floor(Math.random() * (far.length || others.length))]);
   };
   /** What was touched is gone or far away now, so reading and the keyboard go on with the words about whoever was chosen. */
@@ -130,73 +136,87 @@ export function Walk({ title, world, people, relations, circles, chart, start, p
     readAloud();
   };
 
-  const Title = profile ? "h2" : "h1";
   const person = middle ? known.get(middle) : undefined;
-  const heartOfIt = (one: Circle) => known.get(one.heart!)!;
+  const home = title ? undefined : known.get(start!);
+  const heartIn = (one: Circle) => known.get(heartOf(one, relations))!;
   const sky = { scene, people: known, relations, circles, hint, onChoose: (slug: string) => (middle ? walk(slug) : enter(circles.find(({ heart }) => heart === slug))) };
   return (
-    <>
-      <section ref={top} className={clsx(styles.lives, profile && styles.profile)} aria-label={profile ? "Connections" : undefined}>
+    <section ref={top} className={clsx(styles.lives, home && styles.own)}>
+      {title ? (
         <div className={styles.bar}>
-          <div>
-            {profile && <p className="type-small accent"><em>{known.get(start!)!.label}</em></p>}
-            <Title className="type-heading"><span className={styles.title} style={vars({ "--letters": plain(title).length })}><Lean>{title}</Lean></span></Title>
-          </div>
-          <p id={hint} className={`type-small quiet ${styles.hint}`}>The arrow keys lead from face to face.</p>
+          <h1 className="type-heading"><span className={styles.title} style={vars({ "--letters": plain(title).length })}><Lean>{title}</Lean></span></h1>
           <div className={styles.tools}>
             <div className={styles.finder}><Finder tucked label="Find a face" items={people.map(({ slug, label, names, portrait, ground }) => ({ key: slug, title: label, names, picture: <Medallion portrait={portrait} name={label} ground={ground} size="2.4em" /> }))} onChoose={show} /></div>
             <IconButton icon="again" label="Begin again" onClick={begin} />
           </div>
         </div>
-        <div className={clsx("beside", styles.world, world.light)} data-ground={world.ground}>
-          <div ref={view} className={styles.view}>
-            <div className={styles.picture} data-picture><Picture of={world.picture} fill sizes="(width < 1080px) 100vw, 68vw" first={!profile} decorative /></div>
+      ) : <h2 className="unseen">The connections of {home!.label}</h2>}
+      <div className={styles.world} data-ground="indigo" style={vars({ "--rows": (circles.length ? 1 : 0) + (home ? 1 : 0) })}>
+        <div className={styles.view}>
+          <div className={styles.night}><Picture of={night} fill sizes="(width < 1080px) 200vw, 100vw" first={!home} decorative /></div>
+          <div className={styles.sea}><Picture of={sea} sizes="(width < 720px) 200vw, 100vw" first={!home} decorative /></div>
+          {circles.length > 0 && (
+            <div className={styles.circles}>
+              <ChoicesLine
+                label="Which lives to show"
+                options={[{ label: home?.label ?? "All lives", value: ALL }, ...circles.map(({ slug, title: label }) => ({ label, value: slug }))]}
+                chosen={circle?.slug ?? (middle === start ? ALL : "")}
+                onChoose={(slug) => enter(circles.find((one) => one.slug === slug))}
+              />
+            </div>
+          )}
+          <div ref={skies}>
             {isWide !== true && <Sky className={styles.compact} shape={COMPACT} arranged={arranged?.compact} all={all?.compact} {...sky} />}
             {isWide !== false && <Sky className={styles.wide} shape={WIDE} arranged={arranged?.wide} all={all?.wide} {...sky} />}
           </div>
-          {circles.length > 0 && (
-            <div className={styles.circles}>
-              <ChoicesLine label="Which lives to show" options={[{ label: "All lives", value: ALL }, ...circles.map(({ slug, title: label }) => ({ label, value: slug }))]} chosen={circle?.slug ?? (all && middle ? "" : ALL)} onChoose={(slug) => enter(circles.find((other) => other.slug === slug))} />
-            </div>
-          )}
-          <div ref={panel} tabIndex={-1} className={styles.panel}>
-            <Panel reading={person ? readingOne : readingAll} onSurprise={surprise}>
-              {person ? (
-                <OneLife
-                  person={person}
-                  home={profile && middle === start}
-                  before={before ? known.get(before) : undefined}
-                  circle={before ? undefined : circle}
-                  opening={steps.length === 0 && middle === start ? opening : person.about}
-                  ties={allTies}
-                  known={known}
-                  onBack={back}
-                  onList={() => list.current!.scrollIntoView({ behavior: calmly() })}
-                />
-              ) : <AllLives lives={people.length} threads={relations.length} />}
-            </Panel>
-          </div>
+          {home && <p className={`type-name ${styles.whole}`}><PageLink href="/experiences/constellation"><Icon name="sun" /><span>Explore the full constellation</span></PageLink></p>}
+          <p id={hint} className={`type-small quiet ${styles.hint}`}>The arrow keys lead from face to face.</p>
         </div>
-      </section>
-      <div ref={list}>
-        <Band>
-          <SectionHead title={person ? `Around *${person.label}*` : "All *circles*"} />
+        <div ref={panel} tabIndex={-1} className={styles.panel}>
+          <Panel onBack={past.length ? back : undefined} onKey={() => setLeaf("key")} onSurprise={surprise}>
+            {person ? (
+              <OneLife
+                person={person}
+                home={person === home}
+                before={before ? known.get(before) : undefined}
+                circle={circle}
+                opening={middle === start && !before ? opening : person.about}
+                ties={allTies}
+                known={known}
+                onBefore={toBefore}
+                homeward={home && person !== home && before !== start ? { name: home.label, onGo: begin } : undefined}
+                onChoose={show}
+                onList={() => setLeaf("names")}
+              />
+            ) : <AllLives lives={people.length} threads={relations.length} circles={circles.length} onList={() => setLeaf("names")} />}
+          </Panel>
+        </div>
+      </div>
+      <Leaf title={leaf === "key" ? "How to read *the web*" : person ? `Around *${person.label}*` : "All *circles*"} open={Boolean(leaf)} onClose={() => setLeaf(undefined)}>
+        {leaf === "key" ? <HowToRead stars={Boolean(all)} /> : (
           <ul className={styles.names}>
             {person
               ? around(allTies, person.slug, Object.keys(KINDS)).map(([slug, relation]) => <Name key={slug} of={known.get(slug)!} onChoose={() => show(slug)}><Thread kind={relation.kind} />{bondOf(relation, slug)}</Name>)
-              : circles.map((one) => <Name key={one.slug} of={heartOfIt(one)} title={one.title} onChoose={() => { enter(one); readAloud(); }}>{heartOfIt(one).label} and {one.saints.length - 1} more</Name>)}
+              : circles.map((one) => <Name key={one.slug} of={heartIn(one)} title={one.title} onChoose={() => { enter(one); readAloud(); }}>{heartIn(one).label} and {one.saints.length - 1} more</Name>)}
           </ul>
-        </Band>
-      </div>
-    </>
+        )}
+      </Leaf>
+    </section>
   );
 }
 
-/** A face with a name in a list, and what belongs to it. It leads into the sky. */
+/** A face with a name on a list, and what belongs to it. It leads back into the sky, so the list is put away first. */
 function Name({ of: { portrait, label, ground }, title = label, onChoose, children }: { of: Person; title?: string; onChoose: () => void; children: ReactNode }) {
   return (
     <li>
-      <button type="button" className={styles.name} onClick={onChoose}>
+      <button
+        type="button"
+        className={styles.name}
+        onClick={({ currentTarget }) => {
+          currentTarget.closest("dialog")?.close();
+          onChoose();
+        }}
+      >
         <Medallion portrait={portrait} name={label} ground={ground} />
         <span className={styles.words}>
           <strong className="type-name">{title}</strong>

@@ -1,12 +1,20 @@
-/* What is above and below the sky while somebody looks at it. */
+/*
+ * One night for every web of lives. On a phone it holds the faces, with the sea at its foot, and the words follow below
+ * on the plain ground. On a laptop night and sea go through behind both.
+ */
 .lives {
+  container-type: inline-size;
+  /* Photographs and paintings of all centuries are seen beside each other, so all of them are printed in one tone. */
+  --print: grayscale(1) sepia(0.28) contrast(1.06);
   --bar: calc(var(--size-touch) + 2 * var(--space-1));
   --taken: calc(var(--height-header) + var(--bar));
   scroll-margin-top: calc(-1 * var(--space-6));
 }
 
-.profile {
-  --taken: calc(var(--height-header) + var(--height-ribbon) + var(--bar));
+.own {
+  --taken: calc(var(--height-header) + var(--height-ribbon));
+  /* The link below the sky stands over the still water already. */
+  --still: 0;
 }
 
 .bar {
@@ -16,20 +24,15 @@
   justify-content: space-between;
   gap: var(--space-4);
   height: var(--bar);
-  padding-inline: var(--gutter-wide);
+  padding-inline: var(--gutter);
 }
 
 /* In one line, however narrow the phone is: what the edges and two tools leave, divided by the letters. */
 .title {
-  --free: calc(100vw - 2 * var(--gutter-wide) - 2 * var(--size-touch) - 2 * var(--space-4));
+  --free: calc(100vw - 2 * var(--gutter) - 2 * var(--size-touch) - 2 * var(--space-4));
 
   font-size: min(1em, var(--free) / (0.42 * var(--letters)));
   white-space: nowrap;
-}
-
-/* Only for whoever came into the sky with the keyboard. */
-.hint {
-  display: none;
 }
 
 .tools {
@@ -38,70 +41,110 @@
   gap: var(--space-3);
 }
 
-/* ------------------------------------------------------------ the world */
+/* ------------------------------------------------------------ the night, and the sea at its foot */
 
 .world {
-  gap: 0;
+  --deep: color-mix(in srgb, var(--surface) 53%, black);
+  --thread: color-mix(in srgb, var(--star) 45%, var(--on-sun));
+  --row: calc(var(--size-touch) + 2 * var(--space-2));
+  /* How wide the picture of the waves is laid out, how high it is then, and how much water stays free above it. */
+  --waves: 200cqw;
+  --sea: calc(var(--waves) * 290 / 3072);
+  --shore: calc(var(--sea) + var(--still, 1) * 5cqw);
+  --wide: 100cqw;
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  overflow: clip;
+  background-color: var(--deep);
 }
 
 .view {
   position: relative;
+  padding-bottom: var(--shore);
+  overflow: clip;
 }
 
-.picture,
-.picture::after,
-.wide {
+.night {
   position: absolute;
   inset: 0;
 }
 
-/* On a phone the landscape is as tall as its sky, and that grows where very many belong to one life. */
+.sea {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: var(--waves);
+  translate: -50%;
+}
+
+.circles {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: center;
+  height: var(--row);
+  padding-inline: var(--gutter);
+}
+
+/* The sky grows where very many belong to one life. */
 .compact {
+  display: grid;
   aspect-ratio: 100 / var(--high);
   transition: aspect-ratio var(--slow) var(--settle);
-}
-
-/* The whole landscape, whatever shape the screen has. It fades into the ground of the words. */
-.picture {
-  mask-image: linear-gradient(to bottom, black 90%, transparent);
-}
-
-.picture::after {
-  content: "";
-}
-
-.picture img {
-  object-fit: fill;
 }
 
 .wide {
   display: none;
 }
 
-.circles {
-  padding: var(--space-2) var(--gutter-wide);
-  border-block: var(--hairline) solid var(--line);
+.whole {
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: var(--row);
+  font-style: italic;
 }
 
-.circles > fieldset {
-  justify-content: center;
+.whole > a {
+  display: flex;
+  align-items: center;
+  gap: 0.55em;
+  min-height: var(--size-touch);
 }
 
-/* The landscape may go on below the words. */
+.whole svg {
+  rotate: calc(var(--up) * 45deg);
+  transition: rotate var(--calm) var(--settle);
+}
+
+.whole span {
+  padding-bottom: 0.1em;
+  border-bottom: var(--hairline) solid var(--line);
+  transition: border-color var(--quick);
+}
+
+@media (hover: hover) {
+  .whole > a:hover span {
+    border-color: currentColor;
+  }
+}
+
+/* Only for whoever came into the sky with the keyboard. */
+.hint {
+  display: none;
+}
+
 .panel {
   position: relative;
   display: grid;
-  padding: var(--space-3) var(--gutter) var(--space-4);
+  padding: var(--space-5) var(--gutter) var(--space-6);
   outline: none;
 }
 
 @media (width >= 720px) {
   .lives {
     --bar: calc(var(--size-touch) + 2 * var(--space-3));
-  }
-
-  .bar {
-    padding-inline: var(--gutter);
   }
 
   .tools {
@@ -112,8 +155,8 @@
     width: 13em;
   }
 
-  .view {
-    aspect-ratio: 100 / 70;
+  .world {
+    --waves: 140cqw;
   }
 
   .compact {
@@ -122,58 +165,82 @@
 
   .wide {
     display: grid;
+    aspect-ratio: 100 / var(--high);
   }
 }
 
 @media (width >= 1080px) {
+  .world {
+    --side: calc(var(--space-7) + min(18em, 28cqw) + var(--gutter));
+    --waves: 100cqw;
+    --shore: calc(var(--sea) + var(--still, 1) * 3cqw);
+    --from: var(--gutter);
+    --wide: calc(100cqw - var(--from) - var(--side));
+    /* What is left of the screen, but never so low that the faces become small. */
+    --left: calc(100svh - var(--taken) - var(--rows) * var(--row) - var(--shore));
+    --sky: max(24em, var(--left));
+    grid-template-columns: minmax(0, 1fr) var(--side);
+  }
+
+  /* The night and the sea reach over the whole world. */
+  .view {
+    position: static;
+    padding-left: var(--from);
+  }
+
+  .wide {
+    aspect-ratio: auto;
+    height: max(var(--left), min(24em, var(--wide) * var(--high) / 100));
+    transition: height var(--slow) var(--settle);
+  }
+
   .hint {
+    position: absolute;
+    bottom: calc(var(--sea) - 1em);
+    left: var(--from);
     display: block;
-    margin-left: auto;
+    width: var(--wide);
+    text-align: center;
     opacity: 0;
     transition: opacity var(--quick);
   }
 
-  .lives:has([data-slug]:focus-visible) .hint {
+  .view:has([data-slug]:focus-visible) .hint {
     opacity: 1;
   }
 
-  .world {
-    grid-template: auto 1fr / minmax(0, 2.15fr) minmax(0, 1fr);
-  }
-
-  .view {
-    aspect-ratio: auto;
-    height: max(30em, 100svh - var(--taken));
-  }
-
-  .view:has(+ .circles) {
-    height: max(30em, 100svh - var(--taken) - var(--size-touch) - 2 * var(--space-2));
-  }
-
-  .picture {
-    inset-inline-end: -8%;
-    mask-image: linear-gradient(to right, black 84%, transparent);
-  }
-
+  /* All of a saint's circles are in sight. */
   .circles {
-    grid-row: 2;
-    border-bottom: 0;
+    --type-action: var(--type-small);
+    padding-inline: 0;
   }
 
   .panel {
-    grid-area: 1 / 2 / span 2 / auto;
-    align-self: stretch;
-    top: auto;
-    padding: var(--space-7) var(--gutter-wide) var(--space-4) var(--space-7);
+    isolation: isolate;
+    padding: var(--space-6) var(--gutter) calc(var(--sea) + var(--space-4)) var(--space-7);
+  }
+
+  /* No line of the night runs through the words. */
+  .panel::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 var(--sea) calc(-1 * var(--space-8));
+    z-index: -1;
+    background: linear-gradient(to right, transparent, var(--deep) 30%);
+    mask-image: linear-gradient(to bottom, black 70%, transparent);
+    opacity: 0.66;
+    pointer-events: none;
   }
 }
 
-/* ------------------------------------------------------------ everybody around the middle, as names */
+/* ------------------------------------------------------------ everybody around the middle, on a leaf of paper */
 
 .names {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 17em), 1fr));
-  gap: var(--space-5) var(--gap-cards);
+}
+
+.names > li + li {
+  border-top: var(--hairline) solid var(--line);
 }
 
 .name {
@@ -181,6 +248,7 @@
   align-items: center;
   gap: var(--space-4);
   width: 100%;
+  padding-block: var(--space-3);
   transition: color var(--quick);
 }
 

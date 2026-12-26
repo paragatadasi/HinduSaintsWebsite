@@ -3,14 +3,14 @@ import type { ReactNode } from "react";
 import { Action } from "@/components/actions/action";
 import { Chosen } from "@/components/frame/chosen";
 import { Credit } from "@/components/pictures/credit";
-import { Disclosure } from "@/components/reading/disclosure";
+import { Medallion } from "@/components/pictures/medallion";
 import { leaningName } from "@/lib/design/names";
 import type { Circle, RelationKind } from "@/lib/library/records";
-import { wayBetween, type Ties } from "./network";
+import { onward, wayBetween, type Ties } from "./network";
 import styles from "./panel.module.css";
 import type { Face } from "./sky";
 import { Thread } from "./thread";
-import { bondWith, KINDS, listed, recordedAs } from "./words";
+import { bondWith, KINDS, listed, MEANT, recordedAs } from "./words";
 
 /** Somebody there is something to say about. */
 export type Told = Face & {
@@ -22,36 +22,51 @@ export type Told = Face & {
   about?: string;
 };
 
-/** What stands beside the sky, whoever is in it: the words, another way in, and what the threads mean. */
-export function Panel({ children, reading, onSurprise }: { children: ReactNode; /** How to read the web. */ reading: ReactNode; onSurprise: () => void }) {
+type PanelProps = {
+  children: ReactNode;
+  /** Absent where somebody has not gone anywhere yet. */
+  onBack?: () => void;
+  onKey: () => void;
+  onSurprise: () => void;
+};
+
+/** What stands beside the sky, whoever is in it: the words, and always at the same place the ways back and on. */
+export function Panel({ children, onBack, onKey, onSurprise }: PanelProps) {
   return (
     <div className={styles.panel}>
       {children}
       <div className={styles.foot}>
-        <Action tone="quiet" onClick={onSurprise}>Surprise me</Action>
-        <Disclosure title="How to read the web">{reading}</Disclosure>
+        <Action arrow="left" tone="accent" disabled={!onBack} onClick={onBack}>Back</Action>
+        <Action tone="accent" onClick={onKey}>How to read the web</Action>
+        <Action tone="accent" onClick={onSurprise}>Surprise me</Action>
       </div>
     </div>
   );
 }
 
 /** While nobody is in the middle: how many they are, and how they belong together. */
-export function AllLives({ lives, threads }: { lives: number; threads: number }) {
+export function AllLives({ lives, threads, circles, onList }: { lives: number; threads: number; circles: number; onList: () => void }) {
   return (
-    <Chosen title={`${lives} lives, *${threads} threads*`} over={<span className={styles.over}>All lives</span>}>
+    <Chosen title={`${lives} lives, *${threads} threads*`} over={<span className={styles.over}>All lives</span>} actions={<Action tone="accent" line onClick={onList}>All {circles} circles</Action>}>
       <p className="type-body">Some met only once. Some were family, or teacher and devotee. Some lived centuries apart and still belong together.</p>
       <p className="type-name accent"><em>Choose a portrait to enter its circle.</em></p>
     </Chosen>
   );
 }
 
-export const readingAll = <p className="type-small quiet">Every star is a life, and every line a thread between two of them. Where somebody stands, and how large, says nothing about their greatness.</p>;
-export const readingOne = (
-  <>
-    <ul className={`type-small ${styles.key}`}>{(Object.keys(KINDS) as RelationKind[]).map((kind) => <li key={kind}><Thread kind={kind} />{KINDS[kind]}</li>)}</ul>
-    <p className="type-small quiet">Faces grow smaller with every step between two lives. How near somebody stands says nothing about their greatness.</p>
-  </>
-);
+/** What the lines, the rings and the sizes mean, and the stars where all lives can be seen at once. */
+export function HowToRead({ stars }: { stars: boolean }) {
+  return (
+    <div className={styles.key}>
+      <p>Choose a portrait to bring it into the middle, where the red sun is. Faces grow smaller with every step between two lives.</p>
+      <ul className={styles.lines}>
+        {(Object.keys(KINDS) as RelationKind[]).map((kind) => <li key={kind}><Thread kind={kind} /><span>{KINDS[kind]}{MEANT[kind] && <span className="type-small quiet">{MEANT[kind]}</span>}</span></li>)}
+      </ul>
+      {stars && <p>While all lives are seen at once, every star is one of them. Some stand in focus, each for a circle of lives.</p>}
+      <p className="quiet">Where somebody stands, and how large, says nothing about their greatness.</p>
+    </div>
+  );
+}
 
 type Props = {
   person: Told;
@@ -59,54 +74,75 @@ type Props = {
   home?: boolean;
   /** Whom somebody came from. */
   before?: Told;
-  /** A circle that was just entered. */
+  /** The circle somebody is in. */
   circle?: Circle;
   /** Who this is, for as long as there is no account of a relation. */
   opening?: string;
   ties: Ties;
   known: Map<string, Told>;
-  onBack: () => void;
+  /** Back to whom somebody came from. */
+  onBefore: () => void;
+  /** On a saint's page, for whoever has gone further than one step: back to that saint. */
+  homeward?: { name: string; onGo: () => void };
+  onChoose: (slug: string) => void;
   onList: () => void;
 };
 
-/** What connects these two? Beside the sky, in words: the kind of relation, the account, and where it comes from. */
-export function OneLife({ person, home, before, circle, opening, ties, known, onBack, onList }: Props) {
+/** So many faces lead on from here at once. Everybody is on the list. */
+const MOST = 3;
+
+/** What connects these two? Beside the sky, in words: the kind of relation, the account, where it comes from, and who is next. */
+export function OneLife({ person, home, before, circle, opening, ties, known, onBefore, homeward, onChoose, onList }: Props) {
   const near = [...ties.get(person.slug)!.keys()];
   // No way leads to somebody in another web.
   const way = before && wayBetween(ties, before.slug, person.slug);
   // Whoever has only one connection has it told at once.
   const other = known.get(way ? way.at(-2)! : near.length === 1 ? near[0] : "");
   const relation = other && ties.get(other.slug)!.get(person.slug)!;
+  // A circle that was just entered has words of its own.
+  const entered = before ? undefined : circle;
+  const next = onward(ties, person.slug, before?.slug, circle?.saints).slice(0, MOST);
 
   return (
-    <Chosen
-      title={circle?.title ?? leaningName(person.label)}
-      over={
-        <span className={styles.over}>
-          {before && <Action arrow="left" tone="accent" onClick={onBack}><span className="unseen">Back to </span>{before.label}</Action>}
-          {way?.length === 2 && <Thread kind={relation!.kind} />}
-          {!before && (circle ? `${circle.saints.length} lives` : person.over)}
-        </span>
-      }
-      actions={
-        <>
-          {person.href && !home && <Action href={person.href} arrow="right" tone="accent">Meet {person.label}</Action>}
-          {near.length > 1 && <Action arrow="down" onClick={onList}>All {near.length} connections</Action>}
-        </>
-      }
-    >
-      {circle?.note && <p className="type-body">{circle.note}</p>}
-      {way && way.length > 2 && <p className="type-small quiet">The thread from {before!.label} leads through {listed(way.slice(1, -1).map((slug) => known.get(slug)!.label))}.</p>}
-      {!circle && relation && (
-        <>
-          <p className="type-name accent"><em>{bondWith(relation, person.slug, other.label)}</em></p>
-          {relation.account ? <p className="type-body">{relation.account}</p> : <p className="type-small quiet">{recordedAs(relation, person.slug)}</p>}
-          {relation.source && <p className={`type-small ${styles.source}`}>{relation.source.href ? <Action href={relation.source.href} tone="quiet">{relation.source.title}</Action> : relation.source.title}</p>}
-        </>
+    <div className={styles.told}>
+      <Chosen
+        title={entered?.title ?? leaningName(person.label)}
+        over={
+          <span className={styles.over}>
+            {before && <Action arrow="left" tone="accent" onClick={onBefore}><span className="unseen">Back to </span>{before.label}</Action>}
+            {way?.length === 2 && <Thread kind={relation!.kind} />}
+            {!before && (entered ? `${entered.saints.length} lives` : person.over)}
+          </span>
+        }
+        actions={
+          <>
+            {person.href && !home && <Action href={person.href} tone="accent" line>Meet {person.label}</Action>}
+            {homeward && <Action tone="accent" line onClick={homeward.onGo}>Return to {homeward.name}</Action>}
+          </>
+        }
+      >
+        {entered?.note && <p className="type-body">{entered.note}</p>}
+        {way && way.length > 2 && <p className="type-small quiet">The thread from {before!.label} leads through {listed(way.slice(1, -1).map((slug) => known.get(slug)!.label))}.</p>}
+        {!entered && relation && (
+          <>
+            <p className="type-name accent"><em>{bondWith(relation, person.slug, other.label)}</em></p>
+            {relation.account ? <p className="type-body">{relation.account}</p> : <p className="type-small quiet">{recordedAs(relation, person.slug)}</p>}
+            {relation.source && <p className={`type-small ${styles.source}`}>{relation.source.href ? <Action href={relation.source.href} tone="quiet">{relation.source.title}</Action> : relation.source.title}</p>}
+          </>
+        )}
+        {!entered && !relation?.account && opening && <p className="type-body">{opening}</p>}
+        {(entered || !relation) && <p className="type-name accent"><em>Choose a portrait to follow the thread.</em></p>}
+        {!entered && person.portrait?.credit && <p className="type-small quiet">Portrait: <Credit of={person.portrait} /></p>}
+      </Chosen>
+      {next.length > 0 && (
+        <ul className={`type-small ${styles.next}`} aria-label={`From ${person.label} to`}>
+          {next.map((slug) => {
+            const { label, portrait } = known.get(slug)!;
+            return <li key={slug}><button type="button" className={styles.face} onClick={() => onChoose(slug)}><Medallion portrait={portrait} name={label} ground="night" size="3em" />{label}</button></li>;
+          })}
+          {near.length > next.length && <li><span className={styles.all}><Action onClick={onList}>All {near.length}<span className="unseen"> connections</span></Action></span></li>}
+        </ul>
       )}
-      {!circle && !relation?.account && opening && <p className="type-body">{opening}</p>}
-      {(circle || !relation) && <p className="type-name accent"><em>Choose a portrait to follow the thread.</em></p>}
-      {!circle && person.portrait?.credit && <p className="type-small quiet">Portrait: <Credit of={person.portrait} /></p>}
-    </Chosen>
+    </div>
   );
 }

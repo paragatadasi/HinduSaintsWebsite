@@ -5,7 +5,7 @@
  */
 import { lineWidth } from "@/lib/design/names";
 import type { Circle, Relation } from "@/lib/library/records";
-import { between, EDGE, HANG, linesOf, LINE, overlap, round, TO_NAME, WIDE, widest, type Arranged, type Chart, type Place, type Point, type Scene, type Shape } from "./arrange";
+import { between, EDGE, HANG, linesOf, LINE, overlap, round, SUN, TO_NAME, WIDE, widest, type Arranged, type Chart, type Place, type Point, type Scene, type Shape } from "./arrange";
 import { stepsFrom, type Ties } from "./network";
 
 /** Faces with the title of their circle, and a place for everybody who is only a star. */
@@ -15,8 +15,8 @@ export type Overview = Arranged & { stars: Record<string, Point> };
 export type Shown = Circle & { heart: string };
 export const isShown = (circle: Circle): circle is Shown => Boolean(circle.heart);
 
-/** The size of a face, in parts of the one in the middle of a sky: the few that are seen first, and the others. */
-const [MAJOR, OTHER] = [0.84, 0.55];
+/** How large a face without the sun is here, in parts of one that has it. Those few are as large as whoever stands beside a middle. */
+const OTHER = 0.88;
 /** Whose face it is stands below the title, in smaller letters. A phone has only room for the title. */
 export const WHOSE = 0.86;
 /** Faces and titles never fill more of the stage than this. The rest belongs to the stars, and a phone can scroll to more of them. */
@@ -30,11 +30,12 @@ export function overview(circles: Shown[], { ties, chart, nameOf }: Pick<Scene, 
   const { height: least, faces, type, touch } = shape;
   const isWide = shape === WIDE;
   const boxes = circles.map(({ slug, heart, title, major }): Box => {
-    const size = faces[0] * (major ? MAJOR : OTHER);
+    const size = faces[1] * (major ? 1 : OTHER);
     const name = linesOf(title);
     const whose = isWide && nameOf(heart) !== title ? nameOf(heart) : "";
     const words = type * (TO_NAME + LINE * (name.length + (whose ? WHOSE : 0)));
-    return { slug: heart, circle: slug, step: major ? 1 : 2, x: 0, y: 0, size, reach: size / 2, ring: false, name, above: false, half: Math.max(size, touch, widest(name) * type, lineWidth(whose, true) * WHOSE * type) / 2, up: size / 2, down: size / 2 + words };
+    const reach = (size / 2) * (major ? SUN : 1);
+    return { slug: heart, circle: slug, step: major ? 1 : 2, x: 0, y: 0, size, reach, sun: Boolean(major), ring: false, name, above: false, half: Math.max(2 * reach, touch, widest(name) * type, lineWidth(whose, true) * WHOSE * type) / 2, up: reach, down: reach + words };
   });
   const height = Math.max(least, boxes.reduce((sum, { half, up, down }) => sum + (2 * half + CLEAR) * (up + down + CLEAR), 0) / (isWide ? FULL_WIDE : FULL) / 100);
 
