@@ -17,6 +17,11 @@
   text-wrap: balance;
 }
 
+/* Easy to touch, though the line is small. */
+.quote figcaption a {
+  padding-block: 0.75em;
+}
+
 .quote blockquote {
   line-height: 1.38;
   text-wrap: balance;

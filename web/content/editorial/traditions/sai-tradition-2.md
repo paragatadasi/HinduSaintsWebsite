@@ -3,7 +3,6 @@ status: draft
 name: Sai tradition
 over: Shirdi
 picture: /art/prints/shirdi-2.webp
-banner: /art/portraits/sri-shirdi-sai-baba-2.webp
 ground: forest
 summary: "The Sai tradition gathers around Sri Shirdi Sai Baba. He met each person exactly where they were, Hindu or Muslim, showed that God is One, and asked for two things: faith and patience."
 saints: [sri-shirdi-sai-baba]

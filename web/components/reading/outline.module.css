@@ -3,6 +3,7 @@
 }
 
 .chapters a {
+  position: relative;
   display: block;
   padding-block: 0.55em;
   color: var(--quiet);
@@ -13,14 +14,17 @@
   color: var(--accent);
 }
 
+.chapters a[aria-current] > span {
+  text-decoration: underline;
+  text-decoration-color: var(--line);
+  text-decoration-thickness: var(--hairline);
+  text-underline-offset: 0.3em;
+}
+
 @media (hover: hover) {
   .chapters a:hover {
     color: var(--accent);
   }
-}
-
-.chapters a[aria-current] {
-  font-style: italic;
 }
 
 .beside {
@@ -32,12 +36,23 @@
     display: none;
   }
 
+  /* A short line at the left points to the chapter that is being read. */
   .beside {
     display: grid;
     gap: var(--space-4);
     position: sticky;
     top: calc(var(--height-header) + var(--height-ribbon) + var(--space-6));
     max-height: calc(100svh - var(--height-header) - var(--height-ribbon) - 2 * var(--space-6));
+    padding-left: var(--space-5);
     overflow-y: auto;
+  }
+
+  .beside a[aria-current]::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: calc(-1 * var(--space-5));
+    width: var(--space-3);
+    border-top: var(--hairline) solid var(--accent);
   }
 }

@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Route } from "next";
 import { notFound } from "next/navigation";
 import { Action } from "@/components/actions/action";
 import { Save } from "@/components/actions/save";
@@ -53,13 +53,10 @@ export default async function SaintLayout({ params, children }: LayoutProps<"/sa
           : <span className={styles.blank}>{portrait ? <Medallion portrait={portrait} name={name} ground={ground} size="var(--size-sun)" printed /> : <Icon name="lotus" />}</span>}
         over={(born || samadhi) && <LifeDates born={born?.text} samadhi={samadhi?.text} />}
         lead={lead}
-        facts={[
-          { label: "Place", value: places[0] && <Action href={places[0].href}>{places[0].name}</Action> },
-          { label: "Tradition", value: traditions[0] && <Action href={traditions[0].href}>{traditions[0].name}</Action> }
-        ].filter(({ value }) => value)}
+        facts={[factOf("Place", places), factOf("Tradition", traditions)].filter((fact) => fact !== undefined)}
       >
         {theLife && <Action href={theLife.href} arrow="down">Read {theLife.words}</Action>}
-        <Action href={`/sit/${slug}`}>Sit with me</Action>
+        <Action href={`/sit/${slug}`} line>Sit with me</Action>
         <Save bare item={{ href, title: name, kind: "Saint" }} />
       </Hero>
       <Ribbon base={href} label={`About ${name}`} parts={partsOf(saint)} back={`Back to ${theLife?.words ?? shortName}`}>{children}</Ribbon>
@@ -68,3 +65,7 @@ export default async function SaintLayout({ params, children }: LayoutProps<"/sa
     </>
   );
 }
+
+/** Where a saint belongs, and the ways there: "Place", or "Places" where there are more. */
+const factOf = (what: string, records: Array<{ href: Route; name: string }>) =>
+  records.length ? { label: records.length > 1 ? `${what}s` : what, value: records.map(({ href, name }) => <Action key={href} href={href} line>{name}</Action>) } : undefined;

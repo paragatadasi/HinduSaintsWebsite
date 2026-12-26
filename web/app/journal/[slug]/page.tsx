@@ -5,7 +5,7 @@ import { Save } from "@/components/actions/save";
 import { Band } from "@/components/frame/band";
 import { PosterOpening } from "@/components/frame/poster-opening";
 import { Remember } from "@/components/frame/remember";
-import { Outline } from "@/components/reading/outline";
+import { Outlined } from "@/components/reading/outlined";
 import { Passages } from "@/components/reading/passages";
 import { Prose } from "@/components/reading/prose";
 import { Sources } from "@/components/reading/sources";
@@ -16,7 +16,6 @@ import { getEssay, getEssays } from "@/lib/library";
 import { leadOf } from "@/lib/library/text";
 import { paramsOf } from "@/lib/params";
 import { shared } from "@/lib/share";
-import styles from "./essay.module.css";
 
 export const ensureStatic = "navigation";
 export const generateStaticParams = async () => paramsOf(await getEssays());
@@ -42,16 +41,13 @@ export default async function EssayPage({ params }: PageProps<"/journal/[slug]">
         {saint && <Action href={`/sit/${saint.slug}`} tone="accent">Sit with <em>{saint.shortName}</em></Action>}
       </PosterOpening>
       <Band>
-        <div className={styles.essay}>
-          <aside className={styles.outline}><Outline chapters={text.chapters} /></aside>
-          <div className={styles.text}>
-            <Passages page={item}><Prose text={text} initial /></Passages>
-            <Save item={item} />
-            <Sources sources={sources} />
-          </div>
-        </div>
+        <Outlined chapters={text.chapters} title="In this essay">
+          <Passages page={item}><Prose text={text} initial /></Passages>
+          <Save item={item} />
+          <Sources sources={sources} />
+        </Outlined>
       </Band>
-      <Around of={essay} people="People in this *essay*" />
+      <Around of={essay} />
       <Remember reading={href} />
       {draft && <DraftMark />}
     </>

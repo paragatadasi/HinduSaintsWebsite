@@ -1,39 +1,45 @@
 import { Band } from "@/components/frame/band";
+import { Rail } from "@/components/movement/rail";
 import { Entry } from "@/components/pictures/entry";
+import { Morph } from "@/components/pictures/morph";
+import { Poster } from "@/components/pictures/poster";
 import { Lean } from "@/components/type/lean";
-import { vars } from "@/lib/design/vars";
-import { getLines } from "@/lib/library";
-import type { Around as Named, Line, Reading } from "@/lib/library/records";
+import { getEssays, getLines, getStories } from "@/lib/library";
+import { moreLike } from "@/lib/library/order";
+import type { Essay } from "@/lib/library/records";
 import styles from "./around.module.css";
 
-type Props = {
-  of: Named & { echoes: Line[]; collections?: Reading[] };
-  /** What its people are called: "In this *story*". */
-  people: string;
-};
+const KINDS = { Story: "story", Film: "film", Journal: "essay", Collection: "collection" };
 
-/** The end of a story or an essay: what answers it, who is in it, and where it belongs. Quieter than the text above. */
-export async function Around({ of: { echoes, collections = [], saints, places, traditions }, people }: Props) {
+/** The end of a story, a film or an essay: more of what it was like, and then quietly where it belongs and who is in it. */
+export async function Around({ of }: { of: Essay }) {
+  const others = moreLike(of, [...await getStories(), ...await getEssays()]);
   const columns = [
-    [{ title: "Echoes", lines: echoes }, { title: "Collected *in*", lines: await getLines(collections) }],
-    [{ title: people, lines: await getLines(saints) }],
-    [{ title: "Places and *traditions*", lines: await getLines([...places, ...traditions]) }]
-  ].map((groups) => groups.filter(({ lines }) => lines.length)).filter((groups) => groups.length);
-  if (!columns.length) return null;
+    { title: "Collected *in*", lines: await getLines(of.collections) },
+    { title: `In this *${KINDS[of.kind]}*`, lines: await getLines(of.saints) },
+    { title: "Places and *traditions*", lines: await getLines([...of.places, ...of.traditions]) }
+  ].filter(({ lines }) => lines.length);
   return (
-    <Band>
-      <div className={styles.around} style={vars({ "--columns": columns.length })}>
-        {columns.map((groups) => (
-          <div key={groups[0].title} className={styles.column}>
-            {groups.map(({ title, lines }) => (
-              <section key={title} className={styles.group}>
-                <h2 className="type-heading"><Lean>{title}</Lean></h2>
+    <>
+      {others.length > 0 && (
+        <Band lined>
+          <Rail title="More like *this*" quiet>
+            {others.map((reading) => <div key={reading.href} className={styles.poster}><Morph of="reading" slug={reading.slug}><Poster reading={reading} /></Morph></div>)}
+          </Rail>
+        </Band>
+      )}
+      {columns.length > 0 && (
+        <Band>
+          <div className={styles.around}>
+            {columns.map(({ title, lines }) => (
+              <section key={title} className={styles.column}>
+                <h2 className="type-chapter"><Lean>{title}</Lean></h2>
                 <ul className={styles.lines}>{lines.map((line) => <li key={line.href}><Entry {...line} /></li>)}</ul>
               </section>
             ))}
           </div>
-        ))}
-      </div>
-    </Band>
+        </Band>
+      )}
+    </>
   );
 }

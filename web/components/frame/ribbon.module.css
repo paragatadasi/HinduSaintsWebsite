@@ -7,13 +7,20 @@
   background-color: var(--surface);
 }
 
+/* On a phone each part is as wide as its word, and what is left lies evenly between them. */
 .parts {
-  display: flex;
-  justify-content: space-between;
+  display: grid;
+  grid-template-columns: repeat(var(--parts), auto);
+  justify-content: space-around;
   height: 100%;
-  padding-inline: var(--gutter-wide);
-  /* All five fit on the narrowest phone. */
-  font-size: min(1em, 3.9vw);
+  padding-inline: var(--gap-wall);
+}
+
+/* All five fit on the narrowest phone. */
+@media (width < 720px) {
+  .parts {
+    font-size: min(1em, 3.9vw);
+  }
 }
 
 .part {
@@ -48,6 +55,8 @@
   content: "";
   position: absolute;
   inset: auto 0 calc(-1 * var(--hairline));
+  width: min(100%, 8em);
+  margin-inline: auto;
   border-bottom: var(--stroke) solid var(--accent);
 }
 
@@ -59,18 +68,11 @@
   border-top: var(--hairline) solid var(--line);
 }
 
-/* Two or three stay together in the middle of a phone. */
-@media (width < 720px) {
-  .parts:not(:has(> :nth-child(4))) {
-    justify-content: space-evenly;
-  }
-}
-
 @media (width >= 720px) {
   .parts {
-    justify-content: center;
-    gap: var(--space-8);
-    font-size: inherit;
+    grid-template-columns: repeat(var(--parts), minmax(0, 1fr));
+    width: min(100%, 0.59 * var(--width-page));
+    margin-inline: auto;
   }
 
   .part {
