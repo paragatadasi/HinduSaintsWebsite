@@ -1,8 +1,8 @@
 ---
 status: draft
-title: Ashtavinayak
+title: "The Ashtavinayak *Yatra*"
 over: Pilgrimage · Maharashtra
-invitation: Choose a form of Ganesha to enter its temple.
+invitation: Walk to the first temple
 picture: /art/ashtavinayak/opening.webp
 saints: [morya-gosavi, sri-samarth-ramdas, veda-vyasa, sri-narayan-maharaj-2, gritsamada, kapila-muni, narada-muni]
 places: [morgaon]

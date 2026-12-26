@@ -1,8 +1,8 @@
 ---
 status: published
 title: "The Twelve Forests *of Vraj*"
-over: Pilgrimage · The banks of the Yamuna
-invitation: Choose a scene to enter its forest.
+over: Pilgrimage · The Ban Yatra
+invitation: Walk to the first forest
 picture: /art/twelve-forests/opening.webp
 saints: [dhruv-maharaj, sri-chaitanya-mahaprabhu, kapila-muni, vallabhacharya, paramananda-dasa, lokanath-goswami, rupa-goswami]
 places: [vraj]
@@ -16,10 +16,6 @@ source:
 The *Padma Purana* describes twelve sacred forests where Krishna played His early lilas. The twelve forests, or *vanas*, are imagined as twelve petals of a symbolic lotus, arrayed in two sets on either side of the Yamuna. These twelve are the frame that unfolds into all the subsidiary forests, groves, hills and sacred sites that fill out the landscape of lila.
 
 In the ages since, countless saints and sadhus have come to these forests to relish the *nitya-lila* that unfolds here to this day. Pilgrims undertake the Ban Yatra, the forest pilgrimage, to taste a drop of the nectar these saints have immersed themselves in.
-
-> “The path of the Ban Yatra is circular; in the end it goes nowhere. Walking the goal-less circuit of Braj, hearing and living the stories of Krishna’s play, has a particular effect: it opens up a new perspective, namely, that all life is lila, or purposeless play.”
->
-> — David L. Haberman, *Journey Through the Twelve Forests*
 
 ## Caring for Vraj
 

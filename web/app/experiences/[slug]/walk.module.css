@@ -1,113 +1,409 @@
 /*
- * How somebody goes through a pilgrimage: the way that stays in sight, and one stop at a time in the same place. What a
- * stop looks like is in pilgrimage.module.css. Another way of walking replaces this file and walk.tsx.
+ * The two pilgrimages. The road is as long as the walk, and the stage stays in the window while somebody scrolls along it.
+ * Whatever stands on the stage is placed by ./scenery.ts, and the words by ./words.ts. Here is how they look.
  */
 
-/* ---------------------------------------------------------------- the way */
+.road {
+  /* The height of the stage, a hundredth of the scene, and the height of the thread. */
+  --high: calc(100lvh - var(--height-header));
+  --unit: min(calc(var(--high) / 100), calc(100vw / 165));
+  --thread: calc(var(--size-touch) + var(--space-4));
+  /* What a phone hides behind its bars as long as they are there. */
+  --hidden: calc(100lvh - 100svh);
+  position: relative;
+  /* The script knows it exactly, with the length of every text. This is only until then. */
+  height: calc(var(--high) * (1.72 * var(--places) + 0.7));
+}
 
-/* The offer to go on stands in the space that is always free below the introduction. */
-.goOn {
+/* A stop in the address: this is where its words are read. */
+.mark {
   position: absolute;
-  bottom: var(--space-1);
-  left: var(--edge);
+  top: calc(var(--high) * (1.72 * var(--place) - 0.2));
+  scroll-margin-top: calc(-1 * var(--space-6));
 }
 
-/* Links to a stop lead here. The ribbon then lies right below the header, a hair's breadth under it (styles/base.css). */
-.start,
-.start span {
-  display: block;
-  scroll-margin-top: calc(-1 * (var(--height-ribbon) + var(--space-6) + var(--hairline)));
-}
-
-.ribbon {
+.stage {
   position: sticky;
   top: var(--height-header);
-  z-index: var(--layer-ribbon);
-}
-
-.way {
-  /* Smaller than elsewhere, because the ribbon is always there. */
-  --size-medallion: calc(1.12 * var(--size-touch));
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr) auto;
-  padding-top: var(--space-4);
-}
-
-.way > p {
-  grid-row: 1;
-  grid-column: 1 / -1;
-  justify-self: center;
-}
-
-.name {
-  display: none;
-}
-
-/* Beside the round pictures, not beside the numbers below them. */
-.way > button {
-  margin-top: calc(var(--space-2) + (var(--size-medallion) - var(--size-touch)) / 2);
-}
-
-/* ---------------------------------------------------------------- the reading */
-
-.stops {
-  /* Whatever lies inside writes its titles in the pigment its picture is painted on. */
-  --pigment: var(--surface);
-  position: relative;
+  height: var(--high);
   overflow: clip;
+  isolation: isolate;
+  /* Behind a scene that closes is the sky of the place somebody goes to. */
+  background-image: linear-gradient(var(--above, transparent), var(--below, transparent) 74%);
+  touch-action: pan-y pinch-zoom;
+  cursor: grab;
 }
 
-.stop {
-  display: none;
+.stage[data-held],
+.stage[data-held] * {
+  cursor: grabbing;
 }
 
-.stop[data-at="here"] {
-  display: grid;
-}
-
-.stop[data-at="next"] {
+.view {
   position: absolute;
   inset: 0;
-  display: grid;
+}
+
+/* ---------------------------------------------------------------- the land */
+
+.world {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  isolation: isolate;
+  contain: strict;
+  pointer-events: none;
+  user-select: none;
+}
+
+.sky,
+.lines,
+.night {
+  position: absolute;
+  inset: 0;
+}
+
+.sky {
+  background: linear-gradient(var(--above, transparent), var(--below, transparent) 74%);
+  transform-origin: 0 0;
+  will-change: opacity;
+}
+
+.lines,
+.night {
+  will-change: opacity;
+}
+
+.night {
   visibility: hidden;
 }
 
-/* One stop gives way to the next without a movement: the words come first, then what they tell of. */
-.stop[data-at="here"] > * > * {
-  animation: arrive var(--calm) ease-out backwards;
+.night[data-still] svg {
+  animation-play-state: paused;
 }
 
-.stop[data-at="here"] > :last-child > * {
-  animation-duration: var(--slow);
+/* It makes no layer of its own: the land of two places lies in one order, from far to near. */
+.scene {
+  visibility: hidden;
 }
 
-@keyframes arrive {
-  from {
-    opacity: 0;
+.scene [data-land] > *,
+.figure > * {
+  opacity: 0;
+  transition: opacity var(--calm);
+}
+
+.scene[data-ready] [data-here] > * {
+  opacity: 1;
+}
+
+/* Somebody has just seen them on the page before. */
+.scene[data-ready="now"] :is([data-land], .figure) > * {
+  opacity: 1;
+  transition: none;
+}
+
+.scene [data-soft] {
+  mask: linear-gradient(transparent, black 16%);
+}
+
+/* Whoever stands in the sun, with the heart in its middle. */
+.figure {
+  position: absolute;
+  top: calc(50% - 100% * var(--y) * var(--wide));
+  left: calc(50% - 100% * var(--x) * var(--wide));
+  z-index: 1;
+  width: calc(100% * var(--wide));
+  will-change: transform, opacity;
+}
+
+/* --------------------------------------------------------------- the words */
+
+/* They lie on the sky itself, in the inks that can be read there. */
+.words {
+  position: absolute;
+  top: 0;
+  bottom: max(calc(var(--hidden) + var(--thread) + 2 * var(--space-5)), calc(17 * var(--unit)));
+  left: var(--gutter);
+  z-index: 4;
+  display: flex;
+  flex-direction: column;
+  visibility: hidden;
+  width: min(39%, var(--width-reading));
+  background: none;
+}
+
+.opening {
+  visibility: visible;
+}
+
+/* The way onward stands above the land. */
+:is(.opening, .closing) {
+  bottom: max(calc(var(--hidden) + var(--thread) + 2 * var(--space-5)), calc(var(--land) * var(--unit)));
+}
+
+/* Somebody who follows a link to a stop does not see the opening first. */
+.mark:target ~ .stage .opening {
+  visibility: hidden;
+}
+
+.frame {
+  flex: 0 1 auto;
+  min-height: 0;
+  max-height: var(--cut, none);
+  overflow: clip;
+  /* The outline of a link at the edge is seen whole. */
+  margin-inline: calc(-1 * var(--space-2));
+  padding-inline: var(--space-2);
+}
+
+.text {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-2);
+  padding-top: min(var(--space-7), 5.5svh);
+  will-change: transform;
+}
+
+.text > :is(h1, h2) {
+  outline: none;
+}
+
+/* The second name belongs to the first, and the text stands a little apart. Its lines end before the picture begins. */
+.text > div {
+  max-width: 29em;
+  margin-top: var(--space-3);
+}
+
+.opening .text > div {
+  max-width: calc(1em * var(--lines));
+}
+
+/* A long text moves up while people scroll. It fades where it goes on. */
+.words[data-more] .frame {
+  mask: linear-gradient(black calc(100% - 3em), transparent);
+}
+
+.words[data-past] .frame {
+  mask: linear-gradient(transparent 0.5em, black 4em);
+}
+
+.words[data-more][data-past] .frame {
+  mask: linear-gradient(transparent 0.5em, black 4em calc(100% - 3em), transparent);
+}
+
+.foot {
+  flex: none;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 var(--space-6);
+  margin-top: var(--space-3);
+}
+
+.more {
+  display: none;
+  align-items: center;
+  gap: 0.6em;
+  min-height: var(--size-touch);
+}
+
+.words[data-long] .more {
+  display: inline-flex;
+}
+
+.words[data-long]:not([data-more]) .more {
+  visibility: hidden;
+}
+
+.more em {
+  text-decoration: underline;
+  text-decoration-thickness: var(--hairline);
+  text-underline-offset: 0.24em;
+}
+
+/* The plus loses its upright line. */
+.more svg {
+  transition: rotate var(--calm) var(--settle);
+}
+
+.words[data-open] .more svg {
+  rotate: 45deg;
+}
+
+/* -------------------------------------------------------------- the way on */
+
+.next {
+  position: absolute;
+  top: var(--space-6);
+  right: var(--gutter);
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  gap: 0.65em;
+  min-height: var(--size-touch);
+  padding-inline: 1.16em;
+  border-radius: var(--round);
+  transition: color var(--quick);
+}
+
+.next svg {
+  transition: translate var(--calm) var(--settle);
+}
+
+@media (hover: hover) {
+  .next:hover {
+    color: var(--accent);
+  }
+
+  .next:hover svg {
+    translate: 0.25em 0;
   }
 }
 
-@media (width >= 720px) {
-  .name {
-    display: block;
-  }
+/* ------------------------------- a window wider than high: words beside the picture */
 
-  .way > .name {
-    justify-self: start;
-  }
-
-  .way > p {
-    justify-self: end;
+@media (min-aspect-ratio: 9/10) {
+  .words {
+    --type-hero: var(--type-scene-hero);
+    --type-lead: var(--type-scene-lead);
+    --type-body: var(--type-scene-body);
+    --between: 0.8em;
   }
 }
 
-@media (width >= 1080px) {
-  .goOn {
-    bottom: var(--space-4);
+/* A low one: the picture is small, and leaves more room beside it. */
+@media (min-aspect-ratio: 2/1) {
+  .closing {
+    width: 43%;
   }
 
-  .stop[data-at] {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    min-height: max(100svh - var(--height-header) - var(--height-ribbon) - var(--space-8), 50vw * var(--tallest) + 22vw);
+  .text {
+    padding-top: min(var(--space-7), 5svh);
+  }
+
+  .opening .text > div {
+    max-width: none;
+  }
+}
+
+/* ------------------------------------ an upright window: words above the picture */
+
+@media (max-aspect-ratio: 9/10) {
+  .road {
+    --unit: min(calc(var(--high) * 0.0052), 1vw);
+  }
+
+  .words {
+    right: var(--gutter);
+    bottom: calc(100 * var(--unit));
+    width: auto;
+  }
+
+  /* As high as the first and the last picture leave room for. */
+  :is(.opening, .closing) {
+    bottom: var(--room, calc(100 * var(--unit)));
+  }
+
+  /* A branch hangs down beside the first words of the forests. */
+  .opening:not([data-open]) {
+    padding-right: max(0em, 100vw * var(--beside, 0) - var(--gutter));
+  }
+
+  .text {
+    max-width: var(--width-reading);
+    padding-top: clamp(var(--space-3), 3svh, var(--space-7));
+    gap: var(--space-1);
+  }
+
+  .foot {
+    margin-top: 0;
+  }
+
+  .text > div,
+  .opening .text > div {
+    max-width: none;
+  }
+
+  .words[data-long]:not([data-more]) .more {
+    visibility: inherit;
+  }
+
+  /* Opened, the page of words takes the colors of its sky and lies over the land, down to the thread. */
+  .words[data-open] {
+    inset: 0 0 auto;
+    z-index: 5;
+    max-height: calc(100% - var(--hidden) - var(--thread) - 2 * var(--space-4));
+    padding: 0 var(--gutter) var(--space-2);
+    border-bottom: var(--hairline) solid var(--line);
+    background: linear-gradient(var(--above), var(--below) 74%) 0 0 / 100% var(--high) no-repeat;
+  }
+
+  .words[data-open] .frame {
+    max-height: none;
+    overflow: hidden auto;
+    overscroll-behavior: contain;
+    touch-action: pan-y pinch-zoom;
+  }
+
+  /* A torn piece of paper that comes in from the right side. */
+  .next {
+    top: var(--space-4);
+    right: 0;
+    padding: 0 var(--gutter) 0 1.2em;
+    border-radius: 0;
+    clip-path: polygon(0.2em 7%, 38% 5%, 71% 8%, 100% 6%, 100% 95%, 64% 92%, 27% 95%, 0.35em 93%, 0.4em 78%, 0.12em 61%, 0.28em 43%, 0 24%);
+  }
+
+  .next:focus-visible {
+    outline-offset: -0.35em;
+  }
+
+  .stop {
+    display: none;
+  }
+}
+
+/* A short phone. Every voice is one smaller. */
+@media (width < 720px) and (min-aspect-ratio: 11/20) and (max-aspect-ratio: 9/10) {
+  .words {
+    --type-hero: var(--type-title);
+  }
+
+  .text {
+    padding-top: var(--space-3);
+  }
+}
+
+/* A phone held sideways: the words take what they can get, and the thread is as low as a finger allows. */
+@media (width < 1080px) and (min-aspect-ratio: 8/5) {
+  .road {
+    --thread: var(--size-touch);
+  }
+
+  .words {
+    --type-hero: var(--type-chapter);
+    --type-lead: var(--type-action);
+    --type-body: var(--type-small);
+    bottom: calc(var(--hidden) + var(--thread) + 2 * var(--space-2));
+    width: 46%;
+  }
+
+  .words:is(.opening, .closing) {
+    bottom: calc(var(--hidden) + 31 * var(--unit));
+  }
+
+  .text {
+    gap: var(--space-1);
+    padding-top: var(--space-3);
+  }
+
+  .text > div {
+    margin-top: var(--space-1);
+  }
+
+  .foot {
+    gap: 0 var(--space-4);
+    margin-top: 0;
   }
 }
