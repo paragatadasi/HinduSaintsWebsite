@@ -60,7 +60,7 @@ export default async function SaintLayout({ params, children }: LayoutProps<"/sa
         {sit && <Action href={sit} icon="flower" tone="accent">Sit with me</Action>}
         <Save bare item={{ href, title: name, kind: "Saint" }} />
       </Hero>
-      <Ribbon base={href} label={`About ${name}`} parts={partsOf(saint)} back={`Back to ${theLife?.words ?? shortName}`}>{children}</Ribbon>
+      <Ribbon base={href} name={leaningName(shortName)} parts={partsOf(saint)} back={`Back to ${theLife?.words ?? shortName}`}>{children}</Ribbon>
       <InvitesFeedback href={href} />
       <Remember saint={slug} />
       {draft && <DraftMark />}
