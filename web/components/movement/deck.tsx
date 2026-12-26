@@ -106,6 +106,13 @@ export function Deck({ deck, label, shape, cards }: Props) {
     }, MEANT);
   };
 
+  const onPointerLeave = ({ clientX: x, clientY: y }: PointerEvent<HTMLElement>) => {
+    const { x: lastX, y: lastY, asks } = mouse.current;
+    // A card that turned away from below a resting mouse has not made it leave. Whoever does, and comes back, is heard again.
+    if (Math.hypot(x - lastX, y - lastY) < TREMBLE) clearTimeout(asks);
+    else turned(0, 0);
+  };
+
   const onPointerDown = ({ isPrimary, button, clientX: x, clientY: y, timeStamp: time, currentTarget }: PointerEvent<HTMLElement>) => {
     clearTimeout(mouse.current.asks);
     if (!isPrimary || button !== 0) return;
@@ -192,7 +199,7 @@ export function Deck({ deck, label, shape, cards }: Props) {
         onPointerMove={onPointerMove}
         onPointerUp={onPointerUp}
         onPointerCancel={onPointerUp}
-        onPointerLeave={() => clearTimeout(mouse.current.asks)}
+        onPointerLeave={onPointerLeave}
         onTransitionEnd={({ propertyName, currentTarget }) => propertyName === "--at" && currentTarget.toggleAttribute("data-let-go", false)}
         onClickCapture={(event) => {
           // A key that opens a card also makes a click, but one without a pointer.
