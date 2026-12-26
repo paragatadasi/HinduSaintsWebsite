@@ -52,7 +52,7 @@
   position: relative;
   top: -0.5em;
   margin-left: 0.06em;
-  font-size: 0.56em;
+  font-size: max(0.56em, var(--least));
   line-height: 0;
 }
 
