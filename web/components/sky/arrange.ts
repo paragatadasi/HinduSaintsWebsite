@@ -76,6 +76,8 @@ export const HANG = 0.07;
 
 export const EDGE = 1.2;
 const GAP = 1.1;
+/** Two names beside each other stand further apart than the words of one name do. In parts of the type size. */
+const BESIDE = 0.4;
 const UPHILL = -0.24;
 
 /** A place, and how far face and name reach from the middle of the face. */
@@ -339,7 +341,7 @@ function makeRoom(boxes: Box[], lines: Lines, { height }: Shape) {
     }
     boxes.forEach((one, index) => {
       for (const other of boxes.slice(index + 1)) {
-        const [dx, dy, tightX, tightY] = overlap(one, other);
+        const [dx, dy, tightX, tightY] = overlap(one, other, GAP, Math.max(GAP, 1.3 * roomBeside(one, other)));
         if (tightX <= 0 || tightY <= 0) continue;
         // Whoever stands in the middle stays there.
         const [mine, theirs] = index ? [0.5, 0.5] : [0, 1];
@@ -380,8 +382,7 @@ function wayOut(from: Box, to: Box, box: Box): Point {
   // The face is round, its name is a box above or below it.
   if (box !== from && box !== to) pass(box.x, box.y, box.reach);
   if (box.name) {
-    const words = (box.above ? box.up : box.down) - box.reach;
-    pass(box.x, box.y + (box.above ? -1 : 1) * (box.reach + words / 2), Math.abs(acrossX) * box.half * 0.9 + (Math.abs(acrossY) * words) / 2);
+    pass(box.x, wordsAt(box), Math.abs(acrossX) * box.half * 0.9 + (Math.abs(acrossY) * wordsOf(box)) / 2);
   }
   return way;
 }
@@ -396,15 +397,23 @@ function centred(boxes: Box[], { height }: Shape): Box[] {
 }
 
 /** The way from one box to another, and how much they lack to stand beside, and below each other. */
-export function overlap(one: Sides, other: Sides, gap = GAP) {
+export function overlap(one: Sides, other: Sides, gap: number, across = gap) {
   const [dx, dy] = [other.x - one.x, other.y + (other.down - other.up) / 2 - one.y - (one.down - one.up) / 2];
-  return [dx, dy, one.half + other.half + gap - Math.abs(dx), (one.up + one.down + other.up + other.down) / 2 + gap - Math.abs(dy)];
+  return [dx, dy, one.half + other.half + across - Math.abs(dx), (one.up + one.down + other.up + other.down) / 2 + gap - Math.abs(dy)];
 }
 type Sides = Pick<Box, "x" | "y" | "half" | "up" | "down">;
 
+/** How high the words of a name are, and where their middle is. */
+const wordsOf = ({ above, up, down, reach }: Box) => (above ? up : down) - reach;
+const wordsAt = (box: Box) => box.y + (box.above ? -1 : 1) * (box.reach + wordsOf(box) / 2);
+
+/** How much room there is between two of them from side to side, at least. Names at the same height need more. */
+const roomBeside = (one: Box, other: Box) =>
+  one.name && other.name && Math.abs(wordsAt(one) - wordsAt(other)) < (wordsOf(one) + wordsOf(other)) / 2 ? Math.max(GAP / 2, BESIDE * Math.min(one.type, other.type)) : GAP / 2;
+
 /** The same as `overlap` measures. This is asked most often of all, so it makes nothing. */
 const touches = (one: Box, other: Box) =>
-  one.half + other.half + GAP - Math.abs(other.x - one.x) > GAP / 2 &&
+  one.half + other.half + roomBeside(one, other) > Math.abs(other.x - one.x) &&
   (one.up + one.down + other.up + other.down) / 2 + GAP - Math.abs(other.y + (other.down - other.up) / 2 - one.y - (one.down - one.up) / 2) > GAP / 2;
 
 function isCrowded(boxes: Box[], { height }: Shape) {

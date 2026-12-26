@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import sharp from "sharp";
-import { altInGallery, altOfPortrait, dateOf, faceSquare, mainFace, pickPixels, readPlacePage, readSaintPage, saysMore, toMarkdown, withoutContacts, withoutOurRelics } from "./pull-archive";
+import { altInGallery, altOfPortrait, dateOf, faceSquare, mainFace, pickPixels, readPlacePage, readSaintPage, saysMore, tidied, toMarkdown, withoutContacts, withoutOurRelics } from "./pull-archive";
 
 const fact = (label: string, value: string) => `<div class="fact"><strong>${label}</strong><div class="fact__value">${value}</div></div>`;
 /** Next.js sends its data in pieces, and may cut them anywhere. */
@@ -89,4 +89,9 @@ test("a cover's colour is read from single pixels, not from a mixture", async ()
   const lightWhereTheAppLooks = Buffer.from(Array.from({ length: 200 * 200 }, (_, index) => (index % 200) % 8 === 4 && Math.floor(index / 200) % 8 === 4 ? 255 : 0));
   const face = await sharp(lightWhereTheAppLooks, { raw: { width: 200, height: 200, channels: 1 } }).jpeg({ quality: 100 }).toBuffer();
   assert.ok((await pickPixels(face)).every((value) => value > 240));
+});
+
+test("a second full stop is one too many, and three of them are meant", () => {
+  assert.equal(tidied("The third incarnation of Dattatreya.. Born to a devout couple"), "The third incarnation of Dattatreya. Born to a devout couple");
+  assert.equal(tidied("He fell silent... Then he sang.  \r\nAll night."), "He fell silent... Then he sang.\nAll night.");
 });

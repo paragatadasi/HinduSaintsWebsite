@@ -5065,5 +5065,44 @@
       "title": "Trigunatmak Trimurti Datta Aarti, Shubh Panchang",
       "href": "https://shubhpanchang.com/aarti/lord-dattatreya/trigunatmak-trimurti-datta"
     }
+  },
+  {
+    "status": "published",
+    "between": [
+      "periyalvar",
+      "andal"
+    ],
+    "kind": "family",
+    "account": "Vishnuchitta was watering his tulasi plants when he found a crying baby, tradition tells. Nobody knew whose it was. He raised the girl as his daughter and named her Kodhai. She became Andal, and he is remembered as Periyalvar.",
+    "source": {
+      "title": "Periyalvar, Wikipedia",
+      "href": "https://en.wikipedia.org/wiki/Periyalvar"
+    }
+  },
+  {
+    "status": "published",
+    "between": [
+      "nammalvar",
+      "andal"
+    ],
+    "kind": "association",
+    "account": "The songs of both stand in one book, the four thousand Tamil verses of the twelve Alvars. More than a thousand of them are Nammalvar’s, and in many he longs for Krishna as a gopi does.",
+    "source": {
+      "title": "Naalayira Divya Prabandham, Wikipedia",
+      "href": "https://en.wikipedia.org/wiki/Naalayira_Divya_Prabandham"
+    }
+  },
+  {
+    "status": "published",
+    "between": [
+      "sri-ramanujacharya",
+      "nammalvar"
+    ],
+    "kind": "association",
+    "account": "Ramanuja gave the Tamil songs of the Alvars the same rank as the Vedas. Nammalvar’s Tiruvaymoli stands out among them. In many temples these songs are still sung every day.",
+    "source": {
+      "title": "Naalayira Divya Prabandham, Wikipedia",
+      "href": "https://en.wikipedia.org/wiki/Naalayira_Divya_Prabandham"
+    }
   }
 ]

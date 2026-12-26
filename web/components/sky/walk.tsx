@@ -151,7 +151,7 @@ export function Walk({ title, night, sea, people, relations, circles, chart, sta
           </div>
         </div>
       ) : <h2 className="unseen">The connections of {home!.label}</h2>}
-      <div className={styles.world} data-ground="indigo" style={vars({ "--rows": (circles.length ? 1 : 0) + (home ? 1 : 0) })}>
+      <div className={styles.world} data-ground="indigo" style={vars({ "--rows": (circles.length ? 1 : 0) + (home ? 1 : 0), "--wide-type": WIDE.type })}>
         <div className={styles.view}>
           <div className={styles.night}><Picture of={night} fill sizes="(width < 1080px) 200vw, 100vw" first={!home} decorative /></div>
           <div className={styles.sea}><Picture of={sea} sizes="(width < 720px) 200vw, 100vw" first={!home} decorative /></div>

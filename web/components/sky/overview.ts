@@ -17,7 +17,10 @@ export const isShown = (circle: Circle): circle is Shown => Boolean(circle.heart
 
 /** How large a face without the sun is here, in parts of one that has it. Those few are as large as whoever stands beside a middle. */
 const OTHER = 0.88;
-/** Whose face it is stands below the title, in smaller letters. A phone has only room for the title. */
+/**
+ * Whose face it is stands below the title, in smaller letters. A phone has only room for the title. On a small stage both
+ * have the least size, so it always gets as much room as the title.
+ */
 export const WHOSE = 0.86;
 /** Faces and titles never fill more of the stage than this. The rest belongs to the stars, and a phone can scroll to more of them. */
 const [FULL, FULL_WIDE] = [0.54, 0.68];
@@ -33,9 +36,9 @@ export function overview(circles: Shown[], { ties, chart, nameOf }: Pick<Scene, 
     const size = faces[1] * (major ? 1 : OTHER);
     const name = linesOf(title);
     const whose = isWide && nameOf(heart) !== title ? nameOf(heart) : "";
-    const words = type * (TO_NAME + LINE * (name.length + (whose ? WHOSE : 0)));
+    const words = type * (TO_NAME + LINE * (name.length + (whose ? 1 : 0)));
     const reach = (size / 2) * (major ? SUN : 1);
-    return { slug: heart, circle: slug, step: major ? 1 : 2, x: 0, y: 0, size, reach, sun: Boolean(major), ring: false, name, above: false, half: Math.max(2 * reach, touch, widest(name) * type, lineWidth(whose, true) * WHOSE * type) / 2, up: reach, down: reach + words };
+    return { slug: heart, circle: slug, step: major ? 1 : 2, x: 0, y: 0, size, reach, sun: Boolean(major), ring: false, name, above: false, half: Math.max(2 * reach, touch, widest(name) * type, lineWidth(whose, true) * type) / 2, up: reach, down: reach + words };
   });
   const height = Math.max(least, boxes.reduce((sum, { half, up, down }) => sum + (2 * half + CLEAR) * (up + down + CLEAR), 0) / (isWide ? FULL_WIDE : FULL) / 100);
 
