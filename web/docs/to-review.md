@@ -115,31 +115,26 @@ These need a change in the database of the live site, not here.
 On a desktop the opening shows a portrait 700 to 870 px wide. Real people are never generated or altered, so a missing
 picture has to be found.
 
-- **Small copies of large files.** The import took Airtable's 512 px preview and not the original
-  (`lib/airtable-saint-import.ts`, `scripts/cache-airtable-media.ts` in the root app). A larger original is there for 20
-  portraits, up to 4,288 px, and for 116 gallery pictures of 84 saints. Importing those again sharpens 136 pictures at once.
-- **A better picture is already in the gallery:** `sri-kuladananda-brahmachari` (his photograph instead of a book cover),
-  `shree-shree-pathak-baba-brajeswarananda`, `sri-mahendranath-gupta` (a painting), `sri-srinivasa-ramanujan-iyengar` (his
-  photograph. Today's portrait looks computer-made, its formulas are garbled).
-- **A better picture is in our own posts,** so whoever made them has it without the words: `sri-shirdi-sai-baba`,
-  `sri-upasani-maharaj`, `sri-bhagavan-nityananda`, `sri-gajanan-maharaj` (a painting).
-- **To be found,** width today in brackets. The posts show these too, but only the same small file enlarged:
-  `sri-rang-avadhoot` (324), `sri-godavari-mata` (348), `sri-mekan-dada` (366), `swarupa-damodara-goswami` (371),
-  `baba-loknath-brahmachari` (389), `sri-dadu-dayal-ji` (400), `sri-ram-maruti-maharaj-2` (423),
-  `mai-desan-mata-sahib-devan-punjab` (454), `sri-baba-harbhajan-singh` (457), `sri-mai-swarup-mai-markand` (462),
-  `sri-sri-jagabandhu-moitra` (467), `sri-tajuddin-baba-auliya` (477), `sri-hazrat-babajan` (480), `sri-narsinh-mehta`
-  (619, wider than high).
-- **Words printed on the picture:** `sri-avadhoot-yogi-dala-bapa`, `sri-baba-ramdev-pir-ji`, `sri-narasimha-saraswati`,
-  `sri-sri-1008-ramgulam-das-maharaj`, `sri-yogiraj-dr-ramnath-aghori-baba`, `sri-param-pujya-sri-mangal-nath-bapu`,
-  `sri-dadu-dayal-ji`, `sri-kuladananda-brahmachari`, `sri-godavari-mata`, `sri-eknath-maharaj`.
-- **Several people in one portrait:** `sri-haridas-thakur`, `sri-radha-raman-charan-das`, `sri-janabai`,
-  `mai-desan-mata-sahib-devan-punjab`.
-- **Perhaps not a true likeness:** `sri-sadguru-dattatreya-shit-sagar-maharaj-yewati`, `mai-desan-mata-sahib-devan-punjab`
-  and `sri-narahari-sonar-maharaj` look computer-made, `sant-sri-morar-saheb` is a painting put onto a photograph.
-- **Wrong picture:** the portrait of `sri-padmanabhacharya-ji-phalhari` shows a pair of wooden sandals. The galleries of
-  `sri-darbesh-nabi-khepa`, `sant-sri-morar-saheb` and `sri-siddheshwar-maharaj` hold wrong or repeated pictures.
-- **Only on the new site:** `sri-hit-harivansh` and `paramananda-dasa` have no portrait. Those of `swami-ramdas`,
-  `swami-brahmananda` and `sri-gauranga-das-babaji` are 41, 86 and 104 px wide.
+- **Does each show the right person?** 24 portraits come from Wikimedia Commons, most of them for people who had none. Their
+  author, licence and page are in `art.json`, and the site names them. Old paintings: `adi-shankaracharya`,
+  `guru-angad-dev-ji`, `guru-ram-das-ji`, `guru-tegh-bahadur-ji`, `mirabai`, `muktabai`, `nivruttinath`, `paramananda-dasa`,
+  `ramananda`, `tulsidas`, `tyagaraja`. Statues: `arunagirinathar`, `purandara-dasa`. A stamp: `gopinath-kaviraj`.
+  Photographs: `abhishiktananda`, `baba-hari-dass`, `baba-loknath-brahmachari`, `shastriji-maharaj`, `sri-aurobindo`,
+  `sri-shirdi-sai-baba` (the same photograph, larger), `sri-tajuddin-baba-auliya` (instead of a coloured one),
+  `swami-brahmananda`, `swami-ramdas`, `vasudevananda-saraswati`.
+- **Still too small,** width today in brackets: `sri-gauranga-das-babaji` (104), `sri-swami-kaleshwar` (220),
+  `paramananda-dasa` (250), `sri-gajanan-maharaj` (260), `sri-rang-avadhoot` (324), `sri-godavari-mata` (348),
+  `sri-mekan-dada` (366), `swarupa-damodara-goswami` (371), `sri-upasani-maharaj` (375), `sri-dadu-dayal-ji` (400),
+  `sri-ram-maruti-maharaj-2` (423), `mai-desan-mata-sahib-devan-punjab` (454), `sri-baba-harbhajan-singh` (457),
+  `sri-mai-swarup-mai-markand` (462), `sri-sri-jagabandhu-moitra` (467), `sri-hazrat-babajan` (480), `sri-shirdi-sai-baba`
+  (535), `sri-narsinh-mehta` (619, wider than high). Our own posts show Gajanan Maharaj (a painting), Upasani Maharaj and
+  Shirdi Sai Baba larger, but with words on them. Whoever made those posts has the pictures without.
+- **Still missing:** `sri-hit-harivansh`. Among the people without a page: Bhaiji, Dali Bai, Janardan Swami (the stamp with
+  this name shows another one, of the 20th century), Mule Maharaj, Ramanand Swami, Swami Tapovan Maharaj, Tukamai, Tulsi
+  Amma, Uddana Shivayogi Swami, Vishnu Puri, Visoba Khechar, Vyasatirtha. The sky shows their first letter.
+- **Galleries:** those of `sri-darbesh-nabi-khepa`, `sant-sri-morar-saheb` and `sri-siddheshwar-maharaj` hold wrong or
+  repeated pictures. Four pictures of other galleries do not show the saint and stay out (`LEFT_OUT` in
+  `scripts/pull-archive.ts`).
 
 ## For the designer
 
@@ -147,9 +142,10 @@ picture has to be found.
   stories, 15 collections, 2 essays, 32 prints of places and traditions, the night sea. No saint is portrayed in them. The
   prints of real places need the eye of somebody who knows them. Belur Math was corrected, because the study's print showed
   another building.
-- **Still small:** the fourth scene of the Panorama with its round print and arch (883, 437 and 369 px wide), the twelve
-  forests (763), and three portraits: Swami Ramdas, Swami Brahmananda, Gauranga Das Babaji (41, 86 and 104).
-- **No picture has a credit yet.** `credit` in `content/art.json` shows it below the picture.
+- **Still small:** the fourth scene of the Panorama with its round print and arch (883, 437 and 369 px wide) and the twelve
+  forests (763).
+- **Few pictures have a credit yet:** only the portraits from Wikimedia Commons. `credit` in `content/art.json` shows it below
+  a picture, and `origin` leads to where it comes from.
 
 ## For Legal and IT
 

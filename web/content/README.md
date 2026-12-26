@@ -75,8 +75,9 @@ scenes and banners. Many of today's pictures come from the study and are much sm
 The artwork of a story or a collection is square. What it shows lies in the upper 60 %, below is only the colour of its
 `ground`, because the title is printed there. Its `focus` is therefore near the top (`y: 8`), so a wide cut begins there.
 
-Describe it in `art.json`: its size, `alt` for people who cannot see it, its `kind`, and who made it (`credit`). Where a face
-or another heart of the picture has to stay in sight, `focus` says where it is, in percent from the left and from the top.
+Describe it in `art.json`: its size, `alt` for people who cannot see it, its `kind`, who made it and under which licence
+(`credit`), and the page it comes from (`origin`). Where a face or another heart of the picture has to stay in sight,
+`focus` says where it is, in percent from the left and from the top.
 
 **A better version gets a new name**, such as `the-potters-test-2.webp`, and the text gets the new name, too. Under the
 old one, browsers go on showing the old picture for a month.

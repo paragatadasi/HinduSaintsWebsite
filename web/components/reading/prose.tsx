@@ -5,6 +5,7 @@ import rehypeSanitize, { defaultSchema } from "rehype-sanitize";
 import remarkGfm from "remark-gfm";
 import { PageLink } from "@/components/actions/page-link";
 import { TextLink } from "@/components/actions/text-link";
+import { Credit } from "@/components/pictures/credit";
 import { Medallion } from "@/components/pictures/medallion";
 import { Picture } from "@/components/pictures/picture";
 import { anchorOf } from "@/lib/design/anchors";
@@ -77,7 +78,7 @@ function elementsFor({ saints, pictures, level }: Pick<Text, "saints" | "picture
       return picture ? (
         <figure className={styles.figure} style={vars({ "--own": `${picture.width}px` })}>
           <Picture of={picture} sizes="(width < 720px) 90vw, 41rem" />
-          {picture.credit && <figcaption className="type-small quiet">{picture.credit}</figcaption>}
+          {picture.credit && <figcaption className="type-small quiet"><Credit of={picture} /></figcaption>}
         </figure>
       ) : null;
     }

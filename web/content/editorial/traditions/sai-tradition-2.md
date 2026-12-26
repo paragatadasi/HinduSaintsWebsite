@@ -3,7 +3,7 @@ status: draft
 name: Sai tradition
 over: Shirdi
 picture: /art/prints/shirdi-2.webp
-banner: /art/portraits/sri-shirdi-sai-baba.webp
+banner: /art/portraits/sri-shirdi-sai-baba-2.webp
 ground: forest
 summary: People wanted to serve him, be with him, and share what he had given them, and this became the foundation of a new tradition. At the heart of that tradition is Shirdi Sai Baba himself.
 saints: [sri-shirdi-sai-baba]

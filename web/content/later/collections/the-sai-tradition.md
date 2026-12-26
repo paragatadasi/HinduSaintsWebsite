@@ -5,7 +5,7 @@ tagline: Baba and the devotees who tended the seed
 ground: night
 order: 7
 picture: /art/collections/the-sai-tradition.webp
-banner: /art/portraits/sri-shirdi-sai-baba.webp
+banner: /art/portraits/sri-shirdi-sai-baba-2.webp
 stories: [keep-shama-with-you]
 saints: [sri-shirdi-sai-baba]
 places: [shirdi]

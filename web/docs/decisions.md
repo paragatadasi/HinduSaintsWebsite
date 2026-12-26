@@ -31,6 +31,8 @@ Decided by the team on 25 December 2026.
 - **Prints of places and traditions** keep their designs. Larger versions, and prints for those without one, are painted in
   the same manner. Stories and collections get new artwork in the painted manner of the posters, never a saint's face.
 - A person without a portrait gets a traditional painting or print, about 800 px wide and with its origin.
+- **Portraits that had been questioned stay,** 18 of them, because words, several people or an artist's hand are in the
+  picture. So do the sandals of Sri Padmanabhacharya Ji Phalhari, the only picture there is.
 
 ## Open
 

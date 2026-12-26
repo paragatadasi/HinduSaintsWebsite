@@ -9,7 +9,7 @@ samadhi:
   text: "1922"
   year: 1922
 summary: Ramakrishna Paramahamsa’s disciple Rakhal went on to become Swami Brahmananda.
-portrait: /art/portraits/swami-brahmananda.webp
+portrait: /art/portraits/swami-brahmananda-2.webp
 places: [belur-math]
 traditions: [ramakrishna-order]
 words:

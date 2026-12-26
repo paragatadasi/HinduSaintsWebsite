@@ -7,6 +7,7 @@ born:
   year: 1838
   uncertain: true
 summary: Shirdi Sai Baba is one of the most revered spiritual masters in India, venerated by devotees from all different religions.
+portrait: /art/portraits/sri-shirdi-sai-baba-2.webp
 moments:
   - place: pathri
     text: The biography begins in Pathri. Other accounts of Baba’s birthplace differ.

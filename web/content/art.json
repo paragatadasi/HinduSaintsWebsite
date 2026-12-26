@@ -1,14 +1,4 @@
 {
-  "/art/portraits/sri-shirdi-sai-baba.webp": {
-    "width": 330,
-    "height": 474,
-    "alt": "Shirdi Sai Baba sits on the ground, rests his head on one hand and looks at the camera. Old photograph.",
-    "kind": "photograph",
-    "face": [0.4979, 0.3781, 0.1558, 0.1084],
-    "ground": "parchment",
-    "toned": true,
-    "note": "Study: sai.jpg. The published portrait has the same size, 330 × 474 px. Head and shoulders of the same photograph, much sharper: sri-shirdi-sai-baba-close.webp. Only 330 × 474 px: a larger original is needed."
-  },
   "/art/portraits/sri-shirdi-sai-baba-close.webp": {
     "width": 1440,
     "height": 871,
@@ -17,7 +7,7 @@
     "face": [0.5097, 0.7176, 0.1569, 0.2595],
     "ground": "parchment",
     "toned": true,
-    "note": "The photograph of sri-shirdi-sai-baba.webp, closer and sharper. Published post of 15 October 2025: hindusaints.org/media/instagram-media/2026-06-17/dp0t9acdpip-10-ed0e4051-4bee-42e0-881d-fa43515e0ce9.jpg, rows 0–871 of 1800. A quotation begins below. 1440 × 871 px: a larger original is needed for anything wider."
+    "note": "The photograph of sri-shirdi-sai-baba-2.webp, closer and sharper. Published post of 15 October 2025: hindusaints.org/media/instagram-media/2026-06-17/dp0t9acdpip-10-ed0e4051-4bee-42e0-881d-fa43515e0ce9.jpg, rows 0–871 of 1800. A quotation begins below. 1440 × 871 px: a larger original is needed for anything wider."
   },
   "/art/portraits/sri-paramahansa-ramakrishna-2.webp": {
     "width": 384,
@@ -48,26 +38,6 @@
     "ground": "forest",
     "toned": true,
     "note": "Study: cover-gond.jpg (cover of his profile), columns 174–894, rows 0–670 of 1350. On the slide a grey line is drawn across his legs at row 673, so the crop ends above it. A clean original would show the whole figure. Only 720 × 670 px: a larger original is needed."
-  },
-  "/art/portraits/swami-brahmananda.webp": {
-    "width": 86,
-    "height": 93,
-    "alt": "Swami Brahmananda, head and shoulders, with short hair and a dark beard. Old photograph on a dark red ground.",
-    "kind": "photograph",
-    "face": [0.5, 0.4409, 0.4186, 0.3871],
-    "ground": "teal",
-    "toned": true,
-    "note": "Study: library.js, picture “rak”. A photograph cut out and set on a plain ground for a post. Only 86 × 93 px: a larger original is needed."
-  },
-  "/art/portraits/swami-ramdas.webp": {
-    "width": 41,
-    "height": 59,
-    "alt": "Swami Ramdas, bald, smiling broadly. Black and white photograph on a dark ground.",
-    "kind": "photograph",
-    "face": [0.3659, 0.5593, 0.5854, 0.4068],
-    "ground": "night",
-    "toned": true,
-    "note": "Study: library.js, picture “papa” (50 × 59 px) without the strips at its edges. A photograph cut out and set on a painted ground for a post. Only 41 × 59 px: a larger original is needed."
   },
   "/art/portraits/shama.webp": {
     "width": 586,
@@ -1474,5 +1444,274 @@
     "kind": "print",
     "focus": { "x": 50, "y": 42 },
     "note": "Paper Theatre, third arch: the middle of /art/prints/night-2.webp."
+  },
+  "/art/portraits/abhishiktananda.webp": {
+    "width": 561,
+    "height": 768,
+    "alt": "Abhishiktananda with wild grey hair and a full beard smiles at the camera, wrapped in a pale orange cloth. Photograph.",
+    "kind": "photograph",
+    "credit": "O. Baumer, Indore 1973, CC BY-SA 3.0",
+    "origin": "https://commons.wikimedia.org/wiki/File:Swami_Abhishiktananda.jpg",
+    "face": [0.5261, 0.4257, 0.4603, 0.3363],
+    "ground": "night",
+    "toned": false
+  },
+  "/art/portraits/adi-shankaracharya.webp": {
+    "width": 960,
+    "height": 1200,
+    "alt": "Adi Shankaracharya, young, under a red cloth with a golden border, sits cross-legged and raises one hand in teaching. Painting.",
+    "kind": "painting",
+    "credit": "Raja Ravi Varma, about 1904",
+    "origin": "https://commons.wikimedia.org/wiki/File:Raja_Ravi_Varma_-_Sankaracharya.jpg",
+    "face": [0.4771, 0.2905, 0.2385, 0.1908],
+    "ground": "teal",
+    "toned": false
+  },
+  "/art/portraits/arunagirinathar.webp": {
+    "width": 860,
+    "height": 1075,
+    "alt": "Arunagirinathar with long dark hair, a beard and strings of brown beads, his palms together. Painted statue at a temple.",
+    "kind": "statue",
+    "credit": "Statue at Venjamakoodalur, photographed by Krishna Kumar S, CC BY-SA 3.0",
+    "origin": "https://commons.wikimedia.org/wiki/File:Arunagirinathar_Statue_at_Venjamakoodalur_Temple,_near_Karur..JPG",
+    "face": [0.5083, 0.2805, 0.3454, 0.2763],
+    "ground": "oxblood",
+    "toned": false
+  },
+  "/art/portraits/baba-hari-dass.webp": {
+    "width": 719,
+    "height": 899,
+    "alt": "Baba Hari Dass, an old man with a long white beard and white clothes, laughs and looks to one side. Photograph.",
+    "kind": "photograph",
+    "credit": "Pradeepwb, CC BY-SA 4.0",
+    "origin": "https://commons.wikimedia.org/wiki/File:Baba_Hari_Dass,_silent_yoga_master.jpg",
+    "face": [0.5234, 0.3398, 0.3409, 0.2727],
+    "ground": "parchment",
+    "toned": false
+  },
+  "/art/portraits/gopinath-kaviraj.webp": {
+    "width": 580,
+    "height": 590,
+    "alt": "Gopinath Kaviraj, an old man with white hair and a white moustache, looks straight ahead. Drawing on a postage stamp.",
+    "kind": "print",
+    "credit": "Stamp of 1988, India Post, GODL-India",
+    "origin": "https://commons.wikimedia.org/wiki/File:Gopinath_Kaviraj_1988_stamp_of_India.jpg",
+    "face": [0.487, 0.5821, 0.6035, 0.5933],
+    "ground": "parchment",
+    "toned": true
+  },
+  "/art/portraits/guru-angad-dev-ji.webp": {
+    "width": 590,
+    "height": 737,
+    "alt": "Guru Angad Dev in a golden turban and a white robe with small red flowers sits and looks to one side. Old miniature.",
+    "kind": "painting",
+    "credit": "Probably from the workshop of Nainsukh of Guler, about 1800",
+    "origin": "https://commons.wikimedia.org/wiki/File:Guru_Angad_miniature_painting.jpg",
+    "face": [0.56, 0.285, 0.23, 0.184],
+    "ground": "parchment",
+    "toned": false
+  },
+  "/art/portraits/guru-ram-das-ji.webp": {
+    "width": 672,
+    "height": 840,
+    "alt": "Guru Ram Das with a long white beard, a white turban and a green robe sits and looks to one side. Old miniature.",
+    "kind": "painting",
+    "credit": "From the workshop of Nainsukh of Guler, about 1800",
+    "origin": "https://commons.wikimedia.org/wiki/File:Guru_Ram_Das_miniature_painting.jpg",
+    "face": [0.475, 0.225, 0.235, 0.188],
+    "ground": "oxblood",
+    "toned": false
+  },
+  "/art/portraits/guru-tegh-bahadur-ji.webp": {
+    "width": 960,
+    "height": 1200,
+    "alt": "Guru Tegh Bahadur with a black beard, a red and gold cap and a blue robe holds a falcon on his hand. Old painting.",
+    "kind": "painting",
+    "credit": "Ahsan, about 1667–68",
+    "origin": "https://commons.wikimedia.org/wiki/File:Contemporary_painting_of_Guru_Tegh_Bahadur_by_Ahsan,_ca.1667%E2%80%9368_(detail).jpg",
+    "face": [0.53, 0.14, 0.2, 0.16],
+    "ground": "night",
+    "toned": false
+  },
+  "/art/portraits/mirabai.webp": {
+    "width": 915,
+    "height": 1251,
+    "alt": "Mirabai in orange, her long black hair loose, bends over her veena. Old painting.",
+    "kind": "painting",
+    "credit": "Kangra painting, artist unknown",
+    "origin": "https://commons.wikimedia.org/wiki/File:Kangra_painting_of_Mirabai,_the_female_Bhakti_saint.jpg",
+    "face": [0.57, 0.375, 0.19, 0.139],
+    "ground": "oxblood",
+    "toned": false
+  },
+  "/art/portraits/muktabai.webp": {
+    "width": 423,
+    "height": 529,
+    "alt": "Muktabai in a red sari sits cross-legged, seen from the side, with prayer beads in one hand. Old painting.",
+    "kind": "painting",
+    "credit": "Detail of a painting from Pune, about 1800, British Museum",
+    "origin": "https://commons.wikimedia.org/wiki/File:Dnyaneshwar_humbles_Changdev.jpg",
+    "face": [0.563, 0.227, 0.241, 0.193],
+    "ground": "teal",
+    "toned": false
+  },
+  "/art/portraits/ramananda.webp": {
+    "width": 498,
+    "height": 622,
+    "alt": "Ramananda sits cross-legged, seen from the side, and raises one hand. Old drawing from a manuscript.",
+    "kind": "painting",
+    "credit": "Manuscript of about 1715, Wellcome Collection, CC BY 4.0",
+    "origin": "https://commons.wikimedia.org/wiki/File:Ramanand.jpg",
+    "face": [0.5, 0.185, 0.3, 0.24],
+    "ground": "parchment",
+    "toned": true
+  },
+  "/art/portraits/shastriji-maharaj.webp": {
+    "width": 960,
+    "height": 1253,
+    "alt": "Shastriji Maharaj, an old man with a short white beard and garlands of flowers, looks at the camera. Old photograph.",
+    "kind": "photograph",
+    "credit": "BAPS Swaminarayan Sanstha, CC BY-SA 3.0",
+    "origin": "https://commons.wikimedia.org/wiki/File:Shastriji_Maharaj.jpg",
+    "face": [0.5711, 0.2517, 0.2718, 0.2082],
+    "ground": "parchment",
+    "toned": true
+  },
+  "/art/portraits/sri-aurobindo.webp": {
+    "width": 960,
+    "height": 1280,
+    "alt": "Sri Aurobindo with long dark hair and a beard looks straight at the camera. Old photograph.",
+    "kind": "photograph",
+    "credit": "Old photograph, photographer unknown",
+    "origin": "https://commons.wikimedia.org/wiki/File:Sri_aurobindo.jpg",
+    "face": [0.4608, 0.4, 0.565, 0.4237],
+    "ground": "parchment",
+    "toned": true
+  },
+  "/art/portraits/tulsidas.webp": {
+    "width": 900,
+    "height": 1125,
+    "alt": "Tulsidas with a shaven head, a knot of hair and prayer beads sits by a river and looks to one side. Print.",
+    "kind": "print",
+    "credit": "Mohan, 1949",
+    "origin": "https://commons.wikimedia.org/wiki/File:Goswami_Tulsidas_Awadhi_Hindi_Poet.jpg",
+    "face": [0.465, 0.25, 0.2, 0.16],
+    "ground": "parchment",
+    "toned": false
+  },
+  "/art/portraits/tyagaraja.webp": {
+    "width": 603,
+    "height": 739,
+    "alt": "Tyagaraja in a striped turban sits cross-legged, a white shawl around his shoulders. Old painting.",
+    "kind": "painting",
+    "credit": "Old painting, artist unknown",
+    "origin": "https://commons.wikimedia.org/wiki/File:Sri_Tyagabrahmam.png",
+    "face": [0.4662, 0.2707, 0.1826, 0.149],
+    "ground": "teal",
+    "toned": false
+  },
+  "/art/portraits/vasudevananda-saraswati.webp": {
+    "width": 210,
+    "height": 262,
+    "alt": "Vasudevananda Saraswati with short hair and a grey beard stands wrapped in a dark cloth and holds a staff. Old photograph.",
+    "kind": "photograph",
+    "credit": "Taken before 1914, photographer unknown",
+    "origin": "https://commons.wikimedia.org/wiki/File:Shri_Vasudevanand_Saraswati_(Tembe_Swami)_Maharaj.jpg",
+    "face": [0.3862, 0.2275, 0.1645, 0.1319],
+    "ground": "parchment",
+    "toned": true,
+    "note": "Only 210 × 262 px: a larger original is needed."
+  },
+  "/art/portraits/paramananda-dasa.webp": {
+    "width": 250,
+    "height": 312,
+    "alt": "Paramānanda Dāsa sits bare-chested, seen from the side, his hair in a knot. Above him stands his name. Old painting on a yellow ground.",
+    "kind": "painting",
+    "credit": "Bhaktamal manuscript from Bundelkhand, late 18th century",
+    "origin": "https://commons.wikimedia.org/wiki/File:Bhakta_(Bhagat)_Parmanand,_Bhaktamal_illustration,_Bundelkhand,_circa_late_18th_century_(cropped).jpg",
+    "face": [0.492, 0.2244, 0.16, 0.1282],
+    "ground": "forest",
+    "toned": false,
+    "note": "Only 250 × 312 px: a larger original is needed."
+  },
+  "/art/portraits/swami-ramdas-2.webp": {
+    "width": 870,
+    "height": 1088,
+    "alt": "Swami Ramdas, bald, with glasses and white clothes, leans on a stick and looks to one side. Old photograph.",
+    "kind": "photograph",
+    "credit": "Picture at Anandashram, photographed by Preethic84, CC BY-SA 4.0",
+    "origin": "https://commons.wikimedia.org/wiki/File:Anandashram_Masters.jpg",
+    "face": [0.4642, 0.1555, 0.1915, 0.1531],
+    "ground": "night",
+    "toned": false
+  },
+  "/art/portraits/swami-brahmananda-2.webp": {
+    "width": 755,
+    "height": 921,
+    "alt": "Swami Brahmananda with short hair and a dark beard sits cross-legged in a light robe, his hands in his lap. Old photograph.",
+    "kind": "photograph",
+    "credit": "Vedanta Society of Southern California, CC BY-SA 4.0",
+    "origin": "https://commons.wikimedia.org/wiki/File:Raja_maharaj.png",
+    "face": [0.5449, 0.1707, 0.1989, 0.163],
+    "ground": "parchment",
+    "toned": true
+  },
+  "/art/portraits/sri-tajuddin-baba-auliya.webp": {
+    "width": 872,
+    "height": 1280,
+    "alt": "Tajuddin Baba, an old man with a white beard, sits barefoot in a chair, his eyes lowered. Old photograph.",
+    "kind": "photograph",
+    "credit": "About 1915, photographer unknown",
+    "origin": "https://commons.wikimedia.org/wiki/File:Tajuddin_Baba.jpg",
+    "face": [0.484, 0.157, 0.16, 0.109],
+    "ground": "parchment",
+    "toned": true
+  },
+  "/art/portraits/nivruttinath.webp": {
+    "width": 480,
+    "height": 600,
+    "alt": "Nivruttinath with a high crown, a blue shawl and a red cloth sits and points ahead, seen from the side. Old painting.",
+    "kind": "painting",
+    "credit": "Detail of a painting from Pune, about 1800, British Museum",
+    "origin": "https://commons.wikimedia.org/wiki/File:Dnyaneshwar_humbles_Changdev.jpg",
+    "face": [0.431, 0.345, 0.235, 0.188],
+    "ground": "forest",
+    "toned": false
+  },
+  "/art/portraits/purandara-dasa.webp": {
+    "width": 960,
+    "height": 1200,
+    "alt": "Purandara Dasa in a turban, with strings of beads, holds up small cymbals and carries a long-necked instrument. Statue.",
+    "kind": "statue",
+    "credit": "Statue photographed by Sarah Welch, CC BY-SA 4.0",
+    "origin": "https://commons.wikimedia.org/wiki/File:Purandara_Dasa_Pitamaha_of_Carnatic_music_Indian_classical.jpg",
+    "face": [0.4295, 0.1399, 0.1512, 0.1209],
+    "ground": "forest",
+    "toned": false
+  },
+  "/art/portraits/baba-loknath-brahmachari.webp": {
+    "width": 960,
+    "height": 1280,
+    "alt": "Baba Lokenath Brahmachari with a white beard and his hair tied up sits upright and cross-legged. Old photograph.",
+    "kind": "photograph",
+    "credit": "Rajendra Narayan Roy Chowdhury, before 1891, CC BY-SA 4.0",
+    "origin": "https://commons.wikimedia.org/wiki/File:%E0%A6%B2%E0%A7%8B%E0%A6%95%E0%A6%A8%E0%A6%BE%E0%A6%A5_%E0%A6%AC%E0%A7%8D%E0%A6%B0%E0%A6%B9%E0%A7%8D%E0%A6%AE%E0%A6%9A%E0%A6%BE%E0%A6%B0%E0%A7%80.jpg",
+    "face": [0.4835, 0.2102, 0.1782, 0.1336],
+    "ground": "oxblood",
+    "toned": true,
+    "replaces": "/media/media/2026-08-05/baba-loknath-brahmachari-portrait-125519a6-f093-42d6-89cb-662840869874.jpg"
+  },
+  "/art/portraits/sri-shirdi-sai-baba-2.webp": {
+    "width": 535,
+    "height": 768,
+    "alt": "Shirdi Sai Baba sits on the ground, rests his head on one hand and looks at the camera. Old photograph.",
+    "kind": "photograph",
+    "credit": "Taken before 1918, photographer unknown",
+    "origin": "https://commons.wikimedia.org/wiki/File:Shirdi_Sai_Baba_3.jpg",
+    "face": [0.4978, 0.3781, 0.1557, 0.1084],
+    "ground": "parchment",
+    "toned": true,
+    "replaces": "/media/airtable-media/2026-07-25/shirdi-sai-baba-3-a8d9c211-0e0c-4b04-8f44-1cd10080c1ad.jpg",
+    "note": "535 × 768 px. Head and shoulders of the same photograph, much sharper: sri-shirdi-sai-baba-close.webp. An opening on a laptop needs 1,400 px."
   }
 }

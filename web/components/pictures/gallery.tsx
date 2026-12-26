@@ -2,6 +2,7 @@ import { Rail } from "@/components/movement/rail";
 import { vars } from "@/lib/design/vars";
 import type { Picture as PictureRecord } from "@/lib/library/schema";
 import styles from "./gallery.module.css";
+import { Credit } from "./credit";
 import { Picture } from "./picture";
 
 type Props = {
@@ -23,7 +24,7 @@ export function Gallery({ title, name, pictures }: Props) {
             <Picture of={picture} sizes={`(width < 720px) 78vw, ${Math.ceil(24 * ratio)}rem`} decorative={Boolean(caption)} />
             {(caption || picture.credit) && (
               <figcaption className="type-small quiet">
-                {caption}{picture.credit && <span className={styles.credit}>{picture.credit}</span>}
+                {caption}{picture.credit && <span className={styles.credit}><Credit of={picture} /></span>}
               </figcaption>
             )}
           </figure>
