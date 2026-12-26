@@ -6,3 +6,5 @@ next-env.d.ts
 !.env.example
 .cache
 public/media
+# Lives that nobody has approved yet. The repository is public (content/README.md).
+content/editorial/saints/*.draft.md

@@ -21,6 +21,13 @@ Every editorial file has a `status`.
 
 Everything that came from the design study is a draft. Moving it here did not review it.
 
+### A life that nobody has approved yet
+
+The repository is public, so such a life stays out of it. `editorial/saints/guru-angad-dev-ji.draft.md` lies beside
+`guru-angad-dev-ji.md`, git ignores it, and on the preview it takes the place of the note. The live site and a fresh copy
+of the repository keep to the note. Once the life is approved, it becomes `guru-angad-dev-ji.md` with `status: published`,
+and the `.draft.md` goes.
+
 ## A Markdown file
 
 The file's name is its address: `editorial/stories/the-potters-test.md` is `/stories/the-potters-test`.

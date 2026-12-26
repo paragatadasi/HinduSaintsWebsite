@@ -37,7 +37,7 @@ export function buildLibrary(drafts = isPreview, { archive, editorial, art: desc
     [...archive[kind], ...shown<{ slug: string; saints: string[]; status: "draft" | "published" }>(editorial[kind])].filter(({ saints }) => saints.includes(saint)).map(({ slug }) => slug);
 
   // Published records say who somebody is. Notes add to them, and introduce people the archive does not have.
-  const notes = new Map(shown(editorial.saints).map((note) => [note.slug, note]));
+  const notes = new Map([...shown(editorial.saints), ...(drafts ? editorial.saintDrafts : [])].map((note) => [note.slug, note]));
   const records = new Map(archive.saints.map((record) => [record.slug, record]));
   const everybody = [...new Set([...records.keys(), ...notes.keys()])].map((slug): Saint => {
     const [record, note] = [records.get(slug), notes.get(slug)];

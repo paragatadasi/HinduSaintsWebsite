@@ -18,7 +18,7 @@ const problems: string[] = [];
 const { archive, editorial, art } = readShelves();
 
 const slugs = <T extends { slug: string }>(...lists: T[][]) => new Set(lists.flat().map((record) => record.slug));
-const saints = slugs<{ slug: string }>(archive.saints, editorial.saints);
+const saints = slugs<{ slug: string }>(archive.saints, editorial.saints, editorial.saintDrafts);
 const places = slugs<{ slug: string }>(archive.places, editorial.places);
 const traditions = slugs<{ slug: string }>(archive.traditions, editorial.traditions);
 const published = slugs(archive.saints);
@@ -26,11 +26,12 @@ const published = slugs(archive.saints);
 /** Everything with a page of its own, on the preview or on the live site. */
 function addressesOn(stage: "preview" | "live") {
   const shown = <T extends { status: Status }>(notes: T[]) => notes.filter(({ status }) => stage === "preview" || status === "published");
-  const withoutPage = slugs(shown(editorial.saints).filter((note) => !note.page));
+  // On the preview, a life that nobody has approved yet takes the place of the note before it.
+  const notes = new Map([...shown(editorial.saints), ...(stage === "preview" ? editorial.saintDrafts : [])].map((note) => [note.slug, note]));
   return new Set([
     "/", "/stories", "/journal", "/saints", "/timeline", "/traditions", "/map", "/experiences", "/about", "/search", "/lives-intertwined",
     ...(choices.journey ? ["/journey"] : []), "/experiences/constellation", "/experiences/lotus-pond", "/encounter",
-    ...[...slugs<{ slug: string }>(archive.saints, shown(editorial.saints))].filter((slug) => !withoutPage.has(slug)).flatMap((slug) => [`/saints/${slug}`, `/sit/${slug}`]),
+    ...[...new Set([...published, ...notes.keys()])].filter((slug) => notes.get(slug)?.page !== false).flatMap((slug) => [`/saints/${slug}`, `/sit/${slug}`]),
     ...[...slugs<{ slug: string }>(archive.places, shown(editorial.places))].map((slug) => `/places/${slug}`),
     ...[...slugs<{ slug: string }>(archive.traditions, shown(editorial.traditions))].map((slug) => `/traditions/${slug}`),
     ...shown(editorial.stories).map(({ slug }) => `/stories/${slug}`),
@@ -80,8 +81,9 @@ for (const saint of archive.saints) {
   known(`archive/saints ${saint.slug}`, saint.related.map(({ slug }) => slug), saints, "saint");
 }
 for (const post of archive.posts) known(`archive/posts ${post.id}`, post.saints, published, "saint");
-for (const note of editorial.saints) {
-  const file = `editorial/saints/${note.slug}.md`;
+for (const note of [...editorial.saints, ...editorial.saintDrafts]) {
+  const isNext = editorial.saintDrafts.includes(note), file = `editorial/saints/${note.slug}${isNext ? ".draft" : ""}.md`;
+  if (isNext && note.status !== "draft") problems.push(`${file}: is approved, so it belongs in ${note.slug}.md`);
   if (!published.has(note.slug) && !note.name) problems.push(`${file}: the archive has no such saint, so the note needs a name`);
   people(file, note); picture(file, note.portrait); text(file, note.body, note.status);
   known(`${file}: moments`, note.moments.map(({ place }) => place), places, "place");

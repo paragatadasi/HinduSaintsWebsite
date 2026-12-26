@@ -2417,5 +2417,27 @@
     "kind": "scene",
     "focus": { "x": 50, "y": 20 },
     "note": "Painted for this site with an image model on 26 December 2026. No saint is portrayed."
+  },
+  "/art/portraits/guru-har-rai-ji.webp": {
+    "width": 880,
+    "height": 1100,
+    "alt": "Guru Har Rai, with a black beard, a white turban and a pink robe, walks with a staff and looks to one side. A tree in blossom and a white dog are beside him. Old miniature.",
+    "kind": "painting",
+    "credit": "Attributed to the workshop of the Seu-Nainsukh family, about 1800–1825",
+    "origin": "https://commons.wikimedia.org/wiki/File:Guru_Har_Rai_painting.jpg",
+    "face": [0.67, 0.25, 0.17, 0.136],
+    "ground": "oxblood",
+    "toned": false
+  },
+  "/art/portraits/guru-har-krishan-ji.webp": {
+    "width": 696,
+    "height": 870,
+    "alt": "Guru Har Krishan as a boy, in a striped turban and a golden robe, sits and holds a flower. Old miniature.",
+    "kind": "painting",
+    "credit": "Unknown painter, about 1820",
+    "origin": "https://commons.wikimedia.org/wiki/File:Detail_of_a_miniature_painting_depicting_Guru_Har_Krishan,_the_eighth_Sikh_guru,_gouache_on_paper,_ca.1820.jpg",
+    "face": [0.482, 0.29, 0.205, 0.164],
+    "ground": "forest",
+    "toned": false
   }
 }

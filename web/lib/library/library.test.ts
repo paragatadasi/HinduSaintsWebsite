@@ -34,7 +34,7 @@ test("not one word of a draft is on the live stage, unless something published s
   const everything = JSON.stringify([...live.saints.keys()].map((slug) => profileOf(live, slug)));
   const published = JSON.stringify([archive, Object.values(editorial).flatMap((shelf) => shelf.filter(isPublic))]);
   const isLeaked = (words: string) => everything.includes(words) && !published.includes(words);
-  const drafts = [...editorial.saints, ...editorial.stories, ...editorial.journal, ...editorial.collections, ...editorial.pilgrimages].filter((note) => !isPublic(note) && note.body.length > 80);
+  const drafts = [...editorial.saints, ...editorial.saintDrafts, ...editorial.stories, ...editorial.journal, ...editorial.collections, ...editorial.pilgrimages].filter((note) => !isPublic(note) && note.body.length > 80);
   for (const { slug, body } of drafts) {
     const words = JSON.stringify(body.split("\n")[0].slice(0, 80)).slice(1, -1);
     assert.ok(!isLeaked(words), `${slug} is a draft, and the live stage shows it`);
@@ -85,6 +85,14 @@ test("whoever is published gets a profile, even if a note says that they have no
   assert.equal(buildLibrary(true).saints.get(slug)!.href, undefined);
   const record = ArchiveSaint.parse({ slug, name, sortName: name });
   assert.ok(profileOf(buildLibrary(true, { archive: { ...archive, saints: [...archive.saints, record] }, art, editorial }), slug));
+});
+
+test("a life that nobody has approved yet is on the preview, and the live stage keeps the note before it", () => {
+  const before = editorial.saints.find((note) => !note.page && isPublic(note))!;
+  const life = { ...before, status: "draft" as const, page: true, body: "## A chapter\n\nNobody has approved this yet." };
+  const shelves = { archive, art, editorial: { ...editorial, saintDrafts: [life] } };
+  assert.match(profileOf(buildLibrary(true, shelves), life.slug)!.life!.markdown, /Nobody has approved/);
+  assert.equal(profileOf(buildLibrary(false, shelves), life.slug), undefined);
 });
 
 test("an opening does not say what the life says right below it", () => {

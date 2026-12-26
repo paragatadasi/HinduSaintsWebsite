@@ -190,7 +190,7 @@
     "slug": "the-sikh-gurus",
     "status": "draft",
     "title": "The Sikh Gurus",
-    "note": "Eight of the ten Gurus, with Baba Sri Chand, the son of Guru Nanak, and Mata Sahib Kaur, the mother of the Khalsa.",
+    "note": "All ten Gurus, with Baba Sri Chand, the son of Guru Nanak, and Mata Sahib Kaur, the mother of the Khalsa.",
     "heart": "guru-nanak-dev-ji",
     "major": true,
     "saints": [
@@ -200,6 +200,8 @@
       "guru-ram-das-ji",
       "sri-guru-arjan-dev-ji",
       "sri-guru-hargobind-ji-amritsar",
+      "guru-har-rai-ji",
+      "guru-har-krishan-ji",
       "guru-tegh-bahadur-ji",
       "sri-guru-gobind-singh-ji-patna-bihar",
       "baba-sri-chand",

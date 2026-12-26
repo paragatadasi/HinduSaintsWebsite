@@ -4701,5 +4701,57 @@
       "title": "His Life Story, Jagadguru Kripalu Parishat",
       "href": "https://www.jkp.org.in/life-story-jagadguruttam/"
     }
+  },
+  {
+    "status": "draft",
+    "between": [
+      "sri-guru-hargobind-ji-amritsar",
+      "guru-har-rai-ji"
+    ],
+    "kind": "family",
+    "account": "Har Rai was Guru Hargobind’s favorite grandchild. When the boy’s robe broke some roses and he wept, the Guru told him to walk with care: God’s servants are tender to all things. In 1644 he made him his successor.",
+    "source": {
+      "title": "Har Rai, Guru, The Sikh Encyclopedia",
+      "href": "https://www.thesikhencyclopedia.com/sikh-gurus/har-rai-guru/"
+    }
+  },
+  {
+    "status": "draft",
+    "between": [
+      "guru-har-rai-ji",
+      "guru-har-krishan-ji"
+    ],
+    "kind": "family",
+    "account": "Guru Har Rai passed over his elder son, who had changed a word of Guru Nanak’s to please the Emperor. He seated Har Krishan, barely five years old, on his own throne and asked the Sikhs to see him in the child.",
+    "source": {
+      "title": "Har Krishan, Guru, The Sikh Encyclopedia",
+      "href": "https://www.thesikhencyclopedia.com/sikh-gurus/har-krishan-guru/"
+    }
+  },
+  {
+    "status": "draft",
+    "between": [
+      "guru-har-krishan-ji",
+      "guru-tegh-bahadur-ji"
+    ],
+    "kind": "family",
+    "account": "In March 1664 Tegh Bahadur visited the child Guru, his great-nephew, in Delhi. Nine days later Guru Har Krishan passed away. Asked who should follow him, he said only “Baba Bakale.” Tegh Bahadur was the Baba who lived in Bakala.",
+    "source": {
+      "title": "Tegh Bahadur, Guru, The Sikh Encyclopedia",
+      "href": "https://www.thesikhencyclopedia.com/sikh-gurus/tegh-bahadur-guru/"
+    }
+  },
+  {
+    "status": "draft",
+    "between": [
+      "guru-har-rai-ji",
+      "guru-tegh-bahadur-ji"
+    ],
+    "kind": "family",
+    "account": "Tegh Bahadur was Guru Har Rai’s uncle. In June 1656 he set out from Kiratpur, where the Guru lived, on a long journey to the east. When he came back to Delhi in 1664, his nephew was no longer alive.",
+    "source": {
+      "title": "Tegh Bahadur, Guru, The Sikh Encyclopedia",
+      "href": "https://www.thesikhencyclopedia.com/sikh-gurus/tegh-bahadur-guru/"
+    }
   }
 ]
