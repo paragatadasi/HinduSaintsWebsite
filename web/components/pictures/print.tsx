@@ -25,7 +25,7 @@ type Props = {
 } & ({ href: string; onChoose?: undefined } | { href?: undefined; onChoose: () => void });
 
 /** A place or a tradition: a square print above a field of colour. The same for both, so the next step looks familiar. */
-export function Print({ title, ground, picture, over, action, chosen, href, onChoose, sizes = "(width < 720px) 50vw, 21rem", first }: Props) {
+export function Print({ title, ground, picture, over, action, chosen, href, onChoose, sizes = "(width < 720px) 44vw, 21rem", first }: Props) {
   const print = picture && <span className={styles.picture}><Picture of={picture} fill sizes={sizes} first={first} decorative /></span>;
   const content = (
     <>

@@ -52,6 +52,9 @@ export function IndiaMap({ places, sizes, chosen, state, onChoose, part = INDIA 
   const first = awake.some(({ slug }) => slug === chosen) ? chosen : awake[0]?.slug;
   const height = (INDIA.width * part.height) / part.width;
   const cut = part.width < INDIA.width || part.height < INDIA.height;
+  // A print is a part of the map, and the map is at most as wide as a phone, or 32rem on anything larger.
+  const share = sizes.print / INDIA.width;
+  const printed = `(width < 720px) ${Math.ceil(90 * share)}vw, ${Math.ceil(32 * share)}rem`;
 
   const nearest = ({ clientX, clientY }: { clientX: number; clientY: number }) => {
     const { left, top, width } = map.current!.getBoundingClientRect();
@@ -116,7 +119,7 @@ export function IndiaMap({ places, sizes, chosen, state, onChoose, part = INDIA 
         >
           <span className={styles.dot} />
           <span className={styles.sign} style={vars({ "--x": (print?.at.x ?? spot.x) - spot.x, "--y": (print?.at.y ?? spot.y) - spot.y, "--turn": `${turnOf(slug)}deg` })}>
-            {print && <span className={styles.print}><Picture of={print.picture} fill sizes="(width < 720px) 4.5rem, 9rem" decorative /></span>}
+            {print && <span className={styles.print}><Picture of={print.picture} fill sizes={printed} decorative /></span>}
             <span className={styles.name} data-side={side}>{name}</span>
           </span>
         </button>

@@ -98,3 +98,6 @@ About, and the way through the pilgrimages.
 6. Pictures of the archive (`/media/…`) are files of the live site, which this site passes on. Before it takes over the
    address, `MEDIA_ORIGIN` has to say where those files are then, or they have to lie in `public/media/`.
 7. Hosting: a Node server with `npm run build && npm start`, or a container.
+8. The server makes every size of a picture when somebody first asks for it, and then keeps it in `.next/cache/images`. That
+   takes a moment, so keep this folder from one release to the next, and open the main pages once on a phone and a laptop
+   before visitors do.

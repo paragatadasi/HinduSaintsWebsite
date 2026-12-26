@@ -14,12 +14,15 @@ type Props = {
   printed?: boolean;
 };
 
+/** How wide a face of this size gets (styles/tokens.css). A part of the space around it can be wider: in the sky, on the water. */
+const WIDTHS: Record<string, string> = { "var(--size-medallion)": "4.25rem", "var(--size-thumb)": "6rem", "var(--size-sun)": "7.25rem" };
+
 /** A round face. It stands for a person in a sentence, a circle of people, or on the water. */
 export function Medallion({ portrait, name, ground = portrait?.ground ?? "parchment", size = "var(--size-medallion)", printed }: Props) {
   return (
     <span className={styles.medallion} data-ground={ground} style={vars({ "--size": size })}>
       {portrait
-        ? <Crop of={portrait} framing="face" sizes="200px" print={printed ? { ground, toned: portrait.toned } : undefined} round decorative />
+        ? <Crop of={portrait} framing="face" sizes={WIDTHS[size] ?? "11rem"} print={printed ? { ground, toned: portrait.toned } : undefined} round decorative />
         : <span className={styles.letter} aria-hidden="true">{name.replace(/^(?:Sri|Swami|Sant)\s+/i, "").charAt(0)}</span>}
     </span>
   );
