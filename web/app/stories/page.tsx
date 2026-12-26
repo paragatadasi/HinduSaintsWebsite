@@ -12,16 +12,14 @@ import { JournalLine } from "./journal-line";
 import { StoryWall } from "./story-wall";
 import styles from "./stories.module.css";
 
-const LEAD = "Read stories from the lives of the saints.";
-
-export const metadata: Metadata = { title: "Stories", description: LEAD };
+export const metadata: Metadata = { title: "Stories", description: "Stories from the lives of the saints." };
 
 export default async function StoriesPage() {
   const [stories, collections, essays] = await Promise.all([getStories(), getCollections(), getEssays()]);
   if (!stories.length && !collections.length && !essays.length) return <NothingYet />;
   return (
     <>
-      <PageOpening title="Stories" lead={LEAD}>
+      <PageOpening title="Stories" lead={`Read ${stories.some(({ kind }) => kind === "Film") ? "or watch " : ""}stories from the lives of the saints.`}>
         {stories.length > 0 && <Action href="#all-stories" arrow="down" tone="accent">Browse all stories</Action>}
       </PageOpening>
       {(collections.length > 0 || essays.length > 0) && (

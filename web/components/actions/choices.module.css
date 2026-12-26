@@ -5,11 +5,19 @@
 }
 
 .choice {
+  position: relative;
   display: inline-grid;
   align-content: center;
   min-height: var(--size-touch);
   border-bottom: var(--hairline) solid transparent;
   transition: color var(--quick), border-color var(--quick);
+}
+
+/* "All" is a narrow word. A finger finds it a little beside, too. */
+.choice::before {
+  content: "";
+  position: absolute;
+  inset: 0 calc(-0.45 * var(--space-5));
 }
 
 /* Leaning words have another width. This invisible copy keeps the row still when the choice changes. */
