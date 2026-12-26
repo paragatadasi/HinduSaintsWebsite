@@ -95,6 +95,10 @@
 }
 
 /* Posters on a wall, straight and parallel to the screen. */
+.row {
+  padding-bottom: var(--space-6);
+}
+
 .row .card {
   width: var(--width-poster);
   translate: calc(var(--offset) * 106%);
