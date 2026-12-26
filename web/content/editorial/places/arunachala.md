@@ -17,7 +17,7 @@ sources:
     href: https://en.wikipedia.org/wiki/Arunachala
 ---
 
-*Aruna* means red, *achala* means immovable. It is told that when Brahma and Vishnu argued over who was greater, Shiva appeared as a column of fire. Vishnu dug down as a boar, Brahma flew up as a swan, and neither found an end. Devotees see that fire in the hill. First it was flame, they say, then gold, then copper, and now it is rock.
+*Aruna* means red, *achala* means immovable. It is said that when Brahma and Vishnu argued over who was greater, Shiva appeared as a column of fire. Vishnu dug down as a boar, Brahma flew up as a swan, and neither found an end. Devotees see that fire in the hill. First it was flame, they say, then gold, then copper, and now it is rock.
 
 The temple of Arunachaleswara stands at its foot. On the full moon of Karthigai, in November or December, a great lamp of ghee burns on the top, seen from afar. At every full moon people walk the fourteen kilometers around the hill.
 

@@ -14,7 +14,7 @@ sources:
     href: https://en.wikipedia.org/wiki/Bardhaman
 ---
 
-Maharaja Kirtichand built the temple of Sarbamangala in 1702, with nine spires. The goddess has eighteen arms and rides a lion. It is told that people fishing in a pond found her image, took it for an ordinary stone, and cracked snails on it. Once it went into a lime kiln with the shells, and the fire did it no harm. That night a king of Burdwan was told in a dream to bring it home.
+Maharaja Kirtichand built the temple of Sarbamangala in 1702, with nine spires. The goddess has eighteen arms and rides a lion. It is said that people fishing in a pond found her image, took it for an ordinary stone, and cracked snails on it. Once it went into a lime kiln with the shells, and the fire did it no harm. That night a king of Burdwan was told in a dream to bring it home.
 
 The temples of Shiva form a wide rectangle, like a *mala* (a string of prayer beads). Maharani Bishnukumari had them built in 1788.
 

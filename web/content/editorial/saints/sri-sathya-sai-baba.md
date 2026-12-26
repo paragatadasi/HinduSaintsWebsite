@@ -1,6 +1,7 @@
 ---
 status: published
 shortName: Sathya Sai Baba
+photograph: portrait
 words:
   - text: Love lives by giving and forgiving; Self lives by getting and forgetting.
     status: published

@@ -19,7 +19,7 @@ sources:
     href: https://en.wikipedia.org/wiki/Dakshineswar_Kali_Temple
 ---
 
-In 1847 Rani Rasmani, a rich widow, was about to leave for Varanasi with twenty-four boats. It is told that Kali came to her in a dream the night before and asked for a temple on the bank of the Ganga. It was consecrated on 31 May 1855. Nine spires rise above the Goddess, and twelve temples of Shiva stand along the river.
+In 1847 Rani Rasmani, a rich widow, was about to leave for Varanasi with twenty-four boats. It is said that Kali came to her in a dream the night before and asked for a temple on the bank of the Ganga. It was consecrated on 31 May 1855. Nine spires rise above the Goddess, and twelve temples of Shiva stand along the river.
 
 Ramakrishna’s small room is in a corner of the courtyard, with a porch toward the water. It became a gathering place for seekers, intellectuals, and devotees. At night he used to meditate in the Panchavati, a grove of five sacred trees that he had planted.
 

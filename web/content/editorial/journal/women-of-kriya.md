@@ -1,5 +1,5 @@
 ---
-status: draft
+status: published
 title: "Women *of Kriya*"
 opening: Three women. Three generations. Three lenses into the world of Kriya.
 ground: rose

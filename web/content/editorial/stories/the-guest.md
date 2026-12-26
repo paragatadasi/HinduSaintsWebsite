@@ -1,5 +1,5 @@
 ---
-status: draft
+status: published
 title: "The *guest*"
 subtitle: "A stranger would drink nothing but water from the river, and the river was two hours down the mountain."
 form: watch
@@ -24,6 +24,8 @@ A story of [Samarth Ramdas](/saints/sri-samarth-ramdas) and his disciple Kalyan 
 >
 > — Samarth Ramdas, *Dāsbodh* 4.7.24–25
 
-The seventh form of devotion is *dāsya bhakti*, devotion through service. It is the kind of poetic perfection that only the Divine can arrange: Kalyan Swami, who was the scribe for his guru’s great text, the *Dāsbodh*, went on to embody it to the extreme.
+The seventh form of devotion is *dāsya bhakti*, devotion through service.
+
+It is the kind of poetic perfection that only the Divine can arrange: Kalyan Swami, who was the scribe for his guru’s great text, the *Dāsbodh*, went on to embody it to the extreme.
 
 A few lines later, the reflection on *dāsya bhakti* continues: “Serve the Lord in this manner; serve the Sadguru in the very same way.”

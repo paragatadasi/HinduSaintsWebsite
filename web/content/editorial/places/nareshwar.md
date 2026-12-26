@@ -20,7 +20,7 @@ sources:
 
 The Narmada is a holy river, and pilgrims walk its whole length, up one bank and back along the other. In the 1920s Nareshwar was a lonely place beside it, a forest full of snakes where seven villages cremated their dead.
 
-Here Sri Rang Avadhoot, a saint-poet belonging to the Dattatreya tradition, came for intense spiritual practice. It is told that he saw a peacock and a snake playing together, and so he stayed and built a hut. The gate of the ashram still shows the two: a peacock’s open tail, with a snake on each pillar.
+Here Sri Rang Avadhoot, a saint-poet belonging to the Dattatreya tradition, came for intense spiritual practice. It is said that he saw a peacock and a snake playing together, and so he stayed and built a hut. The gate of the ashram still shows the two: a peacock’s open tail, with a snake on each pillar.
 
 He rose at 3:30 in the morning, meditated until dawn, and walked to the river for his bath. “He talks to the trees and plays with the birds,” says one of his songs. Under a neem tree he spoke with his visitors, and devotees say that its bitter leaves turned sweet.
 

@@ -1,12 +1,12 @@
 ---
-status: draft
+status: published
 title: "Lovers of the *divine name*"
 tagline: The ones who found Him in His name
 ground: petrol
 order: 4
 picture: /art/posters/collections/lovers-of-the-divine-name.webp
-essays: [the-ones-who-found-him-in-his-name, in-the-shelter-of-the-name, generations-of-grace]
-stories: [the-secret-he-shouted]
+essays: [the-ones-who-found-him-in-his-name, in-the-shelter-of-the-name]
+stories: [the-secret-he-shouted, generations-of-grace]
 saints: [sri-guru-arjan-dev-ji, sri-ramanujacharya, sri-chaitanya-mahaprabhu, sri-radha-raman-charan-das, sri-srila-krishnadas-babaji, bhaktisiddhanta-sarasvati-thakura-goswami, chokhamela, sri-namdev-maharaj]
 places: [pandharpur]
 traditions: [gaudiya-vaishnava, varkari]

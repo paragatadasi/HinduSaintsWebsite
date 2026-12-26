@@ -1,5 +1,5 @@
 ---
-status: draft
+status: published
 title: "Disciples of *Mahavatar Babaji*"
 opening: Like their master, these great teachers quietly worked for the welfare of the world.
 ground: sky

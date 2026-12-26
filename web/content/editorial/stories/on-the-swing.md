@@ -15,7 +15,10 @@ places: [vraj]
 source:
   title: Hindu Saints, 3 September 2026
   href: "https://www.instagram.com/reel/Dc0BQN-IHK3/"
-  note: The film and its caption. The translation is from *Sri-Harivansh-Vilasa* by Hari-Radhacharan Das
+  note: The film and its caption
+sources:
+  - title: Sri-Harivansh-Vilasa, by Hari-Radhacharan Das
+    part: Translation
 ---
 
 This is *pada* 35 of the *Sri Hit Chaurashi* by [Hita Harivansh](/saints/sri-hit-harivansh). The recording does not match the translation word for word.

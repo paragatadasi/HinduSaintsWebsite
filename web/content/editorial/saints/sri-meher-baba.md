@@ -1,6 +1,7 @@
 ---
 status: published
 shortName: Meher Baba
+photograph: /art/portraits/sri-meher-baba-photograph.webp
 words:
   - text: To love God in the most practical way is to love our fellow beings.
     status: published

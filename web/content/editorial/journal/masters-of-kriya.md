@@ -1,5 +1,5 @@
 ---
-status: draft
+status: published
 title: "Masters *of Kriya*"
 opening: The lineage of Lahiri Mahasaya, and a small selection of the lives he touched.
 ground: plum

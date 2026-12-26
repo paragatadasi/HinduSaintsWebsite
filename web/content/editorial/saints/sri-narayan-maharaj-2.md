@@ -1,6 +1,7 @@
 ---
 status: published
 shortName: Narayan Maharaj
+photograph: portrait
 words:
   - text: Continuous loving remembrance of the Lord is the Way.
     status: published

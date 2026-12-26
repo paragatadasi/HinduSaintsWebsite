@@ -1,5 +1,5 @@
 ---
-status: draft
+status: published
 title: "The ones who *followed the call*"
 opening: The devoted companions who dropped everything to follow Chaitanya Mahaprabhu and build his movement.
 ground: sky
@@ -13,8 +13,6 @@ source:
   href: "https://www.instagram.com/p/DfEplYGjb94/"
   note: The carousel on the six Goswamis, lightly edited
 ---
-
-The devoted companions who dropped everything to follow [Chaitanya Mahaprabhu](/saints/sri-chaitanya-mahaprabhu) and build his movement.
 
 ## Beyond the Veil
 
@@ -44,7 +42,7 @@ Once a high-ranking minister in the Sultanate of Bengal, Rupa Goswami left every
 
 ## Sanatana Goswami and the Foundations of Bhakti
 
-Sanatana Goswami, Rupa’s elder brother, also served as a high-ranking minister in Bengal. When he tried to abandon his duties to follow Mahaprabhu, the sultan imprisoned him. When he renounced all his wealth as well, the sultan finally relented. Mahaprabhu instructed him at length on the philosophical foundations of bhakti, and Sanatana honored this gift by passing the teaching on in his prolific writings. His works, from philosophy to ritual guides to scriptural commentary, form the foundations of the Gaudiya tradition. Gaudiya texts identify him as Rati or Lavanga Manjari.
+[Sanatana Goswami](/saints/sanatana-goswami), Rupa’s elder brother, also served as a high-ranking minister in Bengal. When he tried to abandon his duties to follow Mahaprabhu, the sultan imprisoned him. He escaped, and on the road he gave up the last of his wealth. With nothing left to hold over him, the sultan finally relented. Mahaprabhu instructed him at length on the philosophical foundations of bhakti, and Sanatana honored this gift by passing the teaching on in his prolific writings. His works, from philosophy to ritual guides to scriptural commentary, form the foundations of the Gaudiya tradition. Gaudiya texts identify him as Rati or Lavanga Manjari.
 
 ## Raghunatha Dasa Goswami and the Longing of Bhakti
 

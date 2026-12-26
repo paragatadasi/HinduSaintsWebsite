@@ -1,5 +1,5 @@
 ---
-status: draft
+status: published
 title: "Babaji’s *promise*"
 subtitle: "He was about to leave his body, and his sister asked him why."
 form: watch
@@ -17,7 +17,10 @@ traditions: [kriya-yoga]
 source:
   title: Hindu Saints, 30 November 2026
   href: "https://www.instagram.com/reel/DgXd1SItbgV/"
-  note: The film and its caption, lightly edited. The words of the film are quoted from Paramahamsa Yogananda’s *Autobiography of a Yogi*
+  note: The film and its caption, lightly edited.
+sources:
+  - title: Paramahansa Yogananda, Autobiography of a Yogi, chapter 33
+    href: https://www.gutenberg.org/files/7452/7452-h/7452-h.htm
 ---
 
 A promise that embodies [Babaji](/saints/mahavatar-kriya-babaji)’s boundless compassion: that he will remain in the world, in physical form, until every soul has attained liberation.
