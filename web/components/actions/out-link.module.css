@@ -1,4 +1,15 @@
-/* The arrow never begins a line alone. */
+/*
+ * The arrow never begins a line alone, and neither does a full stop after it. So it stands in the room at the end of the last
+ * word and is no part of the line itself: Safari may break a line behind any drawing that is.
+ */
 .last {
+  position: relative;
+  padding-right: 1em;
   white-space: nowrap;
+}
+
+.last svg {
+  position: absolute;
+  right: 0;
+  bottom: 0.22em;
 }

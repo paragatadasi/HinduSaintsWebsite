@@ -40,6 +40,13 @@
   }
 }
 
+/* Beside a page they are read closely, and a row holds more of them. */
+@media (width >= 1080px) {
+  .pick {
+    font-size: 0.86em;
+  }
+}
+
 .pick input:checked + span {
   border-color: var(--accent);
   background-color: var(--accent);

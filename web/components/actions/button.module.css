@@ -2,10 +2,10 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.5em;
+  gap: 0.4em;
   min-height: var(--size-touch);
   /* Two of them beside each other fit on a phone. */
-  padding: 0.4em min(1.4em, 3.6vw);
+  padding: 0.4em min(1.4em, 2.4vw);
   border: var(--hairline) solid var(--accent);
   color: var(--accent);
   text-align: center;
@@ -18,8 +18,10 @@
   color: var(--surface);
 }
 
+/* The tick leans into the edge, so the words keep their line. */
 .button svg {
   height: 0.8em;
+  margin-left: -0.3em;
 }
 
 /* It is at work. It stays where the focus is, and says so in its words. */

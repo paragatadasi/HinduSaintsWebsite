@@ -12,8 +12,8 @@
   }
 }
 
-.link svg {
+/* After a title, or whatever else is not a plain word (out-link.tsx). */
+.link > svg {
   display: inline;
-  height: 0.5em;
   margin-left: 0.3em;
 }
