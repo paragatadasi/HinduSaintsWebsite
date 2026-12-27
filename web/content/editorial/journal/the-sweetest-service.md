@@ -5,6 +5,7 @@ about: Samarth Ramdas
 opening: We never know who we are truly serving when we serve the form of the Guru.
 ground: rose
 picture: /art/posters/essays/the-sweetest-service.webp
+slides: /art/slides/the-sweetest-service
 posted: 2026-12-19
 saints: [sri-samarth-ramdas, sri-vena-bai-swami, sri-shivaji-maharaj]
 places: [miraj]

@@ -5,6 +5,7 @@ subtitle: "Her husband asked for a second mango, and there was none left in the 
 form: read
 ground: plum
 picture: /art/posters/stories/the-revered-mother-of-karaikkal.webp
+slides: /art/slides/the-revered-mother-of-karaikkal
 posted: 2026-10-11
 saints: [karaikkal-ammaiyar]
 source:

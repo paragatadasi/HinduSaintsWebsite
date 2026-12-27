@@ -5,6 +5,7 @@ about: Shirdi Sai Baba
 opening: At the heart of the Sai tradition is Shirdi Sai Baba himself.
 ground: petrol
 picture: /art/posters/essays/the-man-and-his-mission.webp
+slides: /art/slides/the-man-and-his-mission
 posted: 2026-10-06
 saints: [sri-shirdi-sai-baba, mahalsapati, shama, das-ganu, tatya, laxmibai-shinde, sri-upasani-maharaj, sri-meher-baba]
 places: [shirdi]

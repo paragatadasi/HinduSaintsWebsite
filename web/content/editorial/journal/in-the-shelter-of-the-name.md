@@ -4,6 +4,7 @@ title: "In the shelter *of the name*"
 opening: The Divine Name is a sufficient path in itself, capable of giving what even severe austerities cannot.
 ground: clay
 picture: /art/posters/essays/in-the-shelter-of-the-name.webp
+slides: /art/slides/in-the-shelter-of-the-name
 posted: 2026-11-20
 saints: [sri-haridas-thakur, sri-sitaramdas-omkarnath, sri-gondavalekar-maharaj, tukamai, sri-chaitanya-mahaprabhu]
 places: [puri, gondavale]

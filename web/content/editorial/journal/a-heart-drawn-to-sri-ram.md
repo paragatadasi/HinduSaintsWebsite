@@ -5,6 +5,7 @@ about: Vena Bai
 opening: "Venabai had the courage to remain faithful to God when the world did not understand the heart’s longing."
 ground: forest
 picture: /art/posters/essays/a-heart-drawn-to-sri-ram.webp
+slides: /art/slides/a-heart-drawn-to-sri-ram
 posted: 2026-10-20
 saints: [sri-vena-bai-swami]
 traditions: [ramdasi-sampradaya]

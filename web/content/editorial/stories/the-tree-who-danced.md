@@ -5,6 +5,7 @@ subtitle: When branches were cut from a sacred tree, a saint took his singers to
 form: read
 ground: blush
 picture: /art/posters/stories/the-tree-who-danced.webp
+slides: /art/slides/the-tree-who-danced
 posted: 2026-09-09
 saints: [sri-radha-raman-charan-das]
 traditions: [gaudiya-vaishnava]
