@@ -11,7 +11,7 @@ import { readFile, readdir, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { arrange, chartOf, round, type Place, type Point, type Shape } from "../../web/components/sky/arrange";
-import { among, tiesOf } from "../../web/components/sky/network";
+import { among, tiesOf, wayBetween } from "../../web/components/sky/network";
 import { overview } from "../../web/components/sky/overview";
 import { labelOf, lineWidth } from "../../web/lib/design/names";
 import type { Circle, Relation } from "../../web/lib/library/records";
@@ -23,8 +23,8 @@ const read = async (file: string) => JSON.parse(await readFile(file, "utf8"));
 /** Parts of the screen's width. Above the words that tell of a thread, and where all lives are seen at once. */
 const [HIGH, ALL_HIGH] = [83, 114];
 /** Faces are stamps and stand upright, so these are their heights. Whoever is in the middle is a whole cover. */
-const STAGE: Shape = { height: HIGH, faces: [22, 11.4, 7.6, 6], type: 2.5, touch: 9, most: 17 };
-const ALL: Shape = { height: ALL_HIGH, faces: [22, 11.4, 7.6, 6], type: 2.6, touch: 9, most: 17 };
+const STAGE: Shape = { height: HIGH, faces: [22, 11.4, 7.6, 6], type: 2.5, touch: 7.4, waiting: 5.6, most: 17 };
+const ALL: Shape = { height: ALL_HIGH, faces: [22, 11.4, 7.6, 6], type: 2.6, touch: 9, waiting: 5.6, most: 17 };
 /** A circle needs this many saints with a page. */
 const FEW = 4;
 /** Half a small stamp and the air around it, across and down, and the free edge at the sides. */
@@ -51,22 +51,29 @@ const circles = ((await read(path.join(editorial, "circles.json"))) as Array<Cir
 
 /**
  * The largest faces and names with which everybody fits. The middle is a cover with its name on it and needs none below.
- * In a circle only its own saints and their threads count.
+ * A circle is a focus: its own saints stand around the middle, and whoever they are connected with waits at the edge.
  */
 function placed(middle: string, circle?: string[]) {
-  const near = circle ? tiesOf(among(relations, circle)) : ties;
-  for (const slug of circle ?? []) if (!near.has(slug)) near.set(slug, new Map());
   // The website's stage reaches from edge to edge, this one keeps a margin.
   const part = (100 - 2 * (MARGIN - 1)) / 100;
   const high = HIGH / part;
   for (let size = 1; ; size -= 0.04) {
-    const shape = { height: high, faces: STAGE.faces.map((face, step) => (face * (step ? size : Math.max(size, 0.8))) / part), type: Math.max(2.05, STAGE.type * size) / part, touch: STAGE.touch / part, most: STAGE.most };
-    const { places, height } = arrange({ middle, ties: near, chart, circle, nameOf: (slug) => (slug === middle ? "." : nameOf(slug)) }, shape);
-    if (height > high + 0.5 && size > 0.6) continue;
-    if (height > high + 0.5) console.warn(`${middle} needs ${height}`);
-    return { type: round(shape.type * part), places: places.map(({ slug, x, y, size, name, above }) => [slug, round(MARGIN - 1 + x * part), round((y + (high - height) / 2) * part), round(size * part), above ? 1 : 0, ...(slug === middle ? [] : (name ?? []))]) };
+    // Whoever waits at the edge is small already.
+    const least = circle ? Math.max(0.8, size) : 1;
+    const shape = { height: high, faces: STAGE.faces.map((face, step) => (face * (step ? Math.max(size, 0.56) : Math.max(size, circle ? 0.66 : 0.8))) / part), type: Math.max(2.05, STAGE.type * size) / part, touch: (STAGE.touch * least) / part, waiting: (STAGE.waiting * least) / part, most: STAGE.most };
+    const { places, height } = arrange({ middle, ties, chart, circle, nameOf: (slug) => (slug === middle ? "." : nameOf(slug)) }, shape);
+    if (height > high + 0.5 && size > 0.44) continue;
+    if (height > high + 0.5) console.warn(`${middle}${circle ? ` among ${circle.length}` : ""} needs ${height}`);
+    return { type: round(shape.type * part), places: places.map(({ slug, x, y, size, name, above, outside }) => [indexOf(slug), round(MARGIN - 1 + x * part), round((y + (high - height) / 2) * part), round(size * part), outside ? 2 : above ? 1 : 0, ...(slug === middle ? [] : (name ?? []))]) };
   }
 }
+
+/** Everybody is written once, and is a number everywhere else. */
+const people = [...ties.keys()].sort();
+const numbers = new Map(people.map((slug, index) => [slug, index]));
+const indexOf = (slug: string) => numbers.get(slug)!;
+/** Those somebody wrote about come first, as on the website, so both tell the same way where two are equally long. */
+const told = relations.toSorted((one, other) => Number(!one.account) - Number(!other.account));
 
 const all = overview(circles, { ties, chart, nameOf }, ALL);
 if (all.height > ALL_HIGH) console.warn(`All lives need ${all.height}`);
@@ -75,10 +82,11 @@ for (const place of all.places) place.x = round(within(50 + (place.x - 50) * 0.9
 for (const star of Object.values(all.stars)) star[0] = 50 + (star[0] - 50) * 0.92;
 clearTitles();
 const sky = {
-  threads: relations.map(({ between, kind, account }) => [...between, kind, ...(account ? [account] : [])]),
-  all: { faces: all.places.map(({ slug, circle, x, y, size, sun, name }) => [slug, circle, x, y, size, sun ? 1 : 0, ...name!]), stars: all.stars, type: ALL.type },
-  circles: circles.map(({ slug, title, note, heart, saints }) => ({ id: slug, title, note, heart, ...placed(heart, saints) })),
-  lives: Object.fromEntries([...ties.keys()].sort().map((slug) => [slug, placed(slug)]))
+  who: people,
+  threads: told.map(({ between, kind, account, brief }) => [...between.map(indexOf), kind, account ?? null, brief ?? null]),
+  all: { faces: all.places.map(({ slug, circle, x, y, size, sun, name }) => [indexOf(slug), circle, x, y, size, sun ? 1 : 0, ...name!]), stars: Object.entries(all.stars).map(([slug, place]) => [indexOf(slug), ...place]), type: ALL.type },
+  circles: circles.map(({ slug, title, note, heart, saints }) => ({ id: slug, title, note, heart: indexOf(heart), around: [heart, ...saints.filter((other) => other !== heart)].map((saint) => placed(saint, saints)) })),
+  lives: people.map((slug) => placed(slug))
 };
 const text = JSON.stringify(sky);
 await writeFile(path.join(here, "../app/src/main/assets/constellation.json"), `${text}\n`);

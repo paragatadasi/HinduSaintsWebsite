@@ -43,9 +43,12 @@ larger than the 20 mm that museums recommend. How high the screen is mounted
 differs, so staff can raise the lower panel.
 
 **It belongs to the next visitor.** After 90 seconds without a touch it asks
-"Still looking?" while a sun goes down, and twelve seconds later it rests: one
-saint after another fills the whole screen and invites the next person. Any touch
-keeps the place.
+"Still looking?" while a sun goes down, and any touch keeps the place. A pale trace of the page
+behind it says so, and leaves with the last of the sun. Twelve seconds later the sun rises again, grows,
+and opens into a saint who fills the whole screen. So the way there looks the same wherever the last
+visitor left, and the old page is never seen again. The sun waits above the line until the picture is
+there, and new content from the website is put in place meanwhile. Then one saint after another
+invites the next person.
 
 **One of many.** On the resting screen a saint's cover turns into ink, and the view draws back
 in one movement (the portrait never jumps or changes its size on the way: it is the same one in the
@@ -120,7 +123,16 @@ with whom. First all lives are there at once, gathered around the circles they b
 face comes into the middle as a cover before the sun, the others move to their places around it with
 the threads still in their hands, and below stands what connects the two, in the website's words. So a
 visitor walks from life to life, and Back walks the same way home. Each kind of bond has its own line,
-and the line is shown beside its name, so nobody needs a legend. Who stands where is worked out by
+and the line is shown beside its name, so nobody needs a legend.
+
+A circle is a focus, not a filter, as on the website. Its own people stand in the light, each with a name.
+Whoever they are connected with waits at the edge, small and pale, on threads as pale as they are, and comes
+forward with a name while a finger rests on either end. Whoever is chosen inside the circle comes into the
+middle and the circle stays; whoever is chosen at the edge leads out of it. Where nothing connects two lives
+directly, the panel shows the shortest way from one to the other: a stamp for everybody on it, and a few words
+for every step (`brief` in `relations.json`). A stamp on the way leads there.
+
+Who stands where is worked out by
 the website's own code (`content/build-constellation.mts`), so somebody who is on the left there is on
 the left here. Only relations and circles the website has published are in it.
 

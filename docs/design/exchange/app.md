@@ -98,6 +98,11 @@ Nothing in a portrait is generated, retouched or cut out.
 
 ## Log
 
+- **27 December.** The app follows your constellation: a circle is a focus, whoever is connected with it waits
+  at the edge, and between two lives without a direct thread the panel tells the shortest way with your `brief`.
+  It takes `outside` from `arrange` and the order of `wayBetween`, so both tell the same way. The memberships you
+  entered in the CMS come from there now; `traditions.json` only keeps the Ramakrishna Order, and lets Sri
+  Sampradaya stand under Sri Vaishnava as on your site.
 - **26 December.** After the test in the museum: your constellation is in the app, arranged by
   your own `components/sky` for a tall screen and drawn on paper (`kiosk/content/build-constellation.mts`
   reads `relations.json` and `circles.json`). If you change what `arrange` or `overview` return, that
