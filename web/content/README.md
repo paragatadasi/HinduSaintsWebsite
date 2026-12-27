@@ -111,7 +111,7 @@ In the text:
 | --- | --- |
 | `## Under the neem tree` | A chapter. Long texts get an outline from these |
 | `*swayambhu*` | A word in another language, or a title |
-| `[Baba](/saints/sri-shirdi-sai-baba)` | A link inside the site. `content:check` finds the ones that lead nowhere. A story or an essay with a link to an experience (`/experiences/twelve-forests`) ends with its landscape |
+| `[Baba](/saints/sri-shirdi-sai-baba)` | A link inside the site. `content:check` finds the ones that lead nowhere. One that leads to a draft stands as plain words on the live site until that draft is approved. A story or an essay with a link to an experience (`/experiences/twelve-forests`) ends with its landscape |
 | `> The name of the Lord is your sole refuge.`, then an empty `>` line, then `> — Swami Sivananda` | Words somebody said, with who said them. The dash makes it the name. Without the empty line it runs into the words |
 | `>` with a `\` at the end of each line | A verse. The lines stay as they are |
 | `![Haridas Thakur](saint:sri-haridas-thakur)` on its own line | A small portrait that leads to that saint |

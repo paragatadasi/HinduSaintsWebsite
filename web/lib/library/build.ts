@@ -93,10 +93,13 @@ export function buildLibrary(drafts = isPreview, { archive, editorial, art: desc
   const saints = new Map(everybody.toSorted((left, right) => left.sortName.localeCompare(right.sortName, "en")).map((saint) => [saint.slug, saint]));
   const pick = <T>(shelf: Map<string, T>, slugs: string[]) => slugs.flatMap((slug) => shelf.get(slug) ?? []);
 
+  // An approved text may lead to one that nobody has approved yet. Until then its words stand there without the link.
+  const waits = new Set(drafts ? [] : waitingIn(editorial, archive));
+  const approved = (markdown: string) => markdown.replace(/(?<!!)\[([^\]]*)\]\((\/[^)\s]*)\)/g, (link, words: string, to: string) => (waits.has(to.split(/[?#]/)[0]) ? words : link));
   // Whoever a text names for the first time is linked, unless the name belongs to somebody else in it (content/namesakes.json).
   const link = linkerFor([...saints.values()], [...names.places.values()].map((name) => name.split(",")[0]));
   const text = (markdown: string, address: string, { not = [], ...named }: Named = {}): Text => ({
-    markdown: link(markdown, { ...named, not: [...not, ...Object.keys(namesakes[address] ?? {})] }),
+    markdown: link(approved(markdown), { ...named, not: [...not, ...Object.keys(namesakes[address] ?? {})] }),
     chapters: chaptersOf(markdown),
     minutes: minutesFor(markdown),
     saints: Object.fromEntries(everyOne(markdown, /\]\(saint:([^)\s]+)\)/g).flatMap((slug) => (saints.has(slug) ? [[slug, saints.get(slug)!]] : []))),
@@ -408,6 +411,12 @@ function leadFrom(summary = "", life = "") {
 }
 
 const sourcesOf = ({ source, sources }: { source?: Source; sources: Source[] }) => [source, ...sources].flatMap((one) => toName(one) ?? []);
+
+/** The addresses of all drafts. What the archive knows has a page without its note. */
+export function waitingIn({ saints, places, traditions, stories, journal, collections, pilgrimages }: Shelves["editorial"], archive: Shelves["archive"]): string[] {
+  const shelves: Array<[string, Array<{ slug: string; status: string }>, Array<{ slug: string }>?]> = [["saints", saints, archive.saints], ["places", places, archive.places], ["traditions", traditions, archive.traditions], ["stories", stories], ["journal", journal], ["collections", collections], ["experiences", pilgrimages]];
+  return shelves.flatMap(([shelf, notes, known = []]) => notes.filter(({ slug, status }) => status === "draft" && !known.some((record) => record.slug === slug)).map(({ slug }) => `/${shelf}/${slug}`));
+}
 
 /** A text that only repeats its summary is not shown a second time. */
 const saysMore = (body: string, summary = "") => plainText(body) !== plainText(summary);

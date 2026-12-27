@@ -74,7 +74,7 @@ Decided by the team on 26 December 2026.
   good photograph, drawing or old print of the saint exists, it is that one, cut out and printed in one ink. A face is never
   generated. The colours are about as strong as the red sun ([design-system.md](design-system.md), "Posters").
 - **Home's collections open on Navaratri,** the fourth of the seven names, so posters and names lie to both sides. It is always
-  the one in the middle by `order`. As long as Navaratri is a draft, that is the middle one of those the live site has.
+  the one in the middle by `order`. All seven are approved, so the live site opens on it as well.
 - **A collection about the Divine Mother, about Krishna or about Ganesha shows them.** The two pictures of the Mother and the one
   of Mataji (*Women of Kriya*) were given by the team, Krishna and Mayureshwar come from the two pilgrimages. They are cut out,
   and nothing about them was painted anew. The red hibiscus, the flower offered to the Mother, went from *The Ganapatyas* to
@@ -128,7 +128,10 @@ Decided by the team on 26 December 2026.
   made it, as on the posters of Akka Mahadevi and Venabai.
 - **The collection on Navaratri goes through the nights in their order.** Its posters say the day before the kind, and those for the
   day after the nine nights say Dussehra. Wherever one of its stories names the festival, it leads to its night in the essay.
+- **No text begins with the line that stands above it.** Where the tagline came from the first sentence, that sentence goes.
 - **She is Venabai here,** though hindusaints.org still writes Vena Bai. The search knows both.
+- **The order in which texts are approved does not matter.** An approved one may lead to a draft. On the live site its words then
+  stand without the link until the draft is approved too.
 - **These words stay as they are,** though the team knows the doubts (27 December 2026): that the sultan let Sanatana Goswami go
   (`the-ones-who-followed-the-call`, page 7), the names "Tanasa" and "Rajabani" (`the-murti-that-called-him`), "red leadstone"
   (`tales-from-chinchwad`, page 8), the "strange illness" of `sri-upasani-maharaj`, the call for help in the text about

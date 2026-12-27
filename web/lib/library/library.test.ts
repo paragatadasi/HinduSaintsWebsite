@@ -2,7 +2,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { labelOf } from "@/lib/design/names";
-import { buildLibrary, gatheringOf, profileOf } from "./build";
+import { buildLibrary, gatheringOf, profileOf, waitingIn } from "./build";
 import { readShelves } from "./files";
 import { ArchiveSaint } from "./schema";
 import { inAlphabet } from "./text";
@@ -50,6 +50,15 @@ test("not one word of a draft is on the live stage, unless something published s
   for (const { slug, words } of editorial.saints) for (const { text, status } of words ?? []) if (status === "draft") assert.ok(profileOf(live, slug)?.words.every((shown) => shown.text !== text), `“${text}” waits for an editor, and the live stage shows it for ${slug}`);
   for (const { between, account, status } of editorial.relations) if (status === "draft" && account) assert.ok(!isLeaked(plain(JSON.stringify(account).slice(1, -1))), `the account of ${between.join(" and ")} is a draft`);
   for (const { between, echo, status } of editorial.echoes) if (status === "draft") assert.ok(!isLeaked(JSON.stringify(echo).slice(1, -1)), `the echo of ${between.join(" and ")} is a draft`);
+});
+
+test("on the live stage no text leads to a draft, and its words stay", () => {
+  const drafts = new Set(waitingIn(editorial, archive));
+  const [approved, preview] = [live, buildLibrary(true)].map((library) => new Map([library.stories, library.essays, library.collections, library.pilgrimages].flatMap((shelf) => [...shelf.values()]).map(({ href, text }) => [href, text.markdown])));
+  const isBroken = (markdown: string) => [...markdown.matchAll(/\]\((\/[^)#?\s]*)/g)].some(([, to]) => drafts.has(to));
+  assert.ok(drafts.size && [...approved.values()].every((markdown) => !isBroken(markdown)));
+  const words = (markdown: string) => markdown.replace(/\[([^\]]*)\]\([^)]*\)/g, "$1");
+  for (const [href, markdown] of approved) assert.equal(words(markdown), words(preview.get(href)!), href);
 });
 
 test("no page gives a post or a page of our own as a source", () => {

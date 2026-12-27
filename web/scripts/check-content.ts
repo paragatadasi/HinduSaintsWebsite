@@ -19,6 +19,8 @@ type Status = "draft" | "published";
 const BLANK = "/art/posters/blank.webp";
 
 const problems: string[] = [];
+/** Not a mistake, but worth knowing: these links appear once the page they lead to is approved as well (build.ts). */
+const waiting: string[] = [];
 const { archive, editorial, art, namesakes, wording } = readShelves();
 
 const slugs = <T extends { slug: string }>(...lists: T[][]) => new Set(lists.flat().map((record) => record.slug));
@@ -61,12 +63,12 @@ const people = (file: string, record: { saints?: string[]; places?: string[]; tr
 const picture = (file: string, ...sources: Array<string | undefined>) => {
   for (const src of sources) if (src && !art[src]) problems.push(`${file}: ${src} is not described in art.json`);
 };
-/** `status` is that of the text the links stand in: what is published must not lead to a draft. */
+/** `status` is that of the text the links stand in. */
 const linked = (file: string, list: string[], status: Status = "draft") => {
   for (const link of list) {
     const address = link.split(/[?#]/)[0];
     if (!addresses.draft.has(address)) problems.push(`${file}: nothing lives at ${link}`);
-    else if (!addresses[status].has(address)) problems.push(`${file}: is published, but ${link} is a draft`);
+    else if (!addresses[status].has(address)) waiting.push(`${file} to ${link}`);
   }
 };
 /** Whom to call at a temple is somebody's private number. */
@@ -182,6 +184,7 @@ if (!problems.length) {
 
 const count = Object.entries({ ...editorial, wording, art: Object.keys(art) }).map(([name, list]) => `${list.length} ${name}`).join(", ");
 console.log(`Archive: ${archive.saints.length} saints, ${archive.places.length} places, ${archive.traditions.length} traditions, ${archive.posts.length} posts\nEditorial: ${count}`);
+if (waiting.length) console.log(`\n${waiting.length} links stand as plain words on the live stage, because they lead to a draft:\n${waiting.map((link) => `  ${link}`).join("\n")}`);
 if (problems.length) {
   console.error(`\n${problems.length} to fix:\n${problems.slice(0, 80).map((problem) => `  ${problem}`).join("\n")}`);
   process.exitCode = 1;
