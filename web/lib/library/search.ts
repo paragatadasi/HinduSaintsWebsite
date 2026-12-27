@@ -17,7 +17,7 @@ export type Found<T extends Findable> = T & {
   excerpt?: string;
 };
 
-type Prepared<T> = { item: T; title: string[]; names: string[]; about: string[]; text: string };
+type Prepared<T> = { item: T; title: string[]; names: string[][]; about: string[]; text: string };
 
 const WORTH = { title: 100, names: 80, about: 40, text: 10 };
 
@@ -25,7 +25,7 @@ export function prepare<T extends Findable>(items: T[]): Prepared<T>[] {
   return items.map((item) => ({
     item,
     title: wordsOf(item.title),
-    names: (item.names ?? []).flatMap(wordsOf),
+    names: (item.names ?? []).map(wordsOf),
     about: (item.about ?? []).flatMap(wordsOf),
     text: ` ${wordsOf(item.text ?? "").join(" ")} `
   }));
@@ -39,17 +39,23 @@ export function find<T extends Findable>(shelf: Prepared<T>[], question: string,
     .flatMap((entry) => {
       const worths = words.map((word) => worthOf(entry, word));
       if (worths.includes(0)) return [];
-      // "Shirdi" means the village, then the saint of that name, and only then a longer title that mentions it.
-      const asked = entry.title.filter((word) => words.some((start) => word.startsWith(start))).length / (entry.title.length || 1);
-      return { entry, worth: worths.reduce((sum, worth) => sum + worth, 0) / words.length + asked * 60, onlyInText: Math.min(...worths) <= WORTH.text };
+      const said = Math.max(saidOf(entry.title, words), 0.8 * Math.max(0, ...entry.names.map((name) => saidOf(name, words))));
+      return { entry, worth: worths.reduce((sum, worth) => sum + worth, 0) / words.length + said * 60, onlyInText: Math.min(...worths) <= WORTH.text };
     })
     .toSorted((left, right) => right.worth - left.worth)
     .slice(0, most)
     .map(({ entry: { item }, onlyInText }) => ({ ...item, excerpt: onlyInText ? excerptOf(item.text ?? "", words) : undefined }));
 }
 
+/**
+ * How much of a name the question says. "Shirdi" means the village, then the saint of that name, and only then a longer title
+ * that mentions it. A word that was only begun counts half, so "Ramana" leads to him and not to Ramanuja.
+ */
+const saidOf = (name: string[], words: string[]) =>
+  name.reduce((sum, word) => sum + (words.includes(word) ? 1 : words.some((start) => word.startsWith(start)) ? 0.5 : 0), 0) / (name.length || 1);
+
 function worthOf({ title, names, about, text }: Prepared<unknown>, word: string) {
-  for (const [field, worth] of [[title, WORTH.title], [names, WORTH.names], [about, WORTH.about]] as const) {
+  for (const [field, worth] of [[title, WORTH.title], [names.flat(), WORTH.names], [about, WORTH.about]] as const) {
     if (field.includes(word)) return worth;
     if (field.some((other) => other.startsWith(word))) return worth * 0.8;
     // From five letters on, one of them may be wrong.

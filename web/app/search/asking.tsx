@@ -4,6 +4,7 @@ import type { Route } from "next";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState, useTransition } from "react";
 import { SearchField } from "@/components/actions/search-field";
+import { largeField } from "@/components/frame/large-field";
 
 /** Between two letters somebody types. Only a pause asks the library. */
 const PAUSE = 160;
@@ -26,8 +27,13 @@ export function Asking({ asked }: { /** What the answers below are about. */ ask
 
   // Ready to write in, also when the page comes back from memory. A phone would open its keyboard over the answers.
   useEffect(() => {
-    if (matchMedia("(hover: hover)").matches) field.current?.querySelector("input")?.focus({ preventScroll: true });
-    return () => clearTimeout(pause.current);
+    const input = field.current!.querySelector("input")!;
+    if (matchMedia("(hover: hover)").matches) input.focus({ preventScroll: true });
+    largeField.set(input);
+    return () => {
+      largeField.set(undefined);
+      clearTimeout(pause.current);
+    };
   }, []);
 
   const search = (words: string) => {

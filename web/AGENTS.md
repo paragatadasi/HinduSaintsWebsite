@@ -130,6 +130,9 @@ somebody else's words, and never write "coming soon".
   on a sheet of its own, on a phone up to several screens large. When its memory is full, the rest of the page is missing for
   whole frames, and it flickers. Fade `stroke-opacity` or `fill-opacity` (`--light` in `components/sky/thread.module.css`). The
   same goes for a picture inside of a `<Crop>` or a `<Face>`: it is larger than what is seen of it, so fade what is around it.
+- **A field in something that sticks to the top pushes the page up with every letter**, because the browser keeps
+  `scroll-padding-top` clear above whatever somebody writes. While they write there the page is marked and gives that room back
+  (`data-searching` in `styles/base.css`). `click()` of Playwright does the same to a page: in a test, click at a place.
 - **A listener that may stop a scroll makes every scroll wait for it**, and a slow hand on a trackpad also sends single pixels
   sideways. So a carousel listens to a wheel or a finger only where somebody means it: `isAsked()` and `sideways()`
   (`components/movement/sideways.ts`).

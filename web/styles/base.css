@@ -42,6 +42,15 @@
     --clear: calc(var(--height-header) + var(--height-ribbon) + var(--space-6));
   }
 
+  /*
+   * Somebody writes in the header, which is always in sight, and the page below it keeps its place. With room kept clear for the
+   * header every letter would push the page up, and the newest Safari holds on to what moves in the header.
+   */
+  html[data-searching] {
+    scroll-padding-top: 0;
+    overflow-anchor: none;
+  }
+
   /* A sheet covers a phone, and nothing scrolls behind it. */
   @media (width < 720px) {
     html[data-covered] {

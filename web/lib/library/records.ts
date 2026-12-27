@@ -128,6 +128,9 @@ export type Line = {
   portrait?: Portrait;
 };
 
+/** What the search in the header knows of a record: what it is called and what it has to do with, but no word that stands only in its text. */
+export type Name = Pick<Line, "href" | "over"> & Partial<Pick<Line, "ground" | "picture" | "portrait">> & { title: string; names?: string[]; about?: string[] };
+
 /** Who and what a text is about. */
 export type Around = { saints: Saint[]; places: Place[]; traditions: Tradition[] };
 

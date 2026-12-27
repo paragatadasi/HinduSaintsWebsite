@@ -194,6 +194,7 @@ people scroll, on a phone it ends at a whole line, and *Read more* shows it at o
 | everything of one kind, to look through | `FindableWall` |
 | to bring one of many forward by name | `Finder`: a face in the sky, a place on the map. `tucked` where a phone has only room for its sign |
 | any other field to search with | `SearchField`, `large` where searching is all a page is for |
+| to search from every page | `SearchBar`, once, in the header. It finds names like the search page does, in one small file that comes when somebody reaches for the sign (`getNames()`). No letter asks the server |
 | to keep something for later | `Save`, and `Passages` around a text for single sentences |
 | to remember that somebody was here | `Remember`, once on every page of a saint and of a text |
 | a long text | `Prose` in `Passages`, both in `Outlined`, which puts the chapters beside them when there are two or more |

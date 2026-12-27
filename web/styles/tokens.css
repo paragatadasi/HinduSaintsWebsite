@@ -62,6 +62,7 @@
     --width-reading: 41rem; /*    656, about 70 letters */
     --width-lead: 34rem; /*       544, a sentence under a title */
     --width-sheet: 35rem; /*      560, a sheet beside the page */
+    --width-search: 25rem; /*     400, what the search in the header finds */
     --width-tile: 9.5rem; /*      152, the narrowest cover on a wall */
     --width-cover: clamp(15.875rem, 14.6446rem + 5.048vw, 19.1875rem); /*   254 → 307, the front cover of a fan */
     --width-poster: clamp(15.875rem, 13.7625rem + 8.667vw, 21.5625rem); /*  254 → 345, a poster in a row */
