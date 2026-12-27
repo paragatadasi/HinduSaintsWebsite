@@ -130,6 +130,15 @@ An entrance (`components/landscape/entrance.tsx`) shows one hour of that day in 
 `lib/design/entrance.ts` says the same places in hundredths of its window, so nothing jumps, and a pilgrimage grows out of it as
 it does out of the panorama on Home. The entrance to a room to sit in shows its painting at night.
 
+The constellation and the pond grow out of the picture that leads to them, on Home and on *Experiences*. `departure.ts` keeps a
+copy of that picture when somebody presses it, and `way-in.ts` draws on a sheet above the new page, while `useArrival` lets the
+page itself take part. Every experience says in its own `arrival.ts` what happens. Four rules make that a way and not a wait:
+
+- A key, the wheel or a press ends it at once, and still does what it was meant to do.
+- There is none with less movement, on the way back, from any other link and with the address itself.
+- It begins with exactly what somebody pressed, and ends with exactly what the page would have shown without it.
+- Its pictures are fetched while the page before rests (`<Ahead>`), never while somebody scrolls, and not if data is saved.
+
 A pilgrimage (`app/experiences/[slug]/`) is made of a few files with one job each. `lib/design/road.ts` knows how long the
 road is, `lib/design/pilgrimages.ts` what stands where and at which hour, `lib/design/lines.ts` and `words.ts` where a text
 ends. `walker.ts` turns scrolling into walking, and `scenery.ts` draws. Three rules keep the way smooth on a phone:
@@ -153,6 +162,7 @@ people scroll, on a phone it ends at a whole line, and *Read more* shows it at o
 | to open a page with words alone | `PageOpening` |
 | words in a landscape from edge to edge | `Scene` |
 | a landscape that moves | `Land` for each layer, `Orb` for the sun and the moon, `Stars`, `Cuts` and `Grain`, all from `components/landscape/` |
+| to let a page grow out of the picture that leads there | `printOf` where it is pressed, `useArrival` on the page, `openWay` for what happens in between |
 | a small landscape that nobody walks through | the same layers in `Breeze`, which moves them only while they are in sight |
 | one part of a page | `Band`, `lined` where a text has ended and something else begins, `joined` where it begins right below a colour |
 | the thin line above a page that can be looked at in more than one way | `Bar`, with `Choices` and one tool |

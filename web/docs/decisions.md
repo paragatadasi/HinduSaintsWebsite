@@ -129,6 +129,8 @@ Decided by the team on 26 December 2026.
 - **One tradition has one entry.** The CMS had two of the Jaiguru Sampradaya and three of the Nath Sampradaya. The team had them
   combined there on 27 December 2026, and the old addresses lead to the one that is left. Ganga Giri Maharaj, the only member of
   two of them, now stands among the Naths and the Varkaris.
+- **The cards of the traditions show nothing but the name** (27 December 2026). The place below it, like *Belur Math* or *Shirdi*,
+  stands in the opening of the tradition's own page.
 - **A place and a tradition never share a print.** The Sai tradition has the fire of Dwarkamai, the Ramakrishna Order a swan on
   the water, Gaudiya Vaishnavism the *khol*, and the Dattatreya tradition the audumbar tree with the cow and the four dogs.
 - **The words of a poster need no halo** (27 December 2026). The line above the title stands on plain ground, and the pictures
@@ -150,6 +152,14 @@ Decided by the team on 26 December 2026.
 
 Taken over from version 21 of the design, which the team sent on 27 December 2026.
 
+- **The Constellation of Saints and the Lotus Pond grow out of their pictures,** on Home and on *Experiences*. The night comes
+  forward until its stars are the faces of the saints, and the lotus opens until every petal is the lotus of one saint. It takes
+  four seconds, and whoever does anything is there at once. All other links open the two pages as they are.
+- **The night on Home is engraved** like the other hours: a red sun sinks into open waves, below golden leaves and a
+  constellation. The page of the constellation has the same night and the same waves.
+- **On that page a bar holds everything that can be done:** a step back, how to read the web, a surprise, a name to find, and the
+  way back to the beginning. On a phone the finder is a sign that opens. Unlike in the study, the sky opens with all lives at once,
+  as the team decided before.
 - **What can be done with a page stands in its opening:** *Share*, which is *Copy link* on a computer, *Feedback* and
   *Instagram*. They are on every saint, place, tradition, story, film, essay, collection and pilgrimage. On a profile and on a
   pilgrimage they are drawings, and each says its name when somebody points at it. The header has only the search.

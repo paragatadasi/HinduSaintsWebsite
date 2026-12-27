@@ -207,8 +207,8 @@ picture has to be found.
 - **The two pictures of the Divine Mother** (`navaratri`, `the-nine-nights-of-the-mother`) are posters of the organization, 1920
   pixels wide, with their text and logo taken away. Where the logo lay on the tip of a crown, the tip was completed from its own
   other half. The files without text would be better. Who drew Mataji (`women-of-kriya`) is not noted.
-- **The other new pictures** were painted with an image model on 26 and 27 December 2026, after the prints of the study: 2 essays,
-  70 prints of places and traditions, the night sea. No saint is portrayed in them. The prints of real places need the eye of
+- **The other new pictures** were painted with an image model on 26 and 27 December 2026, after the prints of the study: 2 essays
+  and 70 prints of places and traditions. No saint is portrayed in them. The prints of real places need the eye of
   somebody who knows them, and the drum of the Gaudiya Vaishnavas that of somebody who plays the *khol*. Belur Math was corrected,
   because the study's print showed another building.
 - **The ten painted places of *Step Inside*** (`public/art/rooms/`) were made with an image model: four came with the final
