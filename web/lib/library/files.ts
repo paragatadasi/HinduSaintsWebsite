@@ -39,7 +39,8 @@ export function readShelves() {
       circles: readJson("editorial/circles.json", z.array(schema.CircleNote))
     },
     art: readJson("art.json", schema.Art),
-    namesakes: readJson("namesakes.json", schema.Namesakes)
+    namesakes: readJson("namesakes.json", schema.Namesakes),
+    wording: readJson("editorial/wording.json", z.array(schema.Wording))
   };
 }
 

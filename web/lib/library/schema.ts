@@ -141,6 +141,9 @@ const Slides = z.string().regex(/^\/art\/slides\/[a-z0-9-]+$/).optional();
 /** Where a name in a text belongs to somebody else: by the text's address, the saint it does not mean, and who it is. */
 export const Namesakes = z.record(z.string().regex(/^\/[a-z]+\/[a-z0-9-]+$/), z.record(z.string(), z.string()));
 
+/** How some words of a published saint read here, where they leaned on an Instagram post (wording.ts). An empty `to` takes them out. */
+export const Wording = z.object({ saint: Slug, in: z.enum(["summary", "life"]), from: z.string().min(1), to: z.string(), why: z.string().min(1) });
+
 /** Adds to a published saint, or introduces one who has no published record yet. Everything here is optional. */
 export const SaintNote = Origin.extend({
   status: Status,
@@ -342,3 +345,4 @@ export type Film = z.infer<typeof Film>;
 export type RelationKind = z.infer<typeof RelationKind>;
 export type ArchiveSaint = z.infer<typeof ArchiveSaint>;
 export type ArchivePost = z.infer<typeof ArchivePost>;
+export type Wording = z.infer<typeof Wording>;

@@ -11,6 +11,7 @@ import { fillsPoster } from "../lib/design/framing";
 import { buildLibrary } from "../lib/library/build";
 import { readShelves } from "../lib/library/files";
 import { isLarge, LEAST } from "../lib/library/sitting";
+import { fits } from "../lib/library/wording";
 import { toName } from "../lib/sources";
 
 type Status = "draft" | "published";
@@ -18,7 +19,7 @@ type Status = "draft" | "published";
 const BLANK = "/art/posters/blank.webp";
 
 const problems: string[] = [];
-const { archive, editorial, art, namesakes } = readShelves();
+const { archive, editorial, art, namesakes, wording } = readShelves();
 
 const slugs = <T extends { slug: string }>(...lists: T[][]) => new Set(lists.flat().map((record) => record.slug));
 const saints = slugs<{ slug: string }>(archive.saints, editorial.saints, editorial.saintDrafts);
@@ -122,6 +123,11 @@ for (const [folder, notes] of [["stories", editorial.stories], ["collections", e
 }
 linked("namesakes.json", Object.keys(namesakes));
 for (const [address, others] of Object.entries(namesakes)) known(`namesakes.json ${address}`, Object.keys(others), saints, "saint");
+for (const change of wording) {
+  const file = `editorial/wording ${change.saint}`, saint = archive.saints.find(({ slug }) => slug === change.saint);
+  known(file, [change.saint], published, "published saint"); contacts(file, change.to);
+  if (saint && !fits(saint, change)) problems.push(`${file}: is out of date. The ${change.in} on hindusaints.org no longer says “${change.from.trim().slice(0, 60)}”, or says it twice, so the site shows it as it is. Take the entry out, or write it anew`);
+}
 for (const relation of editorial.relations) known(`editorial/relations ${relation.between.join(" – ")}`, relation.between, saints, "saint");
 for (const { slug, heart, major, saints: members } of editorial.circles) {
   known(`editorial/circles ${slug}`, members, saints, "saint");
@@ -161,7 +167,7 @@ if (!problems.length) {
   }
 }
 
-const count = Object.entries({ ...editorial, art: Object.keys(art) }).map(([name, list]) => `${list.length} ${name}`).join(", ");
+const count = Object.entries({ ...editorial, wording, art: Object.keys(art) }).map(([name, list]) => `${list.length} ${name}`).join(", ");
 console.log(`Archive: ${archive.saints.length} saints, ${archive.places.length} places, ${archive.traditions.length} traditions, ${archive.posts.length} posts\nEditorial: ${count}`);
 if (problems.length) {
   console.error(`\n${problems.length} to fix:\n${problems.slice(0, 80).map((problem) => `  ${problem}`).join("\n")}`);

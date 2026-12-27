@@ -29,6 +29,26 @@ The repository is public, so such a life stays out of it. `editorial/saints/guru
 of the repository keep to the note. Once the life is approved, it becomes `guru-angad-dev-ji.md` with `status: published`,
 and the `.draft.md` goes.
 
+## Words that leaned on Instagram
+
+Many texts of the archive were written for Instagram, and some lean on what stood around them there: “check back tomorrow to learn
+more about her husband”, or an “also” after the saint of the day before. `editorial/wording.json` says how such words read here,
+where a text stands alone.
+
+| Field | What |
+| --- | --- |
+| `saint`, `in` | Whose text, and which one: `summary` or `life` |
+| `from` | The words as they are. They stand in that text exactly once |
+| `to` | The words that take their place. Empty if they only go |
+| `why` | The reason, in a sentence |
+
+Change as little as possible, and add nothing that our own texts do not say. `archive/` stays as it was pulled. Once hindusaints.org
+says something else in that place, the site shows it as it is, and `npm run content:check` says which entry is out of date. What is
+wrong everywhere is corrected on hindusaints.org, not here.
+
+On a profile only the first sentences of a `summary` are seen, about 220 letters. They have to say who it is about, and make sense
+without what follows. In the caption of a post, `lib/captions.ts` leaves out what points to another post.
+
 ## A Markdown file
 
 The file's name is its address: `editorial/stories/the-potters-test.md` is `/stories/the-potters-test`.
