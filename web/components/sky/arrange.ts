@@ -174,26 +174,41 @@ function freePlace(forms: Box[], near: Box[], all: Box[], { ties, chart }: Scene
   for (const form of forms) {
     // One box moves through all places, and is copied only where it could stay.
     const box = { ...form };
-    for (let x = EDGE + form.half; x <= 100 - EDGE - form.half; x += STRIDE) {
-      for (let y = EDGE + form.up; y <= shape.height - EDGE - form.down; y += STRIDE) {
-        box.x = x;
-        box.y = y;
-        const way = near.reduce((sum, other) => sum + Math.hypot(x - other.x, y - other.y), 0) / near.length;
-        if ((best && way >= best.cost) || all.some((other) => touches(box, other))) continue;
-        let lack = 0;
-        // This is tried thousands of times on a phone, so it ends as soon as somewhere else is better.
-        const isWorse = (from: Box, to: Box, other: Box) => {
-          lack += Math.hypot(...wayOut(from, to, other));
-          return best !== undefined && way + THROUGH * lack >= best.cost;
-        };
-        if (threads.some(([from, to]) => isWorse(from, to, box))) continue;
-        const own = all.filter((other) => isTied(box, other)).map((other) => thread(box, other));
-        if (own.some(([from, to]) => [...all, box].some((other) => isWorse(from, to, other)))) continue;
-        best = { box: { ...box }, lack, cost: way + THROUGH * lack };
-      }
+    const everybody = [...all, box];
+    const own = all.filter((other) => isTied(box, other)).map((other) => thread(box, other));
+    for (const [x, y, way] of placesAround(near, form, shape, best?.cost)) {
+      if (best && way >= best.cost) continue;
+      box.x = x;
+      box.y = y;
+      if (all.some((other) => touches(box, other))) continue;
+      let lack = 0;
+      // This is tried thousands of times on a phone, so it ends as soon as somewhere else is better.
+      const isWorse = (from: Box, to: Box, other: Box) => {
+        lack += Math.abs(lackOf(from, to, other));
+        return best !== undefined && way + THROUGH * lack >= best.cost;
+      };
+      if (threads.some(([from, to]) => isWorse(from, to, box))) continue;
+      if (own.some(([from, to]) => everybody.some((other) => isWorse(from, to, other)))) continue;
+      best = { box: { ...box }, lack, cost: way + THROUGH * lack };
     }
   }
   return best;
+}
+
+/**
+ * The places on the stage with their way to these people, if it is shorter than that. The nearest come first: once somewhere
+ * near is free, hardly anything further away has to be tried.
+ */
+function placesAround(near: Box[], { half, up, down }: Box, { height }: Shape, least = Infinity) {
+  const rings: Array<Array<[x: number, y: number, way: number]>> = [];
+  for (let x = EDGE + half; x <= 100 - EDGE - half; x += STRIDE) {
+    for (let y = EDGE + up; y <= height - EDGE - down; y += STRIDE) {
+      let way = 0;
+      for (const other of near) way += Math.sqrt((x - other.x) ** 2 + (y - other.y) ** 2) / near.length;
+      if (way < least) (rings[Math.floor(way)] ??= []).push([x, y, way]);
+    }
+  }
+  return rings.flat();
 }
 
 /** However many stand around the middle, so many of those behind them come in. More only where their threads stay clear. */
@@ -220,7 +235,8 @@ const halfOf = ({ step, reach, type }: Pick<Box, "step" | "reach" | "type">, nam
 function place(who: string[], steps: Map<string, number>, scene: Scene, shape: Shape): Box[] {
   const { middle, ties, chart } = scene;
   const from = who.map((slug) => stepsFrom(ties, slug));
-  const distance = (one: number, other: number) => (from[one].get(who[other]) ?? 2) ** 0.62;
+  const distances = from.map((ways) => who.map((slug) => (ways.get(slug) ?? 2) ** 0.62));
+  const distance = (one: number, other: number) => distances[one][other];
   // Directions come from the chart, distances from the steps. Then those who belong together find each other.
   const points = who.map((slug, index): Point => {
     if (!index) return [0, 0];
@@ -245,7 +261,7 @@ function place(who: string[], steps: Map<string, number>, scene: Scene, shape: S
     if (!index || !box.name) continue;
     // How far its own threads run through the name. The one to the middle counts most.
     const own = lines.filter((line) => line.includes(index));
-    const lack = (above: boolean) => own.reduce((sum, line) => sum + Math.hypot(...wayOut(boxes[line[0]], boxes[line[1]], turned(box, above, shape))) * (line.includes(0) ? 100 : 1), 0);
+    const lack = (above: boolean) => own.reduce((sum, line) => sum + Math.abs(lackOf(boxes[line[0]], boxes[line[1]], turned(box, above, shape))) * (line.includes(0) ? 100 : 1), 0);
     turned(box, lack(true) < lack(false), shape);
   }
   draw();
@@ -314,18 +330,20 @@ function makeRoom(boxes: Box[], lines: Lines, { height }: Shape) {
   const home = boxes.map(({ x, y }) => [x, y]);
   /** How far a box can still move to one side. */
   const room = ({ x, y, half, up, down }: Box, way: "x" | "y", side: number) => Math.max(0, way === "x" ? (side > 0 ? 100 - EDGE - half - x : x - EDGE - half) : side > 0 ? height - EDGE - down - y : y - EDGE - up);
+  // Everybody is sorted by steps, so the one with the higher number is further away.
+  const threads = lines.map((line) => ({ line, from: boxes[line[0]], to: boxes[line[1]], far: boxes[Math.max(...line)] }));
   const rounds = 260;
   for (let turn = 0; turn < rounds; turn += 1) {
     const warmth = Math.max(0, 1 - turn / (0.7 * rounds));
+    let isMoving = warmth > 0;
     if (warmth) {
       boxes.forEach((box, index) => {
         if (!index) return;
         box.x += (home[index][0] - box.x) * 0.06 * warmth;
         box.y += (home[index][1] - box.y) * 0.06 * warmth;
       });
-      for (const line of lines) {
-        // Everybody is sorted by steps, so the one with the higher number is further away. It moves, too.
-        const [from, to, far] = [...line, Math.max(...line)].map((index) => boxes[index]);
+      for (const { line, from, to, far } of threads) {
+        // Whoever is further away moves, too.
         boxes.forEach((box, index) => {
           if (box === far) return;
           const [awayX, awayY] = wayOut(from, to, box);
@@ -341,8 +359,10 @@ function makeRoom(boxes: Box[], lines: Lines, { height }: Shape) {
     }
     boxes.forEach((one, index) => {
       for (const other of boxes.slice(index + 1)) {
+        if (!areLevel(one, other, GAP)) continue;
         const [dx, dy, tightX, tightY] = overlap(one, other, GAP, Math.max(GAP, 1.3 * roomBeside(one, other)));
         if (tightX <= 0 || tightY <= 0) continue;
+        isMoving = true;
         // Whoever stands in the middle stays there.
         const [mine, theirs] = index ? [0.5, 0.5] : [0, 1];
         // The shorter way, or the other one where the edge of the stage is in the way.
@@ -357,36 +377,47 @@ function makeRoom(boxes: Box[], lines: Lines, { height }: Shape) {
       box.x = between(EDGE + box.half, box.x, 100 - EDGE - box.half);
       box.y = between(EDGE + box.up, box.y, height - EDGE - box.down);
     });
+    if (!isMoving) return;
   }
 }
 
-/**
- * How far a face with its name has to go so that a thread passes beside it. A thread that begins there only avoids the
- * name. This is asked some hundred thousand times for one sky, so it makes nothing it does not need.
- */
+/** How far a face with its name has to go so that a thread passes beside it. */
 function wayOut(from: Box, to: Box, box: Box): Point {
+  const lack = lackOf(from, to, box);
+  if (!lack) return NOWHERE;
   const [dx, dy] = [to.x - from.x, to.y - from.y];
-  const length = Math.sqrt(dx * dx + dy * dy) || 1;
-  const [acrossX, acrossY] = [-dy / length, dx / length];
-  let way = NOWHERE;
-  let lacking = 0;
-  const pass = (x: number, y: number, reach: number) => {
-    const along = ((x - from.x) * dx + (y - from.y) * dy) / (length * length);
-    if (along < 0.05 || along > 0.95) return;
-    const beside = (x - from.x) * acrossX + (y - from.y) * acrossY - 2 * along * (1 - along) * HANG * length;
-    const lacks = reach + GAP / 2 - Math.abs(beside);
-    if (lacks <= lacking) return;
-    lacking = lacks;
-    way = beside < 0 ? [-acrossX * lacks, -acrossY * lacks] : [acrossX * lacks, acrossY * lacks];
-  };
-  // The face is round, its name is a box above or below it.
-  if (box !== from && box !== to) pass(box.x, box.y, box.reach);
-  if (box.name) {
-    pass(box.x, wordsAt(box), Math.abs(acrossX) * box.half * 0.9 + (Math.abs(acrossY) * wordsOf(box)) / 2);
-  }
-  return way;
+  const length = Math.hypot(dx, dy) || 1;
+  return [(-dy / length) * lack, (dx / length) * lack];
 }
 const NOWHERE: Point = [0, 0];
+
+/**
+ * How much it lacks for that: more than zero to one side of the thread, less than zero to the other. A thread that begins
+ * there only avoids the name. This is asked up to two million times for one sky, so it makes nothing at all.
+ */
+function lackOf(from: Box, to: Box, box: Box): number {
+  const dx = to.x - from.x;
+  const dy = to.y - from.y;
+  const length = Math.sqrt(dx * dx + dy * dy) || 1;
+  const alongX = dx / length;
+  const alongY = dy / length;
+  // The face is round, its name is a box above or below it.
+  const face = box === from || box === to ? 0 : lackAt(from, alongX, alongY, length, box.x, box.y, box.reach);
+  if (!box.name) return face;
+  const reach = Math.abs(alongY) * box.half * 0.9 + (Math.abs(alongX) * wordsOf(box)) / 2;
+  const name = lackAt(from, alongX, alongY, length, box.x, wordsAt(box), reach);
+  return Math.abs(name) > Math.abs(face) ? name : face;
+}
+
+/** The same for one point that needs so much room around it. The thread hangs a little between its ends. */
+function lackAt(from: Box, alongX: number, alongY: number, length: number, x: number, y: number, reach: number): number {
+  const along = ((x - from.x) * alongX + (y - from.y) * alongY) / length;
+  if (along < 0.05 || along > 0.95) return 0;
+  const beside = (y - from.y) * alongX - (x - from.x) * alongY - 2 * along * (1 - along) * HANG * length;
+  const lack = reach + GAP / 2 - Math.abs(beside);
+  if (lack <= 0) return 0;
+  return beside < 0 ? -lack : lack;
+}
 
 /** Few people do not fill the stage. They stand in its middle together. */
 function centred(boxes: Box[], { height }: Shape): Box[] {
@@ -412,9 +443,10 @@ const roomBeside = (one: Box, other: Box) =>
   one.name && other.name && Math.abs(wordsAt(one) - wordsAt(other)) < (wordsOf(one) + wordsOf(other)) / 2 ? Math.max(GAP / 2, BESIDE * Math.min(one.type, other.type)) : GAP / 2;
 
 /** The same as `overlap` measures. This is asked most often of all, so it makes nothing. */
-const touches = (one: Box, other: Box) =>
-  one.half + other.half + roomBeside(one, other) > Math.abs(other.x - one.x) &&
-  (one.up + one.down + other.up + other.down) / 2 + GAP - Math.abs(other.y + (other.down - other.up) / 2 - one.y - (one.down - one.up) / 2) > GAP / 2;
+const touches = (one: Box, other: Box) => areLevel(one, other, GAP / 2) && one.half + other.half + roomBeside(one, other) > Math.abs(other.x - one.x);
+
+/** Two who would touch each other if they stood close enough from side to side. */
+const areLevel = (one: Sides, other: Sides, gap: number) => (one.up + one.down + other.up + other.down) / 2 + gap > Math.abs(other.y + (other.down - other.up) / 2 - one.y - (one.down - one.up) / 2);
 
 function isCrowded(boxes: Box[], { height }: Shape) {
   return boxes.some((one, index) => boxes.slice(index + 1).some((other) => touches(one, other))) || boxes.some(({ x, y, half, up, down }) => x < half || x > 100 - half || y < up || y > height - down);
@@ -480,7 +512,7 @@ function settle(points: Point[], distance: (one: number, other: number) => numbe
         if (one === other) return;
         const wanted = distance(one, other);
         const worth = weight(one, other) / wanted ** 2;
-        const now = Math.hypot(x - otherX, y - otherY) || 1;
+        const now = Math.sqrt((x - otherX) ** 2 + (y - otherY) ** 2) || 1;
         sumX += worth * (otherX + (wanted * (x - otherX)) / now);
         sumY += worth * (otherY + (wanted * (y - otherY)) / now);
         sum += worth;
