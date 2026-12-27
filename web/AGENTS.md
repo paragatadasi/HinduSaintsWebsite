@@ -126,6 +126,13 @@ somebody else's words, and never write "coming soon".
   on a sheet of its own, on a phone up to several screens large. When its memory is full, the rest of the page is missing for
   whole frames, and it flickers. Fade `stroke-opacity` or `fill-opacity` (`--light` in `components/sky/thread.module.css`). The
   same goes for a picture inside of a `<Crop>` or a `<Face>`: it is larger than what is seen of it, so fade what is around it.
+- **A listener that may stop a scroll makes every scroll wait for it**, and a slow hand on a trackpad also sends single pixels
+  sideways. So a carousel listens to a wheel or a finger only where somebody means it: `isAsked()` and `sideways()`
+  (`components/movement/sideways.ts`).
+- **Whatever is drawn over a control lets a touch through**: `pointer-events: none`. Otherwise the first drag of a slider goes
+  well, and the next one begins on a stroke of its ruler and moves nothing.
+- **Many visitors have an old phone and a slow network.** A page loads what is on it. Before a script loads anything for later,
+  it asks `savesData()` (`lib/design/saves-data.ts`), and a link that stands on every page is `later`.
 - **What others are measured by doesn't grow slowly.** If children use `cqw` or `%`, each frame lays all of them out anew, and
   they jump at the beginning. Give the container its new size at once and let only the space around it grow.
 - An iPhone paints the strips above and below the page in the colour of `<body>`. A page that fills the whole screen puts
