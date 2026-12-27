@@ -16,12 +16,12 @@ export function Field({ label, optional, problem, ...props }: Named & Omit<Compo
   return <Name id={id} label={label} optional={optional} problem={problem}><input {...props} {...told(id, problem)} className={`type-body ${styles.line}`} /></Name>;
 }
 
-/** For more than a few words: ruled like a sheet of paper. It grows with what is written, where the browser can do that. */
+/** For more than a few words. It grows with what is written, where the browser can do that. */
 export function LongField({ label, optional, problem, lines, ...props }: Named & { lines: number } & Omit<ComponentProps<"textarea">, "className" | "rows">) {
   const id = useId();
   return (
     <Name id={id} label={label} optional={optional} problem={problem}>
-      <textarea rows={lines} {...props} {...told(id, problem)} className={`type-body ${styles.line} ${styles.ruled}`} style={vars({ "--lines": lines })} />
+      <textarea rows={lines} {...props} {...told(id, problem)} className={`type-body ${styles.line} ${styles.long}`} style={vars({ "--lines": lines })} />
     </Name>
   );
 }

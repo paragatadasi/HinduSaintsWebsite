@@ -27,7 +27,7 @@
   display: grid;
   align-items: center;
   min-height: calc(0.88 * var(--size-touch));
-  padding: 0 0.9em;
+  padding: 0 0.8em;
   border: var(--hairline) solid color-mix(in srgb, var(--quiet) 60%, var(--surface));
   border-radius: var(--round);
   transition: color var(--quick), border-color var(--quick), background-color var(--quick);
@@ -50,7 +50,7 @@
 /* Beside a page they are read closely, and a row holds more of them. */
 @media (width >= 1080px) {
   .pick {
-    font-size: 0.86em;
+    font-size: 0.835em;
   }
 }
 

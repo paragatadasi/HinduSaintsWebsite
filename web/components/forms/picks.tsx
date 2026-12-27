@@ -1,7 +1,7 @@
 import styles from "./picks.module.css";
 
 type Props = {
-  /** The question: "What is this about?" */
+  /** The question: "What would you like to share?" */
   question: string;
   name: string;
   options: Array<{ value: string; label: string }>;

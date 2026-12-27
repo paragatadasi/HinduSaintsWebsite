@@ -1,8 +1,8 @@
-/* On a laptop all of it is in sight, down to its last button. */
+/* Close together, so that most of it is in sight on a laptop. */
 .letter {
   display: grid;
   gap: var(--space-4) 0;
-  padding: min(var(--space-6), 3 * var(--svh)) clamp(var(--space-5), 3.2vw, var(--space-7)) max(var(--space-5), env(safe-area-inset-bottom));
+  padding: min(var(--space-6), 3 * var(--svh)) clamp(var(--space-5), 2.6vw, var(--space-7)) max(var(--space-5), env(safe-area-inset-bottom));
 }
 
 /* The cross stands at the other end of the line. */
@@ -65,5 +65,12 @@
   .who {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     align-items: start;
+  }
+}
+
+/* Beside a page it is read closely. */
+@media (width >= 1080px) {
+  .welcome {
+    font: var(--type-small);
   }
 }

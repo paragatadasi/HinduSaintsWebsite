@@ -40,13 +40,13 @@
   outline-offset: 0;
 }
 
-.ruled {
-  --row: 1.8em;
-  min-height: calc(var(--lines) * var(--row) + 2 * var(--hairline));
-  max-height: calc((var(--lines) + 7) * var(--row) + 2 * var(--hairline));
+.long {
+  --row: 1.5em;
+  --above: 0.6em;
+  min-height: calc(var(--lines) * var(--row) + 2 * (var(--above) + var(--hairline)));
+  max-height: calc((var(--lines) + 7) * var(--row) + 2 * (var(--above) + var(--hairline)));
+  padding-block: var(--above);
   field-sizing: content;
   resize: none;
-  background-image: repeating-linear-gradient(transparent 0 calc(var(--row) - var(--hairline)), var(--line) calc(var(--row) - var(--hairline)) var(--row));
-  background-attachment: local;
   line-height: var(--row);
 }

@@ -15,7 +15,7 @@ export function Thanks({ reference, children }: { reference: string; /** The way
     <LargeSun rises>
       <div className={styles.thanks}>
         <h1 ref={title} className="type-display" tabIndex={-1}>Thank <em>you.</em></h1>
-        <p className="type-body">{isPreview ? "Your note is kept with this test version. It is not in the inbox of the editorial team." : "Your feedback was received by the editorial team."}</p>
+        <p className="type-body">{isPreview ? "Your note is kept with this test version. It is not in the inbox of the editorial team." : "Your words have reached our editorial team. We are glad to tend these pages with you."}</p>
         <p className={`type-body ${styles.reference}`}>Reference: {reference}</p>
         {children}
       </div>
