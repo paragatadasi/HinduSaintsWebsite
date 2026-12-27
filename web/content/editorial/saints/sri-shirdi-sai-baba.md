@@ -18,6 +18,7 @@ moments:
     chapters: [Under the neem tree, Dwarkamai]
 words:
   - text: I am also the same Me who resides in the hearts of all beings.
+    status: published
     source:
       title: Sai Samartha Satcharita · 15, verse 70
       href: https://sai.org.in/sites/default/files/sai-samarth-charita-english-chapter15.pdf#page=6

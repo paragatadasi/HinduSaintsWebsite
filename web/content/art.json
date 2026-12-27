@@ -6284,5 +6284,23 @@
     "alt": "There he met Paramahamsa Yogananda, passed on the life story of Lahiri Mahasaya, and spent his final days. Portraits of the two under an arch at sunset.",
     "kind": "slide",
     "note": "Slide 14 of our post Dc81L_RFhln, 6 September 2026, as it was posted"
+  },
+  "/art/portraits/sri-indira-devi-photograph.webp": {
+    "width": 1500,
+    "height": 2180,
+    "alt": "Indira Devi with long dark hair and a string of prayer beads looks at the visitor with a faint smile. Old photograph.",
+    "kind": "photograph",
+    "focus": { "x": 53, "y": 36 },
+    "face": [0.55, 0.367, 0.46, 0.41],
+    "note": "For Sit with me. A picture of the archive (gallery of her profile), taken of a printed photograph. Cut to the print. Photographer and rights still to be confirmed."
+  },
+  "/art/portraits/sri-mayamma-photograph.webp": {
+    "width": 1090,
+    "height": 1380,
+    "alt": "Mayamma sits on a woven cot with one hand over the other arm and looks at the visitor. Old photograph.",
+    "kind": "photograph",
+    "focus": { "x": 56, "y": 24 },
+    "face": [0.56, 0.214, 0.3, 0.288],
+    "note": "For Sit with me. A picture of the archive (gallery of her profile), taken of a printed photograph. Cut to the print. Photographer and rights still to be confirmed."
   }
 }
