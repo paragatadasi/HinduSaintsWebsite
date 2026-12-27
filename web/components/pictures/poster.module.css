@@ -51,6 +51,8 @@
   /* On a small poster the letters move together before the line would break. */
   letter-spacing: clamp(0.05em, 1cqw - 0.06em, 0.2em);
   text-transform: uppercase;
+  /* A long one can reach over the picture. Around its letters the ground shines through, as around the names in the sky. */
+  text-shadow: 0 0 0.12em var(--surface), 0 0 0.25em var(--surface), 0 0 0.4em var(--surface), 0 0 0.6em var(--surface), 0 0 1em var(--surface);
 }
 
 /*

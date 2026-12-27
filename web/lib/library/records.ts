@@ -143,7 +143,15 @@ export type Echo = { reading: Reading; words: string };
 /** `host` is whoever can be sat with after it, where it is clear whom it tells of. */
 export type Essay = Reading & Around & { text: Text; slides: Picture[]; echoes: Echo[]; collections: Reading[]; host?: Saint; doors?: Doors; sources: Source[]; posted?: string };
 export type Story = Essay & { film?: Film };
-export type Collection = Reading & Around & { text: Text; essays: Essay[]; stories: Story[]; doors?: Doors; sources: Source[] };
+export type Collection = Reading & Around & {
+  text: Text;
+  essays: Essay[];
+  stories: Story[];
+  /** "Day 1" and the slugs of what belongs to it (lib/design/poster-label.ts). */
+  steps: Array<{ name: string; of: string[] }>;
+  doors?: Doors;
+  sources: Source[];
+};
 
 export type Place = Ref & {
   /** "Maharashtra" */

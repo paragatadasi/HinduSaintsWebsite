@@ -204,6 +204,7 @@ export function buildLibrary(drafts = isPreview, { archive, editorial, art: desc
     text: text(note.body, `/collections/${note.slug}`, { about: note.saints }),
     essays: pick(essays, note.essays),
     stories: pick(stories, note.stories),
+    steps: note.steps,
     sources: sourcesOf(note)
   }]));
   for (const collection of collections.values()) for (const told of [...collection.essays, ...collection.stories]) told.collections.push(collection);

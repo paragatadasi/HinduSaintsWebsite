@@ -213,9 +213,17 @@ export const CollectionNote = People.extend(Origin.shape).extend({
   /** In the order they are meant to be read. The text of the collection itself is only the way in. */
   essays: z.array(Slug).default([]),
   stories: z.array(Slug).default([]),
+  /**
+   * Where a theme goes step by step, as Navaratri does night by night: the name of each step, and which of the essays and stories
+   * above belong to it. They stand in this order, and each poster names its step. What belongs to none comes first.
+   */
+  steps: z.array(z.object({ name: z.string().min(1), of: z.array(Slug).min(1) })).default([]),
   /** The pilgrimage that came out of the same week. Its stops stand at the end. */
   pilgrimage: Slug.optional()
-});
+}).refine(({ essays, stories, steps }) => {
+  const stepped = steps.flatMap(({ of }) => of);
+  return new Set(stepped).size === stepped.length && stepped.every((slug) => [...essays, ...stories].includes(slug));
+}, "each of the `steps` holds `essays` and `stories` of this collection, and none of them twice");
 
 export const EssayNote = People.extend(Origin.shape).extend({
   status: Status,

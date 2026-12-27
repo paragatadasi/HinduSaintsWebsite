@@ -10,7 +10,7 @@ import { Introduced, Introduction } from "./introduced";
 import { Names } from "./names";
 
 /** The essays, stories and films of a collection, as posters. */
-export const PosterWall = ({ of }: { of: Reading[] }) => (
+export const PosterWall = ({ of }: { of: Array<Reading & { step?: string }> }) => (
   <ul className="wall-middle">{labelled(of).map((reading) => <li key={reading.href}><Morph of="reading" slug={reading.slug}><Poster reading={reading} sizes="(width < 720px) 44vw, 19rem" /></Morph></li>)}</ul>
 );
 

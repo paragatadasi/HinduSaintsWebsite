@@ -126,6 +126,8 @@ Decided by the team on 26 December 2026.
   the water, Gaudiya Vaishnavism the *khol*, and the Dattatreya tradition the audumbar tree with the cow and the four dogs.
 - **A likeness is never altered.** Of saints who lived before photography, an existing picture may be used even if nobody knows who
   made it, as on the posters of Akka Mahadevi and Vena Bai.
+- **The collection on Navaratri goes through the nights in their order.** Its posters say the day before the kind, and those for the
+  day after the nine nights say Dussehra. Wherever one of its stories names the festival, it leads to its night in the essay.
 - **These words stay as they are,** though the team knows the doubts (27 December 2026): that the sultan let Sanatana Goswami go
   (`the-ones-who-followed-the-call`, page 7), the names "Tanasa" and "Rajabani" (`the-murti-that-called-him`), "red leadstone"
   (`tales-from-chinchwad`, page 8), the "strange illness" of `sri-upasani-maharaj`, the call for help in the text about
