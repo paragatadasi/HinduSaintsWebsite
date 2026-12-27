@@ -55,7 +55,7 @@ With his wife Lopamudra (who is also credited with authoring several hymns in th
 
 The mission of Boganath — also revered by some as a guru of Mahavatar Babaji — extended well beyond India. In his writings, he recounts an extraordinary journey from India through Sri Lanka and on to China, where he took up the work of his guru, the Siddhar Kalangi Nathar. Some traditions identify him with Laozi, the legendary founder of Taoism.
 
-Some believe he even traveled to South America, based on accounts left by the Muycas of Chile: “Bocha, who gave laws to Muycas, was a white, bearded man, wearing long robes, who regulated the calendar, established festivals, and vanished in time like others.”
+Some believe he even traveled to South America, based on accounts left by the Muycas of Colombia: “Bocha, who gave laws to Muycas, was a white, bearded man, wearing long robes, who regulated the calendar, established festivals, and vanished in time like others.”
 
 It is said that he convened a meeting of the Siddhars at the beginning of this *yuga* to decide the best path for humanity for the age. When Bhakti Yoga was chosen, he set to work creating a murti that could survive the whole age: the murti of Murugan at the famous Palani temple.
 

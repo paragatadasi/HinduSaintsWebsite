@@ -171,11 +171,15 @@ Describe it in `art.json`: its size, `alt` for people who cannot see it, its `ki
 ### The pages of a post
 
 Only a post that is illustrated in the look of the site has them here: no photo collages, no pages of plain text. A story that
-was one part of a post has only the pages of that part. They stay as they were posted, 4:5, saved as WebP 1080 px wide at quality
-68. That is about 90 KB for each.
+was one part of a post has only the pages of that part. They are 4:5, saved as WebP 1080 px wide at quality 68. That is about
+90 KB for each.
+
+They keep the titles, the counts and the order they were posted with. Only plain mistakes are corrected in the picture: a
+misprint, a wrong name, a fact. `note` says what changed, and the better page has a new name, `13-2.webp`, because browsers keep
+the old one.
 
 `alt` says in one or two sentences what is written and what is painted there, because somebody who cannot see the page has nothing
-else. If a name on it is misprinted, `alt` has the right one. Their `kind` is `slide`.
+else. Their `kind` is `slide`.
 
 ### The picture of a poster
 
