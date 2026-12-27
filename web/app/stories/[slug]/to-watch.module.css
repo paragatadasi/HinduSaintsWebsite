@@ -21,11 +21,14 @@
   .side {
     position: sticky;
     top: var(--height-header);
+    margin-bottom: var(--hairline);
   }
 
+  /* It covers the film by a hair and ends a hair below it, so nothing of the film shines through between the text and what follows. */
   .words {
     position: relative;
     z-index: var(--layer-raised);
+    margin-top: calc(-1 * var(--hairline));
     padding: var(--space-7) var(--gutter) 0;
   }
 
