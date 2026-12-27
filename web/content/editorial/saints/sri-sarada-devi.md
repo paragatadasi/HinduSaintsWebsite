@@ -14,6 +14,10 @@ photograph: /art/portraits/sri-sarada-devi-photograph.webp
 places: [dakshineswar-in]
 traditions: [ramakrishna-order]
 words:
+  - text: I am the mother of the wicked, as I am the mother of the virtuous. Never fear. Whenever you are in distress, just say to yourself, ‘I have a mother.’
+    source:
+      title: Teachings of Sri Sarada Devi, p. 164
+      href: https://vedantasociety.net/blog/hope
   - text: Learn to make the whole world your own.
     source:
       title: Belur Math · Sri Sarada Devi
