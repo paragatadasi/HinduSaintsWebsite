@@ -16,7 +16,10 @@ const SURPRISE = "/encounter";
 
 /**
  * A link to a page of this site. The page is fetched when somebody reaches for the link, so it is there when they
- * touch it, and a cover can grow into it (components/pictures/morph.tsx). Everything that opens a record uses it.
+ * open it, and a cover can grow into it (components/pictures/morph.tsx). Everything that opens a record uses it.
+ *
+ * A mouse reaches for a link by moving on it. What only passes below it while the page scrolls is not meant, and neither is
+ * what a finger lies on: most fingers want to scroll, and just then the page should have nothing else to do.
  */
 export function PageLink({ href, later, ...props }: Props) {
   const [reached, setReached] = useState(false);
@@ -33,7 +36,9 @@ export function PageLink({ href, later, ...props }: Props) {
       href={href as Route}
       prefetch={reached || (later ? false : "auto")}
       transitionTypes={whose ? [whose] : undefined}
-      onPointerEnter={reach}
+      onPointerMove={({ pointerType, movementX, movementY }) => {
+        if (!reached && pointerType !== "touch" && (movementX || movementY)) reach();
+      }}
       onFocus={reach}
     />
   );

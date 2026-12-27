@@ -1,3 +1,4 @@
+import { BEAT } from "@/components/landscape/flutter";
 import { feel } from "@/components/movement/hand";
 import { groundAt, held, lasting, restOf, settling, travelled, wayTo, wordsAt } from "@/lib/design/day";
 import { clamp, near, ring } from "@/lib/design/landscape";
@@ -33,7 +34,7 @@ export function runDay(frame: HTMLElement, { stops, at, onChoose }: Day) {
   let trip: { from: number; by: number; speed: number; lasts: number; done: number } | undefined;
   let pulled: { from: number } | undefined;
   let lean: Lean = [0, 0], leanTo: Lean = [0, 0];
-  let seen = false, request = 0, last = 0, waved = 0, changed = false;
+  let seen = false, request = 0, beat = 0, last = 0, waved = 0, changed = false;
 
   const show = () => {
     stage.show(hour, lean);
@@ -59,13 +60,21 @@ export function runDay(frame: HTMLElement, { stops, at, onChoose }: Day) {
     }
     if (leans) lean = lean.map((value, axis) => value + (leanTo[axis] - value) * (1 - 0.94 ** (passed / 16.7))) as Lean;
     const waves = stage.waves(hour);
-    if (waves && now - waved > 30) stage.wave(waved = now);
+    if (waves && now - waved > BEAT) stage.wave(waved = now);
     if (leans || changed) show();
-    if (trip || leans || waves) wake();
-    else last = 0;
+    if (trip || leans) return wake();
+    last = 0;
+    // Only the flag still moves.
+    if (waves) beat = window.setTimeout(wake, BEAT);
   };
   const wake = () => {
+    clearTimeout(beat);
     if (!request && seen && !calm.matches) request = requestAnimationFrame(tick);
+  };
+  const sleep = () => {
+    clearTimeout(beat);
+    cancelAnimationFrame(request);
+    request = last = 0;
   };
   /** At its goal the day stands still, and everything that was not needed so far is loaded. */
   const rest = () => {
@@ -126,8 +135,9 @@ export function runDay(frame: HTMLElement, { stops, at, onChoose }: Day) {
     push: turn
   }, off.signal);
 
-  frame.addEventListener("pointermove", ({ pointerType, buttons, clientX, clientY }) => {
-    if (pointerType !== "mouse" || buttons) return;
+  // The land leans to a mouse that moves, not to one that lies still while the page scrolls below it.
+  frame.addEventListener("pointermove", ({ pointerType, buttons, movementX, movementY, clientX, clientY }) => {
+    if (pointerType !== "mouse" || buttons || !(movementX || movementY)) return;
     const box = frame.getBoundingClientRect();
     leanTo = [(clientX - box.left) / box.width - 0.5, (clientY - box.top) / box.height - 0.5];
     wake();
@@ -161,11 +171,7 @@ export function runDay(frame: HTMLElement, { stops, at, onChoose }: Day) {
     const { isIntersecting, intersectionRatio } = entries.at(-1)!;
     seen = isIntersecting;
     stage.live(seen);
-    if (!seen) {
-      cancelAnimationFrame(request);
-      request = last = 0;
-      return;
-    }
+    if (!seen) return sleep();
     if (early && !risen && intersectionRatio > 0.25) {
       risen = true;
       const waited = new Promise((done) => setTimeout(done, PATIENCE));
@@ -188,7 +194,7 @@ export function runDay(frame: HTMLElement, { stops, at, onChoose }: Day) {
       sizes.disconnect();
       nearby.disconnect();
       sight.disconnect();
-      cancelAnimationFrame(request);
+      sleep();
       stage.live(false);
       frame.removeAttribute("data-held");
       words[at].style.opacity = "";

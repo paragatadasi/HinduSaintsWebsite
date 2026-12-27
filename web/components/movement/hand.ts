@@ -1,3 +1,5 @@
+import { isAsked, sideways, staysHere } from "./sideways";
+
 /**
  * A hand on a window that goes sideways: a finger or a mouse pulls it, two fingers on a trackpad push it. Up and down still
  * scrolls the page. The listeners are the browser's own, because React is told about a finger too late to keep it.
@@ -13,8 +15,8 @@ export type Hand = {
   push: (way: 1 | -1) => void;
 };
 
-/** Pixels a finger moves before it is clear what it wants: less was only a touch. */
-const TOUCHED = 6;
+/** Pixels a finger moves before it is clear what it wants: less was only a touch. Safari decides for itself after ten. */
+const TOUCHED = 8;
 /** A thumb moves in an arc. Only somebody who goes up or down much more than sideways wants to scroll the page. */
 const STEEP = 1.3;
 /** Milliseconds. Whoever holds still before letting go does not throw. */
@@ -64,7 +66,8 @@ export function feel(element: HTMLElement, hand: Hand, signal: AbortSignal) {
   on("pointerup", leave);
   on("pointercancel", leave);
   // Once a finger pulls, it is ours. Otherwise Safari takes it back for scrolling the page at the first slant.
-  on("touchmove", (event) => void (last && event.cancelable && event.preventDefault()), { passive: false });
+  const asked = isAsked();
+  if (asked) on("touchmove", (event) => void (last && event.cancelable && event.preventDefault()), { passive: false });
   on("dragstart", (event) => event.preventDefault());
   on("click", (event) => {
     // A key that opens a link also makes a click, but one without a pointer.
@@ -74,15 +77,17 @@ export function feel(element: HTMLElement, hand: Hand, signal: AbortSignal) {
     event.stopPropagation();
   }, { capture: true });
 
-  const pushed = pushes();
+  const pushed = pushes(), aside = sideways();
   on("wheel", (event) => {
-    const { ctrlKey, shiftKey, deltaX, deltaY, deltaMode, timeStamp } = event;
-    const across = shiftKey && !deltaX ? deltaY : deltaX;
-    if (ctrlKey || !across || (!shiftKey && Math.abs(across) < Math.abs(deltaY) * 1.25)) return;
-    event.preventDefault();
-    const way = pushed(across * (deltaMode === 1 ? 18 : 1), timeStamp);
+    const { ctrlKey, shiftKey, deltaX, deltaY, deltaMode, timeStamp } = event, turned = shiftKey && !deltaX;
+    const [across, along] = turned ? [deltaY, 0] : [deltaX, deltaY], line = deltaMode === 1 ? 18 : 1;
+    if (ctrlKey) return;
+    if (asked && Math.abs(across) > Math.abs(along) * 1.25) event.preventDefault();
+    if (!aside({ deltaX: across * line, deltaY: along * line, timeStamp })) return;
+    const way = pushed(across * line, timeStamp);
     if (way) hand.push(way);
-  }, { passive: false });
+  }, { passive: !asked });
+  staysHere(element, signal);
 }
 
 /** Pixels that make a push, and the milliseconds of silence after which the next one begins. */

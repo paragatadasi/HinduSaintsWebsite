@@ -4,6 +4,9 @@
  */
 export const clothOf = async (src: string) => createImageBitmap(await (await fetch(src)).blob());
 
+/** Milliseconds between two drawings of a flag. More of them nobody sees, and for each of them the browser goes through the whole page. */
+export const BEAT = 24;
+
 /**
  * Draws the cloth of a flag as it is at one moment. The printed cloth is cut into narrow strips that follow a wave which
  * travels from the pole to the tip.
