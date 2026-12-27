@@ -13,6 +13,7 @@ samadhi:
   uncertain: true
 summary: Elder brother and guru of Dnyaneshwar. Gahininath initiated him into the Nath tradition near Nashik; his samadhi is at Tryambakeshwar.
 portrait: /art/portraits/nivruttinath.webp
+traditions: [varkari]
 source:
   title: Muktabai, Wikipedia
   href: "https://en.wikipedia.org/wiki/Muktabai"

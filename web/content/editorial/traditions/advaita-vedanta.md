@@ -4,6 +4,7 @@ name: Advaita Vedanta
 picture: /art/prints/tradition-advaita-vedanta.webp
 ground: ochre
 summary: "*Advaita* means “not two.” On this path people ask who they truly are. Its teachers say that the deepest self in each of us and the one Reality behind the world are the same."
+saints: [adi-shankaracharya, swami-brahmananda-saraswati, sri-ishwar-tota-puri-baba, swami-tapovan-maharaj, sri-sri-sri-avatar-digambar-bhagavan-ramakrishnananda, sri-hanumath-kali-vara-prasada-babuji-maharaj]
 sources:
   - title: Hindu Saints, 23 December 2026
     href: https://www.instagram.com/p/DhSvn3Smv1M/

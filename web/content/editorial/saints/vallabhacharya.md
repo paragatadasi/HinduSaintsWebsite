@@ -12,6 +12,7 @@ samadhi:
 summary: "This forest was also visited by Kapila Muni and Chaitanya Mahaprabhu, whose footprint is still worshipped at the kund, as well as Vallabhacharya, whose *baithak*, or seat, is still honored there."
 portrait: /art/portraits/vallabhacharya.webp
 places: [vraj]
+traditions: [vaishnava]
 sources:
   - title: A Popular Dictionary of Hinduism
     href: https://peachf.org/images/Dharmic/HinduDictionaryWerner.pdf#page=117

@@ -12,6 +12,7 @@ summary: Sri Gondavalekar Maharaj was also called early. At the tender age of tw
 portrait: /art/portraits/sri-gondavalekar-maharaj.webp
 photograph: /art/portraits/sri-gondavalekar-maharaj-photograph.webp
 places: [gondavale]
+traditions: [ramdasi-sampradaya]
 words:
   - text: Remember, where there is the Divine Name, there I live.
     source:

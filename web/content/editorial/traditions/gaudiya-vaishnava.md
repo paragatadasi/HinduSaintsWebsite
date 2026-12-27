@@ -5,7 +5,7 @@ over: Chaitanya Mahaprabhu
 picture: /art/prints/vraj-2.webp
 ground: teal
 summary: Gaudiya Vaishnavas come together to dance and sing the names of Krishna. All they long for is *prema*, pure love for Radha and Krishna.
-saints: [sri-chaitanya-mahaprabhu, rupa-goswami, sri-gauranga-das-babaji, sri-kuladananda-brahmachari, sri-vijay-krishna-goswami, sri-yogmaya-devi, sri-radha-raman-charan-das, sri-haridas-thakur]
+saints: [sri-chaitanya-mahaprabhu, rupa-goswami, sri-gauranga-das-babaji, sri-kuladananda-brahmachari, sri-vijay-krishna-goswami, sri-yogmaya-devi, sri-radha-raman-charan-das, sri-haridas-thakur, sri-nityananda-prabhu, sri-vishnupriya-devi, swarupa-damodara-goswami, lokanath-goswami, sri-gopala-bhatta-goswami, sri-madhu-pandit-goswami, sri-srinivasa-acharya, sri-swami-bon-maharaj-2, sri-jagad-bandhu-sundar, sri-lalita-sakhi-dasi, rajarshi-banamali-roy, shri-ballabh-lal-dev, sri-murari-das-babaji]
 places: [vraj, puri]
 sources:
   - title: Hindu Saints, 3 September 2026

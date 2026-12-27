@@ -2,6 +2,7 @@
 status: published
 shortName: Bhagat Puran Singh
 photograph: portrait
+traditions: [sikhi]
 words:
   - text: My mother had taught me to provide water to the animals, plant trees and water newly planted saplings, offer feed to the Sparrows, Crows and Mynahs, pick up thorns from the paths, and remove the stones from cart tracks. This had embedded the Name of the Almighty in my heart.
     status: draft

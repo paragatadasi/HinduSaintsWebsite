@@ -11,6 +11,7 @@ samadhi:
   year: 2018
 summary: Born in Almora, he built temples in Kumaon and kept silence from 1952, writing on a small chalkboard. From 1971 he taught yoga in California, and he founded a home for orphans near Haridwar.
 portrait: /art/portraits/baba-hari-dass.webp
+traditions: [ramanandi-sampradaya]
 source:
   title: Baba Hari Dass, Wikipedia
   href: "https://en.wikipedia.org/wiki/Baba_Hari_Dass"
