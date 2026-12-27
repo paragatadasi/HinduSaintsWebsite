@@ -71,7 +71,7 @@ The murti is also worshipped to this day at Chinchwad, where it grows bigger eac
 
 ## Bringing Ganapati to dinner
 
-According to Chinchwad tradition, Morya’s son Chintamani once invited the esteemed saints Tukaram and [Samarth Ramdas](/saints/sri-samarth-ramdas) to eat with him.
+According to Chinchwad tradition, Morya’s son Chintamani once invited the esteemed saints Tukaram and Samarth Ramdas to eat with him.
 
 But when they sat down to eat, Tukaram set out extra plates, and Chintamani inquired as to the reason.
 

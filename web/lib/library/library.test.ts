@@ -36,17 +36,19 @@ test("not one word of a draft is on the live stage, unless something published s
   const once = (_: string, value: unknown) => { if (typeof value !== "object" || !value) return value; if (seen.has(value)) return undefined; seen.add(value); return value; };
   const texts = [live.stories, live.essays, live.collections, live.pilgrimages].flatMap((shelf) => [...shelf.values()]);
   const gatherings = (["places", "traditions"] as const).flatMap((kind) => [...live[kind].keys()].map((slug) => gatheringOf(live, kind, slug)));
-  const everything = JSON.stringify([[...live.saints.keys()].map((slug) => profileOf(live, slug)), texts, gatherings], once);
-  assert.ok(texts.every(({ text: { markdown } }) => everything.includes(JSON.stringify(markdown.slice(0, 80)).slice(1, -1))));
-  const published = JSON.stringify([archive, Object.values(editorial).flatMap((shelf) => shelf.filter(isPublic))]);
+  // The site links names by itself, so all of it is compared without links to saints.
+  const plain = (json: string) => json.replace(/\[([^\]]+)\]\(\/saints\/[\w-]+\)/g, "$1");
+  const everything = plain(JSON.stringify([[...live.saints.keys()].map((slug) => profileOf(live, slug)), texts, gatherings], once));
+  assert.ok(texts.every(({ text: { markdown } }) => everything.includes(JSON.stringify(plain(markdown).slice(0, 80)).slice(1, -1))));
+  const published = plain(JSON.stringify([archive, Object.values(editorial).flatMap((shelf) => shelf.filter(isPublic))]));
   const isLeaked = (words: string) => everything.includes(words) && !published.includes(words);
   const drafts = [...editorial.saints, ...editorial.saintDrafts, ...editorial.stories, ...editorial.journal, ...editorial.collections, ...editorial.pilgrimages, ...editorial.places, ...editorial.traditions].filter((note) => !isPublic(note) && note.body.length > 80);
   for (const { slug, body } of drafts) {
-    const words = JSON.stringify(body.split("\n")[0].slice(0, 80)).slice(1, -1);
+    const words = JSON.stringify(plain(body).split("\n")[0].slice(0, 80)).slice(1, -1);
     assert.ok(!isLeaked(words), `${slug} is a draft, and the live stage shows it`);
   }
   for (const { slug, words } of editorial.saints) for (const { text, status } of words ?? []) if (status === "draft") assert.ok(profileOf(live, slug)?.words.every((shown) => shown.text !== text), `“${text}” waits for an editor, and the live stage shows it for ${slug}`);
-  for (const { between, account, status } of editorial.relations) if (status === "draft" && account) assert.ok(!isLeaked(JSON.stringify(account).slice(1, -1)), `the account of ${between.join(" and ")} is a draft`);
+  for (const { between, account, status } of editorial.relations) if (status === "draft" && account) assert.ok(!isLeaked(plain(JSON.stringify(account).slice(1, -1))), `the account of ${between.join(" and ")} is a draft`);
 });
 
 test("no page gives a post or a page of our own as a source", () => {

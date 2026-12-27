@@ -38,7 +38,8 @@ export function readShelves() {
       relations: readJson("editorial/relations.json", z.array(schema.RelationNote)),
       circles: readJson("editorial/circles.json", z.array(schema.CircleNote))
     },
-    art: readJson("art.json", schema.Art)
+    art: readJson("art.json", schema.Art),
+    namesakes: readJson("namesakes.json", schema.Namesakes)
   };
 }
 

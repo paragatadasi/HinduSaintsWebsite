@@ -12,7 +12,7 @@ sources:
     href: https://kasbaganpati.org/about-us/
 ---
 
-A copper plate more than a thousand years old calls the town Punya, which means holy. It is said that Jijabai, the mother of King Shivaji, built the temple of Kasba Ganapati in the 1630s, after an image of Ganesha was found near her house. At the end of the Ganesh Chaturthi celebrations, this Ganesha leads the procession to the water.
+A copper plate more than a thousand years old calls the town Punya, which means holy. It is said that Jijabai, the mother of King [Shivaji](/saints/sri-shivaji-maharaj), built the temple of Kasba Ganapati in the 1630s, after an image of Ganesha was found near her house. At the end of the Ganesh Chaturthi celebrations, this Ganesha leads the procession to the water.
 
 In June or July the pilgrims of Sri Dnyaneshwar and Sri Tukaram stop here on their way to Pandharpur.
 

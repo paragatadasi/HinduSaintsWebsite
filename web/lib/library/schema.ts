@@ -135,6 +135,9 @@ const ArtPath = z.string().regex(/^\/art\/[a-z0-9/-]+\.(?:webp|jpg|svg)$/);
 /** Where a text comes from and what was done to it, then whatever else it rests on. Shown at its end. */
 const Origin = z.object({ source: Source.optional(), sources: z.array(Source).default([]) });
 
+/** Where a name in a text belongs to somebody else: by the text's address, the saint it does not mean, and who it is. */
+export const Namesakes = z.record(z.string().regex(/^\/[a-z]+\/[a-z0-9-]+$/), z.record(z.string(), z.string()));
+
 /** Adds to a published saint, or introduces one who has no published record yet. Everything here is optional. */
 export const SaintNote = Origin.extend({
   status: Status,
