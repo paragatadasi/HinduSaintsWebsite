@@ -9,6 +9,7 @@ import { IconButton } from "@/components/actions/icon-button";
 import { PageLink } from "@/components/actions/page-link";
 import { Leaf } from "@/components/frame/leaf";
 import { Icon } from "@/components/icon";
+import { Night } from "@/components/landscape/marks";
 import { useNamedDeck } from "@/components/movement/use-deck";
 import { Medallion } from "@/components/pictures/medallion";
 import { Picture } from "@/components/pictures/picture";
@@ -194,7 +195,7 @@ export function Walk({ title, night, sea, people, relations, circles, chart, sta
       ) : <h2 className="unseen">The connections of {home!.label}</h2>}
       <div ref={world} className={styles.world} data-ground="indigo" style={vars({ "--rows": (circles.length ? 1 : 0) + (home ? 1 : 0), "--wide-type": WIDE.type })}>
         <div className={styles.view}>
-          <div className={styles.night}><Picture of={night} fill sizes="(width < 1080px) 200vw, 100vw" first={!home} decorative /></div>
+          <div className={styles.night}><Night of={night} first={!home} /></div>
           {sea.map((layer) => <div key={layer.src} className={styles.sea} data-water><Picture of={layer} sizes={WATER} first={!home} decorative /></div>)}
           {circles.length > 0 && (
             <div className={styles.circles}>

@@ -28,16 +28,20 @@
   visibility: visible;
 }
 
+.stage > [data-dark] {
+  will-change: opacity;
+}
+
 .stage > :is([data-cuts], [data-stars]) {
   will-change: transform, opacity;
 }
 
 /* A drawing is loaded when its hour is near, and comes in softly if it is late. */
-.stage > [data-land]:not([data-called]) {
+.stage > :is([data-land], [data-dark]):not([data-called]) {
   display: none;
 }
 
-.stage > [data-land] :is(img, canvas) {
+.stage > :is([data-land], [data-dark]) :is(img, canvas) {
   opacity: 0;
   transition: opacity var(--calm);
 }

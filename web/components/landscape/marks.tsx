@@ -1,6 +1,11 @@
 import type { ReactNode } from "react";
+import { Picture } from "@/components/pictures/picture";
 import { vars } from "@/lib/design/vars";
+import type { Picture as PictureRecord } from "@/lib/library/schema";
 import styles from "./land.module.css";
+
+/** An engraved night behind the stars. The lives of the Constellation hang in the same one (components/sky/walk.tsx), so whoever walks in from the print stays in it. */
+export const Night = ({ of, first }: { of: PictureRecord; first?: boolean }) => <span className={styles.night} data-dark><Picture of={of} fill sizes="(width < 1080px) 200vw, 100vw" first={first} decorative /></span>;
 
 /** Short cuts of the knife across the sky, as in the printed set. */
 export const Cuts = () => <span className={styles.cuts} data-cuts />;
