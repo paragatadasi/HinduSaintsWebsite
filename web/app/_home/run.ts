@@ -1,5 +1,6 @@
 import { BEAT } from "@/components/landscape/flutter";
 import { feel } from "@/components/movement/hand";
+import { whenStill } from "@/components/movement/still";
 import { groundAt, held, lasting, restOf, settling, travelled, wayTo, wordsAt } from "@/lib/design/day";
 import { clamp, near, ring } from "@/lib/design/landscape";
 import { savesData } from "@/lib/design/saves-data";
@@ -77,16 +78,26 @@ export function runDay(frame: HTMLElement, { stops, at, onChoose }: Day) {
     cancelAnimationFrame(request);
     request = last = 0;
   };
-  /** The pictures of all hours, while nobody needs them yet. */
-  const prepare = () => {
-    if (!savesData()) void stage.bring([0, 1, 2, 3]);
+  /** The pictures that are seen between two hours. */
+  const bring = (from: number, to: number) => {
+    const first = Math.floor(Math.min(from, to)), count = Math.ceil(Math.max(from, to)) - first + 1;
+    return stage.bring(Array.from({ length: count }, (_, index) => first + index));
+  };
+  /** Those of the other hours, before somebody asks for them. To unpack a large picture is work, so they come one hour after the other, and never while the page moves. */
+  const prepare = async () => {
+    if (savesData()) return;
+    for (const away of [1, -1, 2]) {
+      await whenStill(off.signal);
+      if (off.signal.aborted) return;
+      await stage.bring([stops[at] + away]);
+    }
   };
   /** At its goal the day stands still, and everything that was not needed so far is loaded. */
   const rest = () => {
     hour = stops[at];
     speed = 0;
     trip = undefined;
-    prepare();
+    void prepare();
   };
   const go = (index: number, by: number, lasts: number, from = speed) => {
     early = false;
@@ -103,7 +114,7 @@ export function runDay(frame: HTMLElement, { stops, at, onChoose }: Day) {
       stage.fade();
       return;
     }
-    void stage.bring([0, 1, 2, 3]);
+    void bring(hour, hour + by);
     trip = { from: hour, by, lasts, done: 0, speed: held(by, (from * lasts) / 1000) };
     wake();
   };
@@ -122,7 +133,7 @@ export function runDay(frame: HTMLElement, { stops, at, onChoose }: Day) {
       pulled = { from: hour };
       trip = undefined;
       speed = 0;
-      void stage.bring([0, 1, 2, 3]);
+      void bring(hour - 1, hour + 1);
     },
     pull: (by) => {
       if (!pulled || calm.matches) return;
@@ -172,18 +183,24 @@ export function runDay(frame: HTMLElement, { stops, at, onChoose }: Day) {
   }, { rootMargin: "100% 0px" });
   nearby.observe(frame);
 
+  // The sun comes up once somebody stops at the land, or has scrolled most of it into sight.
+  let open = () => {};
+  const isOpen = new Promise<void>((done) => { open = done; });
+  const rise = async () => {
+    risen = true;
+    await Promise.race([brought, new Promise((done) => setTimeout(done, PATIENCE))]);
+    await Promise.race([whenStill(off.signal), isOpen]);
+    if (early && !off.signal.aborted) go(at, 0.5, SUNRISE, 9);
+  };
   const sight = new IntersectionObserver((entries) => {
     const { isIntersecting, intersectionRatio } = entries.at(-1)!;
     seen = isIntersecting;
     stage.live(seen);
     if (!seen) return sleep();
-    if (early && !risen && intersectionRatio > 0.25) {
-      risen = true;
-      const waited = new Promise((done) => setTimeout(done, PATIENCE));
-      void Promise.race([brought, waited]).then(() => early && !off.signal.aborted && go(at, 0.5, SUNRISE, 9));
-    }
+    if (early && !risen && intersectionRatio > 0.25) void rise();
+    if (intersectionRatio > 0.75) open();
     wake();
-  }, { threshold: [0, 0.3] });
+  }, { threshold: [0, 0.3, 0.8] });
   sight.observe(frame);
 
   return {

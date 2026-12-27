@@ -133,6 +133,9 @@ somebody else's words, and never write "coming soon".
   well, and the next one begins on a stroke of its ruler and moves nothing.
 - **Many visitors have an old phone and a slow network.** A page loads what is on it. Before a script loads anything for later,
   it asks `savesData()` (`lib/design/saves-data.ts`), and a link that stands on every page is `later`.
+- **Nothing heavy begins while somebody scrolls.** A large scene that starts to move, or pictures for later that have to be
+  unpacked, wait for `whenStill()` (`components/movement/still.ts`). The sunrise on Home once loaded the pictures of the whole
+  day as it began, and phones stuttered just there.
 - **What others are measured by doesn't grow slowly.** If children use `cqw` or `%`, each frame lays all of them out anew, and
   they jump at the beginning. Give the container its new size at once and let only the space around it grow.
 - An iPhone paints the strips above and below the page in the colour of `<body>`. A page that fills the whole screen puts
