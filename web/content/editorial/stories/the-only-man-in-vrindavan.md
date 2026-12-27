@@ -1,5 +1,5 @@
 ---
-status: draft
+status: published
 title: "The only man *in Vrindavan*"
 subtitle: "Mirabai came to see Jiva Goswami, but he would not meet a woman. She had one question for his messenger."
 form: read
@@ -17,7 +17,7 @@ source:
 
 Believed to be a reincarnation of a *gopi* who declined the chance to be with Krishna in his lifetime, the saint Mirabai was born as a princess, with the deep conviction that she was his bride.
 
-She embodied the egolessness of Katyayani, the Devi of the sixth night of Navaratri, showing no concept of material shame. Her royal family, and especially her in-laws, tried to keep her in line with the public expectations of a princess, but to no avail.
+She embodied the egolessness of Katyayani, the Devi of [the sixth night of Navaratri](/journal/the-nine-nights-of-the-mother#katyayani), showing no concept of material shame. Her royal family, and especially her in-laws, tried to keep her in line with the public expectations of a princess, but to no avail.
 
 Whether she was dancing madly for Krishna or nonchalantly going to meet renunciants who shied away from meeting women, she was too rooted in her true nature to be swayed by the illusions of the world.
 

@@ -11,6 +11,7 @@ import { fillsPoster } from "../lib/design/framing";
 import { buildLibrary } from "../lib/library/build";
 import { readShelves } from "../lib/library/files";
 import { isLarge, LEAST } from "../lib/library/sitting";
+import { fits } from "../lib/library/wording";
 import { toName } from "../lib/sources";
 
 type Status = "draft" | "published";
@@ -18,7 +19,9 @@ type Status = "draft" | "published";
 const BLANK = "/art/posters/blank.webp";
 
 const problems: string[] = [];
-const { archive, editorial, art, namesakes } = readShelves();
+/** Not a mistake, but worth knowing: these links appear once the page they lead to is approved as well (build.ts). */
+const waiting: string[] = [];
+const { archive, editorial, art, namesakes, wording } = readShelves();
 
 const slugs = <T extends { slug: string }>(...lists: T[][]) => new Set(lists.flat().map((record) => record.slug));
 const saints = slugs<{ slug: string }>(archive.saints, editorial.saints, editorial.saintDrafts);
@@ -60,12 +63,12 @@ const people = (file: string, record: { saints?: string[]; places?: string[]; tr
 const picture = (file: string, ...sources: Array<string | undefined>) => {
   for (const src of sources) if (src && !art[src]) problems.push(`${file}: ${src} is not described in art.json`);
 };
-/** `status` is that of the text the links stand in: what is published must not lead to a draft. */
+/** `status` is that of the text the links stand in. */
 const linked = (file: string, list: string[], status: Status = "draft") => {
   for (const link of list) {
     const address = link.split(/[?#]/)[0];
     if (!addresses.draft.has(address)) problems.push(`${file}: nothing lives at ${link}`);
-    else if (!addresses[status].has(address)) problems.push(`${file}: is published, but ${link} is a draft`);
+    else if (!addresses[status].has(address)) waiting.push(`${file} to ${link}`);
   }
 };
 /** Whom to call at a temple is somebody's private number. */
@@ -122,6 +125,11 @@ for (const [folder, notes] of [["stories", editorial.stories], ["collections", e
 }
 linked("namesakes.json", Object.keys(namesakes));
 for (const [address, others] of Object.entries(namesakes)) known(`namesakes.json ${address}`, Object.keys(others), saints, "saint");
+for (const change of wording) {
+  const file = `editorial/wording ${change.saint}`, saint = archive.saints.find(({ slug }) => slug === change.saint);
+  known(file, [change.saint], published, "published saint"); contacts(file, change.to);
+  if (saint && !fits(saint, change)) problems.push(`${file}: is out of date. The ${change.in === "everywhere" ? "name" : change.in} on hindusaints.org no longer says “${change.from.trim().slice(0, 60)}”, or says it twice, so the site shows it as it is. Take the entry out, or write it anew`);
+}
 for (const relation of editorial.relations) known(`editorial/relations ${relation.between.join(" – ")}`, relation.between, saints, "saint");
 for (const { slug, heart, major, saints: members } of editorial.circles) {
   known(`editorial/circles ${slug}`, members, saints, "saint");
@@ -130,6 +138,19 @@ for (const { slug, heart, major, saints: members } of editorial.circles) {
   if (heart && !members.includes(heart)) problems.push(`editorial/circles ${slug}: ${heart} is not one of its saints`);
   if (heart && editorial.circles.some((other) => other.slug !== slug && other.heart === heart)) problems.push(`editorial/circles ${slug}: ${heart} already stands for another circle`);
   if (major && !heart) problems.push(`editorial/circles ${slug}: nobody can be seen first without a heart`);
+}
+
+const texts = slugs<{ slug: string }>(editorial.stories, editorial.journal), echoed = editorial.echoes.flatMap(({ between }) => between);
+for (const [index, { between }] of editorial.echoes.entries()) {
+  const file = `editorial/echoes ${between.join(" – ")}`;
+  known(file, between, texts, "story or essay");
+  if (between[0] === between[1]) problems.push(`${file}: a text cannot echo itself`);
+  else if (editorial.echoes.slice(0, index).some((echo) => between.every((slug) => echo.between.includes(slug)))) problems.push(`${file}: the two are there already`);
+}
+for (const slug of new Set(echoed)) {
+  const count = echoed.filter((other) => other === slug).length;
+  if (count > 3) problems.push(`editorial/echoes ${slug}: has ${count} echoes, and three are enough`);
+  if (editorial.stories.some((story) => story.slug === slug) && editorial.journal.some((essay) => essay.slug === slug)) problems.push(`editorial/echoes ${slug}: is a story and an essay, and nobody knows which one is meant`);
 }
 
 /** Whether something runs off the left edge of a poster: there, the ground is not as even as at the foot, where the title stands. */
@@ -161,8 +182,9 @@ if (!problems.length) {
   }
 }
 
-const count = Object.entries({ ...editorial, art: Object.keys(art) }).map(([name, list]) => `${list.length} ${name}`).join(", ");
+const count = Object.entries({ ...editorial, wording, art: Object.keys(art) }).map(([name, list]) => `${list.length} ${name}`).join(", ");
 console.log(`Archive: ${archive.saints.length} saints, ${archive.places.length} places, ${archive.traditions.length} traditions, ${archive.posts.length} posts\nEditorial: ${count}`);
+if (waiting.length) console.log(`\n${waiting.length} links stand as plain words on the live stage, because they lead to a draft:\n${waiting.map((link) => `  ${link}`).join("\n")}`);
 if (problems.length) {
   console.error(`\n${problems.length} to fix:\n${problems.slice(0, 80).map((problem) => `  ${problem}`).join("\n")}`);
   process.exitCode = 1;

@@ -1,6 +1,7 @@
 ---
 status: published
 title: "In the service *of the Lord*"
+about: Three saints
 opening: "A guessing game of saints: can you guess them from the stories of their exceptional service?"
 ground: petrol
 picture: /art/posters/essays/in-the-service-of-the-lord.webp

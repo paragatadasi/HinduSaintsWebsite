@@ -20,7 +20,7 @@ source:
 
 Told by Paramahamsa Vishwananda.
 
-There was a similar incident in the marriage of Gosaiji and [Yogmaya Devi](/saints/sri-yogmaya-devi). After her passing, her family continued to see her clearly in her form as a *sakhi*, and they felt no grief. [Kuladananda Brahmachari](/saints/sri-kuladananda-brahmachari) documented the strange state of affairs in his diary:
+There was a similar incident in the marriage of Vijay Krishna Goswami, known as Gosaiji, and [Yogmaya Devi](/saints/sri-yogmaya-devi). After her passing, her family continued to see her clearly in her form as a *sakhi*, and they felt no grief. [Kuladananda Brahmachari](/saints/sri-kuladananda-brahmachari) documented the strange state of affairs in his diary:
 
 > “…the state of affairs here are beyond my understanding. Most of the family members who are supposed to be in grief, behave normally while the disciples and devotees are weeping and crying[.]
 >

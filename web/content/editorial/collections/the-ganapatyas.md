@@ -1,5 +1,5 @@
 ---
-status: draft
+status: published
 title: "The *Ganapatyas*"
 tagline: Devotees of Lord Ganesha
 ground: celadon

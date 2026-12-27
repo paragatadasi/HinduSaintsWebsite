@@ -1,5 +1,5 @@
 ---
-status: draft
+status: published
 title: "The Ramayana *in five days*"
 subtitle: "No great poet could ever come from her village, mocked Tenali Raman. Molla resolved to prove him wrong."
 form: read
@@ -15,7 +15,7 @@ source:
   note: From the carousel, lightly edited
 ---
 
-Atukuri Molla, also known as Kavayitri Molla (“Poetess Molla”), is traditionally said to have been born on 13 March 1440 in Gopavaram, in present-day [Andhra Pradesh](/places/andhra-pradesh). She was the daughter of Kesana, a humble potter and devotee of Shri Kantha Malleshwara. Her parents are said to have prayed to Lord Shiva for a child. Molla received her education at the village school and later became one of the earliest celebrated women poets of Telugu literature.
+Atukuri Molla, also known as Kavayitri Molla (“Poetess Molla”), was a poet of the sixteenth century. She came from Gopavaram, in present-day [Andhra Pradesh](/places/andhra-pradesh), and was the daughter of Kesana, a humble potter and devotee of Shri Kantha Malleshwara. Her parents are said to have prayed to Lord Shiva for a child. Molla received her education at the village school and later became one of the earliest celebrated women poets of Telugu literature.
 
 According to tradition, Molla visited the sacred town of Srisailam at the age of twelve, where a priest foretold that she would become a saint and bring honor to her family. A popular folk tale recounts that when Tenali Raman mocked her village, claiming it could produce no great poets, Molla resolved to prove him wrong. With firm faith in Sri Ram, she accepted the challenge of composing the *Ramayana* in just five days.
 

@@ -19,22 +19,6 @@
   box-shadow: var(--shadow-print);
 }
 
-.picture img {
-  transition: scale var(--calm) var(--settle);
-}
-
-@media (hover: hover) {
-  .post:hover .picture img {
-    scale: 1.075;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .post .picture img {
-    scale: none;
-  }
-}
-
 .words {
   gap: var(--space-3);
 }

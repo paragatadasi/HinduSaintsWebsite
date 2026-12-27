@@ -32,6 +32,8 @@ about 0.13 s, for every question a page asks.
 - **Whoever has little data or a slow network gets less.** Chrome says so (`savesData()` in `lib/design/saves-data.ts`): then no
   page is fetched ahead, and the painted landscapes come smaller. Home needs 1.1 instead of 2.0 MB to its very end, a profile
   264 instead of 423 KB. Safari and Firefox say nothing about it, so they always get everything.
+- **The search in the header asks the server once.** One file with all names comes when somebody reaches for the sign: 18 KB for
+  whoever saves data, 36 KB with the small pictures' addresses for everybody else. No letter after that costs anything.
 - **Words come first.** On a phone for little money (1.6 Mbit/s, 0.3 s of delay) they are there after 1.6 s, on one of 2017 with
   a very bad line (0.4 Mbit/s) after about 5.
 - **Old browsers.** Android 7 and iOS 16.4 see the site as it is meant. On Windows 7 and Android 6 every page opens and can be

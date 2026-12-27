@@ -3,7 +3,7 @@ status: published
 name: Kakasaheb Dixit
 page: false
 shortName: Kakasaheb
-summary: Kakasaheb had made a successful career in law. After meeting Baba, he gave himself to his teacher’s service.
+summary: Kakasaheb had made a successful career in law. After meeting Shirdi Sai Baba, he gave himself to his teacher’s service.
 portrait: /art/portraits/kakasaheb-dixit.webp
 source:
   title: Hindu Saints, 7 October 2026

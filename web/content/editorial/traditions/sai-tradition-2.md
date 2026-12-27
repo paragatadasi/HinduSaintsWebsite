@@ -2,7 +2,7 @@
 status: published
 name: Sai tradition
 over: Shirdi
-picture: /art/prints/shirdi-2.webp
+picture: /art/prints/tradition-sai.webp
 ground: forest
 summary: "The Sai tradition gathers around Sri Shirdi Sai Baba. He met each person exactly where they were, regardless of religion or caste, and asked for two things: faith and patience."
 saints: [sri-shirdi-sai-baba, sri-upasani-maharaj, sri-godavari-mata, sri-swami-kaleshwar, sri-doondhi-ram-baba, shama, mahalsapati, tatya, bayajibai, nanavalli, nanasaheb-chandorkar, das-ganu, kakasaheb-dixit, laxmibai-shinde]

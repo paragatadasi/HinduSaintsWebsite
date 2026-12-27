@@ -1,6 +1,7 @@
 ---
 status: published
 title: "Women *of Kriya*"
+about: Mataji
 opening: Three women. Three generations. Three lenses into the world of Kriya.
 ground: rose
 picture: /art/posters/essays/women-of-kriya-2.webp

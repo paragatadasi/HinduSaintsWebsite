@@ -33,10 +33,10 @@
   .door:hover {
     color: var(--accent);
   }
+}
 
-  .door:hover svg {
-    translate: 0.25em 0;
-  }
+.door[data-pointed] svg {
+  translate: 0.25em 0;
 }
 
 @media (width >= 720px) {

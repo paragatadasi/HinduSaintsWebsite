@@ -59,6 +59,7 @@
   --need: 100cqw;
   --left: 0em;
   position: relative;
+  isolation: isolate;
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   overflow: clip;
@@ -189,10 +190,14 @@
     grid-template-columns: minmax(0, 1fr) var(--side);
   }
 
-  /* The night and the sea reach over the whole world. */
+  /* The night and the sea reach over the whole world. The faces lie above the shade beside the words. */
   .view {
     position: static;
     padding-left: var(--from);
+  }
+
+  .wide {
+    z-index: 1;
   }
 
   .hint {

@@ -1,6 +1,7 @@
 ---
 status: published
 title: "Masters *of Kriya*"
+about: Paramahansa Yogananda
 opening: The lineage of Lahiri Mahasaya, and a small selection of the lives he touched.
 ground: plum
 picture: /art/posters/essays/masters-of-kriya.webp
@@ -14,7 +15,7 @@ source:
   note: The carousel, lightly edited
 ---
 
-Many of the most well-known Kriya Yoga traditions in the world trace their roots to one disciple of [Mahavatar Babaji](/saints/mahavatar-kriya-babaji): Lahiri Mahasaya. On Babaji’s instruction, he chose not to renounce worldly life but instead to live as an ideal “householder yogi.” His students came from all walks of life and embodied this new era of Kriya: a path of spiritual realization that could be practiced by any sincere seeker. Here we present just a small selection of the lives he touched.
+Many of the most well-known Kriya Yoga traditions in the world trace their roots to one disciple of [Mahavatar Babaji](/saints/mahavatar-kriya-babaji): Lahiri Mahasaya. On Babaji’s instruction, he chose not to renounce worldly life but instead to live as an ideal “householder yogi.” His students came from all walks of life and embodied this new era of Kriya: a path of spiritual realization that could be practiced by any sincere seeker.
 
 ## Lahiri Mahasaya
 

@@ -1,0 +1,36 @@
+/* One below the other, and two beside each other as soon as there is room for whole sentences beside both posters. */
+.echoes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--width-lead)), 1fr));
+  gap: var(--space-7) var(--gap-cards);
+}
+
+/* The poster and the words begin at one height, whichever of them is longer. */
+.echo {
+  display: grid;
+  grid-template-columns: min(40%, var(--width-tile)) minmax(0, 1fr);
+  align-items: start;
+  gap: var(--space-5);
+}
+
+.words {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-3);
+  max-width: var(--width-reading);
+}
+
+/* What a touch does is underlined, as at the foot of a large poster (components/pictures/sheet.module.css). */
+.promise {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5em;
+  text-decoration: underline transparent;
+  text-decoration-thickness: var(--hairline);
+  text-underline-offset: 0.26em;
+  transition: text-decoration-color var(--quick);
+}
+
+.echo:is([data-pointed], [data-pressed], :focus-visible) .promise {
+  text-decoration-color: currentColor;
+}

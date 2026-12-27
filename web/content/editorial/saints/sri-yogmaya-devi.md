@@ -2,7 +2,7 @@
 status: published
 shortName: Yogmaya Devi
 summary: |-
-  Once, when she was just about to eat, a monk came to her door asking for food. She happily handed over her meal. Her mother, who had already eaten, began to tear up, wondering what her daughter would eat.
+  Once, when the young Yogmaya Devi was just about to eat, a monk came to her door asking for food. She happily handed over her meal. Her mother, who had already eaten, began to tear up, wondering what her daughter would eat.
 
   The young Yogmaya smiled and answered,
 

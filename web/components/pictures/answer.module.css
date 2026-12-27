@@ -25,7 +25,7 @@
   pointer-events: none;
 }
 
-/* --x and --y are where somebody touches it (components/frame/finds-finger.tsx). */
+/* --x and --y are where somebody touches it (components/frame/answers-hand.tsx). */
 .answer::before {
   content: "";
   position: absolute;

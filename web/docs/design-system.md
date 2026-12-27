@@ -45,10 +45,12 @@ One colour, one large thing, and the title set into the picture. Bold and quiet 
 
 - The picture is two wide and three high and stands on exactly the ground of the poster. `<Poster>` sets the saint's name
   above it, and the title and a promise below. The words are real text, so they can be searched, read aloud and corrected.
+- Posters that stand together go through `labelled()` (`lib/design/poster-label.ts`). As soon as there are several kinds, the
+  line above says what each is, Story, Essay, Watch or Collection, and not whom it is about.
 - `arrangeTitle()` finds the lines of a title and the largest type they fit in. Where the picture leaves room for it
   elsewhere, `title` in `content/art.json` says so.
 - A story, an essay and a collection open with their poster (`<PosterOpening>`): on a phone as wide as the page, on a laptop
-  beside the words. An essay that is about one saint has the name on its poster, all others say "Essay".
+  beside the words, with the name of whoever it is about.
 - A saint is shown as somebody has photographed, drawn or painted them, cut out and printed in one ink, never as a machine
   imagines them. Everything else, a stroke, an object, an animal, may be painted. In a painted scene a saint is seen from behind.
 - Krishna, Ganesha and the Divine Mother keep their own colours and ornaments. Only what is around them is taken away.
@@ -158,12 +160,13 @@ people scroll, on a phone it ends at a whole line, and *Read more* shows it at o
 | any other wall below a title in the middle of the page | the class `wall-middle`. Its last row stands in the middle, too |
 | places and traditions without a picture | `Names`, with the faces of their saints. `PrintWall` sets them below those with one |
 | further reading that stays quiet | `LineShelf`, with `getLines(records)` |
-| the end of a story, a film or an essay | `Around`: more like it, and then quietly where it is collected, its people, its places |
+| the end of a story, a film or an essay | `Around`: its echoes, the way into an experience, more like it, and then quietly where it is collected, its people, its places |
+| what two stories share | `Echoes`: a small poster of the other one, and the words beside it, as one link. Each poster stands alone with its words, so it keeps the name of its saint, whatever kinds there are |
 | the small picture of anything in the library | `Thumb` |
 | one saint | `Cover`, with `inDeck` where one card lies in front: only that one shows an arrow. Small and in a sentence: `Medallion`, among hundreds: `Face`. With `glimpse` a cover shows that small file until its own has come |
 | a saint to sit with, as a flower on the water | `Lotus`, with one set of pictures for all of them (`getLilies()`). `flowersFor(people)` in `lib/design/pond.ts` says which flower is whose, where it lies, and who comes in the next turn |
 | water, and small lights above it | `Ripples` and `Lights`. They fill the box they stand in |
-| one story, film, essay or collection | `Poster`. Any picture can stand on a poster, one that was made for it fills it |
+| one story, film, essay or collection | `Poster`. Any picture can stand on a poster, one that was made for it fills it. `inLink` where it is small and part of a link that says more |
 | a post from Instagram with its first lines | `Post` |
 | one place or tradition, as a link or as a choice | `Print` |
 | the door to an experience | `Arch`, only on Experiences. In it stands a print, or `Doorway`: the first scene of a pilgrimage |
@@ -194,6 +197,7 @@ people scroll, on a phone it ends at a whole line, and *Read more* shows it at o
 | everything of one kind, to look through | `FindableWall` |
 | to bring one of many forward by name | `Finder`: a face in the sky, a place on the map. `tucked` where a phone has only room for its sign |
 | any other field to search with | `SearchField`, `large` where searching is all a page is for |
+| to search from every page | `SearchBar`, once, in the header. It finds names like the search page does, in one small file that comes when somebody reaches for the sign (`getNames()`). No letter asks the server |
 | to keep something for later | `Save`, and `Passages` around a text for single sentences |
 | to remember that somebody was here | `Remember`, once on every page of a saint and of a text |
 | a long text | `Prose` in `Passages`, both in `Outlined`, which puts the chapters beside them when there are two or more |

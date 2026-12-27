@@ -1,7 +1,7 @@
 ---
 status: draft
 title: "The *footprints*"
-subtitle: “If you want to see something extraordinary, pray to Gaura-Nitai,” a saint told the sister of a devotee.
+subtitle: "At midnight the kirtan came to a close, and something remained on the floor where the saint had stood."
 form: read
 ground: parchment
 picture: /art/posters/stories/the-footprints.webp

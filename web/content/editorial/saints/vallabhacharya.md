@@ -9,7 +9,7 @@ samadhi:
   text: "1531"
   year: 1531
   uncertain: true
-summary: "This forest was also visited by Kapila Muni and Chaitanya Mahaprabhu, whose footprint is still worshipped at the kund, as well as Vallabhacharya, whose *baithak*, or seat, is still honored there."
+summary: "Vallabhacharya visited Kumudavana, one of the twelve forests of Vraj, where his *baithak*, or seat, is still honored."
 portrait: /art/portraits/vallabhacharya.webp
 places: [vraj]
 traditions: [vaishnava]

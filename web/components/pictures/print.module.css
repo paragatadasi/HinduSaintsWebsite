@@ -75,12 +75,6 @@
   transition: text-decoration-color var(--quick);
 }
 
-@media (hover: hover) {
-  .print:hover .action {
-    text-decoration-color: currentColor;
-  }
-}
-
-.print:is(:focus-visible, :active) .action {
+.print:is([data-pointed], [data-pressed], :focus-visible) .action {
   text-decoration-color: currentColor;
 }

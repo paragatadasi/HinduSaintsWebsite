@@ -1,6 +1,7 @@
 ---
-status: draft
+status: published
 title: "The devotees of *Shirdi Sai Baba*"
+about: Shirdi Sai Baba
 opening: Each had a unique relationship with Baba, each with its own kind of sweetness.
 ground: clay
 picture: /art/posters/essays/the-devotees-of-shirdi-sai-baba.webp
@@ -25,11 +26,11 @@ Shama (Madhavrao Deshpande) was one of Sai Baba’s closest devotees. He was per
 
 ## Mahalsapati
 
-Mahalsapati was one of Baba’s earliest devotees, the one who saw him entering the Khandoba temple at [Shirdi](/places/shirdi) and instinctively called out, “Sai!” Thus Baba came to be known as Sai Baba. Mahalsapati was one of the few who would sleep in the mosque with Baba at night. Baba tasked him with sitting close and placing his hand on Baba’s heart, listening for the continuous chanting of the Divine Name there. If Baba seemed to fall asleep, Mahalsapati was supposed to wake him up. In practice, Mahalsapati would inevitably fall asleep himself, and Baba would wake him up instead.
+Mahalsapati was one of Baba’s earliest devotees, the one who saw him entering the Khandoba temple at [Shirdi](/places/shirdi) and instinctively called out, “Sai!” Thus Baba came to be known as Sai Baba. Mahalsapati was one of the few who would sleep in the mosque with Baba at night. Baba tasked him with sitting close and placing his hand on Baba’s heart, listening for the continuous chanting of the Divine Name there. If Baba seemed to fall asleep, Mahalsapati was supposed to wake him up. In practice, Mahalsapati would inevitably fall asleep himself, and it was Baba who stayed awake and woke him instead.
 
 ## Tatya
 
-From a young age, Tatya was deeply connected to Baba and spent much of his life serving him. Baba lovingly treated him like a son, and Tatya in turn had immense faith and affection for Baba, calling him *Mama* (uncle). For fourteen years, Tatya, Mahalsapati, and Baba slept together in the mosque. They would each sleep in different directions, feet meeting in the middle, and stay up late into the night chatting and gossiping. If Tatya began to fall asleep and snore, Baba would get up and shake him awake. By contrast, if Mahalsapati started to fall asleep, Baba would pull him close and gently pat him.
+From a young age, Tatya was deeply connected to Baba and spent much of his life serving him. Baba lovingly treated him like a son, and Tatya in turn had immense faith and affection for Baba, calling him *Mama* (uncle). For fourteen years, Tatya, Mahalsapati, and Baba slept together in the mosque. They would each sleep in different directions, feet meeting in the middle, and stay up late into the night chatting and gossiping. If Tatya began to fall asleep and snore, Baba would get up and shake him awake. By contrast, if Mahalsapati started to fall asleep, Baba was in no hurry to wake him: he would pull him close and gently pat him.
 
 ## Bayajibai
 

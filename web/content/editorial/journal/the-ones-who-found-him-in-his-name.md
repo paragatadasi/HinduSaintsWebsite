@@ -1,6 +1,7 @@
 ---
 status: published
 title: "The ones who found Him *in His name*"
+about: Lovers of the Name
 opening: What is the power held in the Divine Name that captivated saints across generations and traditions?
 ground: celadon
 picture: /art/posters/essays/the-ones-who-found-him-in-his-name.webp

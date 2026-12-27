@@ -52,9 +52,13 @@ somebody else's words, and never write "coming soon".
 
 - No colour, font, px or rem outside `styles/tokens.css`. Inside a component `em`, `%`, `cqw` and `fr` are fine.
 - Two widths change the layout: `@media (width >= 720px)` and `@media (width >= 1080px)`. Write for a phone first.
-- `:hover` stands in `@media (hover: hover)`, written exactly so. On a touch screen it would stay after the finger has gone.
-  Touches are answered by `styles/base.css`. Some laptops with a touchscreen deny that they have a mouse: `FollowsHand`
+- `:hover` is for a colour or a line, and stands in `@media (hover: hover)`, written exactly so. On a touch screen it would
+  stay after the finger has gone. Some laptops with a touchscreen deny that they have a mouse: `FollowsHand`
   (`components/frame/follows-hand.tsx`) finds these words in the style sheets and corrects the answer.
+- Whatever moves, grows or comes forward asks for `[data-pointed]` and `[data-pressed]`, or for `--up` and `--press`, which
+  follow from them (`styles/base.css`). `AnswersHand` (`components/frame/answers-hand.tsx`) sets them. `:hover` and `:active`
+  are also there while the page slides below a mouse that lies still, and when a finger rests before it scrolls: every poster
+  on the way came forward, and that made slow scrolling stutter.
 - No `style`, except `style={vars({ "--x": … })}` for a measurement only the data knows.
 - No `<img>`, no `next/image` and no `next/link` in `app/`: use `<Picture>`, `<Crop>`, `<Action>`, `<PageLink>`.
 - Every link leads somewhere. Addresses are typed, and `content:check` follows the ones in texts.
@@ -126,6 +130,9 @@ somebody else's words, and never write "coming soon".
   on a sheet of its own, on a phone up to several screens large. When its memory is full, the rest of the page is missing for
   whole frames, and it flickers. Fade `stroke-opacity` or `fill-opacity` (`--light` in `components/sky/thread.module.css`). The
   same goes for a picture inside of a `<Crop>` or a `<Face>`: it is larger than what is seen of it, so fade what is around it.
+- **A field in something that sticks to the top pushes the page up with every letter**, because the browser keeps
+  `scroll-padding-top` clear above whatever somebody writes. While they write there the page is marked and gives that room back
+  (`data-searching` in `styles/base.css`). `click()` of Playwright does the same to a page: in a test, click at a place.
 - **A listener that may stop a scroll makes every scroll wait for it**, and a slow hand on a trackpad also sends single pixels
   sideways. So a carousel listens to a wheel or a finger only where somebody means it: `isAsked()` and `sideways()`
   (`components/movement/sideways.ts`).

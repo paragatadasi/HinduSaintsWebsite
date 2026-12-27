@@ -13,6 +13,7 @@ import { Doors } from "@/components/shelves/doors";
 import { People } from "@/components/shelves/people";
 import { PosterWall, PrintWall } from "@/components/shelves/walls";
 import { DraftMark } from "@/components/states/draft-mark";
+import { inOrder } from "@/lib/design/poster-label";
 import { plain } from "@/lib/design/titles";
 import { getCollection, getCollections } from "@/lib/library";
 import { paramsOf } from "@/lib/params";
@@ -41,7 +42,7 @@ export default async function CollectionPage({ params }: PageProps<"/collections
     <>
       <PosterOpening reading={collection} lead={opening}><Save item={item} /></PosterOpening>
       <Band width="reading"><Passages page={item}><Prose text={text} initial /></Passages></Band>
-      {essays.length + stories.length > 0 && <Part title={!essays.length ? "Stories" : stories.length ? "Stories and *essays*" : "Essays"}><PosterWall of={[...essays, ...stories]} /></Part>}
+      {essays.length + stories.length > 0 && <Part title={!essays.length ? "Stories" : stories.length ? "Stories and *essays*" : "Essays"}><PosterWall of={inOrder(collection)} /></Part>}
       {doors && <Band width="full" label="Experience"><Doors of={doors} /></Band>}
       {saints.length > 0 && <Part title="Saints"><People saints={saints} /></Part>}
       {places.length + traditions.length > 0 && <Part title="Places and *traditions*"><PrintWall of={[...places, ...traditions]} /></Part>}

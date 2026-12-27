@@ -40,10 +40,8 @@
   margin-left: 0.15em;
 }
 
-@media (hover: hover) {
-  .cover:hover .play {
-    scale: 1.08;
-  }
+.cover[data-pointed] .play {
+  scale: 1.08;
 }
 
 /* On a phone: the whole screen. Below the header first, and above it as soon as the film plays. */

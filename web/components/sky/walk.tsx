@@ -16,7 +16,7 @@ import { plain } from "@/lib/design/titles";
 import { vars } from "@/lib/design/vars";
 import type { Circle, Picture as PictureRecord, Relation } from "@/lib/library/records";
 import { COMPACT, WIDE, type Arranged, type Chart } from "./arrange";
-import { among, around, heartOf, stepsFrom, tiesOf } from "./network";
+import { around, heartOf, stepsFrom, tiesOf } from "./network";
 import type { Overview } from "./overview";
 import { AllLives, HowToRead, OneLife, Panel, type Told } from "./panel";
 import { Sky } from "./sky";
@@ -78,8 +78,7 @@ export function Walk({ title, night, sea, people, relations, circles, chart, sta
   const before = middle && here.before !== middle ? here.before : undefined;
   const now: Stand = { name, before, circle: circle?.slug };
 
-  const allTies = useMemo(() => tiesOf(relations), [relations]);
-  const ties = useMemo(() => (circle ? tiesOf(among(relations, circle.saints)) : allTies), [relations, circle, allTies]);
+  const ties = useMemo(() => tiesOf(relations), [relations]);
   const scene = useMemo(() => ({ middle, before, ties, chart, circle: circle?.saints, nameOf: (slug: string) => known.get(slug)!.label }), [middle, before, ties, chart, circle, known]);
   const arranged = middle === start && !circle && !before ? places : undefined;
   const isWide = useIsWide();
@@ -112,6 +111,11 @@ export function Walk({ title, night, sea, people, relations, circles, chart, sta
     stand({ name: before!, circle: circle?.slug });
     readAloud();
   };
+  /** Somebody on the way comes into the middle, and what connects them with the stop before is told in full. */
+  const stop = (slug: string, from: string) => {
+    go({ name: slug, before: from, circle: circle?.saints.includes(slug) ? circle.slug : undefined });
+    readAloud();
+  };
   const begin = () => {
     setPast([]);
     stand({ name: start ?? ALL });
@@ -124,7 +128,7 @@ export function Walk({ title, night, sea, people, relations, circles, chart, sta
   };
   /** Somebody who is not beside the middle already, and was not met on this walk. */
   const surprise = () => {
-    const near = middle ? stepsFrom(allTies, middle) : new Map<string, number>();
+    const near = middle ? stepsFrom(ties, middle) : new Map<string, number>();
     const others = [...known.keys()].filter((slug) => slug !== middle);
     const far = others.filter((slug) => (near.get(slug) ?? 2) > 1 && !past.some((one) => one.name === slug));
     walk((far.length ? far : others)[Math.floor(Math.random() * (far.length || others.length))]);
@@ -181,9 +185,10 @@ export function Walk({ title, night, sea, people, relations, circles, chart, sta
                 before={before ? known.get(before) : undefined}
                 circle={circle}
                 opening={middle === start && !before ? opening : person.about}
-                ties={allTies}
+                ties={ties}
                 known={known}
                 onBefore={toBefore}
+                onStop={stop}
                 homeward={home && person !== home && before !== start ? { name: home.label, onGo: begin } : undefined}
                 onChoose={show}
                 onList={() => setLeaf("names")}
@@ -193,10 +198,10 @@ export function Walk({ title, night, sea, people, relations, circles, chart, sta
         </div>
       </div>
       <Leaf title={leaf === "key" ? "How to read *the web*" : person ? `Around *${person.label}*` : "All *circles*"} open={Boolean(leaf)} onClose={() => setLeaf(undefined)}>
-        {leaf === "key" ? <HowToRead stars={Boolean(all)} /> : (
+        {leaf === "key" ? <HowToRead circles={circles.length > 0} stars={Boolean(all)} /> : (
           <ul className={styles.names}>
             {person
-              ? around(allTies, person.slug, Object.keys(KINDS)).map(([slug, relation]) => <Name key={slug} of={known.get(slug)!} onChoose={() => show(slug)}><Thread kind={relation.kind} />{bondOf(relation, slug)}</Name>)
+              ? around(ties, person.slug, Object.keys(KINDS)).map(([slug, relation]) => <Name key={slug} of={known.get(slug)!} onChoose={() => show(slug)}><Thread kind={relation.kind} />{bondOf(relation, slug)}</Name>)
               : circles.map((one) => <Name key={one.slug} of={heartIn(one)} title={one.title} onChoose={() => { enter(one); readAloud(); }}>{heartIn(one).label} and {one.saints.length - 1} more</Name>)}
           </ul>
         )}

@@ -77,10 +77,8 @@
   box-shadow: 0 0 0 calc(var(--stroke) + var(--hairline)) var(--accent);
 }
 
-@media (hover: hover) {
-  .bead:not([aria-current]):hover .coin {
-    scale: 1.14;
-  }
+.bead[data-pointed]:not([aria-current]) .coin {
+  scale: 1.14;
 }
 
 .count {

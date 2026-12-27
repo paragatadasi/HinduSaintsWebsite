@@ -12,7 +12,9 @@
   --from: 0cqw;
   --fade-from: 63.6cqw;
   --fade-over: 30cqw;
+  /* How much of the ground lies above the picture, behind the small line, and how far down it reaches. */
   --veil: 0.8;
+  --veil-over: 21cqw;
 }
 
 :where(.sheet[data-ground="parchment"]) {
@@ -77,7 +79,7 @@
 .sheet::before {
   top: var(--from);
   bottom: auto;
-  height: 21cqw;
+  height: var(--veil-over);
   opacity: var(--veil);
   background: linear-gradient(to top, var(--clear), var(--thin), var(--half), var(--full), var(--surface));
 }
@@ -147,13 +149,7 @@
   transition: text-decoration-color var(--quick);
 }
 
-@media (hover: hover) {
-  .sheet:is(a, button):hover :is(.foot > :first-child, .promise) {
-    text-decoration-color: currentColor;
-  }
-}
-
-.sheet:is(:focus-visible, :active) :is(.foot > :first-child, .promise) {
+.sheet:is([data-pointed], [data-pressed], :focus-visible) :is(.foot > :first-child, .promise) {
   text-decoration-color: currentColor;
 }
 

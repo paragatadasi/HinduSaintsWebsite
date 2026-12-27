@@ -28,6 +28,13 @@ test("the saint comes before those who only met him", () => {
   assert.deepEqual(titles("Shirdi")[0], "Sri Shirdi Sai Baba");
 });
 
+test("a whole word comes before one that only begins like it, and a whole name before a longer one", () => {
+  const both = prepare([item("Sri Ramanujacharya", { names: ["Ramanuja"] }), item("Sri Ramana Maharishi"), item("The Ramakrishna Order"), item("Sri Ramakrishna Paramahansa", { names: ["Ramakrishna"] })]);
+  assert.equal(find(both, "ramana")[0].title, "Sri Ramana Maharishi");
+  assert.equal(find(both, "ramanuj")[0].title, "Sri Ramanujacharya");
+  assert.equal(find(both, "ramakrishna")[0].title, "Sri Ramakrishna Paramahansa");
+});
+
 test("a place, or a word that stands only in the text, finds them too, and says where", () => {
   assert.deepEqual(titles("Dakshineshwar"), ["Sri Ramakrishna Paramahansa"]);
   const [found] = find(shelf, "sacred fire");
@@ -58,6 +65,11 @@ test("honorifics do not count, unless they are all there is", () => {
 test("a heading does not run into the sentence below it", async () => {
   const found = await searchLibrary("wearing gold ornaments");
   assert.equal(found.find(({ href }) => href.endsWith("chaitanya-mahaprabhu"))?.excerpt, "Once, Nimai was wearing gold ornaments and was wandering outside.");
+});
+
+test("of several with the same name, the saint with most connections comes first", async () => {
+  const found = await searchLibrary("sai");
+  assert.equal(found.find(({ href }) => href.startsWith("/saints/"))?.href, "/saints/sri-shirdi-sai-baba");
 });
 
 test("a collection comes before everything else of its name, and an experience is found by both of its names", async () => {

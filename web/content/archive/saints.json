@@ -227,7 +227,9 @@
     "name": "Punjab"
    }
   ],
-  "traditions": [],
+  "traditions": [
+   "sikhi"
+  ],
   "related": [],
   "sources": [
    {
@@ -611,7 +613,9 @@
     "name": "West Bengal"
    }
   ],
-  "traditions": [],
+  "traditions": [
+   "shakta"
+  ],
   "related": [],
   "sources": []
  },
@@ -729,7 +733,9 @@
    }
   ],
   "places": [],
-  "traditions": [],
+  "traditions": [
+   "sri-vaishnava"
+  ],
   "related": [],
   "sources": []
  },
@@ -774,7 +780,9 @@
     "name": "Amritsar"
    }
   ],
-  "traditions": [],
+  "traditions": [
+   "sikhi"
+  ],
   "related": [],
   "sources": []
  },
@@ -926,7 +934,9 @@
     "name": "Andhra Pradesh"
    }
   ],
-  "traditions": [],
+  "traditions": [
+   "avadhoot-sampradaya"
+  ],
   "related": [],
   "sources": []
  },
@@ -1062,7 +1072,10 @@
     "name": "Nellore"
    }
   ],
-  "traditions": [],
+  "traditions": [
+   "advaita-vedanta",
+   "ramana-maharshi"
+  ],
   "related": [
    {
     "slug": "sri-ramana-maharishi",
@@ -1108,7 +1121,9 @@
   },
   "gallery": [],
   "places": [],
-  "traditions": [],
+  "traditions": [
+   "datta-sampradaya"
+  ],
   "related": [],
   "sources": []
  },
@@ -1549,7 +1564,9 @@
     "name": "Akkalkot"
    }
   ],
-  "traditions": [],
+  "traditions": [
+   "datta-sampradaya"
+  ],
   "related": [
    {
     "slug": "swami-samarth-maharaj",
@@ -1599,7 +1616,9 @@
   },
   "gallery": [],
   "places": [],
-  "traditions": [],
+  "traditions": [
+   "gaudiya-vaishnava"
+  ],
   "related": [],
   "sources": []
  },
@@ -1832,7 +1851,9 @@
     "name": "Punjab"
    }
   ],
-  "traditions": [],
+  "traditions": [
+   "sikhi"
+  ],
   "related": [],
   "sources": []
  },
@@ -2341,7 +2362,9 @@
     "name": "Vrindavan"
    }
   ],
-  "traditions": [],
+  "traditions": [
+   "gaudiya-vaishnava"
+  ],
   "related": [],
   "sources": []
  },
@@ -2382,7 +2405,10 @@
   },
   "gallery": [],
   "places": [],
-  "traditions": [],
+  "traditions": [
+   "advaita-vedanta",
+   "dashanami-sampradaya"
+  ],
   "related": [],
   "sources": []
  },
@@ -2869,7 +2895,9 @@
     "name": "Rishikesh"
    }
   ],
-  "traditions": [],
+  "traditions": [
+   "dashanami-sampradaya"
+  ],
   "related": [
    {
     "slug": "sri-swami-shivananda-saraswati",
@@ -2936,7 +2964,8 @@
    }
   ],
   "traditions": [
-   "advaita-vedanta"
+   "advaita-vedanta",
+   "dashanami-sampradaya"
   ],
   "related": [],
   "sources": [
@@ -3050,7 +3079,9 @@
     "name": "Pandharpur"
    }
   ],
-  "traditions": [],
+  "traditions": [
+   "varkari"
+  ],
   "related": [],
   "sources": []
  },
@@ -3411,7 +3442,9 @@
     "name": "Hubli"
    }
   ],
-  "traditions": [],
+  "traditions": [
+   "datta-sampradaya"
+  ],
   "related": [],
   "sources": []
  },
@@ -3447,7 +3480,10 @@
     "name": "Girnar"
    }
   ],
-  "traditions": [],
+  "traditions": [
+   "datta-sampradaya",
+   "avadhoot-sampradaya"
+  ],
   "related": [
    {
     "slug": "sri-krishna-saraswati-datt-maharaj",
@@ -3505,7 +3541,9 @@
     "name": "Vrindavan"
    }
   ],
-  "traditions": [],
+  "traditions": [
+   "sri-vaishnava"
+  ],
   "related": [],
   "sources": []
  },
@@ -3574,7 +3612,9 @@
     "name": "Badrinath"
    }
   ],
-  "traditions": [],
+  "traditions": [
+   "kriya-yoga"
+  ],
   "related": [],
   "sources": []
  },
@@ -3625,7 +3665,8 @@
    }
   ],
   "traditions": [
-   "varkari"
+   "varkari",
+   "nath-sampradaya"
   ],
   "related": [],
   "sources": []
@@ -3667,7 +3708,9 @@
     "name": "Kopargaon"
    }
   ],
-  "traditions": [],
+  "traditions": [
+   "sai-tradition-2"
+  ],
   "related": [],
   "sources": []
  },
@@ -3884,7 +3927,8 @@
    }
   ],
   "traditions": [
-   "varkari"
+   "varkari",
+   "datta-sampradaya"
   ],
   "related": [],
   "sources": []
@@ -4004,7 +4048,9 @@
     "name": "Shegaon"
    }
   ],
-  "traditions": [],
+  "traditions": [
+   "datta-sampradaya"
+  ],
   "related": [],
   "sources": [
    {
@@ -4113,8 +4159,8 @@
    }
   ],
   "traditions": [
-   "sarla-bet-nath-tradition",
-   "nath-tradition"
+   "nath-sampradaya",
+   "varkari"
   ],
   "related": [],
   "sources": []
@@ -4347,7 +4393,9 @@
     "name": "Ghana"
    }
   ],
-  "traditions": [],
+  "traditions": [
+   "dashanami-sampradaya"
+  ],
   "related": [],
   "sources": [
    {
@@ -4406,7 +4454,9 @@
     "name": "Bihar"
    }
   ],
-  "traditions": [],
+  "traditions": [
+   "sikhi"
+  ],
   "related": [],
   "sources": []
  },
@@ -4448,7 +4498,9 @@
     "name": "Sakori"
    }
   ],
-  "traditions": [],
+  "traditions": [
+   "sai-tradition-2"
+  ],
   "related": [
    {
     "slug": "sri-upasani-maharaj",
@@ -4514,7 +4566,9 @@
     "name": "Vrindavan"
    }
   ],
-  "traditions": [],
+  "traditions": [
+   "gaudiya-vaishnava"
+  ],
   "related": [],
   "sources": []
  },
@@ -4733,7 +4787,7 @@
     0.24,
     0.3
    ],
-   "ground": "forest",
+   "ground": "parchment",
    "toned": false
   },
   "gallery": [
@@ -4849,7 +4903,9 @@
    }
   ],
   "places": [],
-  "traditions": [],
+  "traditions": [
+   "advaita-vedanta"
+  ],
   "related": [],
   "sources": []
  },
@@ -4899,7 +4955,9 @@
     "name": "Punjab"
    }
   ],
-  "traditions": [],
+  "traditions": [
+   "sikhi"
+  ],
   "related": [],
   "sources": []
  },
@@ -5422,7 +5480,9 @@
     "name": "Faridpur"
    }
   ],
-  "traditions": [],
+  "traditions": [
+   "gaudiya-vaishnava"
+  ],
   "related": [],
   "sources": []
  },
@@ -5549,7 +5609,7 @@
     0.22,
     0.24
    ],
-   "ground": "forest",
+   "ground": "parchment",
    "toned": false
   },
   "gallery": [],
@@ -5887,7 +5947,9 @@
     "name": "Maharashtra"
    }
   ],
-  "traditions": [],
+  "traditions": [
+   "datta-sampradaya"
+  ],
   "related": [],
   "sources": []
  },
@@ -6043,7 +6105,9 @@
     "name": "Penukonda"
    }
   ],
-  "traditions": [],
+  "traditions": [
+   "sai-tradition-2"
+  ],
   "related": [
    {
     "slug": "sri-shirdi-sai-baba",
@@ -6104,7 +6168,9 @@
    }
   ],
   "places": [],
-  "traditions": [],
+  "traditions": [
+   "varkari"
+  ],
   "related": [],
   "sources": []
  },
@@ -6113,14 +6179,14 @@
   "name": "Sri Karmabai of Kalwa",
   "sortName": "Karmabai of Kalwa",
   "alsoKnownAs": [],
-  "dates": "1615–1634",
+  "dates": "1615–1702",
   "born": {
-   "text": "20 January 1615",
+   "text": "20 August 1615",
    "year": 1615
   },
   "samadhi": {
-   "text": "25 July 1634",
-   "year": 1634
+   "text": "30 November 1702",
+   "year": 1702
   },
   "summary": "Karmabai is remembered as a symbol of pure devotion, humility, and unwavering faith. Her story continues to inspire generations, showing that sincere love and dedication are more powerful than rituals or status. According to tradition, Lord Jagannath himself accepted the simple khichdi she lovingly prepared every day, valuing her devotion above formal customs and rituals. Her bond with Jagannath became a timeless example of how genuine faith reaches the divine directly.",
   "life": "## Early Life\n\nSant Karmabai, also known as Bhakt Shiromani Karmabai, was born in the village of Kalwa in Nagaur district to Jiwanji Dudi and Choudhran Ratni Devi. From a young age, she was very devoted to Lord Krishna.\n\n## Devotion to Krishna\n\nHer father was a devotee of Krishna, and when Karmabai was a child, he told her that she should always first offer bhog (food) to Lord Krishna, and then eat. However, the innocent Karmabai expected Krishna to physically come and take the food. After waking up early and making khichari, she offered it to Him. But the Lord did not eat it, so Karmabai kept waiting there for the Lord to come and eat.\n\n## Divine Appearance\n\nLord Krishna was moved by her determination and devotion, and appeared before her to eat the khichari. This kept on happening day after day until Karmabai’s father came home. After she told him what had happened, he was shocked. Karmabai begged Krishna to appear again, and due to her innocence, He appeared before them.\n\n> “Thali bhar kar lyayi khichado upar ghee ki baatki! Jeemo mhara Shyam dhani jeemave beti Jat ki!”\n> \n> “She brought a plate full of khichari topped with ghee; our Lord Krishna eats from the hands of the Jat daughter.”\n> \n> — From a popular folk song recounting the event between Karmabai and Lord Krishna\n\n## Settling in Puri\n\nThe news spread that Lord Krishna Himself had accepted the bhog from Karmabai. The saints of Puri asked Karmabai to offer khichari in the temple as well. As one account goes, it was from then that she began to live in Puri. In another version, Karmabai ended up in Puri as she and her Guru Indra Swami went on pilgrimage to Puri. Due to their devotion, they ended up living there in a small ashram.\n\n## Feeding Lord Jagannath\n\nIt is said that Lord Jagannath only accepts food when the priest can see the Lord’s reflection in a drop of water on his palm. One day, the Lord’s image did not appear in the water, and so the priest threw away the food that had also suddenly become rotten.\n\n## Karmabai’s Wish\n\nKarmabai thought that maybe Lord Jagannath wanted food offered by her, so she rushed up to the altar to offer a pot of rice that she had cooked. But the temple servants stopped her.\n\n## The King’s Dream\n\nThat night, Lord Jagannath appeared in the King’s dream, saying that He would not accept food from the priests until His dear devotee Karmabai stopped suffering.\n\n## Bringing Karmabai to Jagannath\n\nThe King sent his men to bring Karmabai. Upon arriving at the ashram, they immediately felt Lord Jagannath’s presence. They arranged for her to offer her cooked rice in the temple directly to Lord Jagannath, who ate her offering. To this day, khichari is still offered in the Jagannath temple in Puri.\n\n## Later Life in Puri\n\nIn the famous text Bhaktavijaya,¹ Karmabai’s life in Puri is described as being marked by loss and grief. There, she lost her husband, son, daughter-in-law, and grandson. Despite many difficulties, Karmabai’s faith was unmovable. She was given an image of Bal Krishna by a saint, and she cared for the deity with deep love and devotion, offering Him mashed rice and buttermilk.\n\n## Jagannath Rath Yatra\n\nIn Puri, there is one temple dedicated to her named Karmabai ka Mandir, and during the annual Jagannath Rath Yatra, the chariot is said to stop at her samadhi, as it is believed that the Lord’s chariot will not move without her glance and presence.\n\n## Legacy\n\nKarmabai continues to be revered for her devotion in the face of hardship - holding steadfastly to her faith in the Lord - from when she was a young child to her later life. Her service to Krishna demonstrated how the Lord accepted the pure love that she offered.\n\n## Notes\n\n1. More than one tradition is told here. In Rajasthan, Karmabai is remembered as a Jat girl from Kalwa, while the Bhaktavijaya describes a Brahmin widow living in Puri.",
@@ -7127,7 +7193,8 @@
    }
   ],
   "traditions": [
-   "nityananda-sampradaya"
+   "nityananda-sampradaya",
+   "gaudiya-vaishnava"
   ],
   "related": [
    {
@@ -7199,7 +7266,9 @@
     "name": "Vishwapandari Ashram"
    }
   ],
-  "traditions": [],
+  "traditions": [
+   "nath-sampradaya"
+  ],
   "related": [],
   "sources": []
  },
@@ -7245,7 +7314,9 @@
     "name": "Jaipur Gopinath Temple"
    }
   ],
-  "traditions": [],
+  "traditions": [
+   "gaudiya-vaishnava"
+  ],
   "related": [],
   "sources": []
  },
@@ -7285,7 +7356,9 @@
   },
   "gallery": [],
   "places": [],
-  "traditions": [],
+  "traditions": [
+   "datta-sampradaya"
+  ],
   "related": [],
   "sources": []
  },
@@ -7387,7 +7460,9 @@
     "name": "Ganakkuchi"
    }
   ],
-  "traditions": [],
+  "traditions": [
+   "vaishnava"
+  ],
   "related": [
    {
     "slug": "sri-mahapurusha-sankardev",
@@ -7442,7 +7517,9 @@
     "name": "Majuli/ Assam"
    }
   ],
-  "traditions": [],
+  "traditions": [
+   "vaishnava"
+  ],
   "related": [
    {
     "slug": "sri-mahapurusha-madhavdev",
@@ -7532,7 +7609,9 @@
   },
   "gallery": [],
   "places": [],
-  "traditions": [],
+  "traditions": [
+   "dashanami-sampradaya"
+  ],
   "related": [],
   "sources": []
  },
@@ -7680,7 +7759,9 @@
   },
   "gallery": [],
   "places": [],
-  "traditions": [],
+  "traditions": [
+   "sikhi"
+  ],
   "related": [],
   "sources": []
  },
@@ -7789,7 +7870,9 @@
     "name": "Delhi"
    }
   ],
-  "traditions": [],
+  "traditions": [
+   "sikhi"
+  ],
   "related": [],
   "sources": []
  },
@@ -8169,7 +8252,9 @@
     "name": "Kathmandu"
    }
   ],
-  "traditions": [],
+  "traditions": [
+   "vaishnava"
+  ],
   "related": [],
   "sources": []
  },
@@ -8504,7 +8589,9 @@
     "name": "Vrindavan"
    }
   ],
-  "traditions": [],
+  "traditions": [
+   "gaudiya-vaishnava"
+  ],
   "related": [],
   "sources": []
  },
@@ -8751,7 +8838,9 @@
     "name": "Maharashtra"
    }
   ],
-  "traditions": [],
+  "traditions": [
+   "datta-sampradaya"
+  ],
   "related": [
    {
     "slug": "dattatreya-girnar",
@@ -9063,7 +9152,9 @@
    }
   ],
   "places": [],
-  "traditions": [],
+  "traditions": [
+   "vaishnava"
+  ],
   "related": [],
   "sources": []
  },
@@ -9378,7 +9469,10 @@
     "name": "Ekachakra"
    }
   ],
-  "traditions": [],
+  "traditions": [
+   "nityananda-sampradaya",
+   "gaudiya-vaishnava"
+  ],
   "related": [],
   "sources": []
  },
@@ -9413,7 +9507,9 @@
   },
   "gallery": [],
   "places": [],
-  "traditions": [],
+  "traditions": [
+   "sri-vaishnava"
+  ],
   "related": [],
   "sources": []
  },
@@ -9509,7 +9605,10 @@
     "name": "Balekundri"
    }
   ],
-  "traditions": [],
+  "traditions": [
+   "avadhoot-sampradaya",
+   "datta-sampradaya"
+  ],
   "related": [
    {
     "slug": "sri-ballapa-maharaj",
@@ -9541,7 +9640,7 @@
     0.2059,
     0.1375
    ],
-   "ground": "forest",
+   "ground": "parchment",
    "toned": false
   },
   "gallery": [],
@@ -9645,6 +9744,7 @@
    }
   ],
   "traditions": [
+   "sri-vaishnava",
    "jaiguru-sampradaya"
   ],
   "related": [],
@@ -9833,7 +9933,8 @@
    }
   ],
   "traditions": [
-   "advaita-vedanta"
+   "advaita-vedanta",
+   "ramana-maharshi"
   ],
   "related": [],
   "sources": []
@@ -9920,7 +10021,9 @@
     "name": "Anand"
    }
   ],
-  "traditions": [],
+  "traditions": [
+   "ramanandi-sampradaya"
+  ],
   "related": [],
   "sources": []
  },
@@ -10119,7 +10222,9 @@
     "name": "Bengal"
    }
   ],
-  "traditions": [],
+  "traditions": [
+   "gaudiya-vaishnava"
+  ],
   "related": [
    {
     "slug": "sri-lalita-sakhi-dasi",
@@ -10349,7 +10454,9 @@
    }
   ],
   "places": [],
-  "traditions": [],
+  "traditions": [
+   "vaishnava"
+  ],
   "related": [],
   "sources": []
  },
@@ -10398,7 +10505,9 @@
    }
   ],
   "places": [],
-  "traditions": [],
+  "traditions": [
+   "gaudiya-vaishnava"
+  ],
   "related": [],
   "sources": []
  },
@@ -10944,7 +11053,8 @@
    }
   ],
   "traditions": [
-   "advaita-vedanta"
+   "advaita-vedanta",
+   "ramana-maharshi"
   ],
   "related": [
    {
@@ -11066,7 +11176,9 @@
   },
   "gallery": [],
   "places": [],
-  "traditions": [],
+  "traditions": [
+   "sri-vaishnava"
+  ],
   "related": [],
   "sources": []
  },
@@ -11378,7 +11490,9 @@
     "name": "Vadodara"
    }
   ],
-  "traditions": [],
+  "traditions": [
+   "datta-sampradaya"
+  ],
   "related": [],
   "sources": [
    {
@@ -11432,7 +11546,9 @@
     "name": "Varanasi"
    }
   ],
-  "traditions": [],
+  "traditions": [
+   "ramanandi-sampradaya"
+  ],
   "related": [],
   "sources": []
  },
@@ -11642,7 +11758,10 @@
    }
   ],
   "places": [],
-  "traditions": [],
+  "traditions": [
+   "giri-sampradaya",
+   "dashanami-sampradaya"
+  ],
   "related": [],
   "sources": []
  },
@@ -11696,7 +11815,9 @@
     "name": "Shivala ghat"
    }
   ],
-  "traditions": [],
+  "traditions": [
+   "dashanami-sampradaya"
+  ],
   "related": [],
   "sources": []
  },
@@ -11760,7 +11881,9 @@
    }
   ],
   "places": [],
-  "traditions": [],
+  "traditions": [
+   "dashanami-sampradaya"
+  ],
   "related": [
    {
     "slug": "sri-swami-shivananda-saraswati",
@@ -11945,7 +12068,9 @@
     "name": "Maharashtra"
    }
   ],
-  "traditions": [],
+  "traditions": [
+   "ramdasi-sampradaya"
+  ],
   "related": [],
   "sources": [
    {
@@ -12047,7 +12172,9 @@
     "name": "Haridwar"
    }
   ],
-  "traditions": [],
+  "traditions": [
+   "dashanami-sampradaya"
+  ],
   "related": [],
   "sources": []
  },
@@ -12159,7 +12286,9 @@
     "name": "Pune"
    }
   ],
-  "traditions": [],
+  "traditions": [
+   "datta-sampradaya"
+  ],
   "related": [],
   "sources": []
  },
@@ -12496,7 +12625,9 @@
     "name": "Rishikesh"
    }
   ],
-  "traditions": [],
+  "traditions": [
+   "dashanami-sampradaya"
+  ],
   "related": [
    {
     "slug": "sri-sahajananda-saraswati-2",
@@ -12551,7 +12682,9 @@
     "name": "Dhruvasthali, Kathmandu"
    }
   ],
-  "traditions": [],
+  "traditions": [
+   "dashanami-sampradaya"
+  ],
   "related": [],
   "sources": [
    {
@@ -12901,8 +13034,7 @@
    }
   ],
   "traditions": [
-   "jaiguru-sampradaya",
-   "akhil-bharat-jaiguri-sampradaya"
+   "jaiguru-sampradaya"
   ],
   "related": [],
   "sources": []
@@ -13119,7 +13251,9 @@
     "name": "Vrindavan"
    }
   ],
-  "traditions": [],
+  "traditions": [
+   "gaudiya-vaishnava"
+  ],
   "related": [],
   "sources": []
  },
@@ -13294,7 +13428,9 @@
     "name": "Pithapuram"
    }
   ],
-  "traditions": [],
+  "traditions": [
+   "datta-sampradaya"
+  ],
   "related": [
    {
     "slug": "dattatreya-girnar",
@@ -13512,7 +13648,9 @@
     "name": "Govardhan"
    }
   ],
-  "traditions": [],
+  "traditions": [
+   "vaishnava"
+  ],
   "related": [],
   "sources": []
  },
@@ -13668,7 +13806,9 @@
     "name": "Puri, Orissa"
    }
   ],
-  "traditions": [],
+  "traditions": [
+   "gaudiya-vaishnava"
+  ],
   "related": [],
   "sources": []
  },
@@ -13715,7 +13855,9 @@
    }
   ],
   "traditions": [
-   "satnami-puri-sampradaya"
+   "satnami-puri-sampradaya",
+   "dashanami-sampradaya",
+   "advaita-vedanta"
   ],
   "related": [
    {
@@ -13797,7 +13939,9 @@
     "name": "Varanasi"
    }
   ],
-  "traditions": [],
+  "traditions": [
+   "dashanami-sampradaya"
+  ],
   "related": [
    {
     "slug": "baba-loknath-brahmachari",
@@ -13910,7 +14054,8 @@
    }
   ],
   "traditions": [
-   "advaita-vedanta"
+   "advaita-vedanta",
+   "sai-tradition-2"
   ],
   "related": [
    {
@@ -14082,7 +14227,9 @@
     "name": "Kolhapur"
    }
   ],
-  "traditions": [],
+  "traditions": [
+   "ramdasi-sampradaya"
+  ],
   "related": [],
   "sources": []
  },
@@ -14123,7 +14270,9 @@
     "name": "Belapur"
    }
   ],
-  "traditions": [],
+  "traditions": [
+   "datta-sampradaya"
+  ],
   "related": [],
   "sources": []
  },
@@ -14238,7 +14387,9 @@
     "name": "Nabadwip"
    }
   ],
-  "traditions": [],
+  "traditions": [
+   "gaudiya-vaishnava"
+  ],
   "related": [],
   "sources": []
  },
@@ -14337,7 +14488,9 @@
   },
   "gallery": [],
   "places": [],
-  "traditions": [],
+  "traditions": [
+   "datta-sampradaya"
+  ],
   "related": [],
   "sources": []
  },
@@ -14658,7 +14811,9 @@
     "name": "Balurghat"
    }
   ],
-  "traditions": [],
+  "traditions": [
+   "nath-sampradaya"
+  ],
   "related": [],
   "sources": []
  },

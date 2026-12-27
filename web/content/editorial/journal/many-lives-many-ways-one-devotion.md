@@ -1,6 +1,7 @@
 ---
 status: draft
 title: "Many lives, many ways, *one devotion*"
+about: Ramakrishna’s disciples
 opening: A great Master gathers around him souls of many kinds.
 ground: sky
 picture: /art/posters/essays/many-lives-many-ways-one-devotion.webp
@@ -18,7 +19,7 @@ Different in life and temperament, [Sri Ramakrishna](/saints/sri-paramahansa-ram
 
 ![Sri Ramakrishna](saint:sri-paramahansa-ramakrishna-2)
 
-A great Master gathers around him souls of many kinds. Among Sri Ramakrishna’s disciples were monks and householders, scholars and the unlettered, teachers, artists and administrators as well as remarkable women saints. Their lives could hardly have been more different. Yet Sri Ramakrishna recognized in each of them a unique spiritual potential and guided them according to their nature. Together, they became the living continuation of his spiritual vision, each carrying a different expression of the same Divine truth.
+Among Sri Ramakrishna’s disciples were monks and householders, scholars and the unlettered, teachers, artists and administrators as well as remarkable women saints. Their lives could hardly have been more different. Yet Sri Ramakrishna recognized in each of them a unique spiritual potential and guided them according to their nature. Together, they became the living continuation of his spiritual vision, each carrying a different expression of the same Divine truth.
 
 ## The monastic disciples
 

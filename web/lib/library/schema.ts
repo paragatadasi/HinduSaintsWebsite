@@ -141,6 +141,12 @@ const Slides = z.string().regex(/^\/art\/slides\/[a-z0-9-]+$/).optional();
 /** Where a name in a text belongs to somebody else: by the text's address, the saint it does not mean, and who it is. */
 export const Namesakes = z.record(z.string().regex(/^\/[a-z]+\/[a-z0-9-]+$/), z.record(z.string(), z.string()));
 
+/**
+ * How some words of a published saint read here, where they leaned on an Instagram post (wording.ts). An empty `to` takes them out.
+ * "everywhere" is for a name the team spells differently: it changes in the name itself, the summary and the life, wherever it stands.
+ */
+export const Wording = z.object({ saint: Slug, in: z.enum(["summary", "life", "everywhere"]), from: z.string().min(1), to: z.string(), why: z.string().min(1) });
+
 /** Adds to a published saint, or introduces one who has no published record yet. Everything here is optional. */
 export const SaintNote = Origin.extend({
   status: Status,
@@ -196,8 +202,6 @@ export const StoryNote = People.extend(Origin.shape).extend({
   picture: ArtPath,
   slides: Slides,
   film: Film.optional(),
-  /** Paths of other readings that answer this one, such as "/journal/what-love-needs-in-the-moment". */
-  echoes: z.array(z.string().startsWith("/")).default([]),
   posted: z.iso.date().optional()
 }).refine((story) => story.form === "read" || story.film, "a story to watch needs its film").refine((story) => story.about ?? story.saints[0], "the poster needs a name: one of the `saints`, or `about`");
 
@@ -212,9 +216,17 @@ export const CollectionNote = People.extend(Origin.shape).extend({
   /** In the order they are meant to be read. The text of the collection itself is only the way in. */
   essays: z.array(Slug).default([]),
   stories: z.array(Slug).default([]),
+  /**
+   * Where a theme goes step by step, as Navaratri does night by night: the name of each step, and which of the essays and stories
+   * above belong to it. They stand in this order, and each poster names its step. What belongs to none comes first.
+   */
+  steps: z.array(z.object({ name: z.string().min(1), of: z.array(Slug).min(1) })).default([]),
   /** The pilgrimage that came out of the same week. Its stops stand at the end. */
   pilgrimage: Slug.optional()
-});
+}).refine(({ essays, stories, steps }) => {
+  const stepped = steps.flatMap(({ of }) => of);
+  return new Set(stepped).size === stepped.length && stepped.every((slug) => [...essays, ...stories].includes(slug));
+}, "each of the `steps` holds `essays` and `stories` of this collection, and none of them twice");
 
 export const EssayNote = People.extend(Origin.shape).extend({
   status: Status,
@@ -227,8 +239,7 @@ export const EssayNote = People.extend(Origin.shape).extend({
   ground: PosterGround,
   picture: ArtPath,
   slides: Slides,
-  posted: z.iso.date().optional(),
-  echoes: z.array(z.string().startsWith("/")).default([])
+  posted: z.iso.date().optional()
 });
 
 export const PlaceNote = Origin.extend({
@@ -274,6 +285,8 @@ export const RelationNote = z.object({
   kind: RelationKind,
   /** The answer to "What connects these two?", in one or two sentences. */
   account: z.string().min(1),
+  /** The same in a few words, for a way that leads over several people. It reads alike from either end. */
+  brief: z.string().min(1).max(60).optional(),
   source: Source.optional()
 });
 
@@ -290,6 +303,14 @@ export const CircleNote = z.object({
   saints: z.array(Slug).min(2)
 });
 
+/** Two stories or essays in which something alike happens, or that belong together. Both pages show the same words. */
+export const EchoNote = z.object({
+  status: Status,
+  between: z.tuple([Slug, Slug]),
+  /** What the two share, in one or two sentences that name both saints. */
+  echo: z.string().min(1).max(260)
+});
+
 /** A pilgrimage keeps its order, and ends with a Return that is a stop of its own. */
 export const PilgrimageNote = People.extend(Origin.shape).extend({
   status: Status,
@@ -298,6 +319,7 @@ export const PilgrimageNote = People.extend(Origin.shape).extend({
   /** The words of the first step: "Walk to the first temple". */
   invitation: z.string(),
   picture: ArtPath,
+  /** What can be read next: addresses of anything on the site. What two texts share stands in echoes.json. */
   echoes: z.array(z.string().startsWith("/")).default([])
 });
 
@@ -340,3 +362,4 @@ export type Film = z.infer<typeof Film>;
 export type RelationKind = z.infer<typeof RelationKind>;
 export type ArchiveSaint = z.infer<typeof ArchiveSaint>;
 export type ArchivePost = z.infer<typeof ArchivePost>;
+export type Wording = z.infer<typeof Wording>;

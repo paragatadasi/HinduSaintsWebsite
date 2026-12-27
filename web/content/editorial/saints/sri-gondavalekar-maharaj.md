@@ -8,7 +8,7 @@ born:
 samadhi:
   text: "1913"
   year: 1913
-summary: Sri Gondavalekar Maharaj was also called early. At the tender age of twelve, he left his small village of Gondavale in search of his spiritual master.
+summary: Sri Gondavalekar Maharaj was called early. At the tender age of twelve, he left his small village of Gondavale in search of his spiritual master.
 portrait: /art/portraits/sri-gondavalekar-maharaj.webp
 photograph: /art/portraits/sri-gondavalekar-maharaj-photograph.webp
 places: [gondavale]
@@ -31,6 +31,6 @@ source:
   href: https://www.instagram.com/p/Df9TVELlvHu/
 ---
 
-He found him in Sri Tukaram Chaitanya, fondly known as Sri Tukamai. After nine months of intense service, on the auspicious day of Ramnavami, Sri Tukamai blessed his young disciple with the Name—the Name of Ram.
+Sri Gondavalekar Maharaj found his spiritual master in Sri Tukaram Chaitanya, fondly known as Sri Tukamai. After nine months of intense service, on the auspicious day of Ramnavami, Sri Tukamai blessed his young disciple with the Name—the Name of Ram.
 
 Young Gondavalekar promptly fell into a deep samadhi, and his individual identity was dissolved. At the age of sixteen, he had become a saint: Sri Brahmachaitanya Gondavalekar.

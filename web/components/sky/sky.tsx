@@ -4,14 +4,14 @@ import clsx from "clsx";
 import { useEffect, useMemo, useState, type KeyboardEvent, type PointerEvent } from "react";
 import { Medallion } from "@/components/pictures/medallion";
 import { vars } from "@/lib/design/vars";
-import type { Circle, Ground, Portrait, Relation } from "@/lib/library/records";
+import type { Circle, Ground, Portrait, Relation, RelationKind } from "@/lib/library/records";
 import { arrange, GROWN, HANG, LARGER, LINE, nextIn, TO_NAME, WIDE, type Arranged, type Place, type Scene, type Shape } from "./arrange";
 import { Sun, Wake } from "./light";
 import { among, wayBetween } from "./network";
-import { linesIn, WHOSE, type Overview } from "./overview";
+import { curve, linesIn, WHOSE, type Overview } from "./overview";
 import styles from "./sky.module.css";
 import { Strand } from "./thread";
-import { bondOf, bondWith, listed } from "./words";
+import { bondOf, bondWith, KINDS, listed } from "./words";
 
 /** Somebody with a face in the sky. */
 export type Face = { slug: string; label: string; ground: Ground; portrait?: Portrait };
@@ -60,14 +60,26 @@ export function Sky({ scene, shape, arranged, all, people, relations, circles, h
   const circle = middle ? undefined : circles.find(({ heart }) => heart === seen);
   const inside = circle && among(relations, circle.saints);
   const cameAlong = before && middle && shown.has(before) ? wayBetween(ties, before, middle) : undefined;
-  const lit = new Set(inside?.map(({ between }) => pairOf(...between)) ?? pairsOf(way || cameAlong));
+
+  /** Whom somebody is connected with across the edge of the circle in focus. */
+  const isOutside = (slug: string) => Boolean(shown.get(slug)?.outside);
+  const across = (slug: string) => (scene.circle ? [...ties.get(slug)!.keys()].filter((other) => shown.has(other) && !isGone(other) && isOutside(other) !== isOutside(slug)) : []);
+  const beyond = seen ? across(seen) : [];
+  const lit = new Set(inside?.map(({ between }) => pairOf(...between)) ?? [...pairsOf(way || cameAlong), ...beyond.map((other) => pairOf(seen!, other))]);
+  const leading = scene.circle && middle ? relations.filter(({ between }) => between.every((slug) => shown.has(slug) && !isGone(slug)) && between.some(isOutside)) : [];
+  const [own, others] = [true, false].map((isOwn) => leading.filter(({ between }) => between.includes(middle!) === isOwn && !between.every(isOutside)));
 
   /** What is read aloud after a name, because the threads cannot be. */
   const bond = ({ slug }: Place) => {
     if (slug === middle) return "in the middle";
     const from = middle && wayBetween(ties, slug, middle);
     if (!middle || !from) return "";
-    return from.length > 2 ? `through ${listed(from.slice(1, -1).map(nameOf))}` : bondWith(ties.get(slug)!.get(middle)!, slug, nameOf(middle));
+    if (from.length === 2) return bondWith(ties.get(slug)!.get(middle)!, slug, nameOf(middle));
+    // At the edge it counts to whom in the circle somebody belongs.
+    const friends = isOutside(slug) ? across(slug) : [];
+    if (friends.length === 1) return bondWith(ties.get(slug)!.get(friends[0])!, slug, nameOf(friends[0]));
+    if (friends.length) return `Connected with ${friends.length > 3 ? `${friends.length} of these lives` : listed(friends.map(nameOf))}`;
+    return `through ${listed(from.slice(1, -1).map(nameOf))}`;
   };
   /** The same for the eyes, in as few words as can be. */
   const inShort = (place: Place) => {
@@ -96,7 +108,7 @@ export function Sky({ scene, shape, arranged, all, people, relations, circles, h
             )}
             {relations.map(({ between: [one, other], kind }) => {
               const [from, to] = [shown.get(one), shown.get(other)];
-              if (!from || !to) return null;
+              if (!from || !to || from.outside || to.outside) return null;
               const pair = pairOf(one, other);
               return (
                 <g key={pair} className={styles.thread} data-reach={from.step === to.step || !middle ? "beside" : Math.min(from.step, to.step)} data-lit={lit.has(pair) || undefined} data-gone={isGone(one) || isGone(other) || undefined} data-new={isNew(one) || isNew(other) || undefined} style={vars({ "--from-x": from.x, "--from-y": from.y, "--to-x": to.x, "--to-y": to.y })}>
@@ -104,15 +116,22 @@ export function Sky({ scene, shape, arranged, all, people, relations, circles, h
                 </g>
               );
             })}
+            {leading.length > 0 && (
+              <g key={places.map(({ x, y }) => `${x} ${y}`).join()} className={styles.leading}>
+                <g><Leading relations={others} shown={shown} /></g>
+                <g data-own=""><Leading relations={own} shown={shown} /></g>
+                <g data-lit=""><Leading relations={leading.filter(({ between }) => lit.has(pairOf(...between)))} shown={shown} /></g>
+              </g>
+            )}
           </svg>
           <ul className={styles.faces} aria-label={middle ? `Lives around ${nameOf(middle)}` : "Circles of lives"} ref={watchPortraits}>
             {[...people.keys()].flatMap((slug) => shown.get(slug) ?? []).map((place) => {
-              const { slug, step, x, y, size, reach, sun, ring, name, above } = place;
+              const { slug, step, x, y, size, reach, sun, ring, name, above, outside } = place;
               const { label, portrait } = people.get(slug)!;
               const stands = circles.find((other) => other.slug === place.circle);
               const star = cameFrom[slug];
               return (
-                <li key={slug} className={styles.place} data-step={step} data-sun={sun || undefined} data-named={Boolean(name)} data-lit={(way && way.includes(slug)) || undefined} data-new={isNew(slug) || undefined} data-star={Boolean(star) || (!middle && isGone(slug)) || undefined} inert={isGone(slug)} style={vars({ "--x": x, "--y": y, "--size": size, "--reach": reach, "--above": above ? 1 : 0, ...(star && { "--shift-x": x - star[0], "--shift-y": y - star[1] }) })}>
+                <li key={slug} className={styles.place} data-step={step} data-sun={sun || undefined} data-named={Boolean(name)} data-outside={outside && (middle && ties.get(slug)!.has(middle) ? "near" : "far")} data-lit={(way && way.includes(slug)) || beyond.includes(slug) || undefined} data-new={isNew(slug) || undefined} data-star={Boolean(star) || (!middle && isGone(slug)) || undefined} inert={isGone(slug)} style={vars({ "--x": x, "--y": y, "--size": size, "--reach": reach, "--above": above ? 1 : 0, ...(star && { "--shift-x": x - star[0], "--shift-y": y - star[1] }) })}>
                   <button
                     type="button"
                     className={styles.face}
@@ -134,7 +153,7 @@ export function Sky({ scene, shape, arranged, all, people, relations, circles, h
                   >
                     <span className={styles.disc} data-ring={ring || undefined}>
                       <Sun />
-                      <Medallion portrait={portrait} name={label} ground="night" size="100%" />
+                      <Medallion portrait={portrait} name={label} ground="night" size="100%" seen={SEEN[outside ? 2 : step ? 1 : 0]} />
                     </span>
                     <span key={[stands ? "circle" : step ? "around" : "middle", above, ...(name ?? [])].join()} className={styles.name}>
                       {(name ?? [label]).map((line, index) => <span key={line} className={styles.line}>{index > 0 && " "}{line}</span>)}
@@ -160,8 +179,19 @@ export function Sky({ scene, shape, arranged, all, people, relations, circles, h
   );
 }
 
+/** How wide a face is in the middle, around it, and at the edge of a circle. */
+const SEEN = ["(width < 720px) 7rem, 11rem", "(width < 720px) 4.5rem, 7rem", "(width < 720px) 2.4rem, 3rem"];
+
 /** How much room the slip of paper above a face needs there, in parts of the stage. Without it, it hangs below. */
 const SLIP = 9;
+
+/** The threads that lead out of a circle. All of one kind are one line, and none of them moves: once everybody has arrived, they are there. */
+function Leading({ relations, shown }: { relations: Relation[]; shown: Map<string, Place> }) {
+  return (Object.keys(KINDS) as RelationKind[]).map((kind) => {
+    const curves = relations.filter((relation) => relation.kind === kind).map(({ between: [from, to] }) => curve(shown.get(from)!, shown.get(to)!));
+    return curves.length > 0 && <Strand key={kind} kind={kind} d={curves.join("")} />;
+  });
+}
 
 function Everybody({ all, relations, who }: { all: Overview; relations: Relation[]; who?: string[] }) {
   const { threads, dots } = useMemo(() => linesIn(all, relations, who), [all, relations, who]);

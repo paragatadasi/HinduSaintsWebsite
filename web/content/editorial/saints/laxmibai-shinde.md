@@ -3,7 +3,7 @@ status: published
 name: Laxmibai Shinde
 page: false
 shortName: Laxmibai
-summary: Laxmibai brought Baba bread. One day he gave it to a hungry dog, showing her how feeding another being could be an offering to him.
+summary: Laxmibai brought bread to Shirdi Sai Baba. One day he gave it to a hungry dog, showing her how feeding another being could be an offering to him.
 portrait: /art/portraits/laxmibai-shinde.webp
 source:
   title: Hindu Saints, 7 October 2026

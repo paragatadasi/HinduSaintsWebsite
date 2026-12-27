@@ -1,10 +1,10 @@
 ---
-status: draft
+status: published
 title: "The eagle *in the storm*"
 subtitle: "“When there is a thunderstorm, the eagle will fly higher, challenging whatever may come.”"
 form: watch
-ground: indigo
-picture: /art/posters/stories/the-eagle-in-the-storm.webp
+ground: vermilion
+picture: /art/posters/stories/the-eagle-in-the-storm-2.webp
 film:
   src: /films/the-eagle-in-the-storm.mp4
   still: /art/films/the-eagle-in-the-storm.webp
@@ -17,7 +17,7 @@ source:
   note: The second film of the carousel on Shailaputri
 ---
 
-On the first night of [Navaratri](/collections/navaratri), Paramahamsa Vishwananda tells what an eagle can teach us about the Divine Mother.
+On [the first night of Navaratri](/journal/the-nine-nights-of-the-mother#shailaputri), Paramahamsa Vishwananda tells what an eagle can teach us about the Divine Mother.
 
 > “And another thing is that when it’s a big storm, the eagle is the only bird which loves to fly. When there is a thunderstorm, the eagle will fly higher, challenging whatever may come. That’s what Ma Bhagavati Devi represents also, that strength in the midst of troubles. It reveals that strength which you hold inside of you.
 >

@@ -21,7 +21,7 @@ sources:
     part: Translation
 ---
 
-This is *pada* 35 of the *Sri Hit Chaurashi* by [Hita Harivansh](/saints/sri-hit-harivansh). The recording does not match the translation word for word.
+This is *pada* 35 of the *Sri Hit Chaurashi* by [Hit Harivansh](/saints/sri-hit-harivansh). The recording does not match the translation word for word.
 
 > The two youths are swinging to and fro.
 >
@@ -41,4 +41,4 @@ This is *pada* 35 of the *Sri Hit Chaurashi* by [Hita Harivansh](/saints/sri-hit
 >
 > Looking on constantly, Lalita and the other sakhis are overjoyed – chakor birds to the moons of those two faces. Sri Harivansh [in his female form as Hit Sajani] whilst spreading the border of her garment, praises and blesses the divine couple.
 >
-> — Hita Harivansh, *Sri Hit Chaurashi*, *pada* 35
+> — Hit Harivansh, *Sri Hit Chaurashi*, *pada* 35

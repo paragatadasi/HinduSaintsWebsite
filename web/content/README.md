@@ -29,6 +29,26 @@ The repository is public, so such a life stays out of it. `editorial/saints/guru
 of the repository keep to the note. Once the life is approved, it becomes `guru-angad-dev-ji.md` with `status: published`,
 and the `.draft.md` goes.
 
+## Words that leaned on Instagram
+
+Many texts of the archive were written for Instagram, and some lean on what stood around them there: “check back tomorrow to learn
+more about her husband”, or an “also” after the saint of the day before. `editorial/wording.json` says how such words read here,
+where a text stands alone.
+
+| Field | What |
+| --- | --- |
+| `saint`, `in` | Whose text, and which one: `summary` or `life`. `everywhere` is for a name we spell differently, such as Venabai: it changes in the name itself and in both texts |
+| `from` | The words as they are. They stand in that text exactly once, or with `everywhere` as often as they like |
+| `to` | The words that take their place. Empty if they only go |
+| `why` | The reason, in a sentence |
+
+Change as little as possible, and add nothing that our own texts do not say. `archive/` stays as it was pulled. Once hindusaints.org
+says something else in that place, the site shows it as it is, and `npm run content:check` says which entry is out of date. What is
+wrong everywhere is corrected on hindusaints.org, not here.
+
+On a profile only the first sentences of a `summary` are seen, about 220 letters. They have to say who it is about, and make sense
+without what follows. In the caption of a post, `lib/captions.ts` leaves out what points to another post.
+
 ## A Markdown file
 
 The file's name is its address: `editorial/stories/the-potters-test.md` is `/stories/the-potters-test`.
@@ -59,7 +79,9 @@ Home shows the four newest essays, and at least one of their posters has a face.
 picture in `art.json` is anything but `scene`. If something runs off the left edge of a poster, its entry there says
 `"bleeds": true`; `npm run content:check` tells you when.
 
-An essay has a `ground` and a poster, too. Above its title stands "Essay", or the name in `about` if it tells of one saint.
+An essay has a `ground` and a poster, too, and above its title stands whom it is about. If a face is on the poster, `about` is
+the name of that saint. If the essay tells of several, it says who they are together, in at most 24 letters: *The six Goswamis*,
+*Pundalik and Eknath*. Without `about` it is the first of the `saints`, as in a story.
 
 Where a text rests on more than one source, `sources` is a list of them, beside or instead of `source`. `by` says who wrote
 or published it, and `part` what it is for: "Under the neem tree" for a chapter, "Picture" for the picture. One or two stand
@@ -89,7 +111,7 @@ In the text:
 | --- | --- |
 | `## Under the neem tree` | A chapter. Long texts get an outline from these |
 | `*swayambhu*` | A word in another language, or a title |
-| `[Baba](/saints/sri-shirdi-sai-baba)` | A link inside the site. `content:check` finds the ones that lead nowhere. A story or an essay with a link to an experience (`/experiences/twelve-forests`) ends with its landscape |
+| `[Baba](/saints/sri-shirdi-sai-baba)` | A link inside the site. `content:check` finds the ones that lead nowhere. One that leads to a draft stands as plain words on the live site until that draft is approved. A story or an essay with a link to an experience (`/experiences/twelve-forests`) ends with its landscape |
 | `> The name of the Lord is your sole refuge.`, then an empty `>` line, then `> — Swami Sivananda` | Words somebody said, with who said them. The dash makes it the name. Without the empty line it runs into the words |
 | `>` with a `\` at the end of each line | A verse. The lines stay as they are |
 | `![Haridas Thakur](saint:sri-haridas-thakur)` on its own line | A small portrait that leads to that saint |
@@ -116,6 +138,7 @@ write it into `namesakes.json`: the address of the text, the saint it does not m
 | --- | --- | --- |
 | a saint | `moments`: a `place`, a sentence, and the `chapters` of the life that tell of it | What is said about this saint on the page of that place |
 | a collection | `essays` and `stories`, each a list of slugs | What stands on its page, in this order. The text of the collection itself is short: about one paragraph |
+| a collection | `steps`: a list of a `name` and the slugs that belong to it (`of`) | The days of a festival. Its posters then stand day by day, and say the day before the kind: Day 1 • Watch. What belongs to no day comes first |
 | a collection | `order`: a number | Its place among the collections. Home names the first seven, and opens on the one in the middle |
 | a collection | `pilgrimage: twelve-forests` | Its landscape across the page, below the stories |
 | a pilgrimage | `places` and `traditions`, each a list of slugs | Their *Experiences* begin with its landscape |
@@ -125,12 +148,30 @@ write it into `namesakes.json`: the address of the text, the saint it does not m
 | a story to watch | `film.still` | One picture out of the film, seen before it plays |
 | a story to watch | `film.captions` | Subtitles as WebVTT. A film in which somebody speaks needs them, unless its words are in the picture |
 
+## Relations
+
+`editorial/relations.json` holds what connects two lives: who (`between`), how (`kind`), the `account` in two or three
+sentences, and its `source`. `brief` says the same in at most 60 characters. It is read where a way from one saint to another
+leads over several: *Meher Baba lay down before Sai Baba in Shirdi.* It has to be understood without the account, so it names
+at least one of the two, and it keeps “it is said” where the account does.
+
 ## Circles
 
 `editorial/circles.json` holds the groups that can be chosen in *Lives intertwined*. A profile offers only those the saint
 belongs to. Seen from all lives, each circle with a `heart` is there from the start: the face of that saint, with the title
-of the circle below. `major` makes it one of the few large ones. Everybody in a circle needs a
-connection with somebody else in it.
+of the circle below. `major` makes it one of the few large ones. Everybody in a circle needs a connection with somebody else
+in it. Whoever they are connected with outside of it waits at the edge of the sky, and needs no entry here.
+
+## Echoes
+
+`editorial/echoes.json` holds pairs of stories and essays in which something alike happens, or that belong together: Karmabai
+and Namdev, who both set food before the Lord as children and waited for Him to come. `between` names the two. `echo` says what
+they share, in one or two sentences and at most 260 characters. Both pages show the same words, below the text and beside a
+small poster of the other one. So the words name both saints, and they say nothing that the two texts don't say themselves.
+
+What stands first in the file comes first on a page, and three are enough for one text. An echo with `status: draft` waits for
+an editor, and only the preview shows it. A published one is on the live site as soon as both of its texts are. A text without
+an echo has no such part.
 
 ## A picture
 
@@ -144,11 +185,15 @@ Describe it in `art.json`: its size, `alt` for people who cannot see it, its `ki
 ### The pages of a post
 
 Only a post that is illustrated in the look of the site has them here: no photo collages, no pages of plain text. A story that
-was one part of a post has only the pages of that part. They stay as they were posted, 4:5, saved as WebP 1080 px wide at quality
-68. That is about 90 KB for each.
+was one part of a post has only the pages of that part. They are 4:5, saved as WebP 1080 px wide at quality 68. That is about
+90 KB for each.
+
+They keep the titles, the counts and the order they were posted with. Only plain mistakes are corrected in the picture: a
+misprint, a wrong name, a fact. `note` says what changed, and the better page has a new name, `13-2.webp`, because browsers keep
+the old one.
 
 `alt` says in one or two sentences what is written and what is painted there, because somebody who cannot see the page has nothing
-else. If a name on it is misprinted, `alt` has the right one. Their `kind` is `slide`.
+else. Their `kind` is `slide`.
 
 ### The picture of a poster
 

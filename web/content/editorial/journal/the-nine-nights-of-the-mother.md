@@ -1,9 +1,10 @@
 ---
 status: draft
 title: "The nine nights *of the Mother*"
+about: The Divine Mother
 opening: "Each night, we worship a new aspect of the Mother, and each night she guides us deeper into our own selves."
 ground: blush
-picture: /art/posters/essays/the-nine-nights-of-the-mother-2.webp
+picture: /art/posters/essays/the-nine-nights-of-the-mother-3.webp
 slides: /art/slides/the-nine-nights-of-the-mother
 posted: 2026-10-11
 saints: [karaikkal-ammaiyar, akka-mahadevi, mata-sahib-kaur-ji, sri-mirra-alfassa, sri-sindhu-tai-sapkal, andal, mirabai, sri-sarada-devi, sri-karmabai-of-kalwa, gauri-ma, sri-vena-bai-swami]
@@ -143,7 +144,7 @@ And perhaps the most beautiful part is this: Shiva simply revealed what had alwa
 
 The story of the saint Karmabai helps us understand the true meaning of the purity of Mahagauri. Karmabai was a great devotee of Lord Jagannath. She loved the Lord with a very simple and intimate love. For others, He was Jagannath, the Lord of the Universe. But Karmabai loved Him as a mother loves her child.
 
-Her story: [Karmabai’s khichari](/stories/karmabais-khichari)
+Her stories: [My Lord is waiting](/stories/my-lord-is-waiting), [The child who waited](/stories/the-child-who-waited) and [Karmabai’s khichari](/stories/karmabais-khichari)
 
 ## Siddhidatri
 
@@ -165,12 +166,12 @@ Her story: [Knead the clay](/stories/knead-the-clay)
 
 *Victory of Light over Darkness*
 
-![Vena Bai](saint:sri-vena-bai-swami)
+![Venabai](saint:sri-vena-bai-swami)
 
 Dussehra, also known as Vijayadashami, marks the culmination of the nine days of Navaratri and celebrates Goddess Durga’s victory over the demon Mahishasura, as well as Lord Rama’s triumph over Ravana. It signifies the victory of good over evil, dharma over adharma, and divine light over ignorance. Beyond these sacred stories, Dussehra invites us to turn within, overcome the qualities that distance us from God, and allow divine love to triumph in our hearts.
 
 By surrendering our pride, fear and attachments, we create space for humility, love and bhakti to flourish. The greatest victory is when God’s love triumphs within our hearts, guiding us closer to Him through complete surrender.
 
-For Vena Bai, remembrance of Shri Ram was the very essence of spiritual life. Through her abhangs, kirtans and teachings, she encouraged others to make the Divine Name the center of their lives. Her words remind us that sincere remembrance, offered with love and bhakti, can transform the heart and bring us closer to God.
+For Venabai, remembrance of Shri Ram was the very essence of spiritual life. Through her abhangs, kirtans and teachings, she encouraged others to make the Divine Name the center of their lives. Her words remind us that sincere remembrance, offered with love and bhakti, can transform the heart and bring us closer to God.
 
 Her story: [Twenty-five questions](/stories/twenty-five-questions), and her life, told as an essay: [A heart drawn to Sri Ram](/journal/a-heart-drawn-to-sri-ram)

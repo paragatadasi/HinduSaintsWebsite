@@ -1,5 +1,5 @@
 ---
-status: draft
+status: published
 title: "One with *the Mother*"
 subtitle: "When Sri Ramakrishna was ill, Sri Sarada Devi saw Ma Kali before her, and the goddess’s neck was bent."
 form: read

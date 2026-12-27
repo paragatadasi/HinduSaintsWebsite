@@ -24,7 +24,7 @@ Many believed him to be an incarnation of Hanuman himself.
 
 ![Sri Anandamayi Ma](saint:sri-anandamoyi-ma)
 
-Baba also had a sweet relationship with Anandamayi Ma, whose gentle radiance drew saints, seekers, and even world leaders. Once, he turned to everyone in his ashram and declared, “You people can’t feed me or take care of me. I’m going to Ma. She’ll feed me.” He promptly set out for Ma’s ashram.
+Baba had a sweet relationship with Anandamayi Ma, whose gentle radiance drew saints, seekers, and even world leaders. Once, he turned to everyone in his ashram and declared, “You people can’t feed me or take care of me. I’m going to Ma. She’ll feed me.” He promptly set out for Ma’s ashram.
 
 The whole journey, he kept repeating, “She’ll feed me. I’m going to see Ma. She’ll feed me.”
 

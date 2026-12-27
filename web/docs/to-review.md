@@ -7,11 +7,12 @@ What came up while building, for the people who can answer it. A slug leads to i
 
 ### Before a draft is published
 
-The team approved the profiles and the connections on 25 December 2026. Since the 26th it has approved 23 stories, 3 films,
-13 essays, 3 collections, one pilgrimage, 25 places, 8 traditions, 17 circles, 25 sayings, and the lives of five Sikh Gurus and
-of Sanatana Goswami.
-Still drafts: 35 stories, 7 films, 15 essays, 10 collections, 1 pilgrimage, 3 places, 5 traditions and 1 circle, and the
-pictures of 27 more places and 5 more traditions. Other drafts wait in `content/later/`.
+The team approved the profiles and the connections on 25 December 2026. Since the 26th it has approved 34 stories, 5 films, 20
+essays, 7 collections, one pilgrimage, 25 places, 8 traditions, 17 circles, 25 sayings, and the lives of five Sikh Gurus and of
+Sanatana Goswami.
+Still drafts: 27 stories, 5 films, 8 essays, 6 collections, 1 pilgrimage, 3 places, 5 traditions and 1 circle, and the
+pictures of 27 more places and 5 more traditions. Other drafts wait in `content/later/`. The echoes of
+`content/editorial/echoes.json` have not been read by the team either.
 
 The editors read, change and approve them on a review page outside this repository. What they change comes back into
 `content/editorial/`, and what they approve becomes `published`. The questions below stand on that page, too.
@@ -31,17 +32,15 @@ traditions rest on our posts and on the sources below each text. What has to be 
 on the review page. This concerns more than one text:
 
 - **Translations without a translator, and words without a book.** About forty verses, songs and sayings. A post can leave
-  that open, a website should name them. The longest are the play in `the-cintamani-jewel` and the poems of Andal and Akka
-  Mahadevi. The dialogues of `a-lifetime-of-loving-service` and `at-the-gurus-feet` wait in `content/later/` for the same reason,
+  that open, a website should name them. The longest are the poems of Andal and Akka Mahadevi, and the play in `the-cintamani-jewel`:
+  it was taken from an English *Sri Vidagdha Madhava* of 466 pages, whose translator we do not know. The dialogues of `a-lifetime-of-loving-service` and `at-the-gurus-feet` wait in `content/later/` for the same reason,
   together with the collection on the six Goswamis.
-- **One passage tells of somebody who wants to end their life:** in `the-man-and-his-mission`. The one in the life of
-  `sanatana-goswami` has been approved.
-- **Approved, and a question about a fact is still open:** `the-18-siddhars` (the Muycas, or Muisca, lived in what is now
-  Colombia, not in Chile), `disciples-of-mahavatar-babaji` (the dates of Swami Dharamraj do not add up),
+- **Approved, and a question about a fact is still open:** `disciples-of-mahavatar-babaji` (the dates of Swami Dharamraj do not
+  add up),
   `the-ones-who-found-him-in-his-name` (was Krishna Das Babaji initiated as Sadhikananda or as Swadhikarananda Das?),
   `in-the-shelter-of-the-name` (when the prostitute was sent to Haridasa Thakur), and the story `generations-of-grace` (how many
   books there are, and who Master E.K. is), which the team wants to leave as it is for now.
-- **Sivananda or Shivananda,** Kolkata or Calcutta, Vena Bai or Venabai: the texts follow their posts.
+- **Sivananda or Shivananda,** Kolkata or Calcutta: the texts follow their posts.
 - **What our own texts tell in two ways:** how often Morya Gosavi walked to Morgaon, where Chaitanya Mahaprabhu was born, on
   which day Swami Vijnanananda passed away (25 April 1938, not the 5th).
 
@@ -76,11 +75,11 @@ the review page, each with everybody who belongs to it:
 
 The archive names few members, and often not the founder. On 27 December 2026, 117 memberships were added in 19 traditions, each
 because our own text, an approved connection or circle, or a source says so (`saints` in the note of a tradition, `traditions` in
-the note of a saint). *Sri Sampradaya* went into *Sri Vaishnava*. Everybody who is new stands on the team's review page with the
-reason, under "Who belongs where". The team still has to decide:
+the note of a saint). *Sri Sampradaya* went into *Sri Vaishnava*, on this site only: the CMS still has both. Everybody who is new
+stands on the team's review page with the reason, under "Who belongs where". With the team's yes, 87 of them went into the CMS on
+the same day, none as the saint's main tradition. The CMS lacks the others: it has no *Ramakrishna Order*, and no entry for people
+who are only known by name here. The team still has to decide:
 
-- **Traditions that may be one:** Akhil Bharat Jaiguri and Jaiguru Sampradaya, both founded by Sitaramdas Omkarnath. Nath
-  Tradition, Sarla Bet Nath Tradition and Nath Sampradaya.
 - **Dattatreya tradition:** do Shirdi Sai Baba, Gagangiri Maharaj, Sorakaya Swami, Sevagiri Maharaj and Mekan Dada belong to it?
   They are in the circle, and no text names a teacher of this line.
 - **Avadhoot Sampradaya:** is it a line, or everybody whom our texts call an avadhoot?
@@ -152,8 +151,8 @@ These need a change in the database of the live site, not here.
   wandering monk", "Calcutta or Master Mahasaya", "Addya Peth/ Chittagong OR Calcutta?".
 - **Places listed more than once,** which divides their saints: Puri five times, Pune, Navadwip, Bangalore and Bengaluru,
   Burdwan and Bardwan. "Puri/Navadwip" and "Rajkot / Virpur" are two towns each.
-- **211 of 272 places have no position,** so the map cannot show them. 227 have no region, and 218 no picture. 16 of the
-  34 traditions have no picture either. Most of them have one saint.
+- **211 of 272 places have no position,** so the map cannot show them. 227 have no region, and 218 no picture. 13 of the
+  31 traditions have no picture either. Most of them have one saint.
 - **Lives:** 219 of the 250 saints have a full biography and 30 only a short account. `sri-surendra-prashad-pandey` has
   neither.
 - **Links:** 9 of 46 sources answer "not found", and four more could not be reached.
@@ -186,16 +185,25 @@ picture has to be found.
 
 ## For the designer
 
-- **The posters** of stories, collections and essays were made on 26 December 2026. 34 of the 115 show a saint: 25 photographs,
-  five old prints, two paintings and two drawings, all of them existing pictures, cut out and printed in one or two inks. Four
-  show Krishna, Ganesha and the Divine Mother. The objects and animals on the others were painted with an image model. `kind`,
-  `credit`, `origin` and `note` in `content/art.json` say which is which.
+- **The posters** of stories, collections and essays were made on 26 and 27 December 2026. 37 of the 112 show a saint: 27
+  photographs, four old prints and six paintings or drawings, all of them existing pictures, cut out and printed in one or two
+  inks. Who made those of Akka Mahadevi (`akka-mahadevis-road`) and Venabai (`twenty-five-questions`) is not noted, and both may
+  come from an image model. Ten show God or His companions. Six of these were painted with an image model after our own posts, and
+  somebody who knows the murtis should look at them: Jagannath (`karmabais-khichari`), Vitthala (`his-dearest-companion`), Ganesha
+  (`tales-from-chinchwad`), Krishna (`the-cintamani-jewel`), Lalita (`the-companions-of-divine-love`) and three friends of Radha
+  (`gopis-sakhis-and-manjaris`). So should they at Ballaleshwar on the picture of the Ganapatyas, whose arch and river are
+  invented. The objects and animals on the others were painted with an image model, too. `kind`, `credit`, `origin` and `note` in
+  `content/art.json` say which is which.
+- **The same picture twice:** three portraits stand on two posters each: Shirdi Sai Baba (`the-sai-tradition`,
+  `two-rupees-from-akkalkot`), Mahavatar Babaji (`the-kriya-yoga-tradition`, `babajis-promise`) and Mayamma (`avadhoots`,
+  `a-miracle-by-the-roadside`). No two saints share one, and no place shares its print with a tradition.
 - **The two pictures of the Divine Mother** (`navaratri`, `the-nine-nights-of-the-mother`) are posters of the organization, 1920
   pixels wide, with their text and logo taken away. Where the logo lay on the tip of a crown, the tip was completed from its own
   other half. The files without text would be better. Who drew Mataji (`women-of-kriya`) is not noted.
-- **The other new pictures** were painted with an image model on the same day, after the prints of the study: 2 essays, 64
-  prints of places and traditions, the night sea. No saint is portrayed in them. The prints of real places need the eye of
-  somebody who knows them. Belur Math was corrected, because the study's print showed another building.
+- **The other new pictures** were painted with an image model on 26 and 27 December 2026, after the prints of the study: 2 essays,
+  70 prints of places and traditions, the night sea. No saint is portrayed in them. The prints of real places need the eye of
+  somebody who knows them, and the drum of the Gaudiya Vaishnavas that of somebody who plays the *khol*. Belur Math was corrected,
+  because the study's print showed another building.
 - **The ten painted places of *Step Inside*** (`public/art/rooms/`) were made with an image model: four came with the final
   design, and six were painted on 26 December 2026, after photographs of the real places. The saints are seen from behind, and
   no face was painted. The calm water before each of them belongs to the composition, not to its geography: Kainchi lies on a
@@ -205,10 +213,11 @@ picture has to be found.
 - **The pictures of both pilgrimages** (`public/art/ashtavinayak/`, `public/art/twelve-forests/`) came with the final design
   and were made with an image model. The eight murtis and the twelve lilas are on the review page, for somebody who knows their
   faces, hands and ornaments. The temples are simplified, and the groves are no real places.
-- **Pages of our posts,** 375 of them, stand below the opening of 32 stories and essays. For whoever has their files: page 13
-  of `generations-of-grace` bears the name of the wrong saint (its text is about Ragam Rama Picchayya Garu), page 1 of
-  `the-tree-who-danced` the old title. Pages out of longer posts carry the count of their post ("5/12"). Misprints:
-  `tales-from-chinchwad` 5 ("wsorshipped"), `the-18-siddhars` 10 ("Muycas of Chile"), the one on Dattatreya 13 ("Dattareya").
+- **Pages of our posts,** 380 of them, stand below the opening of 33 stories and essays. Misprints on 47 of them were corrected
+  on 27 December 2026, in the letters of the page itself, and page 13 of `generations-of-grace` is a new one from the team. The
+  files of the posts still have the old words, so whoever uses them again has to correct them there: the review page lists every
+  one. Page 1 of `the-tree-who-danced` still bears the old title, and pages out of longer posts carry the count of their post
+  ("5/12"). Three facts on them stay as they are ([decisions.md](decisions.md), "For the launch").
 - **Photographs in *Sit with me*** have 600 pixels or more on their shorter side. The smallest are those of Mirra Alfassa, Sarada
   Devi, Narayan Maharaj, Bholanath and Ramana Maharshi. The one of Sitaramdas Omkarnath cuts off the top of his hair, and no
   better one was found. The one of Hazrat Babajan is the scan of a printed page, so its dots can be seen from near. A sharper one

@@ -83,7 +83,7 @@ source:
   note: The life story follows slides 3–13. The headings are reading aids. The cover gives 1838 as the birth year. The precise date and accounts of Baba’s early life vary. Slide 6 prints 1958. The original caption corrects the year of Baba’s permanent return to Shirdi to 1858. The slide is preserved as printed.
 ---
 
-His teachings were a unique blend of Hindu and Muslim philosophies. He did not identify strictly with one religion but instead preached a universal message of love, compassion, and unity. His approach was deeply spiritual, urging people to look beyond external differences and focus on the inner divinity of all beings.
+Shirdi Sai Baba’s teachings were a unique blend of Hindu and Muslim philosophies. He did not identify strictly with one religion but instead preached a universal message of love, compassion, and unity. His approach was deeply spiritual, urging people to look beyond external differences and focus on the inner divinity of all beings.
 
 ## The village of Pathri
 

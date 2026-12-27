@@ -3,7 +3,7 @@ status: published
 name: Nanasaheb Chandorkar
 page: false
 shortName: Nana
-summary: The devotees remembered Nana for both his knowledge of Sanskrit and his devotion to the fakir at Shirdi.
+summary: Devotees remembered Nana for both his knowledge of Sanskrit and his devotion to Shirdi Sai Baba.
 portrait: /art/portraits/nanasaheb-chandorkar.webp
 source:
   title: Hindu Saints, 7 October 2026

@@ -5,6 +5,8 @@ import { sentences } from "@/lib/library/text";
 /** On Instagram, lines with nothing but points or dashes keep paragraphs apart. */
 const DIVIDER = /^[\s.·•_\-–—⠀]*$/;
 const HASHTAGS = /(?:^|\s)#[^\s#]+/g;
+/** What points to another post leads nowhere here: "(check back tomorrow to learn more about her husband)", "Stay tuned for some reels!" */
+const OTHER_POSTS = /\s*\([^()]*\b(?:yesterday|tomorrow)\b[^()]*\)|^stay tuned\b.*/gi;
 /** About the slides, which are not shown here. */
 const NOTE = /^(?:correction|clarification)\b/i;
 
@@ -12,7 +14,7 @@ const NOTE = /^(?:correction|clarification)\b/i;
 export function firstLines(caption: string, most = 340): string[] {
   const all = caption
     .split("\n")
-    .map((line) => (DIVIDER.test(line) ? "" : line.replace(HASHTAGS, "").replace(/\s+/g, " ").trim()))
+    .map((line) => (DIVIDER.test(line) ? "" : line.replace(HASHTAGS, "").replace(OTHER_POSTS, "").replace(/\s+/g, " ").trim()))
     .join("\n")
     .split(/\n{2,}/)
     .map((paragraph) => paragraph.trim())

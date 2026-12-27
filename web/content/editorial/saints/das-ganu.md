@@ -2,7 +2,7 @@
 status: published
 name: Das Ganu
 page: false
-summary: Through kirtan, Das Ganu carried stories of Baba to people who had never set foot in Shirdi.
+summary: Through kirtan, Das Ganu carried stories of Sai Baba to people who had never set foot in Shirdi.
 portrait: /art/portraits/das-ganu.webp
 source:
   title: Hindu Saints, 7 October 2026

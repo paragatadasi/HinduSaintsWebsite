@@ -14,9 +14,9 @@ source:
   note: From the carousel, slides 6–8, lightly edited
 ---
 
-In December 1923, while walking on Thambu Chetty Street in Madras, Pamban Swamigal was struck by a *jatka* cart and his ankle was severely fractured. At the General Hospital, doctors declared that the leg would need to be amputated. Swamigal remained completely calm, saying only, “Let them do what they want to do,” and continued his prayer to Lord Murugan.
+In December 1923, while walking on Thambu Chetty Street in Madras, the Tamil saint-poet Pamban Swamigal was struck by a *jatka* cart and his ankle was severely fractured. At the General Hospital, doctors declared that the leg would need to be amputated. Swamigal remained completely calm, saying only, “Let them do what they want to do,” and continued his prayer to Lord Murugan.
 
-His devotee, Chinnaswamy Jothidar, stood by his bedside reciting his guru’s *Shanmuga Kavacham* with deep faith. During meditation, he saw Murugan’s Vel entering the broken ankle and healing it.
+His devotee, Chinnaswamy Jothidar, stood by his bedside reciting his guru’s hymn of protection, the *Shanmuga Kavacham*, with deep faith. During meditation, he saw Murugan’s Vel entering the broken ankle and healing it.
 
 On his eleventh day in hospital, Pamban Swamigal himself saw two peacocks dancing in the sky and Lord Murugan appearing as a small child beside him.
 

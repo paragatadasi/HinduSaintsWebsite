@@ -1,6 +1,7 @@
 ---
 status: published
 title: "Let me *serve*"
+about: Pundalik and Eknath
 opening: "Great saints make the same remarkable plea: to serve the servants of the servants of the Lord."
 ground: sky
 picture: /art/posters/essays/let-me-serve.webp

@@ -15,7 +15,7 @@ source:
   note: From the carousel, slides 3–7, lightly edited
 ---
 
-While Pandharpur echoed with the chants of “Vitthala, Vitthala,” Narahari’s heart resounded only with “Namah Shivaya.”
+While Pandharpur, the sacred town of Lord Vitthala, echoed with the chants of “Vitthala, Vitthala,” the goldsmith Narahari’s heart resounded only with “Namah Shivaya.”
 
 Narahari never once visited the Vitthala–Rukmini temple, nor would he even look at the top of the temple.
 

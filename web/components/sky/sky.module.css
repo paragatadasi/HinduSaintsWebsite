@@ -106,6 +106,24 @@
   opacity: 0.44;
 }
 
+/* Whoever waits at the edge of a circle belongs to the dark around it. Those who are connected with the middle come out of it a little. */
+[data-outside] .disc {
+  --ring: color-mix(in srgb, var(--thread) 45%, var(--deep));
+}
+
+[data-outside="far"] .disc::after {
+  opacity: 0.6;
+}
+
+[data-outside="near"] .disc::after {
+  opacity: 0.34;
+}
+
+[data-outside][data-lit] .disc {
+  --ring: var(--thread);
+}
+
+[data-outside][data-lit] .disc::after,
 .face:focus-visible .disc::after {
   opacity: 0;
 }
@@ -303,8 +321,27 @@
 }
 
 /* The thread of somebody new waits until their face has nearly arrived. */
-.thread[data-new] {
+.thread[data-new],
+.stage[data-moved] .leading > * {
   animation: kindle var(--slow);
+}
+
+/* They lead out of a circle, to whoever waits at the edge. */
+.leading > * {
+  --light: 0.2;
+  transition: --light var(--calm);
+}
+
+.leading > [data-own] {
+  --light: 0.5;
+}
+
+.stage[data-looking] .leading > :not([data-lit]) {
+  --light: 0.1;
+}
+
+.leading > [data-lit] {
+  --light: 1;
 }
 
 @keyframes kindle {

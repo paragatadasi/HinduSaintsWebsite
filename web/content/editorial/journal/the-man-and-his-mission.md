@@ -1,5 +1,5 @@
 ---
-status: draft
+status: published
 title: "The man *and his mission*"
 about: Shirdi Sai Baba
 opening: At the heart of the Sai tradition is Shirdi Sai Baba himself.
@@ -15,8 +15,6 @@ source:
   href: "https://www.instagram.com/p/DeJ1NQODVAy/"
   note: The carousel, lightly edited
 ---
-
-Though [Shirdi Sai Baba](/saints/sri-shirdi-sai-baba) left his body over a century ago, he never left his devotees.
 
 ## Baba
 

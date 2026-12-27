@@ -9,7 +9,7 @@ import { arrange, chartOf, COMPACT, LINE, nextIn, TO_NAME, WIDE } from "./arrang
 import { heartOf, onward, stepsFrom, tiesOf, wayBetween } from "./network";
 import { isShown, overview } from "./overview";
 import { assertRoom, live, preview, type Side } from "./testing";
-import { bondOf, bondWith, recordedAs } from "./words";
+import { bondOf, bondWith, inBrief, recordedAs } from "./words";
 
 /** The sky around everybody, on a phone and on a laptop. Several tests look at it, so it is reckoned once. */
 const skies = [live, preview].flatMap((stage) => [COMPACT, WIDE].flatMap((shape) => [...stage.ties.keys()].map((middle) => ({ middle, shape, ties: stage.ties, sky: arrange({ ...stage, middle }, shape) }))));
@@ -125,6 +125,17 @@ test("the way between two lives goes from one to the next", () => {
   assert.equal(wayBetween(tiesOf([{ between: ["one", "two"], kind: "meeting" }, { between: ["three", "four"], kind: "meeting" }]), "one", "four"), undefined);
   // Two ways lead to Godavari Mata, through Upasani Maharaj and through Meher Baba. Both ends tell the same.
   assert.deepEqual(wayBetween(ties, "sri-shirdi-sai-baba", "sri-godavari-mata"), wayBetween(ties, "sri-godavari-mata", "sri-shirdi-sai-baba")!.toReversed());
+});
+
+test("a way over others is told in a few words at every stop", () => {
+  const { ties, relations } = preview;
+  const way = wayBetween(ties, "sri-shirdi-sai-baba", "sri-hazrat-babajan")!;
+  assert.deepEqual(way.slice(1).map((slug, index) => inBrief(ties.get(way[index])!.get(slug)!)), ["Meher Baba lay down before Sai Baba in Shirdi.", "Meher Baba traced his awakening to Babajan’s kiss."]);
+  for (const relation of relations) {
+    const words = inBrief(relation);
+    assert.ok(words.length <= 60 && /[.”]$/.test(words), `${relation.between.join(" and ")}: ${words}`);
+  }
+  assert.equal(inBrief({ kind: "teacher" }), "Teacher and devotee.");
 });
 
 test("the faces beside the words lead on, and never back to whom somebody came from", () => {

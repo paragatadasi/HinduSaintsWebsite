@@ -9,7 +9,8 @@ let opened = 0;
 /** Whether the way back leads to a page of this site. Older iPhones cannot say so themselves. */
 export const cameFromHere = () => window.navigation?.canGoBack ?? opened > 0;
 
-const isShown = (element: Element | null | undefined) => element && element !== document.body && element.getClientRects().length > 0;
+const isShown = (element: Element | null | undefined) =>
+  element && element !== document.body && element.getClientRects().length > 0 && getComputedStyle(element).visibility === "visible";
 
 /**
  * Whoever opens a page with the keyboard goes on from its beginning, and after the way back from the link they had

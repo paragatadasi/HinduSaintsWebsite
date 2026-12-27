@@ -1,5 +1,5 @@
 ---
-status: draft
+status: published
 title: "The bus she did *not take*"
 subtitle: "She had no money for the ticket, and a man who looked like a beggar invited her for tea."
 form: read
@@ -22,7 +22,7 @@ Born into poverty in [Maharashtra](/places/maharashtra) in 1948, Sindhutai endur
 
 She eventually dedicated herself to abandoned children, offering them the love and security she had so painfully missed.
 
-There is one remarkable story of Mai being refused entry to a bus because she had no money. A man who appeared to be a beggar then invited her for tea, remembering her singing Krishna bhajans at a temple. Mai stepped off the bus to accept his invitation.
+There is one remarkable story of Mai being refused entry to a bus because she had no money. A man who appeared to be a beggar then invited her for tea, remembering her singing Krishna bhajans at a temple. Mai accepted his invitation.
 
 According to the account, the bus was then struck by lightning, and everyone aboard died.
 
@@ -46,6 +46,6 @@ Mai’s words reflect the courage and faith with which she faced life. She gave 
 
 She reminds us that a small act of kindness, offered with genuine love, can become the beginning of hope for someone who has none.
 
-Skandamata, the Devi of the fifth night of Navaratri, represents divine motherhood: love that protects, nurtures and helps others flourish.
+Skandamata, the Devi of [the fifth night of Navaratri](/journal/the-nine-nights-of-the-mother#skandamata), represents divine motherhood: love that protects, nurtures and helps others flourish.
 
 Sri Sindhutai Sapkal reflected these qualities through her selfless care for thousands of children. Though she endured rejection and hardship, she became a source of refuge, dignity and hope for those who had been abandoned. Her life teaches us that motherhood is also expressed through service, forgiveness and unconditional love. May we honor the Divine Mother not only through prayer, but by becoming a source of compassion and strength for others.

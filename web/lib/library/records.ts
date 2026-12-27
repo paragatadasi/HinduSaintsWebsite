@@ -76,7 +76,7 @@ export type Profile = Saint & {
 };
 
 /** Everything that is told about a saint, a place or a tradition: two posters to begin with, and the rest. */
-export type Told = { first: Reading[]; rest: Reading[] };
+export type Told = { first: Array<Reading & { text: Text }>; rest: Reading[] };
 
 /** A quiet way into something that is not a text: a room to sit in, a pilgrimage or one of its stops, the map. */
 export type Door = {
@@ -106,7 +106,7 @@ export type Reading = {
   kind: "Story" | "Film" | "Journal" | "Collection";
   /** In two voices: "Keep Shama *with you*". */
   title: string;
-  /** The small line on its poster: whose story it is, or that it is a collection. */
+  /** The small line on its poster: whom it is about, or that it is a collection. Beside other kinds it says what it is (lib/design/poster-label.ts). */
   over?: string;
   /** What a touch promises: "Read the story", "Watch · 1:06", "Open the collection". */
   promise: string;
@@ -117,7 +117,7 @@ export type Reading = {
   draft: boolean;
 };
 
-/** Anything in the library as one line of a list, ready for <Entry>: what answers a text, or what a search has found. */
+/** Anything in the library as one line of a list, ready for <Entry>: what a pilgrimage leads on to, or what a search has found. */
 export type Line = {
   href: Route;
   title: string;
@@ -128,16 +128,30 @@ export type Line = {
   portrait?: Portrait;
 };
 
+/** What the search in the header knows of a record: what it is called and what it has to do with, but no word that stands only in its text. */
+export type Name = Pick<Line, "href" | "over"> & Partial<Pick<Line, "ground" | "picture" | "portrait">> & { title: string; names?: string[]; about?: string[] };
+
 /** Who and what a text is about. */
 export type Around = { saints: Saint[]; places: Place[]; traditions: Tradition[] };
 
 export type Film = Omit<FilmNote, "still"> & { still: Picture };
 
+/** Another text in which something alike happens, and what the two share. */
+export type Echo = { reading: Reading; words: string };
+
 /** What stories and essays have in common. */
 /** `host` is whoever can be sat with after it, where it is clear whom it tells of. */
-export type Essay = Reading & Around & { text: Text; slides: Picture[]; echoes: Line[]; collections: Reading[]; host?: Saint; doors?: Doors; sources: Source[]; posted?: string };
+export type Essay = Reading & Around & { text: Text; slides: Picture[]; echoes: Echo[]; collections: Reading[]; host?: Saint; doors?: Doors; sources: Source[]; posted?: string };
 export type Story = Essay & { film?: Film };
-export type Collection = Reading & Around & { text: Text; essays: Essay[]; stories: Story[]; doors?: Doors; sources: Source[] };
+export type Collection = Reading & Around & {
+  text: Text;
+  essays: Essay[];
+  stories: Story[];
+  /** "Day 1" and the slugs of what belongs to it (lib/design/poster-label.ts). */
+  steps: Array<{ name: string; of: string[] }>;
+  doors?: Doors;
+  sources: Source[];
+};
 
 export type Place = Ref & {
   /** "Maharashtra" */
@@ -224,6 +238,8 @@ export type Relation = {
   as?: Record<string, string>;
   /** The answer to "What connects these two?" */
   account?: string;
+  /** The same in a few words. */
+  brief?: string;
   source?: Source;
 };
 export type Circle = { slug: string; title: string; note?: string; heart?: string; major?: boolean; saints: string[] };

@@ -4,7 +4,7 @@ title: "Twenty-five *questions*"
 subtitle: "Samarth Ramdas asked a young widow whether she understood her book, and she had some questions for him."
 form: read
 ground: rose
-picture: /art/posters/stories/twenty-five-questions.webp
+picture: /art/posters/stories/twenty-five-questions-2.webp
 saints: [sri-vena-bai-swami, sri-samarth-ramdas]
 traditions: [ramdasi-sampradaya]
 posted: 2026-03-02
@@ -14,7 +14,7 @@ source:
   note: From the carousel, slides 3–5, lightly edited
 ---
 
-In seventeenth-century Maharashtra, widowhood meant a life of austerity and silence. But Vena Bai, widowed as a girl, turned inward, not in despair but in devotion. She immersed herself in chanting the Divine Name and studying sacred scriptures. Her sorrow became her doorway to God.
+In seventeenth-century Maharashtra, widowhood meant a life of austerity and silence. But Venabai, widowed as a girl, turned inward, not in despair but in devotion. She immersed herself in chanting the Divine Name and studying sacred scriptures. Her sorrow became her doorway to God.
 
 One day, Samarth Ramdas came to her home seeking alms. He found her deeply absorbed in reading the Eknathi Bhagavata.
 

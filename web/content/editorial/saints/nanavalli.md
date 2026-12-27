@@ -2,7 +2,7 @@
 status: published
 name: Nanavalli
 page: false
-summary: When Nanavalli asked to sit in Baba’s place, Baba quietly stepped aside.
+summary: When Nanavalli asked to sit in Shirdi Sai Baba’s place, Baba quietly stepped aside.
 portrait: /art/portraits/nanavalli.webp
 source:
   title: Hindu Saints, 7 October 2026

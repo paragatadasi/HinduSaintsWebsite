@@ -1,10 +1,10 @@
 ---
-status: draft
+status: published
 title: "The Cintamani *jewel*"
 subtitle: "Old Mukhara wants Krishna out of the garden, and Lalita has a trick ready."
 form: read
 ground: plum
-picture: /art/posters/stories/the-cintamani-jewel.webp
+picture: /art/posters/stories/the-cintamani-jewel-2.webp
 slides: /art/slides/the-cintamani-jewel
 posted: 2026-10-05
 saints: [rupa-goswami]
@@ -14,6 +14,8 @@ source:
   title: Hindu Saints, 5 October 2026
   href: "https://www.instagram.com/p/DeHZYl-DRMl/"
   note: The carousel, lightly edited
+sources:
+  - title: Rupa Goswami, Vidagdha-Madhava, in English translation
 ---
 
 In this sweet scene from the *Vidagdha-Madhava*, [Rupa Goswami](/saints/rupa-goswami)’s magical play about Krishna’s lilas in Vrindavan, Krishna comes in the evening to a garden where Radha is with Her friends Lalita and Vishakha and Her grandmother, old Mukhara.

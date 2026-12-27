@@ -17,11 +17,12 @@ import type { Around, Circle, Collection, Essay, Gathering, Line, Pilgrimage, Pl
 import type { DateOf, Ground, Picture, RelationKind, Source } from "./schema";
 import { sittingOf, type Sitting } from "./sitting";
 import { clock, everyOne, firstWords, inAlphabet, minutesFor, plainText, sentences, withNotes } from "./text";
+import { reworded } from "./wording";
 
 export type Library = ReturnType<typeof buildLibrary>;
 type Shelves = ReturnType<typeof readShelves>;
 
-export function buildLibrary(drafts = isPreview, { archive, editorial, art: described, namesakes = {} }: Omit<Shelves, "namesakes"> & Partial<Shelves> = readShelves()) {
+export function buildLibrary(drafts = isPreview, { archive, editorial, art: described, namesakes = {}, wording = [] }: Omit<Shelves, "namesakes" | "wording"> & Partial<Shelves> = readShelves()) {
   const shown = <T extends { status: "draft" | "published" }>(records: T[]) => records.filter(({ status }) => drafts || status === "published");
   const art = (src: string): Picture => {
     if (!described[src]) {
@@ -50,7 +51,7 @@ export function buildLibrary(drafts = isPreview, { archive, editorial, art: desc
 
   // Published records say who somebody is. Notes add to them, and introduce people the archive does not have.
   const notes = new Map([...shown(editorial.saints), ...(drafts ? editorial.saintDrafts : [])].map((note) => [note.slug, { ...note, words: note.words?.filter(({ status }) => drafts || status !== "draft").map((said) => ({ ...said, source: toName(said.source) })) }]));
-  const records = new Map(archive.saints.map((record) => [record.slug, record]));
+  const records = new Map(reworded(archive.saints, wording).map((record) => [record.slug, record]));
   // Whoever can be sat with. `photograph: portrait` says that the portrait is a photograph itself, often the one of the archive.
   const sittings = new Map([...notes.values()].flatMap(({ slug, photograph, portrait, words }): Array<[string, Sitting]> => {
     const file = photograph === "portrait" ? portrait : photograph;
@@ -92,10 +93,13 @@ export function buildLibrary(drafts = isPreview, { archive, editorial, art: desc
   const saints = new Map(everybody.toSorted((left, right) => left.sortName.localeCompare(right.sortName, "en")).map((saint) => [saint.slug, saint]));
   const pick = <T>(shelf: Map<string, T>, slugs: string[]) => slugs.flatMap((slug) => shelf.get(slug) ?? []);
 
+  // An approved text may lead to one that nobody has approved yet. Until then its words stand there without the link.
+  const waits = new Set(drafts ? [] : waitingIn(editorial, archive));
+  const approved = (markdown: string) => markdown.replace(/(?<!!)\[([^\]]*)\]\((\/[^)\s]*)\)/g, (link, words: string, to: string) => (waits.has(to.split(/[?#]/)[0]) ? words : link));
   // Whoever a text names for the first time is linked, unless the name belongs to somebody else in it (content/namesakes.json).
   const link = linkerFor([...saints.values()], [...names.places.values()].map((name) => name.split(",")[0]));
   const text = (markdown: string, address: string, { not = [], ...named }: Named = {}): Text => ({
-    markdown: link(markdown, { ...named, not: [...not, ...Object.keys(namesakes[address] ?? {})] }),
+    markdown: link(approved(markdown), { ...named, not: [...not, ...Object.keys(namesakes[address] ?? {})] }),
     chapters: chaptersOf(markdown),
     minutes: minutesFor(markdown),
     saints: Object.fromEntries(everyOne(markdown, /\]\(saint:([^)\s]+)\)/g).flatMap((slug) => (saints.has(slug) ? [[slug, saints.get(slug)!]] : []))),
@@ -146,6 +150,8 @@ export function buildLibrary(drafts = isPreview, { archive, editorial, art: desc
 
   const around = (note: { saints: string[]; places: string[]; traditions: string[] }): Around => ({ saints: pick(saints, note.saints), places: pick(places, note.places), traditions: pick(traditions, note.traditions) });
 
+  /** Whom a poster is about: the name an editor has given it, or else the first of its saints. */
+  const nameOn = ({ about, saints: [first] }: { about?: string; saints: string[] }) => about ?? (labelOf(saints.get(first)?.shortName ?? "") || undefined);
   // Readings name each other, so all of them are made before they are connected.
   const stories = new Map(shown(editorial.stories).toSorted((left, right) => inAlphabet(left.title, right.title)).map((note): [string, Story] => [note.slug, {
     ...around(note),
@@ -153,7 +159,7 @@ export function buildLibrary(drafts = isPreview, { archive, editorial, art: desc
     href: `/stories/${note.slug}` as Route,
     kind: note.form === "watch" ? "Film" : "Story",
     title: note.title,
-    over: note.about ?? (labelOf(saints.get(note.saints[0])?.shortName ?? "") || undefined),
+    over: nameOn(note),
     promise: note.form === "watch" ? `Watch · ${clock(note.film!.seconds)}` : "Read the story",
     opening: note.subtitle ?? firstWords(note.body),
     ground: note.ground,
@@ -173,7 +179,7 @@ export function buildLibrary(drafts = isPreview, { archive, editorial, art: desc
     href: `/journal/${note.slug}` as Route,
     kind: "Journal",
     title: note.title,
-    over: note.about ?? "Essay",
+    over: nameOn(note),
     promise: "Read the essay",
     opening: note.opening,
     ground: note.ground,
@@ -201,6 +207,7 @@ export function buildLibrary(drafts = isPreview, { archive, editorial, art: desc
     text: text(note.body, `/collections/${note.slug}`, { about: note.saints }),
     essays: pick(essays, note.essays),
     stories: pick(stories, note.stories),
+    steps: note.steps,
     sources: sourcesOf(note)
   }]));
   for (const collection of collections.values()) for (const told of [...collection.essays, ...collection.stories]) told.collections.push(collection);
@@ -229,7 +236,7 @@ export function buildLibrary(drafts = isPreview, { archive, editorial, art: desc
     draft: note.status === "draft"
   }]));
 
-  // Everything as one line of a list, by its address. Texts may echo any of it.
+  // Everything as one line of a list, by its address. A pilgrimage may lead on to any of it.
   const lines = new Map<string, Line>([
     ...[...saints.values()].flatMap((saint): Line[] => (saint.href ? [{ href: saint.href, title: leaningName(saint.name), over: "Saint", ground: saint.ground, portrait: saint.portrait }] : [])),
     ...[...stories.values(), ...essays.values()].map((reading): Line => ({ ...lineOf(reading), over: reading.kind === "Film" ? `Film · ${clock((reading as Story).film!.seconds)}` : `${reading.kind} · ${reading.text.minutes} min read` })),
@@ -238,8 +245,15 @@ export function buildLibrary(drafts = isPreview, { archive, editorial, art: desc
     ...[...places.values()].map((place): Line => ({ href: place.href, title: place.name, over: place.region ? `Place · ${place.region}` : "Place", ground: place.ground, picture: place.picture })),
     ...[...traditions.values()].map((tradition): Line => ({ href: tradition.href, title: tradition.name, over: "Tradition", ground: tradition.ground, picture: tradition.picture }))
   ].map((line) => [line.href, line]));
-  for (const note of shown(editorial.stories)) stories.get(note.slug)!.echoes = pick(lines, note.echoes);
-  for (const note of shown(editorial.journal)) essays.get(note.slug)!.echoes = pick(lines, note.echoes);
+  // Of two texts that echo each other both say so, once both of them and the echo itself are shown on this stage. What stands
+  // first in the file comes first.
+  const texts = new Map<string, Essay>([...stories, ...essays]);
+  for (const { between, echo } of shown(editorial.echoes)) {
+    const [one, other] = pick(texts, between);
+    if (!other) continue;
+    one.echoes.push({ reading: other, words: echo });
+    other.echoes.push({ reading: one, words: echo });
+  }
   // A collection leads to the pilgrimage of its week. A text leads to the experience it speaks of, or else to the saint it tells
   // of. A pilgrimage waits until it is published.
   const doorsTo = (slug = "") => { const first = EXPERIENCES.some((one) => one.slug === slug && (!one.pilgrimage || pilgrimages.has(slug))) ? entranceTo(slug) : undefined; return first && { first, others: [] }; };
@@ -357,7 +371,7 @@ function relationsOf(saints: Map<string, Saint>, records: Array<{ slug: string; 
   for (const { slug, related } of records) {
     for (const { slug: other, as } of related) relations.set(pair(slug, other), { between: [slug, other], kind: kindOf(as), as: { ...words(slug, other), [other]: as } });
   }
-  for (const { between, kind, account, source } of written) relations.set(pair(...between), { between, kind, as: words(...between), account, source: toName(source) });
+  for (const { between, kind, account, brief, source } of written) relations.set(pair(...between), { between, kind, as: words(...between), account, brief, source: toName(source) });
   return [...relations.values()].filter(({ between }) => between.every((slug) => saints.has(slug)));
 }
 
@@ -397,6 +411,12 @@ function leadFrom(summary = "", life = "") {
 }
 
 const sourcesOf = ({ source, sources }: { source?: Source; sources: Source[] }) => [source, ...sources].flatMap((one) => toName(one) ?? []);
+
+/** The addresses of all drafts. What the archive knows has a page without its note. */
+export function waitingIn({ saints, places, traditions, stories, journal, collections, pilgrimages }: Shelves["editorial"], archive: Shelves["archive"]): string[] {
+  const shelves: Array<[string, Array<{ slug: string; status: string }>, Array<{ slug: string }>?]> = [["saints", saints, archive.saints], ["places", places, archive.places], ["traditions", traditions, archive.traditions], ["stories", stories], ["journal", journal], ["collections", collections], ["experiences", pilgrimages]];
+  return shelves.flatMap(([shelf, notes, known = []]) => notes.filter(({ slug, status }) => status === "draft" && !known.some((record) => record.slug === slug)).map(({ slug }) => `/${shelf}/${slug}`));
+}
 
 /** A text that only repeats its summary is not shown a second time. */
 const saysMore = (body: string, summary = "") => plainText(body) !== plainText(summary);

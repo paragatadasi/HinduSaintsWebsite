@@ -16,7 +16,7 @@ source:
 
 Three Arab men, once in service to the Thakore of Rajkot, left their jobs after a dispute over wages.
 
-On their journey, they hunted birds and carried them in bags. When they reached Virpur, Jalaram invited them to eat. They hesitated; they were Muslims. Jalaram smiled: “In God’s court, there is no caste, no creed.” They ate.
+On their journey, they hunted birds and carried them in bags. When they reached Virpur in Gujarat, where the saint Jalaram gave food to anyone who came, he invited them to eat. They hesitated; they were Muslims. Jalaram smiled: “In God’s court, there is no caste, no creed.” They ate.
 
 Afterwards, Jalaram touched their bags and said softly: “The birds are suffocating.” They opened the bags. The birds, once dead, were alive.
 

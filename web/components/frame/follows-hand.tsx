@@ -1,29 +1,27 @@
 "use client";
 
 import { useEffect } from "react";
+import { whenStill } from "@/components/movement/still";
 
-/** What the style sheets ask, and two conditions that are always and never met. They fit wherever the question stands. */
+/** What the style sheets ask, and a condition that is always met. It fits wherever the question stands. */
 const QUESTION = "(hover: hover)";
 const YES = "(min-width: 0)";
-const NO = "(max-width: 0)";
 
 /**
- * Hover follows the hand, not what a computer says about itself. Some laptops with a touchscreen say that they have no mouse,
- * and then nothing on the site would answer to one. So every style sheet asks as usual, @media (hover: hover), and as soon as
- * a hand shows that the answer was wrong it is given here: a mouse, a trackpad or a pen switches hover on, a finger switches
- * it off. Where the computer is right, as on every phone, nothing is touched. A rule that is written again, even with the same
- * words, makes the browser lay out the whole page, so every sheet is read once and every rule is written only if it changes.
+ * Some laptops with a touchscreen say that they have no mouse, and then no link on the site would answer to one. So every style
+ * sheet asks as usual, @media (hover: hover), and once a mouse has moved it is told yes for as long as the site is open. Where the
+ * computer is right, as on every phone, nothing is touched. A rule that is written again makes the browser lay out the whole
+ * page. So this happens once, when the page rests, and a finger never takes it back.
  */
 export function FollowsHand() {
   useEffect(() => {
-    const computer = matchMedia(QUESTION);
-    const asked = new Map<CSSMediaRule, { question: string; now: string }>();
-    const read = new WeakSet<CSSStyleSheet>();
-    let hovers = computer.matches;
+    if (matchMedia(QUESTION).matches) return;
+    const off = new AbortController(), { signal } = off, read = new WeakSet<CSSStyleSheet>();
+    let hovers = false;
 
     const lookThrough = (rules: CSSRuleList) => {
       for (const rule of rules) {
-        if (rule instanceof CSSMediaRule && rule.media.mediaText.includes(QUESTION)) asked.set(rule, { question: rule.media.mediaText, now: rule.media.mediaText });
+        if (rule instanceof CSSMediaRule && rule.media.mediaText.includes(QUESTION)) rule.media.mediaText = rule.media.mediaText.replace(QUESTION, YES);
         if ("cssRules" in rule) lookThrough(rule.cssRules as CSSRuleList);
       }
     };
@@ -37,31 +35,21 @@ export function FollowsHand() {
           // Some browser extension's own. Nobody may read it.
         }
       }
-      const given = hovers === computer.matches ? QUESTION : hovers ? YES : NO;
-      for (const [rule, { question, now }] of asked) {
-        const text = question.replace(QUESTION, given);
-        if (text === now) continue;
-        rule.media.mediaText = text;
-        asked.set(rule, { question, now: text });
-      }
     };
 
-    const onHand = ({ pointerType }: PointerEvent) => {
-      if ((pointerType !== "touch") === hovers) return;
-      hovers = !hovers;
-      answer();
+    const onMove = async ({ pointerType }: PointerEvent) => {
+      if (hovers || pointerType === "touch") return;
+      hovers = true;
+      removeEventListener("pointermove", onMove, true);
+      await whenStill(signal);
+      if (!signal.aborted) answer();
     };
+    addEventListener("pointermove", onMove, { capture: true, passive: true, signal });
     // The next page brings style sheets of its own. The window never hears of what has loaded, only the document does.
-    const onLoad = ({ target }: Event) => {
-      if (target instanceof HTMLLinkElement && target.sheet && hovers !== computer.matches) answer();
-    };
-    const kinds = ["pointerover", "pointermove", "pointerdown"] as const;
-    for (const kind of kinds) addEventListener(kind, onHand, { capture: true, passive: true });
-    document.addEventListener("load", onLoad, true);
-    return () => {
-      for (const kind of kinds) removeEventListener(kind, onHand, true);
-      document.removeEventListener("load", onLoad, true);
-    };
+    document.addEventListener("load", ({ target }) => {
+      if (hovers && target instanceof HTMLLinkElement && target.sheet) answer();
+    }, { capture: true, signal });
+    return () => off.abort();
   }, []);
   return null;
 }

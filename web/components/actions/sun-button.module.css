@@ -16,10 +16,8 @@
   display: block;
 }
 
-@media (hover: hover) {
-  .sun:hover {
-    scale: 1.045;
-  }
+.sun[data-pointed] {
+  scale: 1.045;
 }
 
 .sun[aria-busy="true"] {

@@ -1,7 +1,7 @@
 ---
 status: draft
 title: "A tender *goodbye*"
-subtitle: "He could no longer walk, but he had himself carried to Anandamayi Ma with a small pot in his hands."
+subtitle: "Sitaramdas Omkarnath could no longer walk, but he had himself carried to Anandamayi Ma with a small pot in his hands."
 form: read
 ground: plum
 picture: /art/posters/stories/a-tender-goodbye.webp

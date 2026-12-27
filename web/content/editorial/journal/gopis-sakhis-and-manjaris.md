@@ -1,9 +1,10 @@
 ---
-status: draft
+status: published
 title: "Gopis, sakhis *and manjaris*"
+about: Radha’s companions
 opening: What is the difference between gopis, sakhis and manjaris?
-ground: blush
-picture: /art/posters/essays/gopis-sakhis-and-manjaris.webp
+ground: celadon
+picture: /art/posters/essays/gopis-sakhis-and-manjaris-2.webp
 slides: /art/slides/gopis-sakhis-and-manjaris
 posted: 2026-09-30
 saints: [sri-lalita-sakhi-dasi, mirabai, rupa-goswami, sri-jiva-goswami]

@@ -1,9 +1,10 @@
 ---
 status: published
 title: The tree of *Kriya*
+about: Mahavatar Babaji
 opening: For thousands of years, this secret science was kept closely guarded. Today, it is available to all sincere seekers.
 ground: vermilion
-picture: /art/posters/essays/the-path-of-action-with-awareness.webp
+picture: /art/posters/essays/the-path-of-action-with-awareness-2.webp
 posted: 2026-11-24
 saints: [mahavatar-kriya-babaji, sri-lahiri-mahasaya, sri-paramahamsa-yogananda, sri-yogi-s-a-a-ramaiah, sri-swami-dharmaraj-bharati-mouni-baba, adi-shankaracharya, sri-kabir-devji]
 places: [amarnath]

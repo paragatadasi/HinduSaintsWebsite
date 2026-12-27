@@ -33,6 +33,8 @@ the team said later, then the prototype and its notes, then the first brief.
   first temple sees it as it was in the morning. A second tap on *Next stop* hurries the walk and leaves no stop out.
 - **The map shows portraits beside their places.** A year on the line below says who was living then, not where.
 - **Search** finds what people have forgotten the name of: it reads the texts, too, and quotes the sentence that answers.
+  Its sign in the header opens in place into a line to write on, as on hindusaints.org, and the names that fit appear right
+  below it (27 December 2026). Enter leads to the page that knows the texts as well.
 - **About says *Just Love*** (designed and approved on 26 December 2026). It opens with the organisation's own photograph of
   Guruji before a red sun, and ends where that sun sets. It is the only picture of him here, and nobody generates or alters
   one. The ten saints in the middle are old photographs in one tone: a mouse opens them, a finger swipes through them. The
@@ -62,15 +64,17 @@ Decided by the team on 25 December 2026.
 
 Decided by the team on 26 December 2026.
 
-- **The poster of a story names its saint,** never the place: the first of the story's `saints`. Inside a collection every poster
-  says what it is instead: Story, Essay or Watch.
+- **A poster says whom it is about,** never the place. That holds for stories and essays, wherever posters of one kind stand
+  together. Where several kinds do, in a collection, on a profile, in "More like this", each says what it is instead: Story,
+  Essay, Watch or Collection (`lib/design/poster-label.ts`). On Home and on their own page all stories are one kind, whether
+  to read or to watch.
 - **Home mixes the stories by colour,** so that two neighbours never have the same one. The `ground` of a story is the tag for
   its main colour, and `lib/design/assortment.ts` puts them in order.
 - **Posters of stories, collections and essays** have one strong colour, one large thing and the title in the picture. Where a
   good photograph, drawing or old print of the saint exists, it is that one, cut out and printed in one ink. A face is never
   generated. The colours are about as strong as the red sun ([design-system.md](design-system.md), "Posters").
 - **Home's collections open on Navaratri,** the fourth of the seven names, so posters and names lie to both sides. It is always
-  the one in the middle by `order`. As long as Navaratri is a draft, that is the middle one of those the live site has.
+  the one in the middle by `order`. All seven are approved, so the live site opens on it as well.
 - **A collection about the Divine Mother, about Krishna or about Ganesha shows them.** The two pictures of the Mother and the one
   of Mataji (*Women of Kriya*) were given by the team, Krishna and Mayureshwar come from the two pilgrimages. They are cut out,
   and nothing about them was painted anew. The red hibiscus, the flower offered to the Mother, went from *The Ganapatyas* to
@@ -104,11 +108,35 @@ Decided by the team on 26 December 2026.
 - **Lives intertwined opens with all lives at once,** as faces for the circles and stars for everybody else. Six saints who
   stand for the largest circles are in focus. A profile offers only the circles this saint belongs to, and none if there
   are none. While fewer than five circles are published, one life stands in the middle from the start, as before.
+- **A circle is a focus, not a filter.** Its own people stand in the light, each with a name. Whoever else they are connected
+  with waits at the edge of the sky, small and dim, on threads as dim as they are, and comes forward when somebody points at
+  either end. Choosing one of them leaves the circle.
+- **Between two lives that nothing connects directly, the words tell the shortest way,** from saint to saint, with a few words
+  at every stop (`brief` in `relations.json`). The whole account of a stop is one touch away. Two lives that are connected have
+  their account, as before.
 - **Dattatreya has two circles:** those whom devotees revere as him, and everybody who belongs to the Datta tradition. The poets
   of bhakti come from all over India, the Alvars, Nayanmars and Varkaris among them.
 - **Where a painting made for this site needs a saint, they are seen from behind.** Dhruv and Lokanath Goswami in the twelve
   forests stay as they are.
 - **The long quotations that close the two pilgrimages stay,** with author and book below them.
+- **One tradition has one entry.** The CMS had two of the Jaiguru Sampradaya and three of the Nath Sampradaya. The team had them
+  combined there on 27 December 2026, and the old addresses lead to the one that is left. Ganga Giri Maharaj, the only member of
+  two of them, now stands among the Naths and the Varkaris.
+- **A place and a tradition never share a print.** The Sai tradition has the fire of Dwarkamai, the Ramakrishna Order a swan on
+  the water, Gaudiya Vaishnavism the *khol*, and the Dattatreya tradition the audumbar tree with the cow and the four dogs.
+- **A likeness is never altered.** Of saints who lived before photography, an existing picture may be used even if nobody knows who
+  made it, as on the posters of Akka Mahadevi and Venabai.
+- **The collection on Navaratri goes through the nights in their order.** Its posters say the day before the kind, and those for the
+  day after the nine nights say Dussehra. Wherever one of its stories names the festival, it leads to its night in the essay.
+- **No text begins with the line that stands above it.** Where the tagline came from the first sentence, that sentence goes.
+- **She is Venabai here,** though hindusaints.org still writes Vena Bai. The search knows both.
+- **The order in which texts are approved does not matter.** An approved one may lead to a draft. On the live site its words then
+  stand without the link until the draft is approved too.
+- **These words stay as they are,** though the team knows the doubts (27 December 2026): that the sultan let Sanatana Goswami go
+  (`the-ones-who-followed-the-call`, page 7), the names "Tanasa" and "Rajabani" (`the-murti-that-called-him`), "red leadstone"
+  (`tales-from-chinchwad`, page 8), the "strange illness" of `sri-upasani-maharaj`, the call for help in the text about
+  `sri-sri-108-kishor-das-maharaj`, and names spelled in several ways on the pages of our posts. The mural at the end of the text
+  about `sri-ballu-mama` is left out.
 - **Feedback opens beside the page it is about.** The speech bubble in the header stands on every saint, place, tradition,
   story, film, essay, collection and pilgrimage, and *Contact us* in the footer opens the same form about nothing in
   particular. Topics, fields and rules are those of hindusaints.org. Nobody is thanked for a note that did not arrive, and a
@@ -147,7 +175,7 @@ A decision that is made moves up in this file. Rejected answers are not kept in 
   that turns asks for a little more: the card leaves the mouse, and whoever wants to open it follows it to the middle.
 - **With a mouse in Safari the page bounces at its ends.** To keep them still, as everywhere else, would stop the wheel over
   every deck and landscape there (WebKit bug 281300). See `styles/base.css`.
-- **Nothing filters the wall of saints.** For 164 of 265 no tradition is recorded, so a filter would hide most of them.
+- **Nothing filters the wall of saints.** For 89 of 271 no tradition is recorded, so a filter would hide every third.
   Search finds everybody, also by their other names.
 
 ## Technology

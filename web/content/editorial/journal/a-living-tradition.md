@@ -1,6 +1,7 @@
 ---
 status: draft
 title: "A living tradition of *realization and service*"
+about: Swami Vivekananda
 opening: Through the harmony of the different paths, the Supreme Self is realized.
 ground: vermilion
 picture: /art/posters/essays/a-living-tradition.webp

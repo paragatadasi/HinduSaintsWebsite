@@ -5,7 +5,7 @@
  * from on the left.
  */
 import { lineWidth } from "@/lib/design/names";
-import { stepsFrom, type Ties } from "./network";
+import { stepsFrom, wayBetween, type Ties } from "./network";
 
 export type Point = [x: number, y: number];
 export type Chart = Record<string, Point>;
@@ -20,13 +20,17 @@ export type Shape = {
   type: number;
   /** Nothing to touch is smaller. */
   touch: number;
+  /** The diameter of whoever waits at the edge while a circle is in focus. */
+  waiting: number;
+  /** What the circle leaves free for them at the sides, and above and below. Only arrange() says so. */
+  aside?: Point;
   /** How many people it holds. Only somebody with more connections than that has more around them. */
   most: number;
 };
 
 /** A phone, and everything from 720 pixels on. walk.module.css knows the same two. */
-export const COMPACT: Shape = { height: 106, faces: [19.5, 12.3, 9.4, 8.6], type: 3.2, touch: 11.3, most: 17 };
-export const WIDE: Shape = { height: 54, faces: [15, 8.6, 6, 4.9], type: 1.66, touch: 4.9, most: 23 };
+export const COMPACT: Shape = { height: 106, faces: [19.5, 12.3, 9.4, 8.6], type: 3.2, touch: 11.3, waiting: 7.4, most: 17 };
+export const WIDE: Shape = { height: 54, faces: [15, 8.6, 6, 4.9], type: 1.66, touch: 4.9, waiting: 4, most: 23 };
 
 export type Place = {
   slug: string;
@@ -47,6 +51,8 @@ export type Place = {
   above: boolean;
   /** Where all lives are seen at once: the circle this face stands for. Its title takes the place of the name. */
   circle?: string;
+  /** Does not belong to the circle in focus, but is connected with somebody who does. Waits at the edge of the stage. */
+  outside?: boolean;
 };
 
 /** Everybody in their place, and how tall the stage is for them. */
@@ -57,7 +63,7 @@ export type Scene = {
   ties: Ties;
   chart: Chart;
   nameOf: (slug: string) => string;
-  /** Only these people, and each of them with a name. */
+  /** In focus: these people, each of them with a name. Whoever else they are connected with waits at the edge. */
   circle?: string[];
   /** Whoever stood in the middle before stays in sight. Nobody else stands anywhere else because of it. */
   before?: string;
@@ -75,6 +81,8 @@ export const [SUN, RING] = [1.5, 1.18];
 export const HANG = 0.07;
 
 export const EDGE = 1.2;
+/** What stays free along the edge of the stage: at the sides, and above and below. */
+const edgesOf = ({ aside = [0, 0] }: Shape) => aside.map((free) => EDGE + free) as Point;
 const GAP = 1.1;
 /** Two names beside each other stand further apart than the words of one name do. In parts of the type size. */
 const BESIDE = 0.4;
@@ -83,8 +91,26 @@ const UPHILL = -0.24;
 /** A place, and how far face and name reach from the middle of the face. */
 type Box = Place & { half: number; up: number; down: number; type: number };
 
-/** Everybody around the person in the middle, without two faces or names touching. The nearest and best connected come first. */
+/**
+ * Everybody around the person in the middle, without two faces or names touching. A circle in focus keeps to itself: only
+ * the relations inside of it say where its people stand, and the others come to the edge afterwards.
+ */
 export function arrange(scene: Scene, given: Shape): Arranged {
+  const { circle, ties } = scene;
+  const others = circle ? outsideOf(circle, scene) : [];
+  const inside = circle && new Map(circle.map((slug) => [slug, new Map([...(ties.get(slug) ?? [])].filter(([other]) => circle.includes(other)))]));
+  const shape = others.length ? withRoomFor(others.length, circle!.length, given) : given;
+  const all = gathered(inside ? { ...scene, ties: inside } : scene, shape);
+  const { boxes, height } = others.length ? withOthers(all, others, scene, shape) : all;
+  // Whoever carries no name says it when somebody comes near, towards the middle of the stage.
+  const places = boxes.map(({ slug, step, x, y, size, reach, sun, ring, name, above, outside }) => ({ slug, step, x: round(x), y: round(y), size: round(size), reach: round(reach), sun, ring, name, above: name ? above : y > height / 2, ...(outside && { outside }) }));
+  return { places, height: round(height) };
+}
+
+type Gathered = { boxes: Box[]; height: number };
+
+/** Whoever is in the middle, and everybody around them. The nearest and best connected come first. */
+function gathered(scene: Scene, given: Shape): Gathered {
   const { middle, ties, circle, before } = scene;
   const steps = stepsFrom(ties, middle);
   // Nobody is missing in a circle, however long the way to them is there.
@@ -119,16 +145,94 @@ export function arrange(scene: Scene, given: Shape): Arranged {
     }
     if (found) boxes = [...boxes, found.box];
   }
-  // Whoever carries no name says it when somebody comes near, towards the middle of the stage.
-  const places = boxes.map(({ slug, step, x, y, size, reach, sun, ring, name, above }) => ({ slug, step, x: round(x), y: round(y), size: round(size), reach: round(reach), sun, ring, name, above: name ? above : y > shape.height / 2 }));
-  return { places, height: round(shape.height) };
+  return { boxes, height: shape.height };
+}
+
+/**
+ * Everybody who does not belong to a circle, but is connected with somebody who does. Whoever is connected with most of its
+ * people comes first. The last ones are those on the way somebody came, however far it led around the circle.
+ */
+function outsideOf(circle: string[], { ties, middle, before }: Scene): string[] {
+  const friends = new Map<string, number>();
+  for (const slug of circle) for (const other of ties.get(slug)?.keys() ?? []) if (!circle.includes(other)) friends.set(other, (friends.get(other) ?? 0) + 1);
+  const others = [...friends.keys()].toSorted((one, other) => friends.get(other)! - friends.get(one)! || ties.get(other)!.size - ties.get(one)!.size || (one < other ? -1 : 1));
+  const way = (before && wayBetween(ties, before, middle)) || [];
+  return [...others, ...way.filter((slug) => !circle.includes(slug) && !friends.has(slug))];
+}
+
+/** A wide screen has room for them at its sides, less where many in the circle make it high. A tall one has it above and below, where the stage can grow. */
+function withRoomFor(others: number, inside: number, given: Shape): Shape {
+  const isWide = given.height < 100;
+  const free = Math.max(given.waiting + GAP, others * (isWide ? 27 / Math.max(given.height, 1.6 * inside) : 0.8));
+  return isWide ? { ...given, aside: [free, 0] } : { ...given, height: given.height + 2 * free, aside: [0, free] };
+}
+
+/**
+ * They wait near the edge, each in the direction in which they lie in the chart from the people they are connected with.
+ * Some are nearer to it than others, and they stand as far apart as there is room, so they never form a stiff row.
+ */
+function withOthers({ boxes, height }: Gathered, others: string[], scene: Scene, shape: Shape): Gathered {
+  const { ties, chart } = scene;
+  const half = shape.touch / 2;
+  const box = { step: 3, sun: false, ring: false, above: false, outside: true, type: shape.type, half, up: half, down: half };
+  const people = others.map((slug, index) => {
+    const friends = boxes.filter((other) => ties.get(slug)!.has(other.slug));
+    const size = shape.waiting * (1 + 0.1 * Math.min(2, Math.max(0, friends.length - 1)));
+    // Those who are only on somebody's way know nobody inside.
+    return { slug, size, target: towardsEdge(friends.length ? friends : boxes.slice(0, 1), chart[slug], chart, height), part: (index * 0.618) % 1 };
+  });
+  const places = placesAtEdge({ ...shape, height }).filter(({ x, y }) => boxes.every((other) => !touches({ ...box, slug: "", size: 0, reach: half, x, y }, other)));
+  for (let apart = 1.8; apart > 1; apart *= 0.93) {
+    let free = places;
+    const waiting: Box[] = [];
+    for (const { slug, size, target, part } of people) {
+      const way = ({ x, y, aside, above }: (typeof places)[number]) => Math.hypot(x - target.x, y - target.y) + INWARDS * Math.min(Math.abs(aside - part), Math.abs(above - part));
+      const best = free.reduce((one, other) => (one && way(one) <= way(other) ? one : other), free[0]);
+      if (!best) break;
+      waiting.push({ ...box, slug, size, reach: size / 2, x: best.x, y: best.y });
+      free = free.filter(({ x, y }) => Math.hypot(x - best.x, y - best.y) > apart * shape.touch);
+    }
+    if (waiting.length === others.length) return { boxes: [...boxes, ...waiting], height };
+  }
+  // Somebody finds no place at all, so the stage grows, and with it the room above and below.
+  const [aside, above] = shape.aside!;
+  return withOthers({ boxes: boxes.map((other) => ({ ...other, y: other.y + STRIDE })), height: height + 2 * STRIDE }, others, scene, { ...shape, aside: [aside, above && above + STRIDE] });
+}
+
+/**
+ * The places near the edge, and how deep each lies there, from 0 to 1. On two sides they are as deep as the room the circle
+ * leaves free. On the other two they are close to the edge, if anybody leaves room there.
+ */
+function placesAtEdge({ height, touch, waiting, aside: free = [0, 0] }: Shape) {
+  const [deepX, deepY] = free.map((room) => Math.max(CLOSE, room - waiting));
+  const places: Array<{ x: number; y: number; aside: number; above: number }> = [];
+  const first = EDGE + touch / 2;
+  for (let x = first; x <= 100 - first; x += STRIDE) {
+    for (let y = first; y <= height - first; y += STRIDE) {
+      const [aside, above] = [(Math.min(x, 100 - x) - first) / deepX, (Math.min(y, height - y) - first) / deepY];
+      if (aside <= 1 || above <= 1) places.push({ x, y, aside: aside <= 1 ? aside : Infinity, above: above <= 1 ? above : Infinity });
+    }
+  }
+  return places;
+}
+/** What it is worth in steps along the edge to stand as deep as somebody would, and how near is close to it. */
+const [INWARDS, CLOSE] = [40, 1.5];
+
+/** Where a line meets the edge of the stage that leads from these people the way somebody lies from them in the chart. */
+function towardsEdge(friends: Box[], [chartX, chartY]: Point, chart: Chart, height: number) {
+  const mean = (of: (box: Box) => number) => friends.reduce((sum, box) => sum + of(box), 0) / friends.length;
+  const [x, y] = [mean((box) => box.x), mean((box) => box.y)];
+  const [dx, dy] = [chartX - mean((box) => chart[box.slug][0]), chartY - mean((box) => chart[box.slug][1])];
+  const far = Math.min(dx ? ((dx > 0 ? 100 : 0) - x) / dx : Infinity, dy ? ((dy > 0 ? height : 0) - y) / dy : Infinity);
+  return { x: x + dx * far, y: y + dy * far };
 }
 
 /** Tall enough for these people: their faces and names never fill more of the stage than they can without touching. */
 function heightFor(who: string[], steps: Map<string, number>, scene: Scene, shape: Shape): number {
   const boxes = who.map((slug) => boxOf(slug, steps.get(slug)!, largerFor(who, steps), scene, shape));
   const room = boxes.reduce((sum, { half, up, down }) => sum + (2 * half + GAP) * (up + down + GAP), 0);
-  return Math.max(shape.height, room / FULL / 100);
+  const [aside, above] = shape.aside ?? [0, 0];
+  return Math.max(shape.height, room / FULL / (100 - 2 * aside) + 2 * above);
 }
 /** Tried with every life in the library. Above it some no longer find a free place. */
 const FULL = 0.72;
@@ -199,10 +303,11 @@ function freePlace(forms: Box[], near: Box[], all: Box[], { ties, chart }: Scene
  * The places on the stage with their way to these people, if it is shorter than that. The nearest come first: once somewhere
  * near is free, hardly anything further away has to be tried.
  */
-function placesAround(near: Box[], { half, up, down }: Box, { height }: Shape, least = Infinity) {
+function placesAround(near: Box[], { half, up, down }: Box, shape: Shape, least = Infinity) {
+  const [edgeX, edgeY] = edgesOf(shape);
   const rings: Array<Array<[x: number, y: number, way: number]>> = [];
-  for (let x = EDGE + half; x <= 100 - EDGE - half; x += STRIDE) {
-    for (let y = EDGE + up; y <= height - EDGE - down; y += STRIDE) {
+  for (let x = edgeX + half; x <= 100 - edgeX - half; x += STRIDE) {
+    for (let y = edgeY + up; y <= shape.height - edgeY - down; y += STRIDE) {
       let way = 0;
       for (const other of near) way += Math.sqrt((x - other.x) ** 2 + (y - other.y) ** 2) / near.length;
       if (way < least) (rings[Math.floor(way)] ??= []).push([x, y, way]);
@@ -251,9 +356,10 @@ function place(who: string[], steps: Map<string, number>, scene: Scene, shape: S
   const boxes = who.map((slug) => boxOf(slug, steps.get(slug)!, largerFor(who, steps), scene, shape));
 
   const apart = boxes[0].reach + shape.faces[1] / 2 + 5;
+  const [edgeX, edgeY] = edgesOf(shape);
   const draw = () => {
-    const xs = fit(points.map(([x]) => x * apart), boxes.map(({ half }) => half), boxes.map(({ half }) => half), 100);
-    const ys = fit(points.map(([, y]) => y * apart), boxes.map(({ up }) => up), boxes.map(({ down }) => down), shape.height);
+    const xs = fit(points.map(([x]) => x * apart), boxes.map(({ half }) => half), boxes.map(({ half }) => half), 100, edgeX);
+    const ys = fit(points.map(([, y]) => y * apart), boxes.map(({ up }) => up), boxes.map(({ down }) => down), shape.height, edgeY);
     boxes.forEach((box, index) => Object.assign(box, { x: xs[index], y: ys[index] }));
   };
   draw();
@@ -316,20 +422,22 @@ function waysToWrite(name: string): string[][] {
 }
 
 /** Draws one axis out over the stage. The middle moves a little towards the side where fewer people are. */
-function fit(offsets: number[], low: number[], high: number[], length: number): number[] {
+function fit(offsets: number[], low: number[], high: number[], length: number, edge: number): number[] {
   const reach = (side: number, box: number[]) => Math.max(...offsets.map((offset, index) => side * offset + box[index]));
   const [left, right] = [reach(-1, low), reach(1, high)];
-  const middle = between(0.36 * length, EDGE + ((length - 2 * EDGE) * left) / (left + right), 0.64 * length);
+  const middle = between(0.36 * length, edge + ((length - 2 * edge) * left) / (left + right), 0.64 * length);
   const stretch = (side: number, box: number[], room: number) => Math.min(1.7, ...offsets.flatMap((offset, index) => (side * offset > 1 ? (room - box[index]) / (side * offset) : [])));
-  const [before, after] = [stretch(-1, low, middle - EDGE), stretch(1, high, length - EDGE - middle)];
+  const [before, after] = [stretch(-1, low, middle - edge), stretch(1, high, length - edge - middle)];
   return offsets.map((offset) => middle + offset * (offset < 0 ? before : after));
 }
 
 /** Pushes faces and names apart until nothing touches, and lets every line pass beside the faces it does not belong to. */
-function makeRoom(boxes: Box[], lines: Lines, { height }: Shape) {
+function makeRoom(boxes: Box[], lines: Lines, shape: Shape) {
+  const { height } = shape;
+  const [edgeX, edgeY] = edgesOf(shape);
   const home = boxes.map(({ x, y }) => [x, y]);
   /** How far a box can still move to one side. */
-  const room = ({ x, y, half, up, down }: Box, way: "x" | "y", side: number) => Math.max(0, way === "x" ? (side > 0 ? 100 - EDGE - half - x : x - EDGE - half) : side > 0 ? height - EDGE - down - y : y - EDGE - up);
+  const room = ({ x, y, half, up, down }: Box, way: "x" | "y", side: number) => Math.max(0, way === "x" ? (side > 0 ? 100 - edgeX - half - x : x - edgeX - half) : side > 0 ? height - edgeY - down - y : y - edgeY - up);
   // Everybody is sorted by steps, so the one with the higher number is further away.
   const threads = lines.map((line) => ({ line, from: boxes[line[0]], to: boxes[line[1]], far: boxes[Math.max(...line)] }));
   const rounds = 260;
@@ -374,8 +482,8 @@ function makeRoom(boxes: Box[], lines: Lines, { height }: Shape) {
       }
     });
     boxes.forEach((box) => {
-      box.x = between(EDGE + box.half, box.x, 100 - EDGE - box.half);
-      box.y = between(EDGE + box.up, box.y, height - EDGE - box.down);
+      box.x = between(edgeX + box.half, box.x, 100 - edgeX - box.half);
+      box.y = between(edgeY + box.up, box.y, height - edgeY - box.down);
     });
     if (!isMoving) return;
   }
@@ -454,12 +562,15 @@ function isCrowded(boxes: Box[], { height }: Shape) {
 
 /**
  * Whom an arrow key leads to: the nearest in that quarter of the sky. The ways ahead and aside are added up, because then
- * every step towards somebody brings them nearer, so no face is out of reach.
+ * every step towards somebody brings them nearer, so no face is out of reach. Whoever stands exactly between two quarters
+ * is above or below, not beside. Otherwise two of them could send somebody back and forth.
  */
 export function nextIn(places: Place[], from: string, [dx, dy]: Point): string | undefined {
   const start = places.find(({ slug }) => slug === from)!;
-  const others = places.map(({ slug, x, y }) => ({ slug, ahead: (x - start.x) * dx + (y - start.y) * dy, aside: Math.abs((x - start.x) * dy - (y - start.y) * dx) }));
-  return others.filter(({ ahead, aside }) => ahead > 0 && aside <= ahead).toSorted((one, other) => one.ahead + one.aside - other.ahead - other.aside)[0]?.slug;
+  const others = places.map(({ slug, x, y }) => ({ slug, ahead: round((x - start.x) * dx + (y - start.y) * dy), aside: round(Math.abs((x - start.x) * dy - (y - start.y) * dx)) }));
+  return others
+    .filter(({ ahead, aside }) => ahead > 0 && (dx ? aside < ahead : aside <= ahead))
+    .toSorted((one, other) => round(one.ahead + one.aside - other.ahead - other.aside) || one.ahead - other.ahead)[0]?.slug;
 }
 
 /** The fixed places of all lives: the more relations lie between two people, the further apart they are. */

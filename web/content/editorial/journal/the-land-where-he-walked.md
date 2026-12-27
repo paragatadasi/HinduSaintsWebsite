@@ -1,15 +1,15 @@
 ---
 status: draft
 title: "The land where *He walked*"
+about: The saints of Vraj
 opening: A journey through the land where Krishna walked and the saints who kept his presence alive.
 ground: marigold
-picture: /art/posters/essays/the-land-where-he-walked.webp
+picture: /art/posters/essays/the-land-where-he-walked-2.webp
 slides: /art/slides/the-land-where-he-walked
 posted: 2026-09-03
 saints: [sri-chaitanya-mahaprabhu, vallabhacharya, sri-hit-harivansh, sri-surdasji, rupa-goswami, sri-gopala-bhatta-goswami, sri-jiva-goswami, mirabai, bhaktisiddhanta-sarasvati-thakura-goswami, a-c-bhaktivedanta-swami-prabhupada, swami-brahmananda, sri-neem-karoli-baba, sri-anandamoyi-ma]
 places: [vraj, vrindavan, govardhan-2, gokul]
 traditions: [gaudiya-vaishnava]
-echoes: [/stories/the-anklet-in-the-well]
 source:
   title: Hindu Saints, 1 and 3 September 2026
   href: "https://www.instagram.com/p/DcvrSbnjQyb/"
@@ -100,11 +100,11 @@ Drawn to the forests of Vrindavan to absorb himself in his musical worship, he s
 
 Tradition holds that the deity Banke Bihari appeared before him upon his request, as the true form of Radha-Krishna that he saw regularly was too bright and beautiful for mere mortals to handle.
 
-### Hita Harivansh and the Radhavallabh Tradition
+### Hit Harivansh and the Radhavallabh Tradition
 
-[Hita Harivansh](/saints/sri-hit-harivansh) was a poet-saint, believed to be an incarnation of Krishna’s flute. He developed one of the first theologies centered on Radha as the Supreme Being. In his teaching, Krishna is Her beloved companion who helps devotees reach Radharani Herself.
+[Hit Harivansh](/saints/sri-hit-harivansh) was a poet-saint, believed to be an incarnation of Krishna’s flute. He developed one of the first theologies centered on Radha as the Supreme Being. In his teaching, Krishna is Her beloved companion who helps devotees reach Radharani Herself.
 
-Hita Harivansh also added another intimate strand to Vraj’s devotional world through the Radhavallabh temple and its lineage.
+Hit Harivansh also added another intimate strand to Vraj’s devotional world through the Radhavallabh temple and its lineage.
 
 ### Narayana Bhatta and the Map of Vraj
 
@@ -149,7 +149,7 @@ Among the Gaudiyas, Krishnadasa Kaviraja wrote the *Caitanya-caritamrita*, the g
 
 ### Radhavallabh Sampradaya
 
-In the Radhavallabh tradition, poets such as Hariram Vyas, believed to be an incarnation of Vishakha Sakhi, extended Hita Harivansh’s radically Radha-centered devotional vision in poetry.
+In the Radhavallabh tradition, poets such as Hariram Vyas, believed to be an incarnation of Vishakha Sakhi, extended Hit Harivansh’s radically Radha-centered devotional vision in poetry.
 
 > किशोरी तेरे चरणन की रज पाऊँ\
 > *“O Kishori, may I attain the dust of Your feet.”*
