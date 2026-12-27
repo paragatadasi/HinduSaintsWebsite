@@ -55,7 +55,8 @@ The first of its `saints` is the name on the poster of a story. A saint with a l
 story is about somebody who is no saint here, such as Ma Shailaputri, `about` gives the name.
 
 Home shows the four newest essays, and at least one of their posters has a face. A poster shows a face if the `kind` of its
-picture in `art.json` is anything but `scene`.
+picture in `art.json` is anything but `scene`. If something runs off the left edge of a poster, its entry there says
+`"bleeds": true`; `npm run content:check` tells you when.
 
 An essay has a `ground` and a poster, too. Above its title stands "Essay", or the name in `about` if it tells of one saint.
 

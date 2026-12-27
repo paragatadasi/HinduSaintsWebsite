@@ -7,6 +7,7 @@ import path from "node:path";
 import sharp from "sharp";
 import { chaptersOf } from "../lib/design/anchors";
 import { choices } from "../lib/design/choices";
+import { fillsPoster } from "../lib/design/framing";
 import { buildLibrary } from "../lib/library/build";
 import { readShelves } from "../lib/library/files";
 import { isLarge, LEAST } from "../lib/library/sitting";
@@ -129,12 +130,22 @@ for (const { slug, heart, major, saints: members } of editorial.circles) {
   if (major && !heart) problems.push(`editorial/circles ${slug}: nobody can be seen first without a heart`);
 }
 
-await Promise.all(Object.entries(art).map(async ([src, { width, height, alt, kind }]) => {
+/** Whether something runs off the left edge of a poster: there, the ground is not as even as at the foot, where the title stands. */
+async function runsOff(file: string) {
+  const [wide, high] = [240, 360];
+  const pixels = await sharp(file).resize(wide, high, { fit: "fill" }).removeAlpha().raw().toBuffer();
+  const at = (x: number, y: number) => pixels.subarray((y * wide + x) * 3, (y * wide + x + 1) * 3);
+  const ground = at(wide / 2, high - 10);
+  return Array.from({ length: high }, (_, y) => at(0, y)).some((edge) => edge.some((value, channel) => Math.abs(value - ground[channel]) > 16));
+}
+
+await Promise.all(Object.entries(art).map(async ([src, { width, height, alt, kind, bleeds = false }]) => {
   const file = path.join("public", src);
   if (!existsSync(file)) return problems.push(`art.json: public${src} is missing`);
   if (!src.endsWith(".svg")) {
     const real = await sharp(file).metadata();
     if (real.width !== width || real.height !== height) problems.push(`art.json: ${src} is ${real.width} × ${real.height}, not ${width} × ${height}`);
+    if (src.startsWith("/art/posters/") && fillsPoster(real) && bleeds !== await runsOff(file)) problems.push(`art.json: ${src} ${bleeds ? "does not run off its left edge and needs no" : "runs off its left edge and needs"} "bleeds": true`);
   }
   if (!alt && (kind === "photograph" || kind === "portrait")) problems.push(`art.json: ${src} shows a person and needs alt`);
 }));

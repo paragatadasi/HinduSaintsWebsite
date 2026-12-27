@@ -26,7 +26,7 @@ type Props = {
 export function PosterOpening({ reading: { slug, title, ground, picture, over }, note, lead, children }: Props) {
   const { lines, size, place } = titleOn(picture, title);
   return (
-    <header className={clsx(styles.opening, !fillsPoster(picture) && styles.sinking)} data-ground={ground} style={vars({ "--size": size, "--x": place?.x, "--y": place?.y })}>
+    <header className={clsx(styles.opening, !fillsPoster(picture) ? styles.sinking : !picture.bleeds && styles.free)} data-ground={ground} style={vars({ "--size": size, "--x": place?.x, "--y": place?.y })}>
       <Morph of="reading" slug={slug}>
         <div className={styles.picture}><Picture of={picture} fill sizes="(width < 720px) 100vw, 55vw" first /></div>
         <div className={styles.words}>

@@ -121,6 +121,11 @@
     mask-image: linear-gradient(to right, transparent, black 32%);
   }
 
+  /* What stands free on its poster stays clear up to its edge. Only the two grounds go over into each other. */
+  .free .picture {
+    mask-image: linear-gradient(to right, transparent, black 4%);
+  }
+
   .over {
     font: var(--type-caps);
     letter-spacing: 0.2em;

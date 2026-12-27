@@ -54,7 +54,9 @@ export const Picture = z.object({
   /** The face, as fractions of the picture: centre x, centre y, width, height. Lets every portrait meet the eye alike. */
   face: z.tuple([z.number(), z.number(), z.number(), z.number()]).optional(),
   /** Where the title stands on the picture of a poster, if not at its foot: its lower left corner, its width in percent, and at most how many lines. */
-  title: Point.extend({ width: z.number().positive().max(100), lines: z.number().int().positive() }).optional()
+  title: Point.extend({ width: z.number().positive().max(100), lines: z.number().int().positive() }).optional(),
+  /** Something on a poster runs off its left edge. Beside words it then needs a long soft edge, and any other poster a short one. */
+  bleeds: z.boolean().optional()
 });
 
 /** A portrait knows which cover it makes, decided by the same rule as in the museum (lib/design/cover-ground.ts). */
