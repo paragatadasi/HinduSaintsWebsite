@@ -65,6 +65,14 @@
   background-color: var(--deep);
 }
 
+/* Browsers from before 2023 cannot mix colours. */
+@supports not (color: color-mix(in srgb, black, black)) {
+  .world {
+    --deep: var(--surface);
+    --thread: var(--star);
+  }
+}
+
 .view {
   position: relative;
   padding-bottom: var(--shore);
@@ -177,7 +185,7 @@
     --from: clamp(var(--space-4), 100cqw - var(--need) - var(--side), var(--gutter));
     --wide: calc(100cqw - var(--from) - var(--side));
     /* What is left of the screen. A sky that needs more is higher, and a page can scroll. */
-    --left: calc(100svh - var(--taken) - var(--rows) * var(--row) - var(--shore));
+    --left: calc(100 * var(--svh) - var(--taken) - var(--rows) * var(--row) - var(--shore));
     grid-template-columns: minmax(0, 1fr) var(--side);
   }
 

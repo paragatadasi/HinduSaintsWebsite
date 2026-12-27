@@ -2,7 +2,7 @@
 .theatre {
   display: grid;
   align-content: center;
-  min-height: calc(100svh - var(--height-header));
+  min-height: calc(100 * var(--svh) - var(--height-header));
   padding-bottom: var(--space-9);
 }
 

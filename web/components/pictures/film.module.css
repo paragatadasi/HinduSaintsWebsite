@@ -51,11 +51,11 @@
   .fills {
     container-type: size;
     aspect-ratio: auto;
-    height: calc(100svh - var(--height-header));
+    height: calc(100 * var(--svh) - var(--height-header));
   }
 
   .fills[data-begun] {
-    height: 100svh;
+    height: calc(100 * var(--svh));
   }
 
   /* Where a screen has other proportions than the film, its own still goes on around it, out of focus. */

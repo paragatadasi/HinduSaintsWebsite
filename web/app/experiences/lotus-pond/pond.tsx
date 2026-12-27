@@ -91,7 +91,7 @@ export function Pond({ saints, lilies, water, children }: Props) {
         {LEAVES.map(({ leaf, near, ...at }, place) => <span key={place} className={styles.leaf} style={vars({ ...placeOf(at), "--near": near, "--late": (place * 1.37) % 7 })}>{lilies.leaves[leaf]}</span>)}
         <ul key={turn} aria-label="Choose a saint">
           {flowers.map((flower, place) => (
-            <li key={flower.slug} className={styles.flower} style={vars({ ...placeOf(flower), "--near": flower.near, "--late": (place * 0.83) % 6, "--place": place, "--layer": Math.round(flower.wide[1] + 5) })}>
+            <li key={flower.slug} className={styles.flower} style={vars({ ...placeOf(flower), "--near": flower.near, "--late": (place * 0.83) % 6, "--after": (place * 126) % 900, "--layer": Math.round(flower.wide[1] + 5) })}>
               <PageLink
                 ref={(link) => { if (link) places.current.set(flower.slug, link); }}
                 href={flower.sit}

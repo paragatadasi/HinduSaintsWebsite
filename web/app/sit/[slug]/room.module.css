@@ -5,19 +5,19 @@
 .room {
   /* Where the picture ends and the words begin. A photograph is never much wider than it is high, or a face would lose its head. */
   --bar: calc(var(--size-touch) + 2 * var(--space-2));
-  --picture: max(55svh, 87cqw + var(--bar));
+  --picture: max(55 * var(--svh), 87cqw + var(--bar));
   position: relative;
   isolation: isolate;
   display: grid;
   grid-template: auto auto auto minmax(0, 1fr) auto auto / minmax(0, 1fr);
-  min-height: 100svh;
+  min-height: calc(100 * var(--svh));
   overflow: clip;
   container-type: inline-size;
   transition: background-color var(--calm);
 }
 
 .room[data-place] {
-  --picture: max(48.5svh, 87cqw + var(--bar));
+  --picture: max(48.5 * var(--svh), 87cqw + var(--bar));
 }
 
 /* ---------------------------------------------------------------- the photograph */
@@ -162,7 +162,7 @@
   }
 
   .said blockquote > p {
-    font-size: calc(0.55em + 1.5svh);
+    font-size: calc(0.55em + 1.5 * var(--svh));
   }
 }
 
@@ -265,7 +265,7 @@
 }
 
 .room[data-silent] {
-  height: 100svh;
+  height: calc(100 * var(--svh));
 }
 
 .room[data-silent] > :is(.bar, .ways, .words, .foot) {
@@ -276,7 +276,7 @@
 
 /* The photograph comes to the middle. */
 .room[data-silent]:not([data-inside]) > .photograph {
-  translate: 0 calc(0.42 * (100svh - var(--picture)));
+  translate: 0 calc(0.42 * (100 * var(--svh) - var(--picture)));
 }
 
 /* A touch anywhere is enough. Whoever looks for the way finds it below. */
@@ -316,14 +316,14 @@
 @media (orientation: landscape) {
   .room {
     /* The page with the photograph, four wide and five high, and how far the words reach where a painting comes behind them. */
-    --half: min(50cqw, 80svh);
+    --half: min(50cqw, 80 * var(--svh));
     --read: clamp(8.6 * var(--size-touch), 36cqw + var(--space-6), 0.43 * var(--width-page));
     grid-template: auto minmax(0, 1fr) auto / minmax(0, 1fr) auto;
   }
 
   /* A painting is as high as its room. On a low phone it would change its size with the length of every passage. */
   .room[data-place]:not([data-silent]) {
-    min-height: max(100svh, 10.6 * var(--size-touch));
+    min-height: max(100 * var(--svh), 10.6 * var(--size-touch));
   }
 
   .photograph {
@@ -375,7 +375,7 @@
 
   /* On a phone that lies on its side. */
   .said blockquote > p {
-    font-size: min(1em, 7.4svh);
+    font-size: min(1em, 7.4 * var(--svh));
   }
 
   .said blockquote::before {
@@ -434,5 +434,25 @@
   from {
     opacity: 0;
     translate: 0 0.4em;
+  }
+}
+
+/* ---------------------------------------------------------------- browsers from before 2024 */
+
+/* They cannot thin a colour out. Whatever stands on the picture has the whole of it below its words. */
+@supports not (color: rgb(from black r g b)) {
+  .ways,
+  .return > span {
+    background-color: var(--surface);
+  }
+
+  .ways {
+    border-color: var(--line);
+  }
+
+  @media (orientation: landscape) {
+    .hush {
+      background-color: var(--surface);
+    }
   }
 }

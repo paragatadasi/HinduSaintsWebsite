@@ -1,5 +1,5 @@
 .sent {
   --high: 24%;
-  --wide: max(74cqw, 92svh);
-  height: 86svh;
+  --wide: max(74cqw, 92 * var(--svh));
+  height: calc(86 * var(--svh));
 }

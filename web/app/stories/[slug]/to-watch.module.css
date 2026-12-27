@@ -55,7 +55,7 @@
     inset: auto 0 100%;
     align-content: end;
     gap: var(--space-3);
-    min-height: calc(0.58 * (100svh - var(--height-header)));
+    min-height: calc(0.58 * (100 * var(--svh) - var(--height-header)));
     padding: 0 var(--gutter) var(--space-6);
     background: linear-gradient(transparent, rgb(from var(--shade) r g b / 0.42) 34%, rgb(from var(--shade) r g b / 0.86));
     color: var(--on-sun);
@@ -76,11 +76,20 @@
     top: var(--clear);
     align-self: start;
     justify-self: end;
-    width: min(100%, (100svh - var(--clear) - var(--space-6)) * var(--ratio), 1.5 * var(--width-cover));
+    width: min(100%, (100 * var(--svh) - var(--clear) - var(--space-6)) * var(--ratio), 1.5 * var(--width-cover));
   }
 
   .words {
     align-self: center;
     max-width: var(--width-lead);
+  }
+}
+
+/* Browsers from before 2024 cannot thin a colour out. */
+@supports not (color: rgb(from black r g b)) {
+  @media (width < 720px) {
+    .watch:not(:has([data-begun])) .name {
+      background: linear-gradient(transparent, var(--shade));
+    }
   }
 }

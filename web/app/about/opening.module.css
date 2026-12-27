@@ -63,7 +63,7 @@
 @media (width >= 720px) {
   .opening {
     /* All that is left of the window, unless the window is very low or very narrow. */
-    --tall: max(min(100svh - var(--height-header), 64vw), 37.5vw);
+    --tall: max(min(100 * var(--svh) - var(--height-header), 64vw), 37.5vw);
     --beside: max(54vw, 1.04 * var(--tall));
     --disc: calc(0.86 * var(--tall));
     --sun-left: calc(0.075 * var(--tall));
@@ -93,7 +93,7 @@
 
   /* As large as the room beside the picture, and never higher than half of the window. */
   .love {
-    font-size: min(14.6vw, 24svh, 0.42 * (100vw - var(--beside) - var(--gutter)));
+    font-size: min(14.6vw, 24 * var(--svh), 0.42 * (100vw - var(--beside) - var(--gutter)));
     line-height: 0.84;
   }
 

@@ -52,7 +52,7 @@
   body {
     display: flex;
     flex-direction: column;
-    min-height: 100svh;
+    min-height: calc(100 * var(--svh));
     font: var(--type-body);
     overflow-wrap: break-word;
     -webkit-tap-highlight-color: transparent;

@@ -8,6 +8,13 @@
   initial-value: 0;
 }
 
+/* How many whole rounds a card is behind. An integer rounds by itself, which older phones need below. */
+@property --rounds {
+  syntax: "<integer>";
+  inherits: false;
+  initial-value: 0;
+}
+
 /* 1 for a cover whose left edge lies under another one (.words in sheet.module.css). A number, because a text would change with every step, also where its value stays. */
 @property --aside {
   syntax: "<number>";
@@ -55,6 +62,14 @@
   box-shadow: var(--shadow-print);
 }
 
+/* The same for browsers from before 2024, among them the last one Android 7 can have. */
+@supports not (width: calc(1em * mod(3, 2))) {
+  .card {
+    --rounds: calc((var(--i) - var(--at)) / var(--count));
+    --offset: calc(var(--i) - var(--at) - var(--rounds) * var(--count));
+  }
+}
+
 /* Nothing on a card asks where it lies. Without this the browser would look at every picture and every word again at each step. */
 .card > * {
   --at: 0;
@@ -91,7 +106,7 @@
   --near: clamp(-1, var(--offset), 1);
   --aside: max(0, var(--near));
 
-  z-index: round(80 - 16 * var(--distance));
+  z-index: calc(80 - 16 * var(--distance));
   translate: calc(var(--near) * var(--first-step) + (var(--offset) - var(--near)) * 82%) calc(min(var(--distance), 3) * 5.7%);
   rotate: calc(var(--offset) * var(--tilt));
   scale: calc(1 - 0.07 * min(var(--distance), 3));
@@ -129,10 +144,17 @@
   --depth: calc(1 - cos(var(--angle)));
 
   width: calc(0.89 * var(--width-cover));
-  z-index: round(100 + 90 * cos(var(--angle)));
+  z-index: calc(100 - 10 * var(--distance));
   transform: translate(calc(sin(var(--angle)) * (53% + 14% * sin(1.5 * var(--angle)) * sin(1.5 * var(--angle)))), calc(var(--depth) * 4.8%))
     perspective(72em) rotateZ(calc(12deg * sin(var(--angle)))) rotateY(calc(-29deg * sin(var(--angle)))) scale(calc(1 - 0.24 * var(--depth)));
   opacity: clamp(0, (2.25 - var(--distance)) * 1.5, 1);
+}
+
+/* Browsers from before 2023, among them the last one for Windows 7, know no angles. There the cards lie beside each other. */
+@supports not (width: calc(1em * sin(1deg))) {
+  .turning .card {
+    transform: translate(calc(var(--offset) * 44%), calc(var(--distance) * 3%)) scale(calc(1 - 0.09 * var(--distance)));
+  }
 }
 
 /* Posters on a wall, straight and parallel to the screen. */

@@ -19,7 +19,7 @@
 
 .sheet {
   /* As high as the room leaves for a picture, and a little further, where it goes over into the ground. */
-  --high: calc(var(--picture) + 4.5svh);
+  --high: calc(var(--picture) + 4.5 * var(--svh));
   --wide: max(100cqw, 2 * var(--high));
   position: absolute;
   top: 0;
@@ -38,7 +38,7 @@
 /* In silence it fills an upright screen, with whoever sits there in the middle. */
 .scene[data-silent] .sheet {
   scale: var(--larger, 1);
-  translate: clamp(100cqw - 200svh, 50cqw - var(--middle) * 200svh, 0cqw);
+  translate: clamp(100cqw - 200 * var(--svh), 50cqw - var(--middle) * 200 * var(--svh), 0cqw);
   transition-duration: calc(1.2 * var(--slow));
 }
 
@@ -252,5 +252,26 @@
 
   76% {
     scale: 1.06;
+  }
+}
+
+/* ---------------------------------------------------------------- browsers from before 2024 */
+
+/* They cannot thin a colour out, and go from the whole of it to nothing. */
+@supports not (color: rgb(from black r g b)) {
+  .shade {
+    background: linear-gradient(var(--surface), transparent 30%, transparent 58%, var(--surface) 96%);
+  }
+
+  .mark > span {
+    background-color: var(--surface);
+  }
+
+  @media (orientation: landscape) {
+    .shade {
+      background:
+        linear-gradient(to top, var(--surface), transparent calc(4.4 * var(--size-touch))),
+        linear-gradient(90deg, var(--surface) calc(0.5 * var(--read)), transparent calc(var(--read) + 25cqw));
+    }
   }
 }

@@ -269,13 +269,14 @@
 }
 
 /*
- * Every thread is the same short curve. It is laid between its two faces and follows both of them. It fades by --light and
- * never by opacity: for that a browser draws every single thread on a sheet of its own, larger than the screen of a phone.
- * Phones had no memory left for the rest, and night and faces were missing for whole frames.
+ * Every thread is the same short curve. It is laid between its two faces and follows both of them: the four numbers turn
+ * it and stretch it at once. It fades by --light and never by opacity: for that a browser draws every single thread on a
+ * sheet of its own, larger than the screen of a phone. Phones had no memory left for the rest, and night and faces were
+ * missing for whole frames.
  */
 .thread {
   --light: 0.38;
-  transform: translate(calc(var(--from-x) * 1%), calc(var(--from-y) * 1%)) rotate(atan2(var(--to-y) - var(--from-y), var(--to-x) - var(--from-x))) scale(hypot(var(--to-y) - var(--from-y), var(--to-x) - var(--from-x)));
+  transform: translate(calc(var(--from-x) * 1%), calc(var(--from-y) * 1%)) matrix(calc(var(--to-x) - var(--from-x)), calc(var(--to-y) - var(--from-y)), calc(var(--from-y) - var(--to-y)), calc(var(--to-x) - var(--from-x)), 0, 0);
   transform-box: view-box;
   transform-origin: 0 0;
   transition: --from-x var(--slow) var(--settle), --from-y var(--slow) var(--settle), --to-x var(--slow) var(--settle), --to-y var(--slow) var(--settle), --light var(--calm);

@@ -15,6 +15,13 @@
   transition: border-color var(--quick);
 }
 
+/* Browsers from before 2023 cannot mix colours. */
+@supports not (color: color-mix(in srgb, black, black)) {
+  .line {
+    border: var(--hairline) solid var(--quiet);
+  }
+}
+
 /* An example, lighter than what somebody has written. */
 .line::placeholder {
   color: color-mix(in srgb, var(--quiet) 84%, var(--surface));

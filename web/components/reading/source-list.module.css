@@ -4,7 +4,7 @@
 
 .box {
   position: relative;
-  max-height: min(56svh, 0.72 * var(--width-reading));
+  max-height: min(56 * var(--svh), 0.72 * var(--width-reading));
   overflow-y: auto;
   scroll-behavior: smooth;
   scrollbar-width: thin;

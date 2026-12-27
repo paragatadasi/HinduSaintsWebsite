@@ -117,8 +117,11 @@ somebody else's words, and never write "coming soon".
   the way back to the link somebody had opened. A page that wants it elsewhere sets it in an effect of its own.
 - **A choice goes into the address with `keepInAddress()`** (`lib/address.ts`). `history.replaceState(null, …)` makes Next
   give up a page that is on its way, so on a slow line the next touch is lost.
-- **Everything works on an iPhone with iOS 16.4**, which some people cannot update. TypeScript knows only the language of
-  that time here. It says nothing about newer functions of the browser: ask whether they are there.
+- **Everything works on an iPhone with iOS 16.4 and on Android 7 (Chrome 119)**, which some people cannot update. TypeScript
+  knows only the language of that time here. It says nothing about newer functions of the browser: ask whether they are
+  there. On Windows 7 (Chrome 109) and Android 6 every page opens and can be read: `instrumentation-client.ts` brings the
+  functions they lack, and `@supports not (…)` another way for colours. A value with `var()` cannot have an older one before
+  it: the browser takes the last line and only then finds that it cannot use it.
 - **Parts of a drawing don't fade by `opacity`** where there are many of them or they are drawn enlarged. Chrome lays each one
   on a sheet of its own, on a phone up to several screens large. When its memory is full, the rest of the page is missing for
   whole frames, and it flickers. Fade `stroke-opacity` or `fill-opacity` (`--light` in `components/sky/thread.module.css`). The

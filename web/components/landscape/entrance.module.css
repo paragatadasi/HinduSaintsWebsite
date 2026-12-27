@@ -245,3 +245,12 @@
     max-width: 34cqw;
   }
 }
+
+/* Browsers from before 2024 cannot thin a colour out. */
+@supports not (color: rgb(from black r g b)) {
+  @media (width >= 720px) {
+    .shade {
+      background: linear-gradient(to right, var(--surface) 12%, transparent 62%);
+    }
+  }
+}
