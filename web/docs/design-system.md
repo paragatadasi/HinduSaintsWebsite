@@ -185,7 +185,8 @@ people scroll, on a phone it ends at a whole line, and *Read more* shows it at o
 | how lives are connected | `Lives`, above open water at night. With a `title` it is the whole constellation and has a bar of its own, with `of` the part of it around one saint |
 | a list or an explanation over the page, until it is put away | `Leaf` |
 | something that takes a while and speaks of the page, beside it | `Sheet` |
-| to let somebody write to us about a page | `InvitesFeedback` on that page, once. It brings the speech bubble into the header |
+| to send a page on, to write to us about it, and the way to its post | `PageTools`, once in the opening of every record that has a page. `Hero`, `PrintOpening` and `PosterOpening` bring it along and ask for the `href` of the page. What only this page offers, such as "Read his life", stands in it and comes first. `bare` shows drawings alone. Where the words have no room, they go by themselves |
+| the name of a button that is only a drawing | `Tip` in it, for whoever points at it. `news` for what just happened: "Link copied" |
 | India with the portraits of the saints beside their places | `SaintsMap`. A year on `LivesLine` says who was living then |
 | one place on the map, where it has no print to open with | `PlaceMap` |
 | all pictures of somebody | `Gallery` |

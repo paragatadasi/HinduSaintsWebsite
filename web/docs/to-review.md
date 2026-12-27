@@ -60,6 +60,13 @@ on the review page. This concerns more than one text:
 - **The well-known sentence of Bhagavan Nityananda** about the heart is a trademark of the SYDA Foundation, so he has a verse of
   the Chidakasha Gita instead.
 
+### The words of the feedback form
+
+They came with version 21 of the design and are new: *Share your feedback* and *Contact us*, the sentence below each, *Comment or
+testimony* and *Something else* among the topics, the example in the text box, *Share with us*, the thanks, and the sentences
+that say what is missing (`lib/feedback/note.ts`, `components/feedback/`). On a preview the thanks say that the note is kept with
+the test version and is not in the inbox of the team.
+
 ### The circles
 
 17 of the 18 circles in *Lives intertwined* are approved. The poets of *bhakti* were widened after that, at the team's wish, and wait on
@@ -228,6 +235,14 @@ picture has to be found.
 - **The six suns of the constellation,** their light on the water, and one tone for all portraits there.
 - **Few pictures have a credit yet:** only the portraits, photographs and posters with a picture from Wikimedia Commons. `credit` in
   `content/art.json` shows it below a picture, and `origin` leads to where it comes from.
+
+## To try by hand
+
+- **Copy link on the Windows laptop** whose browser closed in the study, with the mouse and with a finger. It only copies there.
+- **Share on a phone,** an Android one and an iPhone: the sheet of the phone opens with the name of the page. Whoever closes it
+  hears nothing.
+- **A link in WhatsApp** shows the title, the first sentence and the picture of the page. That can only be tried on the live
+  site, because a preview asks WhatsApp for the password, too.
 
 ## For Legal and IT
 

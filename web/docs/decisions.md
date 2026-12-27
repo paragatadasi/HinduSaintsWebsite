@@ -147,10 +147,22 @@ Decided by the team on 26 December 2026.
   (`tales-from-chinchwad`, page 8), the "strange illness" of `sri-upasani-maharaj`, the call for help in the text about
   `sri-sri-108-kishor-das-maharaj`, and names spelled in several ways on the pages of our posts. The mural at the end of the text
   about `sri-ballu-mama` is left out.
-- **Feedback opens beside the page it is about.** The speech bubble in the header stands on every saint, place, tradition,
-  story, film, essay, collection and pilgrimage, and *Contact us* in the footer opens the same form about nothing in
-  particular. Topics, fields and rules are those of hindusaints.org. Nobody is thanked for a note that did not arrive, and a
-  preview keeps notes to itself, because people try things there.
+
+Taken over from version 21 of the design, which the team sent on 27 December 2026.
+
+- **What can be done with a page stands in its opening:** *Share*, which is *Copy link* on a computer, *Feedback* and
+  *Instagram*. They are on every saint, place, tradition, story, film, essay, collection and pilgrimage. On a profile and on a
+  pilgrimage they are drawings, and each says its name when somebody points at it. The header has only the search.
+- **Instagram leads to the post a page grew out of,** and from a saint to the newest post about them. One that only names
+  somebody doesn't count, and without a post there is no sign. 252 of 271 saints have one. It is a way to the post and not a
+  source: our own posts are still not given as sources.
+- **On Windows the sheet for sharing stays closed.** In version 17 of the study, *Share* closed the browser of somebody who
+  tested it on a laptop, and nobody knows why. So a Windows laptop copies the address, even if it says that it is a tablet.
+- **Feedback opens beside the page it is about.** *Contact us* in the footer opens the same form about nothing in particular.
+  Topics, fields and rules are those of hindusaints.org, the words are new. Nobody is thanked for a note that did not arrive,
+  and a preview keeps notes to itself, because people try things there, and says so.
+- **We are called Hindu Saints,** with two capitals, in titles and in a sentence. Beside our sign the second word leans:
+  Hindu *saints*.
 
 ## Open
 
@@ -180,6 +192,10 @@ A decision that is made moves up in this file. Rejected answers are not kept in 
 - **The pilgrimages have no shutter any more.** It stuttered on phones. Now the land passes by, and nothing in it is painted
   anew while somebody walks. The teal evening is a little darker below than in the study, so that the words on it can be read.
 - **Quotations at the end of a pilgrimage are whole there,** and nowhere cut to a line that fits.
+- **The great tree of the Ashtavinayak is smaller in a window that is nearly square,** so it keeps clear of the words. The study
+  made the words narrower, and then fewer of them were in sight.
+- **A story and an essay keep their way to sit with the saint** in the opening. The study has only *Share*, *Feedback* and
+  *Instagram* there.
 - **The fan of saints turns to the one a mouse rests on.** The editor tried two versions on 26 December 2026. In the other one the
   card rose where it was and opened with one click, but it did not show that there are more saints than can be seen. The one
   that turns asks for a little more: the card leaves the mouse, and whoever wants to open it follows it to the middle.
