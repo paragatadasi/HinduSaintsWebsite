@@ -5,6 +5,16 @@
   overflow: hidden;
 }
 
+/* It would cut the ring of what is chosen in it, so it wears the ring itself, on the ground it stands on. */
+.film:has(:focus-visible) {
+  outline: var(--stroke) solid var(--around);
+  outline-offset: 0.2em;
+}
+
+.film :focus-visible {
+  outline: none;
+}
+
 .film video {
   position: relative;
   display: block;
@@ -52,6 +62,15 @@
 
   .fills[data-begun] {
     height: calc(100 * var(--svh));
+  }
+
+  /* There is no room around it, so the ring lies on it. */
+  .fills:has(:focus-visible)::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border: var(--stroke) solid var(--accent);
+    pointer-events: none;
   }
 
   /* Where a screen has other proportions than the film, its own still goes on around it, out of focus. */
