@@ -4,6 +4,7 @@ name: Varkari
 picture: /art/prints/tradition-varkari.webp
 ground: forest
 summary: The Varkaris are pilgrims. Year after year they walk to Pandharpur in Maharashtra, singing all the way, to see Krishna as Vitthala, who stands on a brick with his hands on his hips.
+saints: [chokhamela, sri-kanhopatra-of-pandharpur]
 sources:
   - title: Hindu Saints, 16 December 2026
     href: https://www.instagram.com/p/DhAGdmxjZX7/

@@ -4,7 +4,7 @@ name: Dattatreya tradition
 picture: /art/prints/nareshwar-2.webp
 ground: night
 summary: "In Dattatreya, devotees worship Brahma, Vishnu and Shiva as one. He is the first Guru of this tradition: he learned from everyone and everything, and many saints are believed to be his incarnations."
-saints: [sri-rang-avadhoot]
+saints: [dattatreya-girnar, sripada-srivallabha, sri-narasimha-saraswati, sri-rang-avadhoot]
 sources:
   - title: Hindu Saints, 21 August 2026
     href: https://www.instagram.com/reel/DcTmdwMNbtv/

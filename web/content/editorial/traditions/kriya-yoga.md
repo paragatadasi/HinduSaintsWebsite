@@ -5,7 +5,7 @@ over: Mahavatar Babaji
 picture: /art/prints/tradition-kriya-yoga.webp
 ground: oxblood
 summary: "*Kriya* is Sanskrit for action. Kriya Yoga is the yoga of action with awareness, a practice born in meditation but perfected in each moment of daily life. It is open to seekers of any path or religion."
-saints: [mahavatar-kriya-babaji, sri-lahiri-mahasaya]
+saints: [mahavatar-kriya-babaji, sri-lahiri-mahasaya, sri-swami-dharmaraj-bharati-mouni-baba]
 places: [amarnath]
 sources:
   - title: Hindu Saints, 13 June 2026
