@@ -17,13 +17,6 @@
   ]
  },
  {
-  "slug": "akhil-bharat-jaiguri-sampradaya",
-  "name": "Akhil Bharat Jaiguri Sampradaya",
-  "saints": [
-   "sri-sitaramdas-omkarnath"
-  ]
- },
- {
   "slug": "avadhoot-sampradaya",
   "name": "Avadhoot Sampradaya",
   "saints": [
@@ -198,18 +191,12 @@
    "sri-sri-1008-sri-chanchalnathji",
    "sri-gyaneshwar",
    "sri-gagangiri-maharaj",
+   "sri-ganga-giri-maharaj-2",
    "sri-madhavnath-sangwadekar-maharaj",
    "sri-param-pujya-sri-mangal-nath-bapu",
    "sri-sombari-baba",
    "sri-velnath-bapu",
    "sri-yogiraj-dr-ramnath-aghori-baba"
-  ]
- },
- {
-  "slug": "nath-tradition",
-  "name": "Nath Tradition",
-  "saints": [
-   "sri-ganga-giri-maharaj-2"
   ]
  },
  {
@@ -269,13 +256,6 @@
    "sri-sathya-sai-baba",
    "sri-shirdi-sai-baba",
    "sri-upasani-maharaj"
-  ]
- },
- {
-  "slug": "sarla-bet-nath-tradition",
-  "name": "Sarla Bet Nath Tradition",
-  "saints": [
-   "sri-ganga-giri-maharaj-2"
   ]
  },
  {
@@ -369,6 +349,7 @@
    "chokhamela",
    "sri-gyaneshwar",
    "sri-eknath-maharaj",
+   "sri-ganga-giri-maharaj-2",
    "sant-sri-gora-kumbhar",
    "sri-jaganade-maharaj",
    "sri-janabai",

@@ -20,8 +20,10 @@ const config: NextConfig = {
     // Addresses of the first website that people have saved.
     { source: "/places", destination: "/map", permanent: true },
     { source: "/sampradayas/:slug*", destination: "/traditions/:slug*", permanent: true },
-    // Two names of one tradition, whose saints now stand together.
+    // Several names of one tradition, whose saints now stand together.
     { source: "/traditions/sri-sampradaya/:part*", destination: "/traditions/sri-vaishnava", permanent: true },
+    { source: "/traditions/akhil-bharat-jaiguri-sampradaya/:part*", destination: "/traditions/jaiguru-sampradaya", permanent: true },
+    { source: "/traditions/:name(nath-tradition|sarla-bet-nath-tradition)/:part*", destination: "/traditions/nath-sampradaya", permanent: true },
     { source: "/saints/random", destination: "/encounter", permanent: true },
     // Places had a part of their own in a profile. Now they stand in its opening.
     { source: "/saints/:slug/places", destination: "/saints/:slug", permanent: true }
