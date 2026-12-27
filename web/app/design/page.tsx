@@ -70,7 +70,7 @@ import { leaningName } from "@/lib/design/names";
 import { flowersFor } from "@/lib/design/pond";
 import { entranceTo } from "@/lib/library/doors";
 import { firstWords } from "@/lib/library/text";
-import { getArt, getCollections, getEssays, getGreeting, getLines, getPlaces, getSaint, getSaints, getStories, getTraditions, pickSaints, type Place, type Saint } from "@/lib/library";
+import { getArt, getCollections, getEssays, getFan, getLines, getPlaces, getSaint, getSaints, getStories, getTraditions, pickSaints, type Place, type Saint } from "@/lib/library";
 import { isPreview } from "@/lib/stage";
 import { Choosing, Decks, OnALeaf, OnASheet, OnTheMap } from "./decks";
 import styles from "./design.module.css";
@@ -179,7 +179,7 @@ export default async function DesignPage() {
         <ul className="wall-posters">{[...stories, ...collections].map((reading) => <li key={reading.href}><Poster reading={reading} /></li>)}</ul>
       </Band>
 
-      <Band width="full" label="Decks"><Decks greeting={await getGreeting()} saints={wall} /></Band>
+      <Band width="full" label="Decks"><Decks everybody={await getFan()} saints={wall} /></Band>
 
       <Band>
         <SectionHead title="Something to *choose*" />

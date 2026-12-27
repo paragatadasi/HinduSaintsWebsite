@@ -4,7 +4,7 @@ import { Band } from "@/components/frame/band";
 import { Cover } from "@/components/pictures/cover";
 import { Morph } from "@/components/pictures/morph";
 import { FindableWall } from "@/components/shelves/findable-wall";
-import { getGreeting, getSaints } from "@/lib/library";
+import { getFan, getSaints } from "@/lib/library";
 import { Portraits } from "./portraits";
 import styles from "./saints.module.css";
 
@@ -13,13 +13,13 @@ export const metadata: Metadata = {
   description: "Everybody in the archive, face to face. Find a saint by name, by another spelling, by a place or by a tradition."
 };
 
-/** A few saints in a fan, and below them everybody, in the order of the alphabet. */
+/** Everybody in a fan, and below it once more on a wall, in the order of the alphabet. */
 export default async function SaintsPage() {
-  const [greeting, saints] = await Promise.all([getGreeting(), getSaints()]);
+  const [fan, saints] = await Promise.all([getFan(), getSaints()]);
   return (
     <>
       <h1 className="unseen">Saints</h1>
-      <Portraits greeting={greeting} />
+      <Portraits saints={fan} />
       <FindableWall
         id="everybody"
         title="All *saints*"
@@ -31,10 +31,7 @@ export default async function SaintsPage() {
           title: saint.name,
           names: [saint.shortName, ...saint.alsoKnownAs].filter((name) => name !== saint.name),
           about: [...saint.places, ...saint.traditions].map(({ name }) => name),
-          // Somebody who is in the fan already is found there (portraits.tsx), and grows into their page from there.
-          card: greeting.includes(saint)
-            ? <div className={styles.saint}><Cover saint={saint} /></div>
-            : <Morph of="saint" slug={saint.slug}><div id={saint.slug} tabIndex={-1} className={styles.saint}><Cover saint={saint} /></div></Morph>
+          card: <Morph of="saint" slug={saint.slug}><div className={styles.saint}><Cover saint={saint} /></div></Morph>
         }))}
       />
       <Band>

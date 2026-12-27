@@ -1,7 +1,8 @@
 import { Land } from "@/components/landscape/land";
 import { Cuts, Orb, STAR, Stars } from "@/components/landscape/marks";
 import { BEFORE_LIGHT, LAYERS, SKY, SUNS } from "@/lib/design/day";
-import { seeded, type Layer } from "@/lib/design/landscape";
+import { seeded } from "@/lib/design/chance";
+import type { Layer } from "@/lib/design/landscape";
 import { vars } from "@/lib/design/vars";
 import { getArt } from "@/lib/library";
 import styles from "./day.module.css";

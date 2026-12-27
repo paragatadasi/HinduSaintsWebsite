@@ -13,12 +13,6 @@
   content-visibility: visible;
 }
 
-/* Somebody who was brought along from the timeline. */
-.saint:focus {
-  outline: var(--stroke) solid var(--accent);
-  outline-offset: 0.25em;
-}
-
 .onward {
   display: flex;
   flex-wrap: wrap;

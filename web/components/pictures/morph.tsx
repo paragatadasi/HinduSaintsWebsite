@@ -1,8 +1,11 @@
 import { ViewTransition, type ReactNode } from "react";
 
 type Props = {
-  /** What it is a picture of. Both pages say the same, and each of them once. */
-  of: "saint" | "reading" | "print";
+  /**
+   * What it is a picture of. Both pages say the same, and each of them once. Below the fan on Saints everybody stands on a wall
+   * as well, so the cards of a "fan" have a name of their own, and a saint's page answers to both.
+   */
+  of: "saint" | "fan" | "reading" | "print";
   slug: string;
   children: ReactNode;
 };

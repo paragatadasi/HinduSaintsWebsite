@@ -54,12 +54,6 @@ export function mix(colours: Colours, when: number, ink = 0) {
   return `oklab(${light.toFixed(4)} ${one.toFixed(4)} ${other.toFixed(4)})`;
 }
 
-/** The same numbers every time, so a page that was built once looks the same on every device. */
-export function seeded(seed = 51378) {
-  let state = seed;
-  return () => (state = (Math.imul(state, 1664525) + 1013904223) >>> 0) / 4294967296;
-}
-
 /**
  * One cut layer of a landscape. The stage is 100 units high: `w` is its width, `x` the way from the middle of the scene to its
  * own middle (with `edge`, from the right side of the window to its right side), `b` the way from the ground to its foot.

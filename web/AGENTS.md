@@ -91,7 +91,8 @@ somebody else's words, and never write "coming soon".
 - **A canvas unpacks an `<img>` in the moment it draws it**, and whoever scrolls just then feels it. `clothOf`
   (`components/landscape/flutter.ts`) unpacks a picture beforehand, beside the page.
 - **A record morphs once on a page.** Two `<Morph>` of the same record have one name, and the change to another page fails.
-  Where it stands a second time, leave `<Morph>` out.
+  Where it stands a second time, leave `<Morph>` out, or give it a name of its own that the other page knows as well, like the
+  cards of the fan (`of="fan"`).
 - `next dev` loads nothing ahead. Judge speed and the growing covers only with `npm run build && npm start`.
 - `searchParams`, `cookies()` and anything random need `<Suspense>` around them. Everything else is built once.
 - There are no route options such as `dynamic` or `revalidate` in this setup. They break the build.

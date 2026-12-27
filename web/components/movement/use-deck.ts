@@ -80,4 +80,5 @@ export function useNamedDeck(slugs: readonly string[], start = 0, second?: Secon
 /** The shortest way from the card in front to another one: −2 is two to the left. */
 export const offsetOf = (index: number, at: number, count: number) => around(index - at + count / 2, count) - count / 2;
 
-const around = (value: number, count: number) => ((value % count) + count) % count;
+/** Which card lies at any place of a deck that runs on without end. */
+export const around = (value: number, count: number) => ((value % count) + count) % count;

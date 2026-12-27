@@ -1,10 +1,10 @@
 "use client";
 
-import { useEffect, useRef, type KeyboardEvent, type PointerEvent, type ReactNode } from "react";
+import { useEffect, useRef, useState, type KeyboardEvent, type PointerEvent, type ReactNode } from "react";
 import { vars } from "@/lib/design/vars";
 import styles from "./deck.module.css";
 import { landing } from "./landing";
-import { offsetOf, type DeckState } from "./use-deck";
+import { around, offsetOf, type DeckState } from "./use-deck";
 
 type Props = {
   deck: DeckState;
@@ -17,10 +17,17 @@ type Props = {
    */
   shape: "fan" | "turning" | "row";
   cards: Array<{ key: string; name: string; card: ReactNode }>;
+  /** How many cards the deck leafs through on its way to the one in front. It takes its time, and a touch ends it. */
+  leafing?: number;
 };
 
 /** How many cards beside the front one can be seen. The others are not there for anybody. */
 const REACH = 2;
+/** With more cards than this, only those near the front are on the page, and on each side one more than can be seen. */
+const MANY = 40;
+const AHEAD = REACH + 1;
+/** Further than anybody wants to watch: a deck of many is there at once. */
+const FAR = 14;
 
 /** Pixels a finger moves before it is clear what it wants: less was only a touch. */
 const TOUCHED = 6;
@@ -42,7 +49,7 @@ const ONWARD = 28;
  * Cards of which one lies in front. The deck follows the finger, the arrow keys, a trackpad and its own controls.
  * All of its geometry is in the stylesheet and follows from one number, --at.
  */
-export function Deck({ deck, label, shape, cards }: Props) {
+export function Deck({ deck, label, shape, cards, leafing }: Props) {
   const { at, index, count, turn, turnTo } = deck;
   const stage = useRef<HTMLUListElement>(null);
   const hand = useRef<{ x: number; y: number; card: number; moved: number; speed: number; last: { x: number; time: number }; held: boolean }>(null);
@@ -52,6 +59,13 @@ export function Deck({ deck, label, shape, cards }: Props) {
   const focusFollows = useRef(false);
   /** Where the mouse is, the card it is about to ask for, and where it was when the deck last turned. */
   const mouse = useRef<{ x: number; y: number; asks?: ReturnType<typeof setTimeout>; turned: { x: number; y: number } }>({ x: 0, y: 0, turned: { x: 0, y: 0 } });
+
+  const many = count > MANY;
+  /** The first and the last place of a deck of many that was in front since it last lay still. The cards between them are all on the page. */
+  const [passed, setPassed] = useState([at, at]);
+  const far = many && Math.max(passed[0] - at, at - passed[1]) > FAR;
+  const [low, high] = far ? [at, at] : [Math.min(passed[0], at), Math.max(passed[1], at)];
+  const there = cards.flatMap((_, position) => (!many || around(position - low + AHEAD, count) <= high - low + 2 * AHEAD ? [position] : []));
 
   useEffect(() => {
     if (!focusFollows.current) return;
@@ -71,6 +85,7 @@ export function Deck({ deck, label, shape, cards }: Props) {
   const show = (value: number, held: boolean) => {
     stage.current?.toggleAttribute("data-held", held);
     stage.current?.style.setProperty("--at", String(value));
+    if (many && (Math.floor(value) < low || Math.ceil(value) > high)) setPassed([Math.min(low, Math.floor(value)), Math.max(high, Math.ceil(value))]);
   };
   const rest = (by: number) => {
     // It goes on from the speed of the hand, while a turn by a button begins and ends slowly.
@@ -90,12 +105,12 @@ export function Deck({ deck, label, shape, cards }: Props) {
    */
   const pointAt = ({ pointerType, buttons, movementX, movementY, clientX: x, clientY: y, target, currentTarget }: PointerEvent<HTMLElement>) => {
     const now = mouse.current;
-    if ((shape !== "fan" && shape !== "turning") || pointerType === "touch" || buttons || !(movementX || movementY)) return;
+    if ((shape !== "fan" && shape !== "turning") || leafing || pointerType === "touch" || buttons || !(movementX || movementY)) return;
     if (Math.hypot(x - now.x, y - now.y) < TREMBLE) return;
     clearTimeout(now.asks);
     [now.x, now.y] = [x, y];
-    const card = [...currentTarget.children].findIndex((one) => one.contains(target as Node) && getComputedStyle(one).opacity !== "0");
-    if (card < 0 || card === index || Math.hypot(x - now.turned.x, y - now.turned.y) < ONWARD) return;
+    const card = there[[...currentTarget.children].findIndex((one) => one.contains(target as Node) && getComputedStyle(one).opacity !== "0")];
+    if (card === undefined || card === index || Math.hypot(x - now.turned.x, y - now.turned.y) < ONWARD) return;
     now.asks = setTimeout(() => {
       turned(x, y);
       turnTo(card);
@@ -112,7 +127,9 @@ export function Deck({ deck, label, shape, cards }: Props) {
   const onPointerDown = ({ isPrimary, button, clientX: x, clientY: y, timeStamp: time, currentTarget }: PointerEvent<HTMLElement>) => {
     clearTimeout(mouse.current.asks);
     if (!isPrimary || button !== 0) return;
-    pulled.current = false;
+    pulled.current = Boolean(leafing);
+    // Whoever takes hold of the cards while they fly past keeps the one they see.
+    if (leafing) rest(Math.round(Number(getComputedStyle(currentTarget).getPropertyValue("--at"))) - at);
     const card = wayOf(currentTarget) * (shape === "turning" ? 0.72 : 1);
     hand.current = { x, y, card, moved: 0, speed: 0, last: { x, time }, held: false };
   };
@@ -161,6 +178,7 @@ export function Deck({ deck, label, shape, cards }: Props) {
     const onWheel = (event: WheelEvent) => {
       if (event.ctrlKey || Math.abs(event.deltaX) <= Math.abs(event.deltaY)) return;
       event.preventDefault();
+      if (leafing) return;
       turned(event.clientX, event.clientY);
       const now = pull.current;
       now.by += event.deltaX / wayOf(element);
@@ -190,13 +208,19 @@ export function Deck({ deck, label, shape, cards }: Props) {
       <ul
         ref={stage}
         className={`${styles.stage} ${styles[shape]}`}
-        style={vars({ "--at": at, "--count": count })}
+        data-leafing={leafing && true}
+        data-at-once={far || undefined}
+        style={vars({ "--at": at, "--count": count, "--way": leafing })}
         onPointerDown={onPointerDown}
         onPointerMove={onPointerMove}
         onPointerUp={onPointerUp}
         onPointerCancel={onPointerUp}
         onPointerLeave={onPointerLeave}
-        onTransitionEnd={({ propertyName, currentTarget }) => propertyName === "--at" && currentTarget.toggleAttribute("data-let-go", false)}
+        onTransitionEnd={({ propertyName, currentTarget }) => {
+          if (propertyName !== "--at") return;
+          currentTarget.toggleAttribute("data-let-go", false);
+          if (many) setPassed([at, at]);
+        }}
         onClickCapture={(event) => {
           // A key that opens a card also makes a click, but one without a pointer.
           if (!pulled.current || !event.detail) return;
@@ -206,7 +230,8 @@ export function Deck({ deck, label, shape, cards }: Props) {
         }}
         onDragStart={(event) => event.preventDefault()}
       >
-        {cards.map(({ key, name, card }, position) => {
+        {there.map((position) => {
+          const { key, name, card } = cards[position];
           const offset = Math.abs(offsetOf(position, at, count));
           const front = position === index;
           return (

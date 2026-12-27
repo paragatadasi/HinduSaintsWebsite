@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { existsSync } from "node:fs";
 import { test } from "node:test";
-import { along, ease, HOURS, mix, near, ORB_COLOURS, ring, SCENES, sceneAt, seeded, sink, SKY_COLOURS, SUN, tallPose } from "./landscape";
+import { along, ease, HOURS, mix, near, ORB_COLOURS, ring, SCENES, sceneAt, sink, SKY_COLOURS, SUN, tallPose } from "./landscape";
 
 test("the sun passes through every point of its path and comes back to where it began", () => {
   for (const [hour, ...place] of SUN) assert.deepEqual(along(SUN, hour), place);
@@ -23,11 +23,6 @@ test("the day closes on itself, and the shortest way round it is taken", () => {
 test("between two colours there is no grey", () => {
   const [, one, other] = mix(SKY_COLOURS, 2.75).match(/-?[\d.]+/g)!.map(Number);
   assert.ok(Math.hypot(one, other) > 0.03);
-});
-
-test("marks that are strewn by chance lie in the same place every time", () => {
-  const [one, other] = [seeded(), seeded()];
-  for (let index = 0; index < 20; index += 1) assert.equal(one(), other());
 });
 
 test("a scene stands at its own hour, with pictures that exist", () => {

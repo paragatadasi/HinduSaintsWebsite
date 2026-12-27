@@ -47,4 +47,5 @@ are for the team alone until somebody approves them.
   shows the two faces and tells what connects them, in words. `web/lib/crossings.ts` finds them.
 - **41 written relations** between saints in `web/content/editorial/relations.json`, each with what happened and where
   it is told. They are drafts: an editor has to read them before the museum shows them.
-- **The red sun turns the fan first**, so somebody sees whom they are about to meet, and then opens the page.
+- **The red sun leafs through the fan first**, as in your app, so somebody sees whom they are about to meet. Then it opens the
+  page. All saints are in the fan now.

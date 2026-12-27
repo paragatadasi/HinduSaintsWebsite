@@ -8,8 +8,12 @@ the team said later, then the prototype and its notes, then the first brief.
 
 - **Six ways in:** Saints, Stories, Traditions, Map, Experiences, About. Search beside them. The Journal is in the footer, on
   Home and in Stories. Header and footer are ivory.
-- **Home** begins with the ghats at sunrise and a fan of six saints. Collections turn like a wheel, stories run straight, and
+- **Home** begins with the ghats at sunrise and the fan of all saints. Collections turn like a wheel, stories run straight, and
   the page ends with the Journal: four essays, whose posters show a saint and a thing in turn. Nothing is quoted there.
+- **All saints are in the fan on Home and Saints,** as in the museum. Seven who greet lie around the front, so it always opens
+  alike, and everybody else lies behind them by chance, in a new order for each visit. *Encounter a saint* leafs through seven to
+  eleven cards and opens the page of whoever comes to lie in front. So it can lead to anybody in the library. A second press
+  does not wait, and a hand on the flying cards stops them. The museum's app does the same, and as fast.
 - **The experiences are four hours of one day:** the eight temples at dawn, the Lotus Pond by day, the twelve forests at dusk,
   the constellation at night. Home shows them as one landscape, *Experiences* as a row of arches, both in this order.
 - **Every saint has the same profile:** Life, Connections, Stories, Experiences ([profile.md](profile.md)). A part without
@@ -122,8 +126,8 @@ A decision that is made moves up in this file. Rejected answers are not kept in 
 - **The first part of a place or a tradition is its own text**, before its saints, as the team asked. A profile has no part
   for places: they are links in the opening, and what a saint did there stands on the page of the place. The old address
   `/saints/…/places` leads to the profile.
-- **All saints have covers**, not a chosen few. Their colours follow the rule the museum's app uses. The six in the fan stand
-  in an order in which no two neighbours have the same one.
+- **All saints have covers**, not a chosen few. Their colours follow the rule the museum's app uses. No two neighbours in the
+  fan have the same one.
 - **The footer stands on the line of the header.** In the study they were 36 px apart.
 - **Words on covers, prints and dates are larger** than in the study wherever they were below 12 px.
 - **Pune is not among the places of Baba's life.** The study showed it there because Hazrat Babajan lived there. On this

@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { Action } from "@/components/actions/action";
 import { Band } from "@/components/frame/band";
 import { Scene } from "@/components/frame/scene";
-import { Encounter } from "@/components/movement/encounter";
 import { Morph } from "@/components/pictures/morph";
 import { Picture } from "@/components/pictures/picture";
 import { Poster } from "@/components/pictures/poster";
@@ -11,11 +10,12 @@ import { SectionHead } from "@/components/type/section-head";
 import { assorted, inTurn } from "@/lib/design/assortment";
 import { HOURS } from "@/lib/design/landscape";
 import { plain } from "@/lib/design/titles";
-import { getArt, getCollections, getEssays, getExperiences, getGreeting, getStories, type Experience, type Reading, type Story } from "@/lib/library";
+import { getArt, getCollections, getEssays, getExperiences, getFan, getStories, type Experience, type Reading, type Story } from "@/lib/library";
 import { shared } from "@/lib/share";
 import { Arrival } from "./_home/arrival";
 import { CollectionDeck } from "./_home/collection-deck";
 import { Day } from "./_home/day";
+import { Greeting } from "./_home/greeting";
 import { Panorama, type Stop } from "./_home/panorama";
 import { StoryDeck } from "./_home/story-deck";
 import styles from "./_home/home.module.css";
@@ -26,8 +26,8 @@ export async function generateMetadata(): Promise<Metadata> {
 
 /** Where most people begin. Every part is there only while the library has something for it. */
 export default async function HomePage() {
-  const [river, greeting, stories, collections, experiences, essays] = await Promise.all([
-    getArt("/art/scenes/river.webp"), getGreeting(), getStories(), getCollections(), getExperiences(), getEssays()
+  const [river, saints, stories, collections, experiences, essays] = await Promise.all([
+    getArt("/art/scenes/river.webp"), getFan(), getStories(), getCollections(), getExperiences(), getEssays()
   ]);
   return (
     <>
@@ -44,7 +44,7 @@ export default async function HomePage() {
       </div>
 
       <div className={styles.fan}>
-        <Encounter saints={greeting}><Action href="/saints" tone="accent" line>All saints</Action></Encounter>
+        <Greeting saints={saints}><Action href="/saints" tone="accent" line>All saints</Action></Greeting>
       </div>
 
       <nav className={`page ${styles.further}`} aria-label="Explore further">
