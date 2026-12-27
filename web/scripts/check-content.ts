@@ -138,6 +138,19 @@ for (const { slug, heart, major, saints: members } of editorial.circles) {
   if (major && !heart) problems.push(`editorial/circles ${slug}: nobody can be seen first without a heart`);
 }
 
+const texts = slugs<{ slug: string }>(editorial.stories, editorial.journal), echoed = editorial.echoes.flatMap(({ between }) => between);
+for (const [index, { between }] of editorial.echoes.entries()) {
+  const file = `editorial/echoes ${between.join(" – ")}`;
+  known(file, between, texts, "story or essay");
+  if (between[0] === between[1]) problems.push(`${file}: a text cannot echo itself`);
+  else if (editorial.echoes.slice(0, index).some((echo) => between.every((slug) => echo.between.includes(slug)))) problems.push(`${file}: the two are there already`);
+}
+for (const slug of new Set(echoed)) {
+  const count = echoed.filter((other) => other === slug).length;
+  if (count > 3) problems.push(`editorial/echoes ${slug}: has ${count} echoes, and three are enough`);
+  if (editorial.stories.some((story) => story.slug === slug) && editorial.journal.some((essay) => essay.slug === slug)) problems.push(`editorial/echoes ${slug}: is a story and an essay, and nobody knows which one is meant`);
+}
+
 /** Whether something runs off the left edge of a poster: there, the ground is not as even as at the foot, where the title stands. */
 async function runsOff(file: string) {
   const [wide, high] = [240, 360];

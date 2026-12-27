@@ -161,6 +161,17 @@ belongs to. Seen from all lives, each circle with a `heart` is there from the st
 of the circle below. `major` makes it one of the few large ones. Everybody in a circle needs a connection with somebody else
 in it. Whoever they are connected with outside of it waits at the edge of the sky, and needs no entry here.
 
+## Echoes
+
+`editorial/echoes.json` holds pairs of stories and essays in which something alike happens, or that belong together: Karmabai
+and Namdev, who both set food before the Lord as children and waited for Him to come. `between` names the two. `echo` says what
+they share, in one or two sentences and at most 260 characters. Both pages show the same words, below the text and beside a
+small poster of the other one. So the words name both saints, and they say nothing that the two texts don't say themselves.
+
+What stands first in the file comes first on a page, and three are enough for one text. An echo with `status: draft` waits for
+an editor, and only the preview shows it. A published one is on the live site as soon as both of its texts are. A text without
+an echo has no such part.
+
 ## A picture
 
 Put it in `public/art/` as WebP, twice as large as anybody sees it: 800 px wide for prints and arches, 1200 px for posters,

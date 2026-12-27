@@ -19,18 +19,25 @@ type Props = {
   sizes?: string;
   /** In sight as soon as the page opens (<Picture>). */
   first?: boolean;
+  /** Small, in a link that says more. That one opens the reading and promises what a touch does, so the poster does neither. */
+  inLink?: boolean;
 };
 
+/** What a touch on a reading does, with its sign: "Read the story" and an arrow, or "Watch · 2:37" after a small triangle. */
+export const Promised = ({ of: { kind, promise } }: { of: Pick<Reading, "kind" | "promise"> }) => <>{kind === "Film" && <Icon name="play" />}{promise}{kind !== "Film" && <Icon name="arrow-right" />}</>;
+
 /** The poster of a story, a film, an essay or a collection. Its last line promises exactly what a touch does. */
-export function Poster({ reading: { title, href, ground, picture, over, promise, kind }, sizes = "(width < 720px) 65vw, 22rem", first }: Props) {
+export function Poster({ reading: { title, href, ground, picture, over, promise, kind }, sizes = "(width < 720px) 65vw, 22rem", first, inLink }: Props) {
   const { lines, size, place } = titleOn(picture, title);
-  return (
-    <PageLink href={kind === "Film" ? toWatch(href) : href} className={clsx(sheet.sheet, answer.forward, styles.poster, !fillsPoster(picture) && styles.sinking)} data-ground={ground}>
+  const content = (
+    <>
       <span className={`${sheet.picture} ${styles.picture}`}><Picture of={picture} fill sizes={sizes} first={first} decorative /></span>
       {over && <span className={styles.over}>{over}</span>}
-      <strong className={styles.title} style={vars({ "--size": size, "--x": place?.x, "--y": place?.y })}><TitleLines lines={lines} /></strong>
-      <span className={`${sheet.promise} ${styles.promise}`}>{kind === "Film" && <Icon name="play" />}{promise}{kind !== "Film" && <Icon name="arrow-right" />}</span>
+      <strong className={styles.title} style={vars({ "--size": size, "--lines": lines.length, "--x": place?.x, "--y": place?.y })}><TitleLines lines={lines} /></strong>
+      {!inLink && <span className={`${sheet.promise} ${styles.promise}`}><Promised of={{ kind, promise }} /></span>}
       <Answer />
-    </PageLink>
+    </>
   );
+  const props = { className: clsx(sheet.sheet, answer.forward, styles.poster, !fillsPoster(picture) && styles.sinking, inLink && styles.inLink), "data-ground": ground };
+  return inLink ? <span {...props}>{content}</span> : <PageLink href={kind === "Film" ? toWatch(href) : href} {...props}>{content}</PageLink>;
 }

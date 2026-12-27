@@ -10,7 +10,6 @@ posted: 2026-10-03
 saints: [rupa-goswami]
 places: [vraj]
 traditions: [gaudiya-vaishnava]
-echoes: [/collections/the-sakhis-of-radharani]
 source:
   title: Hindu Saints, 3 October 2026
   href: "https://www.instagram.com/p/DeCg00UDaLO/"

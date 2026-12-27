@@ -117,7 +117,7 @@ export type Reading = {
   draft: boolean;
 };
 
-/** Anything in the library as one line of a list, ready for <Entry>: what answers a text, or what a search has found. */
+/** Anything in the library as one line of a list, ready for <Entry>: what a pilgrimage leads on to, or what a search has found. */
 export type Line = {
   href: Route;
   title: string;
@@ -136,9 +136,12 @@ export type Around = { saints: Saint[]; places: Place[]; traditions: Tradition[]
 
 export type Film = Omit<FilmNote, "still"> & { still: Picture };
 
+/** Another text in which something alike happens, and what the two share. */
+export type Echo = { reading: Reading; words: string };
+
 /** What stories and essays have in common. */
 /** `host` is whoever can be sat with after it, where it is clear whom it tells of. */
-export type Essay = Reading & Around & { text: Text; slides: Picture[]; echoes: Line[]; collections: Reading[]; host?: Saint; doors?: Doors; sources: Source[]; posted?: string };
+export type Essay = Reading & Around & { text: Text; slides: Picture[]; echoes: Echo[]; collections: Reading[]; host?: Saint; doors?: Doors; sources: Source[]; posted?: string };
 export type Story = Essay & { film?: Film };
 export type Collection = Reading & Around & { text: Text; essays: Essay[]; stories: Story[]; doors?: Doors; sources: Source[] };
 

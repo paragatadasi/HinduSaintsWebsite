@@ -7,11 +7,12 @@ What came up while building, for the people who can answer it. A slug leads to i
 
 ### Before a draft is published
 
-The team approved the profiles and the connections on 25 December 2026. Since the 26th it has approved 23 stories, 3 films,
-13 essays, 3 collections, one pilgrimage, 25 places, 8 traditions, 17 circles, 25 sayings, and the lives of five Sikh Gurus and
-of Sanatana Goswami.
-Still drafts: 35 stories, 7 films, 15 essays, 10 collections, 1 pilgrimage, 3 places, 5 traditions and 1 circle, and the
-pictures of 27 more places and 5 more traditions. Other drafts wait in `content/later/`.
+The team approved the profiles and the connections on 25 December 2026. Since the 26th it has approved 23 stories (24 now, since
+the one of Karmabai became two), 3 films, 13 essays, 3 collections, one pilgrimage, 25 places, 8 traditions, 17 circles, 25
+sayings, and the lives of five Sikh Gurus and of Sanatana Goswami.
+Still drafts: 37 stories, 7 films, 15 essays, 10 collections, 1 pilgrimage, 3 places, 5 traditions and 1 circle, and the
+pictures of 27 more places and 5 more traditions. Other drafts wait in `content/later/`. The echoes of
+`content/editorial/echoes.json` have not been read by the team either.
 
 The editors read, change and approve them on a review page outside this repository. What they change comes back into
 `content/editorial/`, and what they approve becomes `published`. The questions below stand on that page, too.
@@ -36,8 +37,8 @@ on the review page. This concerns more than one text:
   together with the collection on the six Goswamis.
 - **One passage tells of somebody who wants to end their life:** in `the-man-and-his-mission`. The one in the life of
   `sanatana-goswami` has been approved.
-- **Approved, and a question about a fact is still open:** `the-18-siddhars` (the Muycas, or Muisca, lived in what is now
-  Colombia, not in Chile), `disciples-of-mahavatar-babaji` (the dates of Swami Dharamraj do not add up),
+- **Approved, and a question about a fact is still open:** `disciples-of-mahavatar-babaji` (the dates of Swami Dharamraj do not
+  add up),
   `the-ones-who-found-him-in-his-name` (was Krishna Das Babaji initiated as Sadhikananda or as Swadhikarananda Das?),
   `in-the-shelter-of-the-name` (when the prostitute was sent to Haridasa Thakur), and the story `generations-of-grace` (how many
   books there are, and who Master E.K. is), which the team wants to leave as it is for now.
@@ -48,6 +49,13 @@ on the review page. This concerns more than one text:
 **In other texts:**
 
 - **The sources of Shirdi Sai Baba's life:** seven came with the final design. Do they support what the chapters say?
+- **Added on 27 December 2026, and to be confirmed:** the cholera of `shri-mahant-ganesh-giriji-maharaj` and who
+  `shri-ballabh-lal-dev` was, both from our own posts. That devotees revere `sri-jagad-bandhu-sundar` as an incarnation of
+  Chaitanya Mahaprabhu and Nityananda Prabhu, from a note in the CMS. The Muycas, or Muisca, of `the-18-siddhars` lived in what is
+  now Colombia, not in Chile as the post had it.
+- **Still open in the CMS:** which illness of `sri-upasani-maharaj` vanished, whether the call for help in the text about
+  `sri-sri-108-kishor-das-maharaj` and the mural in that about `sri-ballu-mama` belong on a website, and places that are working
+  notes ("Punjap/ or Puri/ - wandering monk").
 - **Some words have only our own post as their source:** two of Shirdi Sai Baba, one each of Haridasa Thakur, Sitaramdas
   Omkarnath (also on Home), Gondavalekar Maharaj, Mahavatar Babaji, Yogmaya Devi and Sri Ramakrishna (the tortoise, which his
   Gospel has in other words). They stand on the profiles without a source, and nowhere in *Sit with me*.
@@ -188,10 +196,19 @@ picture has to be found.
 
 ## For the designer
 
-- **The posters** of stories, collections and essays were made on 26 December 2026. 34 of the 115 show a saint: 25 photographs,
-  five old prints, two paintings and two drawings, all of them existing pictures, cut out and printed in one or two inks. Four
-  show Krishna, Ganesha and the Divine Mother. The objects and animals on the others were painted with an image model. `kind`,
-  `credit`, `origin` and `note` in `content/art.json` say which is which.
+- **The posters** of stories, collections and essays were made on 26 and 27 December 2026. 37 of the 112 show a saint: 27
+  photographs, four old prints and six paintings or drawings, all of them existing pictures, cut out and printed in one or two
+  inks. Who made those of Akka Mahadevi (`akka-mahadevis-road`) and Vena Bai (`twenty-five-questions`) is not noted, and both may
+  come from an image model. Ten show God or His companions. Six of these were painted with an image model after our own posts, and
+  somebody who knows the murtis should look at them: Jagannath (`karmabais-khichari`), Vitthala (`his-dearest-companion`), Ganesha
+  (`tales-from-chinchwad`), Krishna (`the-cintamani-jewel`), Lalita (`the-companions-of-divine-love`) and three friends of Radha
+  (`gopis-sakhis-and-manjaris`). So should they at Ballaleshwar on the picture of the Ganapatyas, whose arch and river are
+  invented. The objects and animals on the others were painted with an image model, too. `kind`, `credit`, `origin` and `note` in
+  `content/art.json` say which is which.
+- **The same picture twice:** four places share their picture with a tradition (Shirdi and the Sai tradition, Belur Math and the
+  Ramakrishna Order, Vraj and Gaudiya Vaishnavism, Nareshwar and the Dattatreya tradition). Three portraits stand on two posters
+  each: Shirdi Sai Baba (`the-sai-tradition`, `two-rupees-from-akkalkot`), Mahavatar Babaji (`the-kriya-yoga-tradition`,
+  `babajis-promise`) and Mayamma (`avadhoots`, `a-miracle-by-the-roadside`). No two saints share one.
 - **The two pictures of the Divine Mother** (`navaratri`, `the-nine-nights-of-the-mother`) are posters of the organization, 1920
   pixels wide, with their text and logo taken away. Where the logo lay on the tip of a crown, the tip was completed from its own
   other half. The files without text would be better. Who drew Mataji (`women-of-kriya`) is not noted.
@@ -207,10 +224,12 @@ picture has to be found.
 - **The pictures of both pilgrimages** (`public/art/ashtavinayak/`, `public/art/twelve-forests/`) came with the final design
   and were made with an image model. The eight murtis and the twelve lilas are on the review page, for somebody who knows their
   faces, hands and ornaments. The temples are simplified, and the groves are no real places.
-- **Pages of our posts,** 375 of them, stand below the opening of 32 stories and essays. For whoever has their files: page 13
-  of `generations-of-grace` bears the name of the wrong saint (its text is about Ragam Rama Picchayya Garu), page 1 of
-  `the-tree-who-danced` the old title. Pages out of longer posts carry the count of their post ("5/12"). Misprints:
-  `tales-from-chinchwad` 5 ("wsorshipped"), `the-18-siddhars` 10 ("Muycas of Chile"), the one on Dattatreya 13 ("Dattareya").
+- **Pages of our posts,** 380 of them, stand below the opening of 33 stories and essays. Misprints on 47 of them were corrected
+  on 27 December 2026, in the letters of the page itself, and page 13 of `generations-of-grace` is a new one from the team. The
+  files of the posts still have the old words, so whoever uses them again has to correct them there: the review page lists every
+  one. Page 1 of `the-tree-who-danced` still bears the old title, and pages out of longer posts carry the count of their post
+  ("5/12"). Three facts on them are for the editors: how Sanatana Goswami came free (`the-ones-who-followed-the-call` 7), the names
+  "Tanasa" and "Rajabani" (`the-murti-that-called-him` 1 and 5), and what "red leadstone" is (`tales-from-chinchwad` 8).
 - **Photographs in *Sit with me*** have 600 pixels or more on their shorter side. The smallest are those of Mirra Alfassa, Sarada
   Devi, Narayan Maharaj, Bholanath and Ramana Maharshi. The one of Sitaramdas Omkarnath cuts off the top of his hair, and no
   better one was found. The one of Hazrat Babajan is the scan of a printed page, so its dots can be seen from near. A sharper one

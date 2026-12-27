@@ -160,12 +160,13 @@ people scroll, on a phone it ends at a whole line, and *Read more* shows it at o
 | any other wall below a title in the middle of the page | the class `wall-middle`. Its last row stands in the middle, too |
 | places and traditions without a picture | `Names`, with the faces of their saints. `PrintWall` sets them below those with one |
 | further reading that stays quiet | `LineShelf`, with `getLines(records)` |
-| the end of a story, a film or an essay | `Around`: more like it, and then quietly where it is collected, its people, its places |
+| the end of a story, a film or an essay | `Around`: its echoes, the way into an experience, more like it, and then quietly where it is collected, its people, its places |
+| what two stories share | `Echoes`: a small poster of the other one, and the words beside it, as one link. Each poster stands alone with its words, so it keeps the name of its saint, whatever kinds there are |
 | the small picture of anything in the library | `Thumb` |
 | one saint | `Cover`, with `inDeck` where one card lies in front: only that one shows an arrow. Small and in a sentence: `Medallion`, among hundreds: `Face`. With `glimpse` a cover shows that small file until its own has come |
 | a saint to sit with, as a flower on the water | `Lotus`, with one set of pictures for all of them (`getLilies()`). `flowersFor(people)` in `lib/design/pond.ts` says which flower is whose, where it lies, and who comes in the next turn |
 | water, and small lights above it | `Ripples` and `Lights`. They fill the box they stand in |
-| one story, film, essay or collection | `Poster`. Any picture can stand on a poster, one that was made for it fills it |
+| one story, film, essay or collection | `Poster`. Any picture can stand on a poster, one that was made for it fills it. `inLink` where it is small and part of a link that says more |
 | a post from Instagram with its first lines | `Post` |
 | one place or tradition, as a link or as a choice | `Print` |
 | the door to an experience | `Arch`, only on Experiences. In it stands a print, or `Doorway`: the first scene of a pilgrimage |

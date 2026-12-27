@@ -144,7 +144,7 @@ And perhaps the most beautiful part is this: Shiva simply revealed what had alwa
 
 The story of the saint Karmabai helps us understand the true meaning of the purity of Mahagauri. Karmabai was a great devotee of Lord Jagannath. She loved the Lord with a very simple and intimate love. For others, He was Jagannath, the Lord of the Universe. But Karmabai loved Him as a mother loves her child.
 
-Her story: [Karmabai’s khichari](/stories/karmabais-khichari)
+Her stories: [My Lord is waiting](/stories/my-lord-is-waiting), [The child who waited](/stories/the-child-who-waited) and [Karmabai’s khichari](/stories/karmabais-khichari)
 
 ## Siddhidatri
 

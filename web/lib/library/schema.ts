@@ -199,8 +199,6 @@ export const StoryNote = People.extend(Origin.shape).extend({
   picture: ArtPath,
   slides: Slides,
   film: Film.optional(),
-  /** Paths of other readings that answer this one, such as "/journal/what-love-needs-in-the-moment". */
-  echoes: z.array(z.string().startsWith("/")).default([]),
   posted: z.iso.date().optional()
 }).refine((story) => story.form === "read" || story.film, "a story to watch needs its film").refine((story) => story.about ?? story.saints[0], "the poster needs a name: one of the `saints`, or `about`");
 
@@ -230,8 +228,7 @@ export const EssayNote = People.extend(Origin.shape).extend({
   ground: PosterGround,
   picture: ArtPath,
   slides: Slides,
-  posted: z.iso.date().optional(),
-  echoes: z.array(z.string().startsWith("/")).default([])
+  posted: z.iso.date().optional()
 });
 
 export const PlaceNote = Origin.extend({
@@ -295,6 +292,14 @@ export const CircleNote = z.object({
   saints: z.array(Slug).min(2)
 });
 
+/** Two stories or essays in which something alike happens, or that belong together. Both pages show the same words. */
+export const EchoNote = z.object({
+  status: Status,
+  between: z.tuple([Slug, Slug]),
+  /** What the two share, in one or two sentences that name both saints. */
+  echo: z.string().min(1).max(260)
+});
+
 /** A pilgrimage keeps its order, and ends with a Return that is a stop of its own. */
 export const PilgrimageNote = People.extend(Origin.shape).extend({
   status: Status,
@@ -303,6 +308,7 @@ export const PilgrimageNote = People.extend(Origin.shape).extend({
   /** The words of the first step: "Walk to the first temple". */
   invitation: z.string(),
   picture: ArtPath,
+  /** What can be read next: addresses of anything on the site. What two texts share stands in echoes.json. */
   echoes: z.array(z.string().startsWith("/")).default([])
 });
 

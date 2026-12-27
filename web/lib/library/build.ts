@@ -232,7 +232,7 @@ export function buildLibrary(drafts = isPreview, { archive, editorial, art: desc
     draft: note.status === "draft"
   }]));
 
-  // Everything as one line of a list, by its address. Texts may echo any of it.
+  // Everything as one line of a list, by its address. A pilgrimage may lead on to any of it.
   const lines = new Map<string, Line>([
     ...[...saints.values()].flatMap((saint): Line[] => (saint.href ? [{ href: saint.href, title: leaningName(saint.name), over: "Saint", ground: saint.ground, portrait: saint.portrait }] : [])),
     ...[...stories.values(), ...essays.values()].map((reading): Line => ({ ...lineOf(reading), over: reading.kind === "Film" ? `Film · ${clock((reading as Story).film!.seconds)}` : `${reading.kind} · ${reading.text.minutes} min read` })),
@@ -241,8 +241,15 @@ export function buildLibrary(drafts = isPreview, { archive, editorial, art: desc
     ...[...places.values()].map((place): Line => ({ href: place.href, title: place.name, over: place.region ? `Place · ${place.region}` : "Place", ground: place.ground, picture: place.picture })),
     ...[...traditions.values()].map((tradition): Line => ({ href: tradition.href, title: tradition.name, over: "Tradition", ground: tradition.ground, picture: tradition.picture }))
   ].map((line) => [line.href, line]));
-  for (const note of shown(editorial.stories)) stories.get(note.slug)!.echoes = pick(lines, note.echoes);
-  for (const note of shown(editorial.journal)) essays.get(note.slug)!.echoes = pick(lines, note.echoes);
+  // Of two texts that echo each other both say so, once both of them and the echo itself are shown on this stage. What stands
+  // first in the file comes first.
+  const texts = new Map<string, Essay>([...stories, ...essays]);
+  for (const { between, echo } of shown(editorial.echoes)) {
+    const [one, other] = pick(texts, between);
+    if (!other) continue;
+    one.echoes.push({ reading: other, words: echo });
+    other.echoes.push({ reading: one, words: echo });
+  }
   // A collection leads to the pilgrimage of its week. A text leads to the experience it speaks of, or else to the saint it tells
   // of. A pilgrimage waits until it is published.
   const doorsTo = (slug = "") => { const first = EXPERIENCES.some((one) => one.slug === slug && (!one.pilgrimage || pilgrimages.has(slug))) ? entranceTo(slug) : undefined; return first && { first, others: [] }; };

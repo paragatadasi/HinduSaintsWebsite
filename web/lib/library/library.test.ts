@@ -49,6 +49,7 @@ test("not one word of a draft is on the live stage, unless something published s
   }
   for (const { slug, words } of editorial.saints) for (const { text, status } of words ?? []) if (status === "draft") assert.ok(profileOf(live, slug)?.words.every((shown) => shown.text !== text), `“${text}” waits for an editor, and the live stage shows it for ${slug}`);
   for (const { between, account, status } of editorial.relations) if (status === "draft" && account) assert.ok(!isLeaked(plain(JSON.stringify(account).slice(1, -1))), `the account of ${between.join(" and ")} is a draft`);
+  for (const { between, echo, status } of editorial.echoes) if (status === "draft") assert.ok(!isLeaked(JSON.stringify(echo).slice(1, -1)), `the echo of ${between.join(" and ")} is a draft`);
 });
 
 test("no page gives a post or a page of our own as a source", () => {

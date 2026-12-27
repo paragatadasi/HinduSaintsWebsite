@@ -9,7 +9,6 @@ posted: 2026-10-08
 saints: [sri-shirdi-sai-baba, swami-samarth-maharaj, dattatreya-girnar, sripada-srivallabha, sri-narasimha-saraswati, vasudevananda-saraswati, sri-sathya-sai-baba, sri-shiva-prabhakar, sri-swami-kaleshwar, sri-sai-leela-amma, shama, kakasaheb-dixit]
 places: [shirdi]
 traditions: [sai-tradition-2, datta-sampradaya]
-echoes: [/stories/two-rupees-from-akkalkot]
 source:
   title: Hindu Saints, 8 October 2026
   href: "https://www.instagram.com/p/DeOpYK7DQm1/"

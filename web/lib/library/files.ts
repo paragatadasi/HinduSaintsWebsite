@@ -36,7 +36,8 @@ export function readShelves() {
           .map((stop) => ({ ...stop, slug: stop.slug.replace(/^\d\d-/, "") }))
       })),
       relations: readJson("editorial/relations.json", z.array(schema.RelationNote)),
-      circles: readJson("editorial/circles.json", z.array(schema.CircleNote))
+      circles: readJson("editorial/circles.json", z.array(schema.CircleNote)),
+      echoes: readJson("editorial/echoes.json", z.array(schema.EchoNote))
     },
     art: readJson("art.json", schema.Art),
     namesakes: readJson("namesakes.json", schema.Namesakes),

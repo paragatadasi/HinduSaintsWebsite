@@ -6456,5 +6456,56 @@
     "focus": { "x": 50, "y": 31 },
     "bleeds": true,
     "note": "Painted for this site with an image model on 27 December 2026, after slide 1 of our own post: /art/slides/gopis-sakhis-and-manjaris/01.webp. Most of the flowers around them were left out. No saint is portrayed."
+  },
+  "/art/posters/stories/his-dearest-companion.webp": {
+    "width": 1200,
+    "height": 1800,
+    "alt": "Lord Vitthala, with a high golden crown and earrings in the shape of fish, bends down and smiles. Before him, a brass plate with rice, chapatis, ladoos and a bowl of milk.",
+    "kind": "painting",
+    "focus": { "x": 50, "y": 14 },
+    "note": "Painted for this site with an image model on 27 December 2026, after Lord Vitthala on slide 5 of our own post of 24 February 2026. No saint is portrayed: the boy of the slide is left out. Somebody who knows the murti should confirm face and ornaments."
+  },
+  "/art/slides/my-lord-is-waiting/01.webp": {
+    "width": 1080,
+    "height": 1350,
+    "alt": "The purity of Karmabai. In her kitchen with clay pots, an old woman in a white sari with a pink border sits before Lord Jagannath and lifts a ladle to him.",
+    "kind": "slide",
+    "note": "Slide 6 of our post Den8iP7DJUC, 18 October 2026, as it was posted"
+  },
+  "/art/slides/my-lord-is-waiting/02.webp": {
+    "width": 1080,
+    "height": 1350,
+    "alt": "Nothing elaborate, just simple food. Lord Jagannath with his round eyes and golden crown, the ladle at his mouth. Before him, khichari steams over a wood fire.",
+    "kind": "slide",
+    "note": "Slide 7 of our post Den8iP7DJUC, 18 October 2026, as it was posted"
+  },
+  "/art/slides/my-lord-is-waiting/03.webp": {
+    "width": 1080,
+    "height": 1350,
+    "alt": "“My Lord is waiting.” She bathed first, and everything took much longer. Lord Jagannath stands on the steps of his temple with khichari on his face.",
+    "kind": "slide",
+    "note": "Slide 8 of our post Den8iP7DJUC, 18 October 2026, as it was posted"
+  },
+  "/art/slides/my-lord-is-waiting/04.webp": {
+    "width": 1080,
+    "height": 1350,
+    "alt": "He had eaten in a rush. On the temple steps, an old priest in white looks up and asks the Lord what has happened.",
+    "kind": "slide",
+    "note": "Slide 9 of our post Den8iP7DJUC, 18 October 2026, as it was posted"
+  },
+  "/art/slides/my-lord-is-waiting/05.webp": {
+    "width": 1080,
+    "height": 1350,
+    "alt": "True purity. Karmabai’s first thought was that her Lord is hungry. A clay pot of khichari steams over a wood fire at the feet of Lord Jagannath.",
+    "kind": "slide",
+    "note": "Slide 10 of our post Den8iP7DJUC, 18 October 2026, as it was posted"
+  },
+  "/art/posters/stories/my-lord-is-waiting.webp": {
+    "width": 1200,
+    "height": 1800,
+    "alt": "A brass ladle, heaped with golden khichari and a little melted ghee, is held out from above. Three grains of rice fall from its edge.",
+    "kind": "scene",
+    "focus": { "x": 40, "y": 48 },
+    "note": "Painted for this site with an image model on 27 December 2026. No saint is portrayed."
   }
 }
