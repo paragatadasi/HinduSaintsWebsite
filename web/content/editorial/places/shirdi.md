@@ -1,10 +1,10 @@
 ---
-status: draft
+status: published
 name: Shirdi
 region: Maharashtra
 picture: /art/prints/shirdi-2.webp
 ground: oxblood
-summary: The town in Maharashtra where Sri Shirdi Sai Baba lived for some sixty years in an old mosque. Hindus and Muslims came to him there, and the sacred fire he lit still burns.
+summary: The town in Maharashtra where Sri Shirdi Sai Baba lived for some sixty years in an old mosque. People of all religions came to him there, and the sacred fire he lit still burns.
 saints: [sri-shirdi-sai-baba]
 traditions: [sai-tradition-2]
 sources:
@@ -20,7 +20,7 @@ sources:
     href: https://en.wikipedia.org/wiki/Shirdi
 ---
 
-Shirdi was a small village when the boy who became Sri Shirdi Sai Baba sat down under its neem tree and meditated without moving. The tree still stands at Gurusthan, the place of the guru. Nearby is the mosque that he made his home and named Dwarkamai, after Krishna’s holy city of Dwarka. Here he tended the *dhuni*, his sacred fire.
+Shirdi was a small village when the boy who became Shirdi Sai Baba sat down under its neem tree and meditated without moving. The tree still stands at Gurusthan, the place of the guru. Nearby is the mosque that he made his home and named Dwarkamai, after Krishna’s holy city of Dwarka. Here he tended the *dhuni*, his sacred fire.
 
 The shrine where people now stand before him was meant for Krishna. A devotee, Bapusaheb Butti, was building it as a house with a temple. Near the end, Baba asked to be carried there. He left his body on 15 October 1918, and was laid to rest where the image of Krishna was to stand.
 

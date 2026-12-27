@@ -1,11 +1,11 @@
 ---
-status: draft
+status: published
 name: Thiruvananthapuram
 region: Kerala
 at: { latitude: 8.483, longitude: 76.944 }
 picture: /art/prints/thiruvananthapuram-2.webp
 ground: teal
-summary: Thiruvananthapuram means the city of Ananta, the serpent on which Vishnu rests. Devotees come to see him lying there in the old Padmanabhaswamy Temple.
+summary: Thiruvananthapuram means the city of Ananta, the serpent on which Vishnu rests. Devotees come to see them together in the old Padmanabhaswamy Temple.
 saints: [sri-anandamoyi-ma, swami-ramdas]
 sources:
   - title: Hindu Saints, 25 August 2026
@@ -22,4 +22,4 @@ The city lies near the southern tip of India, on low hills by the sea. The templ
 
 In 1750 King Marthanda Varma gave his whole kingdom to Padmanabha. From then on the kings of Travancore called themselves Padmanabha Dasa, servant of Padmanabha.
 
-At the Padmanabhaswamy Temple, Sri Anandamayi Ma and Swami Ramdas each insisted on being the other’s child. “Padmanabhji has brought about this meeting,” she said, and called herself Father’s little girl. “It is the other way round,” he answered. “I am Mataji’s small son.” Later he explained that he was the child because he had no teeth, and she was the mother because she had teeth.
+At the Padmanabhaswamy Temple, Sri Anandamayi Ma and Swami Ramdas had a sweet encounter. “Padmanabhji has brought about this meeting,” she said, and called herself Father’s little girl. “It is the other way round,” he answered. “I am Mataji’s small son.” Later he joked that he was the child because he had no teeth, and she was the mother because she had teeth.
