@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { existsSync, readFileSync } from "node:fs";
 import { test } from "node:test";
 import { getArt, getPilgrimages } from "@/lib/library";
-import { placed, scenesOf, sunAt, sunOfGate, TALL, walkOf, walkView, type Part } from "./pilgrimages";
+import { placed, scenesOf, sunAt, sunOfGate, TALL, walkOf, walkView, WORDS, type Part } from "./pilgrimages";
 
 const SLUGS = ["ashtavinayak", "twelve-forests"];
 /** The stage of a walk in a phone, a short phone, one held sideways, a tablet held both ways, and laptops from small to large. */
@@ -43,6 +43,13 @@ test("there is ground from side to side at every place, in every window", () => 
       assert.ok(layer.far || bottom <= 0, `${layer.src} floats in ${name}`);
     }
   });
+});
+
+test("the great tree keeps clear of the words beside it", () => {
+  const tree = scenesOf("ashtavinayak")[0].layers.find(({ src }) => src.includes("dawn-tree"))!;
+  for (const { name, view } of views) for (const part of ["first", "last"] as const) {
+    if (!view.tall) assert.ok(placed(tree, view, part)!.left >= WORDS * view.width - 1, `${part}, ${name}`);
+  }
 });
 
 test("the sun stands in the window, wherever somebody is", () => {
