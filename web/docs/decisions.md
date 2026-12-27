@@ -21,7 +21,8 @@ the team said later, then the prototype and its notes, then the first brief.
   content is not there, and neither is its link. Place and tradition are links in the opening, and the map shows all places.
 - **A place and a tradition have a ribbon, too.** Once the opening of a page is out of sight, its ribbon says whose parts these
   are: on a laptop at its left, on a phone in place of the small drawings. Each kind of page ends in its own way: a story, a film and an essay with
-  *More like this* and up to three quiet lists, a saint without any list.
+  *More like this* and up to three quiet lists, a saint without any list. For a film the lists come first, so whoever is in it
+  stands close to the few words about it.
 - **Sit with me is the Lotus Pond.** For ten saints there is a second way, *Step inside*: a painted place at dawn, dusk and
   night. It is one view at three hours, with a lamp that burns after dark. The saint is seen from behind and known by posture,
   dress and place. Its three lights tell what a text of this site tells, and lead to a page of this site, never to one of our
@@ -100,7 +101,10 @@ Decided by the team on 26 December 2026.
   are links only. A story, a film or an essay ends with the experience it speaks of. If it speaks of none, it ends with the room
   of the saint it tells of (`hostAfter` in `lib/library/doors.ts`), and an essay about several saints with none at all.
 - **Reels are stories to watch.** The first ones are those since 30 July 2026. On a phone a film fills the whole screen while
-  it plays. Everywhere it stays where it is while the text about it goes by, until that text ends.
+  it plays, and stays where it is until the text about it ends.
+- **The page of a film has a coloured side.** On everything wider than a phone the film stays on the left to the end of the
+  page, before a large plain sun on the ground of its poster, and everything about it goes by on the right. It is always whole
+  and never has dark bars. The experience it leads to closes the page across both sides, because a landscape needs the width.
 - **Home shows stories before collections.** Everywhere else collections come first, as in the study.
 - **The timeline shows every saint once,** in the century of their samadhi. Where none is recorded they stand among the undated,
   even if their birth is known. It is used like the museum's entrance screen: slide across the faces, and lift to open a page.

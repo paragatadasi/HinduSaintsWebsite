@@ -36,6 +36,9 @@ A ground is a colour with everything that is written on it. They are in `styles/
 Each defines `--surface`, `--raised`, `--text`, `--quiet`, `--accent`, `--line` and `--marked`. The check measures that all
 words on all grounds have a contrast of 4.5 or more. The red sun has the same colour everywhere.
 
+The grounds of posters define `--glow` as well, one step lighter than themselves: a large plain sun, as behind a film. Nothing
+is written on it. The check measures that the ring around a film shows on it.
+
 A saint's ground follows from the portrait (`lib/design/cover-ground.ts`), by the same rule as in the museum's app. A
 portrait without colour is printed in one ink of its ground, a portrait in colour keeps its colours.
 
@@ -146,11 +149,12 @@ people scroll, on a phone it ends at a whole line, and *Read more* shows it at o
 | to open the page of a saint | `Hero` |
 | to open a place or a tradition, with its print | `PrintOpening` |
 | to open a story, an essay or a collection | `PosterOpening` |
+| the page of a film | `ToWatch` (`app/stories/[slug]/`). It has two sides: the film stays on the left, before a sun on the ground of its poster, and everything else goes by on the right. On a phone the film fills the screen, and the text comes up over it |
 | to open a page with words alone | `PageOpening` |
 | words in a landscape from edge to edge | `Scene` |
 | a landscape that moves | `Land` for each layer, `Orb` for the sun and the moon, `Stars`, `Cuts` and `Grain`, all from `components/landscape/` |
 | a small landscape that nobody walks through | the same layers in `Breeze`, which moves them only while they are in sight |
-| one part of a page | `Band`, `lined` where a text has ended and something else begins |
+| one part of a page | `Band`, `lined` where a text has ended and something else begins, `joined` where it begins right below a colour |
 | the thin line above a page that can be looked at in more than one way | `Bar`, with `Choices` and one tool |
 | the name of a part, with a tool at the other end | `SectionHead`, `quiet` where it only leads on |
 | parts of a record at their own addresses | `Ribbon`, and `Part` around what one of them holds. A part with nothing in it is not offered, and a single one needs no ribbon. Once the opening is out of sight the ribbon says whose parts these are, so it needs the `name` |
@@ -162,7 +166,7 @@ people scroll, on a phone it ends at a whole line, and *Read more* shows it at o
 | any other wall below a title in the middle of the page | the class `wall-middle`. Its last row stands in the middle, too |
 | places and traditions without a picture | `Names`, with the faces of their saints. `PrintWall` sets them below those with one |
 | further reading that stays quiet | `LineShelf`, with `getLines(records)` |
-| the end of a story, a film or an essay | `Around`: its echoes, the way into an experience, more like it, and then quietly where it is collected, its people, its places |
+| the end of a story, a film or an essay | `Around`: its echoes, the way into an experience, more like it, and then quietly where it is collected, its people, its places. Beside a film it is a column. There its people come first, and the way into an experience is left to the page, which has it across both sides |
 | what two stories share | `Echoes`: a small poster of the other one, and the words beside it, as one link. Each poster stands alone with its words, so it keeps the name of its saint, whatever kinds there are |
 | the small picture of anything in the library | `Thumb` |
 | one saint | `Cover`, with `inDeck` where one card lies in front: only that one shows an arrow. Small and in a sentence: `Medallion`, among hundreds: `Face`. With `glimpse` a cover shows that small file until its own has come |
@@ -174,7 +178,7 @@ people scroll, on a phone it ends at a whole line, and *Read more* shows it at o
 | the door to an experience | `Arch`, only on Experiences. In it stands a print, or `Doorway`: the first scene of a pilgrimage |
 | all saints in one fan, and the sun that leads to one of them | `Encounter`, with `getFan()` from the library and `useFan()` for the order of this visit |
 | cards of which one lies in front | `Deck` with `useDeck` and `DeckControls`. `useNamedDeck` where what was chosen should stand in the address (`/map#puri`). `fan` for faces, `turning` for collections, `row` for stories. Of more than 40 cards only those near the front are on the page. A row without an end is mixed by colour first: `assorted(posters)`. Where it lies open to both sides it begins in the middle: `useDeck(count, middleOf(count))`, and `centredOn(one, row)` brings somebody there. The first few of many, one of them with a face: `firstFew(posters, 4)` |
-| a shelf that runs on beyond the edge | `Rail`, `quiet` at the end of a text |
+| a shelf that runs on beyond the edge | `Rail`, `quiet` at the end of a text. In a column `--to-edge` says how far the edge is |
 | any other window that a finger or a trackpad pulls sideways | `feel()` from `components/movement/hand.ts`. The page still scrolls up and down over it |
 | to choose on a map or in the sky | the class `beside`: the picture first, then `Chosen` with the one that was chosen |
 | the people of what was chosen, inside of `Chosen` | `SmallCovers` |
@@ -186,7 +190,7 @@ people scroll, on a phone it ends at a whole line, and *Read more* shows it at o
 | one place on the map, where it has no print to open with | `PlaceMap` |
 | all pictures of somebody | `Gallery` |
 | the pages of one of our posts, where it was painted in the look of the site | `Slides`: small in a row below the opening. The one that is touched grows over the whole screen, a finger, an arrow or a key turns to the next, and it goes back into the row where somebody stopped |
-| a film | `Film`. With `fills` it has the whole screen of a phone while it plays, and the text about it comes up over it. A link that promises "Watch" goes through `toWatch()` (`lib/params.ts`), and the film begins on arrival |
+| a film | `Film`, in the proportions it was made in, so there are no dark bars beside it. With `fills` it has the whole screen of a phone while it plays. A link that promises "Watch" goes through `toWatch()` (`lib/params.ts`), and the film begins on arrival |
 | words that do something | `Action`. With an arrow when it leads on, with the lotus when it leads to sitting with somebody, in the accent colour when it is the one thing to do |
 | to decide or to send something | `Button`. Two answers of equal weight are both only framed, and with `aria-pressed` the given one has a tick. `filled` is the one thing a form is there for |
 | to write something, in a form | `Field` for one line, `LongField` for more. `Picks` for one of a few, `Tick` for a yes. What is wrong with a field stands below it and is handed to it as `problem` |

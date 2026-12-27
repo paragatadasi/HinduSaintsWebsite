@@ -70,7 +70,7 @@ export function Film({ film: { src, still, captions }, title, fills }: Props) {
   }, [begun, fills]);
 
   return (
-    <div ref={frame} id="watch" className={clsx(styles.film, fills && styles.fills)} data-ground="night" data-begun={begun || undefined} data-tall={still.width / still.height < 0.6 || undefined} style={vars({ "--ratio": still.width / still.height, "--still": `url("${still.src}")` })}>
+    <div ref={frame} className={clsx(styles.film, fills && styles.fills)} data-ground="night" data-begun={begun || undefined} data-tall={still.width / still.height < 0.6 || undefined} style={vars({ "--ratio": still.width / still.height, "--still": `url("${still.src}")` })}>
       {/* oxlint-disable-next-line jsx-a11y/media-has-caption -- a film without words has no captions, and one with words is not published without them */}
       <video ref={video} src={src} poster={still.src} controls={begun} playsInline preload="none" aria-label={title} tabIndex={begun ? undefined : -1} onPlay={() => setBegun(true)}>
         {captions && <track kind="captions" src={captions} srcLang="en" label="English" default />}

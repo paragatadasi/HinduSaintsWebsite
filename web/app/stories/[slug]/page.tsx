@@ -27,8 +27,7 @@ export default async function StoryPage({ params }: PageProps<"/stories/[slug]">
   if (!story) notFound();
   return (
     <>
-      {story.film ? <ToWatch story={story} film={story.film} /> : <ToRead story={story} />}
-      <Around of={story} />
+      {story.film ? <ToWatch story={story} film={story.film} /> : <><ToRead story={story} /><Around of={story} /></>}
       <InvitesFeedback href={story.href} />
       <Remember reading={story.href} />
       {story.draft && <DraftMark high={Boolean(story.film)} />}

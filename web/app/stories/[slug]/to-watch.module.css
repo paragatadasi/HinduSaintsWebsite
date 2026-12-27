@@ -10,12 +10,6 @@
   gap: 0 var(--space-5);
 }
 
-/* The film stays where it is until the text about it ends. Then both go on together. */
-.film {
-  --clear: calc(var(--height-header) + var(--space-6));
-  position: sticky;
-}
-
 .words {
   display: grid;
   gap: var(--space-5);
@@ -23,23 +17,20 @@
 
 /* On a phone the film has the whole screen (components/pictures/film.module.css), and the text comes up over it. */
 @media (width < 720px) {
-  .film,
-  .words {
-    margin-inline: calc(-1 * var(--gutter));
-  }
-
-  .film {
+  /* The film stays where it is until the text about it ends. Then both go on together. */
+  .side {
+    position: sticky;
     top: var(--height-header);
   }
 
   .words {
     position: relative;
     z-index: var(--layer-raised);
-    padding: var(--space-7) var(--gutter);
+    padding: var(--space-7) var(--gutter) 0;
   }
 
   /* While it plays, the film covers the header, and the mark of a draft as well, which would lie on its controls. */
-  .watch:has([data-begun]) .film {
+  .watch:has([data-begun]) .side {
     top: 0;
     z-index: calc(var(--layer-notice) + 1);
   }
@@ -63,25 +54,69 @@
   }
 }
 
-/* On everything wider it stands beside the text, whole, with the same air above and below. */
+/* On everything wider the page has two sides, and the film stays in sight for as long as there is something beside it. */
 @media (width >= 720px) {
   .watch {
     display: grid;
-    grid-template-columns: 1fr 1.12fr;
-    gap: var(--space-9);
-    padding-top: var(--space-6);
+    grid-template: auto 1fr / minmax(0, 43fr) minmax(0, 57fr);
+  }
+
+  .first {
+    display: contents;
+  }
+
+  /* Its colour goes down to where both sides end. */
+  .side {
+    grid-row: 1 / -1;
+  }
+
+  .stay {
+    --tall: calc(100 * var(--svh) - var(--height-header));
+    --air: clamp(var(--space-4), min(5 * var(--svh), 3.2vw), var(--space-8));
+    /* The film is as large as it can be in the proportions it was made in. --air is the least there is around it. */
+    --wide: min(100cqw - 2 * var(--air), (var(--tall) - 2 * var(--air)) * var(--ratio));
+    position: sticky;
+    top: var(--height-header);
+    container-type: inline-size;
+    isolation: isolate;
+    display: grid;
+    place-items: center;
+    height: var(--tall);
+    overflow: clip;
   }
 
   .film {
-    top: var(--clear);
-    align-self: start;
-    justify-self: end;
-    width: min(100%, (100 * var(--svh) - var(--clear) - var(--space-6)) * var(--ratio), 1.5 * var(--width-cover));
+    width: var(--wide);
+  }
+
+  /* The sun goes on beyond both edges. Where the window is too low for that, it is whole. */
+  .stay::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    z-index: -1;
+    width: min(max(118cqw, 1.3 * var(--wide) / var(--ratio)), 0.89 * var(--tall));
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background-color: var(--glow);
+    translate: -50% -50%;
   }
 
   .words {
-    align-self: center;
-    max-width: var(--width-lead);
+    align-content: start;
+    padding: clamp(var(--space-7), 13 * var(--svh), 1.2 * var(--space-10)) var(--gutter) 0;
+  }
+
+  .words > * {
+    max-width: var(--width-reading);
+  }
+
+  .around {
+    --to-edge: var(--gutter);
+    --type-chapter: var(--type-heading);
+    grid-column: 2;
+    min-width: 0;
   }
 }
 
