@@ -12,30 +12,33 @@
 }
 
 /* What leaves the poster at its lower edge goes out before the ground goes on. */
-.print {
+.picture {
   position: relative;
   aspect-ratio: 2 / 3;
   mask-image: linear-gradient(black 88%, transparent);
 }
 
 /* A picture that was not made as a poster stands above the title and sinks into the ground. */
-.sinking .print {
+.sinking .picture {
   aspect-ratio: 1;
   margin-bottom: 50vw;
   mask-image: linear-gradient(black 62%, transparent);
 }
 
 .picture,
-.over,
-.title,
-.note {
+.words,
+.words > * {
   grid-area: 1 / 1;
+}
+
+.words {
+  z-index: var(--layer-raised);
+  display: grid;
 }
 
 .over,
 .title,
 .note {
-  z-index: var(--layer-raised);
   margin-left: 7vw;
 }
 
@@ -97,27 +100,30 @@
   }
 
   .picture,
-  .over,
-  .title,
-  .note {
+  .words,
+  .words > * {
     grid-area: auto;
     align-self: auto;
     margin: 0;
   }
 
-  .picture {
+  .words {
+    gap: inherit;
+  }
+
+  .picture,
+  .sinking .picture {
     position: absolute;
     inset: 0 0 0 auto;
     width: 56%;
+    aspect-ratio: auto;
+    margin: 0;
     mask-image: linear-gradient(to right, transparent, black 32%);
   }
 
-  .print,
-  .sinking .print {
-    height: 100%;
-    aspect-ratio: auto;
-    margin: 0;
-    mask-image: none;
+  /* What stands free on its poster stays clear up to its edge. Only the two grounds go over into each other. */
+  .free .picture {
+    mask-image: linear-gradient(to right, transparent, black 4%);
   }
 
   .over {

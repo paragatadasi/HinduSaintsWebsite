@@ -23,7 +23,7 @@
 }
 
 /* On Home it comes after the small sun. */
-:root:has([data-arrival]:not([hidden])) .band {
+:root[data-arrival] .band {
   display: none;
 }
 

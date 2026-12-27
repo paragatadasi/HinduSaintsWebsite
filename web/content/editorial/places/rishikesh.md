@@ -1,5 +1,5 @@
 ---
-status: draft
+status: published
 name: Rishikesh
 region: Uttarakhand
 picture: /art/prints/rishikesh.webp

@@ -1,10 +1,10 @@
 ---
-status: draft
+status: published
 title: "One being, *countless faces*"
 about: Dattatreya
 opening: Across the ages, countless seekers have found refuge in this legendary figure. But who is he really?
-ground: indigo
-picture: /art/posters/essays/one-being-countless-faces.webp
+ground: vermilion
+picture: /art/posters/essays/one-being-countless-faces-2.webp
 posted: 2026-12-23
 saints: [dattatreya-girnar, sri-shirdi-sai-baba, swami-samarth-maharaj]
 places: [girnar]

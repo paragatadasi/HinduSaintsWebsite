@@ -17,13 +17,15 @@ type Props = {
   round?: boolean;
   /** In sight as soon as the page opens (<Picture>). */
   first?: boolean;
+  /** About to come in sight, though the browser cannot know it: the next card of a deck. */
+  soon?: boolean;
   /** Where the page shows the same person as a <Face>: that small file is there at once, until the right one has come. "only" asks for no other yet. */
   glimpse?: boolean | "only";
   decorative?: boolean;
 };
 
 /** A person, framed around the face, so everybody meets the visitor at the same height. */
-export function Crop({ of: picture, framing, sizes, print, round, first, glimpse, decorative }: Props) {
+export function Crop({ of: picture, framing, sizes, print, round, first, soon, glimpse, decorative }: Props) {
   const { x, y, w, h } = framePicture(picture, FRAMINGS[framing]);
   const measures = vars({
     "--ratio": FRAMINGS[framing].ratio,
@@ -43,7 +45,7 @@ export function Crop({ of: picture, framing, sizes, print, round, first, glimpse
           width={picture.width}
           height={picture.height}
           sizes={widthsOf(sizes, 1 / w)}
-          loading={first ? "eager" : "lazy"}
+          loading={first || soon ? "eager" : "lazy"}
           fetchPriority={first ? "high" : undefined}
           className={styles.picture}
         />

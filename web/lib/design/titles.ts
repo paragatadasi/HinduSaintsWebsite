@@ -19,6 +19,9 @@ export const plain = (title: string) => title.replaceAll("*", "");
 export const widestWord = (title: string) =>
   Math.max(...partsOf(title).flatMap(({ text, leans }) => text.split(/\s+/).map((word) => lineWidth(word, leans) - 0.05 * word.length)));
 
+/** The same for all of a title on one line. */
+export const wholeLine = (title: string) => partsOf(title).reduce((sum, { text, leans }) => sum + lineWidth(text, leans), 0);
+
 /** Fractions of the poster's width. One word may stand larger than two lines, and two larger than three. */
 const ROOM = 0.86;
 const LARGEST = [0.184, 0.174, 0.13, 0.104];

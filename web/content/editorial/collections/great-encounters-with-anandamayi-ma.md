@@ -3,7 +3,7 @@ status: draft
 title: "Divine encounters with *Anandamayi Ma*"
 tagline: Great saints meet the Blissful Mother
 ground: rose
-order: 12
+order: 13
 picture: /art/posters/collections/great-encounters-with-anandamayi-ma.webp
 stories: [the-meeting-of-the-mothers, the-mother-relents, two-children, more-meetings-with-ma, flowers-for-you, feed-me, the-miraculous-rotis, an-unusual-pranama, oh-kind-mother, a-tender-goodbye]
 saints: [sri-anandamoyi-ma, sri-mirra-alfassa, sri-aurobindo, sri-dadaji-dilip-kumar-roy, sri-indira-devi, swami-ramdas, sri-paramahamsa-yogananda, sri-neem-karoli-baba, sri-swami-chinmayananda, sri-ram-thakur, sri-sitaramdas-omkarnath]

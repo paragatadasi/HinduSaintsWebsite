@@ -10,8 +10,10 @@ import type { Route } from "next";
 import { buildLibrary, gatheringOf, profileOf, type Library } from "./build";
 import { EXPERIENCES, type Experience } from "./experiences";
 import { contentVersion } from "./files";
+import { layOut } from "@/lib/design/fan";
 import { plain } from "@/lib/design/titles";
 import type { Circle, Collection, Essay, Line, Picture, Pilgrimage, Relation, Saint, Story } from "./records";
+import type { Portrait } from "./schema";
 import { find, prepare, type Findable } from "./search";
 import { plainText } from "./text";
 
@@ -25,9 +27,13 @@ export const getSaint = async (slug: string) => profileOf(library(), slug);
 /** Some saints in the order asked for. Whoever cannot be shown is left out. */
 export const pickSaints = async (slugs: readonly string[]) => slugs.flatMap((slug) => library().saints.get(slug) ?? []);
 
-/** The six in the fan on Home and Saints, no two neighbours in the same colour. The last names step in while others are still drafts. */
-export const getGreeting = async () => (await pickSaints(GREETING)).slice(0, 6);
-const GREETING = ["sri-shirdi-sai-baba", "sri-sarada-devi", "sri-gondavalekar-maharaj", "sri-swami-vivekananda", "sri-paramahansa-ramakrishna-2", "sri-anandamoyi-ma", "sri-ramana-maharishi", "sri-neem-karoli-baba"];
+/** Who greets people: six beside an empty search, and seven around the front of the fan. The last names step in while others are still drafts. */
+export const getGreeting = async (most = 6) => (await pickSaints(GREETING)).slice(0, most);
+const GREETING = ["sri-shirdi-sai-baba", "sri-sarada-devi", "sri-gondavalekar-maharaj", "sri-swami-vivekananda", "sri-paramahansa-ramakrishna-2", "sri-anandamoyi-ma", "sri-neem-karoli-baba", "sri-ramana-maharishi"];
+
+/** Everybody for the fan on Home and Saints (lib/design/fan.ts), with no more than a cover needs: there are hundreds of them. */
+export const getFan = async () => layOut(await getGreeting(7), await getSaints()).map(({ slug, name, href, ground, dates, portrait }) => ({ slug, name, href: href!, ground, dates, portrait: portrait && forCover(portrait) }));
+const forCover = ({ src, width, height, kind, ground, toned, face, focus }: Portrait): Portrait => ({ src, width, height, alt: "", kind, ground, toned, ...(face ? { face } : { focus }) });
 
 export const getStories = async () => [...library().stories.values()];
 export const getStory = async (slug: string) => library().stories.get(slug);

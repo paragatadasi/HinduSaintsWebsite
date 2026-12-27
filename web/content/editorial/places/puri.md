@@ -1,5 +1,5 @@
 ---
-status: draft
+status: published
 name: Puri
 region: Odisha
 picture: /art/prints/puri-2.webp

@@ -1,4 +1,4 @@
-import { flutter } from "@/components/landscape/flutter";
+import { clothOf, flutter } from "@/components/landscape/flutter";
 import { LARGEST, LAYERS, lightAt, placeIn, presence } from "@/lib/design/day";
 import { clamp, near, orbIn, panoramaView, ring, type Pose, type View } from "@/lib/design/landscape";
 
@@ -35,9 +35,9 @@ export function setStage(stage: HTMLElement) {
   const discs = all("orb"), suns = discs.slice(0, -1).map(thing), moon = thing(discs.at(-1)!);
   const cuts = thing(all("cuts")[0]), stars = thing(all("stars")[0]), [thread] = all("thread"), wipe = thing(thread), drawn = thing(thread.firstElementChild as SVGElement);
   const lights = all("shine"), [byDay, byNight] = lights.map(thing);
-  const flag = LAYERS.findIndex((layer) => layer.flag), canvas = lands[flag].querySelector("canvas")!, cloth = new Image();
+  const flag = LAYERS.findIndex((layer) => layer.flag), canvas = lands[flag].querySelector("canvas")!;
   const here = new Set<number>();
-  let view: View, poses: Array<Pose | undefined> = [], broad = 0;
+  let view: View, poses: Array<Pose | undefined> = [], broad = 0, cloth: ImageBitmap | undefined;
 
   /** A drawing takes part once its hour was asked for, and if it belongs to a window of this shape. The browser loads no other. */
   const call = () => lands.flatMap((land, index) => {
@@ -48,11 +48,14 @@ export function setStage(stage: HTMLElement) {
   });
   /** Decoded before it is needed, so nothing comes late in the middle of a way. */
   const arrive = async (land: HTMLElement, isFlag: boolean) => {
-    const picture = isFlag ? cloth : land.querySelector("img")!;
-    if (isFlag) cloth.src = canvas.dataset.cloth!;
-    else picture.loading = "eager";
-    await picture.decode().catch(() => undefined);
-    if (isFlag) flutter(canvas, cloth, 0);
+    if (isFlag) {
+      cloth = await clothOf(canvas.dataset.cloth!).catch(() => undefined);
+      flutter(canvas, cloth, 0);
+    } else {
+      const picture = land.querySelector("img")!;
+      picture.loading = "eager";
+      await picture.decode().catch(() => undefined);
+    }
     land.setAttribute("data-here", "");
   };
 

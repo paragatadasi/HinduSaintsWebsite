@@ -1,5 +1,5 @@
 ---
-status: draft
+status: published
 name: Vrindavan
 region: Uttar Pradesh
 picture: /art/prints/vrindavan.webp
@@ -26,4 +26,4 @@ The town lies on the west bank of the river, north of Mathura. Its name means th
 
 Sri Chaitanya Mahaprabhu sent the Six Goswamis here to find its forgotten places again. One of them, Sri Gopala Bhatta Goswami, worshipped twelve sacred stones. When a devotee brought beautiful clothes, he was sad that he could not dress his Lord in them. The next morning, it is said, one stone had become a figure of Krishna: Radha Ramana, worshipped here to this day.
 
-It is said that Mirabai came to see another, Sri Jiva Goswami, and heard that he did not meet women. She had thought, she answered, that Krishna was the only man in Vrindavan. Jiva Goswami welcomed her. In his temple A. C. Bhaktivedanta Swami Prabhupada later lived very humbly.
+It is said that Mirabai came to see another, Sri Jiva Goswami, and heard that he did not meet women. She smiled and answered with a question: but wasn’t Krishna the only man in Vrindavan? Jiva Goswami welcomed her.

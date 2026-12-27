@@ -26,11 +26,15 @@ type Props = {
 export function PosterOpening({ reading: { slug, title, ground, picture, over }, note, lead, children }: Props) {
   const { lines, size, place } = titleOn(picture, title);
   return (
-    <header className={clsx(styles.opening, !fillsPoster(picture) && styles.sinking)} data-ground={ground} style={vars({ "--size": size, "--x": place?.x, "--y": place?.y })}>
-      <div className={styles.picture}><Morph of="reading" slug={slug}><div className={styles.print}><Picture of={picture} fill sizes="(width < 720px) 100vw, 55vw" first /></div></Morph></div>
-      {over && <p className={styles.over}>{over}</p>}
-      <h1 className={styles.title}><TitleLines lines={lines} /></h1>
-      {note && <p className={styles.note}>{note}</p>}
+    <header className={clsx(styles.opening, !fillsPoster(picture) ? styles.sinking : !picture.bleeds && styles.free)} data-ground={ground} style={vars({ "--size": size, "--x": place?.x, "--y": place?.y })}>
+      <Morph of="reading" slug={slug}>
+        <div className={styles.picture}><Picture of={picture} fill sizes="(width < 720px) 100vw, 55vw" first /></div>
+        <div className={styles.words}>
+          {over && <p className={styles.over}>{over}</p>}
+          <h1 className={styles.title}><TitleLines lines={lines} /></h1>
+          {note && <p className={styles.note}>{note}</p>}
+        </div>
+      </Morph>
       {lead && <p className={`type-lead ${styles.lead}`}><Lean>{lead}</Lean></p>}
       {children && <div className={styles.actions}>{children}</div>}
     </header>

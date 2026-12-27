@@ -54,7 +54,9 @@ export const Picture = z.object({
   /** The face, as fractions of the picture: centre x, centre y, width, height. Lets every portrait meet the eye alike. */
   face: z.tuple([z.number(), z.number(), z.number(), z.number()]).optional(),
   /** Where the title stands on the picture of a poster, if not at its foot: its lower left corner, its width in percent, and at most how many lines. */
-  title: Point.extend({ width: z.number().positive().max(100), lines: z.number().int().positive() }).optional()
+  title: Point.extend({ width: z.number().positive().max(100), lines: z.number().int().positive() }).optional(),
+  /** Something on a poster runs off its left edge. Beside words it then needs a long soft edge, and any other poster a short one. */
+  bleeds: z.boolean().optional()
 });
 
 /** A portrait knows which cover it makes, decided by the same rule as in the museum (lib/design/cover-ground.ts). */
@@ -198,6 +200,7 @@ export const CollectionNote = People.extend(Origin.shape).extend({
   tagline: z.string().optional(),
   ground: PosterGround,
   picture: ArtPath,
+  /** Home names the first seven, and opens on the one in the middle. */
   order: z.number().int(),
   /** In the order they are meant to be read. The text of the collection itself is only the way in. */
   essays: z.array(Slug).default([]),
@@ -294,6 +297,8 @@ export const StopNote = z.object({
   title: Title,
   subtitle: z.string().optional(),
   place: z.string().optional(),
+  /** The place on the map this stop lies at, where the two have different names: the forest Vrindavana, and Vrindavan. */
+  at: Slug.optional(),
   /** A line from the reading or from scripture. The last page of the walk shows it large, with its source. At a stop it is only kept. */
   verse: z.string().optional(),
   verseSource: z.string().optional(),

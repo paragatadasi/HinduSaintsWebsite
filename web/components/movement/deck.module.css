@@ -8,6 +8,13 @@
   initial-value: 0;
 }
 
+/* 1 for a cover whose left edge lies under another one (.words in sheet.module.css). A number, because a text would change with every step, also where its value stays. */
+@property --aside {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+
 .stage {
   display: grid;
   justify-content: center;
@@ -19,6 +26,11 @@
   transition: --at var(--slow) var(--turn);
 }
 
+/* The further the sun has to look, the longer it takes, as in the museum: two seconds for ten cards. */
+.stage[data-leafing] {
+  transition: --at calc(var(--slow) * (0.7 + 0.125 * var(--way))) var(--turn);
+}
+
 .stage[data-let-go] {
   transition: --at var(--calm) var(--settle);
 }
@@ -26,6 +38,11 @@
 .stage[data-held] {
   cursor: grabbing;
   transition: none;
+}
+
+/* At once, and yet a turn that ends, so the deck hears that it lies still. */
+.stage[data-at-once] {
+  transition: --at 1ms step-start;
 }
 
 .card {
@@ -36,6 +53,16 @@
   position: relative;
   width: var(--width-cover);
   box-shadow: var(--shadow-print);
+}
+
+/* Nothing on a card asks where it lies. Without this the browser would look at every picture and every word again at each step. */
+.card > * {
+  --at: 0;
+  --offset: 0;
+  --distance: 0;
+  --near: 0;
+  --angle: 0deg;
+  --depth: 0;
 }
 
 .forward {
@@ -60,7 +87,6 @@
 
 .fan .card {
   --near: clamp(-1, var(--offset), 1);
-  /* 1 for a cover whose left edge lies under another one (.words in sheet.module.css). */
   --aside: max(0, var(--near));
 
   z-index: round(80 - 16 * var(--distance));
@@ -95,6 +121,10 @@
 }
 
 /* Posters on a wall, straight and parallel to the screen. */
+.row {
+  padding-bottom: var(--space-6);
+}
+
 .row .card {
   width: var(--width-poster);
   translate: calc(var(--offset) * 106%);

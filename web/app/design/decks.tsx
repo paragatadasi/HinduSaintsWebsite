@@ -11,7 +11,7 @@ import { SaintsMap, type SaintsPlace } from "@/components/map/saints-map";
 import type { Life } from "@/components/map/years";
 import { Deck } from "@/components/movement/deck";
 import { DeckControls } from "@/components/movement/deck-controls";
-import { Encounter } from "@/components/movement/encounter";
+import { Encounter, useFan, type Person } from "@/components/movement/encounter";
 import { useDeck, useNamedDeck } from "@/components/movement/use-deck";
 import { Cover, type CoverSaint } from "@/components/pictures/cover";
 import { Medallion } from "@/components/pictures/medallion";
@@ -19,13 +19,15 @@ import { Picture } from "@/components/pictures/picture";
 import type { Place } from "@/lib/library/records";
 import styles from "./design.module.css";
 
-export function Decks({ greeting, saints }: Record<"greeting" | "saints", Array<CoverSaint & { slug: string }>>) {
+export function Decks({ everybody, saints }: { everybody: Person[]; saints: Array<CoverSaint & { slug: string }> }) {
+  const fan = useFan(everybody);
+  const hand = useDeck(fan.length);
   const turning = useDeck(7);
   const row = useDeck(saints.length);
   const cards = saints.map((saint) => ({ key: saint.slug, name: saint.name, card: <Cover saint={saint} inDeck sizes="20rem" /> }));
   return (
     <div className={styles.decks}>
-      <Encounter saints={greeting}><Action href="/saints" tone="accent" line>All saints</Action></Encounter>
+      <Encounter fan={fan} deck={hand}><Action href="/saints" tone="accent" line>All saints</Action></Encounter>
       <div><Deck shape="turning" label="Collections" deck={turning} cards={cards.slice(0, 7)} /><DeckControls deck={turning} one="collection" /></div>
       <div><Deck shape="row" label="Stories" deck={row} cards={cards} /><DeckControls deck={row} one="story" /></div>
     </div>

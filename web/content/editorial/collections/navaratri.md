@@ -2,9 +2,9 @@
 status: draft
 title: "Navaratri"
 tagline: Lessons from the nine nights and the saints who embody them
-ground: plum
+ground: marigold
 order: 6
-picture: /art/posters/collections/navaratri.webp
+picture: /art/posters/collections/navaratri-2.webp
 essays: [the-nine-nights-of-the-mother, sweet-like-sugar-and-brave-like-steel, a-heart-drawn-to-sri-ram]
 stories: [the-revered-mother-of-karaikkal, the-eagle-in-the-storm, akka-mahadevis-road, the-figure-from-her-dreams, the-bus-she-did-not-take, the-garlands-andal-wore, the-only-man-in-vrindavan, one-with-the-mother, amjad-her-son, karmabais-khichari, knead-the-clay, twenty-five-questions, the-ramayana-in-five-days]
 saints: [karaikkal-ammaiyar, akka-mahadevi, mata-sahib-kaur-ji, sri-mirra-alfassa, sri-sindhu-tai-sapkal, andal, mirabai, sri-sarada-devi, sri-karmabai-of-kalwa, gauri-ma, sri-vena-bai-swami, molla]

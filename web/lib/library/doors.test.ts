@@ -28,6 +28,13 @@ test("a saint invites to sit down, a place sends people on their way", () => {
   assert.deepEqual(place.others.map(({ title }) => title), ["The first forest", "rupa", "The Lotus Pond"]);
 });
 
+test("a stop belongs to the place it lies at, also where the two have different names", () => {
+  const named = { ...walk, stops: [{ slug: "vrindavana", at: "vrindavan", title: "Vrindavana", number: 12, saints: [] }] } as unknown as Pilgrimage;
+  const waysFrom = (slug: string) => { const { first, others } = doorsOf({ of: { kind: "places", slug }, hosts: [], walks: [named], art })!; return [first, ...others].map(({ href }) => href); };
+  assert.deepEqual(waysFrom("vrindavan"), ["/experiences/twelve-forests", "/experiences/twelve-forests#vrindavana"]);
+  assert.deepEqual(waysFrom("vrindavana"), ["/experiences/twelve-forests"]);
+});
+
 test("a saint is led only to the numbered stops that name them", () => {
   const { others } = doorsOf({ of: { kind: "saints", slug: "rupa" }, hosts: [host("rupa")], walks: [walk], art })!;
   assert.deepEqual(others.map(({ href }) => href), ["/experiences/twelve-forests#vraj", "/experiences/twelve-forests", "/experiences/lotus-pond"]);

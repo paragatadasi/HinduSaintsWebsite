@@ -26,7 +26,7 @@ export default async function TraditionsPage() {
       {others.length > 0 && (
         <Band label="All other traditions">
           {pictured.length > 0 && <SectionHead title="More *traditions*" />}
-          <Names of={others.map(({ href, name, saints }) => ({ href, name, saints, note: saints.length === 1 ? saints[0].name : `${saints.length} saints` }))} />
+          <Names of={others} />
         </Band>
       )}
     </>

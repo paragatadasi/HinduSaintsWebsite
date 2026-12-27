@@ -27,6 +27,7 @@
 }
 
 .mark {
+  flex: none;
   width: 1.36em;
   color: var(--accent);
 }

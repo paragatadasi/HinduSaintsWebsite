@@ -30,7 +30,7 @@ export default async function TraditionLayout({ params, children }: LayoutProps<
       <PrintOpening slug={slug} title={name} ground={ground} picture={picture} among={{ href: "/traditions", words: "Traditions" }} over={over} lead={summary}>
         <Save item={{ href, title: name, kind: "Tradition" }} />
       </PrintOpening>
-      <Ribbon base={href} label={`About ${name}`} parts={partsOf(gathering)}>{children}</Ribbon>
+      <Ribbon base={href} name={name} parts={partsOf(gathering)}>{children}</Ribbon>
       <InvitesFeedback href={href} />
       {draft && <DraftMark />}
     </>

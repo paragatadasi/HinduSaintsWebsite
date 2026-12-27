@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, type MouseEvent, type ReactNode } from "react";
 import { IconButton } from "@/components/actions/icon-button";
+import { markPage } from "@/lib/design/mark-page";
 import styles from "./sheet.module.css";
 
 type Props = {
@@ -28,11 +29,14 @@ export function Sheet({ label, open, onClose, children }: Props) {
 
   useEffect(() => {
     if (!open) return;
-    const dialog = sheet.current!;
+    const dialog = sheet.current!, uncover = markPage("data-covered");
     dialog.removeAttribute("data-leaving");
     dialog.showModal();
     dialog.querySelector("h2")?.focus({ preventScroll: true });
-    return () => dialog.close();
+    return () => {
+      dialog.close();
+      uncover();
+    };
   }, [open]);
 
   /** It goes the way it came, and is closed when it is out of sight. */

@@ -23,8 +23,9 @@ type Props = {
   saint: CoverSaint;
   /** How wide the cover is shown, as in the `sizes` of an <img>. */
   sizes?: string;
-  /** In sight as soon as the page opens (<Picture>). */
+  /** In sight as soon as the page opens (<Picture>), or very soon after (<Crop>). */
   first?: boolean;
+  soon?: boolean;
   /** Its small <Face> on the same page stands in for the portrait until that has come (<Crop>). */
   glimpse?: boolean | "only";
   /** One of a deck. The one in front shows an arrow, because only that one opens. */
@@ -35,12 +36,12 @@ type Props = {
  * A saint's cover. Nobody lays one out by hand: the ground comes from the portrait, the portrait is framed around the
  * face, and the name breaks and leans by one rule. A saint added tomorrow has a cover, too.
  */
-export function Cover({ saint: { name, href, ground, portrait, dates }, sizes = "(width < 720px) 44vw, 13.5rem", first, glimpse, inDeck }: Props) {
+export function Cover({ saint: { name, href, ground, portrait, dates }, sizes = "(width < 720px) 44vw, 13.5rem", first, soon, glimpse, inDeck }: Props) {
   const { lines, size } = arrangeName(name);
   const content = (
     <>
       {portrait && fillsCover(portrait)
-        ? <span className={styles.picture} style={vars({ "--lift": liftOf(portrait) })}><Crop of={portrait} framing="cover" sizes={sizes} print={{ ground, toned: portrait.toned }} first={first} glimpse={glimpse} decorative /></span>
+        ? <span className={styles.picture} style={vars({ "--lift": liftOf(portrait) })}><Crop of={portrait} framing="cover" sizes={sizes} print={{ ground, toned: portrait.toned }} first={first} soon={soon} glimpse={glimpse} decorative /></span>
         : <span className={styles.blank}><Icon name="lotus" /></span>}
       <span className={styles.words}>
         <strong className={styles.title} style={vars({ "--size": size })}>

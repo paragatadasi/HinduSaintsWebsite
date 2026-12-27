@@ -32,7 +32,7 @@ export function doorsOf({ of: { kind, slug, name, saints: named = [] }, hosts, w
   const turn = (host: Host) => { const place = placeOf(host.slug), at = named.indexOf(host.slug); return place && place.name === name ? -1 : at >= 0 ? at : named.length + (place ? 0 : 1); };
   const rooms = hosts.toSorted((one, other) => turn(one) - turn(other)).flatMap((host) => roomOf(host, art) ?? []);
   // The way that names somebody most often is theirs.
-  const own = ({ stops }: Pilgrimage) => stops.filter((stop) => (kind === "saints" ? stop.number && stop.saints.some((saint) => saint.slug === slug) : stop.slug === slug));
+  const own = ({ stops }: Pilgrimage) => stops.filter((stop) => (kind === "saints" ? stop.number && stop.saints.some((saint) => saint.slug === slug) : (stop.at ?? stop.slug) === slug));
   const ways = walks.toSorted((one, other) => own(other).length - own(one).length);
   const paths = ways.flatMap((walk) => entranceTo(walk.slug) ?? []);
   // A saint invites people to sit down. A place or a tradition sends them on their way.

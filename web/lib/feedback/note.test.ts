@@ -13,6 +13,8 @@ test("a note needs words and a yes to the privacy policy, and nothing else", () 
 test("a link may come without its beginning, but it has to be a link", () => {
   assert.equal(wholeLink(" example.org/a-book "), "https://example.org/a-book");
   assert.equal(wholeLink("http://example.org"), "http://example.org");
+  assert.equal(wholeLink("Https://Example.org/A-Book"), "https://Example.org/A-Book");
+  assert.equal(wholeLink("HTTPS:/example.org"), "https://example.org");
   assert.equal(wholeLink("  "), "");
   for (const source of ["example.org/a-book", "https://example.org/a?b=c", "https://hi.wikipedia.org/wiki/साईं_बाबा"]) assert.equal(problemsOf(written({ source })).source, undefined, source);
   for (const source of ["not a link at all", "javascript:alert(1)", "https://nowhere", "mailto:somebody@example.org"]) assert.ok(problemsOf(written({ source })).source, source);

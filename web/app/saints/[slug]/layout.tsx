@@ -9,7 +9,6 @@ import { Ribbon } from "@/components/frame/ribbon";
 import { Icon } from "@/components/icon";
 import { Crop } from "@/components/pictures/crop";
 import { Medallion } from "@/components/pictures/medallion";
-import { Morph } from "@/components/pictures/morph";
 import { DraftMark } from "@/components/states/draft-mark";
 import { LifeDates } from "@/components/type/life-dates";
 import { fillsCover } from "@/lib/design/framing";
@@ -44,13 +43,15 @@ export default async function SaintLayout({ params, children }: LayoutProps<"/sa
   const href = `/saints/${slug}`;
   // "his life", "her life", or "the life" where nobody has said which.
   const theLife = life && { href: `${href}#life`, words: plain(life.title).toLowerCase() };
+  const face = portrait && fillsCover(portrait) ? portrait : undefined;
   return (
     <>
       <Hero
         title={leaningName(name)}
         ground={ground}
-        picture={portrait && fillsCover(portrait)
-          ? <Morph of="saint" slug={slug}><Crop of={portrait} framing="opening" sizes="(width < 720px) 100vw, 50vw" print={portrait} first /></Morph>
+        grows={face && slug}
+        picture={face
+          ? <Crop of={face} framing="opening" sizes="(width < 720px) 100vw, 50vw" print={face} first />
           : <span className={styles.blank}>{portrait ? <Medallion portrait={portrait} name={name} ground={ground} size="var(--size-sun)" printed /> : <Icon name="lotus" />}</span>}
         over={(born || samadhi) && <LifeDates born={born?.text} samadhi={samadhi?.text} />}
         lead={lead}
@@ -60,7 +61,7 @@ export default async function SaintLayout({ params, children }: LayoutProps<"/sa
         {sit && <Action href={sit} icon="flower" tone="accent">Sit with me</Action>}
         <Save bare item={{ href, title: name, kind: "Saint" }} />
       </Hero>
-      <Ribbon base={href} label={`About ${name}`} parts={partsOf(saint)} back={`Back to ${theLife?.words ?? shortName}`}>{children}</Ribbon>
+      <Ribbon base={href} name={leaningName(shortName)} parts={partsOf(saint)} back={`Back to ${theLife?.words ?? shortName}`}>{children}</Ribbon>
       <InvitesFeedback href={href} />
       <Remember saint={slug} />
       {draft && <DraftMark />}

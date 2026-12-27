@@ -84,9 +84,20 @@ somebody else's words, and never write "coming soon".
 - **A hidden page still hears the address.** `useSearchParams` and `usePathname` change in it while somebody is elsewhere.
   Never copy them into state: take what the address says from the props of your page (`app/search/`).
 - **A hidden page is still a neighbour in the document**, behind the page that is shown. `:last-child` and `:has(+ …)`
-  can meet it, and so can `:has()` on `html`. Let a part of a page look back at the one before it (`band.module.css`).
+  can meet it. Let a part of a page look back at the one before it (`band.module.css`).
+- **A rule about the whole page is asked all the time.** The browser asks `html:has(…)` again with every step of a carousel
+  and every piece of code it loads, and looks at all of the page anew. On Home that made scrolling stutter. Whoever has
+  something to say about the whole page marks its root (`lib/design/mark-page.ts`). `npm run design:check` finds such rules.
+- **A number that moves something goes on to everything inside it**, and the browser looks at all of that again with every
+  step. Where nothing inside needs it, set it back on the children, as the cards of a deck do (`deck.module.css`).
+- **A canvas unpacks an `<img>` in the moment it draws it**, and whoever scrolls just then feels it. `clothOf`
+  (`components/landscape/flutter.ts`) unpacks a picture beforehand, beside the page.
 - **A record morphs once on a page.** Two `<Morph>` of the same record have one name, and the change to another page fails.
-  Where it stands a second time, leave `<Morph>` out.
+  Where it stands a second time, leave `<Morph>` out, or give it a name of its own that the other page knows as well, like the
+  cards of the fan (`of="fan"`).
+- **What grows into a page is the picture as it stands there.** `<Morph>` goes around the element with the soft edge, not into
+  it, or the edge jumps in at the end. Words that lie on the picture are a second element in the same `<Morph>` and come in
+  above it (`<PosterOpening>`). Outside, the picture covers them until it has arrived.
 - `next dev` loads nothing ahead. Judge speed and the growing covers only with `npm run build && npm start`.
 - `searchParams`, `cookies()` and anything random need `<Suspense>` around them. Everything else is built once.
 - There are no route options such as `dynamic` or `revalidate` in this setup. They break the build.

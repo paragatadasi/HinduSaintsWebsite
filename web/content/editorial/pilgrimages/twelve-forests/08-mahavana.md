@@ -2,6 +2,7 @@
 title: Mahavana
 subtitle: The Great Forest
 place: Vraj
+at: gokul
 verse: Krishna’s earliest childhood pastimes in Gokul
 picture: /art/twelve-forests/08.webp
 spot: { x: 93, y: 53 }

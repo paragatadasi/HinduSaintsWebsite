@@ -4,6 +4,7 @@ name: Vaishnava
 picture: /art/prints/tradition-vaishnava.webp
 ground: night
 summary: Vaishnavas are all those who love God as Vishnu, as Krishna or as Rama. They are less one school than a wide family, held together by *bhakti*, loving devotion.
+saints: [sri-narsinh-mehta]
 sources:
   - title: "Hinduism: Vaishnavism, Encyclopedia.com"
     href: https://www.encyclopedia.com/religion/encyclopedias-almanacs-transcripts-and-maps/hinduism-vaishnavism

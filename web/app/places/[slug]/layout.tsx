@@ -43,7 +43,7 @@ export default async function PlaceLayout({ params, children }: LayoutProps<"/pl
       >
         <Save item={{ href, title, kind: "Place" }} />
       </PrintOpening>
-      <Ribbon base={href} label={`About ${title}`} parts={partsOf(gathering)}>{children}</Ribbon>
+      <Ribbon base={href} name={title} parts={partsOf(gathering)}>{children}</Ribbon>
       <InvitesFeedback href={href} />
       {draft && <DraftMark />}
     </>

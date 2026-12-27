@@ -974,6 +974,7 @@
     "credit": "Pencil drawing by Saptarshi Ghosh, 2008",
     "origin": "https://commons.wikimedia.org/wiki/File:Sarada-Sapta1.jpg",
     "focus": { "x": 50, "y": 14 },
+    "bleeds": true,
     "note": "Cut out of its background and printed in one ink on 26 December 2026. Nothing about the person was changed. The brushstroke behind it was painted with an image model."
   },
   "/art/posters/stories/two-rupees-from-akkalkot.webp": {
@@ -984,6 +985,7 @@
     "credit": "Old photograph, scan by Debashish Genaamd, CC BY-SA 4.0, cut out and toned",
     "origin": "https://commons.wikimedia.org/wiki/File:Sai_baba_rare_original_PRINT.jpg",
     "focus": { "x": 50, "y": 18 },
+    "bleeds": true,
     "note": "Cut out of its background and printed in one ink on 26 December 2026. Nothing about the person was changed. The brushstroke behind it was painted with an image model."
   },
   "/art/posters/stories/the-birds-that-flew-again.webp": {
@@ -1010,6 +1012,7 @@
     "credit": "Photograph uploaded by Mnv179, CC BY-SA 4.0, cut out and toned",
     "origin": "https://commons.wikimedia.org/wiki/File:Bhagat_Puran_Singh_ji_(cropped).jpg",
     "focus": { "x": 50, "y": 8 },
+    "bleeds": true,
     "note": "Cut out of its background and printed in one ink on 26 December 2026. Nothing about the person was changed. The brushstroke behind it was painted with an image model. The rights have to be confirmed before launch."
   },
   "/art/posters/stories/the-jug-of-fragrant-oil.webp": {
@@ -1037,6 +1040,7 @@
     "alt": "One large peacock feather with a blue and golden eye.",
     "kind": "scene",
     "focus": { "x": 50, "y": 0 },
+    "bleeds": true,
     "note": "Painted for this site with an image model on 26 December 2026. No saint is portrayed."
   },
   "/art/posters/stories/four-and-a-half-hours.webp": {
@@ -1046,6 +1050,7 @@
     "kind": "scene",
     "focus": { "x": 50, "y": 34 },
     "title": { "x": 7, "y": 28, "width": 64, "lines": 2 },
+    "bleeds": true,
     "note": "Painted for this site with an image model on 26 December 2026. No saint is portrayed."
   },
   "/art/posters/stories/karmabais-khichari.webp": {
@@ -1062,6 +1067,7 @@
     "alt": "Sahajananda Saraswati rests his cheek on his hand and looks at us. Behind him, a ring like the one a cup of tea leaves. Photograph.",
     "kind": "photograph",
     "focus": { "x": 50, "y": 16 },
+    "bleeds": true,
     "note": "From the archive of hindusaints.org. Cut out of its background and printed in one ink on 26 December 2026. Nothing about the person was changed. The brushstroke behind it was painted with an image model."
   },
   "/art/posters/stories/the-blindfolded-goldsmith.webp": {
@@ -1078,6 +1084,7 @@
     "alt": "A brown calf with a white blaze and a small bell on a red string looks at us.",
     "kind": "scene",
     "focus": { "x": 50, "y": 8 },
+    "bleeds": true,
     "note": "Painted for this site with an image model on 26 December 2026. No saint is portrayed."
   },
   "/art/posters/stories/the-feast-of-the-dogs-2.webp": {
@@ -1094,6 +1101,7 @@
     "alt": "Gora Kumbhar, with a turban and strings of beads, smiles and looks up. Old print.",
     "kind": "print",
     "focus": { "x": 50, "y": 24 },
+    "bleeds": true,
     "note": "From the archive of hindusaints.org. Cut out of its background and printed in one ink on 26 December 2026. Nothing about the person was changed."
   },
   "/art/posters/stories/the-secret-he-shouted.webp": {
@@ -1111,6 +1119,7 @@
     "alt": "Amma of Haripad smiles at us. Behind her, a red snake winds in one brushstroke. Photograph.",
     "kind": "photograph",
     "focus": { "x": 50, "y": 32 },
+    "bleeds": true,
     "note": "From the archive of hindusaints.org. Cut out of its background and printed in one ink on 26 December 2026. Nothing about the person was changed. The brushstroke behind it was painted with an image model."
   },
   "/art/posters/stories/the-songs-from-the-cell.webp": {
@@ -1127,6 +1136,7 @@
     "alt": "A white shirt with a brown stain on its chest dries on a line in the wind.",
     "kind": "scene",
     "focus": { "x": 50, "y": 10 },
+    "bleeds": true,
     "note": "Painted for this site with an image model on 26 December 2026. No saint is portrayed."
   },
   "/art/posters/stories/twenty-five-questions.webp": {
@@ -1145,6 +1155,7 @@
     "credit": "Raja Ravi Varma, about 1910",
     "origin": "https://commons.wikimedia.org/wiki/File:Raja_Ravi_Varma_-_Dattatreya.jpg",
     "focus": { "x": 50, "y": 22 },
+    "bleeds": true,
     "note": "Cut out of its background and printed in one ink on 26 December 2026. Nothing about the person was changed."
   },
   "/art/posters/collections/servant-of-the-servant.webp": {
@@ -1161,6 +1172,7 @@
     "alt": "Mahavatar Babaji looks at us, his long hair falling into the dark. Behind him, a golden flame in one brushstroke. Old drawing.",
     "kind": "print",
     "focus": { "x": 50, "y": 20 },
+    "bleeds": true,
     "note": "From the archive of hindusaints.org. Cut out of its background and printed in one ink on 26 December 2026. Nothing about the person was changed. The brushstroke behind it was painted with an image model."
   },
   "/art/posters/collections/lovers-of-the-divine-name.webp": {
@@ -1169,6 +1181,7 @@
     "alt": "A string of large wooden prayer beads with a red tassel.",
     "kind": "scene",
     "focus": { "x": 50, "y": 10 },
+    "bleeds": true,
     "note": "Painted for this site with an image model on 26 December 2026. No saint is portrayed."
   },
   "/art/posters/collections/the-six-goswamis-of-vrindavan.webp": {
@@ -1177,14 +1190,6 @@
     "alt": "A branch of a kadamba tree with six round golden blossoms.",
     "kind": "scene",
     "focus": { "x": 50, "y": 0 },
-    "note": "Painted for this site with an image model on 26 December 2026. No saint is portrayed."
-  },
-  "/art/posters/collections/navaratri.webp": {
-    "width": 1200,
-    "height": 1800,
-    "alt": "A clay lamp with many small holes and white patterns. The light of its flame shines through them.",
-    "kind": "scene",
-    "focus": { "x": 50, "y": 20 },
     "note": "Painted for this site with an image model on 26 December 2026. No saint is portrayed."
   },
   "/art/posters/collections/the-sai-tradition.webp": {
@@ -1203,14 +1208,7 @@
     "alt": "Eight different flowers on one thin red thread.",
     "kind": "scene",
     "focus": { "x": 50, "y": 0 },
-    "note": "Painted for this site with an image model on 26 December 2026. No saint is portrayed."
-  },
-  "/art/posters/collections/the-ganapatyas.webp": {
-    "width": 1200,
-    "height": 1800,
-    "alt": "A large red hibiscus flower on its stem.",
-    "kind": "scene",
-    "focus": { "x": 50, "y": 10 },
+    "bleeds": true,
     "note": "Painted for this site with an image model on 26 December 2026. No saint is portrayed."
   },
   "/art/posters/collections/the-innumerable-lilas-of-radharamana-charan-das.webp": {
@@ -1221,20 +1219,13 @@
     "focus": { "x": 50, "y": 22 },
     "note": "From the archive of hindusaints.org. Cut out of its background and printed in one ink on 26 December 2026. Nothing about the person was changed."
   },
-  "/art/posters/collections/saints-of-vraj.webp": {
-    "width": 1200,
-    "height": 1800,
-    "alt": "A bamboo flute with a peacock feather and a red tassel.",
-    "kind": "scene",
-    "focus": { "x": 50, "y": 0 },
-    "note": "Painted for this site with an image model on 26 December 2026. No saint is portrayed."
-  },
   "/art/posters/collections/great-encounters-with-anandamayi-ma.webp": {
     "width": 1200,
     "height": 1800,
     "alt": "Anandamayi Ma with long dark hair looks at us. Old photograph.",
     "kind": "photograph",
     "focus": { "x": 50, "y": 24 },
+    "bleeds": true,
     "note": "From the archive of hindusaints.org. Cut out of its background and printed in one ink on 26 December 2026. Nothing about the person was changed."
   },
   "/art/posters/collections/the-ramakrishna-order.webp": {
@@ -1245,6 +1236,7 @@
     "credit": "Photograph by Abinash Chandra Dna",
     "origin": "https://commons.wikimedia.org/wiki/File:Ramakrishna.jpg",
     "focus": { "x": 50, "y": 26 },
+    "bleeds": true,
     "note": "Cut out of its background and printed in one ink on 26 December 2026. Nothing about the person was changed. The brushstroke behind it was painted with an image model."
   },
   "/art/posters/collections/divine-partnerships.webp": {
@@ -1261,6 +1253,7 @@
     "alt": "Mayamma, her white hair blown by the wind, looks over her shoulder at us. Old photograph.",
     "kind": "photograph",
     "focus": { "x": 50, "y": 18 },
+    "bleeds": true,
     "note": "From the archive of hindusaints.org. Cut out of its background and printed in one ink on 26 December 2026. Nothing about the person was changed."
   },
   "/art/films/till-death-do-us-part.webp": {
@@ -1346,6 +1339,7 @@
     "alt": "One wide red brushstroke sweeps down from the right.",
     "kind": "scene",
     "focus": { "x": 50, "y": 14 },
+    "bleeds": true,
     "note": "Painted for this site with an image model on 26 December 2026. No saint is portrayed."
   },
   "/art/posters/stories/the-tiger-and-the-king.webp": {
@@ -1370,6 +1364,7 @@
     "alt": "Agni Baba rests his cheek on his hand and looks at us. Photograph.",
     "kind": "photograph",
     "focus": { "x": 50, "y": 14 },
+    "bleeds": true,
     "note": "From the archive of hindusaints.org. Cut out of its background and printed in one ink on 26 December 2026. Nothing about the person was changed."
   },
   "/art/posters/stories/the-two-biscuits.webp": {
@@ -1386,6 +1381,7 @@
     "alt": "Bhagavan Nityananda, with short gray hair, smiles and holds up both hands. Photograph.",
     "kind": "photograph",
     "focus": { "x": 50, "y": 20 },
+    "bleeds": true,
     "note": "From the archive of hindusaints.org. Cut out of its background and printed in one ink on 26 December 2026. Nothing about the person was changed."
   },
   "/art/posters/stories/a-miracle-by-the-roadside.webp": {
@@ -1394,6 +1390,7 @@
     "alt": "Mayamma, her white hair blown by the wind, looks over her shoulder at us. Behind her, a golden road in one brushstroke. Old photograph.",
     "kind": "photograph",
     "focus": { "x": 50, "y": 14 },
+    "bleeds": true,
     "note": "From the archive of hindusaints.org. Cut out of its background and printed in one ink on 26 December 2026. Nothing about the person was changed. The brushstroke behind it was painted with an image model."
   },
   "/art/posters/stories/the-lord-in-the-bee.webp": {
@@ -1402,6 +1399,7 @@
     "alt": "A bee with yellow pollen on its legs, seen from close by.",
     "kind": "scene",
     "focus": { "x": 50, "y": 10 },
+    "bleeds": true,
     "note": "Painted for this site with an image model on 26 December 2026. No saint is portrayed."
   },
   "/art/posters/stories/the-princesss-garland.webp": {
@@ -1442,6 +1440,7 @@
     "alt": "A white cosmos flower with a yellow center, and a bud beside it.",
     "kind": "scene",
     "focus": { "x": 50, "y": 10 },
+    "bleeds": true,
     "note": "Painted for this site with an image model on 26 December 2026. No saint is portrayed."
   },
   "/art/posters/stories/flowers-for-you.webp": {
@@ -1458,6 +1457,7 @@
     "alt": "Neem Karoli Baba leans his head on his hand and smiles at us. Photograph.",
     "kind": "photograph",
     "focus": { "x": 50, "y": 24 },
+    "bleeds": true,
     "note": "From the archive of hindusaints.org. Cut out of its background and printed in one ink on 26 December 2026. Nothing about the person was changed."
   },
   "/art/posters/stories/the-miraculous-rotis.webp": {
@@ -1482,6 +1482,7 @@
     "alt": "Sitaramdas Omkarnath, with a long white beard and a white mark on his forehead, smiles at us. Old photograph.",
     "kind": "photograph",
     "focus": { "x": 50, "y": 16 },
+    "bleeds": true,
     "note": "From the archive of hindusaints.org. Cut out of its background and printed in one ink on 26 December 2026. Nothing about the person was changed."
   },
   "/art/posters/stories/a-tender-goodbye.webp": {
@@ -1506,6 +1507,7 @@
     "alt": "Yogmaya Devi, a light cloth over her dark hair, looks at us. Old photograph.",
     "kind": "photograph",
     "focus": { "x": 50, "y": 24 },
+    "bleeds": true,
     "note": "From the archive of hindusaints.org. Cut out of its background and printed in one ink on 26 December 2026. Nothing about the person was changed."
   },
   "/art/posters/stories/the-guest.webp": {
@@ -1612,14 +1614,6 @@
     "focus": { "x": 50, "y": 30 },
     "note": "Painted for this site with an image model on 26 December 2026. No saint is portrayed."
   },
-  "/art/posters/stories/the-call-of-the-divine-mother-2.webp": {
-    "width": 1200,
-    "height": 1800,
-    "alt": "Swami Keshavanandji with long matted locks and a white beard. Old photograph.",
-    "kind": "photograph",
-    "focus": { "x": 50, "y": 14 },
-    "note": "From the archive of hindusaints.org. Cut out of its background and printed in one ink on 26 December 2026. Nothing about the person was changed."
-  },
   "/art/posters/stories/on-the-swing.webp": {
     "width": 1200,
     "height": 1800,
@@ -1642,6 +1636,7 @@
     "alt": "An eagle rises with open wings. Behind it, a golden flash of lightning in one brushstroke.",
     "kind": "scene",
     "focus": { "x": 50, "y": 14 },
+    "bleeds": true,
     "note": "Painted for this site with an image model on 26 December 2026. No saint is portrayed."
   },
   "/art/posters/stories/akka-mahadevis-road.webp": {
@@ -1986,6 +1981,7 @@
     "alt": "Ramnath Aghori Baba, with a long white beard, large earrings and a crescent drawn on his forehead, looks straight at us. Painting.",
     "kind": "painting",
     "focus": { "x": 50, "y": 22 },
+    "bleeds": true,
     "note": "From the archive of hindusaints.org. Cut out of its background and printed in one ink on 26 December 2026. Nothing about the person was changed."
   },
   "/art/prints/sri-ramanama-kshetram.webp": {
@@ -2025,11 +2021,11 @@
     "note": "A temple with steps and a wall, at dawn. A layer of the landscapes that move (lib/design/landscape.ts). Painted for this site, no real place. Design package of 26 December 2026: art/dawn-temple.webp."
   },
   "/art/land/dawn-flag.webp": {
-    "width": 1774,
-    "height": 888,
+    "width": 840,
+    "height": 420,
     "alt": "",
     "kind": "scene",
-    "note": "The cloth of an orange flag. A layer of the landscapes that move (lib/design/landscape.ts). Painted for this site, no real place. Design package of 26 December 2026: art/dawn-flag.webp."
+    "note": "The cloth of an orange flag, as wide as it is ever drawn (components/landscape/flutter.ts). A layer of the landscapes that move (lib/design/landscape.ts). Painted for this site, no real place. Design package of 26 December 2026: art/dawn-flag.webp."
   },
   "/art/land/dawn-field.webp": {
     "width": 2172,
@@ -2176,6 +2172,7 @@
     "alt": "Yogi S. A. A. Ramaiah, with a long white beard, looks at us. Behind him, a mountain in one red brushstroke. Photograph.",
     "kind": "photograph",
     "focus": { "x": 50, "y": 28 },
+    "bleeds": true,
     "note": "From the archive of hindusaints.org. Cut out of its background and printed in one ink on 26 December 2026. Nothing about the person was changed. The brushstroke behind it was painted with an image model."
   },
   "/art/posters/stories/generations-of-grace.webp": {
@@ -2208,6 +2205,7 @@
     "alt": "Brahmachaitanya Gondavalekar Maharaj, with garlands and a mala, sits upright. Old photograph.",
     "kind": "photograph",
     "focus": { "x": 50, "y": 14 },
+    "bleeds": true,
     "note": "From the archive of hindusaints.org. Cut out of its background and printed in one ink on 26 December 2026. Nothing about the person was changed."
   },
   "/art/posters/essays/let-me-serve.webp": {
@@ -2226,6 +2224,7 @@
     "credit": "Photographer unknown, 1887. Public domain",
     "origin": "https://commons.wikimedia.org/wiki/File:Vivekananda_Baranagar_1887.jpg",
     "focus": { "x": 50, "y": 30 },
+    "bleeds": true,
     "note": "Swami Vivekananda and his brother disciples at Baranagar Math on 30 January 1887. Cut out of its background and printed in one ink on 26 December 2026. Nothing about the person was changed."
   },
   "/art/posters/essays/marriages-that-became-missions.webp": {
@@ -2242,15 +2241,8 @@
     "alt": "Paramahansa Yogananda, his long dark hair loose, looks at us. Old photograph.",
     "kind": "photograph",
     "focus": { "x": 50, "y": 30 },
+    "bleeds": true,
     "note": "From the archive of hindusaints.org. Cut out of its background and printed in one ink on 26 December 2026. Nothing about the person was changed."
-  },
-  "/art/posters/essays/one-being-countless-faces.webp": {
-    "width": 1200,
-    "height": 1800,
-    "alt": "The moon. One side of it is lit, and the whole of it can be seen.",
-    "kind": "scene",
-    "focus": { "x": 50, "y": 16 },
-    "note": "Painted for this site with an image model on 26 December 2026. No saint is portrayed."
   },
   "/art/posters/essays/sweet-like-sugar-and-brave-like-steel.webp": {
     "width": 1200,
@@ -2274,6 +2266,7 @@
     "alt": "A veena painted with golden leaves.",
     "kind": "scene",
     "focus": { "x": 50, "y": 24 },
+    "bleeds": true,
     "note": "Painted for this site with an image model on 26 December 2026. No saint is portrayed."
   },
   "/art/posters/essays/the-devotees-of-shirdi-sai-baba.webp": {
@@ -2298,6 +2291,7 @@
     "alt": "Shirdi Sai Baba, with a cloth tied around his head, rests his head on his hand and looks at us. Old photograph.",
     "kind": "photograph",
     "focus": { "x": 50, "y": 26 },
+    "bleeds": true,
     "note": "From the archive of hindusaints.org. Cut out of its background and printed in one ink on 26 December 2026. Nothing about the person was changed."
   },
   "/art/posters/essays/the-many-faces-of-holy-freedom.webp": {
@@ -2362,14 +2356,6 @@
     "alt": "A round red hand fan with embroidered flowers and a yellow frill.",
     "kind": "scene",
     "focus": { "x": 50, "y": 14 },
-    "note": "Painted for this site with an image model on 26 December 2026. No saint is portrayed."
-  },
-  "/art/posters/essays/women-of-kriya.webp": {
-    "width": 1200,
-    "height": 1800,
-    "alt": "A tall brass lamp with one small flame.",
-    "kind": "scene",
-    "focus": { "x": 50, "y": 16 },
     "note": "Painted for this site with an image model on 26 December 2026. No saint is portrayed."
   },
   "/art/rooms/shirdi-dawn.webp": {
@@ -3295,14 +3281,6 @@
     "kind": "scene",
     "note": "The worn print of a disc: the shape of the sun and the moon in the landscapes that move (components/landscape/land.module.css). Drawn from art/worn.svg of the design package of 26 December 2026."
   },
-  "/art/posters/essays/the-nine-nights-of-the-mother.webp": {
-    "width": 1200,
-    "height": 1800,
-    "alt": "A golden temple bell swings on a red cord.",
-    "kind": "scene",
-    "focus": { "x": 50, "y": 22 },
-    "note": "Painted for this site with an image model on 26 December 2026. No saint is portrayed."
-  },
   "/art/portraits/karaikkal-ammaiyar.webp": {
     "width": 1000,
     "height": 1000,
@@ -3621,5 +3599,65 @@
     "origin": "https://commons.wikimedia.org/wiki/File:Hazrat_Babajan_2.jpg",
     "face": [0.4966, 0.2683, 0.2135, 0.1961],
     "note": "For Sit with me. Public domain: she died in 1931, and for photographs taken in India before 1958 the term ended 50 years after they were made. The same photograph is a plate with her name in the Meher Baba Journal, vol. 1, no. 4 (February 1939). The dots are those of the printed page."
+  },
+  "/art/posters/essays/one-being-countless-faces-2.webp": {
+    "width": 1200,
+    "height": 1800,
+    "alt": "Dattatreya with three faces, his hair tied up and strings of beads around his neck. Old print.",
+    "kind": "print",
+    "credit": "Raja Ravi Varma, about 1910",
+    "origin": "https://commons.wikimedia.org/wiki/File:Raja_Ravi_Varma_-_Dattatreya.jpg",
+    "focus": { "x": 50, "y": 20 },
+    "note": "Cut out of its background and printed in one ink on 27 December 2026. Nothing about the person was changed."
+  },
+  "/art/posters/collections/navaratri-2.webp": {
+    "width": 1200,
+    "height": 1800,
+    "alt": "The Divine Mother with a calm, dark face and a high golden crown. Her long hair flies to one side before a red sun. Murti.",
+    "kind": "statue",
+    "focus": { "x": 80, "y": 24 },
+    "bleeds": true,
+    "note": "From the organization's own poster for Navaratri, 19 October 2026. Given by the team on 27 December 2026. Its text and logo were taken away. Where the logo lay on the crown, the crown was completed from its own other half. Face, jewels and clothes are unchanged. The file without text would be better."
+  },
+  "/art/posters/essays/the-nine-nights-of-the-mother-2.webp": {
+    "width": 1200,
+    "height": 1800,
+    "alt": "The Divine Mother with a silver crown, wide open eyes and her tongue out. Behind her, a red sun and dark leaves. Murti.",
+    "kind": "statue",
+    "focus": { "x": 74, "y": 6 },
+    "bleeds": true,
+    "note": "From the organization's own poster for Navaratri, 17 October 2026. Given by the team on 27 December 2026. Its text and logo were taken away. Where the logo lay on the crown, the crown was completed from its own other half. Face, jewels and clothes are unchanged. The file without text would be better."
+  },
+  "/art/posters/essays/women-of-kriya-2.webp": {
+    "width": 1200,
+    "height": 1800,
+    "alt": "Mataji with long, wavy hair and a golden border on her sari looks up and smiles. Drawing.",
+    "kind": "painting",
+    "focus": { "x": 57, "y": 8 },
+    "note": "After a drawing of Mataji. Given by the team on 27 December 2026. Only its colors were changed to those of the site. Who drew it is not noted."
+  },
+  "/art/posters/collections/the-ganapatyas-2.webp": {
+    "width": 1200,
+    "height": 1800,
+    "alt": "Mayureshwar, the red murti of Ganesha in Morgaon, crowned with leaves and flowers. A peacock stands beside him.",
+    "kind": "painting",
+    "focus": { "x": 60, "y": 12 },
+    "note": "The murti of Mayureshwar as it stands at the first stop of the Ashtavinayak Yatra: /art/ashtavinayak/figure-01.webp. Somebody who knows the murti should confirm face, hands and ornaments."
+  },
+  "/art/posters/collections/saints-of-vraj-2.webp": {
+    "width": 1200,
+    "height": 1800,
+    "alt": "Krishna plays his flute. He wears a peacock feather in his crown and garlands of flowers. Painting.",
+    "kind": "painting",
+    "focus": { "x": 62, "y": 5 },
+    "note": "Krishna from the last picture of the Twelve Forests of Vraj: /art/twelve-forests/13.webp. The garden around him was taken away. Nothing about him was changed."
+  },
+  "/art/posters/stories/the-call-of-the-divine-mother-3.webp": {
+    "width": 1200,
+    "height": 1800,
+    "alt": "A large red hibiscus flower on its stem.",
+    "kind": "scene",
+    "focus": { "x": 50, "y": 10 },
+    "note": "Painted for this site with an image model on 26 December 2026. No saint is portrayed. Until 27 December it was the poster of The Ganapatyas."
   }
 }

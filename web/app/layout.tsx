@@ -31,7 +31,8 @@ export const viewport: Viewport = { themeColor: PAPER };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en">
+    // A script in the page may have marked it already (lib/design/mark-page.ts).
+    <html lang="en" suppressHydrationWarning>
       <body>
         <PageLink href="#content" className="type-action skip">Skip to the content</PageLink>
         <OutsideRooms><CookieNotice /></OutsideRooms>

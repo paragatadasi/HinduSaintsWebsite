@@ -312,18 +312,21 @@ export function gatheringOf(library: Library, kind: "places" | "traditions", slu
   if (!record) return undefined;
   const { href, name, text, sources, saints } = record;
   const among = <Record extends { slug: string }>(shelf: Map<string, Record>, refs: Ref[]) => [...shelf.values()].filter((one) => refs.some((ref) => ref.slug === one.slug));
-  const own = "scope" in record ? among(traditions, record.traditions) : among(places, record.places);
-  const throughSaints = kind === "traditions" && !own.length;
+  // A place has the traditions an editor named for it, and then those its saints belong to. A tradition has only the places an
+  // editor named, or else those of its saints.
+  const isPlace = "scope" in record;
+  const own = isPlace ? among(traditions, record.traditions) : among(places, record.places);
+  const ofSaints = isPlace ? among(traditions, saints.flatMap((saint) => saint.traditions)) : eachPrintOnce(among(places, saints.flatMap((saint) => saint.places)));
   return {
-    kind: kind === "places" ? "Place" : "Tradition",
+    kind: isPlace ? "Place" : "Tradition",
     slug, href, name, text, sources, saints,
     moments: Object.fromEntries(saints.flatMap((saint) => {
       const note = notes.get(saint.slug);
-      const moment = kind === "places" ? note?.moments.find(({ place }) => place === slug) : undefined;
+      const moment = isPlace ? note?.moments.find(({ place }) => place === slug) : undefined;
       return note && moment ? [[saint.slug, { text: moment.text, chapters: chaptersOf(note.body).filter(({ title }) => moment.chapters.includes(title)) }]] : [];
     })),
-    others: throughSaints ? eachPrintOnce(among(places, saints.flatMap((saint) => saint.places))) : own,
-    throughSaints,
+    others: [...new Set([...own, ...(isPlace || !own.length ? ofSaints : [])])],
+    throughSaints: !isPlace && !own.length,
     told: toBeginWith(readingsAbout(library, kind, slug), kind, slug),
     doors: doorsOf({ of: { kind, slug, name, saints: noted[kind].get(slug)?.saints }, hosts: saints.filter((saint) => saint.href).map((saint) => hostOf(library, saint)), walks: walksTo(library, kind, slug), art })
   };

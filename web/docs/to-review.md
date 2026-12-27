@@ -1,15 +1,16 @@
 # To review
 
 What came up while building, for the people who can answer it. A slug leads to its page: `/saints/…`, `/stories/…`,
-`/places/…`. Whoever settles a point takes it off this list. The numbers are from 26 December 2026.
+`/places/…`. Whoever settles a point takes it off this list. The numbers are from 27 December 2026.
 
 ## For the editors
 
 ### Before a draft is published
 
-The team approved the profiles and the connections on 25 December 2026. On the 26th it approved 23 stories, 3 films, 10 essays,
-2 collections, one pilgrimage, 17 places, 15 circles, ten sayings, and the lives of five Sikh Gurus and of Sanatana Goswami.
-Still drafts: 35 stories, 7 films, 18 essays, 11 collections, 1 pilgrimage, 11 places, 13 traditions, 3 circles and 15 quotations, and the
+The team approved the profiles and the connections on 25 December 2026. Since the 26th it has approved 23 stories, 3 films,
+12 essays, 3 collections, one pilgrimage, 25 places, 8 traditions, 15 circles, ten sayings, and the lives of five Sikh Gurus and
+of Sanatana Goswami.
+Still drafts: 35 stories, 7 films, 16 essays, 10 collections, 1 pilgrimage, 3 places, 5 traditions, 3 circles and 15 quotations, and the
 pictures of 27 more places and 5 more traditions. Other drafts wait in `content/later/`.
 
 The editors read, change and approve them on a review page outside this repository. What they change comes back into
@@ -162,10 +163,13 @@ picture has to be found.
 
 ## For the designer
 
-- **The posters** of stories, collections and essays were made on 26 December 2026. 33 of the 115 show a saint: 26 photographs,
-  four old prints, two paintings and a pencil drawing, all of them existing pictures, cut out and printed in one ink. The
-  objects and animals on the others were painted with an image model. `kind`, `credit`, `origin` and `note` in
-  `content/art.json` say which is which.
+- **The posters** of stories, collections and essays were made on 26 December 2026. 34 of the 115 show a saint: 25 photographs,
+  five old prints, two paintings and two drawings, all of them existing pictures, cut out and printed in one or two inks. Four
+  show Krishna, Ganesha and the Divine Mother. The objects and animals on the others were painted with an image model. `kind`,
+  `credit`, `origin` and `note` in `content/art.json` say which is which.
+- **The two pictures of the Divine Mother** (`navaratri`, `the-nine-nights-of-the-mother`) are posters of the organization, 1920
+  pixels wide, with their text and logo taken away. Where the logo lay on the tip of a crown, the tip was completed from its own
+  other half. The files without text would be better. Who drew Mataji (`women-of-kriya`) is not noted.
 - **The other new pictures** were painted with an image model on the same day, after the prints of the study: 2 essays, 64
   prints of places and traditions, the night sea. No saint is portrayed in them. The prints of real places need the eye of
   somebody who knows them. Belur Math was corrected, because the study's print showed another building.

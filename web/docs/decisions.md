@@ -8,13 +8,19 @@ the team said later, then the prototype and its notes, then the first brief.
 
 - **Six ways in:** Saints, Stories, Traditions, Map, Experiences, About. Search beside them. The Journal is in the footer, on
   Home and in Stories. Header and footer are ivory.
-- **Home** begins with the ghats at sunrise and a fan of six saints. Collections turn like a wheel, stories run straight, and
-  the page ends with the Journal. Nothing is quoted there.
+- **Home** begins with the ghats at sunrise and the fan of all saints. Collections turn like a wheel, stories run straight, and
+  the page ends with the Journal: the four newest essays, at least one of them with a saint on its poster. Nothing is quoted
+  there.
+- **All saints are in the fan on Home and Saints,** as in the museum. Seven who greet lie around the front, so it always opens
+  alike, and everybody else lies behind them by chance, in a new order for each visit. *Encounter a saint* leafs through seven to
+  eleven cards and opens the page of whoever comes to lie in front. So it can lead to anybody in the library. A second press
+  does not wait, and a hand on the flying cards stops them. The museum's app does the same, and as fast.
 - **The experiences are four hours of one day:** the eight temples at dawn, the Lotus Pond by day, the twelve forests at dusk,
   the constellation at night. Home shows them as one landscape, *Experiences* as a row of arches, both in this order.
 - **Every saint has the same profile:** Life, Connections, Stories, Experiences ([profile.md](profile.md)). A part without
   content is not there, and neither is its link. Place and tradition are links in the opening, and the map shows all places.
-- **A place and a tradition have a ribbon, too.** Each kind of page ends in its own way: a story, a film and an essay with
+- **A place and a tradition have a ribbon, too.** Once the opening of a page is out of sight, its ribbon says whose parts these
+  are: on a laptop at its left, on a phone in place of the small drawings. Each kind of page ends in its own way: a story, a film and an essay with
   *More like this* and up to three quiet lists, a saint without any list.
 - **Sit with me is the Lotus Pond.** For ten saints there is a second way, *Step inside*: a painted place at dawn, dusk and
   night. It is one view at three hours, with a lamp that burns after dark. The saint is seen from behind and known by posture,
@@ -63,6 +69,12 @@ Decided by the team on 26 December 2026.
 - **Posters of stories, collections and essays** have one strong colour, one large thing and the title in the picture. Where a
   good photograph, drawing or old print of the saint exists, it is that one, cut out and printed in one ink. A face is never
   generated. The colours are about as strong as the red sun ([design-system.md](design-system.md), "Posters").
+- **Home's collections open on Navaratri,** the fourth of the seven names, so posters and names lie to both sides. It is always
+  the one in the middle by `order`. As long as Navaratri is a draft, that is the middle one of those the live site has.
+- **A collection about the Divine Mother, about Krishna or about Ganesha shows them.** The two pictures of the Mother and the one
+  of Mataji (*Women of Kriya*) were given by the team, Krishna and Mayureshwar come from the two pilgrimages. They are cut out,
+  and nothing about them was painted anew. The red hibiscus, the flower offered to the Mother, went from *The Ganapatyas* to
+  *The call of the Divine Mother*.
 - **Stories, places and traditions stand in the order of the alphabet.** The, A and An do not count.
 - **The text of a collection is an overview,** about one paragraph. What the carousels of its week tell stands in it as
   essays, or as stories where they tell stories.
@@ -76,9 +88,11 @@ Decided by the team on 26 December 2026.
   posts and our own pages wherever sources are named.
 - **The page of a place or a tradition begins with the place or the tradition itself,** and then tells of its saints. The longer
   text of a place waits until somebody has approved it, on the preview as well. Until then its short introduction stands alone.
+- **A place leads to all traditions its saints belong to.** Those an editor named for it come first. Its page calls them
+  *Related traditions*.
 - **Where a page leads to an experience, that experience is a landscape across the page,** as on Home, and there is one at most.
   On a saint's page their own room comes before a pilgrimage, on the page of a place or a tradition the pilgrimage before the
-  rooms. Everything else is a quiet link below it. The constellation and the pond belong to nobody in particular, so there they
+  rooms. The twelve forests belong to Vraj, Vrindavan, Gokul and Govardhan. Everything else is a quiet link below it. The constellation and the pond belong to nobody in particular, so there they
   are links only. A story, a film or an essay ends with the experience it speaks of. If it speaks of none, it ends with the room
   of the saint it tells of (`hostAfter` in `lib/library/doors.ts`), and an essay about several saints with none at all.
 - **Reels are stories to watch.** The first ones are those since 30 July 2026. On a phone a film fills the whole screen while
@@ -104,7 +118,7 @@ Decided by the team on 26 December 2026.
 
 | Question | Today | Who |
 | --- | --- | --- |
-| Where notes go | The form is ready. The inbox is in the admin of hindusaints.org, which has no address yet where another website can hand in a note. It needs one that takes what `lib/feedback/deliver.ts` sends and answers with a reference. Until a build knows it (`FEEDBACK_URL`), the live site offers no form, and *Contact us* leads to the one of hindusaints.org | IT, before the launch |
+| Where notes go | The form is ready, and so is its way into the inbox of hindusaints.org, on the branch `codex/feedback-inbox`. IT releases it there, makes one key, gives it to both servers and sends one note as a test: four steps in `docs/deployment.md` of that branch. Until a build knows the address (`FEEDBACK_URL`), the live site offers no form, and *Contact us* leads to the one of hindusaints.org | IT, before the launch |
 | One sentence of the cookie notice | The team's new words of 26 December 2026: the random ID "is not a cookie, but like one it lets BhaktiHub measure repeat visits to public pages". hindusaints.org says less: "so BhaktiHub can measure repeat visits to public pages" | Whoever answers for privacy, before the launch |
 | Counting visits and errors | The cookie notice says that we count them without cookies. hindusaints.org does (`/api/telemetry` there), this site doesn't yet. Connect it for the launch, or take the words out | IT |
 | My Journey | Off, see above | Legal |
@@ -119,8 +133,8 @@ A decision that is made moves up in this file. Rejected answers are not kept in 
 - **The first part of a place or a tradition is its own text**, before its saints, as the team asked. A profile has no part
   for places: they are links in the opening, and what a saint did there stands on the page of the place. The old address
   `/saints/…/places` leads to the profile.
-- **All saints have covers**, not a chosen few. Their colours follow the rule the museum's app uses. The six in the fan stand
-  in an order in which no two neighbours have the same one.
+- **All saints have covers**, not a chosen few. Their colours follow the rule the museum's app uses. No two neighbours in the
+  fan have the same one.
 - **The footer stands on the line of the header.** In the study they were 36 px apart.
 - **Words on covers, prints and dates are larger** than in the study wherever they were below 12 px.
 - **Pune is not among the places of Baba's life.** The study showed it there because Hazrat Babajan lived there. On this
