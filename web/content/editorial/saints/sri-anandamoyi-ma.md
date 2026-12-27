@@ -6,6 +6,7 @@ photograph: portrait
 summary: Sri Anandamayi Ma, lovingly called the Bliss-Permeated Mother, transcended boundaries of caste, creed, and religion. Saints, seekers, and even world leaders were drawn to her gentle radiance and her simple message of universal love.
 words:
   - text: Verily it is through sound that one penetrates into Silence.
+    status: published
     source:
       title: Ma Comes to Our House · Silence
       href: https://www.anandamayi.org/books/Prasanna.htm

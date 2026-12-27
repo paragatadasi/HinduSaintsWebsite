@@ -4,6 +4,7 @@ name: Nath Sampradaya
 picture: /art/prints/tradition-nath-sampradaya.webp
 ground: night
 summary: The Naths are yogis who look to Shiva as the first of their gurus. *Nath* means lord or master. They hand on the practice of yoga from guru to disciple, beside a sacred fire.
+saints: [nivruttinath, sri-gyaneshwar, sri-madhavnath-sangwadekar-maharaj, sri-yogiraj-dr-ramnath-aghori-baba]
 sources:
   - title: Hindu Saints, 29 November 2026
     href: https://www.instagram.com/p/DgVEEk_jR8B/

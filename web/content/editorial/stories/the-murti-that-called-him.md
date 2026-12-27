@@ -5,6 +5,7 @@ subtitle: "Vinoda Ji demanded sweets, fine clothes, perfumes, and even hookah sm
 form: read
 ground: celadon
 picture: /art/posters/stories/the-murti-that-called-him.webp
+slides: /art/slides/the-murti-that-called-him
 posted: 2026-09-06
 saints: [rajarshi-banamali-roy, sri-jagad-bandhu-sundar]
 places: [vrindavan]

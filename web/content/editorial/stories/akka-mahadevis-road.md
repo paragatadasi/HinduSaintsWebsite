@@ -5,6 +5,7 @@ subtitle: "She left the royal household, its status and possessions, to go in se
 form: read
 ground: forest
 picture: /art/posters/stories/akka-mahadevis-road.webp
+slides: /art/slides/akka-mahadevis-road
 posted: 2026-10-12
 saints: [akka-mahadevi]
 places: [karnataka]

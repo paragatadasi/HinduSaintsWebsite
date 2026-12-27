@@ -4,7 +4,7 @@ shortName: Srinivasa Ramanujan
 photograph: portrait
 words:
   - text: Sir, an equation has no meaning for me unless it expresses a thought of GOD.
-    status: draft
+    status: published
     told: true
     source:
       title: To a friend, as told by S. R. Ranganathan

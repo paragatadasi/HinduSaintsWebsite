@@ -8,9 +8,9 @@ What came up while building, for the people who can answer it. A slug leads to i
 ### Before a draft is published
 
 The team approved the profiles and the connections on 25 December 2026. Since the 26th it has approved 23 stories, 3 films,
-12 essays, 3 collections, one pilgrimage, 25 places, 8 traditions, 15 circles, ten sayings, and the lives of five Sikh Gurus and
+13 essays, 3 collections, one pilgrimage, 25 places, 8 traditions, 17 circles, 25 sayings, and the lives of five Sikh Gurus and
 of Sanatana Goswami.
-Still drafts: 35 stories, 7 films, 16 essays, 10 collections, 1 pilgrimage, 3 places, 5 traditions, 3 circles and 15 quotations, and the
+Still drafts: 35 stories, 7 films, 15 essays, 10 collections, 1 pilgrimage, 3 places, 5 traditions and 1 circle, and the
 pictures of 27 more places and 5 more traditions. Other drafts wait in `content/later/`.
 
 The editors read, change and approve them on a review page outside this repository. What they change comes back into
@@ -55,20 +55,43 @@ on the review page. This concerns more than one text:
 - **Names in more than one spelling.** Titles come from the archive, and its own texts often spell them differently: Haridas
   and Haridasa, Vijay and Bijoy Krishna, Maharishi and Maharshi, SriYukteshwar and Yukteswar, "Annamacharua" and
   Annamacharya, Dharmaraj and Dharamraj, Chakrabarti and Chakravorty. The short names here follow the texts.
-- **28 saints can be sat with,** 13 of them on the live site until the 15 new quotations are approved. Four of these are for
-  painted places: Ramakrishna, Ramana Maharshi, Neem Karoli Baba and Sitaramdas Omkarnath. The well-known sentence of Bhagavan
-  Nityananda about the heart is a trademark of the SYDA Foundation, so he has a verse of the Chidakasha Gita instead.
+- **44 saints can be sat with,** eleven of them women. Sixteen were approved on 27 December 2026. Each has a real photograph and
+  words with a source. Yogmaya Devi's sentence was translated from Hindi for this site. A list of everybody, with what is missing
+  for the others, is on the review page.
+- **The well-known sentence of Bhagavan Nityananda** about the heart is a trademark of the SYDA Foundation, so he has a verse of
+  the Chidakasha Gita instead.
 
 ### The circles
 
-15 of the 18 circles in *Lives intertwined* are approved. Three were made or widened after that, at the team's wish, and wait on
+17 of the 18 circles in *Lives intertwined* are approved. The poets of *bhakti* were widened after that, at the team's wish, and wait on
 the review page, each with everybody who belongs to it:
 
 - **Incarnations of Dattatreya:** him and twelve others. One of our own posts or lives calls each of them so.
 - **The Datta tradition:** the same thirteen, and thirteen who belong to it as gurus, disciples, poets or wandering monks.
-- **Poets of bhakti:** 44 who sang in eight languages. Of the twelve Alvars, Nammalvar, Periyalvar and Andal are here, none of
-  them with a page yet, and Periyalvar without a portrait. The Sikh Gurus are poets, too, but have a circle of their own, and
-  Shyama Shastri and Vyasatirtha belong to *Songs of the South*.
+- **Poets of bhakti:** 51 who sang in nine languages. Of the twelve Alvars, Nammalvar, Periyalvar and Andal are here, none of
+  them with a page yet, and Periyalvar without a portrait. Of the Sikh Gurus, the seven whose own verses have come down to us
+  are here, too. Shyama Shastri and Vyasatirtha belong to *Songs of the South*.
+
+### Who belongs to which tradition
+
+The archive names few members, and often not the founder. On 27 December 2026, 117 memberships were added in 19 traditions, each
+because our own text, an approved connection or circle, or a source says so (`saints` in the note of a tradition, `traditions` in
+the note of a saint). *Sri Sampradaya* went into *Sri Vaishnava*. Everybody who is new stands on the team's review page with the
+reason, under "Who belongs where". The team still has to decide:
+
+- **Traditions that may be one:** Akhil Bharat Jaiguri and Jaiguru Sampradaya, both founded by Sitaramdas Omkarnath. Nath
+  Tradition, Sarla Bet Nath Tradition and Nath Sampradaya.
+- **Dattatreya tradition:** do Shirdi Sai Baba, Gagangiri Maharaj, Sorakaya Swami, Sevagiri Maharaj and Mekan Dada belong to it?
+  They are in the circle, and no text names a teacher of this line.
+- **Avadhoot Sampradaya:** is it a line, or everybody whom our texts call an avadhoot?
+- **The disciples of Vijay Krishna Goswami:** four are among the Gaudiya Vaishnavas, eight are in no tradition.
+- **Ramgulam Das** came along from the Sri Sampradaya. The Ramanandis use that name, too. **Meher Baba** is not in the Sai
+  tradition, although our text says that he stood in its line.
+- **Members that our own texts do not support** (they come from the CMS): Hariharananda Giri and Ganga Mataji among the Gaudiya
+  Vaishnavas, Baba Balia among the Sri Vaishnavas, Sombari Baba among the Naths, Hanuman Das Babaji among the Ramanandis.
+- **No entry yet:** Pushtimarg, Radha Vallabh Sampradaya, the lines of Madhva and Nimbarka, the Vaishnavas of Assam, the
+  Virashaivas, the Sufis, the Tamil Siddhas and the Dadu Panth.
+- **Founders without a page:** Adi Shankaracharya, Ramananda, Mirabai, Tulsidas, Andal and Nammalvar are only known by name.
 
 ### The relations
 
@@ -129,8 +152,8 @@ These need a change in the database of the live site, not here.
   wandering monk", "Calcutta or Master Mahasaya", "Addya Peth/ Chittagong OR Calcutta?".
 - **Places listed more than once,** which divides their saints: Puri five times, Pune, Navadwip, Bangalore and Bengaluru,
   Burdwan and Bardwan. "Puri/Navadwip" and "Rajkot / Virpur" are two towns each.
-- **211 of 272 places have no position,** so the map cannot show them. 227 have no region, and 218 no picture. 17 of the
-  35 traditions have no picture either. Nearly all of them have one saint.
+- **211 of 272 places have no position,** so the map cannot show them. 227 have no region, and 218 no picture. 16 of the
+  34 traditions have no picture either. Most of them have one saint.
 - **Lives:** 219 of the 250 saints have a full biography and 30 only a short account. `sri-surendra-prashad-pandey` has
   neither.
 - **Links:** 9 of 46 sources answer "not found", and four more could not be reached.
@@ -182,6 +205,10 @@ picture has to be found.
 - **The pictures of both pilgrimages** (`public/art/ashtavinayak/`, `public/art/twelve-forests/`) came with the final design
   and were made with an image model. The eight murtis and the twelve lilas are on the review page, for somebody who knows their
   faces, hands and ornaments. The temples are simplified, and the groves are no real places.
+- **Pages of our posts,** 375 of them, stand below the opening of 32 stories and essays. For whoever has their files: page 13
+  of `generations-of-grace` bears the name of the wrong saint (its text is about Ragam Rama Picchayya Garu), page 1 of
+  `the-tree-who-danced` the old title. Pages out of longer posts carry the count of their post ("5/12"). Misprints:
+  `tales-from-chinchwad` 5 ("wsorshipped"), `the-18-siddhars` 10 ("Muycas of Chile"), the one on Dattatreya 13 ("Dattareya").
 - **Photographs in *Sit with me*** have 600 pixels or more on their shorter side. The smallest are those of Mirra Alfassa, Sarada
   Devi, Narayan Maharaj, Bholanath and Ramana Maharshi. The one of Sitaramdas Omkarnath cuts off the top of his hair, and no
   better one was found. The one of Hazrat Babajan is the scan of a printed page, so its dots can be seen from near. A sharper one

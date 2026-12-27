@@ -1,0 +1,12 @@
+.source {
+  display: grid;
+  align-content: center;
+  min-height: var(--size-touch);
+  color: var(--accent);
+  text-wrap: balance;
+}
+
+/* Easy to touch, though the line is small. */
+.source a {
+  padding-block: 0.75em;
+}

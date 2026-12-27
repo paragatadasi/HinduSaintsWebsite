@@ -13,6 +13,7 @@ samadhi:
   uncertain: true
 summary: A teacher of devotion to Rama in Varanasi, from whom the Ramanandi order takes its name. Tradition counts Kabir and Ravidas among his disciples.
 portrait: /art/portraits/ramananda.webp
+traditions: [ramanandi-sampradaya]
 source:
   title: Ramananda, Wikipedia
   href: "https://en.wikipedia.org/wiki/Ramananda"

@@ -5,6 +5,7 @@ subtitle: "At the Rama Nama Kshetram in Guntur, the name of Ram has been chanted
 form: read
 ground: indigo
 picture: /art/posters/stories/generations-of-grace.webp
+slides: /art/slides/generations-of-grace
 posted: 2026-11-22
 saints: [sri-ragam-rama-pitchaiah-garu]
 places: [sri-ramanama-kshetram, guntur, bhadrachalam-telangana-india]

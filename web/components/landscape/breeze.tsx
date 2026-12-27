@@ -1,7 +1,8 @@
 "use client";
 
 import { useLayoutEffect, useRef, type ComponentProps } from "react";
-import { clothOf, flutter } from "./flutter";
+import { spare } from "@/lib/design/saves-data";
+import { BEAT, clothOf, flutter } from "./flutter";
 
 /** Milliseconds. Nobody waits longer for the last piece of a scene. */
 const PATIENCE = 1500;
@@ -16,7 +17,7 @@ export function Breeze(props: ComponentProps<"span">) {
 
   useLayoutEffect(() => {
     const element = scene.current!, canvas = element.querySelector("canvas"), calm = matchMedia("(prefers-reduced-motion: reduce)");
-    let request = 0, last = 0, late = 0, gone = false, cloth: ImageBitmap | undefined;
+    let request = 0, beat = 0, last = 0, late = 0, gone = false, cloth: ImageBitmap | undefined;
     const show = () => {
       if (gone) return;
       if (canvas) flutter(canvas, cloth, last);
@@ -27,7 +28,10 @@ export function Breeze(props: ComponentProps<"span">) {
       near.disconnect();
       // A drawing for windows of another shape is not on the screen, and nobody needs it.
       const pictures = [...element.querySelectorAll("img")].filter((picture) => picture.getClientRects().length);
-      for (const picture of pictures) picture.loading = "eager";
+      for (const picture of pictures) {
+        spare(picture, picture.clientWidth);
+        picture.loading = "eager";
+      }
       const ready: Array<Promise<unknown>> = pictures.map((picture) => picture.decode().catch(() => undefined));
       if (canvas) {
         canvas.width = Math.min(840, Math.round(canvas.clientWidth * Math.max(2, devicePixelRatio)));
@@ -40,13 +44,17 @@ export function Breeze(props: ComponentProps<"span">) {
     near.observe(element);
 
     const wave = (now: number) => {
-      request = requestAnimationFrame(wave);
-      if (now - last > 30) flutter(canvas!, cloth, last = now);
+      flutter(canvas!, cloth, last = now);
+      beat = window.setTimeout(() => (request = requestAnimationFrame(wave)), BEAT);
+    };
+    const rest = () => {
+      clearTimeout(beat);
+      cancelAnimationFrame(request);
     };
     const sight = new IntersectionObserver((entries) => {
       const seen = entries.at(-1)!.isIntersecting;
       element.toggleAttribute("data-live", seen);
-      cancelAnimationFrame(request);
+      rest();
       if (seen && canvas && !calm.matches) request = requestAnimationFrame(wave);
     });
     sight.observe(element);
@@ -55,7 +63,7 @@ export function Breeze(props: ComponentProps<"span">) {
       clearTimeout(late);
       near.disconnect();
       sight.disconnect();
-      cancelAnimationFrame(request);
+      rest();
       element.removeAttribute("data-live");
     };
   }, []);

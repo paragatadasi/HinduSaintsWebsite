@@ -27,7 +27,7 @@ export function SiteFooter() {
           {WAYS.map(({ title, to }) => (
             <section key={title}>
               <h2 className="type-action"><em className="accent">{title}</em></h2>
-              <ul>{to.map(([label, href]) => <li key={href}>{href === SITE.contact && takesFeedback ? <ContactUs /> : <Action href={href}>{label}</Action>}</li>)}</ul>
+              <ul>{to.map(([label, href]) => <li key={href}>{href === SITE.contact && takesFeedback ? <ContactUs /> : <Action later href={href}>{label}</Action>}</li>)}</ul>
             </section>
           ))}
         </nav>

@@ -4,6 +4,7 @@ title: "The devotees of *Shirdi Sai Baba*"
 opening: Each had a unique relationship with Baba, each with its own kind of sweetness.
 ground: clay
 picture: /art/posters/essays/the-devotees-of-shirdi-sai-baba.webp
+slides: /art/slides/the-devotees-of-shirdi-sai-baba
 posted: 2026-10-07
 saints: [sri-shirdi-sai-baba, shama, mahalsapati, tatya, bayajibai, nanavalli, nanasaheb-chandorkar, das-ganu, kakasaheb-dixit, laxmibai-shinde]
 places: [shirdi]

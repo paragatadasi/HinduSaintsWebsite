@@ -3,7 +3,7 @@
   --beside: rgb(from var(--text) r g b / 0.34);
   width: min(100%, var(--width-sheet));
   max-width: none;
-  height: 100dvh;
+  height: calc(100 * var(--dvh));
   max-height: none;
   margin: 0 0 0 auto;
   overflow: hidden auto;
@@ -11,6 +11,13 @@
   color: var(--text);
   box-shadow: var(--shadow-sheet), 0 0 0 100vmax var(--beside);
   transition: translate var(--quick) ease-in, box-shadow var(--quick) ease-in;
+}
+
+/* Browsers from before 2024 cannot thin a colour out. */
+@supports not (color: rgb(from black r g b)) {
+  .sheet {
+    --beside: transparent;
+  }
 }
 
 .sheet::backdrop {

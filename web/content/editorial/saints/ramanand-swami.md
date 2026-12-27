@@ -10,6 +10,7 @@ samadhi:
   text: December 1801
   year: 1801
 summary: The head of a Vaishnava community in Gujarat. He initiated Swaminarayan and made him his successor.
+traditions: [swaminarayan]
 source:
   title: Ramanand Swami, Wikipedia
   href: "https://en.wikipedia.org/wiki/Ramanand_Swami"

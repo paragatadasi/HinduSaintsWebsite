@@ -5,6 +5,7 @@ subtitle: "The Goddess came in his dreams, but the Swami did not want to leave t
 form: read
 ground: celadon
 picture: /art/posters/stories/the-call-of-the-divine-mother-3.webp
+slides: /art/slides/the-call-of-the-divine-mother
 posted: 2026-09-06
 saints: [sri-swami-keshavanandji, sri-paramahamsa-yogananda, sri-lahiri-mahasaya]
 places: [katyayani-peeth, vrindavan, haridwar]

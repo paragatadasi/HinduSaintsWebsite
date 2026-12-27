@@ -38,7 +38,7 @@
   }
 }
 
-/* Every quarter has a longer stroke. */
+/* Every quarter has a longer stroke. The strokes lie above the slider, so a hand must go through them. */
 .rule {
   position: relative;
   height: calc(0.7 * var(--size-touch));
@@ -53,6 +53,7 @@
   height: 0.2em;
   translate: 0 -50%;
   background: repeating-linear-gradient(90deg, var(--quiet) 0 var(--hairline), transparent var(--hairline) calc((100% - var(--hairline)) / 48));
+  pointer-events: none;
 }
 
 .rule::after {

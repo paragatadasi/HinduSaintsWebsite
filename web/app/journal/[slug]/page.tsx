@@ -6,6 +6,7 @@ import { InvitesFeedback } from "@/components/feedback/invites-feedback";
 import { Band } from "@/components/frame/band";
 import { PosterOpening } from "@/components/frame/poster-opening";
 import { Remember } from "@/components/frame/remember";
+import { Slides } from "@/components/pictures/slides";
 import { Outlined } from "@/components/reading/outlined";
 import { Passages } from "@/components/reading/passages";
 import { Prose } from "@/components/reading/prose";
@@ -28,17 +29,18 @@ export async function generateMetadata({ params }: PageProps<"/journal/[slug]">)
   return { title: plain(title), description: opening, openGraph: shared(picture) };
 }
 
-/** An essay opens with its poster, as a story does. Then nothing disturbs the text. */
+/** An essay opens with its poster and the pages of its post, as a story does. Then nothing disturbs the text. */
 export default async function EssayPage({ params }: PageProps<"/journal/[slug]">) {
   const essay = await getEssay((await params).slug);
   if (!essay) notFound();
-  const { href, title, kind, text, host, sources, draft } = essay;
+  const { href, title, kind, text, slides, host, sources, draft } = essay;
   const item = { href, title, kind };
   return (
     <>
       <PosterOpening reading={essay} note={`${text.minutes} min read`} lead={leadOf(essay)}>
         {host?.sit && <Action href={host.sit} icon="flower" tone="accent">Sit with <em>{host.shortName}</em></Action>}
       </PosterOpening>
+      {slides.length > 0 && <Band><Slides title="In *pictures*" slides={slides} /></Band>}
       <Band>
         <Outlined chapters={text.chapters} title="In this essay">
           <Passages page={item}><Prose text={text} initial /></Passages>

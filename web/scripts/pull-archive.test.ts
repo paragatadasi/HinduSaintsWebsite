@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import sharp from "sharp";
-import { altInGallery, altOfPortrait, dateOf, faceSquare, mainFace, pickPixels, readPlacePage, readSaintPage, saysMore, tidied, toMarkdown, withoutContacts, withoutOurRelics } from "./pull-archive";
+import { altInGallery, altOfPortrait, asOne, dateOf, faceSquare, mainFace, pickPixels, readPlacePage, readSaintPage, saysMore, tidied, toMarkdown, withoutContacts, withoutOurRelics } from "./pull-archive";
 
 const fact = (label: string, value: string) => `<div class="fact"><strong>${label}</strong><div class="fact__value">${value}</div></div>`;
 /** Next.js sends its data in pieces, and may cut them anywhere. */
@@ -94,4 +94,9 @@ test("a cover's colour is read from single pixels, not from a mixture", async ()
 test("a second full stop is one too many, and three of them are meant", () => {
   assert.equal(tidied("The third incarnation of Dattatreya.. Born to a devout couple"), "The third incarnation of Dattatreya. Born to a devout couple");
   assert.equal(tidied("He fell silent... Then he sang.  \r\nAll night."), "He fell silent... Then he sang.\nAll night.");
+});
+
+test("a tradition with two names comes once, with everybody who belongs to either", () => {
+  const traditions = [{ id: "sri-sampradaya", saints: ["b", "c"] }, { id: "sri-vaishnava", saints: ["a", "b"] }, { id: "varkari", saints: ["c"] }];
+  assert.deepEqual(asOne(traditions), [{ id: "sri-vaishnava", saints: ["a", "b", "c"] }, { id: "varkari", saints: ["c"] }]);
 });

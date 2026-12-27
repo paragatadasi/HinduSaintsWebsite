@@ -35,7 +35,8 @@ export type Place = {
   passages: Passage[];
 };
 
-const paintingsOf = (place: string) => [`/art/rooms/${place}-dawn.webp`, `/art/rooms/${place}-dusk.webp`, `/art/rooms/${place}-night.webp`] as const;
+/** `again` stands in the names of the paintings that were corrected later. */
+const paintingsOf = (place: string, again = "") => [`/art/rooms/${place}-dawn${again}.webp`, `/art/rooms/${place}-dusk${again}.webp`, `/art/rooms/${place}-night${again}.webp`] as const;
 
 const PLACES: Record<string, Place> = {
   "sri-shirdi-sai-baba": {
@@ -208,7 +209,7 @@ const PLACES: Record<string, Place> = {
   "sri-sarada-devi": {
     name: "Jayrambati",
     waits: "Her darshan, and the village of Jayrambati",
-    paintings: paintingsOf("jayrambati"),
+    paintings: paintingsOf("jayrambati", "-3"),
     lamp: { x: 59.6, y: 52 },
     figure: { x: 69.5, y: 39.5, width: 18.5, height: 43 },
     passages: [
@@ -236,7 +237,7 @@ const PLACES: Record<string, Place> = {
   "sri-lahiri-mahasaya": {
     name: "Varanasi",
     waits: "His darshan, and the ghats of Varanasi",
-    paintings: paintingsOf("varanasi"),
+    paintings: paintingsOf("varanasi", "-2"),
     lamp: { x: 58.3, y: 51.6 },
     figure: { x: 69.4, y: 36, width: 18.6, height: 42.5 },
     passages: [

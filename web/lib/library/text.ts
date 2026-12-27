@@ -4,7 +4,7 @@
 export const clock = (seconds: number) => `${Math.floor(seconds / 60)}:${String(Math.round(seconds % 60)).padStart(2, "0")}`;
 
 /** Everything a text names in one way, each once. */
-export const named = (markdown: string, pattern: RegExp) => [...new Set([...markdown.matchAll(pattern)].map((match) => match[1]))];
+export const everyOne = (markdown: string, pattern: RegExp) => [...new Set([...markdown.matchAll(pattern)].map((match) => match[1]))];
 
 /** Devotional texts are read slowly: 190 words a minute. */
 export const minutesFor = (markdown: string) => Math.max(1, Math.round(plainText(markdown).split(/\s+/).length / 190));

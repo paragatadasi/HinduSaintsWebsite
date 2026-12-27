@@ -1,5 +1,5 @@
-/** What is so for the whole page at the moment: it has a ribbon, the small sun is rising over it, or a sheet covers it. */
-type Mark = "data-ribbon" | "data-arrival" | "data-covered";
+/** What is so for the whole page at the moment: it has a ribbon, the small sun is rising over it, a sheet covers it, or a mouse is where a push goes sideways. */
+type Mark = "data-ribbon" | "data-arrival" | "data-covered" | "data-sideways";
 
 /**
  * Marks the root of the document, for a rule in a stylesheet, and gives back how the mark is taken away. `html:has(…)` would

@@ -5,6 +5,7 @@ subtitle: "His parents tried comfort, marriage and responsibility, and then they
 form: read
 ground: rose
 picture: /art/posters/stories/the-heir-who-slipped-past-the-guards.webp
+slides: /art/slides/the-heir-who-slipped-past-the-guards
 posted: 2026-09-06
 saints: [raghunatha-dasa-goswami, sri-chaitanya-mahaprabhu]
 places: [puri, vraj]

@@ -1,6 +1,6 @@
 # Content
 
-Two shelves, a drawer, and a list of pictures.
+Two shelves, a drawer, and two lists.
 
 | Where | What | Who writes it |
 | --- | --- | --- |
@@ -8,6 +8,7 @@ Two shelves, a drawer, and a list of pictures.
 | `editorial/` | New writing for this site: stories, collections, essays, pilgrimages, notes on saints, relationships | People, one Markdown file each |
 | `later/` | Drafts that wait: 16 stories, 9 collections and 4 essays, most of them from the design study. The collection on Dattatreya waits until the rest of its week has been posted, and the one on the six Goswamis, with two of its essays, until the sources of their quotations are found. The site does not read them. Whoever brings one back moves it to `editorial/` and gives it a new picture | Nobody, for now |
 | `art.json` | Every picture in `public/art`: size, what it shows, what kind of picture it is, credit | Whoever adds a picture |
+| `namesakes.json` | The few places where a name belongs to somebody else ([the links to saints](#the-links-to-saints)) | Whoever finds such a link |
 
 `lib/library/schema.ts` says exactly which fields each record has, and `npm run content:check` checks every file,
 every link between them and every picture.
@@ -95,6 +96,20 @@ In the text:
 | `¹` or `²` behind a word, and as the last chapter `## Notes` with `1. Another source gives 1895.` | In the life of a saint: what a reader should know about a sentence. The marks lead to the notes and back |
 | `![](/art/journal/a-picture.webp)` on its own line | A picture between two paragraphs, described in `art.json` |
 
+### The links to saints
+
+Write names as they are. The site links every saint who has a page by itself, in every text, where the name comes up for the
+first time. A saint who gets a page tomorrow is linked in all of today's texts as well. It leaves out headings, quotations,
+titles in italics, whoever the page is about, and people without a page.
+
+It finds the `name`, the `shortName` and everything in `alsoKnownAs`, with and without Sri, Swami, Sant, Ji and so on. A first
+name such as Namdev, or one that two saints share, only counts in a text the saint belongs to: `saints` of a story, the saints
+of a place or tradition, or those with a relation to the saint whose life it is. Where it finds nobody, a link written by hand
+works as always.
+
+After new texts or new saints, `npm run content:names` lists every link with the words around it. If one leads to a namesake,
+write it into `namesakes.json`: the address of the text, the saint it does not mean, and who it is.
+
 ## What leads from one thing to another
 
 | In the note of | Write | For |
@@ -105,6 +120,7 @@ In the text:
 | a collection | `pilgrimage: twelve-forests` | Its landscape across the page, below the stories |
 | a pilgrimage | `places` and `traditions`, each a list of slugs | Their *Experiences* begin with its landscape |
 | a stop of a pilgrimage | `at: vrindavan` | The place on the map it lies at, where the two have different names. The page of that place leads to the stop |
+| a story to read or an essay | `slides: /art/slides/tales-from-chinchwad` | The pages of its post, in a row below the poster. A touch opens them over the whole screen. The folder holds nothing else, and `01.webp` comes first |
 | a story to watch | `film.src` | The film: `/media/…` is one of the live site, `/films/…` lies in `public/films/` |
 | a story to watch | `film.still` | One picture out of the film, seen before it plays |
 | a story to watch | `film.captions` | Subtitles as WebVTT. A film in which somebody speaks needs them, unless its words are in the picture |
@@ -124,6 +140,15 @@ Put it in `public/art/` as WebP, twice as large as anybody sees it: 800 px wide 
 Describe it in `art.json`: its size, `alt` for people who cannot see it, its `kind`, who made it and under which licence
 (`credit`), and the page it comes from (`origin`). Where a face or another heart of the picture has to stay in sight,
 `focus` says where it is, in percent from the left and from the top.
+
+### The pages of a post
+
+Only a post that is illustrated in the look of the site has them here: no photo collages, no pages of plain text. A story that
+was one part of a post has only the pages of that part. They stay as they were posted, 4:5, saved as WebP 1080 px wide at quality
+68. That is about 90 KB for each.
+
+`alt` says in one or two sentences what is written and what is painted there, because somebody who cannot see the page has nothing
+else. If a name on it is misprinted, `alt` has the right one. Their `kind` is `slide`.
 
 ### The picture of a poster
 

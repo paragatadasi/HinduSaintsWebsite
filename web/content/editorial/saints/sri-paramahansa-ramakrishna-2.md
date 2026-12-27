@@ -12,7 +12,7 @@ words:
       href: https://www.instagram.com/p/Db4yYS_Dbj2/
       note: Slide 3. Sri Ramakrishna to Mahendranath Gupta
   - text: Cry to the Lord with an intensely yearning heart and you will certainly see Him.
-    status: draft
+    status: published
     source:
       title: The Gospel of Sri Ramakrishna, ch. 1
       href: https://www.ramakrishnavivekananda.info/gospel/volume_1/01_master_and_disciple.htm

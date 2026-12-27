@@ -5,11 +5,11 @@
 
 .road {
   /* The height of the stage, a hundredth of the scene, and the height of the thread. */
-  --high: calc(100lvh - var(--height-header));
+  --high: calc(100 * var(--lvh) - var(--height-header));
   --unit: min(calc(var(--high) / 100), calc(100vw / 165));
   --thread: calc(var(--size-touch) + var(--space-4));
   /* What a phone hides behind its bars as long as they are there. */
-  --hidden: calc(100lvh - 100svh);
+  --hidden: calc(100 * var(--lvh) - 100 * var(--svh));
   position: relative;
   /* The script knows it exactly, with the length of every text. This is only until then. */
   height: calc(var(--high) * (1.72 * var(--places) + 0.7));
@@ -161,7 +161,7 @@
   display: grid;
   justify-items: start;
   gap: var(--space-2);
-  padding-top: min(var(--space-7), 5.5svh);
+  padding-top: min(var(--space-7), 5.5 * var(--svh));
   will-change: transform;
 }
 
@@ -279,7 +279,7 @@
   }
 
   .text {
-    padding-top: min(var(--space-7), 5svh);
+    padding-top: min(var(--space-7), 5 * var(--svh));
   }
 
   .opening .text > div {
@@ -312,7 +312,7 @@
 
   .text {
     max-width: var(--width-reading);
-    padding-top: clamp(var(--space-3), 3svh, var(--space-7));
+    padding-top: clamp(var(--space-3), 3 * var(--svh), var(--space-7));
     gap: var(--space-1);
   }
 

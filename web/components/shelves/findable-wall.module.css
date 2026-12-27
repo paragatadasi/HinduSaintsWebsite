@@ -9,7 +9,7 @@
 
 /* A few are left of many. The page stays long enough for the field not to move while somebody writes. */
 .found {
-  min-height: 75svh;
+  min-height: calc(75 * var(--svh));
 }
 
 .none {

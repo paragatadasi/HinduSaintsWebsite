@@ -13,7 +13,7 @@
   content: "";
   position: absolute;
   inset: 0;
-  background: radial-gradient(circle at calc(100% - var(--side) / 2) var(--middle), var(--raised), var(--surface) 46svh);
+  background: radial-gradient(circle at calc(100% - var(--side) / 2) var(--middle), var(--raised), var(--surface) calc(46 * var(--svh)));
   animation: brighten calc(1.6 * var(--slow)) ease-in-out both;
 }
 
@@ -30,13 +30,13 @@
   /* It is open from now on. */
   --up: 1;
   display: block;
-  width: min(62vw, 34svh);
-  margin-top: calc(-0.3 * min(62vw, 34svh));
+  width: min(62vw, 34 * var(--svh));
+  margin-top: calc(-0.3 * min(62vw, 34 * var(--svh)));
 }
 
 .name {
   position: absolute;
-  top: calc(var(--middle) + 20svh);
+  top: calc(var(--middle) + 20 * var(--svh));
   right: 0;
   width: var(--side);
   padding-inline: var(--gutter);
@@ -47,13 +47,13 @@
 
 @media (orientation: landscape) {
   .rising {
-    --side: min(50vw, 80svh);
+    --side: min(50vw, 80 * var(--svh));
     --middle: 42%;
   }
 
   .flower {
-    width: min(44vw, 58svh);
-    margin-top: calc(-0.3 * min(44vw, 58svh));
+    width: min(44vw, 58 * var(--svh));
+    margin-top: calc(-0.3 * min(44vw, 58 * var(--svh)));
   }
 }
 

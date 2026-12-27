@@ -11,6 +11,13 @@
   fill: color-mix(in srgb, var(--text) 5%, color-mix(in srgb, var(--star) 26%, var(--surface)));
 }
 
+/* Browsers from before 2023 cannot mix colours, and what has none is black. */
+@supports not (color: color-mix(in srgb, black, black)) {
+  .ground {
+    fill: var(--line);
+  }
+}
+
 .state {
   fill: color-mix(in srgb, var(--accent) 24%, transparent);
   animation: appear var(--calm) var(--settle);

@@ -33,6 +33,13 @@
   transition: color var(--quick), border-color var(--quick), background-color var(--quick);
 }
 
+/* Browsers from before 2023 cannot mix colours. */
+@supports not (color: color-mix(in srgb, black, black)) {
+  .pick span {
+    border: var(--hairline) solid var(--quiet);
+  }
+}
+
 @media (hover: hover) {
   .pick:hover span {
     border-color: var(--accent);

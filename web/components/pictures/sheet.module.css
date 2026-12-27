@@ -64,6 +64,16 @@
   --full: color-mix(in srgb, var(--surface) 84.4%, transparent);
 }
 
+/* Browsers from before 2023 cannot mix colours. There the ground comes in fewer steps, and a name is as easy to read. */
+@supports not (color: color-mix(in srgb, black, black)) {
+  .sheet::before,
+  .sheet::after {
+    --thin: transparent;
+    --half: var(--surface);
+    --full: var(--surface);
+  }
+}
+
 .sheet::before {
   top: var(--from);
   bottom: auto;

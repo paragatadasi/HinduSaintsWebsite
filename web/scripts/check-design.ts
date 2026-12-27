@@ -22,9 +22,12 @@ for (const { file, text } of styles.filter((style) => !SOURCES.includes(style.fi
   // Comments may say what they like. Their lines stay, so the numbers in the report are right.
   const css = text.replace(/\/\*[\s\S]*?\*\//g, (comment) => comment.replace(/[^\n]/g, " "));
   const rules = css.replace(/@media[^{]*/g, (media) => " ".repeat(media.length)).replace(/\.unseen \{[^}]*\}/, (rule) => rule.replace(/[^\n]/g, " "));
-  find(file, rules, /#[0-9a-f]{3,8}\b|\b(?:rgba?|hsla?|oklch|oklab|lab)\((?!from var)[^)]*\)/gi, "a colour belongs in styles/tokens.css");
+  find(file, rules, /#[0-9a-f]{3,8}\b|\b(?:rgba?|hsla?|oklch|oklab|lab)\((?!from (?:var|black))[^)]*\)/gi, "a colour belongs in styles/tokens.css");
   find(file, rules, /(?<=:[^;{]*)\b(?:white|red|gold|gray|grey|blue|green|brown|orange|ivory|beige)\b(?=[^{]*;)/g, "a colour belongs in styles/tokens.css");
   find(file, rules, /(?<![\w-])\d*\.?\d+(?:px|rem)\b/g, "a length belongs in styles/tokens.css (em, %, cqw and fr are fine here)");
+  find(file, rules, /[\d.]+[sld]vh\b/g, "old phones do not know this unit. calc(100 * var(--svh)) works everywhere (styles/tokens.css)");
+  // A file that asks for it has another way for browsers without it.
+  if (!/@supports not [^{]*\bmod\(/.test(css)) find(file, rules, /(?<![\w-])(?:mod|rem|round)\(/g, "is only known since 2024. z-index and an <integer> round by themselves (components/movement/deck.module.css)");
   find(file, rules, /font-family:(?!\s*var)[^;]*/g, "there is one family, and it is in the type tokens");
   find(file, css.replace(/@media \(hover: hover\) \{(?:[^{}]*\{[^{}]*\})*[^{}]*\}/g, (block) => block.replace(/[^\n]/g, " ")), /[^\s{},]*:hover[^{,]*/g, "belongs into @media (hover: hover). On a touch screen it would stay after the finger has gone");
   find(file, rules, /(?<![\w.-])(?:html|:root|body)[^\s:,{]*:has\([^{]*/g, "is asked again whenever anything is added to a page, and the browser looks at all of it anew. Mark the page instead (lib/design/mark-page.ts)");

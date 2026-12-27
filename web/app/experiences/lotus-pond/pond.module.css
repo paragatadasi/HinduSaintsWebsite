@@ -3,7 +3,7 @@
   position: relative;
   isolation: isolate;
   display: grid;
-  min-height: max(14 * var(--size-touch), 100svh - var(--height-header));
+  min-height: max(14 * var(--size-touch), 100 * var(--svh) - var(--height-header));
   overflow: clip;
   container-type: inline-size;
   text-align: center;
@@ -53,7 +53,7 @@
 .name {
   align-self: start;
   gap: var(--space-1);
-  margin-top: 11svh;
+  margin-top: calc(11 * var(--svh));
 }
 
 .call {
@@ -188,7 +188,7 @@
   }
 
   .flower {
-    animation: arrive calc(1.45 * var(--slow)) var(--settle) calc(mod(var(--place) * 126, 900) * 1ms) backwards;
+    animation: arrive calc(1.45 * var(--slow)) var(--settle) calc(var(--after) * 1ms) backwards;
   }
 }
 
@@ -239,6 +239,13 @@
   inset: 0;
   z-index: -1;
   background: linear-gradient(rgb(from var(--raised) r g b / 0.68), rgb(from var(--raised) r g b / 0.84));
+}
+
+/* Browsers from before 2024 cannot thin a colour out. */
+@supports not (color: rgb(from black r g b)) {
+  .names::before {
+    background: var(--raised);
+  }
 }
 
 .field {

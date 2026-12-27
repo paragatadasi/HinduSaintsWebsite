@@ -2,12 +2,19 @@
 .leaf {
   width: min(100% - 2 * var(--space-4), var(--width-lead));
   max-width: none;
-  max-height: 86svh;
+  max-height: calc(86 * var(--svh));
   margin: auto;
   overflow-y: auto;
   overscroll-behavior: contain;
   color: var(--text);
   box-shadow: 0 0 0 100vmax rgb(from var(--shade) r g b / 0.62);
+}
+
+/* Browsers from before 2024 cannot thin a colour out. There it stands off from the page by a softer shadow. */
+@supports not (color: rgb(from black r g b)) {
+  .leaf {
+    box-shadow: var(--shadow-float);
+  }
 }
 
 .leaf::backdrop {

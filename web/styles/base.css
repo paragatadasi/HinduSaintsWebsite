@@ -32,6 +32,11 @@
     }
   }
 
+  /* Under a carousel a push on a trackpad turns the cards, and does not go back a page (components/movement/sideways.ts). */
+  html[data-sideways] {
+    overscroll-behavior-x: none;
+  }
+
   /* Whoever is on the page says so (lib/design/mark-page.ts): a ribbon keeps its own height clear, too. */
   html[data-ribbon] {
     --clear: calc(var(--height-header) + var(--height-ribbon) + var(--space-6));
@@ -47,7 +52,7 @@
   body {
     display: flex;
     flex-direction: column;
-    min-height: 100svh;
+    min-height: calc(100 * var(--svh));
     font: var(--type-body);
     overflow-wrap: break-word;
     -webkit-tap-highlight-color: transparent;

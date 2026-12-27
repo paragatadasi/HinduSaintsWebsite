@@ -77,7 +77,7 @@ async function pull() {
   // Everything is checked before the first file is written, so a pull changes all four or none.
   const archive = {
     saints: check("saints", ArchiveSaint, saints),
-    traditions: check("traditions", ArchiveTradition, feed.traditions
+    traditions: check("traditions", ArchiveTradition, asOne(feed.traditions)
       .map((tradition) => ({ slug: tradition.id, name: tradition.name, saints: inOrder(tradition.saints) }))
       .toSorted(byName)),
     places: check("places", ArchivePlace, places.toSorted(byName)),
@@ -98,6 +98,16 @@ async function pull() {
 
 /** Pictures in the galleries that show something other than the saint. They stay out until the team has looked at them. */
 const LEFT_OUT = ["2020-04-01-14-21-53-749dc63d", "2020-04-04-12-26-52-73bf8586", "2022-01-19-11-51-46-8ad5bd75", "2026-03-24-15-39-30-89cf4427"];
+
+/** Traditions that hindusaints.org keeps under two names, and the one they have here. next.config.ts leads from the old address to the new. */
+const OTHER_NAMES: Record<string, string> = { "sri-sampradaya": "sri-vaishnava" };
+
+/** Each tradition once, with everybody who belongs to it under either name. */
+export const asOne = <Tradition extends { id: string; saints: string[] }>(traditions: Tradition[]) =>
+  traditions.filter(({ id }) => !(id in OTHER_NAMES)).map((tradition) => ({
+    ...tradition,
+    saints: [...new Set([tradition, ...traditions.filter(({ id }) => OTHER_NAMES[id] === tradition.id)].flatMap(({ saints }) => saints))]
+  }));
 
 /** Only what nobody meant: spaces at the end of a line, and a second full stop. Three of them are meant. */
 export const tidied = (text: string) => text.replace(/[ \t]*\r?\n/g, "\n").replace(/(?<!\.)\.\.(?!\.)/g, ".");
@@ -125,7 +135,7 @@ async function describeSaint(saint: FeedSaint, cache: Cache, faces: FaceReport):
     portrait: saint.portrait && await describePortrait(saint.portrait, altOfPortrait(onPage?.alt, saint.name), cache, faces),
     gallery,
     places: saint.places.map(({ id, name }) => ({ slug: id, name })),
-    traditions: saint.traditions,
+    traditions: [...new Set(saint.traditions.map((slug) => OTHER_NAMES[slug] ?? slug))],
     related: saint.related.map(({ id, as = "" }) => ({ slug: id, as })),
     sources: page.sources
   };

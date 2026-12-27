@@ -117,12 +117,25 @@ somebody else's words, and never write "coming soon".
   the way back to the link somebody had opened. A page that wants it elsewhere sets it in an effect of its own.
 - **A choice goes into the address with `keepInAddress()`** (`lib/address.ts`). `history.replaceState(null, …)` makes Next
   give up a page that is on its way, so on a slow line the next touch is lost.
-- **Everything works on an iPhone with iOS 16.4**, which some people cannot update. TypeScript knows only the language of
-  that time here. It says nothing about newer functions of the browser: ask whether they are there.
+- **Everything works on an iPhone with iOS 16.4 and on Android 7 (Chrome 119)**, which some people cannot update. TypeScript
+  knows only the language of that time here. It says nothing about newer functions of the browser: ask whether they are
+  there. On Windows 7 (Chrome 109) and Android 6 every page opens and can be read: `instrumentation-client.ts` brings the
+  functions they lack, and `@supports not (…)` another way for colours. A value with `var()` cannot have an older one before
+  it: the browser takes the last line and only then finds that it cannot use it.
 - **Parts of a drawing don't fade by `opacity`** where there are many of them or they are drawn enlarged. Chrome lays each one
   on a sheet of its own, on a phone up to several screens large. When its memory is full, the rest of the page is missing for
   whole frames, and it flickers. Fade `stroke-opacity` or `fill-opacity` (`--light` in `components/sky/thread.module.css`). The
   same goes for a picture inside of a `<Crop>` or a `<Face>`: it is larger than what is seen of it, so fade what is around it.
+- **A listener that may stop a scroll makes every scroll wait for it**, and a slow hand on a trackpad also sends single pixels
+  sideways. So a carousel listens to a wheel or a finger only where somebody means it: `isAsked()` and `sideways()`
+  (`components/movement/sideways.ts`).
+- **Whatever is drawn over a control lets a touch through**: `pointer-events: none`. Otherwise the first drag of a slider goes
+  well, and the next one begins on a stroke of its ruler and moves nothing.
+- **Many visitors have an old phone and a slow network.** A page loads what is on it. Before a script loads anything for later,
+  it asks `savesData()` (`lib/design/saves-data.ts`), and a link that stands on every page is `later`.
+- **Nothing heavy begins while somebody scrolls.** A large scene that starts to move, or pictures for later that have to be
+  unpacked, wait for `whenStill()` (`components/movement/still.ts`). The sunrise on Home once loaded the pictures of the whole
+  day as it began, and phones stuttered just there.
 - **What others are measured by doesn't grow slowly.** If children use `cqw` or `%`, each frame lays all of them out anew, and
   they jump at the beginning. Give the container its new size at once and let only the space around it grow.
 - An iPhone paints the strips above and below the page in the colour of `<body>`. A page that fills the whole screen puts

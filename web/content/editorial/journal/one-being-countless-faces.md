@@ -5,6 +5,7 @@ about: Dattatreya
 opening: Across the ages, countless seekers have found refuge in this legendary figure. But who is he really?
 ground: vermilion
 picture: /art/posters/essays/one-being-countless-faces-2.webp
+slides: /art/slides/one-being-countless-faces
 posted: 2026-12-23
 saints: [dattatreya-girnar, sri-shirdi-sai-baba, swami-samarth-maharaj]
 places: [girnar]

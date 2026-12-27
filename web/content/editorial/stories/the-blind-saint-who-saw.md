@@ -5,6 +5,7 @@ subtitle: "The priests wondered how a blind man could describe the Lord’s clot
 form: read
 ground: marigold
 picture: /art/posters/stories/the-blind-saint-who-saw.webp
+slides: /art/slides/the-blind-saint-who-saw
 posted: 2026-09-06
 saints: [sri-surdasji, vallabhacharya]
 places: [vraj]

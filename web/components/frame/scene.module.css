@@ -24,7 +24,7 @@
 @media (width >= 720px) {
   .scene {
     align-items: center;
-    min-height: min(33.4vw, 62svh);
+    min-height: min(33.4vw, 62 * var(--svh));
   }
 
   .picture {

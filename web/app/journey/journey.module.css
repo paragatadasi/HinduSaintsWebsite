@@ -1,6 +1,6 @@
 /* Until the browser has been asked, the page keeps the place free instead of saying that nothing is there. */
 .waiting {
-  min-height: 50svh;
+  min-height: calc(50 * var(--svh));
 }
 
 .crossing {

@@ -38,7 +38,7 @@
 /* On a phone the sun is wider than the screen, so that the words lie inside of it. */
 .end {
   --wide: 144cqw;
-  height: max(34vw, 38svh);
+  height: max(34vw, 38 * var(--svh));
 }
 
 .end p {

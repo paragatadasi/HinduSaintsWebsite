@@ -18,7 +18,7 @@ type Status = "draft" | "published";
 const BLANK = "/art/posters/blank.webp";
 
 const problems: string[] = [];
-const { archive, editorial, art } = readShelves();
+const { archive, editorial, art, namesakes } = readShelves();
 
 const slugs = <T extends { slug: string }>(...lists: T[][]) => new Set(lists.flat().map((record) => record.slug));
 const saints = slugs<{ slug: string }>(archive.saints, editorial.saints, editorial.saintDrafts);
@@ -120,6 +120,8 @@ for (const [folder, notes] of [["stories", editorial.stories], ["collections", e
     if ("stops" in note) for (const stop of note.stops) { people(`${file}/${stop.slug}`, stop); known(`${file}/${stop.slug}`, stop.at ? [stop.at] : [], places, "place"); picture(`${file}/${stop.slug}`, stop.picture); linked(`${file}/${stop.slug}`, stop.echoes); text(`${file}/${stop.slug}`, stop.body, note.status); }
   }
 }
+linked("namesakes.json", Object.keys(namesakes));
+for (const [address, others] of Object.entries(namesakes)) known(`namesakes.json ${address}`, Object.keys(others), saints, "saint");
 for (const relation of editorial.relations) known(`editorial/relations ${relation.between.join(" – ")}`, relation.between, saints, "saint");
 for (const { slug, heart, major, saints: members } of editorial.circles) {
   known(`editorial/circles ${slug}`, members, saints, "saint");

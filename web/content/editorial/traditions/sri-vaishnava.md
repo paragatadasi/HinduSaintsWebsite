@@ -3,7 +3,7 @@ status: draft
 name: Sri Vaishnava
 picture: /art/prints/tradition-sri-vaishnava.webp
 ground: teal
-summary: The Sri Vaishnavas worship Vishnu together with Sri, the goddess Lakshmi. They surrender to his grace and her motherly love, and they sing to both in Tamil and in Sanskrit.
+summary: The Sri Vaishnavas worship Vishnu together with Sri, the goddess Lakshmi. They surrender to his grace and her motherly love, and they sing to both in Tamil and in Sanskrit. Their tradition is also called the Sri Sampradaya.
 saints: [sri-ramanujacharya]
 sources:
   - title: Hindu Saints, 16 October 2026

@@ -1,5 +1,5 @@
 .waiting {
-  min-height: 60svh;
+  min-height: calc(60 * var(--svh));
 }
 
 .beginning {

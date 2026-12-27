@@ -42,7 +42,7 @@
     gap: var(--space-4);
     position: sticky;
     top: calc(var(--height-header) + var(--height-ribbon) + var(--space-6));
-    max-height: calc(100svh - var(--height-header) - var(--height-ribbon) - 2 * var(--space-6));
+    max-height: calc(100 * var(--svh) - var(--height-header) - var(--height-ribbon) - 2 * var(--space-6));
     padding-left: var(--space-5);
     overflow-y: auto;
   }

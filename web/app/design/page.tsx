@@ -41,6 +41,7 @@ import { Medallion } from "@/components/pictures/medallion";
 import { Picture } from "@/components/pictures/picture";
 import { Post } from "@/components/pictures/post";
 import { Poster } from "@/components/pictures/poster";
+import { Slides } from "@/components/pictures/slides";
 import { Outlined } from "@/components/reading/outlined";
 import { Passages } from "@/components/reading/passages";
 import { Notes } from "@/components/reading/notes";
@@ -70,7 +71,7 @@ import { leaningName } from "@/lib/design/names";
 import { flowersFor } from "@/lib/design/pond";
 import { entranceTo } from "@/lib/library/doors";
 import { firstWords } from "@/lib/library/text";
-import { getArt, getCollections, getEssays, getFan, getLines, getPlaces, getSaint, getSaints, getStories, getTraditions, pickSaints, type Place, type Saint } from "@/lib/library";
+import { getArt, getCollections, getEssay, getEssays, getFan, getLines, getPlaces, getSaint, getSaints, getStories, getTraditions, pickSaints, type Place, type Saint } from "@/lib/library";
 import { isPreview } from "@/lib/stage";
 import { Choosing, Decks, OnALeaf, OnASheet, OnTheMap } from "./decks";
 import styles from "./design.module.css";
@@ -106,6 +107,7 @@ export default async function DesignPage() {
   const film = stories.find((story) => story.film);
   const life = await getSaint("sri-shirdi-sai-baba");
   const many = await getSaint("sri-chaitanya-mahaprabhu");
+  const illustrated = await getEssay("disciples-of-mahavatar-babaji");
   const lilies = await getLilies();
   return (
     <>
@@ -223,6 +225,7 @@ export default async function DesignPage() {
 
       <Band><Rail title="A *rail*">{stories.slice(0, 7).map((story) => <div key={story.slug} className={styles.onRail}><Poster reading={story} /></div>)}</Rail></Band>
       {many && <Band><Gallery title="A *gallery*" name={many.name} pictures={many.gallery} /></Band>}
+      {illustrated && <Band><Slides title="The *pages* of a post" slides={illustrated.slides} /></Band>}
 
       <Band>
         <SectionHead title="Doors and *films*" />

@@ -17,7 +17,7 @@ type Look = {
   line?: boolean;
 };
 
-type LinkProps = Look & { href: string } & Pick<ComponentProps<typeof PageLink>, "replace" | "scroll" | "onNavigate">;
+type LinkProps = Look & { href: string } & Pick<ComponentProps<typeof PageLink>, "later" | "replace" | "scroll" | "onNavigate">;
 type ButtonProps = Look & { href?: undefined } & Omit<ComponentProps<"button">, keyof Look>;
 
 /** Words that do something: a link with `href`, a button without. */

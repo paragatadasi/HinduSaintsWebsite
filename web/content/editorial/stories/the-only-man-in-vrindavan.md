@@ -5,6 +5,7 @@ subtitle: "Mirabai came to see Jiva Goswami, but he would not meet a woman. She 
 form: read
 ground: marigold
 picture: /art/posters/stories/the-only-man-in-vrindavan.webp
+slides: /art/slides/the-only-man-in-vrindavan
 posted: 2026-10-16
 saints: [mirabai, sri-jiva-goswami]
 places: [vrindavan]

@@ -42,7 +42,7 @@
 
 @media (width >= 720px) {
   .strips {
-    height: min(40vw, 78svh);
+    height: min(40vw, 78 * var(--svh));
   }
 
   .strip {

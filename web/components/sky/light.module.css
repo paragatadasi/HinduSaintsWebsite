@@ -13,6 +13,13 @@
   transition: opacity var(--calm), visibility var(--calm), scale var(--slow) var(--settle), rotate var(--slow) var(--settle);
 }
 
+/* Browsers from before 2024 cannot thin a colour out. There the sun has no glow. */
+@supports not (color: rgb(from black r g b)) {
+  .sun {
+    background: url("/art/sky/sun.webp") center / 91% 91% no-repeat;
+  }
+}
+
 [data-sun] > * > * > .sun {
   opacity: 1;
   visibility: visible;

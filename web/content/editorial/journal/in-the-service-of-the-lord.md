@@ -4,6 +4,7 @@ title: "In the service *of the Lord*"
 opening: "A guessing game of saints: can you guess them from the stories of their exceptional service?"
 ground: petrol
 picture: /art/posters/essays/in-the-service-of-the-lord.webp
+slides: /art/slides/in-the-service-of-the-lord
 posted: 2026-12-21
 saints: [guru-angad-dev-ji, guru-nanak-dev-ji, sri-samarth-ramdas]
 places: [sri-rangam]

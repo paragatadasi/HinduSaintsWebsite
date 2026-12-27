@@ -5,6 +5,7 @@ subtitle: "No great poet could ever come from her village, mocked Tenali Raman. 
 form: read
 ground: forest
 picture: /art/posters/stories/the-ramayana-in-five-days.webp
+slides: /art/slides/the-ramayana-in-five-days
 posted: 2026-10-25
 saints: [molla]
 places: [andhra-pradesh]

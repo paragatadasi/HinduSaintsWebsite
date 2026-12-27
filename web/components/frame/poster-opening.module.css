@@ -94,7 +94,7 @@
     --column: min(38vw, 0.45 * var(--width-page));
     grid-template-columns: var(--column);
     align-content: center;
-    min-height: min(50vw, 84svh);
+    min-height: min(50vw, 84 * var(--svh));
     padding-block: var(--space-8);
     padding-left: var(--page-edge);
   }

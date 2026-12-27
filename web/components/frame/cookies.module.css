@@ -5,7 +5,7 @@
   z-index: var(--layer-notice);
   display: grid;
   gap: var(--space-3) var(--space-7);
-  max-height: calc(100svh - var(--space-7));
+  max-height: calc(100 * var(--svh) - var(--space-7));
   overflow-y: auto;
   overscroll-behavior: contain;
   padding: var(--space-5) var(--page-edge) max(var(--space-5), env(safe-area-inset-bottom));

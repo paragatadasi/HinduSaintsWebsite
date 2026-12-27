@@ -12,14 +12,16 @@ import { doorsOf, entranceTo, experienceIn, hostAfter, roomOf, type Host } from 
 import { EXPERIENCES } from "./experiences";
 import { readShelves } from "./files";
 import { toBeginWith } from "./order";
+import { linkerFor, type Named } from "./people";
 import type { Around, Circle, Collection, Essay, Gathering, Line, Pilgrimage, Place, Profile, Reading, Ref, Relation, Saint, Story, Text, Tradition } from "./records";
 import type { DateOf, Ground, Picture, RelationKind, Source } from "./schema";
 import { sittingOf, type Sitting } from "./sitting";
-import { clock, firstWords, inAlphabet, minutesFor, named, plainText, sentences, withNotes } from "./text";
+import { clock, everyOne, firstWords, inAlphabet, minutesFor, plainText, sentences, withNotes } from "./text";
 
 export type Library = ReturnType<typeof buildLibrary>;
+type Shelves = ReturnType<typeof readShelves>;
 
-export function buildLibrary(drafts = isPreview, { archive, editorial, art: described } = readShelves()) {
+export function buildLibrary(drafts = isPreview, { archive, editorial, art: described, namesakes = {} }: Omit<Shelves, "namesakes"> & Partial<Shelves> = readShelves()) {
   const shown = <T extends { status: "draft" | "published" }>(records: T[]) => records.filter(({ status }) => drafts || status === "published");
   const art = (src: string): Picture => {
     if (!described[src]) {
@@ -29,6 +31,11 @@ export function buildLibrary(drafts = isPreview, { archive, editorial, art: desc
     }
     const { note: _, ground: __, toned: ___, replaces: ____, ...picture } = described[src];
     return { src, ...picture };
+  };
+  const slidesIn = (folder?: string) => {
+    const pages = folder ? Object.keys(described).filter((src) => src.startsWith(`${folder}/`)).toSorted() : [];
+    if (folder && !pages.length) throw new Error(`content/art.json describes nothing in ${folder}`);
+    return pages.map(art);
   };
 
   const names = {
@@ -85,12 +92,14 @@ export function buildLibrary(drafts = isPreview, { archive, editorial, art: desc
   const saints = new Map(everybody.toSorted((left, right) => left.sortName.localeCompare(right.sortName, "en")).map((saint) => [saint.slug, saint]));
   const pick = <T>(shelf: Map<string, T>, slugs: string[]) => slugs.flatMap((slug) => shelf.get(slug) ?? []);
 
-  const text = (markdown: string): Text => ({
-    markdown,
+  // Whoever a text names for the first time is linked, unless the name belongs to somebody else in it (content/namesakes.json).
+  const link = linkerFor([...saints.values()], [...names.places.values()].map((name) => name.split(",")[0]));
+  const text = (markdown: string, address: string, { not = [], ...named }: Named = {}): Text => ({
+    markdown: link(markdown, { ...named, not: [...not, ...Object.keys(namesakes[address] ?? {})] }),
     chapters: chaptersOf(markdown),
     minutes: minutesFor(markdown),
-    saints: Object.fromEntries(named(markdown, /\]\(saint:([^)\s]+)\)/g).flatMap((slug) => (saints.has(slug) ? [[slug, saints.get(slug)!]] : []))),
-    pictures: Object.fromEntries(named(markdown, /!\[[^\]]*\]\((\/art\/[^)\s]+)\)/g).map((src) => [src, art(src)]))
+    saints: Object.fromEntries(everyOne(markdown, /\]\(saint:([^)\s]+)\)/g).flatMap((slug) => (saints.has(slug) ? [[slug, saints.get(slug)!]] : []))),
+    pictures: Object.fromEntries(everyOne(markdown, /!\[[^\]]*\]\((\/art\/[^)\s]+)\)/g).map((src) => [src, art(src)]))
   });
   const associated = (kind: "places" | "traditions", slug: string) => [...saints.values()].filter((saint) => saint[kind].some((ref) => ref.slug === slug));
 
@@ -109,7 +118,7 @@ export function buildLibrary(drafts = isPreview, { archive, editorial, art: desc
       ground: note?.ground ?? lot(slug),
       summary: note?.summary,
       // The longer text of a place waits until somebody has approved it, on the preview as well.
-      text: note?.status === "published" && saysMore(note.body, note.summary) ? text(note.body) : undefined,
+      text: note?.status === "published" && saysMore(note.body, note.summary) ? text(note.body, `/places/${slug}`, { about: associated("places", slug).map((saint) => saint.slug) }) : undefined,
       saints: associated("places", slug),
       traditions: refs("traditions", [...(note?.traditions ?? []), ...[...traditionNotes.values()].filter((tradition) => tradition.places.includes(slug)).map((tradition) => tradition.slug)]),
       sources: note ? sourcesOf(note) : [],
@@ -127,7 +136,7 @@ export function buildLibrary(drafts = isPreview, { archive, editorial, art: desc
       picture: note?.picture ? art(note.picture) : undefined,
       ground: note?.ground ?? lot(slug),
       summary: note?.summary,
-      text: note?.body && saysMore(note.body, note.summary) ? text(note.body) : undefined,
+      text: note?.body && saysMore(note.body, note.summary) ? text(note.body, `/traditions/${slug}`, { about: associated("traditions", slug).map((saint) => saint.slug) }) : undefined,
       saints: associated("traditions", slug),
       places: refs("places", note?.places ?? []),
       sources: note ? sourcesOf(note) : [],
@@ -150,7 +159,8 @@ export function buildLibrary(drafts = isPreview, { archive, editorial, art: desc
     ground: note.ground,
     picture: art(note.picture),
     draft: note.status === "draft",
-    text: text(note.body),
+    text: text(note.body, `/stories/${note.slug}`, { about: note.saints }),
+    slides: slidesIn(note.slides),
     film: note.film && { ...note.film, still: art(note.film.still) },
     echoes: [],
     collections: [],
@@ -169,7 +179,8 @@ export function buildLibrary(drafts = isPreview, { archive, editorial, art: desc
     ground: note.ground,
     picture: art(note.picture),
     draft: note.status === "draft",
-    text: text(note.body),
+    text: text(note.body, `/journal/${note.slug}`, { about: note.saints }),
+    slides: slidesIn(note.slides),
     echoes: [],
     collections: [],
     sources: sourcesOf(note),
@@ -187,13 +198,15 @@ export function buildLibrary(drafts = isPreview, { archive, editorial, art: desc
     ground: note.ground,
     picture: art(note.picture),
     draft: note.status === "draft",
-    text: text(note.body),
+    text: text(note.body, `/collections/${note.slug}`, { about: note.saints }),
     essays: pick(essays, note.essays),
     stories: pick(stories, note.stories),
     sources: sourcesOf(note)
   }]));
   for (const collection of collections.values()) for (const told of [...collection.essays, ...collection.stories]) told.collections.push(collection);
 
+  // A pilgrimage is one text in many parts, and links everybody once on the whole way.
+  const met = new Map(editorial.pilgrimages.map(({ slug }) => [slug, new Set<string>()]));
   const pilgrimages = new Map(shown(editorial.pilgrimages).map((note): [string, Pilgrimage] => [note.slug, {
     ...around(note),
     slug: note.slug,
@@ -202,12 +215,12 @@ export function buildLibrary(drafts = isPreview, { archive, editorial, art: desc
     over: note.over,
     invitation: note.invitation,
     picture: art(note.picture),
-    text: text(note.body),
+    text: text(note.body, `/experiences/${note.slug}`, { about: note.saints, met: met.get(note.slug) }),
     stops: note.stops.map((stop, index) => ({
       ...stop,
       number: index < note.stops.length - 1 ? index + 1 : undefined,
       picture: art(stop.picture),
-      text: text(stop.body),
+      text: text(stop.body, `/experiences/${note.slug}`, { about: stop.saints, met: met.get(note.slug) }),
       saints: pick(saints, stop.saints),
       echoes: []
     })),
@@ -282,7 +295,7 @@ export function profileOf(library: Library, slug: string): Profile | undefined {
   return {
     ...saint,
     lead: leadFrom(note?.summary ?? record?.summary, written),
-    life: life && { ...text(life.markdown), title: note?.lifeTitle ?? "The *life*", notes: life.notes },
+    life: life && { ...text(life.markdown, saint.href, { not: [slug], about: relations.flatMap(({ between }) => (between.includes(slug) ? between : [])) }), title: note?.lifeTitle ?? "The *life*", notes: life.notes },
     words: note?.words ?? [],
     // An editor may have chosen another portrait. The one of the archive is then among the pictures.
     gallery: [...(note?.portrait && record?.portrait ? [record.portrait] : []), ...(record?.gallery ?? [])].filter(({ src }) => !replaced.has(src)),

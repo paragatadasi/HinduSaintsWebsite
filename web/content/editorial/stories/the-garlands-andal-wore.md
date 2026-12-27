@@ -5,6 +5,7 @@ subtitle: "Every garland was meant for the Lord, but the priest’s daughter tri
 form: read
 ground: vermilion
 picture: /art/posters/stories/the-garlands-andal-wore.webp
+slides: /art/slides/the-garlands-andal-wore
 posted: 2026-10-16
 saints: [andal]
 places: [sri-rangam]
