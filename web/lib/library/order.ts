@@ -3,10 +3,10 @@
  * Whatever is most about the same comes first, and nothing stands anywhere twice.
  */
 import { assorted } from "@/lib/design/assortment";
-import type { Around, Line, Reading, Told } from "./records";
+import type { Around, Line, Reading, Text, Told } from "./records";
 
 /** A reading, and whom and what it names. */
-export type Naming = Reading & Around;
+export type Naming = Reading & Around & { text: Text };
 
 /**
  * Two readings to begin with, and the rest. A collection leads, a story or a film follows. An essay leads only where there

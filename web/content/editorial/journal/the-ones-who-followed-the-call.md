@@ -1,6 +1,7 @@
 ---
 status: published
 title: "The ones who *followed the call*"
+about: The six Goswamis
 opening: The devoted companions who dropped everything to follow Chaitanya Mahaprabhu and build his movement.
 ground: sky
 picture: /art/posters/essays/the-ones-who-followed-the-call.webp

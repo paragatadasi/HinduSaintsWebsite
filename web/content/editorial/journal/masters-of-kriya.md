@@ -1,6 +1,7 @@
 ---
 status: published
 title: "Masters *of Kriya*"
+about: Paramahansa Yogananda
 opening: The lineage of Lahiri Mahasaya, and a small selection of the lives he touched.
 ground: plum
 picture: /art/posters/essays/masters-of-kriya.webp

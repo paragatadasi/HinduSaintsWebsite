@@ -1,6 +1,7 @@
 ---
 status: draft
 title: "Gopis, sakhis *and manjaris*"
+about: Radha’s companions
 opening: What is the difference between gopis, sakhis and manjaris?
 ground: blush
 picture: /art/posters/essays/gopis-sakhis-and-manjaris.webp

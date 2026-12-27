@@ -45,10 +45,12 @@ One colour, one large thing, and the title set into the picture. Bold and quiet 
 
 - The picture is two wide and three high and stands on exactly the ground of the poster. `<Poster>` sets the saint's name
   above it, and the title and a promise below. The words are real text, so they can be searched, read aloud and corrected.
+- Posters that stand together go through `labelled()` (`lib/design/poster-label.ts`). As soon as there are several kinds, the
+  line above says what each is, Story, Essay, Watch or Collection, and not whom it is about.
 - `arrangeTitle()` finds the lines of a title and the largest type they fit in. Where the picture leaves room for it
   elsewhere, `title` in `content/art.json` says so.
 - A story, an essay and a collection open with their poster (`<PosterOpening>`): on a phone as wide as the page, on a laptop
-  beside the words. An essay that is about one saint has the name on its poster, all others say "Essay".
+  beside the words, with the name of whoever it is about.
 - A saint is shown as somebody has photographed, drawn or painted them, cut out and printed in one ink, never as a machine
   imagines them. Everything else, a stroke, an object, an animal, may be painted. In a painted scene a saint is seen from behind.
 - Krishna, Ganesha and the Divine Mother keep their own colours and ornaments. Only what is around them is taken away.

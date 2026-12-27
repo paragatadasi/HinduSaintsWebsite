@@ -1,9 +1,10 @@
 ---
 status: draft
 title: "The nine nights *of the Mother*"
+about: The Divine Mother
 opening: "Each night, we worship a new aspect of the Mother, and each night she guides us deeper into our own selves."
 ground: blush
-picture: /art/posters/essays/the-nine-nights-of-the-mother-2.webp
+picture: /art/posters/essays/the-nine-nights-of-the-mother-3.webp
 slides: /art/slides/the-nine-nights-of-the-mother
 posted: 2026-10-11
 saints: [karaikkal-ammaiyar, akka-mahadevi, mata-sahib-kaur-ji, sri-mirra-alfassa, sri-sindhu-tai-sapkal, andal, mirabai, sri-sarada-devi, sri-karmabai-of-kalwa, gauri-ma, sri-vena-bai-swami]

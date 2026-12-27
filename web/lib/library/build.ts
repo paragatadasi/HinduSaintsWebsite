@@ -147,6 +147,8 @@ export function buildLibrary(drafts = isPreview, { archive, editorial, art: desc
 
   const around = (note: { saints: string[]; places: string[]; traditions: string[] }): Around => ({ saints: pick(saints, note.saints), places: pick(places, note.places), traditions: pick(traditions, note.traditions) });
 
+  /** Whom a poster is about: the name an editor has given it, or else the first of its saints. */
+  const nameOn = ({ about, saints: [first] }: { about?: string; saints: string[] }) => about ?? (labelOf(saints.get(first)?.shortName ?? "") || undefined);
   // Readings name each other, so all of them are made before they are connected.
   const stories = new Map(shown(editorial.stories).toSorted((left, right) => inAlphabet(left.title, right.title)).map((note): [string, Story] => [note.slug, {
     ...around(note),
@@ -154,7 +156,7 @@ export function buildLibrary(drafts = isPreview, { archive, editorial, art: desc
     href: `/stories/${note.slug}` as Route,
     kind: note.form === "watch" ? "Film" : "Story",
     title: note.title,
-    over: note.about ?? (labelOf(saints.get(note.saints[0])?.shortName ?? "") || undefined),
+    over: nameOn(note),
     promise: note.form === "watch" ? `Watch · ${clock(note.film!.seconds)}` : "Read the story",
     opening: note.subtitle ?? firstWords(note.body),
     ground: note.ground,
@@ -174,7 +176,7 @@ export function buildLibrary(drafts = isPreview, { archive, editorial, art: desc
     href: `/journal/${note.slug}` as Route,
     kind: "Journal",
     title: note.title,
-    over: note.about ?? "Essay",
+    over: nameOn(note),
     promise: "Read the essay",
     opening: note.opening,
     ground: note.ground,

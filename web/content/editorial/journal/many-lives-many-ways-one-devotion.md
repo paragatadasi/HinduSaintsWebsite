@@ -1,6 +1,7 @@
 ---
 status: draft
 title: "Many lives, many ways, *one devotion*"
+about: Ramakrishna’s disciples
 opening: A great Master gathers around him souls of many kinds.
 ground: sky
 picture: /art/posters/essays/many-lives-many-ways-one-devotion.webp

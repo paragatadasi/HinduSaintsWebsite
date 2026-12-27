@@ -79,7 +79,9 @@ Home shows the four newest essays, and at least one of their posters has a face.
 picture in `art.json` is anything but `scene`. If something runs off the left edge of a poster, its entry there says
 `"bleeds": true`; `npm run content:check` tells you when.
 
-An essay has a `ground` and a poster, too. Above its title stands "Essay", or the name in `about` if it tells of one saint.
+An essay has a `ground` and a poster, too, and above its title stands whom it is about. If a face is on the poster, `about` is
+the name of that saint. If the essay tells of several, it says who they are together, in at most 24 letters: *The six Goswamis*,
+*Pundalik and Eknath*. Without `about` it is the first of the `saints`, as in a story.
 
 Where a text rests on more than one source, `sources` is a list of them, beside or instead of `source`. `by` says who wrote
 or published it, and `part` what it is for: "Under the neem tree" for a chapter, "Picture" for the picture. One or two stand

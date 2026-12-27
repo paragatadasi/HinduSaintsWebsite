@@ -6302,5 +6302,63 @@
     "focus": { "x": 56, "y": 24 },
     "face": [0.56, 0.214, 0.3, 0.288],
     "note": "For Sit with me. A picture of the archive (gallery of her profile), taken of a printed photograph. Cut to the print. Photographer and rights still to be confirmed."
+  },
+  "/art/posters/essays/the-18-siddhars-2.webp": {
+    "width": 1200,
+    "height": 1800,
+    "alt": "A golden cobra raises its hood. Small jewels shine on it.",
+    "kind": "scene",
+    "focus": { "x": 66, "y": 22 },
+    "note": "Painted for this site with an image model on 26 December 2026. No saint is portrayed. Composed again on 27 December 2026, so that the name above it stands free."
+  },
+  "/art/posters/essays/marriages-that-became-missions-2.webp": {
+    "width": 1200,
+    "height": 1800,
+    "alt": "A red cloth and a white one, tied together in a knot.",
+    "kind": "scene",
+    "focus": { "x": 50, "y": 14 },
+    "note": "Painted for this site with an image model on 26 December 2026. No saint is portrayed. Composed again on 27 December 2026, so that the name above it stands free."
+  },
+  "/art/posters/essays/the-land-where-he-walked-2.webp": {
+    "width": 1200,
+    "height": 1800,
+    "alt": "A peacock looks back over its long tail.",
+    "kind": "scene",
+    "focus": { "x": 55, "y": 20 },
+    "note": "Painted for this site with an image model on 26 December 2026. No saint is portrayed. Composed again on 27 December 2026, so that the name above it stands free."
+  },
+  "/art/posters/essays/the-path-of-action-with-awareness-2.webp": {
+    "width": 1200,
+    "height": 1800,
+    "alt": "A young pipal tree with all of its fine white roots.",
+    "kind": "scene",
+    "focus": { "x": 60, "y": 20 },
+    "note": "Painted for this site with an image model on 26 December 2026. No saint is portrayed. Composed again on 27 December 2026, so that the name above it stands free."
+  },
+  "/art/posters/essays/what-love-needs-in-the-moment-2.webp": {
+    "width": 1200,
+    "height": 1800,
+    "alt": "A round red hand fan with embroidered flowers and a yellow frill.",
+    "kind": "scene",
+    "focus": { "x": 55, "y": 20 },
+    "note": "Painted for this site with an image model on 26 December 2026. No saint is portrayed. Composed again on 27 December 2026, so that the name above it stands free."
+  },
+  "/art/posters/essays/disciples-of-mahavatar-babaji-2.webp": {
+    "width": 1200,
+    "height": 1800,
+    "alt": "Yogi S. A. A. Ramaiah, with a long white beard, looks at us. Behind him, a mountain in one red brushstroke. Photograph.",
+    "kind": "photograph",
+    "focus": { "x": 50, "y": 32 },
+    "bleeds": true,
+    "note": "From the archive of hindusaints.org. Cut out of its background and printed in one ink on 26 December 2026. Nothing about the person was changed. The brushstroke behind it was painted with an image model. Composed again on 27 December 2026, so that the name above it stands free."
+  },
+  "/art/posters/essays/the-nine-nights-of-the-mother-3.webp": {
+    "width": 1200,
+    "height": 1800,
+    "alt": "The Divine Mother with a silver crown, wide open eyes and her tongue out. Behind her, a red sun and dark leaves. Murti.",
+    "kind": "statue",
+    "focus": { "x": 74, "y": 18 },
+    "bleeds": true,
+    "note": "From the organization's own poster for Navaratri, 17 October 2026. Given by the team on 27 December 2026. Its text and logo were taken away. Where the logo lay on the crown, the crown was completed from its own other half. Face, jewels and clothes are unchanged. The file without text would be better. Composed again on 27 December 2026, so that the name above it stands free."
   }
 }

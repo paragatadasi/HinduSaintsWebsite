@@ -4,6 +4,7 @@ import { Entry } from "@/components/pictures/entry";
 import { Morph } from "@/components/pictures/morph";
 import { Poster } from "@/components/pictures/poster";
 import { Lean } from "@/components/type/lean";
+import { labelled } from "@/lib/design/poster-label";
 import { getEssays, getLines, getStories } from "@/lib/library";
 import { moreLike } from "@/lib/library/order";
 import type { Essay } from "@/lib/library/records";
@@ -14,7 +15,7 @@ const KINDS = { Story: "story", Film: "film", Journal: "essay", Collection: "col
 
 /** The end of a story, a film or an essay: the way into the experience it speaks of or to the saint it tells of, more of what it was like, and then quietly where it belongs and who is in it. */
 export async function Around({ of }: { of: Essay }) {
-  const others = moreLike(of, [...await getStories(), ...await getEssays()]);
+  const others = labelled(moreLike(of, [...await getStories(), ...await getEssays()]));
   const columns = [
     { title: "Collected *in*", lines: await getLines(of.collections) },
     { title: `In this *${KINDS[of.kind]}*`, lines: await getLines(of.saints) },

@@ -76,7 +76,7 @@ export type Profile = Saint & {
 };
 
 /** Everything that is told about a saint, a place or a tradition: two posters to begin with, and the rest. */
-export type Told = { first: Reading[]; rest: Reading[] };
+export type Told = { first: Array<Reading & { text: Text }>; rest: Reading[] };
 
 /** A quiet way into something that is not a text: a room to sit in, a pilgrimage or one of its stops, the map. */
 export type Door = {
@@ -106,7 +106,7 @@ export type Reading = {
   kind: "Story" | "Film" | "Journal" | "Collection";
   /** In two voices: "Keep Shama *with you*". */
   title: string;
-  /** The small line on its poster: whose story it is, or that it is a collection. */
+  /** The small line on its poster: whom it is about, or that it is a collection. Beside other kinds it says what it is (lib/design/poster-label.ts). */
   over?: string;
   /** What a touch promises: "Read the story", "Watch · 1:06", "Open the collection". */
   promise: string;

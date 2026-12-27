@@ -64,8 +64,10 @@ Decided by the team on 25 December 2026.
 
 Decided by the team on 26 December 2026.
 
-- **The poster of a story names its saint,** never the place: the first of the story's `saints`. Inside a collection every poster
-  says what it is instead: Story, Essay or Watch.
+- **A poster says whom it is about,** never the place. That holds for stories and essays, wherever posters of one kind stand
+  together. Where several kinds do, in a collection, on a profile, in "More like this", each says what it is instead: Story,
+  Essay, Watch or Collection (`lib/design/poster-label.ts`). On Home and on their own page all stories are one kind, whether
+  to read or to watch.
 - **Home mixes the stories by colour,** so that two neighbours never have the same one. The `ground` of a story is the tag for
   its main colour, and `lib/design/assortment.ts` puts them in order.
 - **Posters of stories, collections and essays** have one strong colour, one large thing and the title in the picture. Where a

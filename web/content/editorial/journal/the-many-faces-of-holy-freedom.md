@@ -1,6 +1,7 @@
 ---
 status: draft
 title: "The many faces *of holy freedom*"
+about: Avadhoots
 opening: "Across different traditions, different flavors of liberation are honored."
 ground: indigo
 picture: /art/posters/essays/the-many-faces-of-holy-freedom.webp

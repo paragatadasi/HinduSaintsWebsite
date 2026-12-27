@@ -1,6 +1,7 @@
 ---
 status: draft
 title: "The teachings of *Radharamana Charan Das*"
+about: Radharamana Charan Das
 opening: Meditate upon them, or simply carry them with you throughout each moment.
 ground: forest
 picture: /art/posters/essays/the-teachings-of-radharamana-charan-das.webp

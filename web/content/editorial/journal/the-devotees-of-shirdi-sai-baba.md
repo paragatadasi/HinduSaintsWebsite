@@ -1,6 +1,7 @@
 ---
 status: draft
 title: "The devotees of *Shirdi Sai Baba*"
+about: Shirdi Sai Baba
 opening: Each had a unique relationship with Baba, each with its own kind of sweetness.
 ground: clay
 picture: /art/posters/essays/the-devotees-of-shirdi-sai-baba.webp

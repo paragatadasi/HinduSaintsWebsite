@@ -1,6 +1,7 @@
 ---
 status: published
 title: "In the shelter *of the name*"
+about: Gondavalekar Maharaj
 opening: The Divine Name is a sufficient path in itself, capable of giving what even severe austerities cannot.
 ground: clay
 picture: /art/posters/essays/in-the-shelter-of-the-name.webp
