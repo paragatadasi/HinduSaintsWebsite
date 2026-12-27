@@ -104,7 +104,7 @@ export function Sky({ scene, shape, arranged, all, people, relations, circles, h
     <>
       <div className={clsx(styles.sky, className)} style={vars({ "--high": height, "--type": shape.type, "--largest": GROWN * shape.faces[0], "--larger": LARGER, "--line-height": LINE, "--to-name": TO_NAME, "--whose": WHOSE })}>
         <div className={styles.stage} data-moved={hasMoved || undefined} data-looking={Boolean(seen) || undefined} style={vars({ "--shift-x": shift[0], "--shift-y": shift[1] })}>
-          <svg className={styles.threads} viewBox="0 0 100 100" aria-hidden="true">
+          <svg className={styles.threads} viewBox="0 0 100 100" data-threads aria-hidden="true">
             {all && (
               <g className={styles.everybody} data-gone={Boolean(middle) || undefined}>
                 <Everybody all={all} relations={relations} />
@@ -153,16 +153,16 @@ export function Sky({ scene, shape, arranged, all, people, relations, circles, h
                       if (currentTarget.matches(":focus-visible")) setPointed(slug);
                     }}
                     onBlur={() => setPointed(undefined)}
-                    // Only a pointer that moves means somebody. Faces also come to rest below one that does not, and a finger moves the page.
-                    onPointerMove={({ pointerType }: PointerEvent) => pointerType !== "touch" && setPointed(slug)}
+                    // Only a pointer that moves means somebody. Faces also come to rest below one that does not, and the browser says that it moved by nothing. A finger moves the page.
+                    onPointerMove={({ pointerType, movementX, movementY }: PointerEvent) => pointerType !== "touch" && (movementX || movementY) && setPointed(slug)}
                     onPointerLeave={({ pointerType }: PointerEvent) => pointerType !== "touch" && setPointed(undefined)}
                   >
-                    <span className={styles.disc} data-ring={ring || undefined}>
+                    <span className={styles.disc} data-disc data-ring={ring || undefined}>
                       <Sun />
                       {/* Two skies are sent, and a page that opens answers to both names (components/pictures/morph.tsx). */}
                       {slug === home ? face : <Morph of={shape === WIDE ? "fan" : "saint"} slug={slug}>{face}</Morph>}
                     </span>
-                    <span key={[stands ? "circle" : step ? "around" : "middle", above, ...(name ?? [])].join()} className={styles.name}>
+                    <span key={[stands ? "circle" : step ? "around" : "middle", above, ...(name ?? [])].join()} className={styles.name} data-name>
                       {(name ?? [label]).map((line, index) => <span key={line} className={styles.line}>{index > 0 && " "}{line}</span>)}
                       {stands && stands.title !== label && <span className={styles.whose}> {label}</span>}
                       <span className="unseen">, {stands ? `${stands.saints.length} lives` : bond(place)}</span>

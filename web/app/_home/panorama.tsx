@@ -4,7 +4,9 @@ import clsx from "clsx";
 import { useLayoutEffect, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
 import { Action } from "@/components/actions/action";
 import { Icon } from "@/components/icon";
-import { depart } from "@/components/landscape/departure";
+import { depart, printOf } from "@/components/landscape/departure";
+import { Ahead } from "@/components/pictures/ahead";
+import type { Files } from "@/components/pictures/picture";
 import { Lean } from "@/components/type/lean";
 import { hasGuest } from "@/lib/design/landscape";
 import styles from "./panorama.module.css";
@@ -22,6 +24,8 @@ export type Stop = {
   lines: string;
   action: string;
   print: ReactNode;
+  /** What its page shows first. It is fetched once somebody has come to that hour. */
+  needed: Files[];
 };
 
 type Props = {
@@ -69,10 +73,10 @@ export function Panorama({ stops, children }: Props) {
     focus(index);
   };
 
-  /** The page of a pilgrimage grows out of this window, and its words are these. */
+  /** The page of an experience grows out of this window. A pilgrimage paints its first scene itself, and the two others take the picture along. */
   const setOut = (slug: string) => {
     const over = frame.current!.querySelector("h2")!, title = frame.current!.querySelectorAll("h3")[chosen];
-    depart({ to: slug, from: "panorama", box: frame.current!.getBoundingClientRect(), words: { over: over.getBoundingClientRect(), title: title.getBoundingClientRect(), size: Number.parseFloat(getComputedStyle(title).fontSize) } });
+    depart({ to: slug, from: "panorama", box: frame.current!.getBoundingClientRect(), words: { over: over.getBoundingClientRect(), title: title.getBoundingClientRect(), size: Number.parseFloat(getComputedStyle(title).fontSize) }, print: hasGuest(slug) ? undefined : printOf(frame.current!) });
   };
 
   const next = stops[(chosen + 1) % count];
@@ -100,7 +104,7 @@ export function Panorama({ stops, children }: Props) {
               <div key={slug} className={clsx(styles.words, WIDTHS[hour])} data-words inert={index !== chosen} aria-hidden={index !== chosen}>
                 <h3 className={`type-hero ${styles.title}`}><Lean>{title}</Lean></h3>
                 <p className={styles.lines}>{lines}</p>
-                <Action href={href} line onNavigate={hasGuest(slug) ? () => setOut(slug) : undefined}>{action}<span className="unseen"> · {name}</span></Action>
+                <Action href={href} line onNavigate={() => setOut(slug)}>{action}<span className="unseen"> · {name}</span></Action>
               </div>
             ))}
           </div>
@@ -110,6 +114,7 @@ export function Panorama({ stops, children }: Props) {
           <Icon name="arrow-right" />
         </button>
       </div>
+      <Ahead files={stops[chosen].needed} />
     </div>
   );
 }

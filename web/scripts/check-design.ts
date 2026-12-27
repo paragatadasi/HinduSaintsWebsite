@@ -60,6 +60,10 @@ for (const { file, text: code } of components) {
 const defined = new Set([...styles, ...components].flatMap(({ text }) => [...text.matchAll(/(--[a-z][\w-]*)"?\s*:|@property (--[\w-]+)/g)].map((match) => match[1] ?? match[2])));
 for (const { file, text } of styles) for (const [use, name, fallback] of text.matchAll(/var\((--[\w-]+)(,)?/g)) if (!defined.has(name) && !fallback) problems.push(`${file}  ${use})  is defined nowhere`);
 
+// @property counts for the whole site, also for a file that has never heard of it: a length under such a name is ignored.
+const numbers = new Set(styles.flatMap(({ text }) => [...text.matchAll(/@property (--[\w-]+) \{[^}]*<(?:number|integer)>/g)].map(([, name]) => name)));
+for (const { file, text } of styles) for (const [use, name, value] of text.matchAll(/(--[\w-]+):\s*([^;}]+)/g)) if (numbers.has(name) && /\d(?:[a-z]+|%)/.test(value)) problems.push(`${file}  ${use}  is a plain number on the whole site (@property ${name}). Give the length another name`);
+
 const tokens = readFileSync("styles/tokens.css", "utf8");
 for (const [, ground, block] of tokens.matchAll(/\[data-ground="(\w+)"\] \{([^}]*)\}/g)) {
   const colour = (name: string) => block.match(new RegExp(`--${name}: (#\\w{6})`))![1];

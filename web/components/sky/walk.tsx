@@ -10,6 +10,7 @@ import { PageLink } from "@/components/actions/page-link";
 import { Leaf } from "@/components/frame/leaf";
 import { Icon } from "@/components/icon";
 import { Night } from "@/components/landscape/marks";
+import { useArrival } from "@/components/landscape/use-arrival";
 import { useNamedDeck } from "@/components/movement/use-deck";
 import { Medallion } from "@/components/pictures/medallion";
 import { Picture } from "@/components/pictures/picture";
@@ -18,9 +19,11 @@ import { plain } from "@/lib/design/titles";
 import { vars } from "@/lib/design/vars";
 import type { Circle, Picture as PictureRecord, Relation } from "@/lib/library/records";
 import { COMPACT, WIDE, type Arranged, type Chart } from "./arrange";
+import { enterSky } from "./arrival";
 import { around, heartOf, stepsFrom, tiesOf } from "./network";
 import type { Overview } from "./overview";
 import { AllLives, HowToRead, OneLife, Panel, Ways, type Told } from "./panel";
+import { WATER } from "./scene";
 import { Sky } from "./sky";
 import { Thread } from "./thread";
 import styles from "./walk.module.css";
@@ -31,7 +34,7 @@ export type Person = Told & { names: string[] };
 type Props = {
   /** On the line above the full constellation. A saint's own part of it stands on their page and has no such line. */
   title?: string;
-  /** What the lives hang in: an engraved night, and the two layers of the sea below it, the far one first. They are those of the print on Home. */
+  /** What the lives hang in (scene.ts). */
   night: PictureRecord;
   sea: PictureRecord[];
   people: Person[];
@@ -55,8 +58,6 @@ type Stand = { name: string; circle?: string; before?: string };
 const ALL = "all";
 /** Milliseconds until somebody has come into the middle. The second of two quick clicks still belongs to the first. */
 const ARRIVED = 600;
-/** How wide the water is (walk.module.css). On a phone it is laid out a little wider than this: nobody sees that in waves. */
-const WATER = "(width < 1080px) 150vw, 110vw";
 /** As everything else in the sky does (styles/tokens.css). */
 const GLIDE = { duration: 1040, easing: "cubic-bezier(0.274, 0.331, 0.158, 1)" };
 
@@ -167,6 +168,9 @@ export function Walk({ title, night, sea, people, relations, circles, chart, sta
     for (const water of world.current!.querySelectorAll("[data-water]")) water.animate([{ transform: `translateY(${by}px)` }, { transform: "none" }], GLIDE);
   }, [scene]);
 
+  // Whoever comes from the print on Home, or through the door on Experiences, walks into this night.
+  useArrival(title && "constellation", top, enterSky);
+
   const person = middle ? known.get(middle) : undefined;
   const home = title ? undefined : known.get(start!);
   const heartIn = (one: Circle) => known.get(heartOf(one, relations))!;
@@ -184,7 +188,7 @@ export function Walk({ title, night, sea, people, relations, circles, chart, sta
   return (
     <section ref={top} className={clsx(styles.lives, home && styles.own)}>
       {title ? (
-        <div className={styles.bar}>
+        <div className={styles.bar} data-bar>
           <h1 className="type-heading"><span className={styles.title} style={vars({ "--letters": plain(title).length })}><Lean>{title}</Lean></span></h1>
           <div className={styles.tools}>
             <div className={styles.ways}><Ways {...ways} /></div>
@@ -193,12 +197,12 @@ export function Walk({ title, night, sea, people, relations, circles, chart, sta
           </div>
         </div>
       ) : <h2 className="unseen">The connections of {home!.label}</h2>}
-      <div ref={world} className={styles.world} data-ground="indigo" style={vars({ "--rows": (circles.length ? 1 : 0) + (home ? 1 : 0), "--wide-type": WIDE.type })}>
-        <div className={styles.view}>
+      <div ref={world} className={styles.world} data-ground="indigo" data-world style={vars({ "--rows": (circles.length ? 1 : 0) + (home ? 1 : 0), "--wide-type": WIDE.type })}>
+        <div className={styles.view} data-view>
           <div className={styles.night}><Night of={night} first={!home} /></div>
-          {sea.map((layer) => <div key={layer.src} className={styles.sea} data-water><Picture of={layer} sizes={WATER} first={!home} decorative /></div>)}
+          {sea.map((layer, index) => <div key={layer.src} className={styles.sea} data-water={index ? "near" : "far"}><Picture of={layer} sizes={WATER} first={!home} decorative /></div>)}
           {circles.length > 0 && (
-            <div className={styles.circles}>
+            <div className={styles.circles} data-late>
               <ChoicesLine
                 label="Which lives to show"
                 options={[{ label: home?.label ?? "All lives", value: ALL }, ...circles.map(({ slug, title: label }) => ({ label, value: slug }))]}
@@ -214,7 +218,7 @@ export function Walk({ title, night, sea, people, relations, circles, chart, sta
           {home && <p className={`type-name ${styles.whole}`}><PageLink href="/experiences/constellation"><Icon name="sun" /><span>Explore the full constellation</span></PageLink></p>}
           <p id={hint} className={`type-small quiet ${styles.hint}`}>The arrow keys lead from face to face.</p>
         </div>
-        <div ref={panel} tabIndex={-1} className={styles.panel}>
+        <div ref={panel} tabIndex={-1} className={styles.panel} data-late>
           <Panel bar={Boolean(title)} {...ways}>
             {person ? (
               <OneLife

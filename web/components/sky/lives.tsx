@@ -4,6 +4,7 @@ import { plainText, sentences } from "@/lib/library/text";
 import { arrange, chartOf, COMPACT, WIDE, type Shape } from "./arrange";
 import { tiesOf } from "./network";
 import { isShown, overview } from "./overview";
+import { NIGHT, SEA } from "./scene";
 import { Walk, type Person } from "./walk";
 
 type Props =
@@ -22,7 +23,7 @@ const LEAST = 5;
  * connects two people.
  */
 export async function Lives({ title, of }: Props) {
-  const [{ saints, relations, circles }, night, ...sea] = await Promise.all([getNetwork(), getArt("/art/sky/night.webp"), getArt("/art/land/sea-far.webp"), getArt("/art/land/sea-near.webp")]);
+  const [{ saints, relations, circles }, night, ...sea] = await Promise.all([getNetwork(), getArt(NIGHT), ...SEA.map(getArt)]);
   const ties = tiesOf(relations);
   const chart = chartOf(ties);
   const people = saints.map(({ slug, name, shortName, alsoKnownAs, href, ground, portrait, dates, over, summary }): Person => ({

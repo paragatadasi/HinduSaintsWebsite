@@ -1,0 +1,34 @@
+/* What is only there on the way into the Constellation (arrival.ts). */
+
+/* The ground of the engraved night. */
+.deep {
+  background-color: var(--midnight);
+}
+
+/* The sun as it is here. The one of the print lies over it, and is gone soon. */
+.sun {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* The same as below the sea on the page (walk.module.css). */
+.shade {
+  background-color: var(--midnight);
+}
+
+.shade::before {
+  content: "";
+  position: absolute;
+  inset: auto 0 100%;
+  height: 2.2em;
+  background: linear-gradient(transparent, var(--midnight) 85%);
+}
+
+.rings {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}

@@ -1,5 +1,6 @@
 import { Land } from "@/components/landscape/land";
 import { Cuts, Night, Orb, STAR, Stars } from "@/components/landscape/marks";
+import { NIGHT } from "@/components/sky/scene";
 import { BEFORE_LIGHT, LAYERS, SKY, SUNS } from "@/lib/design/day";
 import { seeded } from "@/lib/design/chance";
 import type { Layer } from "@/lib/design/landscape";
@@ -12,7 +13,7 @@ import styles from "./day.module.css";
  * script has measured the window (stage.ts), so nothing ever stands in the wrong place.
  */
 export async function Day() {
-  const [night, ...pictures] = await Promise.all([getArt("/art/sky/night.webp"), ...LAYERS.map(({ src }) => getArt(src))]);
+  const [night, ...pictures] = await Promise.all([getArt(NIGHT), ...LAYERS.map(({ src }) => getArt(src))]);
   const lands = LAYERS.map((layer, index) => <Land key={layer.src} layer={layer} picture={pictures[index]} sizes={sizesOf(layer)} />);
   return (
     <div className={styles.stage} data-stage aria-hidden>

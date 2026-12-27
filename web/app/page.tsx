@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Action } from "@/components/actions/action";
 import { Band } from "@/components/frame/band";
 import { Scene } from "@/components/frame/scene";
+import { neededIn } from "@/components/landscape/needs";
 import { Morph } from "@/components/pictures/morph";
 import { Picture } from "@/components/pictures/picture";
 import { Poster } from "@/components/pictures/poster";
@@ -73,7 +74,7 @@ export default async function HomePage() {
       )}
 
       <Band width="full" label="Experiences">
-        <Panorama stops={experiences.map(stopOf)}><Day /></Panorama>
+        <Panorama stops={await Promise.all(experiences.map(stopOf))}><Day /></Panorama>
       </Band>
 
       {essays.length > 0 && (
@@ -97,4 +98,4 @@ const newestFirst = (left: Story, right: Story) => (right.posted ?? "").localeCo
 
 const cardOf = (reading: Reading) => ({ key: reading.slug, name: plain(reading.title), card: <Morph of="reading" slug={reading.slug}><Poster reading={reading} /></Morph> });
 
-const stopOf = ({ slug, print, ...words }: Experience): Stop => ({ ...words, slug, hour: HOURS.indexOf(slug), print: <Picture of={print} fill sizes="4rem" decorative /> });
+const stopOf = async ({ slug, print, ...words }: Experience): Promise<Stop> => ({ ...words, slug, hour: HOURS.indexOf(slug), print: <Picture of={print} fill sizes="4rem" decorative />, needed: await neededIn(slug) });
