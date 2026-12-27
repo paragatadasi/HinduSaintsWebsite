@@ -55,10 +55,9 @@ on the review page. This concerns more than one text:
 - **Names in more than one spelling.** Titles come from the archive, and its own texts often spell them differently: Haridas
   and Haridasa, Vijay and Bijoy Krishna, Maharishi and Maharshi, SriYukteshwar and Yukteswar, "Annamacharua" and
   Annamacharya, Dharmaraj and Dharamraj, Chakrabarti and Chakravorty. The short names here follow the texts.
-- **28 saints can be sat with, and sixteen more wait for approval** (27 December 2026): seven women and nine men, from eight
-  regions to fourteen. Each has a real photograph and words with a source. Three to look at twice: Mayamma's only recorded
-  sentence ("Do the work fast."), the long one of Bhagat Puran Singh, and whether Radhe Ma belongs here. Yogmaya Devi's
-  sentence was translated from Hindi for this site. A list of everybody, with what is missing for the others, is on the review page.
+- **44 saints can be sat with,** eleven of them women. Sixteen were approved on 27 December 2026. Each has a real photograph and
+  words with a source. Yogmaya Devi's sentence was translated from Hindi for this site. A list of everybody, with what is missing
+  for the others, is on the review page.
 - **The well-known sentence of Bhagavan Nityananda** about the heart is a trademark of the SYDA Foundation, so he has a verse of
   the Chidakasha Gita instead.
 

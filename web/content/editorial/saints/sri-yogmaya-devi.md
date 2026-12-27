@@ -15,7 +15,7 @@ words:
       href: https://www.instagram.com/p/DbqXqTQiBCz/
       note: Divine partnerships. The caption names no earlier source
   - text: That place is such that no worry or unrest of any kind comes into the mind. It is a most joyful place.
-    status: draft
+    status: published
     source:
       title: From the diary of Kuladananda Brahmachari, translated for this site
       href: https://gosaiji.com/books/eBook/eBook-Hindi-ShreeShreeSadguruSangh-Part2.pdf

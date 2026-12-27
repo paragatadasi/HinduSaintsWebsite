@@ -4,7 +4,7 @@ shortName: Nichidatsu Fujii
 photograph: portrait
 words:
   - text: Civilization is not to kill man, not to destroy things, not to make war. Civilization is to hold mutual affection and to respect each other.
-    status: draft
+    status: published
     source:
       title: As quoted by a monk of his order
       href: https://www.bainbridgereview.com/2013/03/03/dont-wait-for-a-catastrophe-to-see-life-differently-interfaith/

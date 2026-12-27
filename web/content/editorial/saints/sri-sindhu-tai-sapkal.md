@@ -4,7 +4,7 @@ shortName: Sindhutai Sapkal
 photograph: portrait
 words:
   - text: People are not bad, hunger is.
-    status: draft
+    status: published
     source:
       title: All About the Mother, in Open magazine
       href: https://openthemagazine.com/profile-2/all-about-the-mother

@@ -4,7 +4,7 @@ shortName: Radhe Ma
 photograph: portrait
 words:
   - text: You see, the whole awakening is a mystery, and the moment you make a blueprint, the beauty is gone.
-    status: draft
+    status: published
     source:
       title: A conversation with John David
       href: https://johndavidsatsang.international/radha-ma/

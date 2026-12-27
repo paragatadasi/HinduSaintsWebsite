@@ -4,7 +4,7 @@ shortName: Swami Chinmayananda
 photograph: portrait
 words:
   - text: Let your mind be where your hands are.
-    status: draft
+    status: published
     source:
       title: As quoted by his successor, Swami Tejomayananda
       href: https://www.hinduismtoday.com/magazine/january-february-march-2002/2002-01-searching-for-answers/

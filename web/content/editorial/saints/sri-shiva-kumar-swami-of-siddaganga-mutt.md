@@ -4,7 +4,7 @@ shortName: Shiva Kumar Swami
 photograph: portrait
 words:
   - text: Take the prasada before you go.
-    status: draft
+    status: published
     source:
       title: His parting words to every visitor, in Deccan Herald
       href: https://www.deccanherald.com/india/karnataka/archives-siddaganga-seer-true-714118.html

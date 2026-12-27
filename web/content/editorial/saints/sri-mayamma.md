@@ -5,7 +5,7 @@ photograph: /art/portraits/sri-mayamma-photograph.webp
 words:
   - text: Do the work fast.
     original: Kaam jaldi karo
-    status: draft
+    status: published
     told: true
     source:
       title: In Hindi, after twelve silent hours with Yogi Ramsuratkumar

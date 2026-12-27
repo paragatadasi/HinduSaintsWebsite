@@ -4,7 +4,7 @@ shortName: Sai Leela Amma
 photograph: portrait
 words:
   - text: Believe in Baba, He will take care.
-    status: draft
+    status: published
     source:
       title: Sai Leelamma, a votary of Sai faith
       href: http://saiamrithadhara.com/sai_personalities/sai_leelamma.html

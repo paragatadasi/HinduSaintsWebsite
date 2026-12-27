@@ -4,7 +4,7 @@ shortName: Shivpuri Baba
 photograph: portrait
 words:
   - text: Live Right Life, Worship God. That is all. Nothing more.
-    status: draft
+    status: published
     told: true
     source:
       title: His last message, 28 January 1963

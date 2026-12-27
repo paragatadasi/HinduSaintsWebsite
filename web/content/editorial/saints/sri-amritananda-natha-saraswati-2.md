@@ -4,7 +4,7 @@ shortName: Amritananda Natha Saraswati
 photograph: portrait
 words:
   - text: If God had patented the air, we could not breathe.
-    status: draft
+    status: published
     source:
       title: As quoted by Devipuram, the temple he built
       href: https://devipuram.org/guruji-amritananda/
