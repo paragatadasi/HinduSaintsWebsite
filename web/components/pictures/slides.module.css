@@ -37,14 +37,8 @@
   outline: none;
 }
 
-.page[data-quiet]:not(:active) {
+.page[data-quiet]:not([data-pointed], [data-pressed]) {
   --up: 0;
-}
-
-@media (hover: hover) {
-  .page[data-quiet]:hover {
-    --up: 1;
-  }
 }
 
 /* It is open and has left its place. */

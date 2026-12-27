@@ -52,9 +52,13 @@ somebody else's words, and never write "coming soon".
 
 - No colour, font, px or rem outside `styles/tokens.css`. Inside a component `em`, `%`, `cqw` and `fr` are fine.
 - Two widths change the layout: `@media (width >= 720px)` and `@media (width >= 1080px)`. Write for a phone first.
-- `:hover` stands in `@media (hover: hover)`, written exactly so. On a touch screen it would stay after the finger has gone.
-  Touches are answered by `styles/base.css`. Some laptops with a touchscreen deny that they have a mouse: `FollowsHand`
+- `:hover` is for a colour or a line, and stands in `@media (hover: hover)`, written exactly so. On a touch screen it would
+  stay after the finger has gone. Some laptops with a touchscreen deny that they have a mouse: `FollowsHand`
   (`components/frame/follows-hand.tsx`) finds these words in the style sheets and corrects the answer.
+- Whatever moves, grows or comes forward asks for `[data-pointed]` and `[data-pressed]`, or for `--up` and `--press`, which
+  follow from them (`styles/base.css`). `AnswersHand` (`components/frame/answers-hand.tsx`) sets them. `:hover` and `:active`
+  are also there while the page slides below a mouse that lies still, and when a finger rests before it scrolls: every poster
+  on the way came forward, and that made slow scrolling stutter.
 - No `style`, except `style={vars({ "--x": … })}` for a measurement only the data knows.
 - No `<img>`, no `next/image` and no `next/link` in `app/`: use `<Picture>`, `<Crop>`, `<Action>`, `<PageLink>`.
 - Every link leads somewhere. Addresses are typed, and `content:check` follows the ones in texts.

@@ -147,13 +147,7 @@
   transition: text-decoration-color var(--quick);
 }
 
-@media (hover: hover) {
-  .sheet:is(a, button):hover :is(.foot > :first-child, .promise) {
-    text-decoration-color: currentColor;
-  }
-}
-
-.sheet:is(:focus-visible, :active) :is(.foot > :first-child, .promise) {
+.sheet:is([data-pointed], [data-pressed], :focus-visible) :is(.foot > :first-child, .promise) {
   text-decoration-color: currentColor;
 }
 

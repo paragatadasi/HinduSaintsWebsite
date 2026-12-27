@@ -255,10 +255,10 @@
   .next:hover {
     color: var(--accent);
   }
+}
 
-  .next:hover svg {
-    translate: 0.25em 0;
-  }
+.next[data-pointed] svg {
+  translate: 0.25em 0;
 }
 
 /* ------------------------------- a window wider than high: words beside the picture */

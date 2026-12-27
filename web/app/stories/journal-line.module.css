@@ -41,14 +41,12 @@
   --turned: 15deg;
 }
 
-@media (hover: hover) {
-  .line:hover .print:nth-child(2) {
-    --turned: -21deg;
-  }
+.line[data-pointed] .print:nth-child(2) {
+  --turned: -21deg;
+}
 
-  .line:hover .print:nth-child(3) {
-    --turned: 21deg;
-  }
+.line[data-pointed] .print:nth-child(3) {
+  --turned: 21deg;
 }
 
 .open {
@@ -62,10 +60,8 @@
   transition: translate var(--calm) var(--settle);
 }
 
-@media (hover: hover) {
-  .line:hover .open svg {
-    translate: 0.25em 0;
-  }
+.line[data-pointed] .open svg {
+  translate: 0.25em 0;
 }
 
 @media (width >= 1080px) {

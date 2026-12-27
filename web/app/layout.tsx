@@ -1,8 +1,8 @@
 import type { Metadata, Viewport } from "next";
 import { PageLink } from "@/components/actions/page-link";
 import { FeedbackSheet } from "@/components/feedback/feedback-sheet";
+import { AnswersHand } from "@/components/frame/answers-hand";
 import { CookieNotice } from "@/components/frame/cookies";
-import { FindsFinger } from "@/components/frame/finds-finger";
 import { FollowsHand } from "@/components/frame/follows-hand";
 import { KeepsFocus } from "@/components/frame/keeps-focus";
 import { OutsideRooms } from "@/components/frame/outside-rooms";
@@ -42,7 +42,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <OutsideRooms><SiteFooter /></OutsideRooms>
         {takesFeedback && <FeedbackSheet />}
         <KeepsFocus />
-        <FindsFinger />
+        <AnswersHand />
         <FollowsHand />
       </body>
     </html>

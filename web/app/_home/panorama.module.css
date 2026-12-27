@@ -75,11 +75,11 @@
   .stop:hover {
     color: var(--accent);
   }
+}
 
-  .stop:hover .print {
-    outline-color: var(--accent);
-    scale: 1.05;
-  }
+.stop[data-pointed] .print {
+  outline-color: var(--accent);
+  scale: 1.05;
 }
 
 /* ---------------------------------------------------------------- the window */
