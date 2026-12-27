@@ -1,6 +1,7 @@
 "use client";
 
 import { useLayoutEffect, useRef, type ComponentProps } from "react";
+import { spare } from "@/lib/design/saves-data";
 import { BEAT, clothOf, flutter } from "./flutter";
 
 /** Milliseconds. Nobody waits longer for the last piece of a scene. */
@@ -27,7 +28,10 @@ export function Breeze(props: ComponentProps<"span">) {
       near.disconnect();
       // A drawing for windows of another shape is not on the screen, and nobody needs it.
       const pictures = [...element.querySelectorAll("img")].filter((picture) => picture.getClientRects().length);
-      for (const picture of pictures) picture.loading = "eager";
+      for (const picture of pictures) {
+        spare(picture, picture.clientWidth);
+        picture.loading = "eager";
+      }
       const ready: Array<Promise<unknown>> = pictures.map((picture) => picture.decode().catch(() => undefined));
       if (canvas) {
         canvas.width = Math.min(840, Math.round(canvas.clientWidth * Math.max(2, devicePixelRatio)));

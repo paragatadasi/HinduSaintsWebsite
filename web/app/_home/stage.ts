@@ -1,6 +1,7 @@
 import { clothOf, flutter } from "@/components/landscape/flutter";
 import { LARGEST, LAYERS, lightAt, placeIn, presence } from "@/lib/design/day";
 import { clamp, near, orbIn, panoramaView, ring, type Pose, type View } from "@/lib/design/landscape";
+import { spare } from "@/lib/design/saves-data";
 
 /** How far somebody leans to the side and up, from −0.5 to 0.5. */
 export type Lean = [aside: number, up: number];
@@ -44,15 +45,16 @@ export function setStage(stage: HTMLElement) {
     const wanted = here.has(LAYERS[index].hour) && Boolean(poses[index]);
     if (land.hasAttribute("data-called") === wanted) return [];
     land.toggleAttribute("data-called", wanted);
-    return wanted ? [arrive(land, index === flag)] : [];
+    return wanted ? [arrive(land, index)] : [];
   });
   /** Decoded before it is needed, so nothing comes late in the middle of a way. */
-  const arrive = async (land: HTMLElement, isFlag: boolean) => {
-    if (isFlag) {
+  const arrive = async (land: HTMLElement, index: number) => {
+    if (index === flag) {
       cloth = await clothOf(canvas.dataset.cloth!).catch(() => undefined);
       flutter(canvas, cloth, 0);
     } else {
       const picture = land.querySelector("img")!;
+      spare(picture, poses[index]!.width);
       picture.loading = "eager";
       await picture.decode().catch(() => undefined);
     }

@@ -9,3 +9,11 @@ export function savesData() {
   const connection = typeof navigator === "undefined" ? undefined : (navigator as { connection?: Connection }).connection;
   return Boolean(connection?.saveData || (connection?.effectiveType ?? "4g") !== "4g");
 }
+
+/** Painted land is soft by nature, and two thirds of its dots are nearly as good as all of them. They weigh less than half. */
+const ENOUGH = 0.65;
+
+/** For a picture that nobody has asked for yet, and that is shown this wide. Where every megabyte counts, it asks for a smaller file. */
+export function spare(picture: HTMLImageElement, width: number) {
+  if (savesData()) picture.sizes = `${Math.round(width * ENOUGH)}px`;
+}

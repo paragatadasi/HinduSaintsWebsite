@@ -8,6 +8,7 @@ import { Action } from "@/components/actions/action";
 import { Icon, type IconName } from "@/components/icon";
 import { Lean } from "@/components/type/lean";
 import { markedPage, markPage } from "@/lib/design/mark-page";
+import { savesData } from "@/lib/design/saves-data";
 import { plain, wholeLine, widestWord } from "@/lib/design/titles";
 import { vars } from "@/lib/design/vars";
 import styles from "./ribbon.module.css";
@@ -98,7 +99,7 @@ export function Ribbon({ base, name, parts, back, children }: Props) {
         <ul className={`type-action ${styles.parts}`} style={vars({ "--parts": parts.length })}>
           {parts.map(({ segment, label: part, icon }) => (
             <li key={part}>
-              <Link href={(segment ? `${base}/${segment}` : base) as Route} scroll={false} className={styles.part} aria-current={segment === here ? "page" : undefined} onNavigate={() => choose(segment)} onKeyDown={onKeyDown}>
+              <Link href={(segment ? `${base}/${segment}` : base) as Route} prefetch={savesData() ? false : "auto"} scroll={false} className={styles.part} aria-current={segment === here ? "page" : undefined} onNavigate={() => choose(segment)} onKeyDown={onKeyDown}>
                 <Icon name={icon} />{part}
               </Link>
             </li>

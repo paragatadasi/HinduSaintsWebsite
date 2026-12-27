@@ -1,8 +1,8 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { savesData } from "./saves-data";
+import { savesData, spare } from "./saves-data";
 
-test("only a phone that says so counts as slow", () => {
+test("only a phone that says so counts as slow, and gets smaller landscapes", () => {
   const known = Object.getOwnPropertyDescriptor(globalThis, "navigator");
   const say = (connection?: object) => {
     Object.defineProperty(globalThis, "navigator", { value: { connection }, configurable: true });
@@ -13,6 +13,12 @@ test("only a phone that says so counts as slow", () => {
     assert.equal(say({ effectiveType: "4g", saveData: false }), false);
     assert.equal(say({ effectiveType: "4g", saveData: true }), true);
     for (const effectiveType of ["3g", "2g", "slow-2g"]) assert.equal(say({ effectiveType, saveData: false }), true, effectiveType);
+    const picture = { sizes: "220vw" } as HTMLImageElement;
+    spare(picture, 800);
+    assert.equal(picture.sizes, "520px");
+    say({ effectiveType: "4g" });
+    spare(picture, 400);
+    assert.equal(picture.sizes, "520px", "nothing is touched on a good way");
   } finally {
     if (known) Object.defineProperty(globalThis, "navigator", known);
   }
