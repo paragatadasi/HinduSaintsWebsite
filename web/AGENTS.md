@@ -88,6 +88,8 @@ somebody else's words, and never write "coming soon".
 - **A rule about the whole page is asked all the time.** The browser asks `html:has(…)` again with every step of a carousel
   and every piece of code it loads, and looks at all of the page anew. On Home that made scrolling stutter. Whoever has
   something to say about the whole page marks its root (`lib/design/mark-page.ts`). `npm run design:check` finds such rules.
+- **A number that moves something goes on to everything inside it**, and the browser looks at all of that again with every
+  step. Where nothing inside needs it, set it back on the children, as the cards of a deck do (`deck.module.css`).
 - **A canvas unpacks an `<img>` in the moment it draws it**, and whoever scrolls just then feels it. `clothOf`
   (`components/landscape/flutter.ts`) unpacks a picture beforehand, beside the page.
 - **A record morphs once on a page.** Two `<Morph>` of the same record have one name, and the change to another page fails.

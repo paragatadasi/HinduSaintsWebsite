@@ -53,8 +53,10 @@ export function Encounter({ fan, deck, children }: Props) {
       await new Promise((seen) => { setTimeout(seen, LOOK); });
       if (!left) router.push(href as Route, { transitionTypes: [slug] });
     };
-    // A fan that somebody turns another way does not finish this turn.
-    open().catch(() => {});
+    // Whoever takes hold of the fan ends this turn. Nothing opens, also when they let go of the same card.
+    open().catch(() => {
+      if (!left) setWay(undefined);
+    });
     // Also when somebody left another way: the page stays in memory, and the sun has to rise again.
     return () => {
       left = true;
