@@ -1,9 +1,10 @@
-import { memo, useLayoutEffect, useRef } from "react";
+import { memo, useLayoutEffect, useRef, useState } from "react";
 import { Land } from "@/components/landscape/land";
 import { Orb } from "@/components/landscape/marks";
 import { Picture } from "@/components/pictures/picture";
 import type { Layer } from "@/lib/design/landscape";
 import type { Scene } from "@/lib/design/pilgrimages";
+import { savesData, spared } from "@/lib/design/saves-data";
 import { vars } from "@/lib/design/vars";
 import type { Picture as PictureRecord } from "@/lib/library/schema";
 import styles from "./walk.module.css";
@@ -28,6 +29,8 @@ const sizesOf = ({ strip, stand, w = 100 }: Layer, gate: boolean) => {
 /** What stands at one place: its sun, whoever is in it, and its cut layers of land. ./scenery.ts says where. While somebody walks, React has nothing to do with it. */
 export const SceneView = memo(function SceneView({ index, scene: { layers, orb, figure }, gate, shape, pictures }: Props) {
   const element = useRef<HTMLDivElement>(null);
+  // The first scene comes from the server. All others are painted here, and know how slow the network is.
+  const [saves] = useState(() => index > 0 && savesData()), asks = (sizes: string) => (saves ? spared(sizes) : sizes);
 
   // A scene is only there because somebody will soon see it, so its pictures are fetched at once. They appear together, and nobody waits long for the last one.
   useLayoutEffect(() => {
@@ -51,11 +54,11 @@ export const SceneView = memo(function SceneView({ index, scene: { layers, orb, 
       <Orb ink={orb}>
         {figure && (
           <span className={styles.figure} style={vars({ "--x": figure.middle[0], "--y": figure.middle[1], "--wide": figure.wide })} data-figure>
-            <Picture of={pictures[figure.src]} sizes="(max-aspect-ratio: 9/10) 48vw, 30vw" decorative />
+            <Picture of={pictures[figure.src]} sizes={asks("(max-aspect-ratio: 9/10) 48vw, 30vw")} decorative />
           </span>
         )}
       </Orb>
-      {layers.filter(({ only }) => !only || shape === "both" || only === shape).map((layer) => <Land key={layer.src} layer={layer} picture={pictures[layer.src]} sizes={sizesOf(layer, gate)} />)}
+      {layers.filter(({ only }) => !only || shape === "both" || only === shape).map((layer) => <Land key={layer.src} layer={layer} picture={pictures[layer.src]} sizes={asks(sizesOf(layer, gate))} />)}
     </div>
   );
 });

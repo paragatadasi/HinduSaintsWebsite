@@ -17,3 +17,6 @@ const ENOUGH = 0.65;
 export function spare(picture: HTMLImageElement, width: number) {
   if (savesData()) picture.sizes = `${Math.round(width * ENOUGH)}px`;
 }
+
+/** The same for `sizes` in vw, before there is a picture. Only for what the browser paints: the server cannot know the network. */
+export const spared = (sizes: string) => sizes.replace(/[\d.]+(?=vw)/g, (width) => String(Math.round(Number(width) * ENOUGH)));

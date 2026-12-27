@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { savesData, spare } from "./saves-data";
+import { savesData, spare, spared } from "./saves-data";
 
 test("only a phone that says so counts as slow, and gets smaller landscapes", () => {
   const known = Object.getOwnPropertyDescriptor(globalThis, "navigator");
@@ -22,4 +22,8 @@ test("only a phone that says so counts as slow, and gets smaller landscapes", ()
   } finally {
     if (known) Object.defineProperty(globalThis, "navigator", known);
   }
+});
+
+test("what a picture says about its width gets smaller, and its conditions stay", () => {
+  assert.equal(spared("(max-aspect-ratio: 9/10) 220vw, 120vw"), "(max-aspect-ratio: 9/10) 143vw, 78vw");
 });
