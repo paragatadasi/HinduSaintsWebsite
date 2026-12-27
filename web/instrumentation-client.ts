@@ -8,6 +8,7 @@ const missing = {
     return [...this].sort(compare);
   },
   toReversed(this: unknown[]) {
+    // oxlint-disable-next-line unicorn/no-array-reverse -- there is no other way in the browsers this is for
     return [...this].reverse();
   },
   toSpliced(this: unknown[], ...change: [number, number, ...unknown[]]) {
@@ -23,8 +24,9 @@ const missing = {
 };
 
 for (const [name, value] of Object.entries(missing)) {
+  // oxlint-disable-next-line no-extend-native -- the scripts of Next and React use these names, too
   if (!(name in Array.prototype)) Object.defineProperty(Array.prototype, name, { value, writable: true, configurable: true });
 }
 
-// Without an import or an export this file would not be a module.
+// oxlint-disable-next-line unicorn/require-module-specifiers -- without an import or an export this file is not a module, and cannot be tested
 export {};
