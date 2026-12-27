@@ -56,6 +56,12 @@ class ArchiveTest {
         assertEquals(listOf("bhakti", "newer"), more.traditions.map { it.id })
         assertEquals(setOf("mira", "kabir"), more.traditions[0].saints.map { it.id }.toSet())
         assertEquals(archive.traditions[0].saints.map { it.id }, Archive.read(SAMPLE, reels = "broken", members = "[]").traditions[0].saints.map { it.id })
+        // Two names for one tradition: everybody stands under the one that stays. Without that one, nothing changes.
+        val two = SAMPLE.replace("\"traditions\": [", "\"traditions\": [{\"id\": \"other\", \"name\": \"Other\", \"saints\": [\"kabir\"]}, ")
+        val one = Archive.read(two, members = """{"same": {"other": "bhakti"}}""")
+        assertEquals(listOf("bhakti"), one.traditions.map { it.id })
+        assertEquals(setOf("mira", "kabir"), one.traditions[0].saints.map { it.id }.toSet())
+        assertEquals(2, Archive.read(two, members = """{"same": {"other": "gone"}}""").traditions.size)
         val told = Archive.read(SAMPLE, reels = reels.replace("\"reel\"", "\"old\""))
         assertEquals(1, told.posts.count { it.id == "old" })
     }

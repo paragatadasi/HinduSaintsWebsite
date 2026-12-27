@@ -203,11 +203,16 @@ class Archive(
         /** A file that came with the app. If it cannot be read, the website's content is still there. */
         private fun extra(text: String?): Map<String, Any?> = text?.let { runCatching { Json.parse(it).asMap() }.getOrNull() }.orEmpty()
 
-        /** Adds the members the app knows of to the website's traditions, and those that are missing altogether. */
+        /**
+         * Adds the members the app knows of to the website's traditions, and those that are missing altogether. A tradition that
+         * is the same as another one joins it.
+         */
         private fun joined(known: List<Triple<String, String, List<Saint>>>, members: String?, byId: Map<String, Saint>): List<Triple<String, String, List<Saint>>> {
-            val more = extra(members)["traditions"].asList().map { it.asMap() }.associateBy { it["id"].asText().orEmpty() }
+            val added = extra(members)
+            val same = added["same"].asMap().mapValues { it.value.asText() }.filterValues { to -> known.any { it.first == to } }
+            val more = added["traditions"].asList().map { it.asMap() }.associateBy { it["id"].asText().orEmpty() }
             fun of(row: Map<String, Any?>?) = row?.get("saints").asMap().keys.mapNotNull { byId[it] }
-            return known.map { (id, name, saints) -> Triple(id, name, (saints + of(more[id])).distinct().sortedBy { it.index }) } +
+            return known.filter { it.first !in same }.map { (id, name, saints) -> Triple(id, name, (saints + known.filter { same[it.first] == id }.flatMap { it.third } + of(more[id])).distinct().sortedBy { it.index }) } +
                 more.filterKeys { id -> known.none { it.first == id } }.map { (id, row) -> Triple(id, row["name"].asText().orEmpty(), of(row)) }.filter { it.second.isNotEmpty() }
         }
 

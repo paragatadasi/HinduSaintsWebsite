@@ -1,121 +1,19 @@
 {
-  "about": "Members the website does not name yet, and why each belongs. The app adds them to what the website says. Once an entry is made in the CMS, it can go from here.",
+  "about": "What the website's feed does not say about traditions yet. `traditions` adds members, each with a reason. `same` names a tradition that belongs to another one, so its members stand there. Once an entry is made in the CMS, it can go from here.",
+  "same": {
+    "sri-sampradaya": "sri-vaishnava"
+  },
   "traditions": [
-    {
-      "id": "gaudiya-vaishnava",
-      "name": "Gaudiya Vaishnava",
-      "saints": {
-        "sri-nityananda-prabhu": "the archive’s own text says so",
-        "sri-gopala-bhatta-goswami": "the archive’s own text says so",
-        "swarupa-damodara-goswami": "from the website’s approved circle",
-        "sri-vishnupriya-devi": "from the website’s approved circle",
-        "sri-srinivasa-acharya": "the archive’s own text says so",
-        "sri-swami-bon-maharaj-2": "the archive’s own text says so",
-        "sri-ramdas-babaji-maharaj-of-bengal": "the archive’s own text says so",
-        "sri-radha-raman-charan-das": "guru of Ramdas Babaji of Bengal, who is called a Gaudiya Vaishnava",
-        "sri-jagad-bandhu-sundar": "guru of Ramdas Babaji of Bengal; his follower Mahanambrata Brahmachari is tagged already",
-        "sri-madhu-pandit-goswami": "founder of the worship of Radha Gopinath in Vrindavan"
-      }
-    },
-    {
-      "id": "varkari",
-      "name": "Varkari",
-      "saints": {
-        "chokhamela": "from the website’s approved circle",
-        "sri-kanhopatra-of-pandharpur": "the archive’s own text says so"
-      }
-    },
-    {
-      "id": "datta-sampradaya",
-      "name": "Datta Sampradaya",
-      "saints": {
-        "dattatreya-girnar": "the tradition is his",
-        "sripada-srivallabha": "the archive’s own text says so",
-        "sri-narasimha-saraswati": "the archive’s own text says so",
-        "sri-ballapa-maharaj": "disciple of Swami Samarth of Akkalkot, who is tagged already",
-        "sri-pant-maharaj": "disciple and successor of Balappa Maharaj",
-        "sri-gajanan-maharaj": "named among the saints of this tradition in the text about Mahadaba Patil Maharaj",
-        "sri-rang-avadhoot": "the archive’s own text says so",
-        "sri-sri-sri-dattaguru-sadananda-maharaj": "the archive’s own text says so",
-        "sri-jnaneshwar-hari-katkar-maharaj": "served in the temple of Swami Samarth for nearly 60 years",
-        "sri-mahadaba-patil-maharaj": "the archive’s own text says so",
-        "sri-vidhyanand-maharaj": "the archive’s own text says so",
-        "sri-vitthalananda-saraswati": "the archive’s own text says so"
-      }
-    },
-    {
-      "id": "sikhi",
-      "name": "Sikhi",
-      "saints": {
-        "sri-guru-amar-das-ji-amritsar": "third Guru",
-        "sri-guru-arjan-dev-ji": "fifth Guru",
-        "sri-guru-hargobind-ji-amritsar": "sixth Guru",
-        "sri-guru-gobind-singh-ji-patna-bihar": "tenth Guru",
-        "mata-sahib-kaur-ji": "from the website’s approved circle",
-        "bhagat-puran-singh-rajewal": "the archive’s own text says so",
-        "mai-desan-mata-sahib-devan-punjab": "devotee of Guru Gobind Singh"
-      }
-    },
-    {
-      "id": "sri-vaishnava",
-      "name": "Sri Vaishnava",
-      "saints": {
-        "sri-ramanujacharya": "the archive’s own text says so"
-      }
-    },
-    {
-      "id": "sri-sampradaya",
-      "name": "Sri Sampradaya",
-      "saints": {
-        "sri-ramanujacharya": "the archive’s own text says so"
-      }
-    },
-    {
-      "id": "ramdasi-sampradaya",
-      "name": "Ramdasi Sampradaya",
-      "saints": {
-        "sri-samarth-ramdas": "the tradition is his",
-        "sri-vena-bai-swami": "the archive’s own text says so"
-      }
-    },
-    {
-      "id": "sai-tradition-2",
-      "name": "Sai Tradition",
-      "saints": {
-        "sri-upasani-maharaj": "from the website’s approved circle",
-        "sri-swami-kaleshwar": "from the website’s approved circle"
-      }
-    },
     {
       "id": "ramakrishna-order",
       "name": "Ramakrishna Order",
       "saints": {
-        "sri-paramahansa-ramakrishna-2": "from the website’s approved circle",
-        "sri-swami-vivekananda": "from the website’s approved circle",
-        "sri-mahendranath-gupta": "from the website’s approved circle",
-        "sri-lakshmi-mani-devi": "from the website’s approved circle"
-      }
-    },
-    {
-      "id": "nath-sampradaya",
-      "name": "Nath Sampradaya",
-      "saints": {
-        "sri-madhavnath-sangwadekar-maharaj": "the archive’s own text says so",
-        "sri-yogiraj-dr-ramnath-aghori-baba": "the archive’s own text says so"
-      }
-    },
-    {
-      "id": "kriya-yoga",
-      "name": "Kriya Yoga",
-      "saints": {
-        "sri-swami-dharmaraj-bharati-mouni-baba": "the archive’s own text says so"
-      }
-    },
-    {
-      "id": "dashanami-sampradaya",
-      "name": "Dashanami Sampradaya",
-      "saints": {
-        "sri-swami-shivananda-saraswati": "the archive’s own text says so"
+        "sri-paramahansa-ramakrishna-2": "on the new website’s page of this tradition",
+        "sri-sarada-devi": "on the new website’s page of this tradition",
+        "sri-swami-vivekananda": "on the new website’s page of this tradition",
+        "swami-brahmananda": "on the new website’s page of this tradition",
+        "sri-mahendranath-gupta": "on the new website’s page of this tradition",
+        "sri-lakshmi-mani-devi": "on the new website’s page of this tradition"
       }
     }
   ]

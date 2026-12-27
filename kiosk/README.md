@@ -107,8 +107,8 @@ connect the new one while Android's settings are open.
   museum page and no vitrines.
 - `GET /api/kiosk/museum` says who has moved since. It answers only with the museum key.
 - Two files in `app/src/main/assets` complete what the website says. `traditions.json` names members it
-  does not tag yet, with a reason for each: founders above all. It only adds, and a line can go once the
-  website says the same. `constellation.json` holds who is connected with whom. After a change of
+  does not tag yet, with a reason for each, and traditions that belong to another one (`same`). A line can go
+  once the website says the same. `constellation.json` holds who is connected with whom. After a change of
   `relations.json` or `circles.json` in `web/content/editorial`, or of the saints, make it again:
   `npx tsx --tsconfig web/tsconfig.json kiosk/content/build-constellation.mts`.
 - Reels the website already shows but does not hand out yet are read from its stories by
