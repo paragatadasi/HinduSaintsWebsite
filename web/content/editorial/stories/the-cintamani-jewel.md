@@ -4,7 +4,7 @@ title: "The Cintamani *jewel*"
 subtitle: "Old Mukhara wants Krishna out of the garden, and Lalita has a trick ready."
 form: read
 ground: plum
-picture: /art/posters/stories/the-cintamani-jewel-2.webp
+picture: /art/posters/stories/the-cintamani-jewel-3.webp
 slides: /art/slides/the-cintamani-jewel
 posted: 2026-10-05
 saints: [rupa-goswami]

@@ -3,8 +3,8 @@ status: published
 title: "The Ramayana *in five days*"
 subtitle: "No great poet could ever come from her village, mocked Tenali Raman. Molla resolved to prove him wrong."
 form: read
-ground: forest
-picture: /art/posters/stories/the-ramayana-in-five-days.webp
+ground: celadon
+picture: /art/posters/stories/the-ramayana-in-five-days-3.webp
 slides: /art/slides/the-ramayana-in-five-days
 posted: 2026-10-25
 saints: [molla]

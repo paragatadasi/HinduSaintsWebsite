@@ -4,7 +4,7 @@ title: "The potter’s *test*"
 subtitle: "Gora Kumbhar tapped the saints on the head like clay pots, and told Namdev he was still raw."
 form: read
 ground: clay
-picture: /art/posters/stories/the-potters-test.webp
+picture: /art/posters/stories/the-potters-test-2.webp
 saints: [sant-sri-gora-kumbhar, sri-namdev-maharaj]
 traditions: [varkari]
 posted: 2026-02-24

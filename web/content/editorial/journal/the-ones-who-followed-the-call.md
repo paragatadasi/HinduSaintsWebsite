@@ -4,7 +4,7 @@ title: "The ones who *followed the call*"
 about: The six Goswamis
 opening: The devoted companions who dropped everything to follow Chaitanya Mahaprabhu and build his movement.
 ground: sky
-picture: /art/posters/essays/the-ones-who-followed-the-call.webp
+picture: /art/posters/essays/the-ones-who-followed-the-call-2.webp
 slides: /art/slides/the-ones-who-followed-the-call
 posted: 2026-10-29
 saints: [sri-chaitanya-mahaprabhu, rupa-goswami, sanatana-goswami, raghunatha-dasa-goswami, sri-gopala-bhatta-goswami, sri-jiva-goswami, swarupa-damodara-goswami, sri-srinivasa-acharya]

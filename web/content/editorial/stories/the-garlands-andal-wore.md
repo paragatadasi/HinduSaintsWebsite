@@ -4,7 +4,7 @@ title: "The garlands *Andal wore*"
 subtitle: "Every garland was meant for the Lord, but the priest’s daughter tried it on first."
 form: read
 ground: vermilion
-picture: /art/posters/stories/the-garlands-andal-wore.webp
+picture: /art/posters/stories/the-garlands-andal-wore-2.webp
 slides: /art/slides/the-garlands-andal-wore
 posted: 2026-10-16
 saints: [andal]

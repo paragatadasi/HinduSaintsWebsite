@@ -4,7 +4,7 @@ title: "Radharani’s *sakhis*"
 tagline: The companions of divine love
 ground: indigo
 order: 8
-picture: /art/posters/collections/the-sakhis-of-radharani.webp
+picture: /art/posters/collections/the-sakhis-of-radharani-2.webp
 essays: [the-companions-of-divine-love, what-love-needs-in-the-moment, gopis-sakhis-and-manjaris]
 stories: [the-cintamani-jewel]
 saints: [rupa-goswami, sri-chaitanya-mahaprabhu, swarupa-damodara-goswami]

@@ -4,7 +4,7 @@ title: "The tree who *danced*"
 subtitle: When branches were cut from a sacred tree, a saint took his singers to a man connected to the cutting.
 form: read
 ground: blush
-picture: /art/posters/stories/the-tree-who-danced.webp
+picture: /art/posters/stories/the-tree-who-danced-2.webp
 slides: /art/slides/the-tree-who-danced
 posted: 2026-09-09
 saints: [sri-radha-raman-charan-das]

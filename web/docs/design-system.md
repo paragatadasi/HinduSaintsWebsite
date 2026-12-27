@@ -45,6 +45,8 @@ One colour, one large thing, and the title set into the picture. Bold and quiet 
 
 - The picture is two wide and three high and stands on exactly the ground of the poster. `<Poster>` sets the saint's name
   above it, and the title and a promise below. The words are real text, so they can be searched, read aloud and corrected.
+- The line above the title stands on plain ground, without a halo or a veil. So every picture leaves its upper ninth free
+  wherever that line stands. A long name takes two lines on a small poster, and the second one pushes the picture down.
 - Posters that stand together go through `labelled()` (`lib/design/poster-label.ts`). As soon as there are several kinds, the
   line above says what each is, Story, Essay, Watch or Collection, and not whom it is about.
 - `arrangeTitle()` finds the lines of a title and the largest type they fit in. Where the picture leaves room for it

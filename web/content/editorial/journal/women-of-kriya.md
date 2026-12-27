@@ -4,7 +4,7 @@ title: "Women *of Kriya*"
 about: Mataji
 opening: Three women. Three generations. Three lenses into the world of Kriya.
 ground: rose
-picture: /art/posters/essays/women-of-kriya-2.webp
+picture: /art/posters/essays/women-of-kriya-3.webp
 slides: /art/slides/women-of-kriya
 posted: 2026-12-03
 saints: [sri-paramahamsa-yogananda, sri-lahiri-mahasaya, mahavatar-kriya-babaji]

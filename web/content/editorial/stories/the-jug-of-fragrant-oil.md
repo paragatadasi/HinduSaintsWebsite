@@ -4,7 +4,7 @@ title: "The jug of *fragrant oil*"
 subtitle: "Mahaprabhu turned down a gift from Jagadananda, and Jagadananda stopped speaking."
 form: read
 ground: forest
-picture: /art/posters/stories/the-jug-of-fragrant-oil.webp
+picture: /art/posters/stories/the-jug-of-fragrant-oil-2.webp
 saints: [sri-jagadananda-pandit, sri-chaitanya-mahaprabhu]
 places: [puri]
 traditions: [gaudiya-vaishnava]

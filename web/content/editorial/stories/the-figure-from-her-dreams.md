@@ -4,7 +4,7 @@ title: "The figure *from her dreams*"
 subtitle: "As a girl, Mirra Alfassa dreamed of a luminous figure, and she was certain she would work beside him."
 form: read
 ground: marigold
-picture: /art/posters/stories/the-figure-from-her-dreams.webp
+picture: /art/posters/stories/the-figure-from-her-dreams-2.webp
 posted: 2026-10-14
 saints: [sri-mirra-alfassa, sri-aurobindo]
 places: [puducherry, auroville]

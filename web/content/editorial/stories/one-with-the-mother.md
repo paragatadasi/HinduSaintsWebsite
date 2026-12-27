@@ -4,7 +4,7 @@ title: "One with *the Mother*"
 subtitle: "When Sri Ramakrishna was ill, Sri Sarada Devi saw Ma Kali before her, and the goddess’s neck was bent."
 form: read
 ground: petrol
-picture: /art/posters/stories/one-with-the-mother.webp
+picture: /art/posters/stories/one-with-the-mother-2.webp
 posted: 2026-10-17
 saints: [sri-sarada-devi, sri-paramahansa-ramakrishna-2]
 traditions: [ramakrishna-order]

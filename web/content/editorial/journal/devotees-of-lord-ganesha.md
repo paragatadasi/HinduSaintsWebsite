@@ -4,7 +4,7 @@ title: "Devotees of *Lord Ganesha*"
 about: Morya Gosavi
 opening: "For the Ganapatyas, Ganesha is not just one beloved deity among many: he is the Supreme Lord Himself."
 ground: rose
-picture: /art/posters/essays/devotees-of-lord-ganesha.webp
+picture: /art/posters/essays/devotees-of-lord-ganesha-2.webp
 posted: 2026-09-16
 saints: [morya-gosavi, sri-tukaram]
 places: [morgaon]

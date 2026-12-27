@@ -4,7 +4,7 @@ title: "A tender *goodbye*"
 subtitle: "Sitaramdas Omkarnath could no longer walk, but he had himself carried to Anandamayi Ma with a small pot in his hands."
 form: read
 ground: plum
-picture: /art/posters/stories/a-tender-goodbye.webp
+picture: /art/posters/stories/a-tender-goodbye-2.webp
 posted: 2026-08-27
 saints: [sri-anandamoyi-ma, sri-sitaramdas-omkarnath]
 traditions: [jaiguru-sampradaya]

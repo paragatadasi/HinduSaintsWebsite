@@ -4,7 +4,7 @@ title: "The teachings of *Radharamana Charan Das*"
 about: Radharamana Charan Das
 opening: Meditate upon them, or simply carry them with you throughout each moment.
 ground: forest
-picture: /art/posters/essays/the-teachings-of-radharamana-charan-das.webp
+picture: /art/posters/essays/the-teachings-of-radharamana-charan-das-2.webp
 slides: /art/slides/the-teachings-of-radharamana-charan-das
 posted: 2026-09-11
 saints: [sri-radha-raman-charan-das]

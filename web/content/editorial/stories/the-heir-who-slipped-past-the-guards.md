@@ -4,7 +4,7 @@ title: "The heir who slipped *past the guards*"
 subtitle: "How Raghunatha Dasa Goswami left a life of wealth for Puri, and Puri for Vraj."
 form: read
 ground: rose
-picture: /art/posters/stories/the-heir-who-slipped-past-the-guards.webp
+picture: /art/posters/stories/the-heir-who-slipped-past-the-guards-2.webp
 slides: /art/slides/the-heir-who-slipped-past-the-guards
 posted: 2026-09-06
 saints: [raghunatha-dasa-goswami, sri-chaitanya-mahaprabhu]

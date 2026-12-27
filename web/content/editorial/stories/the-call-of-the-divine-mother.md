@@ -4,7 +4,7 @@ title: "The call of *the Divine Mother*"
 subtitle: "The Goddess came in his dreams, but the Swami did not want to leave the peaceful air of Haridwar."
 form: read
 ground: celadon
-picture: /art/posters/stories/the-call-of-the-divine-mother-3.webp
+picture: /art/posters/stories/the-call-of-the-divine-mother-4.webp
 slides: /art/slides/the-call-of-the-divine-mother
 posted: 2026-09-06
 saints: [sri-swami-keshavanandji, sri-paramahamsa-yogananda, sri-lahiri-mahasaya]

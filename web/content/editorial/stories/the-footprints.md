@@ -4,7 +4,7 @@ title: "The *footprints*"
 subtitle: "At midnight the kirtan came to a close, and something remained on the floor where the saint had stood."
 form: read
 ground: parchment
-picture: /art/posters/stories/the-footprints.webp
+picture: /art/posters/stories/the-footprints-2.webp
 posted: 2026-09-13
 saints: [sri-radha-raman-charan-das]
 traditions: [gaudiya-vaishnava]

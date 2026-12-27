@@ -4,7 +4,7 @@ title: "The songs *from the cell*"
 subtitle: "Ramadasu spent the Sultan’s revenue on Rama’s temple and paid for it with years in prison."
 form: read
 ground: plum
-picture: /art/posters/stories/the-songs-from-the-cell.webp
+picture: /art/posters/stories/the-songs-from-the-cell-2.webp
 saints: [sri-bhakta-ramadasu]
 places: [bhadrachalam-telangana-india]
 traditions: [rama-bhakta]

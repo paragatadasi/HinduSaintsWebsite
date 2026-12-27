@@ -60,7 +60,7 @@ title: "The potter’s *test*"
 subtitle: "Gora Kumbhar tapped the saints on the head like clay pots, and told Namdev he was still raw."
 form: read
 ground: clay
-picture: /art/posters/stories/the-potters-test.webp
+picture: /art/posters/stories/the-potters-test-2.webp
 saints: [sant-sri-gora-kumbhar, sri-namdev-maharaj]
 traditions: [varkari]
 source:
@@ -203,9 +203,12 @@ It belongs in `public/art/posters/`, 1200 × 1800 px, without any words. The sit
 - **One large thing**, seen from close by, cut off by an edge if it likes, never in the middle and never symmetrical.
 - **A saint is never generated.** Where a good original exists, it is cut out and printed in one ink: a photograph, or else a
   drawing, a print or a painting somebody made. A single brushstroke may stand behind it. Where there is none, the poster
-  shows a thing from the story.
+  shows a thing from the story, or the saint from behind.
 - **Room for the title** at the foot, over the lower third. If the picture leaves it elsewhere, `title` in `art.json` says
   where: `x` and `y` of its lower left corner, its `width`, all in percent, and how many `lines` fit.
+- **Room for the line above it:** the upper ninth is plain ground. Only at the right, beyond the words, something may reach over
+  it. On a phone a long name takes two lines and pushes the picture down by a sixteenth of its height, so look at the small
+  poster as well (`/design`, "Every poster"): a face, white cloth or anything bright ends above the title even there.
 - `focus` says which part a wide cut shows: `y: 0` is the upper end, `y: 100` the lower one.
 
 A story, an essay or a collection without such a poster can have any other picture. It then stands above the title and sinks into

@@ -4,7 +4,7 @@ title: "The many faces *of holy freedom*"
 about: Avadhoots
 opening: "Across different traditions, different flavors of liberation are honored."
 ground: indigo
-picture: /art/posters/essays/the-many-faces-of-holy-freedom.webp
+picture: /art/posters/essays/the-many-faces-of-holy-freedom-2.webp
 posted: 2026-08-17
 saints: [dattatreya-girnar, sri-meher-baba, sri-avadhoota-sri-agni-baba-garu, sri-mayamma]
 traditions: [datta-sampradaya, nath-sampradaya]

@@ -4,7 +4,7 @@ title: "Two rupees *from Akkalkot*"
 subtitle: "Shirdi Sai Baba spoke of two rupees he had given a visitor before, but the two men had never met."
 form: read
 ground: indigo
-picture: /art/posters/stories/two-rupees-from-akkalkot.webp
+picture: /art/posters/stories/two-rupees-from-akkalkot-2.webp
 saints: [sri-shirdi-sai-baba, swami-samarth-maharaj]
 places: [shirdi]
 traditions: [sai-tradition-2, datta-sampradaya]

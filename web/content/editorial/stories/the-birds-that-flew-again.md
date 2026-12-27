@@ -4,7 +4,7 @@ title: "The birds that *flew again*"
 subtitle: "Three travelers sat down to eat with Jalaram with dead birds in their bags."
 form: read
 ground: vermilion
-picture: /art/posters/stories/the-birds-that-flew-again.webp
+picture: /art/posters/stories/the-birds-that-flew-again-2.webp
 saints: [sri-jalaram-babaji]
 places: [virpur]
 posted: 2026-03-21

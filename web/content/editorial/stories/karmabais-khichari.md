@@ -4,7 +4,7 @@ title: "Karmabai’s *khichari*"
 subtitle: "In Puri, Lord Jagannath would not eat until Karmabai could bring Him her rice."
 form: read
 ground: marigold
-picture: /art/posters/stories/karmabais-khichari-2.webp
+picture: /art/posters/stories/karmabais-khichari-3.webp
 saints: [sri-karmabai-of-kalwa]
 places: [puri]
 posted: 2026-05-31

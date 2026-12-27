@@ -4,7 +4,7 @@ title: "Let me *serve*"
 about: Pundalik and Eknath
 opening: "Great saints make the same remarkable plea: to serve the servants of the servants of the Lord."
 ground: sky
-picture: /art/posters/essays/let-me-serve.webp
+picture: /art/posters/essays/let-me-serve-2.webp
 posted: 2026-12-16
 saints: [sri-eknath-maharaj, sri-tukaram, guru-ram-das-ji, sri-chaitanya-mahaprabhu]
 places: [pandharpur]

@@ -4,7 +4,7 @@ title: "The blindfolded *goldsmith*"
 subtitle: "Narahari agreed to make an ornament for Vitthala, as long as he never had to look at Him."
 form: read
 ground: indigo
-picture: /art/posters/stories/the-blindfolded-goldsmith.webp
+picture: /art/posters/stories/the-blindfolded-goldsmith-2.webp
 saints: [sri-narahari-sonar-maharaj]
 places: [pandharpur]
 traditions: [varkari]

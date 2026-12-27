@@ -4,7 +4,7 @@ title: "The child *who waited*"
 subtitle: "A child was told to feed Krishna before she ate, so she cooked for Him and waited."
 form: read
 ground: celadon
-picture: /art/posters/stories/karmabais-khichari.webp
+picture: /art/posters/stories/the-child-who-waited.webp
 saints: [sri-karmabai-of-kalwa]
 places: [rajasthan]
 posted: 2026-05-31

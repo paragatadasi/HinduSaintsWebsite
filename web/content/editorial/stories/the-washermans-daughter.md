@@ -4,7 +4,7 @@ title: "The washerman’s *daughter*"
 subtitle: "A king poured away the blessing he had begged for, and someone else received it."
 form: read
 ground: sky
-picture: /art/posters/stories/the-washermans-daughter.webp
+picture: /art/posters/stories/the-washermans-daughter-2.webp
 saints: [sri-ravidas]
 posted: 2026-02-11
 source:

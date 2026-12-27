@@ -4,7 +4,7 @@ title: "Tales from *Chinchwad*"
 subtitle: "A snake, a tiger, a blind girl and three saints at dinner: eight tales from the lineage of Morya Gosavi."
 form: read
 ground: indigo
-picture: /art/posters/stories/tales-from-chinchwad-2.webp
+picture: /art/posters/stories/tales-from-chinchwad-3.webp
 slides: /art/slides/tales-from-chinchwad
 posted: 2026-09-19
 saints: [morya-gosavi, sri-tukaram, sri-samarth-ramdas]

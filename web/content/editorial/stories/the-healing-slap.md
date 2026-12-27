@@ -4,7 +4,7 @@ title: "The healing *slap*"
 subtitle: "A man with very bad asthma followed Swamiji along the beach, hoping for a blessing."
 form: read
 ground: parchment
-picture: /art/posters/stories/the-healing-slap.webp
+picture: /art/posters/stories/the-healing-slap-2.webp
 posted: 2026-08-20
 saints: [sri-thakkala-swami]
 source:

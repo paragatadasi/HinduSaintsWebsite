@@ -4,7 +4,7 @@ title: "The calf at *the kirtan*"
 subtitle: "The young Bahina Bai lost the calf she loved, but an unexpected blessing was waiting in the tragedy."
 form: read
 ground: blush
-picture: /art/posters/stories/the-calf-at-the-kirtan.webp
+picture: /art/posters/stories/the-calf-at-the-kirtan-2.webp
 saints: [sri-bahina-bai, sri-tukaram]
 places: [kolhapur]
 traditions: [varkari]

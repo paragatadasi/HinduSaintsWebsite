@@ -4,7 +4,7 @@ title: "The murti that was *very much alive*"
 subtitle: "Vinoda Ji demanded sweets, fine clothes, perfumes, and even hookah smoke."
 form: read
 ground: celadon
-picture: /art/posters/stories/the-murti-that-called-him.webp
+picture: /art/posters/stories/the-murti-that-called-him-2.webp
 slides: /art/slides/the-murti-that-called-him
 posted: 2026-09-06
 saints: [rajarshi-banamali-roy, sri-jagad-bandhu-sundar]

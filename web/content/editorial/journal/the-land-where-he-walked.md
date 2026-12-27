@@ -4,7 +4,7 @@ title: "The land where *He walked*"
 about: The saints of Vraj
 opening: A journey through the land where Krishna walked and the saints who kept his presence alive.
 ground: marigold
-picture: /art/posters/essays/the-land-where-he-walked-2.webp
+picture: /art/posters/essays/the-land-where-he-walked-3.webp
 slides: /art/slides/the-land-where-he-walked
 posted: 2026-09-03
 saints: [sri-chaitanya-mahaprabhu, vallabhacharya, sri-hit-harivansh, sri-surdasji, rupa-goswami, sri-gopala-bhatta-goswami, sri-jiva-goswami, mirabai, bhaktisiddhanta-sarasvati-thakura-goswami, a-c-bhaktivedanta-swami-prabhupada, swami-brahmananda, sri-neem-karoli-baba, sri-anandamoyi-ma]

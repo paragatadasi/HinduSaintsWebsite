@@ -127,6 +127,9 @@ Decided by the team on 26 December 2026.
   two of them, now stands among the Naths and the Varkaris.
 - **A place and a tradition never share a print.** The Sai tradition has the fire of Dwarkamai, the Ramakrishna Order a swan on
   the water, Gaudiya Vaishnavism the *khol*, and the Dattatreya tradition the audumbar tree with the cow and the four dogs.
+- **The words of a poster need no halo** (27 December 2026). The line above the title stands on plain ground, and the pictures
+  make room for it. *Twenty-five questions* and *The Ramayana in five days* had looked like a pair. Now one shows Venabai before
+  a large question mark, and the other Molla, seen from behind, who writes below five suns.
 - **A likeness is never altered.** Of saints who lived before photography, an existing picture may be used even if nobody knows who
   made it, as on the posters of Akka Mahadevi and Venabai.
 - **The collection on Navaratri goes through the nights in their order.** Its posters say the day before the kind, and those for the
