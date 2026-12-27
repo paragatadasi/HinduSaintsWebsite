@@ -30,7 +30,7 @@ export async function generateMetadata({ params }: LayoutProps<"/saints/[slug]">
   return {
     title: { default: saint.name, template: `%s · ${saint.name}` },
     description: firstWords(saint.lead ?? saint.summary ?? SITE.description),
-    openGraph: shared(saint.portrait)
+    openGraph: await shared(saint.portrait)
   };
 }
 

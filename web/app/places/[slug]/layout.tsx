@@ -10,6 +10,7 @@ import { DraftMark } from "@/components/states/draft-mark";
 import { getGathering, getPlace, getPlaces } from "@/lib/library";
 import { firstWords } from "@/lib/library/text";
 import { shared } from "@/lib/share";
+import { SITE } from "@/lib/site";
 
 export const ensureStatic = "navigation";
 
@@ -17,7 +18,7 @@ export async function generateMetadata({ params }: LayoutProps<"/places/[slug]">
   const place = await getPlace((await params).slug);
   if (!place) return {};
   const { name, summary, picture } = place;
-  return { title: { default: name, template: `%s · ${name}` }, description: summary && firstWords(summary), openGraph: shared(picture) };
+  return { title: { default: name, template: `%s · ${name}` }, description: firstWords(summary ?? SITE.description), openGraph: await shared(picture) };
 }
 
 /** The opening of a place and its ribbon, the same for all of its parts. Without a print, the map is the picture. Without either, words are enough. */

@@ -17,7 +17,7 @@ export async function generateMetadata({ params }: PageProps<"/stories/[slug]">)
   const story = await getStory((await params).slug);
   if (!story) return {};
   const { title, opening, picture } = story;
-  return { title: plain(title), description: opening, openGraph: shared(picture) };
+  return { title: plain(title), description: opening, openGraph: await shared(picture) };
 }
 
 /** A poster promises "Read" or "Watch", and this is where the promise is kept. */

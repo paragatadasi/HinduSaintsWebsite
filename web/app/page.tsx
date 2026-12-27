@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import { Action } from "@/components/actions/action";
 import { Band } from "@/components/frame/band";
 import { Scene } from "@/components/frame/scene";
@@ -12,7 +11,6 @@ import { assorted, centredOn, firstFew, middleOf } from "@/lib/design/assortment
 import { HOURS } from "@/lib/design/landscape";
 import { plain } from "@/lib/design/titles";
 import { getArt, getCollections, getEssays, getExperiences, getFan, getStories, type Experience, type Reading, type Story } from "@/lib/library";
-import { shared } from "@/lib/share";
 import { Arrival } from "./_home/arrival";
 import { CollectionDeck } from "./_home/collection-deck";
 import { Day } from "./_home/day";
@@ -20,10 +18,6 @@ import { Greeting } from "./_home/greeting";
 import { Panorama, type Stop } from "./_home/panorama";
 import { StoryDeck } from "./_home/story-deck";
 import styles from "./_home/home.module.css";
-
-export async function generateMetadata(): Promise<Metadata> {
-  return { openGraph: shared(await getArt("/art/scenes/river.webp")) };
-}
 
 /** Where most people begin. Every part is there only while the library has something for it. */
 export default async function HomePage() {

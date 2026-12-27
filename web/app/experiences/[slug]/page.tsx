@@ -30,7 +30,7 @@ export async function generateMetadata({ params }: PageProps<"/experiences/[slug
   return {
     title: plain(title),
     description: firstWords(text.markdown),
-    openGraph: shared(picture)
+    openGraph: await shared(picture)
   };
 }
 

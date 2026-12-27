@@ -16,16 +16,16 @@ import { SITE } from "@/lib/site";
 import { isPreview } from "@/lib/stage";
 import "@/styles/index.css";
 
-export const metadata: Metadata = {
+export const generateMetadata = async (): Promise<Metadata> => ({
   metadataBase: SITE.address,
   title: { default: SITE.name, template: `%s · ${SITE.name}` },
   description: SITE.description,
   // Every page names its own address, whatever somebody has added to it.
   alternates: { canonical: "./" },
-  openGraph: shared(),
+  openGraph: await shared(),
   twitter: { card: "summary_large_image" },
   robots: isPreview ? { index: false, follow: false } : undefined
-};
+});
 
 export const viewport: Viewport = { themeColor: PAPER };
 

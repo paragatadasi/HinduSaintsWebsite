@@ -8,6 +8,7 @@ import { DraftMark } from "@/components/states/draft-mark";
 import { getGathering, getTradition } from "@/lib/library";
 import { firstWords } from "@/lib/library/text";
 import { shared } from "@/lib/share";
+import { SITE } from "@/lib/site";
 
 export const ensureStatic = "navigation";
 
@@ -15,7 +16,7 @@ export async function generateMetadata({ params }: LayoutProps<"/traditions/[slu
   const tradition = await getTradition((await params).slug);
   if (!tradition) return {};
   const { name, summary, picture } = tradition;
-  return { title: { default: name, template: `%s · ${name}` }, description: summary && firstWords(summary), openGraph: shared(picture) };
+  return { title: { default: name, template: `%s · ${name}` }, description: firstWords(summary ?? SITE.description), openGraph: await shared(picture) };
 }
 
 /** The opening of a tradition and its ribbon, the same for all of its parts. */

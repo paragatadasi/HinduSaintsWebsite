@@ -26,7 +26,7 @@ export async function generateMetadata({ params }: PageProps<"/collections/[slug
   const collection = await getCollection((await params).slug);
   if (!collection) return {};
   const { title, opening, picture } = collection;
-  return { title: plain(title), description: opening, openGraph: shared(picture) };
+  return { title: plain(title), description: opening, openGraph: await shared(picture) };
 }
 
 /** A theme: a few words to enter it, the essays and stories that belong to it in the order an editor gave them, and then whom and where they lead to. */

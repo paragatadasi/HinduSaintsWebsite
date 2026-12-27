@@ -25,7 +25,7 @@ export async function generateMetadata({ params }: PageProps<"/journal/[slug]">)
   const essay = await getEssay((await params).slug);
   if (!essay) return {};
   const { title, opening, picture } = essay;
-  return { title: plain(title), description: opening, openGraph: shared(picture) };
+  return { title: plain(title), description: opening, openGraph: await shared(picture) };
 }
 
 /** An essay opens with its poster and the pages of its post, as a story does. Then nothing disturbs the text. */
