@@ -6,7 +6,7 @@ ground: clay
 order: 10
 picture: /art/posters/collections/the-innumerable-lilas-of-radharamana-charan-das.webp
 essays: [the-teachings-of-radharamana-charan-das]
-stories: [the-holy-banyan-tree, when-love-becomes-surrender, the-feast-of-the-dogs, have-you-taken-your-bath-today, the-footprints]
+stories: [the-tree-who-danced, when-love-becomes-surrender, the-feast-of-the-dogs, have-you-taken-your-bath-today, the-footprints]
 saints: [sri-radha-raman-charan-das, sri-chaitanya-mahaprabhu, sri-nityananda-prabhu]
 places: [navadwip]
 traditions: [gaudiya-vaishnava]
