@@ -15,7 +15,7 @@ source:
   note: From the carousel, slides 6–7, lightly edited
 ---
 
-Once, Jagadananda brought a fragrant sandalwood oil to be rubbed on Mahaprabhu’s head, but Mahaprabhu declined, saying it would be inappropriate for a sannyasi to use such an oil. He suggested the oil be offered to the Jagannath temple instead.
+Once, Jagadananda Pandit, a dear associate of Chaitanya Mahaprabhu, brought a fragrant sandalwood oil to be rubbed on Mahaprabhu’s head, but Mahaprabhu declined, saying it would be inappropriate for a sannyasi to use such an oil. He suggested the oil be offered to the Jagannath temple instead.
 
 Jagadananda began to sulk and didn’t speak for ten days. When someone approached Mahaprabhu about this, Mahaprabhu became angry and went on a tirade about the threat to his renunciation.
 

@@ -2,7 +2,7 @@
 status: published
 title: "One being, *countless faces*"
 about: Dattatreya
-opening: Across the ages, countless seekers have found refuge in this legendary figure. But who is he really?
+opening: Across the ages, countless seekers have found refuge in the legendary figure of Dattatreya. But who is he really?
 ground: vermilion
 picture: /art/posters/essays/one-being-countless-faces-2.webp
 slides: /art/slides/one-being-countless-faces
@@ -16,7 +16,7 @@ source:
   note: The Dattatreya carousel, lightly edited
 ---
 
-Across the ages, countless seekers have found refuge in this legendary figure. But who is he really?
+Across the ages, countless seekers have found refuge in the legendary figure of Dattatreya. But who is he really?
 
 ## Who Is Dattatreya?
 

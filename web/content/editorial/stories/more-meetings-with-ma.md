@@ -1,7 +1,7 @@
 ---
 status: draft
-title: "More meetings *with Ma*"
-subtitle: "What other great souls said about Anandamayi Ma."
+title: "Meetings *with Ma*"
+subtitle: "What great souls said about Anandamayi Ma."
 form: watch
 ground: rose
 picture: /art/posters/stories/more-meetings-with-ma.webp
@@ -17,6 +17,6 @@ source:
   note: The film and its caption, lightly edited
 ---
 
-Sri Aurobindo, Paramahamsa Yogananda, Sri Daya Mata, Neem Karoli Baba, Gopinath Kaviraj and Sitaramdas Omkarnath, each with a few words about her. The film has no sound.
+Sri Aurobindo, Paramahamsa Yogananda, Sri Daya Mata, Neem Karoli Baba, Gopinath Kaviraj and Sitaramdas Omkarnath, each with a few words about Anandamayi Ma. The film has no sound.
 
 You can read many of these stories on [anandamayi.org](https://www.anandamayi.org/).

@@ -2,7 +2,7 @@
 status: published
 name: Mahalsapati
 page: false
-summary: When the young fakir returned to Shirdi, Mahalsapati greeted him as “Sai”. The name stayed.
+summary: When the young fakir now known as Shirdi Sai Baba returned to Shirdi, Mahalsapati greeted him as “Sai”. The name stayed.
 portrait: /art/portraits/mahalsapati.webp
 source:
   title: Hindu Saints, 7 October 2026

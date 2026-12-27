@@ -1,7 +1,7 @@
 ---
 status: published
 name: Dhruv Maharaj
-summary: Madhuvana is the site of Dhruv Maharaj’s penance and blessing.
+summary: Madhuvana, one of the twelve forests of Vraj, is the site of Dhruv Maharaj’s penance and blessing.
 portrait: /art/portraits/dhruv-maharaj.webp
 places: [vraj]
 source:

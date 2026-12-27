@@ -16,7 +16,7 @@ source:
 
 ## The child who waited
 
-Karmabai’s father was a devotee of Krishna. When she was a child, he told her that she should always first offer *bhog* (food) to Lord Krishna before eating. When he left for a trip, he entrusted her with offering the food herself.
+Karmabai was born in the village of Kalwa in Rajasthan, and her father was a devotee of Krishna. When she was a child, he told her that she should always first offer *bhog* (food) to Lord Krishna before eating. When he left for a trip, he entrusted her with offering the food herself.
 
 The innocent Karmabai expected Krishna to physically come and take the food. After waking up early and making khichari, she offered it to Him. But the Lord did not eat it, so Karmabai kept waiting. She grew hungry but did not give up her resolve.
 

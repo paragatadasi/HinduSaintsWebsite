@@ -22,6 +22,6 @@ He walked twelve days through forest, barely eating, until he reached Jagannath 
 
 Eventually he renounced even alms from begging, choosing to live on whatever food had already been discarded.
 
-In this way, he served in [Puri](/places/puri) for sixteen years. But when Mahaprabhu disappeared and then even [Swarupa Damodara Goswami](/saints/swarupa-damodara-goswami) left his body, life in Puri became unbearable.
+In this way, he served in [Puri](/places/puri) for sixteen years. But when Mahaprabhu disappeared and then even [Swarupa Damodara Goswami](/saints/swarupa-damodara-goswami), who had guided him there, left his body, life in Puri became unbearable.
 
 Finally, Raghunatha Dasa set out for [Vraj](/places/vraj). There, he was warmly welcomed by [Rupa](/saints/rupa-goswami) and Sanatana Goswami, who showed him there was still a purpose in his life: to share the lilas he had witnessed firsthand in Puri. In this way, he spent the rest of his life in Vraj.

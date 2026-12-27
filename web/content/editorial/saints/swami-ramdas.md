@@ -20,4 +20,4 @@ source:
   href: https://www.instagram.com/p/Dcd_gx6jUY4/
 ---
 
-With the blessings of Sri Ramana Maharshi, he went into a 21-day retreat of solitude in a cave in Arunachala, where he had his first experience of Ram permeating everything. As he later explained, from this moment, “All was Ram, nothing but Ram.”
+With the blessings of Sri Ramana Maharshi, Swami Ramdas went into a 21-day retreat of solitude in a cave in Arunachala, where he had his first experience of Ram permeating everything. As he later explained, from this moment, “All was Ram, nothing but Ram.”

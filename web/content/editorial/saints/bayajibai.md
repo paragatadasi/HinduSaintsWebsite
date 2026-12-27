@@ -2,7 +2,7 @@
 status: published
 name: Bayajibai
 page: false
-summary: Bayajibai would search the woods for Baba so that she could bring him a meal. Her son Tatya grew up beside him.
+summary: Bayajibai would search the woods for Shirdi Sai Baba so that she could bring him a meal. Her son Tatya grew up beside him.
 portrait: /art/portraits/bayajibai.webp
 source:
   title: Hindu Saints, 7 October 2026

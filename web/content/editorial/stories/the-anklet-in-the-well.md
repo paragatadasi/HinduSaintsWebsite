@@ -13,7 +13,7 @@ source:
   note: From the carousel, slides 10–11, lightly edited
 ---
 
-Once, Surdas fell into a well and cried out to Krishna for help. The Lord immediately appeared and pulled him out.
+Once, the blind poet Surdas fell into a well and cried out to Krishna for help. The Lord immediately appeared and pulled him out.
 
 As Krishna turned to leave, Surdas recognized His divine touch and was overwhelmed with emotion. Radha Rani also appeared, and Surdas recognized her by the sound of her anklets. During this moment, one of her anklets fell into Surdas’s hands.
 

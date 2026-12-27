@@ -29,3 +29,5 @@ When the time came, he told his mother his intention: he was going to enter the 
 Meanwhile, he wanted her to be in charge of his worship. Lest she mourn the loss of her son, once a year, she could come see him — on the day after Maha Shivaratri. When she passed, the next senior woman in the family would become his mother, vested with her grace, carrying on the tradition.
 
 A new lineage of priestesses was born.
+
+Sri Amma of Haripad belonged to it: in 1993, with the passing of the previous mother, she was consecrated as the temple’s spiritual head.
