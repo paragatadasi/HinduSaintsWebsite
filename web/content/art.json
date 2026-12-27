@@ -6360,5 +6360,50 @@
     "focus": { "x": 74, "y": 18 },
     "bleeds": true,
     "note": "From the organization's own poster for Navaratri, 17 October 2026. Given by the team on 27 December 2026. Its text and logo were taken away. Where the logo lay on the crown, the crown was completed from its own other half. Face, jewels and clothes are unchanged. The file without text would be better. Composed again on 27 December 2026, so that the name above it stands free."
+  },
+  "/art/prints/tradition-ganapatyas-2.webp": {
+    "width": 1254,
+    "height": 1254,
+    "alt": "Ganesha as Ballaleshwar, a broad red murti with a silver crown and a garland, sits in a stone arch by a river. Before him stand lamps and a plate of modaks. Print.",
+    "kind": "print",
+    "focus": { "x": 53, "y": 42 },
+    "note": "The murti of Ballaleshwar as it stands at its stop of the Ashtavinayak Yatra: /art/ashtavinayak/figure-03.webp. Somebody who knows the murti should confirm face, hands and ornaments. Arch, lamps, leaves and river were painted for this site with an image model on 27 December 2026, in the manner of the study's prints. Not an old print, and no real shrine."
+  },
+  "/art/posters/stories/generations-of-grace-2.webp": {
+    "width": 1200,
+    "height": 1800,
+    "alt": "Three saints of one family, each photograph in a painted sun of its own, one larger than the other: Ragam Picchayya Garu in gold, his son Ragam Anjaneyulu Garu in green, and his grandson Ragam Rama Picchayya Garu, with a full white beard, in red.",
+    "kind": "photograph",
+    "focus": { "x": 50, "y": 22 },
+    "note": "The grandfather and his son from our post of 27 July 2025, slides 2 and 3; the grandson from the archive of hindusaints.org. Each photograph was printed in one ink on 27 December 2026 and kept apart from the others. Nothing about the persons was changed. The suns are painted. They grow from the oldest to the youngest."
+  },
+  "/art/posters/stories/akka-mahadevis-road-2.webp": {
+    "width": 1200,
+    "height": 1800,
+    "alt": "Akka Mahadevi, her long hair loose and three lines of ash on her forehead, looks to the side and smiles. Behind her blooms a branch of white jasmine. Painting.",
+    "kind": "painting",
+    "focus": { "x": 50, "y": 8 },
+    "bleeds": true,
+    "note": "From our post of 12 October 2026, slide 6. Cut out of its background and printed in one ink on 27 December 2026. Nothing about the person was changed. Who made the picture is not noted there. The jasmine is the one of akka-mahadevis-road.webp, painted for this site with an image model."
+  },
+  "/art/posters/stories/brindas-blessing-2.webp": {
+    "width": 1200,
+    "height": 1800,
+    "alt": "Lahiri Mahasaya, with a thick moustache and his eyes almost closed. Beside him three letters fall. Old photograph.",
+    "kind": "photograph",
+    "credit": "Taken before 1895, photographer unknown",
+    "origin": "https://commons.wikimedia.org/wiki/File:Lahiri_Mahasaya.jpg",
+    "focus": { "x": 50, "y": 12 },
+    "bleeds": true,
+    "note": "Public domain. Cut out of its background and printed in one ink on 27 December 2026. Nothing about the person was changed. The letters are those of brindas-blessing.webp, painted for this site with an image model."
+  },
+  "/art/posters/stories/twenty-five-questions-2.webp": {
+    "width": 1200,
+    "height": 1800,
+    "alt": "Vena Bai, a shawl over her head, looks past us and smiles. Behind her a palm-leaf book spreads like a fan. Painting.",
+    "kind": "painting",
+    "focus": { "x": 50, "y": 4 },
+    "bleeds": true,
+    "note": "From the archive of hindusaints.org. Cut out of its background and printed in one ink on 27 December 2026. Nothing about the person was changed. Who made the picture is not noted there. The palm-leaf book is the one of twenty-five-questions.webp, painted for this site with an image model."
   }
 }

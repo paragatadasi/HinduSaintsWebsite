@@ -4,7 +4,7 @@ title: "Twenty-five *questions*"
 subtitle: "Samarth Ramdas asked a young widow whether she understood her book, and she had some questions for him."
 form: read
 ground: rose
-picture: /art/posters/stories/twenty-five-questions.webp
+picture: /art/posters/stories/twenty-five-questions-2.webp
 saints: [sri-vena-bai-swami, sri-samarth-ramdas]
 traditions: [ramdasi-sampradaya]
 posted: 2026-03-02
