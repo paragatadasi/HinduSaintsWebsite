@@ -73,10 +73,15 @@ test("in an endless row of posters no two neighbours have the same colour", () =
 });
 
 test("of many posters the first few show a face and a thing in turn, and whoever came first stays first", () => {
-  const first = (posters: string, most = 4) => inTurn(posters.split(" ").map((name) => ({ name, picture: { kind: name.startsWith("face") ? "photograph" as const : "scene" as const } })), most).map(({ name }) => name).join(" ");
-  assert.equal(first("brick moon scarf face-1 lamp face-2"), "brick face-1 moon face-2");
-  assert.equal(first("face-1 face-2 face-3 lamp"), "face-1 lamp face-2 face-3");
-  assert.deepEqual([first("brick moon"), first("face-1"), first("brick moon scarf", 2)], ["brick moon", "face-1", "brick moon"]);
+  const first = (posters: string, most = 4) => inTurn(posters.split(" ").map((name) => {
+    const [kind, ground = "parchment"] = name.split(":");
+    return { name, ground: ground as PosterGround, picture: { kind: kind === "face" ? "photograph" as const : "scene" as const } };
+  }), most).map(({ name }) => name).join(" ");
+  assert.equal(first("brick:clay moon:indigo scarf face:petrol lamp face:rose"), "brick:clay face:petrol scarf face:rose");
+  assert.equal(first("face face face lamp"), "face lamp face face");
+  assert.deepEqual([first("brick moon"), first("face"), first("brick moon scarf", 2)], ["brick moon", "face", "brick moon"]);
+  // Who looks like the neighbour waits for the next turn, as long as somebody else can come.
+  assert.equal(first("scarf:petrol face:sky cobra:forest face:plum"), "scarf:petrol face:plum cobra:forest face:sky");
   assert.deepEqual(inTurn([], 4), []);
 });
 

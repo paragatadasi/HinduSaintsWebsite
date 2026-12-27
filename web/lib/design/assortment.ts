@@ -53,12 +53,19 @@ export function assorted<T extends { ground: PosterGround }>(posters: T[]): T[] 
 }
 
 /**
- * The first few of many, a face and a thing in turn, so no row says only "a brick, a cloth, a moon". Where one of the two
- * runs out, the other goes on. Whoever stands first stays first.
+ * The first few of many, a face and a thing in turn, so no row says only "a brick, a cloth, a moon". Of those whose turn it is
+ * comes the first one that does not look like its neighbour. Where faces or things run out, the others go on.
  */
-export function inTurn<T extends { picture: Pick<Picture, "kind"> }>(posters: T[], most: number): T[] {
+export function inTurn<T extends { ground: PosterGround; picture: Pick<Picture, "kind"> }>(posters: T[], most: number): T[] {
   const showsSomebody = ({ picture: { kind } }: T) => kind !== "scene";
-  const [faces, things] = [posters.filter(showsSomebody), posters.filter((poster) => !showsSomebody(poster))];
-  const turns = posters[0] && showsSomebody(posters[0]) ? [faces, things] : [things, faces];
-  return Array.from({ length: Math.min(most, posters.length) }, (_, place) => (turns[place % 2].shift() ?? turns[(place + 1) % 2].shift())!);
+  const row = posters.slice(0, 1);
+  const left = posters.slice(1);
+  while (left.length && row.length < most) {
+    const last = row.at(-1)!;
+    const turn = left.filter((one) => showsSomebody(one) !== showsSomebody(last));
+    const choice = turn.length ? turn : left;
+    const next = choice.find(({ ground }) => !alike(ground, last.ground)) ?? choice[0];
+    row.push(...left.splice(left.indexOf(next), 1));
+  }
+  return row;
 }

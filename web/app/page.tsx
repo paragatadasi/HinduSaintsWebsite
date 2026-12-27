@@ -79,7 +79,7 @@ export default async function HomePage() {
         <Band>
           <SectionHead title="From the *Journal*"><Action href="/journal" tone="accent">All essays</Action></SectionHead>
           <ul className="wall-posters">
-            {assorted(inTurn(essays, 4)).map((essay) => <li key={essay.slug}><Morph of="reading" slug={essay.slug}><Poster reading={essay} /></Morph></li>)}
+            {inTurn(essays, 4).map((essay) => <li key={essay.slug}><Morph of="reading" slug={essay.slug}><Poster reading={essay} /></Morph></li>)}
           </ul>
         </Band>
       )}
