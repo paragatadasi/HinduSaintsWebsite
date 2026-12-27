@@ -6507,5 +6507,46 @@
     "kind": "scene",
     "focus": { "x": 40, "y": 48 },
     "note": "Painted for this site with an image model on 27 December 2026. No saint is portrayed."
+  },
+  "/art/prints/tradition-sai.webp": {
+    "width": 1254,
+    "height": 1254,
+    "alt": "A sacred fire burns in a square brick hearth under a tiled roof at night. Beside it stand a clay water pot and a stone hand mill with fresh flour. Print.",
+    "kind": "print",
+    "focus": { "x": 38, "y": 68 },
+    "note": "Painted for this site with an image model on 27 December 2026, in the manner of the study's prints. Not an old print. After the things in Dwarkamai that the stories of Shirdi Sai Baba tell of: the fire he kept burning, the lamps, the water pot and the hand mill. No saint is portrayed. Hearth and hall need a check against real pictures before publication."
+  },
+  "/art/prints/tradition-ramakrishna-order.webp": {
+    "width": 1254,
+    "height": 1254,
+    "alt": "A white swan crosses a wide, rippling river as the red sun rises. Lotuses grow by the bank. Print.",
+    "kind": "print",
+    "focus": { "x": 58, "y": 55 },
+    "note": "Painted for this site with an image model on 27 December 2026, in the manner of the study's prints. Not an old print. Water, lotus, rising sun and swan are the things in the emblem of the Ramakrishna Order. The emblem itself is not copied."
+  },
+  "/art/prints/tradition-gaudiya-vaishnava.webp": {
+    "width": 1254,
+    "height": 1254,
+    "alt": "A clay drum with a garland leans on a flowering mango tree, two pairs of small brass cymbals in front of it. Across the river stands a Bengali temple. Print.",
+    "kind": "print",
+    "focus": { "x": 62, "y": 50 },
+    "note": "Painted for this site with an image model on 27 December 2026, in the manner of the study's prints. Not an old print. The khol and the kartals, with which Chaitanya Mahaprabhu and his companions sang in Nabadwip. Somebody who plays the khol should check the drum."
+  },
+  "/art/prints/tradition-datta-sampradaya.webp": {
+    "width": 1254,
+    "height": 1254,
+    "alt": "Under a great fig tree by a river, a white cow and four dogs rest at dusk. A lamp and a pair of wooden sandals stand on the steps. Print.",
+    "kind": "print",
+    "focus": { "x": 50, "y": 66 },
+    "note": "Painted for this site with an image model on 27 December 2026, in the manner of the study's prints. Not an old print. The audumbar tree, the sandals, the cow and the four dogs are the signs of Dattatreya. He himself is not portrayed."
+  },
+  "/art/posters/stories/generations-of-grace-3.webp": {
+    "width": 1200,
+    "height": 1800,
+    "alt": "Three saints of one family in three separate photographs, all in dark blue ink: Ragam Rama Picchayya Garu in front, with a full white beard. Smaller behind him, before a golden sun painted with a broad brush, his father Ragam Anjaneyulu Garu and his grandfather Ragam Picchayya Garu.",
+    "kind": "photograph",
+    "focus": { "x": 50, "y": 26 },
+    "note": "The grandfather and his son from our post of 27 July 2025, slides 2 and 3; the grandson from the archive of hindusaints.org. Each photograph was cut out and printed in one ink on 27 December 2026. Nothing about the persons was changed, and they stay three pictures: nobody is shown as if they had stood together. The sun is painted.",
+    "bleeds": true
   }
 }
