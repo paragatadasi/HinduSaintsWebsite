@@ -274,6 +274,8 @@ export const RelationNote = z.object({
   kind: RelationKind,
   /** The answer to "What connects these two?", in one or two sentences. */
   account: z.string().min(1),
+  /** The same in a few words, for a way that leads over several people. It reads alike from either end. */
+  brief: z.string().min(1).max(60).optional(),
   source: Source.optional()
 });
 

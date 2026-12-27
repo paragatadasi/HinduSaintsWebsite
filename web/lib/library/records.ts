@@ -224,6 +224,8 @@ export type Relation = {
   as?: Record<string, string>;
   /** The answer to "What connects these two?" */
   account?: string;
+  /** The same in a few words. */
+  brief?: string;
   source?: Source;
 };
 export type Circle = { slug: string; title: string; note?: string; heart?: string; major?: boolean; saints: string[] };

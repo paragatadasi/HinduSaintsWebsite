@@ -357,7 +357,7 @@ function relationsOf(saints: Map<string, Saint>, records: Array<{ slug: string; 
   for (const { slug, related } of records) {
     for (const { slug: other, as } of related) relations.set(pair(slug, other), { between: [slug, other], kind: kindOf(as), as: { ...words(slug, other), [other]: as } });
   }
-  for (const { between, kind, account, source } of written) relations.set(pair(...between), { between, kind, as: words(...between), account, source: toName(source) });
+  for (const { between, kind, account, brief, source } of written) relations.set(pair(...between), { between, kind, as: words(...between), account, brief, source: toName(source) });
   return [...relations.values()].filter(({ between }) => between.every((slug) => saints.has(slug)));
 }
 
