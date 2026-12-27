@@ -1,10 +1,10 @@
 ---
-status: draft
+status: published
 name: Kriya Yoga
 over: Mahavatar Babaji
 picture: /art/prints/tradition-kriya-yoga.webp
 ground: oxblood
-summary: "*Kriya* is Sanskrit for action. Kriya Yoga is a way of meditating with the breath and the life force, handed from master to disciple and open to seekers of any path or religion."
+summary: "*Kriya* is Sanskrit for action. Kriya Yoga is the yoga of action with awareness, a practice born in meditation but perfected in each moment of daily life. It is open to seekers of any path or religion."
 saints: [mahavatar-kriya-babaji, sri-lahiri-mahasaya]
 places: [amarnath]
 sources:
@@ -20,10 +20,8 @@ sources:
     href: https://en.wikipedia.org/wiki/Lahiri_Mahasaya
 ---
 
-Its teachers explain kriya as action with awareness. It begins in quiet moments of meditation and gradually seeps into every part of life. It is said that Shiva once taught it to Parvati in the Amarnath cave, that Krishna gave it to Arjuna, and that it was closely guarded for thousands of years. In modern times, Mahavatar Babaji revived it.
+It is said that Shiva once taught Kriya Yoga to Parvati in the Amarnath cave, that Krishna gave it to Arjuna, and that it was closely guarded for thousands of years. In modern times, Mahavatar Babaji revived it.
 
 In 1861, Sri Lahiri Mahasaya was working for the government when he was transferred to the Himalayan region near Ranikhet. Walking alone in the mountains, he heard a voice calling his name. He followed it and found Babaji, his guru. Then he went back to Varanasi, to his family and his job, and quietly taught sincere seekers from all backgrounds. Through his disciple Sri Swami SriYukteshwar Giri, Kriya Yoga came to Sri Paramahansa Yogananda, who brought it to America in 1920.
 
-The destiny is one, the paths are many: each a specific mix of *bhakti* (devotion), *jnana* (knowledge), *karma* (action), and every other flavor.
-
-The tree of Kriya Yoga has a branch for each soul.
+Though the lineage of Lahiri Mahasaya is among the most well-known in the West, Babaji continues to have other modern disciples with equally incredible journeys, such as Yogi S.A.A. Ramaiah and Dharmaraj Bharati Mouni Baba.
