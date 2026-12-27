@@ -2502,54 +2502,6 @@
     "focus": { "x": 72, "y": 55 },
     "note": "Painted for this site with an image model on 26 December 2026: an idea of Kanyakumari, not a record of the place. The saint is seen from behind and has no face."
   },
-  "/art/rooms/jayrambati-dawn.webp": {
-    "width": 1774,
-    "height": 887,
-    "alt": "A painting of Sarada Devi from behind, sitting under a mango tree and looking over the pond to the thatched cottages of Jayrambati",
-    "kind": "scene",
-    "focus": { "x": 72, "y": 55 },
-    "note": "Painted for this site with an image model on 26 December 2026: an idea of Jayrambati, not a record of the place. The saint is seen from behind and has no face."
-  },
-  "/art/rooms/jayrambati-dusk.webp": {
-    "width": 1774,
-    "height": 887,
-    "alt": "A painting of Sarada Devi from behind, sitting under a mango tree and looking over the pond to the thatched cottages of Jayrambati",
-    "kind": "scene",
-    "focus": { "x": 72, "y": 55 },
-    "note": "Painted for this site with an image model on 26 December 2026: an idea of Jayrambati, not a record of the place. The saint is seen from behind and has no face."
-  },
-  "/art/rooms/jayrambati-night.webp": {
-    "width": 1774,
-    "height": 887,
-    "alt": "A painting of Sarada Devi from behind, sitting under a mango tree and looking over the pond to the thatched cottages of Jayrambati",
-    "kind": "scene",
-    "focus": { "x": 72, "y": 55 },
-    "note": "Painted for this site with an image model on 26 December 2026: an idea of Jayrambati, not a record of the place. The saint is seen from behind and has no face."
-  },
-  "/art/rooms/varanasi-dawn.webp": {
-    "width": 1774,
-    "height": 887,
-    "alt": "A painting of Lahiri Mahasaya from behind, sitting under a pipal tree and looking over the Ganga to the ghats of Varanasi",
-    "kind": "scene",
-    "focus": { "x": 72, "y": 55 },
-    "note": "Painted for this site with an image model on 26 December 2026: an idea of Varanasi, not a record of the place. The saint is seen from behind and has no face."
-  },
-  "/art/rooms/varanasi-dusk.webp": {
-    "width": 1774,
-    "height": 887,
-    "alt": "A painting of Lahiri Mahasaya from behind, sitting under a pipal tree and looking over the Ganga to the ghats of Varanasi",
-    "kind": "scene",
-    "focus": { "x": 72, "y": 55 },
-    "note": "Painted for this site with an image model on 26 December 2026: an idea of Varanasi, not a record of the place. The saint is seen from behind and has no face."
-  },
-  "/art/rooms/varanasi-night.webp": {
-    "width": 1774,
-    "height": 887,
-    "alt": "A painting of Lahiri Mahasaya from behind, sitting under a pipal tree and looking over the Ganga to the ghats of Varanasi",
-    "kind": "scene",
-    "focus": { "x": 72, "y": 55 },
-    "note": "Painted for this site with an image model on 26 December 2026: an idea of Varanasi, not a record of the place. The saint is seen from behind and has no face."
-  },
   "/art/rooms/kainchi-dawn.webp": {
     "width": 1774,
     "height": 887,
@@ -3659,5 +3611,53 @@
     "kind": "scene",
     "focus": { "x": 50, "y": 10 },
     "note": "Painted for this site with an image model on 26 December 2026. No saint is portrayed. Until 27 December it was the poster of The Ganapatyas."
+  },
+  "/art/rooms/varanasi-dawn-2.webp": {
+    "width": 1774,
+    "height": 887,
+    "alt": "A painting of Lahiri Mahasaya from behind, white hair around his bald crown, sitting under a pipal tree and looking over the Ganga to the ghats of Varanasi",
+    "kind": "scene",
+    "focus": { "x": 72, "y": 55 },
+    "note": "Painted for this site with an image model on 26 December 2026: an idea of Varanasi, not a record of the place. The saint is seen from behind and has no face. His hair was painted again on 27 December 2026, after his photographs."
+  },
+  "/art/rooms/varanasi-dusk-2.webp": {
+    "width": 1774,
+    "height": 887,
+    "alt": "A painting of Lahiri Mahasaya from behind, white hair around his bald crown, sitting under a pipal tree and looking over the Ganga to the ghats of Varanasi",
+    "kind": "scene",
+    "focus": { "x": 72, "y": 55 },
+    "note": "Painted for this site with an image model on 26 December 2026: an idea of Varanasi, not a record of the place. The saint is seen from behind and has no face. His hair was painted again on 27 December 2026, after his photographs."
+  },
+  "/art/rooms/varanasi-night-2.webp": {
+    "width": 1774,
+    "height": 887,
+    "alt": "A painting of Lahiri Mahasaya from behind, white hair around his bald crown, sitting under a pipal tree and looking over the Ganga to the ghats of Varanasi",
+    "kind": "scene",
+    "focus": { "x": 72, "y": 55 },
+    "note": "Painted for this site with an image model on 26 December 2026: an idea of Varanasi, not a record of the place. The saint is seen from behind and has no face. His hair was painted again on 27 December 2026, after his photographs."
+  },
+  "/art/rooms/jayrambati-dawn-3.webp": {
+    "width": 1774,
+    "height": 887,
+    "alt": "A painting of Sarada Devi from behind, the end of her white sari drawn over her head, sitting under a mango tree and looking over the pond to the thatched cottages of Jayrambati",
+    "kind": "scene",
+    "focus": { "x": 72, "y": 55 },
+    "note": "Painted for this site with an image model on 26 December 2026: an idea of Jayrambati, not a record of the place. The saint is seen from behind and has no face. The sari over her head was painted on 27 December 2026, after her photographs."
+  },
+  "/art/rooms/jayrambati-dusk-3.webp": {
+    "width": 1774,
+    "height": 887,
+    "alt": "A painting of Sarada Devi from behind, the end of her white sari drawn over her head, sitting under a mango tree and looking over the pond to the thatched cottages of Jayrambati",
+    "kind": "scene",
+    "focus": { "x": 72, "y": 55 },
+    "note": "Painted for this site with an image model on 26 December 2026: an idea of Jayrambati, not a record of the place. The saint is seen from behind and has no face. The sari over her head was painted on 27 December 2026, after her photographs."
+  },
+  "/art/rooms/jayrambati-night-3.webp": {
+    "width": 1774,
+    "height": 887,
+    "alt": "A painting of Sarada Devi from behind, the end of her white sari drawn over her head, sitting under a mango tree and looking over the pond to the thatched cottages of Jayrambati",
+    "kind": "scene",
+    "focus": { "x": 72, "y": 55 },
+    "note": "Painted for this site with an image model on 26 December 2026: an idea of Jayrambati, not a record of the place. The saint is seen from behind and has no face. The sari over her head was painted on 27 December 2026, after her photographs."
   }
 }
