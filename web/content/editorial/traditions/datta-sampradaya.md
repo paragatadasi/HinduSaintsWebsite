@@ -6,14 +6,14 @@ ground: night
 summary: "In Dattatreya, devotees worship Brahma, Vishnu and Shiva as one. He is the first Guru of this tradition: he learned from everyone and everything, and many saints are believed to be his incarnations."
 saints: [dattatreya-girnar, sripada-srivallabha, sri-narasimha-saraswati, sri-rang-avadhoot, vasudevananda-saraswati, sri-ballapa-maharaj, sri-shankar-maharaj, sri-pant-maharaj, sri-gajanan-maharaj, sri-jnaneshwar-hari-katkar-maharaj, sri-mahadaba-patil-maharaj, sri-vidhyanand-maharaj, sri-sri-sri-dattaguru-sadananda-maharaj, sri-sri-sri-swami-awadhootananda-saraswathi-maharaj, sri-vitthalananda-saraswati, janardan-swami, sri-eknath-maharaj]
 sources:
+  - title: Hindu Saints, 23 December 2026
+    href: https://www.instagram.com/p/DhSvn3Smv1M/
   - title: Hindu Saints, 21 August 2026
     href: https://www.instagram.com/reel/DcTmdwMNbtv/
   - title: Hindu Saints, 6 October 2026
     href: https://www.instagram.com/p/DeJ1NQODVAy/
   - title: Hindu Saints, 8 October 2026
     href: https://www.instagram.com/p/DeOpYK7DQm1/
-  - title: Hindu Saints, 23 December 2026
-    href: https://www.instagram.com/p/DhSvn3Smv1M/
   - title: Dattatreya, Wikipedia
     href: https://en.wikipedia.org/wiki/Dattatreya
   - title: Narsobawadi, Wikipedia

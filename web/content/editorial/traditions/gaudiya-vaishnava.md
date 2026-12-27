@@ -8,12 +8,12 @@ summary: Gaudiya Vaishnavas come together to dance and sing the names of Krishna
 saints: [sri-chaitanya-mahaprabhu, rupa-goswami, sri-gauranga-das-babaji, sri-kuladananda-brahmachari, sri-vijay-krishna-goswami, sri-yogmaya-devi, sri-radha-raman-charan-das, sri-haridas-thakur, sri-nityananda-prabhu, sri-vishnupriya-devi, swarupa-damodara-goswami, lokanath-goswami, sri-gopala-bhatta-goswami, sri-madhu-pandit-goswami, sri-srinivasa-acharya, sri-swami-bon-maharaj-2, sri-jagad-bandhu-sundar, sri-lalita-sakhi-dasi, rajarshi-banamali-roy, shri-ballabh-lal-dev, sri-murari-das-babaji]
 places: [vraj, puri]
 sources:
+  - title: Hindu Saints, 29 October 2026
+    href: https://www.instagram.com/p/DfEplYGjb94/
   - title: Hindu Saints, 3 September 2026
     href: https://www.instagram.com/p/Dc07hNujeQA/
   - title: Hindu Saints, 9 September 2026
     href: https://www.instagram.com/p/DdDpOqIlo8P/
-  - title: Hindu Saints, 29 October 2026
-    href: https://www.instagram.com/p/DfEplYGjb94/
   - title: Hindu Saints, 20 November 2026
     href: https://www.instagram.com/p/Df9TVELlvHu/
   - title: Caitanya, Encyclopedia.com

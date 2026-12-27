@@ -15,4 +15,5 @@ lifeTitle: "His *life*"
 source:
   title: Hindu Saints, 3 September 2026
   href: https://www.instagram.com/reel/Dc0BQN-IHK3/
+post: source
 ---

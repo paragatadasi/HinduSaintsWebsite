@@ -86,7 +86,13 @@ the name of that saint. If the essay tells of several, it says who they are toge
 Where a text rests on more than one source, `sources` is a list of them, beside or instead of `source`. `by` says who wrote
 or published it, and `part` what it is for: "Under the neem tree" for a chapter, "Picture" for the picture. One or two stand
 below the text in a quiet line each, and three or more in a list. A post or a page of our own stays in the file as well, so that
-we know where a text comes from, but no page names it (`lib/sources.ts`).
+we know where a text comes from, but no page names it as a source (`lib/sources.ts`).
+
+The sign of Instagram in the opening of a page leads to such a post (`lib/library/posts.ts`): of a story, an essay, a collection
+or a pilgrimage to its `source`, of a place or a tradition to the first post among its `sources`. So the one that tells most about it
+stands first there. A saint has the newest post that the archive files under them. Where it files none, but the `source` of the
+note is a post about this saint, and not one that only names them, the note says `post: source`. Never make up an address: open
+the post, and copy the one it has.
 
 A place shows its `summary` at once, and the text below it only when its `status` is `published`, on the preview as well.
 

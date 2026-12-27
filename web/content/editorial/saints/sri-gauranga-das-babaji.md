@@ -9,4 +9,5 @@ lifeTitle: "His *life*"
 source:
   title: Hindu Saints, 27 July 2026
   href: https://www.instagram.com/p/DbTBJg-DVgA/
+post: source
 ---

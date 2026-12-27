@@ -6,10 +6,10 @@ picture: /art/prints/vrindavan.webp
 ground: ochre
 summary: Once a forest, now a town of temples on the Yamuna. Devotees believe that Krishna danced here with the cowherd girls, and people greet each other with the name of Radha.
 sources:
-  - title: Hindu Saints, 15 June 2026
-    href: https://www.instagram.com/p/DZnBiecG46n/
   - title: Hindu Saints, 1 September 2026
     href: https://www.instagram.com/p/DcvrSbnjQyb/
+  - title: Hindu Saints, 15 June 2026
+    href: https://www.instagram.com/p/DZnBiecG46n/
   - title: Hindu Saints, 6 November 2026
     href: https://www.instagram.com/p/DfY5unrDZhn/
   - title: Hindu Saints, 8 November 2026

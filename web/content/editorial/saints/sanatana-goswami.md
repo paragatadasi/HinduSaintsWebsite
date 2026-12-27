@@ -31,6 +31,7 @@ source:
   title: Hindu Saints, 31 October 2026
   href: "https://www.instagram.com/p/DfJhLZFDftR/"
   note: The carousel, lightly edited
+post: source
 sources:
   - title: Chaitanya Charitamrita, Madhya-lila 20 (Vedabase)
     href: https://vedabase.io/en/library/cc/madhya/20/

@@ -11,6 +11,7 @@ source:
   title: Hindu Saints, 16 September 2026
   href: https://www.instagram.com/p/DdWVYCRlsa-/
   note: The life is from this carousel, lightly edited, the summary from the one of 17 September
+post: source
 ---
 
 ## A Child from Ganesha

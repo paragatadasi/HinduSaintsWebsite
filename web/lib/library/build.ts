@@ -13,6 +13,7 @@ import { EXPERIENCES } from "./experiences";
 import { readShelves } from "./files";
 import { toBeginWith } from "./order";
 import { linkerFor, type Named } from "./people";
+import { postAbout, postOf } from "./posts";
 import type { Around, Circle, Collection, Essay, Gathering, Line, Pilgrimage, Place, Profile, Reading, Ref, Relation, Saint, Story, Text, Tradition } from "./records";
 import type { DateOf, Ground, Picture, RelationKind, Source } from "./schema";
 import { sittingOf, type Sitting } from "./sitting";
@@ -269,6 +270,14 @@ export function buildLibrary(drafts = isPreview, { archive, editorial, art: desc
     note.stops.forEach((stop, index) => (pilgrimage.stops[index].echoes = pick(lines, stop.echoes)));
   }
 
+  // The post of ours each page grew out of, by the address of the page.
+  const cameFrom = (shelf: string, from: Iterable<{ slug: string; source?: Source; sources: Source[] }>) => [...from].map((one) => [`/${shelf}/${one.slug}`, postOf(one)] as const);
+  const posts = new Map<string, string | undefined>([
+    ...[...saints.keys()].map((slug) => [`/saints/${slug}`, postAbout(slug, archive.posts, notes.get(slug))] as const),
+    ...cameFrom("stories", shown(editorial.stories)), ...cameFrom("journal", shown(editorial.journal)), ...cameFrom("collections", shown(editorial.collections)),
+    ...cameFrom("places", placeNotes.values()), ...cameFrom("traditions", traditionNotes.values()), ...cameFrom("experiences", shown(editorial.pilgrimages))
+  ]);
+
   const relations = relationsOf(saints, archive.saints, shown(editorial.relations));
   // Nobody stands in the sky without a thread. A circle waits until everybody in it is connected with somebody else in it on this stage.
   const isWoven = (members: string[]) => { const inside = new Set(relations.filter(({ between }) => between.every((slug) => members.includes(slug))).flatMap(({ between }) => between)); return members.every((slug) => inside.has(slug)); };
@@ -276,7 +285,7 @@ export function buildLibrary(drafts = isPreview, { archive, editorial, art: desc
 
   const replaced = new Set(Object.values(described).flatMap(({ replaces }) => replaces ?? []));
 
-  return { archive, records, notes, noted: { places: placeNotes, traditions: traditionNotes }, sittings, saints, places, traditions, stories, essays, collections, pilgrimages, relations, circles, lines, art, replaced, text };
+  return { archive, records, notes, noted: { places: placeNotes, traditions: traditionNotes }, sittings, saints, places, traditions, stories, essays, collections, pilgrimages, relations, circles, lines, posts, art, replaced, text };
 }
 
 const lineOf = ({ href, title, kind, ground, picture }: Reading): Line => ({ href, title, over: kind, ground, picture });

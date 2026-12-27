@@ -74,6 +74,9 @@ export const getNetwork = async (): Promise<{ saints: Saint[]; relations: Relati
 /** Any records as quiet lines, for the end of a text. Whoever has no page is left out. */
 export const getLines = async (records: Array<{ href?: string }>): Promise<Line[]> => records.flatMap(({ href }) => (href ? (library().lines.get(href) ?? []) : []));
 
+/** The post of ours that the page at this address grew out of, if there is one (posts.ts). */
+export const getPost = async (href: string) => library().posts.get(href);
+
 /** The address of every record that has a page. */
 export const getAddresses = async () => [...library().lines.keys()];
 

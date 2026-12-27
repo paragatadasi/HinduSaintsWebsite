@@ -171,7 +171,9 @@ export const SaintNote = Origin.extend({
   traditions: z.array(Slug).optional(),
   words: z.array(Words).optional(),
   /** What the profile calls its first chapter: "His *life*", "Her *life*". Without it, "The *life*": nobody guesses. */
-  lifeTitle: Title.optional()
+  lifeTitle: Title.optional(),
+  /** Says that `source` is a post of ours about this saint, and not one that only names them. For whoever has no post in the archive (posts.ts). */
+  post: z.literal("source").optional()
 });
 
 export const Film = z.object({

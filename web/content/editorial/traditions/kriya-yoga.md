@@ -8,10 +8,10 @@ summary: "*Kriya* is Sanskrit for action. Kriya Yoga is the yoga of action with 
 saints: [mahavatar-kriya-babaji, sri-lahiri-mahasaya, sri-swami-dharmaraj-bharati-mouni-baba]
 places: [amarnath]
 sources:
-  - title: Hindu Saints, 13 June 2026
-    href: https://www.instagram.com/p/DZg3ga4jDxv/
   - title: Hindu Saints, 24 November 2026
     href: https://www.instagram.com/p/DgH01I-DXl3/
+  - title: Hindu Saints, 13 June 2026
+    href: https://www.instagram.com/p/DZg3ga4jDxv/
   - title: Hindu Saints, 26 November 2026
     href: https://www.instagram.com/p/DgNEhjdCO2i/
   - title: Kriya Yoga school, Wikipedia
