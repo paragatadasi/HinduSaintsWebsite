@@ -7,10 +7,10 @@ What came up while building, for the people who can answer it. A slug leads to i
 
 ### Before a draft is published
 
-The team approved the profiles and the connections on 25 December 2026. Since the 26th it has approved 24 stories (25 now, since
-one of Karmabai became two), 3 films, 13 essays, 3 collections, one pilgrimage, 25 places, 8 traditions, 17 circles, 25
-sayings, and the lives of five Sikh Gurus and of Sanatana Goswami.
-Still drafts: 36 stories, 7 films, 15 essays, 10 collections, 1 pilgrimage, 3 places, 5 traditions and 1 circle, and the
+The team approved the profiles and the connections on 25 December 2026. Since the 26th it has approved 34 stories, 5 films, 20
+essays, 7 collections, one pilgrimage, 25 places, 8 traditions, 17 circles, 25 sayings, and the lives of five Sikh Gurus and of
+Sanatana Goswami.
+Still drafts: 27 stories, 5 films, 8 essays, 6 collections, 1 pilgrimage, 3 places, 5 traditions and 1 circle, and the
 pictures of 27 more places and 5 more traditions. Other drafts wait in `content/later/`. The echoes of
 `content/editorial/echoes.json` have not been read by the team either.
 
@@ -32,17 +32,15 @@ traditions rest on our posts and on the sources below each text. What has to be 
 on the review page. This concerns more than one text:
 
 - **Translations without a translator, and words without a book.** About forty verses, songs and sayings. A post can leave
-  that open, a website should name them. The longest are the play in `the-cintamani-jewel` and the poems of Andal and Akka
-  Mahadevi. The dialogues of `a-lifetime-of-loving-service` and `at-the-gurus-feet` wait in `content/later/` for the same reason,
+  that open, a website should name them. The longest are the poems of Andal and Akka Mahadevi, and the play in `the-cintamani-jewel`:
+  it was taken from an English *Sri Vidagdha Madhava* of 466 pages, whose translator we do not know. The dialogues of `a-lifetime-of-loving-service` and `at-the-gurus-feet` wait in `content/later/` for the same reason,
   together with the collection on the six Goswamis.
-- **One passage tells of somebody who wants to end their life:** in `the-man-and-his-mission`. The one in the life of
-  `sanatana-goswami` has been approved.
 - **Approved, and a question about a fact is still open:** `disciples-of-mahavatar-babaji` (the dates of Swami Dharamraj do not
   add up),
   `the-ones-who-found-him-in-his-name` (was Krishna Das Babaji initiated as Sadhikananda or as Swadhikarananda Das?),
   `in-the-shelter-of-the-name` (when the prostitute was sent to Haridasa Thakur), and the story `generations-of-grace` (how many
   books there are, and who Master E.K. is), which the team wants to leave as it is for now.
-- **Sivananda or Shivananda,** Kolkata or Calcutta, Vena Bai or Venabai: the texts follow their posts.
+- **Sivananda or Shivananda,** Kolkata or Calcutta: the texts follow their posts.
 - **What our own texts tell in two ways:** how often Morya Gosavi walked to Morgaon, where Chaitanya Mahaprabhu was born, on
   which day Swami Vijnanananda passed away (25 April 1938, not the 5th).
 
@@ -189,7 +187,7 @@ picture has to be found.
 
 - **The posters** of stories, collections and essays were made on 26 and 27 December 2026. 37 of the 112 show a saint: 27
   photographs, four old prints and six paintings or drawings, all of them existing pictures, cut out and printed in one or two
-  inks. Who made those of Akka Mahadevi (`akka-mahadevis-road`) and Vena Bai (`twenty-five-questions`) is not noted, and both may
+  inks. Who made those of Akka Mahadevi (`akka-mahadevis-road`) and Venabai (`twenty-five-questions`) is not noted, and both may
   come from an image model. Ten show God or His companions. Six of these were painted with an image model after our own posts, and
   somebody who knows the murtis should look at them: Jagannath (`karmabais-khichari`), Vitthala (`his-dearest-companion`), Ganesha
   (`tales-from-chinchwad`), Krishna (`the-cintamani-jewel`), Lalita (`the-companions-of-divine-love`) and three friends of Radha
