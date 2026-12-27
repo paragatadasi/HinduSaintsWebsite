@@ -145,12 +145,19 @@ write it into `namesakes.json`: the address of the text, the saint it does not m
 | a story to watch | `film.still` | One picture out of the film, seen before it plays |
 | a story to watch | `film.captions` | Subtitles as WebVTT. A film in which somebody speaks needs them, unless its words are in the picture |
 
+## Relations
+
+`editorial/relations.json` holds what connects two lives: who (`between`), how (`kind`), the `account` in two or three
+sentences, and its `source`. `brief` says the same in at most 60 characters. It is read where a way from one saint to another
+leads over several: *Meher Baba lay down before Sai Baba in Shirdi.* It has to be understood without the account, so it names
+at least one of the two, and it keeps “it is said” where the account does.
+
 ## Circles
 
 `editorial/circles.json` holds the groups that can be chosen in *Lives intertwined*. A profile offers only those the saint
 belongs to. Seen from all lives, each circle with a `heart` is there from the start: the face of that saint, with the title
-of the circle below. `major` makes it one of the few large ones. Everybody in a circle needs a
-connection with somebody else in it.
+of the circle below. `major` makes it one of the few large ones. Everybody in a circle needs a connection with somebody else
+in it. Whoever they are connected with outside of it waits at the edge of the sky, and needs no entry here.
 
 ## A picture
 

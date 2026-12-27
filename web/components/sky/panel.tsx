@@ -1,5 +1,5 @@
 import type { Route } from "next";
-import type { ReactNode } from "react";
+import { useId, type ReactNode } from "react";
 import { Action } from "@/components/actions/action";
 import { Chosen } from "@/components/frame/chosen";
 import { Credit } from "@/components/pictures/credit";
@@ -10,7 +10,7 @@ import { onward, wayBetween, type Ties } from "./network";
 import styles from "./panel.module.css";
 import type { Face } from "./sky";
 import { Thread } from "./thread";
-import { bondWith, KINDS, listed, MEANT, recordedAs } from "./words";
+import { bondWith, inBrief, KINDS, MEANT, recordedAs } from "./words";
 
 /** Somebody there is something to say about. */
 export type Told = Face & {
@@ -54,15 +54,17 @@ export function AllLives({ lives, threads, circles, onList }: { lives: number; t
   );
 }
 
-/** What the lines, the rings and the sizes mean, and the stars where all lives can be seen at once. */
-export function HowToRead({ stars }: { stars: boolean }) {
+/** What the lines, the rings and the sizes mean, the small faces around a circle, and the stars where all lives can be seen at once. */
+export function HowToRead({ circles, stars }: { circles: boolean; stars: boolean }) {
   return (
     <div className={styles.key}>
       <p>Choose a portrait to bring it into the middle, where the red sun is. Faces grow smaller with every step between two lives.</p>
       <ul className={styles.lines}>
         {(Object.keys(KINDS) as RelationKind[]).map((kind) => <li key={kind}><Thread kind={kind} /><span>{KINDS[kind]}{MEANT[kind] && <span className="type-small quiet">{MEANT[kind]}</span>}</span></li>)}
       </ul>
-      {stars && <p>While all lives are seen at once, every star is one of them. Some stand in focus, each for a circle of lives.</p>}
+      <p>Where nothing connects two lives directly, the words beside the sky tell the shortest way between them.</p>
+      {circles && <p>In a circle of lives, its own people stand in focus. The small faces at the edge do not belong to it, but are connected with somebody who does.</p>}
+      {stars && <p>While all lives are seen at once, every star is one of them. The faces stand each for a circle.</p>}
       <p className="quiet">Where somebody stands, and how large, says nothing about their greatness.</p>
     </div>
   );
@@ -82,6 +84,8 @@ type Props = {
   known: Map<string, Told>;
   /** Back to whom somebody came from. */
   onBefore: () => void;
+  /** To somebody on the way, together with whoever is one stop before them. */
+  onStop: (slug: string, before: string) => void;
   /** On a saint's page, for whoever has gone further than one step: back to that saint. */
   homeward?: { name: string; onGo: () => void };
   onChoose: (slug: string) => void;
@@ -91,13 +95,15 @@ type Props = {
 /** So many faces lead on from here at once. Everybody is on the list. */
 const MOST = 3;
 
-/** What connects these two? Beside the sky, in words: the kind of relation, the account, where it comes from, and who is next. */
-export function OneLife({ person, home, before, circle, opening, ties, known, onBefore, homeward, onChoose, onList }: Props) {
+/**
+ * What connects these two? Beside the sky, in words: the kind of relation, the account, and where it comes from. Where
+ * nothing connects them directly, the way that leads over others. And always who is next.
+ */
+export function OneLife({ person, home, before, circle, opening, ties, known, onBefore, onStop, homeward, onChoose, onList }: Props) {
   const near = [...ties.get(person.slug)!.keys()];
-  // No way leads to somebody in another web.
   const way = before && wayBetween(ties, before.slug, person.slug);
   // Whoever has only one connection has it told at once.
-  const other = known.get(way ? way.at(-2)! : near.length === 1 ? near[0] : "");
+  const other = known.get(way?.length === 2 ? way[0] : !before && near.length === 1 ? near[0] : "");
   const relation = other && ties.get(other.slug)!.get(person.slug)!;
   // A circle that was just entered has words of its own.
   const entered = before ? undefined : circle;
@@ -110,7 +116,7 @@ export function OneLife({ person, home, before, circle, opening, ties, known, on
         over={
           <span className={styles.over}>
             {before && <Action arrow="left" tone="accent" onClick={onBefore}><span className="unseen">Back to </span>{before.label}</Action>}
-            {way?.length === 2 && <Thread kind={relation!.kind} />}
+            {before && relation && <Thread kind={relation.kind} />}
             {!before && (entered ? `${entered.saints.length} lives` : person.over)}
           </span>
         }
@@ -122,7 +128,8 @@ export function OneLife({ person, home, before, circle, opening, ties, known, on
         }
       >
         {entered?.note && <p className="type-body">{entered.note}</p>}
-        {way && way.length > 2 && <p className="type-small quiet">The thread from {before!.label} leads through {listed(way.slice(1, -1).map((slug) => known.get(slug)!.label))}.</p>}
+        {way && way.length > 2 && <Way way={way} ties={ties} known={known} onBefore={onBefore} onStop={onStop} />}
+        {before && !way && <p className="type-name accent"><em>No thread is known that leads here from {before.label}.</em></p>}
         {!entered && relation && (
           <>
             <p className="type-name accent"><em>{bondWith(relation, person.slug, other.label)}</em></p>
@@ -130,8 +137,8 @@ export function OneLife({ person, home, before, circle, opening, ties, known, on
             {relation.source && <p className={`type-small ${styles.source}`}>{relation.source.href ? <Action href={relation.source.href} tone="quiet">{relation.source.title}</Action> : relation.source.title}</p>}
           </>
         )}
-        {!entered && !relation?.account && opening && <p className="type-body">{opening}</p>}
-        {(entered || !relation) && <p className="type-name accent"><em>Choose a portrait to follow the thread.</em></p>}
+        {!entered && !relation?.account && !(way && way.length > 2) && opening && <p className="type-body">{opening}</p>}
+        {(entered || (!before && !relation)) && <p className="type-name accent"><em>Choose a portrait to follow the thread.</em></p>}
         {!entered && person.portrait?.credit && <p className="type-small quiet">Portrait: <Credit of={person.portrait} /></p>}
       </Chosen>
       {next.length > 0 && (
@@ -143,6 +150,29 @@ export function OneLife({ person, home, before, circle, opening, ties, known, on
           {near.length > next.length && <li><span className={styles.all}><Action onClick={onList}>All {near.length}<span className="unseen"> connections</span></Action></span></li>}
         </ul>
       )}
+    </div>
+  );
+}
+
+/** The shortest way from one life to another that it is not connected with. Between two faces stand a few words about what connects them. */
+function Way({ way, ties, known, onBefore, onStop }: Pick<Props, "ties" | "known" | "onBefore" | "onStop"> & { way: string[] }) {
+  const title = useId();
+  return (
+    <div className={styles.passage}>
+      <p id={title} className="type-name accent"><em>The way from {known.get(way[0])!.label}</em></p>
+      <ol className={styles.way} aria-labelledby={title}>
+        {way.map((slug, index) => {
+          const { label, portrait } = known.get(slug)!;
+          const next = way[index + 1];
+          const who = <><Medallion portrait={portrait} name={label} ground="night" size="var(--stop)" seen="3rem" /><span className="type-name">{label}</span></>;
+          return (
+            <li key={slug}>
+              {next ? <button type="button" className={styles.stop} onClick={() => (index ? onStop(slug, way[index - 1]) : onBefore())}>{who}</button> : <span className={styles.stop}>{who}</span>}
+              {next && <p className="type-small">{inBrief(ties.get(slug)!.get(next)!)}</p>}
+            </li>
+          );
+        })}
+      </ol>
     </div>
   );
 }

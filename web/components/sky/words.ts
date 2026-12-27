@@ -54,6 +54,9 @@ export function bondWith(relation: Bond, slug: string, other: string): string {
   return `${inOneHousehold(relation, slug) ? "Of one household with" : WITH[relation.kind]} ${other}`;
 }
 
+/** What connects two people in a few words, for a way that leads over several. As long as nobody has found any, it is the kind. */
+export const inBrief = ({ brief, kind }: Pick<Relation, "brief" | "kind">) => brief ?? `${KINDS[kind]}.`;
+
 /** Where a relation is known from as long as nobody has written about it. */
 export function recordedAs(relation: Bond, slug: string): string {
   if (relation.kind === "identification") return "Named in the archive as an incarnation.";

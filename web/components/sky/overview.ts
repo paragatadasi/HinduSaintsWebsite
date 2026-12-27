@@ -55,14 +55,18 @@ export function overview(circles: Shown[], { ties, chart, nameOf }: Pick<Scene, 
 export function linesIn({ places, stars }: Overview, relations: Relation[], who = Object.keys(stars)) {
   const faces = new Map(places.map(({ slug, x, y }): [string, Point] => [slug, [x, y]]));
   const threads = relations.filter(({ between: pair }) => pair.some((slug) => stars[slug])).map(({ between: pair }) => {
-    const [[x, y], [toX, toY]] = pair.map((slug) => stars[slug] ?? faces.get(slug)!).toSorted(([one], [other]) => one - other);
-    return `M${x} ${y}Q${round((x + toX) / 2 - HANG * (toY - y))} ${round((y + toY) / 2 + HANG * (toX - x))} ${toX} ${toY}`;
+    const [from, to] = pair.map((slug) => stars[slug] ?? faces.get(slug)!).toSorted(([one], [other]) => one - other).map(([x, y]) => ({ x, y }));
+    return curve(from, to);
   });
   const ways = new Map<string, number>();
   for (const slug of relations.flatMap(({ between: pair }) => pair)) ways.set(slug, (ways.get(slug) ?? 0) + 1);
   const dots = [[0, 1], [2, 3], [4, Infinity]].map(([least, most]) => who.filter((slug) => stars[slug] && between(least, ways.get(slug) ?? 0, most) === (ways.get(slug) ?? 0)).map((slug) => `M${stars[slug].join(" ")}h.01`).join(""));
   return { threads: threads.join(""), dots };
 }
+
+/** One thread that keeps still. It hangs a little, like all others. */
+export const curve = ({ x, y }: Spot, { x: toX, y: toY }: Spot) => `M${x} ${y}Q${round((x + toX) / 2 - HANG * (toY - y))} ${round((y + toY) / 2 + HANG * (toX - x))} ${toX} ${toY}`;
+type Spot = Pick<Place, "x" | "y">;
 
 /** Everybody keeps the order they have in the chart, from left to right and from top to bottom, and makes room for the others. */
 function seat(boxes: Box[], chart: Chart, height: number) {

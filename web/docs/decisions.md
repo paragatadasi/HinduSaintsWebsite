@@ -104,6 +104,12 @@ Decided by the team on 26 December 2026.
 - **Lives intertwined opens with all lives at once,** as faces for the circles and stars for everybody else. Six saints who
   stand for the largest circles are in focus. A profile offers only the circles this saint belongs to, and none if there
   are none. While fewer than five circles are published, one life stands in the middle from the start, as before.
+- **A circle is a focus, not a filter.** Its own people stand in the light, each with a name. Whoever else they are connected
+  with waits at the edge of the sky, small and dim, on threads as dim as they are, and comes forward when somebody points at
+  either end. Choosing one of them leaves the circle.
+- **Between two lives that nothing connects directly, the words tell the shortest way,** from saint to saint, with a few words
+  at every stop (`brief` in `relations.json`). The whole account of a stop is one touch away. Two lives that are connected have
+  their account, as before.
 - **Dattatreya has two circles:** those whom devotees revere as him, and everybody who belongs to the Datta tradition. The poets
   of bhakti come from all over India, the Alvars, Nayanmars and Varkaris among them.
 - **Where a painting made for this site needs a saint, they are seen from behind.** Dhruv and Lokanath Goswami in the twelve
