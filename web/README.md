@@ -1,4 +1,4 @@
-# Hindu saints, the new website
+# Hindu Saints, the new website
 
 A place to meet the saints of India: 250 lives, the places and traditions that hold them, and the stories people still
 tell about them. It is built from the design study of December 2026 (`saints-testing`), from scratch, on

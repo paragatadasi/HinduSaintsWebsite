@@ -11,7 +11,7 @@ import styles from "./site-footer.module.css";
 const WAYS: Array<{ title: string; to: Array<[label: string, href: string]> }> = [
   { title: "Discover", to: [["Saints", "/saints"], ["Traditions", "/traditions"], ["Map", "/map"], ["Experiences", "/experiences"]] },
   { title: "Read", to: [["Stories", "/stories"], ["Journal", "/journal"], ["Search", "/search"]] },
-  { title: SITE.name, to: [["About", "/about"], ["Instagram", SITE.instagram], ["Contact us", SITE.contact], ["Encounter a saint", "/encounter"]] }
+  { title: SITE.name, to: [["About", "/about"], ["Instagram", SITE.instagram], ["Contact us", SITE.contact]] }
 ];
 
 /** Ends every page: who we are, everything there is, and what the law asks for. */
@@ -35,7 +35,7 @@ export function SiteFooter() {
       <div className={styles.legal}>
         <p className="type-small quiet">© {SITE.year} {SITE.company}. All rights reserved.</p>
         <Action href={SITE.imprint} tone="quiet">Imprint</Action>
-        <Action href={SITE.privacy} tone="quiet">Privacy policy</Action>
+        <Action href={SITE.privacy} tone="quiet">Privacy Policy</Action>
         <CookieSettings />
       </div>
     </footer>
