@@ -2332,6 +2332,14 @@
     "focus": { "x": 50, "y": 14 },
     "note": "Painted for this site with an image model on 26 December 2026. No saint is portrayed."
   },
+  "/art/posters/essays/the-sweetest-service.webp": {
+    "width": 1200,
+    "height": 1800,
+    "alt": "Two tiger cubs play with each other.",
+    "kind": "scene",
+    "focus": { "x": 50, "y": 32 },
+    "note": "Painted for this site with an image model on 26 December 2026. No saint is portrayed."
+  },
   "/art/posters/essays/the-teachings-of-radharamana-charan-das.webp": {
     "width": 1200,
     "height": 1800,
@@ -3615,13 +3623,5 @@
     "origin": "https://commons.wikimedia.org/wiki/File:Raja_Ravi_Varma_-_Dattatreya.jpg",
     "focus": { "x": 50, "y": 20 },
     "note": "Cut out of its background and printed in one ink on 27 December 2026. Nothing about the person was changed."
-  },
-  "/art/posters/essays/the-sweetest-service-2.webp": {
-    "width": 1200,
-    "height": 1800,
-    "alt": "Samarth Ramdas, with long hair, a beard and a tilak on his forehead, looks up. Painting.",
-    "kind": "painting",
-    "focus": { "x": 50, "y": 28 },
-    "note": "From the archive of hindusaints.org. Cut out of its background and printed in one ink on 27 December 2026. Nothing about the person was changed."
   }
 }

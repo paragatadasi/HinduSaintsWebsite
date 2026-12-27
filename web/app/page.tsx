@@ -7,7 +7,7 @@ import { Picture } from "@/components/pictures/picture";
 import { Poster } from "@/components/pictures/poster";
 import { Lean } from "@/components/type/lean";
 import { SectionHead } from "@/components/type/section-head";
-import { assorted, inTurn } from "@/lib/design/assortment";
+import { assorted, firstFew } from "@/lib/design/assortment";
 import { HOURS } from "@/lib/design/landscape";
 import { plain } from "@/lib/design/titles";
 import { getArt, getCollections, getEssays, getExperiences, getFan, getStories, type Experience, type Reading, type Story } from "@/lib/library";
@@ -79,7 +79,7 @@ export default async function HomePage() {
         <Band>
           <SectionHead title="From the *Journal*"><Action href="/journal" tone="accent">All essays</Action></SectionHead>
           <ul className="wall-posters">
-            {inTurn(essays, 4).map((essay) => <li key={essay.slug}><Morph of="reading" slug={essay.slug}><Poster reading={essay} /></Morph></li>)}
+            {firstFew(essays, 4).map((essay) => <li key={essay.slug}><Morph of="reading" slug={essay.slug}><Poster reading={essay} /></Morph></li>)}
           </ul>
         </Band>
       )}

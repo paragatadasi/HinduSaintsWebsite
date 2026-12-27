@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { existsSync, readFileSync } from "node:fs";
 import { test } from "node:test";
 import type { PosterGround } from "@/lib/library/schema";
-import { assorted, inTurn } from "./assortment";
+import { assorted, firstFew } from "./assortment";
 import { endOfFace, FRAMINGS, framePicture, liftOf } from "./framing";
 import { GROUND_COLOURS, GROUNDS, inkMatrix, PAPER, toneMatrix } from "./grounds";
 import { arrangeName, leaningName } from "./names";
@@ -72,17 +72,18 @@ test("in an endless row of posters no two neighbours have the same colour", () =
   assert.equal(mixed("vermilion clay sky plum").join(" ").match(/vermilion clay|clay vermilion/), null);
 });
 
-test("of many posters the first few show a face and a thing in turn, and whoever came first stays first", () => {
-  const first = (posters: string, most = 4) => inTurn(posters.split(" ").map((name) => {
+test("of many posters the first few stay as they came, and one of them shows a face", () => {
+  const first = (posters: string, most = 4) => firstFew(posters.split(" ").map((name) => {
     const [kind, ground = "parchment"] = name.split(":");
     return { name, ground: ground as PosterGround, picture: { kind: kind === "face" ? "photograph" as const : "scene" as const } };
   }), most).map(({ name }) => name).join(" ");
-  assert.equal(first("brick:clay moon:indigo scarf face:petrol lamp face:rose"), "brick:clay face:petrol scarf face:rose");
-  assert.equal(first("face face face lamp"), "face lamp face face");
+  assert.equal(first("face:vermilion moon:petrol tigers:rose lamp:sky face:plum"), "face:vermilion moon:petrol tigers:rose lamp:sky");
+  assert.equal(first("brick:clay moon:indigo scarf:rose lamp:petrol face:marigold"), "brick:clay moon:indigo scarf:rose face:marigold");
   assert.deepEqual([first("brick moon"), first("face"), first("brick moon scarf", 2)], ["brick moon", "face", "brick moon"]);
-  // Who looks like the neighbour waits for the next turn, as long as somebody else can come.
-  assert.equal(first("scarf:petrol face:sky cobra:forest face:plum"), "scarf:petrol face:plum cobra:forest face:sky");
-  assert.deepEqual(inTurn([], 4), []);
+  // Who looks like the neighbour comes one place later, as long as somebody else can go first.
+  assert.equal(first("moon:petrol lamp:sky tigers:rose face:clay"), "moon:petrol tigers:rose lamp:sky face:clay");
+  assert.equal(first("moon:petrol lamp:sky"), "moon:petrol lamp:sky");
+  assert.deepEqual(firstFew([], 4), []);
 });
 
 test("a window never leaves the picture and keeps its proportions", () => {

@@ -9,7 +9,8 @@ the team said later, then the prototype and its notes, then the first brief.
 - **Six ways in:** Saints, Stories, Traditions, Map, Experiences, About. Search beside them. The Journal is in the footer, on
   Home and in Stories. Header and footer are ivory.
 - **Home** begins with the ghats at sunrise and the fan of all saints. Collections turn like a wheel, stories run straight, and
-  the page ends with the Journal: four essays, whose posters show a saint and a thing in turn. Nothing is quoted there.
+  the page ends with the Journal: the four newest essays, at least one of them with a saint on its poster. Nothing is quoted
+  there.
 - **All saints are in the fan on Home and Saints,** as in the museum. Seven who greet lie around the front, so it always opens
   alike, and everybody else lies behind them by chance, in a new order for each visit. *Encounter a saint* leafs through seven to
   eleven cards and opens the page of whoever comes to lie in front. So it can lead to anybody in the library. A second press
