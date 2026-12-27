@@ -58,6 +58,12 @@
   object-fit: cover;
 }
 
+/* The words of a page that lie on the growing picture come in above it, once those of the card are gone. */
+::view-transition-new(.morph):only-child {
+  animation-duration: var(--quick);
+  animation-delay: var(--quick);
+}
+
 @media (prefers-reduced-motion: reduce) {
   ::view-transition-group(*),
   ::view-transition-old(*),

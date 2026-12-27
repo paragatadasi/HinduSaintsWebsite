@@ -95,6 +95,9 @@ somebody else's words, and never write "coming soon".
 - **A record morphs once on a page.** Two `<Morph>` of the same record have one name, and the change to another page fails.
   Where it stands a second time, leave `<Morph>` out, or give it a name of its own that the other page knows as well, like the
   cards of the fan (`of="fan"`).
+- **What grows into a page is the picture as it stands there.** `<Morph>` goes around the element with the soft edge, not into
+  it, or the edge jumps in at the end. Words that lie on the picture are a second element in the same `<Morph>` and come in
+  above it (`<PosterOpening>`). Outside, the picture covers them until it has arrived.
 - `next dev` loads nothing ahead. Judge speed and the growing covers only with `npm run build && npm start`.
 - `searchParams`, `cookies()` and anything random need `<Suspense>` around them. Everything else is built once.
 - There are no route options such as `dynamic` or `revalidate` in this setup. They break the build.
