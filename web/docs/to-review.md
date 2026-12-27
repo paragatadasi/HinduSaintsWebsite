@@ -77,7 +77,9 @@ the review page, each with everybody who belongs to it:
 The archive names few members, and often not the founder. On 27 December 2026, 117 memberships were added in 19 traditions, each
 because our own text, an approved connection or circle, or a source says so (`saints` in the note of a tradition, `traditions` in
 the note of a saint). *Sri Sampradaya* went into *Sri Vaishnava*. Everybody who is new stands on the team's review page with the
-reason, under "Who belongs where". The team still has to decide:
+reason, under "Who belongs where". With the team's yes, 87 of them went into the CMS on the same day, none as the saint's main
+tradition. The CMS lacks the others: it has no *Ramakrishna Order*, and no entry for people who are only known by name here. The
+team still has to decide:
 
 - **Traditions that may be one:** Akhil Bharat Jaiguri and Jaiguru Sampradaya, both founded by Sitaramdas Omkarnath. Nath
   Tradition, Sarla Bet Nath Tradition and Nath Sampradaya.
