@@ -7,6 +7,7 @@ import { useEffect, useId, useLayoutEffect, useMemo, useRef, useState, type Keyb
 import { flushSync } from "react-dom";
 import { PageLink } from "@/components/actions/page-link";
 import { SearchField } from "@/components/actions/search-field";
+import { Tip } from "@/components/actions/tip";
 import { Icon } from "@/components/icon";
 import { markPage } from "@/lib/design/mark-page";
 import { largeField } from "./large-field";
@@ -191,7 +192,6 @@ export function SearchBar({ className }: { className: string }) {
           ref={sign}
           type={open ? "button" : "submit"}
           className={clsx(className, styles.sign)}
-          data-tip={open ? undefined : "Search"}
           aria-label={open ? "Close the search" : "Search"}
           onPointerEnter={({ pointerType }) => { if (pointerType !== "touch") rest.current = setTimeout(reach, REST); }}
           onPointerLeave={() => clearTimeout(rest.current)}
@@ -205,6 +205,7 @@ export function SearchBar({ className }: { className: string }) {
         >
           <Icon name="search" />
           <Icon name="close" />
+          {!open && <Tip end>Search</Tip>}
         </button>
         {answers && (
           <div ref={list} className={styles.answers}>

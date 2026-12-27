@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { PageTools } from "@/components/actions/page-tools";
 import { Morph } from "@/components/pictures/morph";
 import { Lean } from "@/components/type/lean";
 import { widestWord } from "@/lib/design/titles";
@@ -7,6 +8,8 @@ import type { Ground } from "@/lib/library/schema";
 import styles from "./hero.module.css";
 
 type Props = {
+  /** The address of the page. Its tools need it. */
+  href: string;
   title: string;
   ground: Ground;
   /** <Crop framing="opening"> for a person, <Picture fill> for everything else. It sinks into the ground beside the words. */
@@ -18,12 +21,12 @@ type Props = {
   lead?: string;
   /** One word for each, and where it leads: Place, Tradition. */
   facts?: Array<{ label: string; value: ReactNode }>;
-  /** What to do first. */
+  /** What to do first. The tools of the page follow. */
   children?: ReactNode;
 };
 
 /** The opening of a record: a saint, a place, a tradition, a collection. One composition for all of them. */
-export function Hero({ title, ground, picture, grows, over, lead, facts = [], children }: Props) {
+export function Hero({ href, title, ground, picture, grows, over, lead, facts = [], children }: Props) {
   const sunk = picture && <div className={styles.picture}>{picture}</div>;
   return (
     <header className={styles.hero} data-ground={ground}>
@@ -37,7 +40,7 @@ export function Hero({ title, ground, picture, grows, over, lead, facts = [], ch
             {facts.map(({ label, value }) => <div key={label}><dt className="type-small">{label}</dt><dd className="type-action">{value}</dd></div>)}
           </dl>
         )}
-        {children && <div className={styles.actions}>{children}</div>}
+        <PageTools bare href={href}>{children}</PageTools>
       </div>
     </header>
   );

@@ -47,8 +47,9 @@
   margin-right: 0.7em;
 }
 
-.actions:empty {
-  display: none;
+.tools {
+  --along: center;
+  justify-self: stretch;
 }
 
 @media (width >= 720px) {
@@ -70,5 +71,9 @@
 
   .picture + .words > .over {
     justify-content: start;
+  }
+
+  .picture + .words > .tools {
+    --along: start;
   }
 }

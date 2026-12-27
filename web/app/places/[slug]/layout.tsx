@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Save } from "@/components/actions/save";
-import { InvitesFeedback } from "@/components/feedback/invites-feedback";
 import { PrintOpening } from "@/components/frame/print-opening";
 import { Ribbon } from "@/components/frame/ribbon";
 import { partsOf } from "@/components/gathering/parts";
@@ -33,6 +32,7 @@ export default async function PlaceLayout({ params, children }: LayoutProps<"/pl
     <>
       <PrintOpening
         slug={slug}
+        href={href}
         title={title}
         ground={ground}
         picture={picture}
@@ -44,7 +44,6 @@ export default async function PlaceLayout({ params, children }: LayoutProps<"/pl
         <Save item={{ href, title, kind: "Place" }} />
       </PrintOpening>
       <Ribbon base={href} name={title} parts={partsOf(gathering)}>{children}</Ribbon>
-      <InvitesFeedback href={href} />
       {draft && <DraftMark />}
     </>
   );

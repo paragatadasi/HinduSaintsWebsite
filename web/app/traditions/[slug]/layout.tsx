@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Save } from "@/components/actions/save";
-import { InvitesFeedback } from "@/components/feedback/invites-feedback";
 import { PrintOpening } from "@/components/frame/print-opening";
 import { Ribbon } from "@/components/frame/ribbon";
 import { partsOf } from "@/components/gathering/parts";
@@ -27,11 +26,10 @@ export default async function TraditionLayout({ params, children }: LayoutProps<
   const { href, name, over, ground, picture, summary, draft } = tradition;
   return (
     <>
-      <PrintOpening slug={slug} title={name} ground={ground} picture={picture} among={{ href: "/traditions", words: "Traditions" }} over={over} lead={summary}>
+      <PrintOpening slug={slug} href={href} title={name} ground={ground} picture={picture} among={{ href: "/traditions", words: "Traditions" }} over={over} lead={summary}>
         <Save item={{ href, title: name, kind: "Tradition" }} />
       </PrintOpening>
       <Ribbon base={href} name={name} parts={partsOf(gathering)}>{children}</Ribbon>
-      <InvitesFeedback href={href} />
       {draft && <DraftMark />}
     </>
   );

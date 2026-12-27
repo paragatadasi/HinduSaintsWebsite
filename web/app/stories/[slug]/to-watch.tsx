@@ -1,4 +1,5 @@
 import { Action } from "@/components/actions/action";
+import { PageTools } from "@/components/actions/page-tools";
 import { Save } from "@/components/actions/save";
 import { Band } from "@/components/frame/band";
 import { Film } from "@/components/pictures/film";
@@ -37,10 +38,10 @@ export function ToWatch({ story, film }: { story: Story; film: FilmRecord }) {
             </div>
             <div className={styles.caption}>
               <Prose text={text} />
-              <div className={styles.actions}>
+              <PageTools href={href}>
                 <Action href="/stories#watch" line>More to watch</Action>
                 <Save item={{ href, title, kind }} />
-              </div>
+              </PageTools>
               <Sources sources={sources} />
             </div>
           </div>

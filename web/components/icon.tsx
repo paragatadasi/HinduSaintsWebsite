@@ -15,8 +15,11 @@ const DRAWINGS = {
   "arrow-down": { box: "0 0 14 20", draw: <path d="M7 1v17M1.5 12.5L7 18l5.5-5.5" /> },
   "arrow-out": { box: "0 0 16 16", draw: <path d="M3 13L13 3M5 3h8v8" /> },
   check: { box: "0 0 16 16", draw: <path d="M2.5 8.5l3.7 4L13.5 3.5" /> },
-  /** Somebody says something about this page. */
-  speech: { box: "0 0 24 24", draw: <path d="M12 4.2c4.9 0 8.6 3 8.6 7s-3.7 7-8.6 7c-1.2 0-2.3-.2-3.3-.5L4.3 19.8l1.2-3.7c-1.3-1.2-2.1-2.9-2.1-4.9 0-4 3.7-7 8.6-7ZM8.4 9.9h7.2M8.4 12.8h4.4" /> },
+  /** The tools of a page (components/actions/page-tools.tsx): to send it on, to copy its address, to say something about it, and to see our post. */
+  share: { box: "0 0 24 24", draw: <path d="M13.2 5.1L21 11.5l-7.8 6.4v-3.7c-4.5 0-7.7 1.2-10.2 4.7.6-5.6 4-9.5 10.2-10.1Z" /> },
+  link: { box: "0 0 24 24", draw: <path transform="rotate(-45 12 12)" d="M14.6 7.6h2.6a4.4 4.4 0 0 1 0 8.8h-2.6M9.4 16.4H6.8a4.4 4.4 0 0 1 0-8.8h2.6M8.6 12h6.8" /> },
+  speech: { box: "0 0 24 24", draw: <path d="M5.1 15.9A8.2 8.2 0 1 1 8.9 19.2L3.6 20.6Z" /> },
+  instagram: { box: "0 0 24 24", draw: <><rect x="3.9" y="3.9" width="16.2" height="16.2" rx="4.6" /><circle cx="12" cy="12" r="3.75" /><path d="M16.6 7.4h.01" strokeWidth="2.1" /></> },
   search: { box: "0 0 24 24", draw: <><circle cx="10.5" cy="10.5" r="7.5" /><path d="M16 16l6 6" /></> },
   bookmark: { box: "0 0 24 24", draw: <path d="M5 4a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v17l-7-4.5L5 21Z" /> },
   "bookmark-filled": { box: "0 0 24 24", filled: true, draw: <path d="M5 4a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v17l-7-4.5L5 21Z" /> },

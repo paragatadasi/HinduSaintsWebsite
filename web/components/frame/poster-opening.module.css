@@ -72,20 +72,8 @@
 }
 
 .lead,
-.actions {
+.tools {
   margin-inline: 7vw;
-}
-
-.actions {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0 var(--space-5);
-}
-
-/* Some openings offer nothing but to save them, and My Journey can be switched off. */
-.actions:empty {
-  display: none;
 }
 
 /* On a laptop the words have a column of their own. The picture is as high as the opening and sinks into it to the left. */
@@ -142,8 +130,12 @@
     color: var(--quiet);
   }
 
-  .lead,
-  .actions {
+  .lead {
     margin-inline: 0;
+  }
+
+  /* On a tablet the column is narrow. Their words may reach a little way into the soft edge of the picture. */
+  .tools {
+    margin-inline: 0 calc(-0.12 * var(--column));
   }
 }
