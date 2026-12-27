@@ -99,6 +99,19 @@ class Gallery(val stage: Stage) {
         under = -1
     }
 
+    /** Fetches the first cover of the resting screen before it is needed. True when it is there. */
+    fun expect() = home.expect()
+
+    /** The resting screen, at once. */
+    fun sleep() {
+        arrange(View.HOME, instantly = true)
+        previous = null
+        home.sleep()
+        rest.set(1f)
+    }
+
+    private val home get() = arrangements.getValue(View.HOME) as Wheel
+
     /** Shows whom somebody was looking for there. */
     fun point(stop: Stop.Gallery) {
         show(stop)

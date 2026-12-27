@@ -103,6 +103,16 @@ class Wheel(gallery: Gallery) : Arrangement(gallery) {
 
     fun spin(by: Int) = fan.spin(by)
 
+    fun expect(): Boolean = fan.members.getOrNull(fan.front)?.let(poster::prepare) != false
+
+    /** The resting screen begins with the card in front, whatever was going on. */
+    fun sleep() {
+        fan.arrive()
+        since = 0f
+        bound = false
+        mosaic.end()
+    }
+
     override fun place(saint: Int, spot: Spot) = rest(spot)
     override fun delay(saint: Int) = 0f
     override fun origin(saint: Saint) = fan.origin(saint)
@@ -132,7 +142,7 @@ class Wheel(gallery: Gallery) : Arrangement(gallery) {
         Frame.drift()
         val saint = fan.members.getOrNull(fan.front)
         if (since > 1f) {
-            fan.following?.let(poster::prepare)
+            fan.following?.let { poster.prepare(it) }
             if (!fan.moving) saint?.let(mosaic::prepare)
         }
         if (since > STAY && !(saint != null && mosaic.begin(saint))) {

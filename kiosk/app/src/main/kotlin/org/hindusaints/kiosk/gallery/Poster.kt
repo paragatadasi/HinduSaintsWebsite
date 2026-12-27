@@ -28,9 +28,11 @@ class Poster(private val stage: Stage) {
     private fun invite(saint: Saint): String = if (saint.index % 2 == 0) Words[R.string.touch] else invitations[saint.index / 2 % invitations.size]
     private val low get() = Screen.height - 1920f
 
-    fun prepare(saint: Saint) {
-        stage.images.get(Look.HERO, saint.portrait)
-        stage.images.get(Look.WORDS, saint.id)
+    /** True when picture and words are there. */
+    fun prepare(saint: Saint): Boolean {
+        val picture = stage.images.get(Look.HERO, saint.portrait)
+        val words = stage.images.get(Look.WORDS, saint.id)
+        return words != null && (picture != null || saint.portrait == null)
     }
 
     /** [rest] is 1 for the whole screen and 0 for the card. [breath] lets the picture come very slowly closer. [said] is how clearly the words show, and without [picture] there is nothing else. */

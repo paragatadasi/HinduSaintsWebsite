@@ -34,6 +34,9 @@ class MainActivity : Activity() {
 
     /** New content is on the tablet and waits for the screen to rest. */
     private var fresh = false
+
+    /** Read already, for the moment when the screen comes to rest. */
+    private var waiting: KioskApp.Loaded? = null
     private val clock = Handler(Looper.getMainLooper())
 
     private val tick = object : Runnable {
@@ -62,7 +65,16 @@ class MainActivity : Activity() {
         BackGesture.listen(this, stage)
         stage.onVisitor = { here ->
             app.sync.visitor = here
-            if (!here && fresh) refresh()
+            val loaded = waiting
+            if (!here) if (loaded != null) put(loaded) else if (fresh) refresh()
+        }
+        // New data is read while the question stands, so it is there when the screen comes to rest.
+        stage.onQuestion = { asked ->
+            if (asked && fresh) refresh()
+            if (!asked && waiting != null) {
+                waiting = null
+                fresh = true
+            }
         }
         stage.onStaff = { startActivityForResult(Intent(this, StaffActivity::class.java), STAFF) }
         app.sync.onImport = {
@@ -91,18 +103,21 @@ class MainActivity : Activity() {
         app.load { loaded ->
             when {
                 loaded == null -> explain(app.sync.state)
-                stage.archive != null && !stage.resting -> fresh = true
-                else -> {
-                    app.shown = loaded.archive
-                    val first = stage.archive == null
-                    stage.show(loaded.archive, loaded.atlas, loaded.covers, loaded.site)
-                    app.sync.tidy(loaded.archive)
-                    // kiosk/dev.mjs waits for this line.
-                    if (BuildConfig.DEBUG) Log.i("Kiosk", "showing ${loaded.archive.saints.size} saints")
-                    if (BuildConfig.DEBUG && first) visit(intent)
-                }
+                stage.archive != null && !stage.resting -> if (stage.asking) waiting = loaded else fresh = true
+                else -> put(loaded)
             }
         }
+    }
+
+    private fun put(loaded: KioskApp.Loaded) {
+        waiting = null
+        app.shown = loaded.archive
+        val first = stage.archive == null
+        stage.show(loaded.archive, loaded.atlas, loaded.covers, loaded.site)
+        app.sync.tidy(loaded.archive)
+        // kiosk/dev.mjs waits for this line.
+        if (BuildConfig.DEBUG) Log.i("Kiosk", "showing ${loaded.archive.saints.size} saints")
+        if (BuildConfig.DEBUG && first) visit(intent)
     }
 
     /** Only a tablet without any content has something to explain. */

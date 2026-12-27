@@ -73,6 +73,10 @@ class Stage(context: Context, val images: Images, val art: Art, val cinema: Cine
     /** Somebody has begun, or the screen has come to rest. Rest is the moment to swap in new content. */
     var onVisitor: (Boolean) -> Unit = {}
 
+    /** The question whether somebody is still here has come, or has been answered. */
+    var onQuestion: (Boolean) -> Unit = {}
+    val asking get() = pause.asking
+
     /** Staff have held the lower left corner. */
     var onStaff: () -> Unit = {}
 
@@ -126,13 +130,13 @@ class Stage(context: Context, val images: Images, val art: Art, val cinema: Cine
             dock.show(archive)
             shade()
         }
-        if (this.archive == null) put() else {
+        if (this.archive == null || pause.covers) put() else {
             swap = put
             curtain.to(1f, 700f)
         }
     }
 
-    private fun shade() = if (night && resting) curtain.to(1f, 4000f) else curtain.to(0f, 900f)
+    private fun shade() = if (night && resting) curtain.to(1f, DUSK) else curtain.to(0f, 900f)
 
     // ---- Going places ----
 
@@ -246,6 +250,7 @@ class Stage(context: Context, val images: Images, val art: Art, val cinema: Cine
     fun begin() {
         touchedAt = SystemClock.elapsedRealtime()
         resting = false
+        pause.hurry()
         if (night) shade()
         gallery.rest.to(0f)
         onVisitor(true)
@@ -254,17 +259,20 @@ class Stage(context: Context, val images: Images, val art: Art, val cinema: Cine
     fun rest() {
         if (resting) return
         resting = true
-        pause.hide()
         languages.hide()
         touches.cancel()
         trail.forget()
         dock.follow()
-        gallery.arrange(View.HOME)
-        clear()
-        gallery.rest.to(1f)
+        // Behind the paper of the question everything is put away at once, and nobody sees the last page again.
+        ripples.clear(Screen.height)
+        scenes.clear()
+        gallery.sleep()
         speak(native)
         images.trim()
-        if (night) shade()
+        if (night) {
+            shade()
+            pause.fade(DUSK)
+        } else pause.open()
         onVisitor(false)
     }
 
@@ -278,7 +286,12 @@ class Stage(context: Context, val images: Images, val art: Art, val cinema: Cine
             quiet > patience + Pause.SECONDS -> rest()
             quiet > patience -> {
                 cinema.stop()
-                pause.show(quiet - patience)
+                gallery.expect()
+                if (pause.show(quiet - patience)) {
+                    onQuestion(true)
+                    // The next look is up to a second late, and the sun must not be gone that long.
+                    postDelayed(::watch, ((patience + Pause.SECONDS - quiet) * 1000).toLong() + 20)
+                }
             }
         }
     }
@@ -301,7 +314,10 @@ class Stage(context: Context, val images: Images, val art: Art, val cinema: Cine
             return null
         }
         if (archive == null || swap != null) return null
-        if (pause.hide()) return null
+        if (pause.hide()) {
+            onQuestion(false)
+            return null
+        }
         if (resting) {
             begin()
             return gallery.awaken(x, y)
@@ -421,6 +437,9 @@ class Stage(context: Context, val images: Images, val art: Art, val cinema: Cine
         /** The corner for staff, below the dock where visitors have no reason to rest a finger. */
         const val CORNER = 110f
         const val HOLD = 3000L
+
+        /** How long the resting screen takes to turn black for the night. */
+        const val DUSK = 4000f
         const val BLACK = 0xFF000000.toInt()
     }
 }
