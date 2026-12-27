@@ -1,5 +1,5 @@
 ---
-status: draft
+status: published
 title: "Devotees of *Lord Ganesha*"
 about: Morya Gosavi
 opening: "For the Ganapatyas, Ganesha is not just one beloved deity among many: he is the Supreme Lord Himself."

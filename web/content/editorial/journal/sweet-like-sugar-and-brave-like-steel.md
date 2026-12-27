@@ -1,5 +1,5 @@
 ---
-status: draft
+status: published
 title: "Sweet like sugar *and brave like steel*"
 about: Mata Sahib Kaur
 opening: "Mata Sahib Kaur Ji represents a motherhood rooted not only in compassion, but also in the strength to protect and guide others."
@@ -18,7 +18,7 @@ source:
 
 Mata Sahib Kaur Ji was the spiritual wife of [Guru Gobind Singh Ji](/saints/sri-guru-gobind-singh-ji-patna-bihar). Born during the late seventeenth century, a turbulent period in [Punjab](/places/punjab) marked by conflict between the Mughal authorities and the Sikh community, as well as religious persecution, she became revered as the Mother of the Khalsa, a community founded on spiritual devotion, equality, courage, and the defense of righteousness.
 
-Like Ma Chandraghanta, the Devi of the third night of Navaratri, whose divine motherhood is inseparable from her warrior spirit, Mata Sahib Kaur Ji represents a motherhood rooted not only in compassion, but also in the strength to protect and guide others through adversity.
+In this she is like Ma Chandraghanta, the Devi of [the third night of Navaratri](/journal/the-nine-nights-of-the-mother#chandraghanta), whose divine motherhood is inseparable from her warrior spirit.
 
 ## The Khalsa
 

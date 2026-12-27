@@ -1,5 +1,5 @@
 ---
-status: draft
+status: published
 title: "Little Morya and *the missing modaks*"
 subtitle: "A boy offered sweets to Ganesha, and Ganesha did not leave a single one for him."
 form: watch

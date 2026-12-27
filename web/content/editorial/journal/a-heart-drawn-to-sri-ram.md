@@ -1,7 +1,7 @@
 ---
-status: draft
+status: published
 title: "A heart *drawn to Sri Ram*"
-about: Vena Bai
+about: Venabai
 opening: "Venabai had the courage to remain faithful to God when the world did not understand the heart’s longing."
 ground: forest
 picture: /art/posters/essays/a-heart-drawn-to-sri-ram.webp

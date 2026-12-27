@@ -1,5 +1,5 @@
 ---
-status: draft
+status: published
 title: "Akka Mahadevi’s *road*"
 subtitle: "She left the royal household, its status and possessions, to go in search of her beloved Lord."
 form: read
@@ -17,7 +17,7 @@ source:
 
 Akka Mahadevi was one of the most celebrated women mystics of medieval [Karnataka](/places/karnataka) and an important voice in the Kannada *vachana* tradition.
 
-Her *vachanas* are intimate devotional poems addressed to Shiva, whom she invokes as Chennamallikarjuna, the beautiful lord, white as a lotus. Rather than relying on elaborate theological language, she expressed her spiritual experience through direct, vivid and often uncompromising words.
+Her *vachanas* are intimate devotional poems addressed to Shiva, whom she invokes as Chennamallikarjuna, the beautiful lord, white as jasmine. Rather than relying on elaborate theological language, she expressed her spiritual experience through direct, vivid and often uncompromising words.
 
 Hundreds of poems are attributed to her. Through them, we encounter a woman who questioned worldly attachments and expressed a profound longing for the Divine.
 

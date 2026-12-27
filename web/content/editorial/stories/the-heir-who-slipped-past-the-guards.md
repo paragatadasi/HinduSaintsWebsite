@@ -1,7 +1,7 @@
 ---
 status: draft
 title: "The heir who slipped *past the guards*"
-subtitle: "His parents tried comfort, marriage and responsibility, and then they hired guards."
+subtitle: "How Raghunatha Dasa Goswami left a life of wealth for Puri, and Puri for Vraj."
 form: read
 ground: rose
 picture: /art/posters/stories/the-heir-who-slipped-past-the-guards.webp

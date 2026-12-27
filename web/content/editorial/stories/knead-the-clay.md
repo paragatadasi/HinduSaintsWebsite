@@ -1,5 +1,5 @@
 ---
-status: draft
+status: published
 title: "Knead *the clay*"
 subtitle: "Sri Ramakrishna asked Gauri Ma to uplift the women of her time. She did not feel ready for it."
 form: read
@@ -15,7 +15,7 @@ source:
   note: From the carousel, lightly edited
 ---
 
-Gauri Ma, the pioneering woman renunciate and devoted disciple of [Sri Ramakrishna](/saints/sri-paramahansa-ramakrishna-2) and Sri Sarada Devi, is an inspiring example of the true inner perfection offered by Ma Siddhidatri, the Devi of the ninth night of Navaratri.
+Gauri Ma, the pioneering woman renunciate and devoted disciple of [Sri Ramakrishna](/saints/sri-paramahansa-ramakrishna-2) and Sri Sarada Devi, is an inspiring example of the true inner perfection offered by Ma Siddhidatri, the Devi of [the ninth night of Navaratri](/journal/the-nine-nights-of-the-mother#siddhidatri).
 
 Drawn to spiritual life from an early age, she dedicated herself to *sadhana*, renunciation, and service to God and humanity. At just thirteen, she told her mother she would not settle for an ordinary marriage, saying, “I shall marry only that bridegroom who is immortal.”
 
@@ -33,6 +33,6 @@ But Ramakrishna replied simply: “I am pouring the water. You knead the clay.�
 
 So Gauri Ma took the leap of faith and dedicated herself to the upliftment of women through education and spiritual guidance.
 
-She founded the Sri Saradeshwari Ashrama in [Kolkata](/places/calcutta), creating a space for women to grow in knowledge and devotion and a shelter for women in compromising circumstances.
+She founded the Sri Saradeshwari Ashrama in Barrackpore, on the bank of the Ganges, and later moved it to [Kolkata](/places/calcutta), creating a space for women to grow in knowledge and devotion and a shelter for women in difficult circumstances.
 
 She began to understand the education of women as a national duty, as a mother’s intelligence, love, and insight are the foundation of development for her children and the nation they build. And she took seriously her own duty to empower other women to step into this role.

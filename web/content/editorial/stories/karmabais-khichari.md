@@ -1,5 +1,5 @@
 ---
-status: published
+status: draft
 title: "Karmabai’s *khichari*"
 subtitle: "In Puri, Lord Jagannath would not eat until Karmabai could bring Him her rice."
 form: read

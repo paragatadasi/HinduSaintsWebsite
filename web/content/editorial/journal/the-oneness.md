@@ -1,5 +1,5 @@
 ---
-status: draft
+status: published
 title: "The *oneness*"
 about: Shirdi Sai Baba
 opening: The stories of Shirdi Sai Baba are a window into a cosmic oneness that transcends boundaries of space, time, and individuality.
@@ -14,8 +14,6 @@ source:
   href: "https://www.instagram.com/p/DeOpYK7DQm1/"
   note: The third carousel of the week on the Sai tradition, lightly edited
 ---
-
-The stories of [Shirdi Sai Baba](/saints/sri-shirdi-sai-baba) are a window into a cosmic oneness that transcends boundaries of space, time, and individuality.
 
 ## The Story
 

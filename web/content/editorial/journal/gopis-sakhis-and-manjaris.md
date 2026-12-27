@@ -1,5 +1,5 @@
 ---
-status: draft
+status: published
 title: "Gopis, sakhis *and manjaris*"
 about: Radha’s companions
 opening: What is the difference between gopis, sakhis and manjaris?

@@ -1,5 +1,5 @@
 ---
-status: draft
+status: published
 title: "The figure *from her dreams*"
 subtitle: "As a girl, Mirra Alfassa dreamed of a luminous figure, and she was certain she would work beside him."
 form: read
@@ -16,7 +16,7 @@ source:
 
 The Divine Mother is both a cosmic force and an earthly presence.
 
-While Ma Kushmanda, the Devi of the fourth night of Navaratri, represents the cosmic power that creates and sustains the universe from the core of the sun, this same creative Shakti is manifest in each of us, and she plays freely in the lives of the saints.
+While Ma Kushmanda, the Devi of [the fourth night of Navaratri](/journal/the-nine-nights-of-the-mother#kushmanda), represents the cosmic power that creates and sustains the universe from the core of the sun, this same creative Shakti is manifest in each of us, and she plays freely in the lives of the saints.
 
 In the 20th century, Sri Aurobindo recognized [Mirra Alfassa](/saints/sri-mirra-alfassa) (“The Mother”) as the physical incarnation of the Divine Mother — the dynamic, conscious creative force that organizes, sustains, and transforms life on earth.
 

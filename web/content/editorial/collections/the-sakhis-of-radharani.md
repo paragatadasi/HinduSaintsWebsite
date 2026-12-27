@@ -1,5 +1,5 @@
 ---
-status: draft
+status: published
 title: "Radharani’s *sakhis*"
 tagline: The companions of divine love
 ground: indigo

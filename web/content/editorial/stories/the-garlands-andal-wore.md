@@ -1,5 +1,5 @@
 ---
-status: draft
+status: published
 title: "The garlands *Andal wore*"
 subtitle: "Every garland was meant for the Lord, but the priest’s daughter tried it on first."
 form: read
@@ -16,7 +16,7 @@ source:
   note: From the carousel, lightly edited
 ---
 
-In the time of Krishna, the *gopis* of [Vrindavan](/places/vrindavan) took a month-long vow (*vrat*) in honor of Katyayani Devi, eating only unseasoned *khichdi* and waking before sunrise to bathe in the river and worship her. They wanted to win Krishna as their husband.
+In the time of Krishna, the *gopis* of [Vrindavan](/places/vrindavan) took a month-long vow (*vrat*) in honor of [Katyayani Devi](/journal/the-nine-nights-of-the-mother#katyayani), eating only unseasoned *khichdi* and waking before sunrise to bathe in the river and worship her. They wanted to win Krishna as their husband.
 
 Thousands of years later, the Alvar Andal wrote of undertaking this same *vrat* in the role of a *gopi*.
 
@@ -41,23 +41,21 @@ The Alvars were a set of twelve poet-saints credited with reviving the bhakti mo
 >
 > — Andal, *Tiruppāvai*, Pasuram 2
 
-Andal’s father, the Alvar Periyalvar, was a priest of Ranganatha, and he would prepare the garlands for offering to the Lord.
+Andal’s father, the Alvar Periyalvar, was a priest in the temple of Srivilliputhur, and he would prepare the garlands for offering to the Lord.
 
 Andal, in the egoless transgression of norms that the *gopis* embodied, would sneakily wear the garlands herself, imagining herself as his perfect bride.
-
-Ranganatha is the deity of the Ranganathaswamy temple at the heart of [Srirangam](/places/sri-rangam). He is a reclining form of Vishnu resting upon Adishesh, king of the serpents.
 
 One day, Periyalvar discovered what his daughter was doing and thoroughly scolded her. But that night, the Lord appeared in his dream, saying he missed Andal’s scent in the flowers and asking that they keep offering the garlands that she had worn.
 
 Overcome with emotion, Periyalvar relented and allowed Andal to continue.
 
-When Andal came of marriageable age and stubbornly refused to marry any human man, the Lord again appeared in Periyalvar’s dreams.
+When Andal came of marriageable age, she stubbornly refused to marry any human man. The bridegroom she longed for was Ranganatha, the deity of the Ranganathaswamy temple at the heart of [Srirangam](/places/sri-rangam): a reclining form of Vishnu resting upon Adishesh, king of the serpents.
 
-This time he asked that Andal be brought to marry him directly. At the same time, he appeared to the priests at Srirangam with the same request.
+Then the Lord again appeared in Periyalvar’s dreams. This time he asked that Andal be brought to Srirangam to marry him directly. At the same time, he appeared to the priests there with the same request.
 
 With the Lord’s wishes abundantly clear and Andal’s enthusiasm unbounded, the arrangements were made.
 
-As the wedding palanquin entered the temple, Andal, unable to restrain herself, leapt out and ran to Ranganatha, where she disappeared in a flash of light.
+As the wedding palanquin entered the temple of Srirangam, Andal, unable to restrain herself, leapt out and ran to Ranganatha, where she disappeared in a flash of light.
 
 > “Dear friend, I had a dream where I saw Indra and the celestials make the marriage proposal of Ranganatha for my hand.
 >

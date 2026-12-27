@@ -16,8 +16,6 @@ source:
   note: The Dattatreya carousel, lightly edited
 ---
 
-Across the ages, countless seekers have found refuge in the legendary figure of Dattatreya. But who is he really?
-
 ## Who Is Dattatreya?
 
 Dattatreya means many things to many people.
