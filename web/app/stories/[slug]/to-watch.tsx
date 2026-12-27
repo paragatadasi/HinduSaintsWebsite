@@ -2,7 +2,7 @@ import { Action } from "@/components/actions/action";
 import { PageTools } from "@/components/actions/page-tools";
 import { Save } from "@/components/actions/save";
 import { Band } from "@/components/frame/band";
-import { Film } from "@/components/pictures/film";
+import { Film, PlaySign } from "@/components/pictures/film";
 import { Morph } from "@/components/pictures/morph";
 import { Prose } from "@/components/reading/prose";
 import { Sources } from "@/components/reading/sources";
@@ -33,6 +33,7 @@ export function ToWatch({ story, film }: { story: Story; film: FilmRecord }) {
           </div>
           <div className={styles.words} data-ground="paper">
             <div className={styles.name}>
+              <span className={styles.sign} aria-hidden><PlaySign /></span>
               <p className="type-caps quiet">{promise}</p>
               <h1 className="type-hero"><Lean>{title}</Lean></h1>
             </div>

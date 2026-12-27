@@ -13,10 +13,13 @@ type Props = {
   /**
    * On a phone it takes the whole screen: at first below the header, with its still from edge to edge, and over the header
    * as soon as it plays. It is the first thing on its page, which leaves the sides of the screen to it, keeps it in place
-   * while the text goes by, and lays the title on the still.
+   * while the text goes by, and lays the title on the still, below the sign.
    */
   fills?: boolean;
 };
+
+/** The sign that something can be played. */
+export const PlaySign = () => <span className={styles.play}><Icon name="play" /></span>;
 
 const isRefusal = (reason: unknown) => (reason as Error).name === "NotAllowedError";
 
@@ -77,7 +80,7 @@ export function Film({ film: { src, still, captions }, title, fills }: Props) {
       </video>
       {!begun && (
         <button type="button" className={styles.cover} aria-label={`Play ${title}`} onClick={() => { void play(); video.current?.focus({ preventScroll: true }); }}>
-          <span className={styles.play}><Icon name="play" /></span>
+          <PlaySign />
         </button>
       )}
     </div>

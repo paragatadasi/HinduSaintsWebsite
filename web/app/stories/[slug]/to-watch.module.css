@@ -9,6 +9,11 @@
   gap: var(--space-5);
 }
 
+/* Beside the film it needs no second one. */
+.sign {
+  display: none;
+}
+
 /* On a phone the film has the whole screen (components/pictures/film.module.css), and the text comes up over it. */
 @media (width < 720px) {
   /* The film stays where it is until the text about it ends. Then both go on together. */
@@ -48,6 +53,11 @@
     background: linear-gradient(transparent, rgb(from var(--shade) r g b / 0.42) 34%, rgb(from var(--shade) r g b / 0.86));
     color: var(--on-sun);
     pointer-events: none;
+  }
+
+  .watch:not(:has([data-begun])) .sign {
+    display: block;
+    margin-bottom: var(--space-2);
   }
 }
 

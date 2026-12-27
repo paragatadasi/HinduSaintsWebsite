@@ -23,12 +23,14 @@
   object-fit: contain;
 }
 
+/* All of the still can be touched. The sign stands in its lower corner, because a face is often in the middle. */
 .cover {
   position: absolute;
   inset: 0;
   display: grid;
-  place-items: center;
+  place-items: end start;
   width: 100%;
+  padding: var(--space-4);
 }
 
 .play {
@@ -38,6 +40,9 @@
   width: var(--size-medallion);
   aspect-ratio: 1;
   border-radius: var(--round);
+  /* A light rim, because the ground of a film can be as red as this. */
+  outline: var(--hairline) solid;
+  outline-offset: calc(-1 * var(--hairline) - 0.2em);
   background-color: var(--sun);
   color: var(--on-sun);
   font: var(--type-lead);
@@ -80,6 +85,11 @@
     inset: -12%;
     background: var(--still) center / cover;
     filter: blur(1.4em) brightness(0.55);
+  }
+
+  /* The page lays its title there, and the sign with it. */
+  .fills .play {
+    display: none;
   }
 
   /* Nothing plays yet: the still may lose a little at its edges. */
