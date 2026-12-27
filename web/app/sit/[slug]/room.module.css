@@ -150,11 +150,6 @@
   text-wrap: balance;
 }
 
-/* A long source breaks in its middle, so no number stands alone below it. */
-.said a > span {
-  text-wrap: balance;
-}
-
 /* On a low screen the words leave room for what is below them. */
 @media (orientation: portrait) {
   .said blockquote {
