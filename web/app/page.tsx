@@ -7,7 +7,7 @@ import { Picture } from "@/components/pictures/picture";
 import { Poster } from "@/components/pictures/poster";
 import { Lean } from "@/components/type/lean";
 import { SectionHead } from "@/components/type/section-head";
-import { assorted, firstFew } from "@/lib/design/assortment";
+import { assorted, centredOn, firstFew, middleOf } from "@/lib/design/assortment";
 import { HOURS } from "@/lib/design/landscape";
 import { plain } from "@/lib/design/titles";
 import { getArt, getCollections, getEssays, getExperiences, getFan, getStories, type Experience, type Reading, type Story } from "@/lib/library";
@@ -29,6 +29,7 @@ export default async function HomePage() {
   const [river, saints, stories, collections, experiences, essays] = await Promise.all([
     getArt("/art/scenes/river.webp"), getFan(), getStories(), getCollections(), getExperiences(), getEssays()
   ]);
+  const named = collections.slice(0, NAMES);
   return (
     <>
       <Arrival />
@@ -67,7 +68,7 @@ export default async function HomePage() {
       {collections.length > 0 && (
         <Band>
           <SectionHead title="Explore the *collections*">{collections.length > NAMES && <Action href="/stories#collections" tone="accent">All collections</Action>}</SectionHead>
-          <CollectionDeck collections={assorted(collections.slice(0, NAMES)).map((collection) => ({ ...cardOf(collection), href: collection.href, tagline: collection.opening }))} />
+          <CollectionDeck collections={centredOn(named[middleOf(named.length)], assorted(named)).map((collection) => ({ ...cardOf(collection), href: collection.href, tagline: collection.opening }))} />
         </Band>
       )}
 
@@ -87,7 +88,7 @@ export default async function HomePage() {
   );
 }
 
-/** With more names than this, the posters beside them would be out of sight. The others are on Stories. */
+/** With more names than this, the posters beside them would be out of sight. The others are on Stories. The one in the middle by its `order` is in front first. */
 const NAMES = 7;
 
 /** The newest two dozen are enough to look through, mixed by colour. All of them are on Stories. */

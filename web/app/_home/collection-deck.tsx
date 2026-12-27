@@ -6,6 +6,7 @@ import { Icon } from "@/components/icon";
 import { Deck } from "@/components/movement/deck";
 import { DeckControls } from "@/components/movement/deck-controls";
 import { useDeck } from "@/components/movement/use-deck";
+import { middleOf } from "@/lib/design/assortment";
 import styles from "./collection-deck.module.css";
 
 type Props = { collections: Array<{ key: string; name: string; href: string; tagline?: string; card: ReactNode }> };
@@ -15,10 +16,10 @@ const RESTING = 85;
 
 /**
  * The names of all collections, and beside them their posters on a turntable. The name and the poster in front belong
- * together: whichever is chosen brings the other one along.
+ * together: whichever is chosen brings the other one along. It begins in the middle, with posters and names to both sides.
  */
 export function CollectionDeck({ collections }: Props) {
-  const deck = useDeck(collections.length);
+  const deck = useDeck(collections.length, middleOf(collections.length));
   const resting = useRef<ReturnType<typeof setTimeout>>(undefined);
   /** A finger cannot rest on a name to see its poster. So its first touch does that, and the second opens. */
   const peeking = useRef(false);

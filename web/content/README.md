@@ -101,6 +101,7 @@ In the text:
 | --- | --- | --- |
 | a saint | `moments`: a `place`, a sentence, and the `chapters` of the life that tell of it | What is said about this saint on the page of that place |
 | a collection | `essays` and `stories`, each a list of slugs | What stands on its page, in this order. The text of the collection itself is short: about one paragraph |
+| a collection | `order`: a number | Its place among the collections. Home names the first seven, and opens on the one in the middle |
 | a collection | `pilgrimage: twelve-forests` | Its landscape across the page, below the stories |
 | a pilgrimage | `places` and `traditions`, each a list of slugs | Their *Experiences* begin with its landscape |
 | a stop of a pilgrimage | `at: vrindavan` | The place on the map it lies at, where the two have different names. The page of that place leads to the stop |

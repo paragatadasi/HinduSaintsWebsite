@@ -69,6 +69,12 @@ Decided by the team on 26 December 2026.
 - **Posters of stories, collections and essays** have one strong colour, one large thing and the title in the picture. Where a
   good photograph, drawing or old print of the saint exists, it is that one, cut out and printed in one ink. A face is never
   generated. The colours are about as strong as the red sun ([design-system.md](design-system.md), "Posters").
+- **Home's collections open on Navaratri,** the fourth of the seven names, so posters and names lie to both sides. It is always
+  the one in the middle by `order`. As long as Navaratri is a draft, that is the middle one of those the live site has.
+- **A collection about the Divine Mother, about Krishna or about Ganesha shows them.** The two pictures of the Mother and the one
+  of Mataji (*Women of Kriya*) were given by the team, Krishna and Mayureshwar come from the two pilgrimages. They are cut out,
+  and nothing about them was painted anew. The red hibiscus, the flower offered to the Mother, went from *The Ganapatyas* to
+  *The call of the Divine Mother*.
 - **Stories, places and traditions stand in the order of the alphabet.** The, A and An do not count.
 - **The text of a collection is an overview,** about one paragraph. What the carousels of its week tell stands in it as
   essays, or as stories where they tell stories.

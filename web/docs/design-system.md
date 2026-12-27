@@ -51,7 +51,9 @@ One colour, one large thing, and the title set into the picture. Bold and quiet 
   beside the words. An essay that is about one saint has the name on its poster, all others say "Essay".
 - A saint is shown as somebody has photographed, drawn or painted them, cut out and printed in one ink, never as a machine
   imagines them. Everything else, a stroke, an object, an animal, may be painted. In a painted scene a saint is seen from behind.
-- Arranged by hand, not by a grid: large, cut off by an edge, never in the middle.
+- Krishna, Ganesha and the Divine Mother keep their own colours and ornaments. Only what is around them is taken away.
+- Arranged by hand, not by a grid: large, cut off by an edge, never in the middle. A head or a crown is never cut off: on a
+  laptop `focus` in `content/art.json` says which part of the poster stands beside the words.
 
 How to make the picture of a new one: `content/README.md`, "The picture of a poster".
 
@@ -166,7 +168,7 @@ people scroll, on a phone it ends at a whole line, and *Read more* shows it at o
 | one place or tradition, as a link or as a choice | `Print` |
 | the door to an experience | `Arch`, only on Experiences. In it stands a print, or `Doorway`: the first scene of a pilgrimage |
 | all saints in one fan, and the sun that leads to one of them | `Encounter`, with `getFan()` from the library and `useFan()` for the order of this visit |
-| cards of which one lies in front | `Deck` with `useDeck` and `DeckControls`. `useNamedDeck` where what was chosen should stand in the address (`/map#puri`). `fan` for faces, `turning` for collections, `row` for stories. Of more than 40 cards only those near the front are on the page. A row without an end is mixed by colour first: `assorted(posters)`. The first few of many, one of them with a face: `firstFew(posters, 4)` |
+| cards of which one lies in front | `Deck` with `useDeck` and `DeckControls`. `useNamedDeck` where what was chosen should stand in the address (`/map#puri`). `fan` for faces, `turning` for collections, `row` for stories. Of more than 40 cards only those near the front are on the page. A row without an end is mixed by colour first: `assorted(posters)`. Where it lies open to both sides it begins in the middle: `useDeck(count, middleOf(count))`, and `centredOn(one, row)` brings somebody there. The first few of many, one of them with a face: `firstFew(posters, 4)` |
 | a shelf that runs on beyond the edge | `Rail`, `quiet` at the end of a text |
 | any other window that a finger or a trackpad pulls sideways | `feel()` from `components/movement/hand.ts`. The page still scrolls up and down over it |
 | to choose on a map or in the sky | the class `beside`: the picture first, then `Chosen` with the one that was chosen |

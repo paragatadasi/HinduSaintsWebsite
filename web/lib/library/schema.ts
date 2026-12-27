@@ -200,6 +200,7 @@ export const CollectionNote = People.extend(Origin.shape).extend({
   tagline: z.string().optional(),
   ground: PosterGround,
   picture: ArtPath,
+  /** Home names the first seven, and opens on the one in the middle. */
   order: z.number().int(),
   /** In the order they are meant to be read. The text of the collection itself is only the way in. */
   essays: z.array(Slug).default([]),

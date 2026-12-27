@@ -52,6 +52,15 @@ export function assorted<T extends { ground: PosterGround }>(posters: T[]): T[] 
   return row.map((came) => posters[came]);
 }
 
+/** Where a row begins that lies open to both sides: at the card in the middle, so there is as much before it as after it. */
+export const middleOf = (count: number) => Math.floor((count - 1) / 2);
+
+/** The same endless row, turned until `one` stands in the middle. Everybody keeps the neighbours they have. */
+export function centredOn<T>(one: T, row: T[]): T[] {
+  const turned = row.indexOf(one) - middleOf(row.length);
+  return [...row.slice(turned), ...row.slice(0, turned)];
+}
+
 /**
  * The first few of many, in the order they came. Only who looks like the neighbour lets the next one go first. And one of them
  * shows somebody, so no row says only "a brick, a cloth, a moon": if nobody has come by then, the last place is for a face.
