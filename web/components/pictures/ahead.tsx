@@ -17,7 +17,7 @@ export function Ahead({ files }: { files: Files[] }) {
       if (document.readyState !== "complete") await new Promise((done) => addEventListener("load", done, { once: true, signal: off.signal }));
       await whenStill(off.signal);
       if (off.signal.aborted || savesData()) return;
-      for (const { src, srcSet = "", sizes = "" } of files) Object.assign(new Image(), { fetchPriority: "low", sizes, srcset: srcSet, src });
+      for (const { src, srcSet = "", sizes = "", media } of files) if (!media || matchMedia(media).matches) Object.assign(new Image(), { fetchPriority: "low", sizes, srcset: srcSet, src });
     })();
     return () => off.abort();
   }, [files]);

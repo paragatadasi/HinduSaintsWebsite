@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { calm, glide, midway, nightOver, opened, part, soft, starsFor, waveOf, type Spot } from "./way-in";
+import { calm, cameraOver, glide, midway, NEAR, nearOf, nightOver, opened, part, soft, starsFor, waveOf, type Spot } from "./way-in";
 
 const steps = Array.from({ length: 101 }, (_, index) => index / 100);
 
@@ -56,4 +56,20 @@ test("Every star of the print goes to one face, and no face has two", () => {
   assert.equal(guides.get(faces[1]), stars[0]);
   assert.equal(new Set(guides.values()).size, 3);
   assert.equal(starsFor([], stars).size, 0);
+});
+
+test("The camera begins at the print and ends in the middle of the water, and the shore leaves in time", () => {
+  const water = { x: -140, y: 520, width: 1700, height: 1700 / 3 }, middle = { x: 720, y: 447 };
+  for (const home of [undefined, { x: -200, y: 500, width: 1840, height: 1840 / 3 }]) {
+    const camera = cameraOver({ water: home ? { x: 500, y: 300, width: 900, height: 300 } : water, edge: 0.181, home, grown: 1120, middle, leaves: 1300, above: 33 });
+    const first = camera(0), later = camera(1300), from = home ? { x: 500, y: 300, height: 300 } : water;
+    assert.deepEqual([first.scale, first.x, first.y].map((value) => Math.round(value * 1000) / 1000 + 0), [1, 0, 0]);
+    assert.ok(Math.abs(later.y + (from.y + from.height * 0.181) * later.scale + 33) < 0.01, "the shore is just above the view");
+    const last = camera(NEAR), before = camera(NEAR - 40);
+    assert.ok(Math.abs(last.scale / before.scale - 1) < 0.001, "it comes to rest softly");
+  }
+  assert.ok(Math.abs(nearOf(0) - 1 / 2.9) < 0.001 && Math.abs(nearOf(NEAR) - 1) < 0.001);
+  // The print and the page grow by the same measure, once the print has its size.
+  const camera = cameraOver({ water, edge: 0.181, grown: 1120, middle, leaves: 1300, above: 33 });
+  assert.ok(Math.abs(camera(3000).scale / camera(1500).scale - nearOf(3000) / nearOf(1500)) < 0.001);
 });

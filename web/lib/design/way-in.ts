@@ -72,3 +72,38 @@ export function starsFor(faces: Spot[], stars: Spot[]) {
   }
   return guides;
 }
+
+/* ---------------------------------------------------------------- one camera goes down to the water */
+
+/** So many milliseconds the camera needs, and so many times larger the print is at its end. The page grows by the same measure, so both are one movement. */
+export const NEAR = 4100;
+const ZOOM = 2.9;
+
+const nearing = (time: number) => glide(part(time, 0, NEAR));
+/** How large the page already is, up to 1. */
+export const nearOf = (time: number) => ZOOM ** (nearing(time) - 1);
+
+type Shore = {
+  /** Where the picture of the water lies at first, and how far down in it the water begins. */
+  water: Box;
+  edge: number;
+  /** A small picture first grows until its water lies here, in this time. */
+  home?: Box;
+  grown: number;
+  /** Where the camera looks at last, and when the shore has left the view: that high above its upper edge. */
+  middle: Spot;
+  leaves: number;
+  above: number;
+};
+
+/** The camera over a print: how much larger everything in it is at a moment, and how far it has moved. */
+export function cameraOver({ water, edge, home = water, grown, middle, leaves, above }: Shore) {
+  const larger = home.width / water.width, shore = home.y + home.height * edge, then = nearing(leaves);
+  // It goes towards a place in the water. That lies just so deep that the shore leaves in time.
+  const deep = (shore * (1 - then) + middle.y * then + above) / (ZOOM ** then - 1 + then);
+  return (time: number) => {
+    const grows = soft(time / grown), size = between(1, larger, grows), [left, top] = [grows * (home.x - water.x * larger), grows * (home.y - water.y * larger)];
+    const near = nearing(time), zoom = ZOOM ** near, x = left + (water.x + water.width / 2) * size, y = top + (water.y + water.height * edge) * size + (deep * size) / larger;
+    return { scale: size * zoom, x: between(x, middle.x, near) + (left - x) * zoom, y: between(y, middle.y, near) + (top - y) * zoom };
+  };
+}

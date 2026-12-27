@@ -17,7 +17,7 @@ type Props = {
  * It is as wide as the place it is given.
  */
 export const Lotus = ({ flower: { hue, form, leaf }, lilies: { leaves, flowers }, risen }: Props) => (
-  <span className={styles.lotus} data-form={form} data-risen={risen || undefined}>
+  <span className={styles.lotus} data-form={form} data-hue={hue} data-risen={risen || undefined}>
     {leaf !== undefined && <span className={styles.leaf}>{leaves[leaf]}</span>}
     <span className={styles.glow} />
     <span className={styles.flower}>

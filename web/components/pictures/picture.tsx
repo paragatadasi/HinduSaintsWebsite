@@ -17,7 +17,7 @@ type Props = {
 };
 
 /** Which file of a picture a browser takes, for whoever fetches it before it is shown (ahead.tsx). */
-export type Files = { src: string; srcSet?: string; sizes?: string };
+export type Files = { src: string; srcSet?: string; sizes?: string; /** Only in such a window. */ media?: string };
 export function filesOf({ src }: PictureRecord, sizes: string): Files {
   const { props } = getImageProps({ src, alt: "", fill: true, sizes: widthsOf(sizes) });
   return { src: props.src, srcSet: props.srcSet, sizes: props.sizes };

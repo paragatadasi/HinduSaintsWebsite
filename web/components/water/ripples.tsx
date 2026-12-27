@@ -11,6 +11,9 @@ const MOST = 24;
 /** A hand leaves a ring behind each time it has gone this far. */
 const STEP = 58;
 
+/** Somebody else lets a drop fall on this pond: where in it, and how large its rings are (app/experiences/lotus-pond/arrival.ts). */
+export const letFall = (pond: Element, drop: Pick<Ring, "x" | "y" | "size">) => pond.dispatchEvent(new CustomEvent("fall", { detail: drop }));
+
 /**
  * Rings on the water, and here and there a glint of the sun. They begin where a hand passes, below a lotus somebody points at,
  * and now and then where a drop falls. It fills the box it stands in, and listens to everything that happens in there. For
@@ -89,11 +92,16 @@ export function Ripples() {
       const [from, to] = [water.getBoundingClientRect(), lotus.getBoundingClientRect()];
       drop(to.left + to.width / 2 - from.left, to.top + to.height * 0.8 - from.top, 1.25, 0.95);
     };
+    const onFall = (event: Event) => {
+      const { x, y, size: wide } = (event as CustomEvent<Ring>).detail;
+      drop(x, y, wide);
+    };
     size.observe(water);
     sight.observe(water);
     document.addEventListener("visibilitychange", wake);
     pond.addEventListener("pointermove", onMove, { passive: true });
     pond.addEventListener("pointerover", onOver, { passive: true });
+    pond.addEventListener("fall", onFall);
     return () => {
       size.disconnect();
       sight.disconnect();
@@ -101,6 +109,7 @@ export function Ripples() {
       document.removeEventListener("visibilitychange", wake);
       pond.removeEventListener("pointermove", onMove);
       pond.removeEventListener("pointerover", onOver);
+      pond.removeEventListener("fall", onFall);
     };
   }, []);
 

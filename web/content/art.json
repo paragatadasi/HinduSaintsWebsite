@@ -2701,13 +2701,6 @@
     "focus": { "x": 50, "y": 0 },
     "note": "From the design package of 26 December 2026 (art/chart-sky.webp). An engraved night, painted for the constellation: no real place and no real stars. It fades out below, where the ground goes on."
   },
-  "/art/sky/sea.webp": {
-    "width": 3072,
-    "height": 290,
-    "alt": "",
-    "kind": "scene",
-    "note": "From the design package of 26 December 2026 (art/chart-sea.webp). Engraved waves below the constellation, painted for this site: no real sea. Above the waves the picture is empty."
-  },
   "/art/sky/sun.webp": {
     "width": 640,
     "height": 640,
@@ -6542,5 +6535,26 @@
     "origin": "https://commons.wikimedia.org/wiki/File:Prabhupad_Bijoy_Krishna_Goswamiji.jpg",
     "focus": { "x": 50, "y": 21 },
     "note": "Cut out of its background and printed in one ink on 26 December 2026. Nothing about the person was changed."
+  },
+  "/art/land/day-lotus-petals.webp": {
+    "width": 1700,
+    "height": 1800,
+    "alt": "",
+    "kind": "scene",
+    "note": "The twelve petals of the large lotus (day-lotus.webp), each on its own, then the gold of its heart, then the same petals in white. One sheet of five beside each other, 340 x 360 each, for the way into the Lotus Pond (lib/design/petals.ts). Cut from that drawing, nothing is painted: where a petal was covered, its own strokes from further up go on. Design package of 27 December 2026: art/lotus-petal-1 to 12, lotus-petal-pale-1 to 12, lotus-heart.webp."
+  },
+  "/art/land/day-lotus-stem.webp": {
+    "width": 1254,
+    "height": 1254,
+    "alt": "",
+    "kind": "scene",
+    "note": "The large lotus (day-lotus.webp) without its blossom: stem, bud and leaves, in the same place. For the way into the Lotus Pond (app/experiences/lotus-pond/arrival.ts). Design package of 27 December 2026: art/lotus-stem.webp."
+  },
+  "/art/land/day-lotus-blossom.webp": {
+    "width": 1000,
+    "height": 690,
+    "alt": "",
+    "kind": "scene",
+    "note": "Only the blossom of the large lotus (day-lotus.webp). It lies in that drawing 260 from its top. For the way into the Lotus Pond (app/experiences/lotus-pond/arrival.ts). Design package of 27 December 2026: art/lotus-blossom.webp."
   }
 }
