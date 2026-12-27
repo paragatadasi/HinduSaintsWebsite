@@ -1,10 +1,10 @@
 ---
-status: draft
+status: published
 name: Ramakrishna Order
 over: Belur Math
 picture: /art/prints/belur-math-2.webp
 ground: teal
-summary: This order of monks grew from the young disciples of Sri Ramakrishna. They meditate, and they run schools and hospitals, because they see the living God in the people they serve.
+summary: This order of monks grew from the young disciples of Sri Ramakrishna. They meditate, and they also run schools and hospitals, because they see the living God in the people they serve.
 saints: [sri-paramahansa-ramakrishna-2, swami-brahmananda, sri-sarada-devi, sri-swami-vivekananda]
 places: [dakshineswar-in, belur-math]
 sources:
