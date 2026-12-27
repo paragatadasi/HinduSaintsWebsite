@@ -27,6 +27,8 @@ type Props = {
 /** How many cards the sun leafs through, and how many milliseconds somebody sees who it is before the card opens. As in the museum. */
 const WAYS = [7, 8, 9, 10, 11];
 const LOOK = 180;
+/** Milliseconds a card takes to rise when somebody chose it at the side. By then most of the way is done. */
+const RISE = 300;
 /** So many cards on both sides of the front are seen for longer than a moment. */
 const NEAR = 3;
 
@@ -40,7 +42,10 @@ export function Encounter({ fan, deck, children }: Props) {
   const { met } = useJourney();
   /** How many cards further on somebody was found, for as long as the sun is on its way there. */
   const [way, setWay] = useState<number>();
+  /** The one somebody chose beside the front. The card rises, so everybody sees where they are going, and its page opens. */
+  const [chosen, setChosen] = useState<number>();
   const { href, slug } = fan[deck.index];
+  const { turnTo, keep } = deck;
 
   /** The turn of the fan, while there is one. */
   const turns = () => whole.current!.getAnimations({ subtree: true }).filter((one) => "transitionProperty" in one && one.transitionProperty === "--at");
@@ -64,6 +69,26 @@ export function Encounter({ fan, deck, children }: Props) {
     };
   }, [way, href, slug, router]);
 
+  useEffect(() => {
+    if (chosen === undefined) return;
+    const saint = fan[chosen];
+    const risen = setTimeout(() => {
+      keep?.(chosen);
+      router.push(saint.href as Route, { transitionTypes: [saint.slug] });
+    }, matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : RISE);
+    // Whoever comes back finds the one they chose in front.
+    return () => {
+      clearTimeout(risen);
+      setChosen(undefined);
+      turnTo(chosen);
+    };
+  }, [chosen, fan, keep, router, turnTo]);
+
+  const open = (index: number) => {
+    router.prefetch(fan[index].href as Route, { kind: "full" });
+    setChosen(index);
+  };
+
   const encounter = () => {
     // Whoever presses the sun again does not want to wait.
     if (way) return turns().forEach((turn) => turn.finish());
@@ -84,9 +109,11 @@ export function Encounter({ fan, deck, children }: Props) {
         label="Saints"
         deck={deck}
         leafing={way}
+        onOpen={open}
+        opening={chosen}
         cards={fan.map((saint, index) => {
           const near = Math.abs(offsetOf(index, deck.at, fan.length)) <= NEAR;
-          return { key: saint.slug, name: saint.name, card: <Morph of="fan" slug={saint.slug}><Cover saint={saint} inDeck sizes={near ? "20rem" : "10rem"} first={index < 2 || index === fan.length - 1} soon={deck.at !== 0} /></Morph> };
+          return { key: saint.slug, name: saint.name, href: saint.href, card: <Morph of="fan" slug={saint.slug}><Cover saint={saint} inDeck sizes={near ? "20rem" : "10rem"} first={index < 2 || index === fan.length - 1} soon={deck.at !== 0} /></Morph> };
         })}
       />
       <div className={`page type-action ${styles.foot}`}>

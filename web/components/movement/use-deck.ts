@@ -12,6 +12,8 @@ export type DeckState = {
   index: number;
   turn: (by: number) => void;
   turnTo: (index: number) => void;
+  /** Writes a card into the address of the page, if that names the one in front. Whoever comes back finds it there. */
+  keep?: (index: number) => void;
 };
 
 export function useDeck(count: number, start = 0): DeckState {
@@ -74,7 +76,11 @@ export function useNamedDeck(slugs: readonly string[], start = 0, second?: Secon
     return () => clearTimeout(settled);
   }, [choice]);
 
-  return deck;
+  const keep = useCallback((asked: number) => {
+    written.current = named.split(" ")[asked];
+    keepInAddress(written.current);
+  }, [named]);
+  return useMemo(() => ({ ...deck, keep }), [deck, keep]);
 }
 
 /** The shortest way from the card in front to another one: −2 is two to the left. */

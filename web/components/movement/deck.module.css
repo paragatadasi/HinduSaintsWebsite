@@ -81,6 +81,8 @@
   --first-step: 78%;
   --tilt: 6.6deg;
   --reach: 1.65;
+  /* How far from the middle a card is that has risen. On a phone most of it was beyond the edge. */
+  --risen: 0.6;
 
   padding-bottom: var(--space-7);
 }
@@ -96,11 +98,24 @@
   opacity: clamp(0, (var(--reach) + 0.25 - var(--distance)) * 4, 1);
 }
 
+/* Chosen where it lies: it rises out of the hand towards the middle, over all the others, and then its page opens. */
+.fan .card[data-opening] {
+  --aside: 0;
+
+  z-index: 100;
+  translate: calc((var(--near) * var(--first-step) + (var(--offset) - var(--near)) * 82%) * var(--risen)) -3.5%;
+  rotate: calc(var(--offset) * var(--tilt) * 0.3);
+  scale: 1.045;
+  box-shadow: var(--shadow-float);
+  transition: --aside var(--calm) var(--settle), translate var(--calm) var(--settle), rotate var(--calm) var(--settle), scale var(--calm) var(--settle);
+}
+
 @media (width >= 720px) {
   .fan {
     --first-step: 91%;
     --tilt: 5deg;
     --reach: 2.75;
+    --risen: 0.93;
   }
 }
 
