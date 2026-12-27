@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import { test } from "node:test";
 import { groundAt, held, LAYERS, lightAt, placeIn, presence, restOf, SKY, travelled, wayTo, wordsAt } from "./day";
 import { along, HOURS, MOON, near, orbIn, panoramaView, ring, SKIES, SUN } from "./landscape";
@@ -92,6 +93,11 @@ test("the words can be read on the sky they stand on", () => {
   });
   assert.equal(groundAt(4), groundAt(0));
   assert.deepEqual([wordsAt(0), wordsAt(1)], [1, 0]);
+});
+
+test("the night of the landscape is the night of the Constellation", () => {
+  const [, midnight] = /--midnight: (#[0-9a-f]{6});/.exec(readFileSync("styles/tokens.css", "utf8"))!;
+  assert.deepEqual(SKIES.find(([when]) => when === 3)!.slice(1), [midnight, midnight]);
 });
 
 test("a day that was let go comes to rest at a stop", () => {

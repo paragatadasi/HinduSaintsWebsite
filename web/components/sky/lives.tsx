@@ -22,7 +22,7 @@ const LEAST = 5;
  * connects two people.
  */
 export async function Lives({ title, of }: Props) {
-  const [{ saints, relations, circles }, night, sea] = await Promise.all([getNetwork(), getArt("/art/sky/night.webp"), getArt("/art/sky/sea.webp")]);
+  const [{ saints, relations, circles }, night, ...sea] = await Promise.all([getNetwork(), getArt("/art/sky/night.webp"), getArt("/art/land/sea-far.webp"), getArt("/art/land/sea-near.webp")]);
   const ties = tiesOf(relations);
   const chart = chartOf(ties);
   const people = saints.map(({ slug, name, shortName, alsoKnownAs, href, ground, portrait, dates, over, summary }): Person => ({

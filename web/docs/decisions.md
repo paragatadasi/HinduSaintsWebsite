@@ -114,6 +114,9 @@ Decided by the team on 26 December 2026.
 - **Between two lives that nothing connects directly, the words tell the shortest way,** from saint to saint, with a few words
   at every stop (`brief` in `relations.json`). The whole account of a stop is one touch away. Two lives that are connected have
   their account, as before.
+- **Whoever is in focus opens their page when somebody chooses them once more** (27 December 2026). On their own page that is
+  their life. The second of two quick clicks on somebody further away only belongs to the first, so nobody lands on a page by
+  accident.
 - **Dattatreya has two circles:** those whom devotees revere as him, and everybody who belongs to the Datta tradition. The poets
   of bhakti come from all over India, the Alvars, Nayanmars and Varkaris among them.
 - **Where a painting made for this site needs a saint, they are seen from behind.** Dhruv and Lokanath Goswami in the twelve

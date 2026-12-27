@@ -122,6 +122,12 @@
   border-top: var(--hairline) solid var(--line);
 }
 
+@media (width >= 1080px) {
+  .foot[data-bar] {
+    display: none;
+  }
+}
+
 /* ------------------------------------------------------------ on a leaf of paper: how to read the web */
 
 .key {

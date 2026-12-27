@@ -40,15 +40,16 @@
   --stage: min(var(--wide), max(var(--need), var(--left) * 100 / var(--high)));
   position: absolute;
   inset: auto auto 0 0;
-  width: calc(1.45 * var(--sea));
-  height: calc(0.7 * var(--sea));
+  width: clamp(5.5em, 10cqw, 11em);
+  /* As far as the water reaches where no wave stands. */
+  height: calc(var(--sea) - 0.095 * var(--waves));
   translate: calc(var(--from, 0em) + var(--wide) / 2 + (var(--at) - 50) * var(--stage) / 100 - 50%) 0;
   transition: translate var(--slow) var(--settle), opacity var(--calm), visibility var(--calm);
   pointer-events: none;
 }
 
 .wake[data-small] {
-  width: calc(0.75 * var(--sea));
+  width: clamp(3em, 5.2cqw, 6em);
   opacity: 0.6;
 }
 

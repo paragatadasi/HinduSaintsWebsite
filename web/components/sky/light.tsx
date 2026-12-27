@@ -35,7 +35,7 @@ type WakeProps = {
 /** The light of a sun on the water. It stays below the sun, wherever that goes. */
 export function Wake({ x, high, wide, small, gone }: WakeProps) {
   return (
-    <span className={styles.wake} data-wide={wide} data-small={small} data-gone={gone || undefined} style={vars({ "--at": x, "--high": high })} aria-hidden="true">
+    <span className={styles.wake} data-water data-wide={wide} data-small={small} data-gone={gone || undefined} style={vars({ "--at": x, "--high": high })} aria-hidden="true">
       {GLINTS.map((glint) => <svg key={glint} viewBox="0 0 200 200" preserveAspectRatio="none"><path d={glint} /></svg>)}
     </span>
   );

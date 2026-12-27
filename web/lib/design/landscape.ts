@@ -142,7 +142,7 @@ export function near(to: number, from: number) {
 export const SUN = [[0, 17, 53, 45], [0.5, 14, 80, 33], [1, -5, 79, 25], [1.5, -18, 66, 30], [2, -35, 45, 36], [2.5, -16, 54, 40], [3, -4, 37, 48], [3.4, 2, -34, 48], [3.55, 10, -34, 40], [4, 17, 53, 45]];
 export const MOON = [[3.05, -34, -24, 20], [3.38, -37, 66, 23], [3.7, -44, 134, 24]];
 /** The sky above and the sky below. */
-export const SKIES: Array<[number, string, string]> = [[0, "#f2c778", "#fbe6b6"], [0.5, "#d8d9ac", "#f8edcb"], [1, "#b7cfa9", "#eef0d2"], [1.5, "#d9cb98", "#f6cba0"], [2, "#f0c57f", "#f19160"], [2.45, "#a24a50", "#ef6a45"], [3, "#111d3c", "#22335c"], [3.36, "#0e1c37", "#26406a"], [3.66, "#5f5573", "#ec9f78"], [4, "#f2c778", "#fbe6b6"]];
+export const SKIES: Array<[number, string, string]> = [[0, "#f2c778", "#fbe6b6"], [0.5, "#d8d9ac", "#f8edcb"], [1, "#b7cfa9", "#eef0d2"], [1.5, "#d9cb98", "#f6cba0"], [2, "#f0c57f", "#f19160"], [2.45, "#a24a50", "#ef6a45"], [3, "#07162f", "#07162f"], [3.36, "#0e1c37", "#26406a"], [3.66, "#5f5573", "#ec9f78"], [4, "#f2c778", "#fbe6b6"]];
 /** The sun itself. */
 export const ORBS: Array<[number, string]> = [[0, "#f5a040"], [0.5, "#fbcf7a"], [1, "#fbe7a8"], [1.5, "#f6b25a"], [2, "#ee6a2c"], [2.5, "#e2432a"], [3, "#d93b29"], [3.6, "#ec6a34"], [4, "#f5a040"]];
 export const SKY_COLOURS = paint(SKIES);
