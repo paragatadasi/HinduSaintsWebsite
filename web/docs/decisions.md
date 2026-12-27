@@ -119,6 +119,18 @@ Decided by the team on 26 December 2026.
 - **Where a painting made for this site needs a saint, they are seen from behind.** Dhruv and Lokanath Goswami in the twelve
   forests stay as they are.
 - **The long quotations that close the two pilgrimages stay,** with author and book below them.
+- **One tradition has one entry.** The CMS had two of the Jaiguru Sampradaya and three of the Nath Sampradaya. The team had them
+  combined there on 27 December 2026, and the old addresses lead to the one that is left. Ganga Giri Maharaj, the only member of
+  two of them, now stands among the Naths and the Varkaris.
+- **A place and a tradition never share a print.** The Sai tradition has the fire of Dwarkamai, the Ramakrishna Order a swan on
+  the water, Gaudiya Vaishnavism the *khol*, and the Dattatreya tradition the audumbar tree with the cow and the four dogs.
+- **A likeness is never altered.** Of saints who lived before photography, an existing picture may be used even if nobody knows who
+  made it, as on the posters of Akka Mahadevi and Vena Bai.
+- **These words stay as they are,** though the team knows the doubts (27 December 2026): that the sultan let Sanatana Goswami go
+  (`the-ones-who-followed-the-call`, page 7), the names "Tanasa" and "Rajabani" (`the-murti-that-called-him`), "red leadstone"
+  (`tales-from-chinchwad`, page 8), the "strange illness" of `sri-upasani-maharaj`, the call for help in the text about
+  `sri-sri-108-kishor-das-maharaj`, and names spelled in several ways on the pages of our posts. The mural at the end of the text
+  about `sri-ballu-mama` is left out.
 - **Feedback opens beside the page it is about.** The speech bubble in the header stands on every saint, place, tradition,
   story, film, essay, collection and pilgrimage, and *Contact us* in the footer opens the same form about nothing in
   particular. Topics, fields and rules are those of hindusaints.org. Nobody is thanked for a note that did not arrive, and a
@@ -157,7 +169,7 @@ A decision that is made moves up in this file. Rejected answers are not kept in 
   that turns asks for a little more: the card leaves the mouse, and whoever wants to open it follows it to the middle.
 - **With a mouse in Safari the page bounces at its ends.** To keep them still, as everywhere else, would stop the wheel over
   every deck and landscape there (WebKit bug 281300). See `styles/base.css`.
-- **Nothing filters the wall of saints.** For 164 of 265 no tradition is recorded, so a filter would hide most of them.
+- **Nothing filters the wall of saints.** For 89 of 271 no tradition is recorded, so a filter would hide every third.
   Search finds everybody, also by their other names.
 
 ## Technology

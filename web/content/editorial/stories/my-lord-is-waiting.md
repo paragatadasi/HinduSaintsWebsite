@@ -1,5 +1,5 @@
 ---
-status: draft
+status: published
 title: "My Lord *is waiting*"
 subtitle: "Every morning, Karmabai cooked for Lord Jagannath. Then a holy man told her to bathe first."
 form: read

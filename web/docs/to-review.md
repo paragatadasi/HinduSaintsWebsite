@@ -7,10 +7,10 @@ What came up while building, for the people who can answer it. A slug leads to i
 
 ### Before a draft is published
 
-The team approved the profiles and the connections on 25 December 2026. Since the 26th it has approved 23 stories (24 now, since
-the one of Karmabai became two), 3 films, 13 essays, 3 collections, one pilgrimage, 25 places, 8 traditions, 17 circles, 25
+The team approved the profiles and the connections on 25 December 2026. Since the 26th it has approved 24 stories (25 now, since
+one of Karmabai became two), 3 films, 13 essays, 3 collections, one pilgrimage, 25 places, 8 traditions, 17 circles, 25
 sayings, and the lives of five Sikh Gurus and of Sanatana Goswami.
-Still drafts: 37 stories, 7 films, 15 essays, 10 collections, 1 pilgrimage, 3 places, 5 traditions and 1 circle, and the
+Still drafts: 36 stories, 7 films, 15 essays, 10 collections, 1 pilgrimage, 3 places, 5 traditions and 1 circle, and the
 pictures of 27 more places and 5 more traditions. Other drafts wait in `content/later/`. The echoes of
 `content/editorial/echoes.json` have not been read by the team either.
 
@@ -49,13 +49,6 @@ on the review page. This concerns more than one text:
 **In other texts:**
 
 - **The sources of Shirdi Sai Baba's life:** seven came with the final design. Do they support what the chapters say?
-- **Added on 27 December 2026, and to be confirmed:** the cholera of `shri-mahant-ganesh-giriji-maharaj` and who
-  `shri-ballabh-lal-dev` was, both from our own posts. That devotees revere `sri-jagad-bandhu-sundar` as an incarnation of
-  Chaitanya Mahaprabhu and Nityananda Prabhu, from a note in the CMS. The Muycas, or Muisca, of `the-18-siddhars` lived in what is
-  now Colombia, not in Chile as the post had it.
-- **Still open in the CMS:** which illness of `sri-upasani-maharaj` vanished, whether the call for help in the text about
-  `sri-sri-108-kishor-das-maharaj` and the mural in that about `sri-ballu-mama` belong on a website, and places that are working
-  notes ("Punjap/ or Puri/ - wandering monk").
 - **Some words have only our own post as their source:** two of Shirdi Sai Baba, one each of Haridasa Thakur, Sitaramdas
   Omkarnath (also on Home), Gondavalekar Maharaj, Mahavatar Babaji, Yogmaya Devi and Sri Ramakrishna (the tortoise, which his
   Gospel has in other words). They stand on the profiles without a source, and nowhere in *Sit with me*.
@@ -84,13 +77,11 @@ the review page, each with everybody who belongs to it:
 
 The archive names few members, and often not the founder. On 27 December 2026, 117 memberships were added in 19 traditions, each
 because our own text, an approved connection or circle, or a source says so (`saints` in the note of a tradition, `traditions` in
-the note of a saint). *Sri Sampradaya* went into *Sri Vaishnava*. Everybody who is new stands on the team's review page with the
-reason, under "Who belongs where". With the team's yes, 87 of them went into the CMS on the same day, none as the saint's main
-tradition. The CMS lacks the others: it has no *Ramakrishna Order*, and no entry for people who are only known by name here. The
-team still has to decide:
+the note of a saint). *Sri Sampradaya* went into *Sri Vaishnava*, on this site only: the CMS still has both. Everybody who is new
+stands on the team's review page with the reason, under "Who belongs where". With the team's yes, 87 of them went into the CMS on
+the same day, none as the saint's main tradition. The CMS lacks the others: it has no *Ramakrishna Order*, and no entry for people
+who are only known by name here. The team still has to decide:
 
-- **Traditions that may be one:** Akhil Bharat Jaiguri and Jaiguru Sampradaya, both founded by Sitaramdas Omkarnath. Nath
-  Tradition, Sarla Bet Nath Tradition and Nath Sampradaya.
 - **Dattatreya tradition:** do Shirdi Sai Baba, Gagangiri Maharaj, Sorakaya Swami, Sevagiri Maharaj and Mekan Dada belong to it?
   They are in the circle, and no text names a teacher of this line.
 - **Avadhoot Sampradaya:** is it a line, or everybody whom our texts call an avadhoot?
@@ -162,8 +153,8 @@ These need a change in the database of the live site, not here.
   wandering monk", "Calcutta or Master Mahasaya", "Addya Peth/ Chittagong OR Calcutta?".
 - **Places listed more than once,** which divides their saints: Puri five times, Pune, Navadwip, Bangalore and Bengaluru,
   Burdwan and Bardwan. "Puri/Navadwip" and "Rajkot / Virpur" are two towns each.
-- **211 of 272 places have no position,** so the map cannot show them. 227 have no region, and 218 no picture. 16 of the
-  34 traditions have no picture either. Most of them have one saint.
+- **211 of 272 places have no position,** so the map cannot show them. 227 have no region, and 218 no picture. 13 of the
+  31 traditions have no picture either. Most of them have one saint.
 - **Lives:** 219 of the 250 saints have a full biography and 30 only a short account. `sri-surendra-prashad-pandey` has
   neither.
 - **Links:** 9 of 46 sources answer "not found", and four more could not be reached.
@@ -205,16 +196,16 @@ picture has to be found.
   (`gopis-sakhis-and-manjaris`). So should they at Ballaleshwar on the picture of the Ganapatyas, whose arch and river are
   invented. The objects and animals on the others were painted with an image model, too. `kind`, `credit`, `origin` and `note` in
   `content/art.json` say which is which.
-- **The same picture twice:** four places share their picture with a tradition (Shirdi and the Sai tradition, Belur Math and the
-  Ramakrishna Order, Vraj and Gaudiya Vaishnavism, Nareshwar and the Dattatreya tradition). Three portraits stand on two posters
-  each: Shirdi Sai Baba (`the-sai-tradition`, `two-rupees-from-akkalkot`), Mahavatar Babaji (`the-kriya-yoga-tradition`,
-  `babajis-promise`) and Mayamma (`avadhoots`, `a-miracle-by-the-roadside`). No two saints share one.
+- **The same picture twice:** three portraits stand on two posters each: Shirdi Sai Baba (`the-sai-tradition`,
+  `two-rupees-from-akkalkot`), Mahavatar Babaji (`the-kriya-yoga-tradition`, `babajis-promise`) and Mayamma (`avadhoots`,
+  `a-miracle-by-the-roadside`). No two saints share one, and no place shares its print with a tradition.
 - **The two pictures of the Divine Mother** (`navaratri`, `the-nine-nights-of-the-mother`) are posters of the organization, 1920
   pixels wide, with their text and logo taken away. Where the logo lay on the tip of a crown, the tip was completed from its own
   other half. The files without text would be better. Who drew Mataji (`women-of-kriya`) is not noted.
-- **The other new pictures** were painted with an image model on the same day, after the prints of the study: 2 essays, 64
-  prints of places and traditions, the night sea. No saint is portrayed in them. The prints of real places need the eye of
-  somebody who knows them. Belur Math was corrected, because the study's print showed another building.
+- **The other new pictures** were painted with an image model on 26 and 27 December 2026, after the prints of the study: 2 essays,
+  70 prints of places and traditions, the night sea. No saint is portrayed in them. The prints of real places need the eye of
+  somebody who knows them, and the drum of the Gaudiya Vaishnavas that of somebody who plays the *khol*. Belur Math was corrected,
+  because the study's print showed another building.
 - **The ten painted places of *Step Inside*** (`public/art/rooms/`) were made with an image model: four came with the final
   design, and six were painted on 26 December 2026, after photographs of the real places. The saints are seen from behind, and
   no face was painted. The calm water before each of them belongs to the composition, not to its geography: Kainchi lies on a
@@ -228,8 +219,7 @@ picture has to be found.
   on 27 December 2026, in the letters of the page itself, and page 13 of `generations-of-grace` is a new one from the team. The
   files of the posts still have the old words, so whoever uses them again has to correct them there: the review page lists every
   one. Page 1 of `the-tree-who-danced` still bears the old title, and pages out of longer posts carry the count of their post
-  ("5/12"). Three facts on them are for the editors: how Sanatana Goswami came free (`the-ones-who-followed-the-call` 7), the names
-  "Tanasa" and "Rajabani" (`the-murti-that-called-him` 1 and 5), and what "red leadstone" is (`tales-from-chinchwad` 8).
+  ("5/12"). Three facts on them stay as they are ([decisions.md](decisions.md), "For the launch").
 - **Photographs in *Sit with me*** have 600 pixels or more on their shorter side. The smallest are those of Mirra Alfassa, Sarada
   Devi, Narayan Maharaj, Bholanath and Ramana Maharshi. The one of Sitaramdas Omkarnath cuts off the top of his hair, and no
   better one was found. The one of Hazrat Babajan is the scan of a printed page, so its dots can be seen from near. A sharper one
