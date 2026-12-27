@@ -126,7 +126,7 @@ for (const [address, others] of Object.entries(namesakes)) known(`namesakes.json
 for (const change of wording) {
   const file = `editorial/wording ${change.saint}`, saint = archive.saints.find(({ slug }) => slug === change.saint);
   known(file, [change.saint], published, "published saint"); contacts(file, change.to);
-  if (saint && !fits(saint, change)) problems.push(`${file}: is out of date. The ${change.in} on hindusaints.org no longer says “${change.from.trim().slice(0, 60)}”, or says it twice, so the site shows it as it is. Take the entry out, or write it anew`);
+  if (saint && !fits(saint, change)) problems.push(`${file}: is out of date. The ${change.in === "everywhere" ? "name" : change.in} on hindusaints.org no longer says “${change.from.trim().slice(0, 60)}”, or says it twice, so the site shows it as it is. Take the entry out, or write it anew`);
 }
 for (const relation of editorial.relations) known(`editorial/relations ${relation.between.join(" – ")}`, relation.between, saints, "saint");
 for (const { slug, heart, major, saints: members } of editorial.circles) {

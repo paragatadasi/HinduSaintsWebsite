@@ -30,11 +30,11 @@ By evening, the other disciples began to worry. They feared Ambaji might have dr
 
 A voice answered from within the well: “Swami, by your grace, I am well (I am *kalyan*).” From that moment, Ambaji came to be known as Kalyan Swami.
 
-## Vena Bai Swami
+## Venabai Swami
 
-![Vena Bai Swami](saint:sri-vena-bai-swami)
+![Venabai Swami](saint:sri-vena-bai-swami)
 
-In an era when young widows were expected to quietly tend to household duties and keep their spiritual lives private, Vena Bai boldly followed her guru’s instruction to serve him publicly.
+In an era when young widows were expected to quietly tend to household duties and keep their spiritual lives private, Venabai boldly followed her guru’s instruction to serve him publicly.
 
 Impressed by her thoughtful theological questions and diligent service, he instructed her to preach and sing kirtan. Eventually he even asked her to lead an ashram. In the face of harsh opposition from her family and community — at one point they tried to poison her — she obeyed.
 

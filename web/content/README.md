@@ -37,8 +37,8 @@ where a text stands alone.
 
 | Field | What |
 | --- | --- |
-| `saint`, `in` | Whose text, and which one: `summary` or `life` |
-| `from` | The words as they are. They stand in that text exactly once |
+| `saint`, `in` | Whose text, and which one: `summary` or `life`. `everywhere` is for a name we spell differently, such as Venabai: it changes in the name itself and in both texts |
+| `from` | The words as they are. They stand in that text exactly once, or with `everywhere` as often as they like |
 | `to` | The words that take their place. Empty if they only go |
 | `why` | The reason, in a sentence |
 

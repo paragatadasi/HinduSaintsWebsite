@@ -14,7 +14,7 @@ source:
   note: From the carousel, slides 3–5, lightly edited
 ---
 
-In seventeenth-century Maharashtra, widowhood meant a life of austerity and silence. But Vena Bai, widowed as a girl, turned inward, not in despair but in devotion. She immersed herself in chanting the Divine Name and studying sacred scriptures. Her sorrow became her doorway to God.
+In seventeenth-century Maharashtra, widowhood meant a life of austerity and silence. But Venabai, widowed as a girl, turned inward, not in despair but in devotion. She immersed herself in chanting the Divine Name and studying sacred scriptures. Her sorrow became her doorway to God.
 
 One day, Samarth Ramdas came to her home seeking alms. He found her deeply absorbed in reading the Eknathi Bhagavata.
 

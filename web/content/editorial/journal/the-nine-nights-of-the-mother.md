@@ -166,12 +166,12 @@ Her story: [Knead the clay](/stories/knead-the-clay)
 
 *Victory of Light over Darkness*
 
-![Vena Bai](saint:sri-vena-bai-swami)
+![Venabai](saint:sri-vena-bai-swami)
 
 Dussehra, also known as Vijayadashami, marks the culmination of the nine days of Navaratri and celebrates Goddess Durga’s victory over the demon Mahishasura, as well as Lord Rama’s triumph over Ravana. It signifies the victory of good over evil, dharma over adharma, and divine light over ignorance. Beyond these sacred stories, Dussehra invites us to turn within, overcome the qualities that distance us from God, and allow divine love to triumph in our hearts.
 
 By surrendering our pride, fear and attachments, we create space for humility, love and bhakti to flourish. The greatest victory is when God’s love triumphs within our hearts, guiding us closer to Him through complete surrender.
 
-For Vena Bai, remembrance of Shri Ram was the very essence of spiritual life. Through her abhangs, kirtans and teachings, she encouraged others to make the Divine Name the center of their lives. Her words remind us that sincere remembrance, offered with love and bhakti, can transform the heart and bring us closer to God.
+For Venabai, remembrance of Shri Ram was the very essence of spiritual life. Through her abhangs, kirtans and teachings, she encouraged others to make the Divine Name the center of their lives. Her words remind us that sincere remembrance, offered with love and bhakti, can transform the heart and bring us closer to God.
 
 Her story: [Twenty-five questions](/stories/twenty-five-questions), and her life, told as an essay: [A heart drawn to Sri Ram](/journal/a-heart-drawn-to-sri-ram)

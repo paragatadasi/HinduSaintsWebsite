@@ -28,7 +28,7 @@ A voice answered from within the well. “Swami, by your grace, I am well (I am 
 
 ## Venabai Swami
 
-In an era where young widows were expected to quietly tend to household duties and keep their spiritual lives private, Vena Bai boldly followed her guru’s instruction to serve him publicly.
+In an era where young widows were expected to quietly tend to household duties and keep their spiritual lives private, Venabai boldly followed her guru’s instruction to serve him publicly.
 
 Impressed by her thoughtful theological questions and diligent service, he instructed her to preach and sing kirtan. Eventually he even asked her to lead an ashram. In the face of harsh opposition from her family and community — at one point they tried to poison her — she obeyed.
 

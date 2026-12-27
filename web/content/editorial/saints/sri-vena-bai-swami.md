@@ -1,5 +1,6 @@
 ---
 status: published
-shortName: Vena Bai
+shortName: Venabai
+alsoKnownAs: [Vena Bai]
 traditions: [ramdasi-sampradaya]
 ---
