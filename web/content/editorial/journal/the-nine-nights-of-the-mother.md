@@ -1,5 +1,5 @@
 ---
-status: draft
+status: published
 title: "The nine nights *of the Mother*"
 about: The Divine Mother
 opening: "Each night, we worship a new aspect of the Mother, and each night she guides us deeper into our own selves."

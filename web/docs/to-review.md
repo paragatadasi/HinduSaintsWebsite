@@ -7,10 +7,10 @@ What came up while building, for the people who can answer it. A slug leads to i
 
 ### Before a draft is published
 
-The team approved the profiles and the connections on 25 December 2026. Since the 26th it has approved 34 stories, 5 films, 20
+The team approved the profiles and the connections on 25 December 2026. Since the 26th it has approved 35 stories, 5 films, 21
 essays, 7 collections, one pilgrimage, 25 places, 8 traditions, 17 circles, 25 sayings, and the lives of five Sikh Gurus and of
 Sanatana Goswami.
-Still drafts: 27 stories, 5 films, 8 essays, 6 collections, 1 pilgrimage, 3 places, 5 traditions and 1 circle, and the
+Still drafts: 26 stories, 5 films, 7 essays, 6 collections, 1 pilgrimage, 3 places, 5 traditions and 1 circle, and the
 pictures of 27 more places and 5 more traditions. Other drafts wait in `content/later/`. The echoes of
 `content/editorial/echoes.json` have not been read by the team either.
 
@@ -207,8 +207,8 @@ picture has to be found.
 - **The ten painted places of *Step Inside*** (`public/art/rooms/`) were made with an image model: four came with the final
   design, and six were painted on 26 December 2026, after photographs of the real places. The saints are seen from behind, and
   no face was painted. The calm water before each of them belongs to the composition, not to its geography: Kainchi lies on a
-  small river, and Meherabad in a dry plain. Somebody who knows the places should look at them, above all at the temple of
-  Kanyakumari, painted as it may have looked in 1892, and at the colours of Kainchi around 1970. The flame on Arunachala is the
+  small river, and Meherabad in a dry plain. The team approved the six on 27 December 2026. Somebody who knows the places could
+  still look at the temple of Kanyakumari, painted as it may have looked in 1892, and at the colours of Kainchi around 1970. The flame on Arunachala is the
   Karthigai lamp, which burns there once a year.
 - **The pictures of both pilgrimages** (`public/art/ashtavinayak/`, `public/art/twelve-forests/`) came with the final design
   and were made with an image model. The eight murtis and the twelve lilas are on the review page, for somebody who knows their
