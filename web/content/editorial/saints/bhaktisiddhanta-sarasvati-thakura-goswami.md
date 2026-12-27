@@ -4,7 +4,7 @@ shortName: Bhaktisiddhanta Sarasvati
 photograph: /art/portraits/bhaktisiddhanta-sarasvati-thakura-goswami-photograph.webp
 words:
   - text: Don’t try to see God. You work in such a way that God will see you.
-    status: draft
+    status: published
     source:
       title: As told by his disciple Prabhupada
       href: https://vaniquotes.org/wiki/Do_not_try_to_see_God

@@ -4,7 +4,7 @@ shortName: Paramahansa Yogananda
 photograph: portrait
 words:
   - text: In stillness and calmness, give your soul to Him.
-    status: draft
+    status: published
     source:
       title: From his talk “Cultivate Friendship With God”
       href: https://yogananda.org/blog/god-is-found-in-stillness-and-calmness-by-paramahansa-yogananda

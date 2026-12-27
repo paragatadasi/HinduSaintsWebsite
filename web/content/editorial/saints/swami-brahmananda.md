@@ -20,7 +20,7 @@ words:
       href: https://www.instagram.com/p/Db4yYS_Dbj2/
       note: Quoted in Hindu Saints, 11 August 2026, slide 1
   - text: Give the whole of your mind to God.
-    status: draft
+    status: published
     source:
       title: Belur Math · Swami Brahmananda
       href: https://belurmath.org/swami-brahmananda/

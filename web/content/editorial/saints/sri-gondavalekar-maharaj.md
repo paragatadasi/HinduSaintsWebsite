@@ -19,7 +19,7 @@ words:
       href: https://www.instagram.com/p/Df9TVELlvHu/
       note: In the shelter of the Name, slides 12 and 15. The post names no earlier source
   - text: We completely identify ourselves with our name; so is God completely identified with Nama.
-    status: draft
+    status: published
     source:
       title: Discourses of Sri Gondavalekar Maharaj
       href: https://themotherdivine.com/44/DISCOURSES.html

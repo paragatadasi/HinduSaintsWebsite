@@ -16,7 +16,7 @@ words:
       Light dawns on him
       Who goes repeating the Name, and then
       All is one before the devoted heart.
-    status: draft
+    status: published
     source:
       title: Streams of Nectar (Sudhar Dhara)
       href: https://themotherdivine.com/49/STREAMS_OF_NECTAR.shtml

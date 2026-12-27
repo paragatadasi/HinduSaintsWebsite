@@ -8,9 +8,9 @@ What came up while building, for the people who can answer it. A slug leads to i
 ### Before a draft is published
 
 The team approved the profiles and the connections on 25 December 2026. Since the 26th it has approved 23 stories, 3 films,
-12 essays, 3 collections, one pilgrimage, 25 places, 8 traditions, 15 circles, ten sayings, and the lives of five Sikh Gurus and
+13 essays, 3 collections, one pilgrimage, 25 places, 8 traditions, 17 circles, 25 sayings, and the lives of five Sikh Gurus and
 of Sanatana Goswami.
-Still drafts: 35 stories, 7 films, 16 essays, 10 collections, 1 pilgrimage, 3 places, 5 traditions, 3 circles and 15 quotations, and the
+Still drafts: 35 stories, 7 films, 15 essays, 10 collections, 1 pilgrimage, 3 places, 5 traditions and 1 circle, and the
 pictures of 27 more places and 5 more traditions. Other drafts wait in `content/later/`.
 
 The editors read, change and approve them on a review page outside this repository. What they change comes back into
@@ -55,13 +55,13 @@ on the review page. This concerns more than one text:
 - **Names in more than one spelling.** Titles come from the archive, and its own texts often spell them differently: Haridas
   and Haridasa, Vijay and Bijoy Krishna, Maharishi and Maharshi, SriYukteshwar and Yukteswar, "Annamacharua" and
   Annamacharya, Dharmaraj and Dharamraj, Chakrabarti and Chakravorty. The short names here follow the texts.
-- **28 saints can be sat with,** 13 of them on the live site until the 15 new quotations are approved. Four of these are for
+- **28 saints can be sat with,** all of them also on the live site. Four of these are for
   painted places: Ramakrishna, Ramana Maharshi, Neem Karoli Baba and Sitaramdas Omkarnath. The well-known sentence of Bhagavan
   Nityananda about the heart is a trademark of the SYDA Foundation, so he has a verse of the Chidakasha Gita instead.
 
 ### The circles
 
-15 of the 18 circles in *Lives intertwined* are approved. Three were made or widened after that, at the team's wish, and wait on
+17 of the 18 circles in *Lives intertwined* are approved. The poets of *bhakti* were widened after that, at the team's wish, and wait on
 the review page, each with everybody who belongs to it:
 
 - **Incarnations of Dattatreya:** him and twelve others. One of our own posts or lives calls each of them so.

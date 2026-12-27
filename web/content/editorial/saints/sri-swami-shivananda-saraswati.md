@@ -5,7 +5,7 @@ alsoKnownAs: [Swami Sivananda Saraswati]
 photograph: /art/portraits/sri-swami-shivananda-saraswati-photograph.webp
 words:
   - text: Meditate and rest in your soul. You will realize everlasting peace now.
-    status: draft
+    status: published
     source:
       title: Bliss Divine, chapter Peace
       href: https://www.dlshq.org/messages/peace/

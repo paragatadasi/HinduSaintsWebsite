@@ -1,5 +1,5 @@
 ---
-status: draft
+status: published
 title: "The sweetest *service*"
 about: Samarth Ramdas
 opening: We never know who we are truly serving when we serve the form of the Guru.
