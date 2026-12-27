@@ -71,7 +71,8 @@ export function Encounter({ fan, deck, children }: Props) {
     const strangers = WAYS.filter((on) => !met.includes(personAt(on).slug));
     const ways = strangers.length ? strangers : WAYS;
     const on = ways[Math.floor(Math.random() * ways.length)];
-    router.prefetch(personAt(on).href as Route);
+    // The page comes while the fan is on its way, so it is there when the card lies in front.
+    router.prefetch(personAt(on).href as Route, { kind: "full" });
     deck.turn(on);
     setWay(on);
   };
