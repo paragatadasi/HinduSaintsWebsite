@@ -1,5 +1,5 @@
 ---
-status: draft
+status: published
 title: "Let me *serve*"
 opening: "Great saints make the same remarkable plea: to serve the servants of the servants of the Lord."
 ground: sky

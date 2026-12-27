@@ -1,5 +1,5 @@
 ---
-status: draft
+status: published
 title: "One being, *countless faces*"
 about: Dattatreya
 opening: Across the ages, countless seekers have found refuge in this legendary figure. But who is he really?

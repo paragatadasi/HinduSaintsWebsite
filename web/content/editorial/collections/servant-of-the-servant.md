@@ -1,5 +1,5 @@
 ---
-status: draft
+status: published
 title: "The servant *of the servant*"
 tagline: The path of humble service
 ground: marigold
