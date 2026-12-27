@@ -6405,5 +6405,56 @@
     "focus": { "x": 50, "y": 4 },
     "bleeds": true,
     "note": "From the archive of hindusaints.org. Cut out of its background and printed in one ink on 27 December 2026. Nothing about the person was changed. Who made the picture is not noted there. The palm-leaf book is the one of twenty-five-questions.webp, painted for this site with an image model."
+  },
+  "/art/posters/stories/the-cintamani-jewel-2.webp": {
+    "width": 1200,
+    "height": 1800,
+    "alt": "Krishna hides in a flowering bush and peers out over the leaves. He wears a golden turban with a peacock feather.",
+    "kind": "painting",
+    "focus": { "x": 50, "y": 18 },
+    "bleeds": true,
+    "note": "Painted for this site with an image model on 27 December 2026, after our own post: Krishna in the bush on slide 5 (/art/slides/the-cintamani-jewel/05-2.webp), his face as on slide 13. No saint is portrayed."
+  },
+  "/art/posters/stories/the-eagle-in-the-storm-2.webp": {
+    "width": 1200,
+    "height": 1800,
+    "alt": "An eagle with open wings flies through a red storm, toward the lightning.",
+    "kind": "scene",
+    "focus": { "x": 50, "y": 17 },
+    "bleeds": true,
+    "note": "Painted for this site with an image model on 27 December 2026, after the film it stands for: /films/the-eagle-in-the-storm.mp4. The colors of the eagle, the storm and the lightning were measured in the film. No saint is portrayed."
+  },
+  "/art/posters/stories/karmabais-khichari-2.webp": {
+    "width": 1200,
+    "height": 1800,
+    "alt": "Lord Jagannath of Puri with his large round eyes, a wreath of marigolds and jasmine on his head. Before him, a leaf plate heaped with yellow khichari.",
+    "kind": "painting",
+    "focus": { "x": 50, "y": 10 },
+    "note": "Painted for this site with an image model on 27 December 2026, after the pictures of Lord Jagannath on slides 7, 9 and 12 of our own post of 31 May 2026. No saint is portrayed. Somebody who knows the murti should confirm face and ornaments."
+  },
+  "/art/posters/stories/tales-from-chinchwad-2.webp": {
+    "width": 1200,
+    "height": 1800,
+    "alt": "Ganesha, crowned with leaves and white flowers, lifts a ladoo to his mouth.",
+    "kind": "painting",
+    "focus": { "x": 50, "y": 16 },
+    "note": "Painted for this site with an image model on 27 December 2026, after Ganesha at dinner on slide 11 of our own post: /art/slides/tales-from-chinchwad/11.webp. No saint is portrayed. Somebody who knows Ganesha's form should confirm hands and ornaments."
+  },
+  "/art/posters/essays/the-companions-of-divine-love-2.webp": {
+    "width": 1200,
+    "height": 1800,
+    "alt": "Lalita, the friend of Radharani, in a teal sari with golden borders, carries a golden tray with flowers and betel leaves.",
+    "kind": "painting",
+    "focus": { "x": 50, "y": 32 },
+    "note": "Painted for this site with an image model on 27 December 2026, after Lalita on slide 9 of our own post: /art/slides/the-companions-of-divine-love/09.webp. The garden around her was left out. No saint is portrayed."
+  },
+  "/art/posters/essays/gopis-sakhis-and-manjaris-2.webp": {
+    "width": 1200,
+    "height": 1800,
+    "alt": "Two young women and a little girl of Vrindavan lean their heads together, eyes closed. They wear white flowers in their hair.",
+    "kind": "painting",
+    "focus": { "x": 50, "y": 31 },
+    "bleeds": true,
+    "note": "Painted for this site with an image model on 27 December 2026, after slide 1 of our own post: /art/slides/gopis-sakhis-and-manjaris/01.webp. Most of the flowers around them were left out. No saint is portrayed."
   }
 }

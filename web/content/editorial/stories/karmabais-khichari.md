@@ -3,8 +3,8 @@ status: published
 title: "Karmabai’s *khichari*"
 subtitle: "A child would not eat before Krishna did. Years later, in Puri, Lord Jagannath would not eat without her."
 form: read
-ground: celadon
-picture: /art/posters/stories/karmabais-khichari.webp
+ground: marigold
+picture: /art/posters/stories/karmabais-khichari-2.webp
 saints: [sri-karmabai-of-kalwa]
 places: [rajasthan, puri]
 posted: 2026-05-31
