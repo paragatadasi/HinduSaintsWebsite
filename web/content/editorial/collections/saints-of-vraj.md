@@ -2,9 +2,9 @@
 status: draft
 title: "The saints of *Vraj*"
 tagline: The torchbearers
-ground: petrol
+ground: rose
 order: 11
-picture: /art/posters/collections/saints-of-vraj.webp
+picture: /art/posters/collections/saints-of-vraj-2.webp
 essays: [the-land-where-he-walked]
 stories: [the-blind-saint-who-saw, the-heir-who-slipped-past-the-guards, the-murti-that-called-him, the-call-of-the-divine-mother, the-anklet-in-the-well, on-the-swing]
 saints: [sri-chaitanya-mahaprabhu, rupa-goswami, sri-gopala-bhatta-goswami, sri-jiva-goswami, vallabhacharya, sri-hit-harivansh, sri-surdasji, rajarshi-banamali-roy, sri-swami-keshavanandji]

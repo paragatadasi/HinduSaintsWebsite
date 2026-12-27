@@ -163,10 +163,13 @@ picture has to be found.
 
 ## For the designer
 
-- **The posters** of stories, collections and essays were made on 26 December 2026. 34 of the 115 show a saint: 26 photographs,
-  five old prints, two paintings and a pencil drawing, all of them existing pictures, cut out and printed in one ink. The
-  objects and animals on the others were painted with an image model. `kind`, `credit`, `origin` and `note` in
-  `content/art.json` say which is which.
+- **The posters** of stories, collections and essays were made on 26 December 2026. 34 of the 115 show a saint: 25 photographs,
+  five old prints, two paintings and two drawings, all of them existing pictures, cut out and printed in one or two inks. Four
+  show Krishna, Ganesha and the Divine Mother. The objects and animals on the others were painted with an image model. `kind`,
+  `credit`, `origin` and `note` in `content/art.json` say which is which.
+- **The two pictures of the Divine Mother** (`navaratri`, `the-nine-nights-of-the-mother`) are posters of the organization, 1920
+  pixels wide, with their text and logo taken away. Where the logo lay on the tip of a crown, the tip was completed from its own
+  other half. The files without text would be better. Who drew Mataji (`women-of-kriya`) is not noted.
 - **The other new pictures** were painted with an image model on the same day, after the prints of the study: 2 essays, 64
   prints of places and traditions, the night sea. No saint is portrayed in them. The prints of real places need the eye of
   somebody who knows them. Belur Math was corrected, because the study's print showed another building.

@@ -3,7 +3,7 @@ status: draft
 title: "The *avadhoots*"
 tagline: Expressions of radical liberation
 ground: sky
-order: 13
+order: 12
 picture: /art/posters/collections/avadhoots.webp
 essays: [the-many-faces-of-holy-freedom]
 stories: [the-healing-slap, the-tiger-and-the-king, the-babys-bath, avadhoots-today, the-two-biscuits, the-stones-and-the-jewels, a-miracle-by-the-roadside, the-lord-in-the-bee, the-princesss-garland]

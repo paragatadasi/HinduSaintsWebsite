@@ -1192,14 +1192,6 @@
     "focus": { "x": 50, "y": 0 },
     "note": "Painted for this site with an image model on 26 December 2026. No saint is portrayed."
   },
-  "/art/posters/collections/navaratri.webp": {
-    "width": 1200,
-    "height": 1800,
-    "alt": "A clay lamp with many small holes and white patterns. The light of its flame shines through them.",
-    "kind": "scene",
-    "focus": { "x": 50, "y": 20 },
-    "note": "Painted for this site with an image model on 26 December 2026. No saint is portrayed."
-  },
   "/art/posters/collections/the-sai-tradition.webp": {
     "width": 1200,
     "height": 1800,
@@ -1219,14 +1211,6 @@
     "bleeds": true,
     "note": "Painted for this site with an image model on 26 December 2026. No saint is portrayed."
   },
-  "/art/posters/collections/the-ganapatyas.webp": {
-    "width": 1200,
-    "height": 1800,
-    "alt": "A large red hibiscus flower on its stem.",
-    "kind": "scene",
-    "focus": { "x": 50, "y": 10 },
-    "note": "Painted for this site with an image model on 26 December 2026. No saint is portrayed."
-  },
   "/art/posters/collections/the-innumerable-lilas-of-radharamana-charan-das.webp": {
     "width": 1200,
     "height": 1800,
@@ -1234,14 +1218,6 @@
     "kind": "photograph",
     "focus": { "x": 50, "y": 22 },
     "note": "From the archive of hindusaints.org. Cut out of its background and printed in one ink on 26 December 2026. Nothing about the person was changed."
-  },
-  "/art/posters/collections/saints-of-vraj.webp": {
-    "width": 1200,
-    "height": 1800,
-    "alt": "A bamboo flute with a peacock feather and a red tassel.",
-    "kind": "scene",
-    "focus": { "x": 50, "y": 0 },
-    "note": "Painted for this site with an image model on 26 December 2026. No saint is portrayed."
   },
   "/art/posters/collections/great-encounters-with-anandamayi-ma.webp": {
     "width": 1200,
@@ -1637,14 +1613,6 @@
     "kind": "scene",
     "focus": { "x": 50, "y": 30 },
     "note": "Painted for this site with an image model on 26 December 2026. No saint is portrayed."
-  },
-  "/art/posters/stories/the-call-of-the-divine-mother-2.webp": {
-    "width": 1200,
-    "height": 1800,
-    "alt": "Swami Keshavanandji with long matted locks and a white beard. Old photograph.",
-    "kind": "photograph",
-    "focus": { "x": 50, "y": 14 },
-    "note": "From the archive of hindusaints.org. Cut out of its background and printed in one ink on 26 December 2026. Nothing about the person was changed."
   },
   "/art/posters/stories/on-the-swing.webp": {
     "width": 1200,
@@ -2388,14 +2356,6 @@
     "alt": "A round red hand fan with embroidered flowers and a yellow frill.",
     "kind": "scene",
     "focus": { "x": 50, "y": 14 },
-    "note": "Painted for this site with an image model on 26 December 2026. No saint is portrayed."
-  },
-  "/art/posters/essays/women-of-kriya.webp": {
-    "width": 1200,
-    "height": 1800,
-    "alt": "A tall brass lamp with one small flame.",
-    "kind": "scene",
-    "focus": { "x": 50, "y": 16 },
     "note": "Painted for this site with an image model on 26 December 2026. No saint is portrayed."
   },
   "/art/rooms/shirdi-dawn.webp": {
@@ -3321,14 +3281,6 @@
     "kind": "scene",
     "note": "The worn print of a disc: the shape of the sun and the moon in the landscapes that move (components/landscape/land.module.css). Drawn from art/worn.svg of the design package of 26 December 2026."
   },
-  "/art/posters/essays/the-nine-nights-of-the-mother.webp": {
-    "width": 1200,
-    "height": 1800,
-    "alt": "A golden temple bell swings on a red cord.",
-    "kind": "scene",
-    "focus": { "x": 50, "y": 22 },
-    "note": "Painted for this site with an image model on 26 December 2026. No saint is portrayed."
-  },
   "/art/portraits/karaikkal-ammaiyar.webp": {
     "width": 1000,
     "height": 1000,
@@ -3657,5 +3609,55 @@
     "origin": "https://commons.wikimedia.org/wiki/File:Raja_Ravi_Varma_-_Dattatreya.jpg",
     "focus": { "x": 50, "y": 20 },
     "note": "Cut out of its background and printed in one ink on 27 December 2026. Nothing about the person was changed."
+  },
+  "/art/posters/collections/navaratri-2.webp": {
+    "width": 1200,
+    "height": 1800,
+    "alt": "The Divine Mother with a calm, dark face and a high golden crown. Her long hair flies to one side before a red sun. Murti.",
+    "kind": "statue",
+    "focus": { "x": 80, "y": 24 },
+    "bleeds": true,
+    "note": "From the organization's own poster for Navaratri, 19 October 2026. Given by the team on 27 December 2026. Its text and logo were taken away. Where the logo lay on the crown, the crown was completed from its own other half. Face, jewels and clothes are unchanged. The file without text would be better."
+  },
+  "/art/posters/essays/the-nine-nights-of-the-mother-2.webp": {
+    "width": 1200,
+    "height": 1800,
+    "alt": "The Divine Mother with a silver crown, wide open eyes and her tongue out. Behind her, a red sun and dark leaves. Murti.",
+    "kind": "statue",
+    "focus": { "x": 74, "y": 6 },
+    "bleeds": true,
+    "note": "From the organization's own poster for Navaratri, 17 October 2026. Given by the team on 27 December 2026. Its text and logo were taken away. Where the logo lay on the crown, the crown was completed from its own other half. Face, jewels and clothes are unchanged. The file without text would be better."
+  },
+  "/art/posters/essays/women-of-kriya-2.webp": {
+    "width": 1200,
+    "height": 1800,
+    "alt": "Mataji with long, wavy hair and a golden border on her sari looks up and smiles. Drawing.",
+    "kind": "painting",
+    "focus": { "x": 57, "y": 8 },
+    "note": "After a drawing of Mataji. Given by the team on 27 December 2026. Only its colors were changed to those of the site. Who drew it is not noted."
+  },
+  "/art/posters/collections/the-ganapatyas-2.webp": {
+    "width": 1200,
+    "height": 1800,
+    "alt": "Mayureshwar, the red murti of Ganesha in Morgaon, crowned with leaves and flowers. A peacock stands beside him.",
+    "kind": "painting",
+    "focus": { "x": 60, "y": 12 },
+    "note": "The murti of Mayureshwar as it stands at the first stop of the Ashtavinayak Yatra: /art/ashtavinayak/figure-01.webp. Somebody who knows the murti should confirm face, hands and ornaments."
+  },
+  "/art/posters/collections/saints-of-vraj-2.webp": {
+    "width": 1200,
+    "height": 1800,
+    "alt": "Krishna plays his flute. He wears a peacock feather in his crown and garlands of flowers. Painting.",
+    "kind": "painting",
+    "focus": { "x": 62, "y": 5 },
+    "note": "Krishna from the last picture of the Twelve Forests of Vraj: /art/twelve-forests/13.webp. The garden around him was taken away. Nothing about him was changed."
+  },
+  "/art/posters/stories/the-call-of-the-divine-mother-3.webp": {
+    "width": 1200,
+    "height": 1800,
+    "alt": "A large red hibiscus flower on its stem.",
+    "kind": "scene",
+    "focus": { "x": 50, "y": 10 },
+    "note": "Painted for this site with an image model on 26 December 2026. No saint is portrayed. Until 27 December it was the poster of The Ganapatyas."
   }
 }
