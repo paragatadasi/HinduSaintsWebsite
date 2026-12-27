@@ -135,6 +135,9 @@ const ArtPath = z.string().regex(/^\/art\/[a-z0-9/-]+\.(?:webp|jpg|svg)$/);
 /** Where a text comes from and what was done to it, then whatever else it rests on. Shown at its end. */
 const Origin = z.object({ source: Source.optional(), sources: z.array(Source).default([]) });
 
+/** The folder with the pages of our own post, where they are illustrated in the look of the site. They stand in a row below the poster, in the order of their names. */
+const Slides = z.string().regex(/^\/art\/slides\/[a-z0-9-]+$/).optional();
+
 /** Where a name in a text belongs to somebody else: by the text's address, the saint it does not mean, and who it is. */
 export const Namesakes = z.record(z.string().regex(/^\/[a-z]+\/[a-z0-9-]+$/), z.record(z.string(), z.string()));
 
@@ -191,6 +194,7 @@ export const StoryNote = People.extend(Origin.shape).extend({
   /** The main colour of the poster. It decides which posters may hang beside it (lib/design/assortment.ts). */
   ground: PosterGround,
   picture: ArtPath,
+  slides: Slides,
   film: Film.optional(),
   /** Paths of other readings that answer this one, such as "/journal/what-love-needs-in-the-moment". */
   echoes: z.array(z.string().startsWith("/")).default([]),
@@ -222,6 +226,7 @@ export const EssayNote = People.extend(Origin.shape).extend({
   /** The main colour of the poster, as for a story. */
   ground: PosterGround,
   picture: ArtPath,
+  slides: Slides,
   posted: z.iso.date().optional(),
   echoes: z.array(z.string().startsWith("/")).default([])
 });

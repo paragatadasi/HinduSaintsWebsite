@@ -180,6 +180,7 @@ people scroll, on a phone it ends at a whole line, and *Read more* shows it at o
 | India with the portraits of the saints beside their places | `SaintsMap`. A year on `LivesLine` says who was living then |
 | one place on the map, where it has no print to open with | `PlaceMap` |
 | all pictures of somebody | `Gallery` |
+| the pages of one of our posts, where it was painted in the look of the site | `Slides`: small in a row below the opening. The one that is touched grows over the whole screen, a finger, an arrow or a key turns to the next, and it goes back into the row where somebody stopped |
 | a film | `Film`. With `fills` it has the whole screen of a phone while it plays, and the text about it comes up over it. A link that promises "Watch" goes through `toWatch()` (`lib/params.ts`), and the film begins on arrival |
 | words that do something | `Action`. With an arrow when it leads on, with the lotus when it leads to sitting with somebody, in the accent colour when it is the one thing to do |
 | to decide or to send something | `Button`. Two answers of equal weight are both only framed, and with `aria-pressed` the given one has a tick. `filled` is the one thing a form is there for |

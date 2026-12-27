@@ -32,6 +32,11 @@ export function buildLibrary(drafts = isPreview, { archive, editorial, art: desc
     const { note: _, ground: __, toned: ___, replaces: ____, ...picture } = described[src];
     return { src, ...picture };
   };
+  const slidesIn = (folder?: string) => {
+    const pages = folder ? Object.keys(described).filter((src) => src.startsWith(`${folder}/`)).toSorted() : [];
+    if (folder && !pages.length) throw new Error(`content/art.json describes nothing in ${folder}`);
+    return pages.map(art);
+  };
 
   const names = {
     places: new Map([...archive.places, ...shown(editorial.places)].map(({ slug, name }) => [slug, name])),
@@ -155,6 +160,7 @@ export function buildLibrary(drafts = isPreview, { archive, editorial, art: desc
     picture: art(note.picture),
     draft: note.status === "draft",
     text: text(note.body, `/stories/${note.slug}`, { about: note.saints }),
+    slides: slidesIn(note.slides),
     film: note.film && { ...note.film, still: art(note.film.still) },
     echoes: [],
     collections: [],
@@ -174,6 +180,7 @@ export function buildLibrary(drafts = isPreview, { archive, editorial, art: desc
     picture: art(note.picture),
     draft: note.status === "draft",
     text: text(note.body, `/journal/${note.slug}`, { about: note.saints }),
+    slides: slidesIn(note.slides),
     echoes: [],
     collections: [],
     sources: sourcesOf(note),

@@ -1,0 +1,236 @@
+/*
+ * The strip of pages is as large as the screen, so nothing but the screen cuts off a page that is still growing. --page is
+ * how wide a page is: as wide as a phone, or as high as the bars above and below leave it.
+ */
+.view {
+  --bar: calc(var(--size-touch) + var(--space-3));
+  --page: min(100cqw, (100cqh - 2 * var(--bar)) * 0.8);
+  container-type: size;
+  width: 100%;
+  max-width: none;
+  height: calc(100 * var(--dvh));
+  max-height: none;
+  overflow: hidden;
+  background: none;
+  color: var(--text);
+}
+
+.view::backdrop {
+  background: none;
+}
+
+/* The paper they lie on. */
+.view::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-color: var(--surface);
+  transition: opacity var(--calm) var(--settle);
+}
+
+.pages {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  overflow: auto hidden;
+  overscroll-behavior: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  touch-action: pan-x pinch-zoom;
+}
+
+/* The arrows of a keyboard turn the page that is open, so that one has the line. */
+.pages:focus {
+  outline: none;
+}
+
+.view[data-keys] .pages:focus .place[data-open] {
+  z-index: var(--layer-raised);
+}
+
+.view[data-keys] .pages:focus .place[data-open] .page {
+  outline: var(--stroke) solid var(--around);
+}
+
+/* So the first page and the last one can stand in the middle, too. */
+.pages::before,
+.pages::after {
+  content: "";
+  flex: none;
+  width: calc((100cqw - var(--page)) / 2);
+}
+
+/* Many paintings run on from page to page, so nothing lies between two of them. */
+.place {
+  flex: none;
+  width: var(--page);
+  aspect-ratio: 4 / 5;
+  scroll-snap-align: center;
+  scroll-snap-stop: always;
+}
+
+/* It grows inside of its place. The strip would follow a place that grows, and roll. */
+.page {
+  position: relative;
+  height: 100%;
+  background-color: var(--raised);
+  transition: translate var(--calm) var(--settle), scale var(--calm) var(--settle), opacity var(--calm) var(--settle);
+}
+
+.place[data-open] .page {
+  z-index: var(--layer-raised);
+}
+
+.large {
+  opacity: 0;
+  transition: opacity var(--quick);
+}
+
+.come {
+  opacity: 1;
+}
+
+.tools {
+  position: absolute;
+  inset: 0;
+  z-index: var(--layer-raised);
+  display: grid;
+  grid-template: "count . close" var(--bar) ". . ." 1fr "back way on" var(--bar) / 1fr minmax(0, 14em) 1fr;
+  align-items: center;
+  padding-inline: var(--gutter);
+  pointer-events: none;
+  transition: opacity var(--calm) var(--settle);
+}
+
+.tools > button {
+  pointer-events: auto;
+}
+
+.count {
+  grid-area: count;
+  white-space: nowrap;
+}
+
+/* Its drawing ends where the page does. */
+.close {
+  grid-area: close;
+  justify-self: end;
+  margin-inline-end: calc((var(--size-icon) - var(--size-touch)) / 2);
+}
+
+.back {
+  grid-area: back;
+}
+
+.on {
+  grid-area: on;
+  justify-self: end;
+}
+
+/* How far somebody has come. */
+.way {
+  grid-area: way;
+  position: relative;
+  height: var(--hairline);
+  background-color: var(--line);
+}
+
+.way::after {
+  content: "";
+  position: absolute;
+  inset: calc(-1 * var(--hairline)) auto calc(-1 * var(--hairline)) 0;
+  width: calc(100% / var(--count));
+  background-color: var(--accent);
+  translate: calc(100% * var(--at));
+  transition: translate var(--quick);
+}
+
+/*
+ * On a laptop the pages beside it are in sight, and the arrows stand where they lead to. The paper lies over those pages, and
+ * is thinner towards the middle: whatever is turned comes into the light.
+ */
+@media (width >= 720px) and (min-aspect-ratio: 1 / 1) {
+  .place:not([data-open]) {
+    cursor: pointer;
+  }
+
+  .tools {
+    grid-template-areas: "count . close" "back . on" ". way .";
+  }
+
+  .tools::before,
+  .tools::after {
+    --thin: rgb(from var(--surface) r g b / 0.4);
+    content: "";
+    position: absolute;
+    inset-block: 0;
+    width: calc((100cqw - var(--page)) / 2);
+  }
+
+  .tools::before {
+    left: 0;
+    background-image: linear-gradient(to left, var(--thin), var(--surface) 72%);
+  }
+
+  .tools::after {
+    right: 0;
+    background-image: linear-gradient(to right, var(--thin), var(--surface) 72%);
+  }
+
+  .tools > * {
+    z-index: var(--layer-raised);
+  }
+
+  /* Browsers from before 2024 cannot thin a colour out. */
+  @supports not (color: rgb(from black r g b)) {
+    .tools::before,
+    .tools::after {
+      --thin: transparent;
+    }
+  }
+}
+
+/* It follows a finger that pulls it down, and the row can be seen again. */
+.view[data-held] .place[data-open] .page {
+  translate: 0 calc(100cqh * var(--pulled, 0));
+  transition: none;
+}
+
+.view[data-held]::before {
+  opacity: calc(1 - var(--pulled, 0));
+  transition: none;
+}
+
+.view[data-held] .tools {
+  opacity: calc(1 - 4 * var(--pulled, 0));
+  transition: none;
+}
+
+/* As it lies in the row (slides.module.css). Whatever else is here comes with the paper, and is gone before it. */
+.view[data-small] {
+  pointer-events: none;
+}
+
+.view[data-small]::before,
+.view[data-small] .tools,
+.view[data-small] .place:not([data-open]) .page {
+  opacity: 0;
+}
+
+.view[data-small] .tools,
+.view[data-small] .place:not([data-open]) .page {
+  transition-duration: var(--quick);
+}
+
+.view[data-small] .place[data-open] .page {
+  translate: var(--x, 0) var(--y, 0);
+  scale: var(--small, 1);
+}
+
+/* Whatever somebody has made larger with two fingers is moved with one. */
+.view[data-enlarged] .pages {
+  overflow-x: hidden;
+  overscroll-behavior: auto;
+  touch-action: auto;
+}

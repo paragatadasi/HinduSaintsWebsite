@@ -120,6 +120,7 @@ write it into `namesakes.json`: the address of the text, the saint it does not m
 | a collection | `pilgrimage: twelve-forests` | Its landscape across the page, below the stories |
 | a pilgrimage | `places` and `traditions`, each a list of slugs | Their *Experiences* begin with its landscape |
 | a stop of a pilgrimage | `at: vrindavan` | The place on the map it lies at, where the two have different names. The page of that place leads to the stop |
+| a story to read or an essay | `slides: /art/slides/tales-from-chinchwad` | The pages of its post, in a row below the poster. A touch opens them over the whole screen. The folder holds nothing else, and `01.webp` comes first |
 | a story to watch | `film.src` | The film: `/media/…` is one of the live site, `/films/…` lies in `public/films/` |
 | a story to watch | `film.still` | One picture out of the film, seen before it plays |
 | a story to watch | `film.captions` | Subtitles as WebVTT. A film in which somebody speaks needs them, unless its words are in the picture |
@@ -139,6 +140,15 @@ Put it in `public/art/` as WebP, twice as large as anybody sees it: 800 px wide 
 Describe it in `art.json`: its size, `alt` for people who cannot see it, its `kind`, who made it and under which licence
 (`credit`), and the page it comes from (`origin`). Where a face or another heart of the picture has to stay in sight,
 `focus` says where it is, in percent from the left and from the top.
+
+### The pages of a post
+
+Only a post that is illustrated in the look of the site has them here: no photo collages, no pages of plain text. A story that
+was one part of a post has only the pages of that part. They stay as they were posted, 4:5, saved as WebP 1080 px wide at quality
+68. That is about 90 KB for each.
+
+`alt` says in one or two sentences what is written and what is painted there, because somebody who cannot see the page has nothing
+else. If a name on it is misprinted, `alt` has the right one. Their `kind` is `slide`.
 
 ### The picture of a poster
 

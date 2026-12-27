@@ -135,7 +135,7 @@ export type Film = Omit<FilmNote, "still"> & { still: Picture };
 
 /** What stories and essays have in common. */
 /** `host` is whoever can be sat with after it, where it is clear whom it tells of. */
-export type Essay = Reading & Around & { text: Text; echoes: Line[]; collections: Reading[]; host?: Saint; doors?: Doors; sources: Source[]; posted?: string };
+export type Essay = Reading & Around & { text: Text; slides: Picture[]; echoes: Line[]; collections: Reading[]; host?: Saint; doors?: Doors; sources: Source[]; posted?: string };
 export type Story = Essay & { film?: Film };
 export type Collection = Reading & Around & { text: Text; essays: Essay[]; stories: Story[]; doors?: Doors; sources: Source[] };
 
