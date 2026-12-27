@@ -3,6 +3,7 @@
 import type { Route } from "next";
 import Link from "next/link";
 import { useState, type ComponentProps } from "react";
+import { savesData } from "@/lib/design/saves-data";
 import { slugOf } from "@/lib/params";
 
 type Props = Omit<ComponentProps<typeof Link>, "href" | "prefetch" | "transitionTypes"> & {
@@ -20,6 +21,8 @@ const SURPRISE = "/encounter";
  *
  * A mouse reaches for a link by moving on it. What only passes below it while the page scrolls is not meant, and neither is
  * what a finger lies on: most fingers want to scroll, and just then the page should have nothing else to do.
+ *
+ * What a page needs at least comes as soon as a link is in sight, except where every megabyte counts.
  */
 export function PageLink({ href, later, ...props }: Props) {
   const [reached, setReached] = useState(false);
@@ -34,7 +37,7 @@ export function PageLink({ href, later, ...props }: Props) {
     <Link
       {...props}
       href={href as Route}
-      prefetch={reached || (later ? false : "auto")}
+      prefetch={reached || (later || savesData() ? false : "auto")}
       transitionTypes={whose ? [whose] : undefined}
       onPointerMove={({ pointerType, movementX, movementY }) => {
         if (!reached && pointerType !== "touch" && (movementX || movementY)) reach();

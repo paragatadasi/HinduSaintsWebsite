@@ -2,6 +2,7 @@ import { BEAT } from "@/components/landscape/flutter";
 import { feel } from "@/components/movement/hand";
 import { groundAt, held, lasting, restOf, settling, travelled, wayTo, wordsAt } from "@/lib/design/day";
 import { clamp, near, ring } from "@/lib/design/landscape";
+import { savesData } from "@/lib/design/saves-data";
 import { setStage, type Lean } from "./stage";
 
 /** The first time the land comes into sight, the sun comes up. */
@@ -76,12 +77,16 @@ export function runDay(frame: HTMLElement, { stops, at, onChoose }: Day) {
     cancelAnimationFrame(request);
     request = last = 0;
   };
+  /** The pictures of all hours, while nobody needs them yet. */
+  const prepare = () => {
+    if (!savesData()) void stage.bring([0, 1, 2, 3]);
+  };
   /** At its goal the day stands still, and everything that was not needed so far is loaded. */
   const rest = () => {
     hour = stops[at];
     speed = 0;
     trip = undefined;
-    void stage.bring([0, 1, 2, 3]);
+    prepare();
   };
   const go = (index: number, by: number, lasts: number, from = speed) => {
     early = false;
@@ -163,7 +168,7 @@ export function runDay(frame: HTMLElement, { stops, at, onChoose }: Day) {
     if (!entries.some(({ isIntersecting }) => isIntersecting)) return;
     brought = stage.bring(early ? [Math.floor(hour), stops[0]] : [stops[at]]);
     nearby.disconnect();
-    if (!early) void brought.then(() => stage.bring([0, 1, 2, 3]));
+    if (!early) void brought.then(prepare);
   }, { rootMargin: "100% 0px" });
   nearby.observe(frame);
 
