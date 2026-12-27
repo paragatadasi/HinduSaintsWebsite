@@ -31,8 +31,9 @@ about 0.13 s, for every question a page asks.
 ## What the site does by itself
 
 - **Whoever has little data or a slow network gets less.** Chrome says so (`savesData()` in `lib/design/saves-data.ts`): then no
-  page is fetched ahead, and the painted landscapes come smaller. Home needs 1.1 instead of 2.0 MB to its very end, a profile
-  264 instead of 423 KB. Safari and Firefox say nothing about it, so they always get everything.
+  page is fetched ahead, and the painted landscapes come smaller. Home needs 1.2 instead of 1.9 MB to its very end, a profile
+  279 instead of 453 KB, the page of the experiences 0.6 instead of 1.2 MB (half of that are the pictures for the ways in).
+  Safari and Firefox say nothing about it, so they always get everything.
 - **The search in the header asks the server once.** One file with all names comes when somebody reaches for the sign: 18 KB for
   whoever saves data, 36 KB with the small pictures' addresses for everybody else. No letter after that costs anything.
 - **Words come first.** On a phone for little money (1.6 Mbit/s, 0.3 s of delay) they are there after 1.6 s, on one of 2017 with
