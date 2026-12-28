@@ -130,12 +130,10 @@ gives ourselves as a source, they stand without one. This is left for a curator:
 These need a change in the database of the live site, not here. On 28 December 2026 the team went through all its places and
 traditions, and corrected the dates that contradicted a text.
 
-- **Five posts give another date than the profile they open on:** `DZ9oc_JDcrS` (Chanchalnathji), `DZ3KSr8GlhZ` (Jagannatha
-  Das), `DYgfqQ7jClq` (Swami Pranavananda), `DXOGQrdjVII` (Motilal Mukhopadhyay) and `DRL9zR_jGFJ` (Gaura Kishor Das Babaji). Here
-  the profile's date is the doubtful one, or nobody has found which of the two is right, so both stay until somebody has.
-- **18 other posts now give the date of their profile.** 21 of their pages were drawn again (`public/art/posts/`), each with
-  nothing changed but the date, and one sentence below a post was corrected (`content/editorial/wording.json`). Instagram itself
-  still shows the old dates. With Shivaji and Tota Puri Baba the posts were right, and their profiles were corrected.
+- **20 posts give the dates of their profiles here.** 24 of their pages were drawn again (`public/art/posts/`), each with nothing
+  changed but the date, or in one case its spelling. A sentence below two of them was corrected
+  (`content/editorial/wording.json`). Instagram itself still shows the old ones. With Shivaji, Tota Puri Baba, Chanchalnathji,
+  Jagannatha Das, Motilal Mukhopadhyay and Gaura Kishor Das Babaji the posts were right, and their profiles were corrected.
 - **Links between saints that look wrong:**
   - `sri-pant-maharaj` as a disciple of `sri-ballapa-maharaj`. His guru was Balmukund, whom his life also calls Balappa and
     who left in 1877. Balappa of Akkalkot lived until 1910. It is the only relation here without words.

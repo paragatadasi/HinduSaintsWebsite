@@ -98,6 +98,9 @@ Nothing in a portrait is generated, retouched or cut out.
 
 ## Log
 
+- **28 December.** A way over several lives now tells one step at a time in large words, and the light walks along it.
+  Traditions has a family tree as its icon instead of the lotus, the row of ways has larger icons and smaller names,
+  and Babaji sits painted in his cave on the plan.
 - **27 December.** The app follows your constellation: a circle is a focus, whoever is connected with it waits
   at the edge, and between two lives without a direct thread the panel tells the shortest way with your `brief`.
   It takes `outside` from `arrange` and the order of `wayBetween`, so both tell the same way. The memberships you

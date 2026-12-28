@@ -13,10 +13,12 @@ import org.hindusaints.kiosk.core.Type
 import org.hindusaints.kiosk.core.Words
 import org.hindusaints.kiosk.core.drawTextCentred
 import org.hindusaints.kiosk.core.fit
+import org.hindusaints.kiosk.core.spoken
 import org.hindusaints.kiosk.core.withAlpha
 import org.hindusaints.kiosk.stage.Icon
 import org.hindusaints.kiosk.stage.Stop
 import org.hindusaints.kiosk.stage.View
+import kotlin.math.min
 
 /** The ways to explore, in one row at hand height, with a mark that slides to the one that is open. */
 class Ways(private val gallery: Gallery) {
@@ -32,8 +34,11 @@ class Ways(private val gallery: Gallery) {
     )
     private val line = Paint()
     private val area = RectF()
-    private val upright by lazy { Type.serif(31f) }
-    private val leaning by lazy { Type.italic(31f, Palette.CLAY) }
+    private val upright by lazy { Type.serif(NAME) }
+    private val leaning by lazy { Type.italic(NAME, Palette.CLAY) }
+
+    /** The same for all of them, so no name looks smaller than its neighbours. */
+    private val size by spoken { ways.minOf { min(upright.fit(Words[it.label], wide - AIR, NAME).textSize, leaning.fit(Words[it.label], wide - AIR, NAME).textSize) } }
     private val shown = Spring(0f, 16f, 0.002f)
     private val mark = Spring(0f, 20f, 0.1f)
     private val marked = Spring(0f, 20f, 0.004f)
@@ -63,9 +68,9 @@ class Ways(private val gallery: Gallery) {
         ways.forEachIndexed { index, way ->
             val on = index == here
             val color = if (on) Palette.CLAY else Palette.INK
-            way.icon.draw(canvas, middle(index), top + 44f, 46f, color, alpha, 2.1f)
+            way.icon.draw(canvas, middle(index), top + 47f, 60f, color, alpha, 2.3f)
             val label = Words[way.label]
-            canvas.drawTextCentred(label, middle(index), top + 102f, (if (on) leaning else upright).fit(label, wide - 14f, 31f).apply { this.color = color.withAlpha(alpha) })
+            canvas.drawTextCentred(label, middle(index), top + 106f, (if (on) leaning else upright).apply { textSize = size; this.color = color.withAlpha(alpha) })
         }
     }
 
@@ -85,5 +90,9 @@ class Ways(private val gallery: Gallery) {
 
     private companion object {
         const val LEFT = 20f
+
+        /** The size of a name, and how much of its place stays free. */
+        const val NAME = 25f
+        const val AIR = 30f
     }
 }

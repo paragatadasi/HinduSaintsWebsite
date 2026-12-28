@@ -17,12 +17,15 @@ enum class Icon(build: Path.() -> Unit) {
         cubicTo(38f, 27f, 31f, 34f, 24f, 42f); close()
         addCircle(24f, 19.5f, 5.2f, Path.Direction.CW)
     }),
-    /** A lotus, after the emblem. */
+    /** A family tree: one teacher, and those who follow. */
     TRADITION({
-        moveTo(24f, 9f); cubicTo(30.5f, 15f, 32f, 24f, 24f, 35f); cubicTo(16f, 24f, 17.5f, 15f, 24f, 9f); close()
-        moveTo(24f, 35f); cubicTo(14f, 34f, 8f, 27f, 8.5f, 17.5f); cubicTo(12.5f, 18f, 15.5f, 19.5f, 17.8f, 22f)
-        moveTo(24f, 35f); cubicTo(34f, 34f, 40f, 27f, 39.5f, 17.5f); cubicTo(35.5f, 18f, 32.5f, 19.5f, 30.2f, 22f)
-        moveTo(13f, 40f); lineTo(35f, 40f)
+        addCircle(24f, 10.5f, 4.4f, Path.Direction.CW)
+        moveTo(24f, 14.9f); lineTo(24f, 31.2f)
+        moveTo(10f, 31.2f); lineTo(10f, 28f); cubicTo(10f, 24.5f, 12f, 23f, 15f, 23f)
+        lineTo(33f, 23f); cubicTo(36f, 23f, 38f, 24.5f, 38f, 28f); lineTo(38f, 31.2f)
+        addCircle(10f, 35f, 3.8f, Path.Direction.CW)
+        addCircle(24f, 35f, 3.8f, Path.Direction.CW)
+        addCircle(38f, 35f, 3.8f, Path.Direction.CW)
     }),
     /** Stars and the threads between them. */
     CONSTELLATION({
