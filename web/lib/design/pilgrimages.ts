@@ -52,11 +52,11 @@ const WALKS: Record<keyof typeof GUESTS, Walk> = {
     coin: 0.115,
     high: 30,
     places: {
-      morgaon: { sky: ["#efb87c", "#fbe3b6"], orb: "#f39a45", ground: "marigold", land: ["dawn-hills", "dawn-ground", "dawn-field"], door: [0.5, 0.314, 0.119, 0.264], heart: [0.6, 0.5] },
+      morgaon: { sky: ["#efb87c", "#fbe3b6"], orb: "#f39a45", ground: "marigold", land: ["dawn-hills", "dawn-ground", "dawn-field"], door: [0.5, 0.314, 0.119, 0.264], heart: [0.628, 0.505] },
       siddhatek: { sky: ["#a5ccb6", "#f1edca"], orb: "#fbe08f", ground: "marigold", land: ["hill-morning", "soil-morning", "road-green"], door: [0.503, 0.435, 0.121, 0.281] },
       pali: { sky: ["#8dc2c4", "#eff1d6"], orb: "#fdf0b8", ground: "marigold", land: ["day-hills", "soil-morning", "glade-noon"], low: 13, door: [0.5, 0.323, 0.109, 0.245] },
-      mahad: { sky: ["#e9bf62", "#fdeebd"], orb: "#fbd06a", ground: "marigold", land: ["hill-gold", "soil-gold", "crop-gold"], door: [0.497, 0.333, 0.138, 0.312] },
-      theur: { sky: ["#e4895c", "#f9c983"], orb: "#fcc566", ground: "clay", land: ["hill-dusk", "soil-dusk", "vraj-dusk"], door: [0.515, 0.285, 0.113, 0.229] },
+      mahad: { sky: ["#e9bf62", "#fdeebd"], orb: "#fbd06a", ground: "marigold", land: ["hill-gold", "soil-gold", "crop-gold"], door: [0.497, 0.333, 0.138, 0.312], heart: [0.49, 0.5] },
+      theur: { sky: ["#e4895c", "#f9c983"], orb: "#fcc566", ground: "clay", land: ["hill-dusk", "soil-dusk", "vraj-dusk"], door: [0.515, 0.285, 0.113, 0.229], heart: [0.49, 0.52] },
       lenyadri: { sky: ["#0f1c3b", "#294573"], orb: "#f3e3b8", stars: 1, ground: "night", land: ["hill-night", "soil-night", "crop-night"], door: [0.5, 0.413, 0.097, 0.218] },
       ozar: { sky: ["#0b333d", "#295b5e"], orb: "#f6dfa6", stars: 0.6, ground: "teal", land: ["wood-moon", "soil-moon", "crop-moon"], door: [0.499, 0.339, 0.125, 0.296] },
       ranjangaon: { sky: ["#c295ab", "#f9d6bf"], orb: "#fbd3a4", ground: "clay", land: ["hill-first", "soil-first", "crop-first"], door: [0.5, 0.225, 0.111, 0.223] }
@@ -115,8 +115,6 @@ export type Scene = {
   orb: string;
   /** Who stands in the sun. In the forests somebody stands before it instead. */
   figure?: { src: Art; middle: readonly [x: number, y: number]; wide: number };
-  /** Whom one meets here, in the sun or on the ground. The page describes that picture to those who don't see it. */
-  who?: Art;
 };
 
 const two = (number: number) => String(number).padStart(2, "0");
@@ -130,7 +128,7 @@ export function scenesOf(slug: string): Scene[] {
   return [
     gate,
     ...Object.values(places).map(({ sky: hour, orb: disc, stars = 0, ground, land, low = 0, door, heart = [0.5, 0.5] }, index): Scene => {
-      const number = two(index + 1), figure: Art = `/art/${slug}/${kind === "temple" ? "murti" : "figure"}-${number}.webp`;
+      const number = two(index + 1), figure: Art = `/art/${slug}/figure-${number}.webp`;
       return {
         sky: hour, stars, ground, orb: disc,
         layers: [
@@ -140,8 +138,7 @@ export function scenesOf(slug: string): Scene[] {
           ...("figure" in stand ? [{ src: figure, ...stand.figure, sinks: sinks.soil }] : []),
           band(land[2], { depth: 1.32, w: 236, b: front, sinks: sinks.front })
         ],
-        figure: kind === "temple" ? { src: figure, middle: heart, wide: 0.8 } : undefined,
-        who: figure
+        figure: kind === "temple" ? { src: figure, middle: heart, wide: 0.8 } : undefined
       };
     }),
     gate

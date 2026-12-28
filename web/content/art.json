@@ -2132,6 +2132,62 @@
     "within": [0.21, 0.1, 0.62, 0.57],
     "note": "For Sit with me. Public domain. He wrote on it: “One infinite pure and holy – beyond thought beyond qualities I bow down to thee.” It replaces the photograph of the design package, which was small and without a known origin."
   },
+  "/art/ashtavinayak/figure-01.webp": {
+    "width": 900,
+    "height": 900,
+    "alt": "Mayureshwar, a red murti of Ganesha crowned with leaves and flowers. A peacock stands beside him.",
+    "kind": "painting",
+    "note": "The murti of Mayureshwar in the style of a print, cut out. It stands in the sun at its stop of the Ashtavinayak Yatra (lib/design/pilgrimages.ts). Painted for this site after the slides of 17 September 2026. Somebody who knows the murti should confirm face, hands and ornaments. Design package of 26 December 2026: art/fg-e1.webp."
+  },
+  "/art/ashtavinayak/figure-02.webp": {
+    "width": 900,
+    "height": 900,
+    "alt": "Siddhivinayak, a red murti of Ganesha seated under a golden arch, with white flowers at his feet.",
+    "kind": "painting",
+    "note": "The murti of Siddhivinayak in the style of a print, cut out. It stands in the sun at its stop of the Ashtavinayak Yatra (lib/design/pilgrimages.ts). Painted for this site after the slides of 17 September 2026. Somebody who knows the murti should confirm face, hands and ornaments. Design package of 26 December 2026: art/fg-e2.webp."
+  },
+  "/art/ashtavinayak/figure-03.webp": {
+    "width": 900,
+    "height": 900,
+    "alt": "Ballaleshwar, a broad red murti of Ganesha with a silver crown and a garland of flowers.",
+    "kind": "painting",
+    "note": "The murti of Ballaleshwar in the style of a print, cut out. It stands in the sun at its stop of the Ashtavinayak Yatra (lib/design/pilgrimages.ts). Painted for this site after the slides of 17 September 2026. Somebody who knows the murti should confirm face, hands and ornaments. Design package of 26 December 2026: art/fg-e3.webp."
+  },
+  "/art/ashtavinayak/figure-04.webp": {
+    "width": 900,
+    "height": 900,
+    "alt": "Varadvinayak, a red murti of Ganesha with leaves on his head and a long garland.",
+    "kind": "painting",
+    "note": "The murti of Varadvinayak in the style of a print, cut out. It stands in the sun at its stop of the Ashtavinayak Yatra (lib/design/pilgrimages.ts). Painted for this site after the slides of 17 September 2026. Somebody who knows the murti should confirm face, hands and ornaments. Design package of 26 December 2026: art/fg-e4.webp."
+  },
+  "/art/ashtavinayak/figure-05.webp": {
+    "width": 900,
+    "height": 900,
+    "alt": "Chintamani, a smooth red murti of Ganesha with a small garland above his eyes.",
+    "kind": "painting",
+    "note": "The murti of Chintamani in the style of a print, cut out. It stands in the sun at its stop of the Ashtavinayak Yatra (lib/design/pilgrimages.ts). Painted for this site after the slides of 17 September 2026. Somebody who knows the murti should confirm face, hands and ornaments. Design package of 26 December 2026: art/fg-e5.webp."
+  },
+  "/art/ashtavinayak/figure-06.webp": {
+    "width": 900,
+    "height": 900,
+    "alt": "Girijatmaj, a red murti of Ganesha shaped like the rock of his cave, with a long garland.",
+    "kind": "painting",
+    "note": "The murti of Girijatmaj in the style of a print, cut out. It stands in the sun at its stop of the Ashtavinayak Yatra (lib/design/pilgrimages.ts). Painted for this site after the slides of 17 September 2026. Somebody who knows the murti should confirm face, hands and ornaments. Design package of 26 December 2026: art/fg-e6.webp."
+  },
+  "/art/ashtavinayak/figure-07.webp": {
+    "width": 900,
+    "height": 900,
+    "alt": "Vighneshwar, a red murti of Ganesha set with small flowers, with a garland around his face.",
+    "kind": "painting",
+    "note": "The murti of Vighneshwar in the style of a print, cut out. It stands in the sun at its stop of the Ashtavinayak Yatra (lib/design/pilgrimages.ts). Painted for this site after the slides of 17 September 2026. Somebody who knows the murti should confirm face, hands and ornaments. Design package of 26 December 2026: art/fg-e7.webp."
+  },
+  "/art/ashtavinayak/figure-08.webp": {
+    "width": 900,
+    "height": 900,
+    "alt": "Mahaganapati, a red murti of Ganesha set with small flowers, with a long garland.",
+    "kind": "painting",
+    "note": "The murti of Mahaganapati in the style of a print, cut out. It stands in the sun at its stop of the Ashtavinayak Yatra (lib/design/pilgrimages.ts). Painted for this site after the slides of 17 September 2026. Somebody who knows the murti should confirm face, hands and ornaments. Design package of 26 December 2026: art/fg-e8.webp."
+  },
   "/art/twelve-forests/figure-10.webp": {
     "width": 900,
     "height": 600,
@@ -5706,6 +5762,14 @@
     "bleeds": true,
     "note": "From the archive of hindusaints.org. Cut out of its background and printed in one ink on 26 December 2026. Nothing about the person was changed. The brushstroke behind it was painted with an image model. Composed again on 27 December 2026, so that the name above it stands free."
   },
+  "/art/prints/tradition-ganapatyas-2.webp": {
+    "width": 1254,
+    "height": 1254,
+    "alt": "Ganesha as Ballaleshwar, a broad red murti with a silver crown and a garland, sits in a stone arch by a river. Before him stand lamps and a plate of modaks. Print.",
+    "kind": "print",
+    "focus": { "x": 53, "y": 42 },
+    "note": "The murti of Ballaleshwar as it stands at its stop of the Ashtavinayak Yatra: /art/ashtavinayak/figure-03.webp. Somebody who knows the murti should confirm face, hands and ornaments. Arch, lamps, leaves and river were painted for this site with an image model on 27 December 2026, in the manner of the study's prints. Not an old print, and no real shrine."
+  },
   "/art/posters/stories/generations-of-grace-2.webp": {
     "width": 1200,
     "height": 1800,
@@ -6286,6 +6350,14 @@
     "focus": { "x": 50, "y": 5 },
     "note": "Painted for this site with an image model on 26 December 2026. No saint is portrayed."
   },
+  "/art/posters/collections/the-ganapatyas-3.webp": {
+    "width": 1200,
+    "height": 1800,
+    "alt": "Mayureshwar, the red murti of Ganesha in Morgaon, crowned with leaves and flowers. A peacock stands beside him.",
+    "kind": "painting",
+    "focus": { "x": 60, "y": 18 },
+    "note": "The murti of Mayureshwar as it stands at the first stop of the Ashtavinayak Yatra: /art/ashtavinayak/figure-01.webp. Somebody who knows the murti should confirm face, hands and ornaments."
+  },
   "/art/posters/collections/saints-of-vraj-3.webp": {
     "width": 1200,
     "height": 1800,
@@ -6676,77 +6748,5 @@
     "alt": "Milk Baba looks into the camera. The words read: living on only milk for decades.",
     "kind": "scene",
     "note": "One picture out of the film."
-  },
-  "/art/ashtavinayak/murti-01.webp": {
-    "width": 900,
-    "height": 900,
-    "alt": "Mayureshwar, a broad red murti of Ganesha with a small round crown and a band of leaves. A peacock stands beside him.",
-    "kind": "painting",
-    "note": "The murti of Mayureshwar in the style of a print, cut out. It stands in the sun at its stop of the Ashtavinayak Yatra (lib/design/pilgrimages.ts). Painted for this site with an image model on 28 December 2026. Contour and proportions follow a photograph of the murti, and what that doesn't show clearly follows the slides of 17 September 2026. Somebody who knows the murti should confirm it."
-  },
-  "/art/ashtavinayak/murti-02.webp": {
-    "width": 900,
-    "height": 900,
-    "alt": "Siddhivinayak, a red murti of Ganesha shaped like a dome. A long garland frames his face.",
-    "kind": "painting",
-    "note": "The murti of Siddhivinayak in the style of a print, cut out. It stands in the sun at its stop of the Ashtavinayak Yatra (lib/design/pilgrimages.ts). Painted for this site with an image model on 28 December 2026. Contour and proportions follow a photograph of the murti, and what that doesn't show clearly follows the slides of 17 September 2026. Somebody who knows the murti should confirm it."
-  },
-  "/art/ashtavinayak/murti-03.webp": {
-    "width": 900,
-    "height": 900,
-    "alt": "Ballaleshwar, a wide red murti of Ganesha with a silver crown and a garland of flowers.",
-    "kind": "painting",
-    "note": "The murti of Ballaleshwar in the style of a print, cut out. It stands in the sun at its stop of the Ashtavinayak Yatra (lib/design/pilgrimages.ts). Painted for this site with an image model on 28 December 2026. Contour and proportions follow a photograph of the murti, and what that doesn't show clearly follows the slides of 17 September 2026. Somebody who knows the murti should confirm it."
-  },
-  "/art/ashtavinayak/murti-04.webp": {
-    "width": 900,
-    "height": 900,
-    "alt": "Varadvinayak, a red murti of Ganesha with tufts of grass on his head. His trunk turns to the side over his belly.",
-    "kind": "painting",
-    "note": "The murti of Varadvinayak in the style of a print, cut out. It stands in the sun at its stop of the Ashtavinayak Yatra (lib/design/pilgrimages.ts). Painted for this site with an image model on 28 December 2026. Contour and proportions follow a photograph of the murti, and what that doesn't show clearly follows the slides of 17 September 2026. Somebody who knows the murti should confirm it."
-  },
-  "/art/ashtavinayak/murti-05.webp": {
-    "width": 900,
-    "height": 900,
-    "alt": "Chintamani, a smooth red murti of Ganesha shaped like a bell, with a cap of yellow flowers and a long garland.",
-    "kind": "painting",
-    "note": "The murti of Chintamani in the style of a print, cut out. It stands in the sun at its stop of the Ashtavinayak Yatra (lib/design/pilgrimages.ts). Painted for this site with an image model on 28 December 2026. Contour and proportions follow a photograph of the murti, and what that doesn't show clearly follows the slides of 17 September 2026. Somebody who knows the murti should confirm it."
-  },
-  "/art/ashtavinayak/murti-06.webp": {
-    "width": 900,
-    "height": 900,
-    "alt": "Girijatmaj, Ganesha in shallow relief on a red slab of rock, with a silver ornament and a garland.",
-    "kind": "painting",
-    "note": "The murti of Girijatmaj in the style of a print, cut out. It stands in the sun at its stop of the Ashtavinayak Yatra (lib/design/pilgrimages.ts). Painted for this site with an image model on 28 December 2026. Contour and proportions follow a photograph of the murti, and what that doesn't show clearly follows the slides of 17 September 2026. Somebody who knows the murti should confirm it."
-  },
-  "/art/ashtavinayak/murti-07.webp": {
-    "width": 900,
-    "height": 900,
-    "alt": "Vighneshwar, a broad red murti of Ganesha with red flowers on his head, a garland around his face and a line of small dark dots down his trunk.",
-    "kind": "painting",
-    "note": "The murti of Vighneshwar in the style of a print, cut out. It stands in the sun at its stop of the Ashtavinayak Yatra (lib/design/pilgrimages.ts). Painted for this site with an image model on 28 December 2026. Contour and proportions follow a photograph of the murti, and what that doesn't show clearly follows the slides of 17 September 2026. Somebody who knows the murti should confirm it."
-  },
-  "/art/ashtavinayak/murti-08.webp": {
-    "width": 900,
-    "height": 900,
-    "alt": "Mahaganapati, a round red murti of Ganesha with two long white garlands and grass on his forehead.",
-    "kind": "painting",
-    "note": "The murti of Mahaganapati in the style of a print, cut out. It stands in the sun at its stop of the Ashtavinayak Yatra (lib/design/pilgrimages.ts). Painted for this site with an image model on 28 December 2026. Contour and proportions follow a photograph of the murti, and what that doesn't show clearly follows the slides of 17 September 2026. Somebody who knows the murti should confirm it."
-  },
-  "/art/posters/collections/the-ganapatyas-4.webp": {
-    "width": 1200,
-    "height": 1800,
-    "alt": "Mayureshwar, the broad red murti of Ganesha in Morgaon, with a small round crown and a band of leaves. A peacock stands beside him.",
-    "kind": "painting",
-    "focus": { "x": 58, "y": 20 },
-    "note": "The murti of Mayureshwar as it stands at the first stop of the Ashtavinayak Yatra: /art/ashtavinayak/murti-01.webp. Somebody who knows the murti should confirm it."
-  },
-  "/art/prints/tradition-ganapatyas-3.webp": {
-    "width": 1254,
-    "height": 1254,
-    "alt": "Ganesha as Ballaleshwar, a wide red murti with a silver crown and a garland, sits in a stone arch by a river. Before him stand lamps and a plate of modaks. Print.",
-    "kind": "print",
-    "focus": { "x": 53, "y": 48 },
-    "note": "The murti of Ballaleshwar as it stands at its stop of the Ashtavinayak Yatra: /art/ashtavinayak/murti-03.webp. Somebody who knows the murti should confirm it. Arch, lamps, leaves and river were painted for this site with an image model on 27 December 2026, in the manner of the study's prints. Not an old print, and no real shrine."
   }
 }
