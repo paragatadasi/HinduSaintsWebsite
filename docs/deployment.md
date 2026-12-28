@@ -77,12 +77,10 @@ until both sides have the same key, so the steps can be done one after the other
 4. Send one note from the new website. The reference it thanks with is the end of
    the note's submission ID in the inbox. Resolve and archive the note afterwards.
 
-If this app gets another address when the new website takes over the domain,
-`FEEDBACK_URL` has to follow it. An address inside the server's own network works
-as well. Changing the key or the address needs a restart, not a new build.
-`PUBLIC_SITE_URL` stays the address of the public site: *View public page* in the
-inbox opens the page there. Until the new website has that address, the page of
-a story does not exist there yet.
+`FEEDBACK_URL` can be an address inside the server's own network. Changing the key
+or the address needs a restart, not a new build. *View public page* in the inbox
+opens the page on hindusaints.org. Until the new website answers there, the page
+of a story does not exist yet.
 
 A note that does not arrive is never thanked for. The new website then logs the
 status of the answer:
@@ -93,6 +91,27 @@ status of the answer:
 | 400 | This app does not understand the note. Its own log names the fields |
 | 429 | More than 100 new notes in ten minutes |
 | 503 | The database did not answer |
+
+## Beside the new website
+
+When the new website takes over hindusaints.org, this app stays at the same
+address. It keeps the CMS, the sign-in, the files and the data for the kiosk. The
+web server in front sends these paths here, and every other one to the new
+website:
+
+| Path | What it is |
+| --- | --- |
+| `/admin`, `/museumadmin`, `/vrindavanadmin`, and all below them | The CMS |
+| `/auth/*`, and `/api/*` except `/api/feedback` | Sign-in, the kiosk's data, counts, the daily refresh |
+| `/media/*`, `/images/*` | Files |
+| `/cms-static/*` | The scripts, styles and resized pictures of this app (`next.config.ts`). Both apps are made with Next.js, and only one of them can answer at `/_next/` |
+| `/archive/*` | The public pages of this app, which the new website reads its texts from (`npm run content:pull` in `web/`). They ask search engines to stay away |
+
+Nothing else changes: not `AUTH_URL` or `PUBLIC_SITE_URL`, not the sign-in with
+Google, not the server address of the kiosk, and not
+`HINDU_SAINTS_PRODUCTION_URL`. Release this app first. It works alone as before
+until the web server is changed, and again if that is undone. The order of all
+steps is in `web/docs/going-live.md`.
 
 ## Backups
 

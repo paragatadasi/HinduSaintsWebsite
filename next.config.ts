@@ -1,7 +1,15 @@
 import type { NextConfig } from "next";
 
+/**
+ * The new website (web/) answers at the same address and has /_next/ for itself, so the scripts, styles and resized
+ * pictures of this app lie below a path of their own. See "Beside the new website" in docs/deployment.md.
+ */
+const ownFiles = process.env.NODE_ENV === "production" ? "/cms-static" : "";
+
 const nextConfig: NextConfig = {
   output: "standalone",
+  assetPrefix: ownFiles,
+  images: { path: `${ownFiles}/_next/image` },
   typedRoutes: true,
   typescript: {
     // `npm run build` has already type checked in its prebuild step, with the
@@ -43,7 +51,17 @@ const nextConfig: NextConfig = {
     ].map((source) => ({
       source,
       headers: sharedCacheHeaders
-    }));
+    })).concat({
+      source: "/archive/:path*",
+      headers: [{ key: "X-Robots-Tag", value: "noindex" }]
+    });
+  },
+  async rewrites() {
+    return [
+      { source: "/cms-static/_next/image", destination: "/_next/image" },
+      // The public pages, for the script that brings their texts to the new website (web/scripts/pull-archive.ts).
+      { source: "/archive/:kind(map|saints|places|traditions)/:path*", destination: "/:kind/:path*" }
+    ];
   },
   async redirects() {
     return [
