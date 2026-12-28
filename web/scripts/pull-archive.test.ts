@@ -44,6 +44,11 @@ test("a biography becomes Markdown whose largest headings are chapters", () => {
   assert.equal(toMarkdown(`<p>See <a href="https://example.org/a" rel="noreferrer">this page</a>, <u>all of it</u>, and 2 * 3.</p>`), "See [this page](https://example.org/a), all of it, and 2 \\* 3.");
 });
 
+test("a poem keeps its lines, and a heading stays on one", () => {
+  assert.equal(toMarkdown("<blockquote>\n<p>Rise, <em>it is dawn<br/>\n<!-- -->Let me</em> see your face</p>\n<p>— A saint<br></p></blockquote>"), "> Rise, *it is dawn\\\n> Let me* see your face\n> \n> — A saint");
+  assert.equal(toMarkdown("<h2>His last<br/>song</h2>"), "## His last song");
+});
+
 test("a paragraph that begins with a number is no list", () => {
   assert.equal(toMarkdown("<p>1. The bull</p><p>- so he said</p><ol><li>One</li></ol>"), "1\\. The bull\n\n\\- so he said\n\n1. One");
 });

@@ -122,7 +122,7 @@ In the text:
 | `*swayambhu*` | A word in another language, or a title |
 | `[Baba](/saints/sri-shirdi-sai-baba)` | A link inside the site. `content:check` finds the ones that lead nowhere. One that leads to a draft stands as plain words on the live site until that draft is approved. A story or an essay with a link to an experience (`/experiences/twelve-forests`) ends with its landscape |
 | `> The name of the Lord is your sole refuge.`, then an empty `>` line, then `> — Swami Sivananda` | Words somebody said, with who said them. The dash makes it the name. Without the empty line it runs into the words. The last line alone, `> — From the Chaitanya Bhagavat`, says where the paragraph above it comes from |
-| `>` with a `\` at the end of each line | A verse. The lines stay as they are |
+| `>` with a `\` at the end of each line, and an empty `>` between verses | A poem. The lines stay as they are |
 | `![Haridas Thakur](saint:sri-haridas-thakur)` on its own line, before the paragraph that tells of them | A large portrait that leads to that saint, with the text around it: the first at the right, the next at the left. It is the photograph of *Sit with me*, or else the portrait |
 | `![Neem Karoli Baba](saint:sri-neem-karoli-baba "/art/portraits/sri-neem-karoli-baba-resting.webp")` | The same with another picture of them, described in `art.json` with a `face`, or cut to 4 by 5 already. For a text whose poster shows the usual one, or a saint whom many texts show |
 | `¹` or `²` behind a word, and as the last chapter `## Notes` with `1. Another source gives 1895.` | In the life of a saint: what a reader should know about a sentence. The marks lead to the notes and back |

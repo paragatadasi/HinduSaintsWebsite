@@ -1,5 +1,5 @@
 import clsx from "clsx";
-import type { ReactNode } from "react";
+import { Children, isValidElement, type ReactNode } from "react";
 import Markdown, { defaultUrlTransform, type Components, type ExtraProps } from "react-markdown";
 import rehypeSanitize, { defaultSchema } from "rehype-sanitize";
 import remarkGfm from "remark-gfm";
@@ -60,15 +60,15 @@ function elementsFor({ markdown, saints, pictures, level }: Pick<Text, "markdown
     a: ({ href = "", children }) => (href.startsWith("#note-") ? <Mark note={href.slice(6)} /> : <TextLink href={href}>{children}</TextLink>),
     // A song or half a page is said a little more quietly than a sentence or two.
     blockquote: ({ node, children }) => {
-      const long = textOf(children).length > 180;
-      return <blockquote data-beside={besideSomebody(markdown, node)} className={clsx(long ? "type-lead" : "type-heading", styles.quote, long && styles.long)}>{children}</blockquote>;
+      const long = textOf(children).length > 180, verse = node?.children.some((part) => part.type === "element" && part.children.some((piece) => piece.type === "element" && piece.tagName === "br"));
+      return <blockquote data-beside={besideSomebody(markdown, node)} className={clsx(long ? "type-lead" : "type-heading", styles.quote, long && styles.long, verse && styles.verse)}>{children}</blockquote>;
     },
-    br: () => <span className={styles.line} />,
+    br: Break,
     // A picture always stands on a line of its own, so its paragraph becomes a figure.
     p: ({ node, children }) => {
       const only = node?.children.length === 1 ? node.children[0] : undefined;
       if (only?.type === "element" && only.tagName === "img") return children;
-      return <p className={textOf(children).startsWith("— ") ? styles.who : undefined}>{children}</p>;
+      return <p className={textOf(children).startsWith("— ") ? styles.who : undefined}>{inLines(children)}</p>;
     },
     img: ({ node, src, alt }) => {
       if (typeof src !== "string") return null;
@@ -86,6 +86,19 @@ function elementsFor({ markdown, saints, pictures, level }: Pick<Text, "markdown
       ) : null;
     }
   };
+}
+
+/** The end of a line in a verse, where it stands inside of leaning or strong words. Everywhere else `inLines` has taken it away. */
+const Break = () => <span className={styles.line} />;
+
+/** The lines of a verse, each in a box of its own, so that a long one can break in its middle. */
+function inLines(children: ReactNode) {
+  const lines: ReactNode[][] = [[]];
+  for (const child of Children.toArray(children)) {
+    if (isValidElement(child) && child.type === Break) lines.push([]);
+    else lines.at(-1)!.push(child);
+  }
+  return lines.length === 1 ? children : lines.map((line, index) => <span key={index} className={styles.line}>{line}</span>);
 }
 
 /**

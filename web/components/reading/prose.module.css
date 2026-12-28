@@ -57,6 +57,15 @@
   margin-top: 0.6em;
 }
 
+/* A poem. Its verses stand further apart than the lines of one verse, and a line too long for a phone breaks in its middle. */
+.verse > p + p:not(.who) {
+  margin-top: 1.15em;
+}
+
+.verse .line {
+  text-wrap: balance;
+}
+
 /*
  * Beside a portrait its lines begin on one edge, as those of the text do. In the middle they would jump where it ends. A second
  * one right after it was said by somebody else, and does not stand there.
@@ -82,7 +91,14 @@
 /* Between the lines of a verse there is a little air. A line that is too long for a phone then still looks like one. */
 .line {
   display: block;
+}
+
+.line:empty {
   height: 0.35em;
+}
+
+.line + .line {
+  margin-top: 0.35em;
 }
 
 /* As wide as the text, but never much wider than the picture itself (--own): a small one would only show its dots. */

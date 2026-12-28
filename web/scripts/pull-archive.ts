@@ -251,17 +251,22 @@ export function toMarkdown(html: string): string {
     // "1. The bull" as a paragraph of its own stays one. Without the mark it would become a list.
     if (tag === "p") return inlineMarkdown(inside).replace(/^(\d+)(?=[.)] )/, "$1\\").replace(/^(?=[-+#>] )/, "\\");
     if (tag === "blockquote") return toMarkdown(inside).replace(/^/gm, "> ");
-    if (tag.startsWith("h")) return `${"#".repeat(Number(tag[1]) - largest + 2)} ${inlineMarkdown(inside)}`;
+    if (tag.startsWith("h")) return `${"#".repeat(Number(tag[1]) - largest + 2)} ${inlineMarkdown(inside.replace(BREAK, " "))}`;
     const items = [...inside.matchAll(/<li\b[^>]*>([\s\S]*?)<\/li>/g)].map((match) => inlineMarkdown(match[1]));
     return items.map((item, index) => `${tag === "ul" ? "-" : `${index + 1}.`} ${item}`).join("\n");
   }).join("\n\n");
 }
 
+/** Where a poem goes on in the next line. The letter that stands for it meanwhile is one that no text has. */
+const BREAK = /<br\s*\/?>/g;
+
 function inlineMarkdown(html: string) {
   return textOf(html
     .replace(/<[^>]+>|[\\*_`[\]]/g, (found) => found.startsWith("<") ? found : `\\${found}`)
+    .replace(BREAK, "\uE000")
     .replace(/<(strong|em)>([\s\S]*?)<\/\1>/g, (_, tag: string, words: string) => tag === "em" ? `*${words}*` : `**${words}**`)
-    .replace(/<a href="([^"]*)"[^>]*>([\s\S]*?)<\/a>/g, "[$2]($1)"));
+    .replace(/<a href="([^"]*)"[^>]*>([\s\S]*?)<\/a>/g, "[$2]($1)"))
+    .replace(/^[ \uE000]+|[ \uE000]+$/g, "").replace(/ ?\uE000 ?/g, "\\\n");
 }
 
 /** A page as somebody without scripts sees it. */
