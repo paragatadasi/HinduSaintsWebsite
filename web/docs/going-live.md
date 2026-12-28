@@ -10,7 +10,7 @@ server, and keys, do not belong here: the repository is public.
 The web server in front looks at the path. `/admin`, `/api/`, `/media/` and a few others go to the app with the CMS, and every
 other path comes here. The whole list is in `docs/deployment.md` of the root, "Beside the new website". So the CMS, its sign-in,
 the kiosk and links to old pictures stay as they are, and nothing needs a new address. The old pages can still be read below
-`/archive`, for whoever wants to compare.
+`/archive`, for whoever wants to compare. Their links, and their search, lead to the pages here.
 
 ## The steps
 
@@ -19,8 +19,8 @@ Before the day. Visitors notice nothing of this:
 1. **Release the app with the CMS** from the branch `codex/feedback-inbox`. It brings the inbox for the form of this site, counts
    its pages, and keeps its own scripts out of our way. There is no migration. One variable is new: `FEEDBACK_INBOX_KEY`.
 2. **Build and start this site** beside it (`Dockerfile`), with `FEEDBACK_URL` when it is built, and `FEEDBACK_URL` and
-   `FEEDBACK_KEY` when it starts ([.env.example](../.env.example)). It needs about 1 GB of memory, no database, and a volume for
-   `.next/cache/images`. `/robots.txt` tells whether it is up.
+   `FEEDBACK_KEY` when it starts ([.env.example](../.env.example)). It needs about 1 GB of memory, 1.6 GB of disk for each version
+   that is kept, a volume for `.next/cache/images`, and no database. `/robots.txt` tells whether it is up.
 
 On the day:
 
