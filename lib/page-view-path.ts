@@ -12,6 +12,18 @@ const PUBLIC_STATIC_PATHS = new Set([
 ]);
 const PUBLIC_DETAIL_PATH_PATTERN = /^\/(?:saints|traditions|places|sampradayas)\/[^/]+$/;
 
+/** The new website (web/app/) hands its counts in here too. It has more pages, and the parts of one have an address of their own. */
+const WEBSITE_STATIC_PATHS = new Set([
+  "/experiences",
+  "/journal",
+  "/lives-intertwined",
+  "/search",
+  "/stories",
+  "/timeline"
+]);
+const WEBSITE_DETAIL_PATH_PATTERN = /^\/(?:collections|experiences|journal|sit|stories)\/[a-z0-9-]+$/;
+const WEBSITE_PART_PATH_PATTERN = /^\/(?:saints|traditions|places)\/[a-z0-9-]+\/(?:connections|experiences|places|saints|stories|traditions)$/;
+
 export function normalizePageViewPath(rawPath: string) {
   const pathWithoutQuery = rawPath.trim().split(/[?#]/, 1)[0];
 
@@ -34,7 +46,11 @@ export function normalizeTelemetryPath(rawPath: string) {
   const normalizedPath = normalizePageViewPath(rawPath);
   if (!normalizedPath) return null;
 
-  return PUBLIC_STATIC_PATHS.has(normalizedPath) || PUBLIC_DETAIL_PATH_PATTERN.test(normalizedPath)
+  return PUBLIC_STATIC_PATHS.has(normalizedPath)
+    || PUBLIC_DETAIL_PATH_PATTERN.test(normalizedPath)
+    || WEBSITE_STATIC_PATHS.has(normalizedPath)
+    || WEBSITE_DETAIL_PATH_PATTERN.test(normalizedPath)
+    || WEBSITE_PART_PATH_PATTERN.test(normalizedPath)
     ? normalizedPath
     : null;
 }
