@@ -94,10 +94,10 @@ status of the answer:
 
 ## Beside the new website
 
-When the new website takes over hindusaints.org, this app stays at the same
-address. It keeps the CMS, the sign-in, the files and the data for the kiosk. The
-web server in front sends these paths here, and every other one to the new
-website:
+The new website (`web/`) took over the public pages of hindusaints.org on
+28 December 2026. This app stays at the same address. It keeps the CMS, the
+sign-in, the files and the data for the kiosk. The web server in front sends
+these paths here, and every other one to the new website:
 
 | Path | What it is |
 | --- | --- |
@@ -108,11 +108,9 @@ website:
 | `/cms-static/*` | The scripts, styles and resized pictures of this app (`next.config.ts`). Both apps are made with Next.js, and only one of them can answer at `/_next/` |
 | `/archive`, `/archive/*` | The public pages of this app, as they were. The new website reads its texts from them (`npm run content:pull` in `web/`), and editors can compare. They ask search engines to stay away. Their links lead to the new website |
 
-Nothing else changes: not `AUTH_URL` or `PUBLIC_SITE_URL`, not the sign-in with
-Google, not the server address of the kiosk, and not
-`HINDU_SAINTS_PRODUCTION_URL`. Release this app first. It works alone as before
-until the web server is changed, and again if that is undone. The order of all
-steps is in `web/docs/going-live.md`.
+A push to `deploy` releases both. How changes reach the new website, what it
+needs and the way back are in `web/docs/going-live.md`. A new path of this app
+that browsers ask for has to be added to the list of the web server.
 
 ## Backups
 
