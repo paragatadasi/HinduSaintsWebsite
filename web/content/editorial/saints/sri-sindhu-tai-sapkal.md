@@ -1,6 +1,12 @@
 ---
 status: published
 shortName: Sindhutai Sapkal
+born:
+  text: "1948"
+  year: 1948
+samadhi:
+  text: 4 January 2022
+  year: 2022
 photograph: portrait
 words:
   - text: People are not bad, hunger is.
