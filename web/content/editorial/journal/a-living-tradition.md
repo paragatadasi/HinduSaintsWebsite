@@ -13,6 +13,10 @@ source:
   title: Hindu Saints, 10 August 2026
   href: "https://www.instagram.com/p/Db2NodWDdTh/"
   note: The carousel, lightly edited
+sources:
+  - title: Emblem, Belur Math
+    href: https://belurmath.org/?p=5342
+    part: The emblem
 ---
 
 From the spiritual life of [Sri Ramakrishna](/saints/sri-paramahansa-ramakrishna-2) grew a brotherhood of monks, devotees and teachers who carried his vision across India and the world.
@@ -35,6 +39,10 @@ Thus grew the twin organizations:
 - Ramakrishna Mission: rendering service to society
 
 Designed by Swami Vivekananda, the emblem of the [Ramakrishna Order](/traditions/ramakrishna-order) expresses the synthesis of the four great Yogas.
+
+![](/art/journal/emblem-of-the-ramakrishna-order.webp)
+
+The wavy waters stand for Karma Yoga, the lotus for Bhakti Yoga, the rising sun for Jnana Yoga, and the serpent around them for Raja Yoga. The swan is the Paramatman, the Supreme Self.
 
 Together they express a central idea: Through the harmony of the different paths, the Supreme Self is realized.
 
