@@ -708,8 +708,8 @@
    "longitude": 85.883
   },
   "saints": [
-   "paramahamsa-sri-srimat-baba-balia-ji-maharaj",
-   "bhaktisiddhanta-sarasvati-thakura-goswami"
+   "sri-baya-baba-sri-srimad-108-sachinandan-das-baba",
+   "shri-mahant-ganesh-giriji-maharaj"
   ]
  },
  {
@@ -739,7 +739,10 @@
   "slug": "dakshineswar-in",
   "name": "Dakshineswar",
   "saints": [
-   "sri-paramahansa-ramakrishna-2"
+   "sri-lakshmi-mani-devi",
+   "sri-mahendranath-gupta",
+   "sri-paramahansa-ramakrishna-2",
+   "sri-ishwar-tota-puri-baba"
   ]
  },
  {
@@ -760,6 +763,8 @@
   "slug": "dehradun",
   "name": "Dehradun",
   "saints": [
+   "sri-anandamoyi-ma",
+   "sri-swami-rama",
    "sri-ramani-mohan-chakrabarti-later-bholanath"
   ]
  },
@@ -767,6 +772,7 @@
   "slug": "dehu",
   "name": "Dehu",
   "saints": [
+   "sri-bahina-bai",
    "sri-tukaram"
   ]
  },
@@ -774,6 +780,7 @@
   "slug": "delhi",
   "name": "Delhi",
   "saints": [
+   "sri-swami-dharmaraj-bharati-mouni-baba",
    "mata-sahib-kaur-ji",
    "sri-narayan-baba"
   ]
@@ -814,6 +821,8 @@
   "name": "Dhaka",
   "region": "Bangladesh",
   "saints": [
+   "sri-anandamoyi-ma",
+   "sri-ramani-mohan-chakrabarti-later-bholanath",
    "sri-vijay-krishna-goswami"
   ]
  },
@@ -905,7 +914,10 @@
   "slug": "faridpur",
   "name": "Faridpur",
   "saints": [
-   "sri-jagad-bandhu-sundar"
+   "sri-gaura-kishor-das-babaji",
+   "sri-jagad-bandhu-sundar",
+   "sri-mahanambrata-brahmachari",
+   "sri-ramdas-babaji-maharaj"
   ]
  },
  {
@@ -974,7 +986,8 @@
   "name": "Gendaria, Dhaka",
   "region": "Bangladesh",
   "saints": [
-   "sri-sri-jagabandhu-moitra"
+   "sri-sri-jagabandhu-moitra",
+   "sri-yogmaya-devi"
   ]
  },
  {
@@ -1003,7 +1016,8 @@
   },
   "saints": [
    "dattatreya-girnar",
-   "sant-sri-kashmiri-bapu"
+   "sant-sri-kashmiri-bapu",
+   "sri-velnath-bapu"
   ]
  },
  {
@@ -1049,7 +1063,6 @@
   "slug": "govardhan-2",
   "name": "Govardhan",
   "saints": [
-   "mahant-sri-mukunda-acharya-swami",
    "sri-surdasji"
   ]
  },
@@ -1070,7 +1083,6 @@
    "longitude": 71.192
   },
   "saints": [
-   "sri-avadhoot-yogi-dala-bapa",
    "sant-sri-bhoja-bhagat",
    "sri-jalaram-babaji",
    "sant-sri-kashmiri-bapu",
@@ -1098,6 +1110,7 @@
    "longitude": 80.436
   },
   "saints": [
+   "sri-avadhoota-sri-agni-baba-garu",
    "sri-ragam-rama-pitchaiah-garu"
   ]
  },
@@ -1113,7 +1126,8 @@
   "slug": "haidakhan",
   "name": "Haidakhan",
   "saints": [
-   "sri-haidakhan-babaji"
+   "sri-haidakhan-babaji",
+   "sri-mahendra-das-baba"
   ]
  },
  {
@@ -1133,7 +1147,6 @@
   },
   "saints": [
    "sri-swami-keshavanandji",
-   "sri-ramani-mohan-chakrabarti-later-bholanath",
    "sri-swami-satyamitranand-giri-ji"
   ]
  },
@@ -1170,7 +1183,7 @@
   "slug": "hyderabad-telangana-india",
   "name": "Hyderabad, Telangana, India",
   "saints": [
-   "sri-bhakta-ramadasu"
+   "sri-rajyalakshmi-devi"
   ]
  },
  {
@@ -1184,7 +1197,8 @@
   "slug": "jajigram-in",
   "name": "Jajigram",
   "saints": [
-   "sri-hemalata-thakurani"
+   "sri-hemalata-thakurani",
+   "sri-srinivasa-acharya"
   ]
  },
  {
@@ -1254,6 +1268,7 @@
   "slug": "kamarpukur-in",
   "name": "Kamarpukur",
   "saints": [
+   "sri-lakshmi-mani-devi",
    "sri-paramahansa-ramakrishna-2"
   ]
  },
@@ -1293,7 +1308,8 @@
   "slug": "kanyakumari",
   "name": "Kanyakumari",
   "saints": [
-   "sri-mayamma"
+   "sri-mayamma",
+   "sri-swami-vivekananda"
   ]
  },
  {
@@ -1322,7 +1338,6 @@
   "saints": [
    "sri-chandrashekara-swami",
    "sri-cuddapah-paramahamsa-yogeeshwar-swami",
-   "sri-rajyalakshmi-devi",
    "sri-shiva-bala-yogi-maharaj",
    "sri-yerriswamy"
   ]
@@ -1475,8 +1490,6 @@
    "longitude": 74.243
   },
   "saints": [
-   "sri-ballu-mama",
-   "sri-gagangiri-maharaj",
    "sri-jnaneshwar-hari-katkar-maharaj",
    "sri-krishna-saraswati-datt-maharaj",
    "sri-madhavnath-sangwadekar-maharaj",
@@ -1600,6 +1613,7 @@
   "name": "Los Angeles",
   "region": "United States",
   "saints": [
+   "sri-durga-mata",
    "sri-paramahamsa-yogananda"
   ]
  },
@@ -1695,7 +1709,6 @@
    "sri-mai-swarup-mai-markand",
    "sri-namdev-maharaj",
    "sri-narasimha-saraswati",
-   "sri-pant-maharaj",
    "paramahamsa-sri-pundalik-baba",
    "sri-samarth-ramdas",
    "sri-shivaji-maharaj",
@@ -1789,10 +1802,11 @@
    "longitude": 88.389
   },
   "saints": [
-   "sri-srimad-bhakti-kumud-santa-goswami-maharaj",
+   "a-c-bhaktivedanta-swami-prabhupada",
+   "bhaktisiddhanta-sarasvati-thakura-goswami",
    "sri-srimad-bhaktyaloka-paramahamsa-goswami",
    "sri-darbesh-nabi-khepa",
-   "sri-hariharananda-giri"
+   "sri-gaura-kishor-das-babaji"
   ]
  },
  {
@@ -1834,7 +1848,6 @@
    "longitude": 72.878
   },
   "saints": [
-   "sri-sri-sri-dattaguru-sadananda-maharaj",
    "sri-mai-swarup-mai-markand"
   ]
  },
@@ -1861,8 +1874,7 @@
   "slug": "nainital",
   "name": "Nainital",
   "saints": [
-   "shri-mahant-ganesh-giriji-maharaj",
-   "sri-neem-karoli-baba"
+   "shri-mahant-ganesh-giriji-maharaj"
   ]
  },
  {
@@ -1968,11 +1980,12 @@
   "saints": [
    "sri-chaitanya-mahaprabhu",
    "sri-gaura-kishor-das-babaji",
-   "sri-hemalata-thakurani",
    "sri-jagannath-das-babaji",
    "sri-srila-krishnadas-babaji",
    "sri-lalita-sakhi-dasi",
    "sri-nityananda-prabhu",
+   "sri-radha-raman-charan-das",
+   "shree-shree-sailabala-devi",
    "sri-subadra-dasi",
    "sri-vishnupriya-devi"
   ]
@@ -2043,7 +2056,8 @@
   "slug": "odisha",
   "name": "Odisha",
   "saints": [
-   "sri-baya-baba-sri-srimad-108-sachinandan-das-baba"
+   "sri-baya-baba-sri-srimad-108-sachinandan-das-baba",
+   "sri-srimad-bhakti-vaibhav-puri-goswami-maharaj"
   ]
  },
  {
@@ -2088,8 +2102,8 @@
    "chokhamela",
    "sant-sri-gora-kumbhar",
    "sri-janabai",
+   "sri-namdev-maharaj",
    "sri-narahari-sonar-maharaj",
-   "sri-sadguru-dattatreya-shit-sagar-maharaj-yewati",
    "sri-tukaram"
   ]
  },
@@ -2113,6 +2127,7 @@
   "slug": "pashupatinath",
   "name": "Pashupatinath",
   "saints": [
+   "sri-milk-baba",
    "sri-yogiraj-dr-ramnath-aghori-baba"
   ]
  },
@@ -2195,6 +2210,7 @@
   "slug": "puducherry",
   "name": "Puducherry",
   "saints": [
+   "sri-dadaji-dilip-kumar-roy",
    "sri-mirra-alfassa"
   ]
  },
@@ -2209,10 +2225,8 @@
   "saints": [
    "sri-d-d-rege",
    "sri-dadaji-dilip-kumar-roy",
-   "sri-gyaneshwar",
    "sri-hazrat-babajan",
    "sri-indira-devi",
-   "sri-jaganade-maharaj",
    "sri-meher-baba",
    "sri-shankar-maharaj",
    "sri-sindhu-tai-sapkal"
@@ -2236,16 +2250,25 @@
    "longitude": 85.831
   },
   "saints": [
+   "sri-baya-baba-sri-srimad-108-sachinandan-das-baba",
+   "sri-srimad-bhakti-kumud-santa-goswami-maharaj",
    "sri-srimad-bhakti-vaibhav-puri-goswami-maharaj",
+   "bhaktisiddhanta-sarasvati-thakura-goswami",
    "sri-chaitanya-mahaprabhu",
    "sri-haridas-thakur",
    "sri-hariharananda-giri",
    "sri-jagadananda-pandit",
    "sri-jagannatha-das",
    "sri-kuladananda-brahmachari",
+   "sri-lakshmi-mani-devi",
    "sri-lalita-sakhi-dasi",
+   "paramahansa-shrimad-swami-nigamananda-saraswati-deva",
+   "sri-sitaramdas-omkarnath",
+   "sri-swami-sriyukteshwar-giri",
+   "swarupa-damodara-goswami",
+   "sri-ishwar-tota-puri-baba",
    "sri-vijay-krishna-goswami",
-   "sri-yogmaya-devi"
+   "sri-sri-yogiraj-yogijeevan-goswami"
   ]
  },
  {
@@ -2323,14 +2346,13 @@
   "slug": "ramchandrapur-purulia-in",
   "name": "Ramchandrapur, Purulia",
   "saints": [
-   "swami-alokananda-saraswati",
    "swami-asimananda-saraswati-thakur",
    "shree-shree-sailabala-devi"
   ]
  },
  {
   "slug": "ramdevrah",
-  "name": "Ramdevrah",
+  "name": "Ramdevra",
   "saints": [
    "sri-baba-ramdev-pir-ji"
   ]
@@ -2396,14 +2418,16 @@
   "slug": "sajjangad",
   "name": "Sajjangad",
   "saints": [
-   "sri-samarth-ramdas"
+   "sri-samarth-ramdas",
+   "sri-vena-bai-swami"
   ]
  },
  {
   "slug": "sakori-in",
   "name": "Sakori",
   "saints": [
-   "sri-godavari-mata"
+   "sri-godavari-mata",
+   "sri-upasani-maharaj"
   ]
  },
  {
@@ -2499,7 +2523,8 @@
   "slug": "shegaon",
   "name": "Shegaon",
   "saints": [
-   "sri-gajanan-maharaj"
+   "sri-gajanan-maharaj",
+   "sri-godavari-mata"
   ]
  },
  {
@@ -2511,10 +2536,6 @@
    "longitude": 74.477
   },
   "saints": [
-   "sri-doondhi-ram-baba",
-   "sri-ganga-giri-maharaj-2",
-   "sri-godavari-mata",
-   "sri-neem-karoli-baba",
    "sri-shirdi-sai-baba",
    "sri-upasani-maharaj"
   ]
@@ -2610,6 +2631,7 @@
    "longitude": 78.692
   },
   "saints": [
+   "sri-gopala-bhatta-goswami",
    "sri-srimad-swami-lakshman-ramanuj"
   ]
  },
@@ -2692,7 +2714,8 @@
   "slug": "tarapith",
   "name": "Tarapith",
   "saints": [
-   "sri-bamakhepa-baba"
+   "sri-bamakhepa-baba",
+   "paramahansa-shrimad-swami-nigamananda-saraswati-deva"
   ]
  },
  {
@@ -2817,6 +2840,7 @@
   },
   "saints": [
    "sri-haidakhan-babaji",
+   "sri-ramani-mohan-chakrabarti-later-bholanath",
    "sri-sombari-baba"
   ]
  },
@@ -2848,12 +2872,10 @@
    "sri-kabir-devji",
    "sri-sri-kiranchand-darveshji",
    "sri-lahiri-mahasaya",
-   "sri-swami-narayan-tirth-maharaj",
    "sri-ravidas",
    "sri-sahajanand-saraswati",
-   "sri-surendra-prashad-pandey",
    "sri-tailanga-swami",
-   "sri-sri-yogiraj-yogijeevan-goswami"
+   "sri-vishudhanand-paramahamsa"
   ]
  },
  {
@@ -2873,9 +2895,10 @@
  },
  {
   "slug": "vijaywada",
-  "name": "Vijaywada",
+  "name": "Vijayawada",
   "saints": [
-   "sri-swami-chidananda-saraswati"
+   "sri-sri-sri-avatar-digambar-bhagavan-ramakrishnananda",
+   "sri-sai-leela-amma"
   ]
  },
  {
@@ -2890,6 +2913,7 @@
   "slug": "virpur",
   "name": "Virpur",
   "saints": [
+   "sant-sri-bhoja-bhagat",
    "sri-jalaram-babaji"
   ]
  },
@@ -2903,7 +2927,7 @@
  },
  {
   "slug": "vishwapandari-ashram-kolhapur",
-  "name": "Vishwapandari Ashram, Kolhapur",
+  "name": "Vishwapandhari, Kolhapur",
   "saints": [
    "sri-madhavnath-sangwadekar-maharaj"
   ]
@@ -2921,24 +2945,28 @@
    "sri-anandi-bai",
    "sri-swami-bon-maharaj-2",
    "sri-devraha-baba",
+   "sri-gaura-kishor-das-babaji",
    "sri-gopala-bhatta-goswami",
    "sri-sri-hanuman-das-babaji",
+   "sri-hemalata-thakurani",
    "sri-hit-kinkar-sewak-sharanji-maharaj",
    "sri-jiva-goswami",
    "sri-swami-keshavanandji",
-   "sri-sri-108-kishor-das-maharaj",
    "sri-kripalu-maharaj",
+   "sri-srila-krishnadas-babaji",
+   "sri-madhu-pandit-goswami",
    "sri-mahendra-das-baba",
-   "mahant-sri-mukunda-acharya-swami",
-   "sri-murari-das-babaji",
-   "sri-srinivasa-acharya"
+   "sri-neem-karoli-baba",
+   "sri-srinivasa-acharya",
+   "sri-yogmaya-devi"
   ]
  },
  {
   "slug": "wardha-in",
   "name": "Wardha",
   "saints": [
-   "sri-nichidatsu-fujii-fujii-guruji"
+   "sri-nichidatsu-fujii-fujii-guruji",
+   "sri-sindhu-tai-sapkal"
   ]
  },
  {
@@ -2952,7 +2980,9 @@
   "saints": [
    "sri-annada-thakur",
    "sri-jagannath-das-babaji",
+   "sri-srimad-swami-lakshman-ramanuj",
    "sri-nityananda-prabhu",
+   "sri-radha-raman-charan-das",
    "sri-ram-thakur",
    "sri-shrimad-swami-paramananda"
   ]

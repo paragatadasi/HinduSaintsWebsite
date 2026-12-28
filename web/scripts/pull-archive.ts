@@ -9,6 +9,9 @@
  * pictures for good, pages for an hour, so that a pull that was interrupted goes on where it stopped.
  * A folder given with --cache is laid out in the same way and is only read. What it lacks is fetched into .cache/.
  *
+ * After a change in the CMS the site answers the next visit of a page with its old copy, and makes a new one for the visit
+ * after that. So every page is visited twice, and only the second answer counts.
+ *
  * The site's words are copied as they are, mistakes included. Correct those on hindusaints.org, then pull again
  * (within the same hour, delete .cache/pages first).
  */
@@ -56,6 +59,14 @@ async function pull() {
   const cache = openCache(options.cache);
   const feed = JSON.parse(String(options.feed ? await readFile(options.feed) : await fetchFile("/api/kiosk/content"))) as Feed;
 
+  await cache.wake(["/map", ...feed.saints.map(({ id }) => `/saints/${id}`)]);
+
+  // The map links to every place that has a page. The saints alone would not do, because some name only their main places.
+  const onMap = [...(await cache.page("/map")).matchAll(/href="\/places\/([a-z0-9-]+)"/g)].map((match) => match[1]);
+  if (!onMap.length) throw new Error("/map no longer links to its places the way this script expects");
+  const allPlaces = [...new Set([...onMap, ...feed.saints.flatMap(({ places }) => places.map(({ id }) => id))])];
+  await cache.wake(allPlaces.map((slug) => `/places/${slug}`));
+
   const portraits = feed.saints.flatMap(({ portrait }) => portrait ? [portrait.src] : []);
   const files = new Map(await fourAtOnce(portraits, async (src) => [src, await cache.picture(src)] as const));
   const faces = findFaces(files, options.cache);
@@ -64,15 +75,13 @@ async function pull() {
   /** Every list of saints stands in the order of saints.json, and names nobody who is not in it. */
   const inOrder = (slugs: string[]) => saints.map(({ slug }) => slug).filter((slug) => slugs.includes(slug));
 
-  // The map links to every place that has a page. The saints alone would not do, because some name only their main places.
-  const onMap = [...(await cache.page("/map")).matchAll(/href="\/places\/([a-z0-9-]+)"/g)].map((match) => match[1]);
-  if (!onMap.length) throw new Error("/map no longer links to its places the way this script expects");
-  const slugs = new Set([...onMap, ...feed.saints.flatMap(({ places }) => places.map(({ id }) => id))]);
-  const places = await fourAtOnce([...slugs], async (slug) => {
+  const places = await fourAtOnce(allPlaces, async (slug) => {
     const page = readPlacePage(await cache.page(`/places/${slug}`));
     const point = feed.places.find(({ id }) => id === slug);
     return { slug, name: page.name, region: page.region, scope: point?.scope, at: point && { latitude: point.latitude, longitude: point.longitude }, saints: inOrder(page.saints) };
   });
+  const old = places.filter(({ slug, saints: here }) => feed.saints.some((saint) => saint.places.some(({ id }) => id === slug) && !here.includes(saint.id)));
+  if (old.length) throw new Error(`Saints say they belong to ${old.map(({ slug }) => slug).join(", ")}, and the pages of these places do not know it. They are old copies: delete .cache/pages, and pull again in a minute`);
 
   // Everything is checked before the first file is written, so a pull changes all four or none.
   const archive = {
@@ -340,19 +349,25 @@ type Cache = ReturnType<typeof openCache>;
 
 /** Finds a file of the site on this computer, or fetches it. */
 function openCache(given?: string) {
-  const find = async (address: string, file: string, hours = Infinity, fetched = fetchFile) => {
-    const theirs = given && path.join(given, file);
+  const here = (file: string, hours = Infinity) => {
+    const theirs = given && path.join(given, file), ours = path.join(CACHE, file);
     if (theirs && existsSync(theirs)) return theirs;
-    const ours = path.join(CACHE, file);
-    if (existsSync(ours) && Date.now() - statSync(ours).mtimeMs < hours * 3_600_000) return ours;
+    return existsSync(ours) && Date.now() - statSync(ours).mtimeMs < hours * 3_600_000 ? ours : undefined;
+  };
+  const find = async (address: string, file: string, hours = Infinity, fetched = fetchFile) => {
+    const known = here(file, hours), ours = path.join(CACHE, file);
+    if (known) return known;
     const content = await fetched(address);
     await mkdir(path.dirname(ours), { recursive: true });
     await writeFile(`${ours}.part`, content);
     await rename(`${ours}.part`, ours);
     return ours;
   };
+  const fileOf = (address: string) => `pages/${address.slice(1).replace(/[^a-z0-9]+/g, "_")}.html`;
   return {
-    page: async (address: string) => readFile(await find(address, `pages/${address.slice(1).replace(/[^a-z0-9]+/g, "_")}.html`, 1, fetchPage), "utf8"),
+    page: async (address: string) => readFile(await find(address, fileOf(address), 1, fetchPage), "utf8"),
+    /** The first of the two visits. */
+    wake: (addresses: string[]) => fourAtOnce(addresses.filter((address) => !here(fileOf(address), 1)), fetchPage),
     /** Never fetched twice, because a picture that changes gets a new address. */
     picture: (address: string) => find(address, `files${address}`)
   };
