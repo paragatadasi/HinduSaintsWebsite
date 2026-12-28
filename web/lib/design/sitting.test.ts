@@ -7,7 +7,7 @@ import { HOURS, lookAt, placeOf, voiceOf, type Passage } from "./sitting";
 
 const { art } = readShelves();
 const library = buildLibrary(true);
-const PAINTED = ["sri-shirdi-sai-baba", "sri-paramahansa-ramakrishna-2", "sri-anandamoyi-ma", "sri-sitaramdas-omkarnath", "sri-ramana-maharishi", "sri-swami-vivekananda", "sri-sarada-devi", "sri-lahiri-mahasaya", "sri-meher-baba", "sri-neem-karoli-baba"];
+const PAINTED = ["sri-shirdi-sai-baba", "sri-ramakrishna-paramahamsa", "sri-anandamoyi-ma", "sri-sitaramdas-omkarnath", "sri-ramana-maharishi", "sri-swami-vivekananda", "sri-sarada-devi", "sri-lahiri-mahasaya", "sri-meher-baba", "sri-neem-karoli-baba"];
 const isWithin = (value: number) => value > 0 && value < 100;
 
 test("a painted place has its three hours, and everything in it lies in the painting", () => {
@@ -18,7 +18,7 @@ test("a painted place has its three hours, and everything in it lies in the pain
     assert.ok([lamp.x, lamp.y, figure.x, figure.y, figure.x + figure.width, figure.y + figure.height].every(isWithin), slug);
     assert.ok(passages.every(({ x, y }) => isWithin(x) && isWithin(y)), slug);
   }
-  assert.equal(placeOf("sri-paramahamsa-yogananda"), undefined);
+  assert.equal(placeOf("sri-paramahansa-yogananda"), undefined);
 });
 
 test("whatever is told in a painting leads on to a page of this site, and never to one of our posts", () => {

@@ -66,7 +66,7 @@ const PLACES: Record<string, Place> = {
       }
     ]
   },
-  "sri-paramahansa-ramakrishna-2": {
+  "sri-ramakrishna-paramahamsa": {
     name: "Dakshineswar",
     waits: "His darshan, and the river at Dakshineswar",
     paintings: paintingsOf("dakshineswar"),
@@ -90,7 +90,7 @@ const PLACES: Record<string, Place> = {
         x: 43.2, y: 14.8,
         title: "The white cranes",
         text: "At the age of six, he experienced his first mystical trance while watching a flock of white cranes moving against a backdrop of dark rainclouds, falling unconscious in ecstasy.",
-        link: { href: "/saints/sri-paramahansa-ramakrishna-2#a-divine-child", words: "Read about his childhood" }
+        link: { href: "/saints/sri-ramakrishna-paramahamsa#a-divine-child", words: "Read about his childhood" }
       }
     ]
   },
@@ -201,7 +201,7 @@ const PLACES: Record<string, Place> = {
         x: 46.5, y: 30,
         title: "The question",
         text: "As a young seeker, Narendra carried one burning question: “Have you seen God?” Ramakrishna answered with startling simplicity: “Yes, I see Him more clearly than I see you.”",
-        link: { href: "/saints/sri-paramahansa-ramakrishna-2", words: "Meet Sri Ramakrishna" },
+        link: { href: "/saints/sri-ramakrishna-paramahamsa", words: "Meet Sri Ramakrishna" },
         from: "/saints/sri-swami-vivekananda"
       }
     ]

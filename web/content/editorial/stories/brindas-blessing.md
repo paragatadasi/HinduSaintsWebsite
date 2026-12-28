@@ -10,7 +10,7 @@ film:
   still: /art/films/brindas-blessing.webp
   seconds: 97.1
 posted: 2026-12-08
-saints: [sri-lahiri-mahasaya, sri-paramahamsa-yogananda]
+saints: [sri-lahiri-mahasaya, sri-paramahansa-yogananda]
 places: [varanasi]
 traditions: [kriya-yoga]
 source:

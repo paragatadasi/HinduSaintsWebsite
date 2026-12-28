@@ -7,7 +7,7 @@ order: 3
 picture: /art/posters/collections/the-kriya-yoga-tradition-3.webp
 essays: [the-path-of-action-with-awareness, masters-of-kriya, disciples-of-mahavatar-babaji, women-of-kriya, the-18-siddhars]
 stories: [babajis-promise, brindas-blessing]
-saints: [mahavatar-kriya-babaji, sri-lahiri-mahasaya, sri-paramahamsa-yogananda, sri-yogi-s-a-a-ramaiah, sri-swami-dharmaraj-bharati-mouni-baba, adi-shankaracharya, sri-kabir-devji]
+saints: [mahavatar-kriya-babaji, sri-lahiri-mahasaya, sri-paramahansa-yogananda, sri-yogi-s-a-a-ramaiah, sri-swami-dharmaraj-bharati-mouni-baba, adi-shankaracharya, sri-kabir-devji]
 places: [amarnath, varanasi]
 traditions: [kriya-yoga]
 source:

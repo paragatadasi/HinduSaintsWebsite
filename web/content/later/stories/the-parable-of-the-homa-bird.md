@@ -6,7 +6,7 @@ form: read
 over: Sri Ramakrishna
 ground: oxblood
 picture: /art/posters/the-parable-of-the-homa-bird.webp
-saints: [sri-paramahansa-ramakrishna-2, swami-brahmananda]
+saints: [sri-ramakrishna-paramahamsa, swami-brahmananda]
 traditions: [ramakrishna-order]
 echoes: [/stories/reading-to-the-trees]
 posted: 2026-08-15

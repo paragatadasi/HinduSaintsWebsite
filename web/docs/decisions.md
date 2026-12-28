@@ -59,9 +59,9 @@ Decided by the team on 25 December 2026.
 - **One collection for each theme week.** More can follow later.
 - **My Journey is off** until Legal has agreed to it: `choices.journey` in `lib/design/choices.ts`. Nothing is stored in the
   browser meanwhile.
-- **Imprint and privacy policy** are the live site's (`lib/site.ts`).
-- **Editors keep the live site's admin,** at the same address and as the inbox for feedback (28 December 2026). This site takes over
-  all other pages ([going-live.md](going-live.md)). The review page of the drafts is to move into the admin later, as the seed of a
+- **Imprint and privacy policy** are the ones the first website had (`lib/site.ts`).
+- **Editors keep the admin of the first website,** at the same address and as the inbox for feedback (28 December 2026). This site
+  took over all other pages ([going-live.md](going-live.md)). The review page of the drafts is to move into the admin later, as the seed of a
   new one.
 - **The eight murtis of the Ashtavinayak Yatra stay as they were first painted** (28 December 2026). Newer ones follow photographs
   more closely, but the first have the right feeling. The team looks at them again after the launch: commit `da367a10` has the
@@ -223,7 +223,6 @@ Taken over from version 21 of the design, which the team sent on 27 December 202
 
 | Question | Today | Who |
 | --- | --- | --- |
-| Going live | Both apps ran behind one address in a trial. IT releases the app with the CMS from the branch `codex/feedback-inbox`, starts this site beside it with one key they share, and tells the web server which paths go where ([going-live.md](going-live.md)). Until a build knows the inbox (`FEEDBACK_URL`), it offers no form | IT |
 | My Journey | Off, see above | Legal |
 
 A decision that is made moves up in this file. Rejected answers are not kept in the code.
@@ -259,22 +258,18 @@ A decision that is made moves up in this file. Rejected answers are not kept in 
 
 ## Technology
 
-- **Next.js 16**, while the live site is on 15. Version 15 receives security fixes until 31 January 2027 only.
+- **Next.js 16**, while the app with the CMS is on 15. Version 15 receives security fixes until 31 January 2027 only.
 - **Files instead of a database.** The design study had no database, and the live one is reached only by its own app. The
   library (`lib/library/`) is the one place that would change.
-- **The live site is untouched.** Nothing here is built, tested or deployed together with it.
+- **The app with the CMS stands on its own.** Nothing here is built or tested together with it, and both are released at once.
 
-## Before this can replace the live site
+## What the launch rests on
 
-1. An editor reads the drafts and sets each to `published` ([to-review.md](to-review.md)). Without that the live stage shows
-   the archive only. Texts of drafts never reach the live stage. Their pictures do: `public/art/` is part of every build, and whoever knows
-   a name can open one. Take out what has not been approved.
-2. The team answers the open questions above.
-3. **What the law asks for.** The footer has the live site's imprint and privacy policy, and the cookie notice with *Cookie
-   settings*. The feedback form asks for a yes to the privacy policy.
-4. IT follows [going-live.md](going-live.md).
-5. Old addresses: `/saints/…`, `/places/…`, `/traditions/…`, `/map` and `/about` are the same here, and `content/moved.json`
-   and `next.config.ts` lead on from the ones that changed. A search somebody has saved leads to the new search.
-6. The server makes every size of a picture when somebody first asks for it, and then keeps it in `.next/cache/images`. That
-   takes a moment, so keep this folder from one release to the next, and open the main pages once on a phone and a laptop
-   before visitors do.
+This site has been the public one since 28 December 2026 ([going-live.md](going-live.md)).
+
+- **Only what is published is shown.** Texts of drafts never reach the live stage. Their pictures do: `public/art/` is part of
+  every build, and whoever knows a name can open one. Take out what has not been approved.
+- **What the law asks for.** The footer has the imprint and the privacy policy that were there before, and the cookie notice with
+  *Cookie settings*. The feedback form asks for a yes to the privacy policy.
+- **Old addresses still work.** `/saints/…`, `/places/…`, `/traditions/…`, `/map` and `/about` stayed the same, and
+  `content/moved.json` and `next.config.ts` lead on from the ones that changed. A search somebody has saved leads to the new search.

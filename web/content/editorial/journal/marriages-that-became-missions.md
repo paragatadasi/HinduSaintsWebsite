@@ -6,7 +6,7 @@ opening: "No two partnerships are the same, but all share a common theme: sincer
 ground: petrol
 picture: /art/posters/essays/marriages-that-became-missions-2.webp
 posted: 2026-08-05
-saints: [sri-paramahansa-ramakrishna-2, sri-sarada-devi, sri-vijay-krishna-goswami, sri-yogmaya-devi, sri-anandamoyi-ma, sri-ramani-mohan-chakrabarti-later-bholanath, sri-sri-yogiraj-yogijeevan-goswami]
+saints: [sri-ramakrishna-paramahamsa, sri-sarada-devi, sri-vijay-krishna-goswami, sri-yogmaya-devi, sri-anandamoyi-ma, sri-ramani-mohan-chakrabarti-later-bholanath, sri-sri-yogiraj-yogijeevan-goswami]
 places: [vrindavan]
 traditions: [ramakrishna-order]
 source:
@@ -27,7 +27,7 @@ These nuclei of genuine divine connection became the seeds of powerful movements
 
 ![Sri Sarada Devi](saint:sri-sarada-devi)
 
-[Sri Ramakrishna](/saints/sri-paramahansa-ramakrishna-2) and Sarada Devi married when she was just five years old and he was twenty-three.
+[Sri Ramakrishna](/saints/sri-ramakrishna-paramahamsa) and Sarada Devi married when she was just five years old and he was twenty-three.
 
 His family thought the marriage would steady him and divert him from his spiritual inclinations, but they didn’t know Sarada Devi was having her own spiritual awakening — drawn to meditation and murtis of the Divine Mother, having visions of eight girls mysteriously appearing to help her with her chores.
 

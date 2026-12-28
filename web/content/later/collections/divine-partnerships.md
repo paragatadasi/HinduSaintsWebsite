@@ -7,7 +7,7 @@ order: 1
 picture: /art/collections/divine-partnerships.webp
 banner: /art/collections/divine-partnerships-banner.webp
 stories: [what-was-sarada-devi-cooking, the-mantra-at-manasarovar, why-should-i-cry]
-saints: [sri-paramahansa-ramakrishna-2, sri-sarada-devi, sri-vijay-krishna-goswami, sri-yogmaya-devi, sri-anandamoyi-ma, sri-ramani-mohan-chakrabarti-later-bholanath, sri-kuladananda-brahmachari]
+saints: [sri-ramakrishna-paramahamsa, sri-sarada-devi, sri-vijay-krishna-goswami, sri-yogmaya-devi, sri-anandamoyi-ma, sri-ramani-mohan-chakrabarti-later-bholanath, sri-kuladananda-brahmachari]
 places: [dakshineswar-in, vraj]
 traditions: [ramakrishna-order, gaudiya-vaishnava]
 source:
@@ -26,7 +26,7 @@ These nuclei of genuine divine connection became the seeds of powerful movements
 
 ### Ramakrishna Paramahamsa & Sarada Devi
 
-![Sri Ramakrishna](saint:sri-paramahansa-ramakrishna-2)
+![Sri Ramakrishna](saint:sri-ramakrishna-paramahamsa)
 
 ![Sri Sarada Devi](saint:sri-sarada-devi)
 

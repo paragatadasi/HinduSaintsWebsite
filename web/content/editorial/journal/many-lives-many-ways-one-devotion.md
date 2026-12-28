@@ -6,7 +6,7 @@ opening: A great Master gathers around him souls of many kinds.
 ground: sky
 picture: /art/posters/essays/many-lives-many-ways-one-devotion.webp
 posted: 2026-08-13
-saints: [sri-paramahansa-ramakrishna-2, sri-sarada-devi, sri-mahendranath-gupta, sri-lakshmi-mani-devi, swami-brahmananda, sri-swami-vivekananda]
+saints: [sri-ramakrishna-paramahamsa, sri-sarada-devi, sri-mahendranath-gupta, sri-lakshmi-mani-devi, swami-brahmananda, sri-swami-vivekananda]
 places: [dakshineswar-in, belur-math]
 traditions: [ramakrishna-order]
 source:
@@ -19,9 +19,9 @@ sources:
     part: Swami Vijnanananda
 ---
 
-Different in life and temperament, [Sri Ramakrishna](/saints/sri-paramahansa-ramakrishna-2)’s disciples were united by a profound longing for God and a life of devotion, realization and service.
+Different in life and temperament, [Sri Ramakrishna](/saints/sri-ramakrishna-paramahamsa)’s disciples were united by a profound longing for God and a life of devotion, realization and service.
 
-![Sri Ramakrishna](saint:sri-paramahansa-ramakrishna-2)
+![Sri Ramakrishna](saint:sri-ramakrishna-paramahamsa)
 
 Among Sri Ramakrishna’s disciples were monks and householders, scholars and the unlettered, teachers, artists and administrators as well as remarkable women saints. Their lives could hardly have been more different. Yet Sri Ramakrishna recognized in each of them a unique spiritual potential and guided them according to their nature. Together, they became the living continuation of his spiritual vision, each carrying a different expression of the same Divine truth.
 

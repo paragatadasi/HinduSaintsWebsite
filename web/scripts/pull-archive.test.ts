@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import sharp from "sharp";
-import { altInGallery, altOfPortrait, asOne, dateOf, faceSquare, mainFace, pickPixels, readPlacePage, readSaintPage, saysMore, tidied, toMarkdown, withoutContacts, withoutOurRelics } from "./pull-archive";
+import { altInGallery, altOfPortrait, asOne, dateOf, faceSquare, mainFace, pickPixels, readPlacePage, readSaintPage, saysMore, slugOf, tidied, toMarkdown, withoutContacts, withoutOurRelics } from "./pull-archive";
 
 const fact = (label: string, value: string) => `<div class="fact"><strong>${label}</strong><div class="fact__value">${value}</div></div>`;
 /** Next.js sends its data in pieces, and may cut them anywhere. */
@@ -112,4 +112,10 @@ test("a second full stop is one too many, and three of them are meant", () => {
 test("a tradition with two names comes once, with everybody who belongs to either", () => {
   const traditions = [{ id: "sri-sampradaya", saints: ["b", "c"] }, { id: "sri-vaishnava", saints: ["a", "b"] }, { id: "varkari", saints: ["c"] }];
   assert.deepEqual(asOne(traditions), [{ id: "sri-vaishnava", saints: ["a", "b", "c"] }, { id: "varkari", saints: ["c"] }]);
+});
+
+test("a saint has the name of our address, whatever the CMS says", () => {
+  assert.deepEqual(["sri-paramahansa-ramakrishna-2", "sri-paramahamsa-yogananda", "sri-shirdi-sai-baba"].map((id) => slugOf("saints", id)), ["sri-ramakrishna-paramahamsa", "sri-paramahansa-yogananda", "sri-shirdi-sai-baba"]);
+  // Nobody belongs to a place that leads to the list, and nothing is called "null".
+  assert.equal(slugOf("places", "almora"), "almora");
 });

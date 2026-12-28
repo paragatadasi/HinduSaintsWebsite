@@ -177,8 +177,9 @@ The Android app for the touch screen at the museum's entrance is in `kiosk`. See
 [its guide](kiosk/README.md) for building, installing and running it, and
 [its design notes](kiosk/DESIGN.md).
 
-The next version of the public website is being built in `web`. It is an application of its own, with its own
-packages and no database. See [its guide](web/README.md).
+The public pages of hindusaints.org come from `web`, since 28 December 2026. It is an application of its own, with its own
+packages and no database. See [its guide](web/README.md). The application in this folder keeps the CMS, its files and
+data, and stands beside it at the same address ([deployment](docs/deployment.md), "Beside the new website").
 
 ## Development checks
 

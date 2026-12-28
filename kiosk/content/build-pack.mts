@@ -18,6 +18,7 @@ import { parseArgs, promisify } from "node:util";
 import sharp from "sharp";
 import type { KioskContent, KioskImage } from "../../lib/kiosk-content";
 import { collectFromPages, inParallel } from "./from-pages";
+import { namesInCms } from "./names";
 import { readReels } from "./reels";
 
 export const SIZES = {
@@ -50,7 +51,8 @@ const started = Date.now();
 const content = options.from
   ? await fetchContent(options.from)
   : await collectFromPages(options.site, options.cache);
-const reels = (await readReels(web)).filter((reel) => !content.stories.some((story) => story.id === reel.id && story.video));
+const inCms = await namesInCms(web, content.saints.map(({ id }) => id));
+const reels = (await readReels(web)).filter((reel) => !content.stories.some((story) => story.id === reel.id && story.video)).map((reel) => ({ ...reel, saints: reel.saints.map(inCms) }));
 const slideStories = options.stories ? content.stories.slice(0, Number(options.stories)) : content.stories;
 
 const jobs = new Map<string, { role: Role; src: string; focus?: KioskImage["focus"] }>();

@@ -28,8 +28,9 @@ const config: NextConfig = {
     { source: "/sampradayas/:slug*", destination: "/traditions/:slug*", permanent: true },
     // What stood there twice now has one page. What nobody belongs to any more leads to the list, until somebody does again.
     ...Object.entries(moved).flatMap(([kind, addresses]) => Object.entries(addresses).map(([old, now]) => (
-      { source: `/${kind}/${old}/:part*`, destination: now ? `/${kind}/${now}` : kind === "places" ? "/map" : `/${kind}`, permanent: Boolean(now) }
+      { source: `/${kind}/${old}/:part*`, destination: now ? `/${kind}/${now}/:part*` : kind === "places" ? "/map" : `/${kind}`, permanent: Boolean(now) }
     ))),
+    ...Object.entries(moved.saints).map(([old, now]) => ({ source: `/sit/${old}`, destination: `/sit/${now}`, permanent: true })),
     { source: "/saints/random", destination: "/encounter", permanent: true },
     // Its search was the list of saints with a question. The CMS still asks that way, in its header.
     { source: "/saints", has: [{ type: "query", key: "q" }], destination: "/search", permanent: true },

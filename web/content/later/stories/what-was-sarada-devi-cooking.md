@@ -6,7 +6,7 @@ form: read
 over: Sri Ramakrishna
 ground: oxblood
 picture: /art/posters/what-was-sarada-devi-cooking.webp
-saints: [sri-paramahansa-ramakrishna-2, sri-sarada-devi]
+saints: [sri-ramakrishna-paramahamsa, sri-sarada-devi]
 traditions: [ramakrishna-order]
 echoes: [/stories/at-the-holy-mothers-table]
 posted: 2026-08-05

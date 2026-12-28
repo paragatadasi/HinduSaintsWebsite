@@ -7,7 +7,7 @@ ground: celadon
 picture: /art/posters/stories/the-call-of-the-divine-mother-4.webp
 slides: /art/slides/the-call-of-the-divine-mother
 posted: 2026-09-06
-saints: [sri-swami-keshavanandji, sri-paramahamsa-yogananda, sri-lahiri-mahasaya]
+saints: [sri-swami-keshavanandji, sri-paramahansa-yogananda, sri-lahiri-mahasaya]
 places: [katyayani-peeth, vrindavan, haridwar]
 traditions: [kriya-yoga]
 source:
@@ -30,8 +30,8 @@ At Katyayani Peeth, the Swami lovingly cared for each detail of Devi’s worship
 
 He himself lived in peaceful poverty. Even as the temple became famous and pilgrims came in droves, he kept the ashram simple.
 
-![Paramahamsa Yogananda](saint:sri-paramahamsa-yogananda)
+![Paramahamsa Yogananda](saint:sri-paramahansa-yogananda)
 
 While he would still visit his old ashram in Haridwar, the Swami spent the rest of his life in Katyayani Peeth.
 
-It was here that he met [Paramahamsa Yogananda](/saints/sri-paramahamsa-yogananda) and passed on the life story of Lahiri Mahasaya, and it was here that he spent his final days.
+It was here that he met [Paramahamsa Yogananda](/saints/sri-paramahansa-yogananda) and passed on the life story of Lahiri Mahasaya, and it was here that he spent his final days.

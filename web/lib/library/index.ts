@@ -29,7 +29,7 @@ export const pickSaints = async (slugs: readonly string[]) => slugs.flatMap((slu
 
 /** Who greets people: six beside an empty search, and seven around the front of the fan. The last names step in while others are still drafts. */
 export const getGreeting = async (most = 6) => (await pickSaints(GREETING)).slice(0, most);
-const GREETING = ["sri-shirdi-sai-baba", "sri-sarada-devi", "sri-gondavalekar-maharaj", "sri-swami-vivekananda", "sri-paramahansa-ramakrishna-2", "sri-anandamoyi-ma", "sri-neem-karoli-baba", "sri-ramana-maharishi"];
+const GREETING = ["sri-shirdi-sai-baba", "sri-sarada-devi", "sri-gondavalekar-maharaj", "sri-swami-vivekananda", "sri-ramakrishna-paramahamsa", "sri-anandamoyi-ma", "sri-neem-karoli-baba", "sri-ramana-maharishi"];
 
 /** Everybody for the fan on Home and Saints (lib/design/fan.ts), with no more than a cover needs: there are hundreds of them. */
 export const getFan = async () => layOut(await getGreeting(7), await getSaints()).map(({ slug, name, href, ground, dates, portrait }) => ({ slug, name, href: href!, ground, dates, portrait: portrait && forCover(portrait) }));

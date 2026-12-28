@@ -14,14 +14,14 @@ everything at once. With 100 at once it was 0.3 s. It used three processor cores
 is not the limit, not even on the day a post goes around.** The way is: from India to a server in Germany and back it takes
 about 0.13 s, for every question a page asks.
 
-## What to do before the launch, in this order
+## What helps, in this order
 
-1. **A delivery network with places in India** in front of the server. Every page is built beforehand and says so
+1. **A delivery network with places in India** in front of the server. Still to do. Every page is built beforehand and says so
    (`s-maxage`), and scripts, styles and pictures may be kept anyway. Its key has to include the whole address with `_rsc`, and
    for `/_next/image` the header `Accept` (AVIF or WebP). WhatsApp and others ask there without it for the picture of a link, and
    have to get a JPEG (`lib/share.ts`). Empty it after every deployment. `/encounter` and `/api/` are never
    kept. The guide of this version of Next.js: `node_modules/next/dist/docs/app/guides/cdn-caching.md`.
-2. **Keep `.next/cache/images`** from one deployment to the next, on a volume of its own. The server makes a size of a picture
+2. **Keep `.next/cache/images`** from one deployment to the next, on a volume of its own. It is so since the launch. The server makes a size of a picture
    when somebody asks for it the first time. The 64 pictures of the visit above took 10 seconds of processor time together,
    and the slowest a third of a second. Later all of them come at once.
 3. **Ask for the best-known pages once after a deployment**, before visitors do.
