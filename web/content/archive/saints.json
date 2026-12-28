@@ -14404,6 +14404,71 @@
   "sources": []
  },
  {
+  "slug": "sri-thakkalai-swami",
+  "name": "Sri Thakkala Swami",
+  "sortName": "Thakkala Swami",
+  "alsoKnownAs": [],
+  "dates": "1925–2002",
+  "born": {
+   "text": "c. 1925",
+   "year": 1925,
+   "uncertain": true
+  },
+  "samadhi": {
+   "text": "19 August 2002",
+   "year": 2002
+  },
+  "summary": "An avadhoota who lived for some forty years by the sea at Poonthura in Kerala, mostly in silence, and often answered people before they had asked.",
+  "life": "## The Silent Avadhoota of Poonthura\n\nIn Padmanabhapuram, beside the town of Thakkala in what is now the Kanyakumari district of Tamil Nadu, a child named Madhusoodanan was born into the farming family of Mathevan Pillai and Janaki Amma. From the beginning, something in him stood apart. He moved as one already listening to another world.\n\nHe would later be revered as the 13th Avadhoota Siddha Guru in the sacred Poonthura lineage—a stream of mystic renunciates known for fierce austerity, divine wisdom, and unpredictable grace. People called him Thakkala Swami, after the town he came from.\n\n## The Disappearance\n\nThough he was employed as a village officer, the pull of the Infinite never loosened its grip on him, and in time he gave up his post.\n\nWhen his father died, he went with his family to Rameswaram for the final rites. With his mother’s blessing he carried the ashes into the sea—and did not come back. His family waited for days, then went home without him.\n\nWhen he appeared again, about a year later, he was no longer merely Madhusoodanan.\n\nSomething had dissolved. Something had awakened.\n\nHe stayed a single day, then set out again as a wandering pilgrim. In the early 1960s he came to Poonthura, a small fishing village near Thiruvananthapuram in Kerala, where his real life began.\n\n## The Avadhoota on the Shore\n\nFor some forty years he lived near the Poonthura Devi Temple, mostly in silence, mostly alone.\n\nThe fishermen told how he would walk the shoreline in the morning, then enter the sea and disappear for hours. They would watch, unsure whether he swam, floated, or simply dissolved into the waters. Later he would return to his small hut and sit absorbed in meditation.\n\nFor more than twenty-five years he took no solid food—only tea with milk, offered by local fishermen. He had no use for money, possessions, or recognition.\n\nYet seekers came.\n\nHe rarely spoke, but he often answered questions before they were asked, as though he could read minds as easily as others read letters.\n\n## The Healing Slap\n\nOne story spread along the coast like wind.\n\nA man suffering from severe asthma, exhausted by doctors and medicines, came searching for him. He found Swamiji walking along the beach and followed silently, hoping for acknowledgment.\n\nSwamiji ignored him.\n\nThen, without warning, he turned and struck the man across the face.\n\nHumiliated and stunned, the man went home—only to discover that his asthma had vanished.\n\nAfter that, many came *wanting* a slap.\n\n## The Hut That Became a Shrine\n\nHis small dwelling slowly became a place of pilgrimage. Yogis, laborers, householders, skeptics—all came.\n\nSome found peace. Some found answers.\n\nSome found nothing but silence—and yet left changed.\n\n## His Mahasamadhi\n\nA few days before the end, he told his devotees that he would always remain and would never abandon them.\n\nBefore dawn on August 19, 2002, at the age of seventy-seven, he shed his body.\n\nOn June 6, 2004, a Shiva Lingam was consecrated over his resting place, in the shrine that stands near the Poonthura Devi Temple. Lamps still burn. The sea still breathes beside it.",
+  "portrait": {
+   "src": "/media/airtable-media/2026-07-25/2024-04-26-12-43-13-b4835463-4f12-42ee-b6c9-5845ee9323e8-upright.jpg",
+   "width": 652,
+   "height": 503,
+   "alt": "Portrait of Sri Thakkala Swami",
+   "kind": "portrait",
+   "focus": {
+    "x": 52,
+    "y": 22
+   },
+   "face": [
+    0.5091,
+    0.2583,
+    0.1326,
+    0.1719
+   ],
+   "ground": "oxblood",
+   "toned": false
+  },
+  "gallery": [],
+  "places": [
+   {
+    "slug": "thiruvananthapuram",
+    "name": "Thiruvananthapuram"
+   }
+  ],
+  "traditions": [
+   "avadhoot-sampradaya"
+  ],
+  "related": [],
+  "sources": [
+   {
+    "title": "Poonthura Shree Thakkalaswamy: Poorvasramam, Samadhy Temple and Sambradaya",
+    "href": "http://web.archive.org/web/20161030033511/http://poonthurashreethakkalaswamy.org/samadhy%20temple.html",
+    "note": "The website of his samadhi temple, now kept in the Internet Archive: family, early life, samadhi and shrine\nPoonthura Thakkala Bhagavan Samadhi Temple"
+   },
+   {
+    "title": "Poonthura Swami",
+    "href": "https://www.youtube.com/watch?v=ttxgg1ejczQ",
+    "note": "A journalist’s account of a visit to him in 1992\nIndependent India News"
+   },
+   {
+    "title": "Biography of Sri Poonthura Thakkala Swamikal",
+    "href": "https://www.youtube.com/watch?v=K28Eq4g91YQ",
+    "note": "A life in Malayalam: age, date and star of his samadhi\nMe to Me Meditation Channel"
+   }
+  ]
+ },
+ {
   "slug": "sri-ishwar-tota-puri-baba",
   "name": "Sri (Ishwar) Tota Puri Baba",
   "sortName": "Tota Puri Baba",

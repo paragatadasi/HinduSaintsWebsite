@@ -129,8 +129,8 @@ gives ourselves as a source, they stand without one. This is left for a curator:
 These need a change in the database of the live site, not here. On 28 December 2026 the team went through all its places and
 traditions, and corrected the dates that contradicted a text.
 
-- **Sri Thakkalai Swami** is an unpublished draft there. Here he has a page, as the team wished, under the name our posts give
-  him: Sri Thakkala Swami. His photograph and the month of his samadhi come from that draft.
+- **Sri Thakkala Swami:** two pictures of his gallery do not belong there. One is a booklet on a table, the other is named after
+  a Baba at the temple of Bakreswar. Here they stay out.
 - **Links between saints that look wrong:**
   - `sri-pant-maharaj` as a disciple of `sri-ballapa-maharaj`. His guru was Balmukund, whom his life also calls Balappa and
     who left in 1877. Balappa of Akkalkot lived until 1910. It is the only relation here without words.
