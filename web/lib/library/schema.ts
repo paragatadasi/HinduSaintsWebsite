@@ -311,8 +311,10 @@ export const CircleNote = z.object({
 export const EchoNote = z.object({
   status: Status,
   between: z.tuple([Slug, Slug]),
-  /** What the two share, in one or two sentences that name both saints. */
-  echo: z.string().min(1).max(260)
+  /** What the two share, in a few words. */
+  echo: z.string().min(1).max(260),
+  /** The whole of it: what happens in the one and in the other. No page shows it. It is kept for what is made of the echoes later. */
+  inFull: z.string().min(1).optional()
 });
 
 /** A pilgrimage keeps its order, and ends with a Return that is a stop of its own. */

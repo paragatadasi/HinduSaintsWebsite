@@ -37,6 +37,11 @@ test("an echo that nobody has approved yet is on the preview, and the live stage
   }
 });
 
+test("what an echo is about in full stays in its file", () => {
+  const given = withEchoes({ status: "published", between: [first, second], echo: "Who waits here?", inFull: "Both of them wait until He comes." });
+  for (const drafts of [true, false]) for (const slug of [first, second]) assert.deepEqual(textsOn(drafts, given).get(slug)!.echoes.map((echo) => Object.keys(echo).toSorted()), [["reading", "words"]]);
+});
+
 test("the two stories of Karmabai lead to each other before anything else", () => {
   assert.equal(echoing(preview.get("the-child-who-waited"))[0], "karmabais-khichari");
   assert.equal(echoing(preview.get("karmabais-khichari"))[0], "the-child-who-waited");

@@ -178,6 +178,9 @@ they share, best in one short line that makes somebody curious: *Who is the chil
 to Vraj.* It may be longer where the link needs it, up to 260 characters. Both pages show the same words, below the text and
 beside a small poster of the other one, so they have to fit on either. They say nothing that the two texts don't say themselves.
 
+`inFull` keeps the whole of it where `echo` says less: what happens in the one and in the other, in two or three sentences. No
+page shows it. It is there for whoever makes something else of the echoes one day.
+
 What stands first in the file comes first on a page, and three are enough for one text. An echo with `status: draft` waits for
 an editor, and only the preview shows it. A published one is on the live site as soon as both of its texts are. A text without
 an echo has no such part.

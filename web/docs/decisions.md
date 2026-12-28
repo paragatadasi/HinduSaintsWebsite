@@ -149,7 +149,8 @@ Decided by the team on 26 December 2026.
   Whoever is met in many texts has another photograph in each, where we have them, as Anandamayi Ma does. Every text whose
   people we have a good picture of shows them, and it never repeats the picture of its poster. The posters stay as they are.
 - **An echo is a hook, not an explanation** (28 December 2026). A few words are enough, like *Who is the child here?* The small
-  poster beside them says whose story it is.
+  poster beside them says whose story it is. What happens in both is kept beside it in the file (`inFull`), for what may be made
+  of the echoes later. No page shows it.
 - **No text begins with the line that stands above it.** Where the tagline came from the first sentence, that sentence goes.
 - **She is Venabai here,** though hindusaints.org still writes Vena Bai. The search knows both.
 - **The order in which texts are approved does not matter.** An approved one may lead to a draft. On the live site its words then
