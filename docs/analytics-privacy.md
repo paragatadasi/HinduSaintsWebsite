@@ -73,6 +73,20 @@ only in the running server process and are removed after the rate-limit window,
 with cleanup running once per minute. The in-memory limit resets if the server
 restarts.
 
+Notes from the new website (`web/`) arrive at `/api/website/feedback`, which
+answers only to a key that both servers have. They all come from one server, so
+the new website applies the limit of five to its visitors itself, and does not
+pass their addresses on. This app only has a ceiling for all of them together,
+100 new notes in ten minutes. Its log names the fields of a note it refused, and
+never their content. The notes are stored and deleted like all others.
+
+## Counts from the new website
+
+Once the new website answers at the same address, its pages hand in two of the
+events above, `page_view` and `client_error`, at `/api/telemetry`. An error is
+the kind of it and the place in the site's own scripts, never its message.
+`lib/page-view-path.ts` knows the shapes of its addresses, and drops all others.
+
 ## Feedback retention
 
 The production web server checks for expired feedback at startup and hourly

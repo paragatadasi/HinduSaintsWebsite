@@ -23,3 +23,13 @@ test("limits telemetry to known public route shapes", () => {
   assert.equal(normalizeTelemetryPath("/places/tiruvannamalai/extra"), null);
   assert.equal(normalizeTelemetryPath("/invented/high-cardinality-path"), null);
 });
+
+test("knows the pages of the new website, and no invented ones", () => {
+  for (const path of [
+    "/stories", "/journal", "/timeline", "/experiences", "/lives-intertwined", "/search",
+    "/stories/the-potters-test", "/journal/a-living-tradition", "/collections/navaratri", "/experiences/lotus-pond", "/sit/sri-mirabai",
+    "/saints/sri-mirabai/connections", "/places/vrindavan/traditions", "/traditions/vaishnava/saints"
+  ]) assert.equal(normalizeTelemetryPath(path), path);
+  assert.equal(normalizeTelemetryPath("/search?q=somebody"), "/search");
+  for (const path of ["/stories/a/b", "/stories/%20", "/journey", "/saints/sri-mirabai/invented", "/design"]) assert.equal(normalizeTelemetryPath(path), null);
+});

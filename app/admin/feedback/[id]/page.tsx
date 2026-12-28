@@ -7,6 +7,7 @@ import { ReviewFactGrid, ReviewSection, ReviewWorkflow } from "@/components/admi
 import { StatusBadge } from "@/components/ui/status-badge";
 import { requireCapability } from "@/lib/admin-access";
 import { db } from "@/lib/db";
+import { getSiteUrl } from "@/lib/seo";
 import { updateFeedbackWorkflow } from "../actions";
 
 export const dynamic = "force-dynamic";
@@ -33,7 +34,8 @@ export default async function FeedbackDetailPage({ params, searchParams }: Feedb
   const returnTo = getReturnTo(query.returnTo);
   const error = getSearchParam(query.error);
   const updated = getSearchParam(query.updated);
-  const publicHref = feedback.pagePath && feedback.pagePath.startsWith("/") ? feedback.pagePath : null;
+  // On the public site, which may have another address than this inbox and pages this app does not know.
+  const publicHref = feedback.pagePath?.startsWith("/") ? `${getSiteUrl().origin}${feedback.pagePath}` : null;
   const adminHref = getAdminEntityHref(feedback.entityType, feedback.entitySlug);
   const title = `${formatCategory(feedback.category)} — ${feedback.pageTitle || "General feedback"}`;
   const isOpen = feedback.status === "new" || feedback.status === "in_review";
