@@ -129,8 +129,10 @@ A circle is a focus, not a filter, as on the website. Its own people stand in th
 Whoever they are connected with waits at the edge, small and pale, on threads as pale as they are, and comes
 forward with a name while a finger rests on either end. Whoever is chosen inside the circle comes into the
 middle and the circle stays; whoever is chosen at the edge leads out of it. Where nothing connects two lives
-directly, the panel shows the shortest way from one to the other: a stamp for everybody on it, and a few words
-for every step (`brief` in `relations.json`). A stamp on the way leads there.
+directly, the panel shows the shortest way from one to the other: a stamp for everybody on it, and one step at a
+time in large words (`brief` in `relations.json`). The light goes from step to step by itself; a touched thread keeps
+it, the words lead to the next step, and a stamp on the way leads to that person. The sky above becomes a little
+smaller, so the way has room.
 
 Who stands where is worked out by
 the website's own code (`content/build-constellation.mts`), so somebody who is on the left there is on
@@ -150,9 +152,11 @@ up. The rule is the curators' own (`docs/museum-placement-learning-2026-11-01.md
 **Whoever stands in the museum can be found.** The search also names those who have no page yet, and
 a touch leads to their vitrine. These names come from the private plan and are only shown here.
 
-Mahavatar Babaji sits in his cave at the top of the plan, a line drawing after his portrait on the
-website (`content/cave.svg`). A touch leads to his page. The team asked for it, and it is the only
-figure that is drawn: portraits of the saints are always existing pictures. Plan, towns and regions come from a private file,
+Mahavatar Babaji sits in his cave at the top of the plan (`content/cave.png`). Figure and cave are one picture in one
+light, printed in the maroon of the covers with the red sun behind him, on the sand of the map instead of the cream of
+the page, so the two stand on the page as a pair. Nothing says that a touch opens his page: whoever touches him finds
+out. The team asked for it and chose it on 28 December 2026. It is the only figure that is painted, after his known
+portrait: all other portraits of the saints are existing pictures. Plan, towns and regions come from a private file,
 `museum.json`. Without it the page and its entry do not exist. Who stands where can also
 come from the website.
 

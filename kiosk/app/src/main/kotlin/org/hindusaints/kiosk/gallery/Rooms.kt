@@ -489,14 +489,6 @@ class Rooms(gallery: Gallery, private val museum: Museum) : Arrangement(gallery)
         picture.alpha = (255 * alpha).toInt()
         layCave(mark, drawing.width / drawing.height.toFloat())
         canvas.drawBitmap(drawing, null, area, picture)
-        val saint = hermit ?: return
-        // Whoever lives there is known by name, and can be visited.
-        val words = saint.name.split(' ')
-        val lines = listOf(words.dropLast(2).joinToString(" "), words.takeLast(2).joinToString(" ")).filter { it.isNotEmpty() }
-        val foot = area.bottom - 34f
-        lines.forEachIndexed { index, text -> canvas.drawText(text, area.right + 6f, foot - (lines.size - 1 - index) * 31f, invitation.fit(text, MAP_LEFT - area.right - 80f, 27f).apply { color = Palette.CLAY.withAlpha(alpha) }) }
-        val end = area.right + 6f + invitation.measureText(lines.last())
-        Cover.drawArrow(canvas, end + 44f, foot - 8f, 30f, Palette.CLAY.withAlpha(alpha), 2.4f)
     }
 
     /** The cave stands above the plan, higher than its place on it, and may begin right below the title. */
@@ -508,7 +500,7 @@ class Rooms(gallery: Gallery, private val museum: Museum) : Arrangement(gallery)
         area.set(middle - wide / 2, CAVE_TOP, middle + wide / 2, foot)
     }
 
-    /** Who lives in the cave. */
+    /** Who lives in the cave. Nothing says that a touch opens his page: whoever touches him finds out. */
     private val hermit = saints.firstOrNull { it.id == HERMIT }
 
     private fun tint(region: Region?) = if (region == null) Palette.SOFT else Palette.REGIONS[region.index % Palette.REGIONS.size]
@@ -542,8 +534,7 @@ class Rooms(gallery: Gallery, private val museum: Museum) : Arrangement(gallery)
         val drawing = gallery.stage.art.cave
         if (cave != null && hermit != null && drawing != null) {
             layCave(cave, drawing.width / drawing.height.toFloat())
-            if (y > area.top - 10f && y < area.bottom - 4f && x > area.left) {
-                area.right = MAP_LEFT - 24f
+            if (y > area.top - 10f && y < area.bottom - 4f && x > area.left && x < area.right) {
                 return gallery.stage.ripples.on(area, x, y, grip = object : Grip() {
                     override fun tap(x: Float, y: Float) = gallery.stage.open(Stop.Person(hermit))
                 })
