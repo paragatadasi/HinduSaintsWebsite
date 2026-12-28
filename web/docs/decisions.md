@@ -182,6 +182,8 @@ Decided by the team on 26 December 2026.
   where they stand. A name or a source is never set as if it were the quotation. Where a saint's own words join a life, they do
   not follow right on another quotation.
 - **No text begins with the line that stands above it.** Where the tagline came from the first sentence, that sentence goes.
+- **The search in the header does not say that nothing was found** (28 December 2026), because it looks at names only. Its last
+  line leads to the page that looks into all texts. This is until the search is better: "Sant Ravidas" should find Sri Ravidas.
 - **She is Venabai here,** though the CMS still writes Vena Bai. The search knows both.
 - **A saint is called what their own order calls them** (28 December 2026): *Ramakrishna Paramahamsa* and *Paramahansa Yogananda*, in
   every text and in the address. The CMS has other spellings (`wording.json`), and the old addresses lead here (`moved.json`). The

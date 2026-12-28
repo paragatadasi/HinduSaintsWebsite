@@ -209,19 +209,18 @@ export function SearchBar({ className }: { className: string }) {
         </button>
         {answers && (
           <div ref={list} className={styles.answers}>
-            {shelf === "asked" && <p className={`type-small quiet ${styles.note} ${styles.moment}`}>One moment</p>}
-            {found?.length === 0 && <p className={styles.note}><span className="type-action">Nothing <em>by that name</em></span><br /><span className="type-small quiet">A shorter part of it often finds more.</span></p>}
+            {shelf === "asked" && <p className={`type-small quiet ${styles.moment}`}>One moment</p>}
             <div id={`${id}-found`} role="listbox" aria-label="Found by name" className={styles.found}>
               {known && shown.length > 0 && <div ref={rows} role="presentation" className={styles.rows}><known.Rows found={shown} at={at} idOf={idOf} onOpen={leave} /></div>}
               <PageLink later id={idOf(shown.length)} href={all} role="option" tabIndex={-1} aria-selected={at === shown.length} className={`type-action ${styles.all}`} onClick={() => leave(shown.length, all)}>
-                <span>{found?.length === 0 ? "Look in all texts for" : "All results for"} “{words}”</span>
+                <span>{found?.length === 0 ? "Search for" : "All results for"} “{words}”</span>
                 <Icon name="arrow-right" />
               </PageLink>
             </div>
           </div>
         )}
       </form>
-      <p className="unseen" aria-live="polite">{answers && found ? `${found.length || "Nothing"} found by name` : ""}</p>
+      <p className="unseen" aria-live="polite">{answers && found ? (found.length ? `${found.length} found by name` : "Enter searches all texts") : ""}</p>
     </search>
   );
 }
