@@ -77,9 +77,11 @@ class Museum(val columns: Float, val rows: Float, val regions: List<Region>, val
             val sites = root["sites"].asList().map { it.asMap() }
                 .mapNotNull { Triple(it["name"].asText() ?: return@mapNotNull null, it["longitude"].asNumber() ?: return@mapNotNull null, it["latitude"].asNumber() ?: return@mapNotNull null) }
                 .mapIndexed { index, (name, longitude, latitude) -> Site(index, name, longitude, latitude) }
-            // The website may not know yet that somebody has a page. The file says so by their name.
+            // The website may not know yet that somebody has a page. The file says so by their name. Two people can have the same
+            // name, so this is only for those whom the website has not placed anywhere.
+            val placed = (moved?.values?.flatMap { it.asList() } ?: root["vitrines"].asList().flatMap { it.asMap()["saints"].asList() }).mapNotNullTo(HashSet()) { it.asMap()["id"].asText() }
             val pages = root["vitrines"].asList().flatMap { it.asMap()["saints"].asList() }.map { it.asMap() }
-                .mapNotNull { (it["name"].asText() ?: return@mapNotNull null) to (byId[it["id"].asText()] ?: return@mapNotNull null) }.toMap()
+                .mapNotNull { (it["name"].asText() ?: return@mapNotNull null) to (byId[it["id"].asText()] ?: return@mapNotNull null) }.filter { (_, saint) -> saint.id !in placed }.toMap()
             fun page(person: Map<String, Any?>) = byId[person["id"].asText()] ?: pages[person["name"].asText()]
             val vitrines = root["vitrines"].asList().map { it.asMap() }
                 .mapNotNull { row -> Triple(row, row["number"].asText() ?: return@mapNotNull null, area(row["area"]) ?: return@mapNotNull null) }

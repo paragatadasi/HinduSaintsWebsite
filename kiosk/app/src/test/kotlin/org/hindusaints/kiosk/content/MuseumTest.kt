@@ -42,6 +42,9 @@ class MuseumTest {
         val named = ROOMS.substringAfter("\"id\": \"mira\"").substringAfter("\"name\": \"").substringBefore("\"")
         val byName = Museum.read(ROOMS, saints, """{"vitrines": [{"number": "B", "saints": [{"name": "$named"}]}]}""")!!
         assertEquals(listOf("mira"), byName.vitrines[1].saints.map { it.id })
+        // Somebody else with the same name stays somebody else.
+        val twice = Museum.read(ROOMS, saints, """{"vitrines": [{"number": "A", "saints": [{"name": "$named"}]}, {"number": "B", "saints": [{"id": "mira", "name": "$named"}]}]}""")!!
+        assertEquals(listOf(emptyList(), listOf("mira")), twice.vitrines.map { vitrine -> vitrine.saints.map { it.id } })
     }
 
     @Test
