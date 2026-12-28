@@ -113,7 +113,7 @@ for (const note of [...editorial.saints, ...editorial.saintDrafts]) {
     if (!sourced(note, "preview")) problems.push(`${file}: has a photograph to sit with, but no words with a source that is not one of our posts`);
   }
   known(`${file}: moments`, note.moments.map(({ place }) => place), places, "place");
-  known(`${file}: moments`, note.moments.flatMap(({ chapters }) => chapters), new Set(chaptersOf(note.body).map(({ title }) => title)), "chapter");
+  known(`${file}: moments`, note.moments.flatMap(({ chapters }) => chapters), new Set(chaptersOf(note.body || archive.saints.find(({ slug }) => slug === note.slug)?.life || "").map(({ title }) => title)), "chapter");
 }
 for (const [folder, notes] of [["stories", editorial.stories], ["collections", editorial.collections], ["journal", editorial.journal], ["places", editorial.places], ["traditions", editorial.traditions], ["pilgrimages", editorial.pilgrimages]] as const) {
   for (const note of notes) {

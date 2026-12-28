@@ -48,7 +48,7 @@ function Life({ saint: { href, name, shortName, words, sources }, life }: { sain
             {spread(life.markdown, sayings).map((part, index) => (
               typeof part === "string"
                 ? <Prose key={index} text={{ ...life, markdown: part }} initial={index === 0 && !short} level={3} />
-                : <PullQuote key={index} words={part} by={shortName} />
+                : <PullQuote key={index} words={part} by={part.attributed ? `Attributed to ${shortName}` : shortName} />
             ))}
           </div>
         </Passages>
