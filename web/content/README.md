@@ -175,10 +175,10 @@ at least one of the two, and it keeps “it is said” where the account does.
 
 ## Circles
 
-`editorial/circles.json` holds the groups that can be chosen in *Lives intertwined*. A profile offers only those the saint
-belongs to. Seen from all lives, each circle with a `heart` is there from the start: the face of that saint, with the title
-of the circle below. `major` makes it one of the few large ones. Everybody in a circle needs a connection with somebody else
-in it. Whoever they are connected with outside of it waits at the edge of the sky, and needs no entry here.
+`editorial/circles.json` holds the groups that can be chosen in *The Constellation of Saints*. A profile offers only those
+the saint belongs to. Seen from all lives, each circle with a `heart` is there from the start: the face of that saint, with
+the title of the circle below. `major` makes it one of the few large ones. Everybody in a circle needs a connection with
+somebody else in it. Whoever they are connected with outside of it waits at the edge of the sky, and needs no entry here.
 
 ## Echoes
 

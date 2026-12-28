@@ -2,7 +2,7 @@ import type { Route } from "next";
 
 /** The six ways in. `holds` are the first parts of all addresses that belong to one, so the header can say where we are. */
 export const SECTIONS: Array<{ label: string; href: Route; holds: string[] }> = [
-  { label: "Saints", href: "/saints", holds: ["saints", "timeline", "lives-intertwined"] },
+  { label: "Saints", href: "/saints", holds: ["saints", "timeline"] },
   { label: "Stories", href: "/stories", holds: ["stories", "collections", "journal"] },
   { label: "Traditions", href: "/traditions", holds: ["traditions"] },
   { label: "Map", href: "/map", holds: ["map", "places"] },

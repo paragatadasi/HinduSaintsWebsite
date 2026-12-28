@@ -27,8 +27,9 @@ the team said later, then the prototype and its notes, then the first brief.
   night. It is one view at three hours, with a lamp that burns after dark. The saint is seen from behind and known by posture,
   dress and place. Its three lights tell what a text of this site tells, and lead to a page of this site, never to one of our
   posts.
-- **Lives intertwined is the Constellation of Saints,** above open water. A line shows in which of six ways two lives are
-  joined. How far apart two saints stand says nothing about rank.
+- **The Constellation of Saints shows how lives are joined,** above open water. It is one page with one name: on the first day
+  it also stood at `/lives-intertwined`, which leads to it now. A line shows in which of six ways two lives are joined. How far
+  apart two saints stand says nothing about rank.
 - **Both pilgrimages are one walk along a road.** It begins inside the picture that was pressed. Scrolling walks, and so do
   the thread of coins, *Next stop* and the arrow keys. Each stop has its own hour of the day, and whoever comes back to the
   first temple sees it as it was in the morning. A second tap on *Next stop* hurries the walk and leaves no stop out.
@@ -123,7 +124,7 @@ Decided by the team on 26 December 2026.
 - **The timeline shows every saint once,** in the century of their samadhi. Where none is recorded they stand among the undated,
   even if their birth is known. It is used like the museum's entrance screen: slide across the faces, and lift to open a page.
   The museum itself sorts by the middle of a life, so almost half of them stand one century earlier there.
-- **Lives intertwined opens with all lives at once,** as faces for the circles and stars for everybody else. Six saints who
+- **The constellation opens with all lives at once,** as faces for the circles and stars for everybody else. Six saints who
   stand for the largest circles are in focus. A profile offers only the circles this saint belongs to, and none if there
   are none. While fewer than five circles are published, one life stands in the middle from the start, as before.
 - **A circle is a focus, not a filter.** Its own people stand in the light, each with a name. Whoever else they are connected

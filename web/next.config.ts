@@ -25,6 +25,8 @@ const config: NextConfig = {
     { source: "/media/instagram-video/:path*", destination: `${mediaOrigin}/media/instagram-video/:path*`, permanent: false },
     // Addresses of the first website that people have saved.
     { source: "/places", destination: "/map", permanent: true },
+    // The constellation had two names on the first day of this website.
+    { source: "/lives-intertwined", destination: "/experiences/constellation", permanent: true },
     { source: "/sampradayas/:slug*", destination: "/traditions/:slug*", permanent: true },
     // What stood there twice now has one page. What nobody belongs to any more leads to the list, until somebody does again.
     ...Object.entries(moved).flatMap(([kind, addresses]) => Object.entries(addresses).map(([old, now]) => (

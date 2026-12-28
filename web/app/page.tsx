@@ -33,7 +33,7 @@ export default async function HomePage() {
         <Scene picture={river} ground="parchment" first>
           <h1 className="type-hero">Step into the <br /><Lean>world of *the saints*</Lean></h1>
           <div className={styles.first}>
-            <Action href="/lives-intertwined" tone="accent" line>Lives intertwined</Action>
+            <Action href="/experiences/constellation" tone="accent" line>The Constellation of Saints</Action>
             <Action href="/saints" line>Meet the saints</Action>
           </div>
         </Scene>

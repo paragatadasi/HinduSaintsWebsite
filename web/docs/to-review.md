@@ -58,7 +58,8 @@ on the review page. This concerns more than one text:
 
 ### The circles
 
-All 18 circles in *Lives intertwined* are approved. The review page names everybody who belongs to each. About three of them:
+All 18 circles in *The Constellation of Saints* are approved. The review page names everybody who belongs to each. About three
+of them:
 
 - **Incarnations of Dattatreya:** him and twelve others. One of our own posts or lives calls each of them so.
 - **The Datta tradition:** the same thirteen, and thirteen who belong to it as gurus, disciples, poets or wandering monks.

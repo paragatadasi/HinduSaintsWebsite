@@ -40,7 +40,7 @@ function addressesOn(stage: "preview" | "live") {
   // On the preview, a life that nobody has approved yet takes the place of the note before it.
   const notes = new Map([...shown(editorial.saints), ...(stage === "preview" ? editorial.saintDrafts : [])].map((note) => [note.slug, note]));
   return new Set([
-    "/", "/stories", "/journal", "/saints", "/timeline", "/traditions", "/map", "/experiences", "/about", "/search", "/lives-intertwined",
+    "/", "/stories", "/journal", "/saints", "/timeline", "/traditions", "/map", "/experiences", "/about", "/search",
     ...(choices.journey ? ["/journey"] : []), "/experiences/constellation", "/experiences/lotus-pond", "/encounter",
     ...[...new Set([...published, ...notes.keys()])].filter((slug) => notes.get(slug)?.page !== false).map((slug) => `/saints/${slug}`),
     ...[...notes.values()].filter((note) => note.photograph && sourced(note, stage)).map(({ slug }) => `/sit/${slug}`),

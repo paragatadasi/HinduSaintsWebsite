@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import type { ReactNode } from "react";
-import { Hour } from "@/components/landscape/entrance";
 import { Cuts, Orb } from "@/components/landscape/marks";
 import { Doorway } from "@/components/landscape/doorway";
 import { nameOfPlace, spotOfPlace } from "@/components/map/drawn";
@@ -36,7 +35,6 @@ export default async function CardsPage() {
       <Card name="traditions" title={["Lineages", "*and paths*"]} ground="night"><Shown src="/art/scenes/varkari-wide.webp" left={-19.4} top={-4.7} wide={119.4} /></Card>
       <Card name="map" title={["Across", "*India*"]} ground="teal" size={11}><Placed left={50} top={1.4} wide={45}><Map /></Placed></Card>
       <Card name="experiences" title={["Experiences"]} ground="paper"><Arches /></Card>
-      <Card name="lives-intertwined" title={["Lives", "*intertwined*"]} ground="night"><Web /></Card>
       <Card name="timeline" title={["Through", "the *centuries*"]} ground="oxblood" size={8.2}><Centuries /></Card>
       <Card name="about" title={["Just", "*Love.*"]} ground="dawn" stands="beside" size={17}>
         <Shown src="/art/about/rays.svg" left={1} top={-1.5} wide={57} />
@@ -58,7 +56,7 @@ export default async function CardsPage() {
         <Shown src="/art/land/dusk-river.webp" left={-10} top={18} wide={120} />
         <Shown src="/art/land/dusk-tall.webp" left={65} top={-2} wide={38} />
       </Card>
-      <Card name="constellation" title={["The Constellation", "*of Saints*"]} ground="night" size={7.4}><Hour of="constellation" /></Card>
+      <Card name="constellation" title={["The", "Constellation", "*of Saints*"]} ground="night" size={8.2}><Web /></Card>
     </div>
   );
 }

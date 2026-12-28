@@ -39,7 +39,7 @@ export default async function SaintsPage() {
       <Band>
         <div className={styles.onward}>
           <Action href="/timeline" arrow="right">Through the centuries</Action>
-          <Action href="/lives-intertwined" arrow="right">Lives intertwined</Action>
+          <Action href="/experiences/constellation" arrow="right">The Constellation of Saints</Action>
         </div>
       </Band>
     </>

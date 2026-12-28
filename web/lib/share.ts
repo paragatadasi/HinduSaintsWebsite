@@ -4,7 +4,7 @@ import type { Picture } from "@/lib/library/schema";
 import { SITE } from "./site";
 
 /** The pages that lead on. Each has a banner with its headline, 1200 × 630, drawn on /design/cards. */
-export const BANNERS = ["home", "saints", "stories", "journal", "traditions", "map", "experiences", "ashtavinayak", "lotus-pond", "twelve-forests", "constellation", "lives-intertwined", "timeline", "about"] as const;
+export const BANNERS = ["home", "saints", "stories", "journal", "traditions", "map", "experiences", "ashtavinayak", "lotus-pond", "twelve-forests", "constellation", "timeline", "about"] as const;
 export type Banner = (typeof BANNERS)[number];
 export const hasBanner = (name: string): name is Banner => (BANNERS as readonly string[]).includes(name);
 
