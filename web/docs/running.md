@@ -25,8 +25,7 @@ about 0.13 s, for every question a page asks.
    when somebody asks for it the first time. The 64 pictures of the visit above took 10 seconds of processor time together,
    and the slowest a third of a second. Later all of them come at once.
 3. **Ask for the best-known pages once after a deployment**, before visitors do.
-4. **`MEDIA_ORIGIN`** must be set before this site takes over the address ([.env.example](../.env.example)).
-5. **Smaller films.** They have 0.4 to 2.5 Mbit/s today. 0.6 to 0.8 are enough on a phone.
+4. **Smaller films.** They have 0.4 to 2.5 Mbit/s today. 0.6 to 0.8 are enough on a phone.
 
 ## What the site does by itself
 

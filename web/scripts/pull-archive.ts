@@ -333,19 +333,19 @@ type Cache = ReturnType<typeof openCache>;
 
 /** Finds a file of the site on this computer, or fetches it. */
 function openCache(given?: string) {
-  const find = async (address: string, file: string, hours = Infinity) => {
+  const find = async (address: string, file: string, hours = Infinity, fetched = fetchFile) => {
     const theirs = given && path.join(given, file);
     if (theirs && existsSync(theirs)) return theirs;
     const ours = path.join(CACHE, file);
     if (existsSync(ours) && Date.now() - statSync(ours).mtimeMs < hours * 3_600_000) return ours;
-    const content = await fetchFile(address);
+    const content = await fetched(address);
     await mkdir(path.dirname(ours), { recursive: true });
     await writeFile(`${ours}.part`, content);
     await rename(`${ours}.part`, ours);
     return ours;
   };
   return {
-    page: async (address: string) => readFile(await find(address, `pages/${address.slice(1).replace(/[^a-z0-9]+/g, "_")}.html`, 1), "utf8"),
+    page: async (address: string) => readFile(await find(address, `pages/${address.slice(1).replace(/[^a-z0-9]+/g, "_")}.html`, 1, fetchPage), "utf8"),
     /** Never fetched twice, because a picture that changes gets a new address. */
     picture: (address: string) => find(address, `files${address}`)
   };
@@ -355,6 +355,13 @@ async function fetchFile(address: string) {
   const response = await fetch(new URL(address, SITE), { headers: { "User-Agent": "hindu-saints-web-builder" } });
   if (!response.ok) throw new Error(`${address} answered ${response.status}`);
   return Buffer.from(await response.arrayBuffer());
+}
+
+/** A page of the app with the CMS. Once this site answers for the same address, they lie below /archive there (docs/going-live.md). */
+let below: Promise<string> | undefined;
+async function fetchPage(address: string) {
+  below ??= fetch(new URL("/archive/map", SITE), { method: "HEAD", headers: { "User-Agent": "hindu-saints-web-builder" } }).then(({ ok }) => (ok ? "/archive" : ""));
+  return fetchFile(`${await below}${address}`);
 }
 
 /** Like Promise.all, but easy on the site. */

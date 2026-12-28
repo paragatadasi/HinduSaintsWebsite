@@ -19,6 +19,7 @@ npm run content:pictures   # once, if the network is slow: keeps the archive's 3
 | [docs/profile.md](docs/profile.md) | What a saint's profile is made of, what happens when something is missing, and what makes it full |
 | [docs/decisions.md](docs/decisions.md) | What the team has settled, what is open and where to change it |
 | [docs/to-review.md](docs/to-review.md) | What editors, the designer and Legal still have to look at |
+| [docs/going-live.md](docs/going-live.md) | How it takes over hindusaints.org beside the CMS, step by step |
 | [docs/running.md](docs/running.md) | What it needs for many visitors, slow networks and old phones |
 | [content/README.md](content/README.md) | Writing for the site |
 
