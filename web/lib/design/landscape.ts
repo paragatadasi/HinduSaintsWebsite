@@ -212,6 +212,6 @@ export const hasGuest = (slug: string): slug is keyof typeof GUESTS => slug in G
 
 /** Who stands in the sun of an arch, and where that sun is. `middle` is the heart of the figure as parts of its picture, `wide` its width as a part of the sun. */
 export const GUESTS = {
-  ashtavinayak: { src: "/art/ashtavinayak/figure-01.webp", middle: [0.628, 0.505], wide: 0.8, sun: [0, 69, 54] },
+  ashtavinayak: { src: "/art/ashtavinayak/murti-01.webp", middle: [0.6, 0.5], wide: 0.8, sun: [0, 69, 54] },
   "twelve-forests": { src: "/art/twelve-forests/figure-00.webp", middle: [0.5, 0.5], wide: 0.9, sun: [-10, 70, 52] }
 } as const;

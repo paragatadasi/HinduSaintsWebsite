@@ -63,7 +63,7 @@ export default async function PilgrimagePage({ params }: PageProps<"/experiences
 
 /** What is written on the way. All of it is in the page from the beginning, and is seen where it belongs. */
 function pagesOf({ slug: walk, href, over, title, invitation, picture, stops }: Pilgrimage, opening: string, pictures: Record<string, Picture>): Page[] {
-  const [first] = stops, elsewhere = new Set(stops.map(({ place }) => place).filter(Boolean)).size > 1;
+  const [first] = stops, scenes = scenesOf(walk), elsewhere = new Set(stops.map(({ place }) => place).filter(Boolean)).size > 1;
   // On the thread each stop is what the opening painting of the study shows there.
   const coinOf = ({ spot }: Stop): Picture => (spot ? { ...picture, face: [spot.x / 100, spot.y / 100, walkOf(walk).coin, 0] } : first.picture);
   return [
@@ -76,8 +76,7 @@ function pagesOf({ slug: walk, href, over, title, invitation, picture, stops }: 
     ...stops.map((stop, index): Page => {
       const { slug, number, title: name } = stop;
       if (!number) return { slug, title: plain(name), words: <ReturnWords stop={stop} />, foot: <Action href={`#${first.slug}`} arrow="right" line>Return to {plain(first.title)}</Action> };
-      const shown = Object.values(pictures).find(({ src }) => src.endsWith(`/figure-${String(index + 1).padStart(2, "0")}.webp`));
-      return { slug, number, title: plain(name), coin: coinOf(stop), words: <StopWords stop={elsewhere ? stop : { ...stop, place: undefined }} of={stops.length - 1} shown={shown?.alt} /> };
+      return { slug, number, title: plain(name), coin: coinOf(stop), words: <StopWords stop={elsewhere ? stop : { ...stop, place: undefined }} of={stops.length - 1} shown={pictures[scenes[index + 1].who ?? ""]?.alt} /> };
     })
   ];
 }

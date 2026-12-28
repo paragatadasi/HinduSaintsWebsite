@@ -2,7 +2,7 @@
 status: published
 name: Ganapatyas
 over: Devotion to Ganesha
-picture: /art/prints/tradition-ganapatyas-2.webp
+picture: /art/prints/tradition-ganapatyas-3.webp
 ground: parchment
 summary: The truth is one, but the wise speak of it in many ways. For the Ganapatyas, the name of this truth is Ganesha, the elephant-headed Lord, whom they worship as the Supreme Being.
 saints: [morya-gosavi]
