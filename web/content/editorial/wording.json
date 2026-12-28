@@ -100,7 +100,7 @@
   {
     "saint": "sri-neem-karoli-baba",
     "in": "summary",
-    "from": "Facts are few, stories many. He seems to have been known by different names in many parts of India, appearing and disappearing through the years. He gave no discourses; the briefest, simplest stories were his teachings. Usually he sat or lay on a wooden bench wrapped in a plaid blanket while a few devotees sat around him. Visitors came and went; they were given food, a few words, a nod, a slap on the head or back, and they were sent away. There was gossip and laughter for he loved to joke.\"",
+    "from": "Facts are few, stories many. He seems to have been known by different names in many parts of India, appearing and disappearing through the years. … He gave no discourses; the briefest, simplest stories were his teachings. Usually he sat or lay on a wooden bench wrapped in a plaid blanket while a few devotees sat around him. Visitors came and went; they were given food, a few words, a nod, a slap on the head or back, and they were sent away. There was gossip and laughter for he loved to joke.”",
     "to": "Facts are few, stories many.”",
     "why": "The team shortened the introduction on 28 December 2026. The rest of what the devotee says stands in his life."
   },
@@ -238,6 +238,13 @@
     "why": "His approved life tells it in these words."
   },
   {
+    "saint": "sri-shirdi-sai-baba",
+    "in": "life",
+    "from": "Shirdi Sai Baba is one of the most revered spiritual masters in India, venerated by devotees of all religions. His teachings were",
+    "to": "Shirdi Sai Baba’s teachings were",
+    "why": "The first sentence stands beside his portrait already."
+  },
+  {
     "post": "DSy9n_pjdlz",
     "in": "caption",
     "from": "When his wife tried to stop him, he committed a shocking act—severing his own private organ with a sickle—and walked away toward a yogic life.",
@@ -282,12 +289,5 @@
       "Paramhansa Yogananda"
     ],
     "why": "The team follows the way his own organization, Self-Realization Fellowship, writes his name."
-  },
-  {
-    "saint": "sri-paramahansa-yogananda",
-    "in": "life",
-    "from": "bestowed upon him the title Paramahamsa, literally",
-    "to": "bestowed upon him the title Paramahansa, literally",
-    "why": "The title he received is the one in his name, and his order spells both Paramahansa."
   }
 ]

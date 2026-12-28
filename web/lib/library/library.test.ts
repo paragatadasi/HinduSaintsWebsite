@@ -2,7 +2,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { labelOf } from "@/lib/design/names";
-import { buildLibrary, gatheringOf, profileOf, waitingIn } from "./build";
+import { buildLibrary, gatheringOf, profileOf, uniqueSources, waitingIn } from "./build";
 import { readShelves } from "./files";
 import { ArchiveSaint } from "./schema";
 import { inAlphabet, portraitsIn } from "./text";
@@ -72,6 +72,11 @@ test("no page gives a post or a page of our own as a source", () => {
   assert.deepEqual(named.filter(({ title, href = "" }) => href.includes("instagram.com") || title.includes("Hindu Saints")), []);
 });
 
+test("a source stands once, as whoever names it first gives it", () => {
+  const book = { title: "A book", href: "https://example.org/book", part: "Childhood" };
+  assert.deepEqual(uniqueSources([book, undefined, { title: "The same book", href: book.href, part: "Further reading" }, { title: "Another book" }]), [book, { title: "Another book" }]);
+});
+
 test("a portrait in a text is the photograph of Sit with me, or the picture the text has chosen", () => {
   const { stories, essays, saints, sittings } = buildLibrary(true);
   const shown = [...stories.values(), ...essays.values()].flatMap(({ text }) => portraitsIn(text.markdown).map(({ slug, picture }) => ({ slug, picture, portrait: text.saints[slug]?.portrait })));
@@ -82,6 +87,12 @@ test("a portrait in a text is the photograph of Sit with me, or the picture the 
 test("the longer text of a place waits until somebody has approved it, on the preview as well", () => {
   const { places } = buildLibrary(true);
   for (const { slug, status } of editorial.places) assert.ok(status === "published" || !places.get(slug)!.text, slug);
+});
+
+test("a place leads to the chapters that tell of it, whether our note or the archive holds the life", () => {
+  const moments = editorial.saints.filter(isPublic).flatMap(({ slug, moments: all }) => all.map((moment) => ({ slug, ...moment })));
+  assert.ok(moments.length > 6);
+  for (const { slug, place, chapters } of moments) assert.deepEqual(gatheringOf(live, "places", place)?.moments[slug]?.chapters.map(({ title }) => title), chapters, `${slug}, ${place}`);
 });
 
 test("a place leads to the traditions named for it, and then to all others its saints belong to, none of them twice", () => {

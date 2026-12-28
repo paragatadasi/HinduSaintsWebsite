@@ -80,9 +80,10 @@ export const Source = z.object({
 /**
  * Words somebody really said or wrote. `source` is required: the site never shows a quotation it cannot trace. With
  * `status: draft` they wait for an editor in a note that is published, and only the preview shows them. `told: true` says that
- * the life quotes them too, with a word or two that differ, so the profile leaves them to *Sit with me*.
+ * the life quotes them too, with a word or two that differ, so the profile leaves them to *Sit with me*. `attributed: true`
+ * says that everybody gives them as theirs and no book does. The line below then says so.
  */
-export const Words = z.object({ text: z.string().min(1), original: z.string().optional(), source: Source, status: Status.optional(), told: z.literal(true).optional() });
+export const Words = z.object({ text: z.string().min(1), original: z.string().optional(), source: Source, status: Status.optional(), told: z.literal(true).optional(), attributed: z.literal(true).optional() });
 
 /* ------------------------------------------------------------------ the archive: published today */
 

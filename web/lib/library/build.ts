@@ -311,13 +311,15 @@ const hostOf = ({ notes, relations }: Library, { slug, shortName, sit }: Saint):
 /** Only where somebody has written "His life" or "Her life". */
 const whoseOf = (lifeTitle = "") => /^(?:his|her)\b/.exec(lifeTitle.toLowerCase())?.[0] as Host["whose"];
 
+/** The life of a saint. One written for this site comes first, then the long account of the archive, then the short ones. */
+const writtenOf = ({ notes, records }: Library, slug: string) => notes.get(slug)?.body || records.get(slug)?.life || records.get(slug)?.summary || notes.get(slug)?.summary;
+
 /** Everything one saint's pages show. */
 export function profileOf(library: Library, slug: string): Profile | undefined {
   const { records, notes, saints, relations, archive, replaced, text } = library;
   const [saint, record, note] = [saints.get(slug), records.get(slug), notes.get(slug)];
   if (!saint?.href) return undefined;
-  // A life written for this site comes first, then the long account of the archive, then the short ones.
-  const written = note?.body || record?.life || record?.summary || note?.summary;
+  const written = writtenOf(library, slug);
   const life = written ? withNotes(written) : undefined;
   const sitting = saint.sit && library.sittings.get(slug);
   // The portrait and the photograph of *Sit with me* are often two pictures. Whoever made them is named here.
@@ -365,7 +367,7 @@ export function gatheringOf(library: Library, kind: "places" | "traditions", slu
     moments: Object.fromEntries(saints.flatMap((saint) => {
       const note = notes.get(saint.slug);
       const moment = isPlace ? note?.moments.find(({ place }) => place === slug) : undefined;
-      return note && moment ? [[saint.slug, { text: moment.text, chapters: chaptersOf(note.body).filter(({ title }) => moment.chapters.includes(title)) }]] : [];
+      return note && moment ? [[saint.slug, { text: moment.text, chapters: chaptersOf(writtenOf(library, saint.slug) ?? "").filter(({ title }) => moment.chapters.includes(title)) }]] : [];
     })),
     others: [...new Set([...own, ...(isPlace || !own.length ? ofSaints : [])])],
     throughSaints: !isPlace && !own.length,
@@ -436,6 +438,9 @@ export function waitingIn({ saints, places, traditions, stories, journal, collec
 /** A text that only repeats its summary is not shown a second time. */
 const saysMore = (body: string, summary = "") => plainText(body) !== plainText(summary);
 
-function uniqueSources(sources: Array<Source | undefined>) {
-  return [...new Map(sources.flatMap((source) => toName(source) ?? []).map((source) => [source.href ?? source.title, source])).values()];
+/** Each source once, as whoever names it first gives it. Our own notes come first, and they say which part of a text it supports. */
+export function uniqueSources(sources: Array<Source | undefined>) {
+  const named = new Map<string, Source>();
+  for (const source of sources.flatMap((one) => toName(one) ?? [])) if (!named.has(source.href ?? source.title)) named.set(source.href ?? source.title, source);
+  return [...named.values()];
 }
