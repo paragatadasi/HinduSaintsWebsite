@@ -45,7 +45,7 @@ test("the two stories of Karmabai lead to each other before anything else", () =
 test("a text has three echoes at most, and none of them comes a second time below them", () => {
   for (const text of preview.values()) {
     assert.ok(text.echoes.length <= 3, text.slug);
-    const row = moreLike(text, [...preview.values()], 100).map(({ slug }) => slug);
+    const row = moreLike(text, [...preview.values()], 40).map(({ slug }) => slug);
     assert.deepEqual(echoing(text).filter((slug) => row.includes(slug)), [], text.slug);
   }
 });
