@@ -139,6 +139,16 @@ test("the inks print on the colours of the tokens", () => {
   assert.equal(tokens.match(/\[data-ground="paper"\] \{[^}]*--surface: (#\w+)/)![1], PAPER);
 });
 
+test("the sun behind a film is a step lighter than the ground of its poster", () => {
+  const tokens = readFileSync("styles/tokens.css", "utf8");
+  const light = (hex: string) => [1, 3, 5].reduce((sum, start) => sum + Number.parseInt(hex.slice(start, start + 2), 16), 0) / 3;
+  for (const ground of PosterGround.options) {
+    const [, surface, glow] = tokens.match(new RegExp(`\\[data-ground="${ground}"\\] \\{[^}]*--surface: (#\\w+)[^}]*--glow: (#\\w+)`)) ?? assert.fail(`${ground} has no sun`);
+    const step = light(glow) - light(surface);
+    assert.ok(step > 5 && step < 35, `${ground} ${step}`);
+  }
+});
+
 test("a portrait has the same ink on the web and in the museum", { skip: !existsSync("../docs/design/exchange/app/covers.html") }, () => {
   const page = readFileSync("../docs/design/exchange/app/covers.html", "utf8");
   const theirs = (id: string) => page.match(new RegExp(`id="${id}"><feColorMatrix values="([^"]*)"`))![1].split(/\s+/).map(Number);

@@ -104,8 +104,9 @@ Decided by the team on 26 December 2026.
 - **Reels are stories to watch.** The first ones are those since 30 July 2026. On a phone a film fills the whole screen while
   it plays, and stays where it is until the text about it ends.
 - **The page of a film has a coloured side.** On everything wider than a phone the film stays on the left to the end of the
-  page, on the plain colour of its poster, and everything about it goes by on the right. It is always whole
-  and never has dark bars. The experience it leads to closes the page across both sides, because a landscape needs the width.
+  page, on the ground of its poster, and everything about it goes by on the right. A large plain sun comes up behind it from
+  the foot of that side, as at the end of *About*. The film is always whole and never has dark bars. The experience it leads
+  to closes the page across both sides, because a landscape needs the width.
 - **Home shows stories before collections.** Everywhere else collections come first, as in the study.
 - **The timeline shows every saint once,** in the century of their samadhi. Where none is recorded they stand among the undated,
   even if their birth is known. It is used like the museum's entrance screen: slide across the faces, and lift to open a page.
