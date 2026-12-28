@@ -45,7 +45,9 @@
   max-width: var(--width-lead);
 }
 
+/* A row above may reach down to here with the shadow of its cards (shelves/small-covers.module.css). In Safari it would take the touch. */
 .actions {
+  position: relative;
   display: flex;
   flex-wrap: wrap;
   gap: 0 var(--space-6);

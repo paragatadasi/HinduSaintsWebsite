@@ -1,10 +1,15 @@
+/* Whoever is half hidden at its edge says that it goes on, so it needs no bar. */
 .covers {
   display: flex;
   gap: var(--gap-wall);
   overflow-x: auto;
+  overscroll-behavior-x: contain;
   scroll-snap-type: x proximity;
-  scrollbar-width: thin;
-  scrollbar-color: var(--line) transparent;
+  scrollbar-width: none;
+  /* It cuts off whatever leaves it. This keeps the shadow of a cover that comes forward (movement/rail.module.css). */
+  padding: var(--space-4) var(--space-5) var(--space-7);
+  margin: calc(-1 * var(--space-4)) calc(-1 * var(--space-5)) calc(-1 * var(--space-7));
+  scroll-padding-inline: var(--space-5);
 }
 
 .covers > li {
