@@ -5,8 +5,9 @@ import { Names } from "@/components/shelves/names";
 import { PageOpening } from "@/components/type/page-opening";
 import { SectionHead } from "@/components/type/section-head";
 import { getTraditions } from "@/lib/library";
+import { shared } from "@/lib/share";
 
-export const metadata: Metadata = { title: "Traditions", description: "The lineages and paths the saints belong to." };
+export const generateMetadata = async (): Promise<Metadata> => ({ title: "Traditions", description: "The lineages and paths the saints belong to.", openGraph: await shared("traditions") });
 
 /** All traditions: those with a picture as prints, and the others by name, with the faces of their saints. */
 export default async function TraditionsPage() {

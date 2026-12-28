@@ -5,12 +5,14 @@ import { getLilies } from "@/components/water/lilies";
 import { PAINTED } from "@/components/water/scene";
 import { placeOf } from "@/lib/design/sitting";
 import { getArt, getSaints } from "@/lib/library";
+import { shared } from "@/lib/share";
 import { Pond } from "./pond";
 
-export const metadata: Metadata = {
+export const generateMetadata = async (): Promise<Metadata> => ({
   title: "The Lotus Pond",
-  description: "Each lotus is a saint. Choose one, and sit with them."
-};
+  description: "Each lotus is a saint. Choose one, and sit with them.",
+  openGraph: await shared("lotus-pond")
+});
 
 /** The list of names has the short ones, so they stand where somebody looks for them: Srila Prabhupada under P. */
 const filed = (name: string) => name.replace(/^(?:Sri|Srila|Swami|Bhagavan|Paramahansa)\s+/, "");

@@ -39,7 +39,7 @@ export function Entrance({ of: { href, over, title, line, action, land } }: { of
 const BESIDE: Record<(typeof HOURS)[number], string | undefined> = { ashtavinayak: styles.besideTree, "lotus-pond": undefined, "twelve-forests": styles.besidePeacock, constellation: styles.besideLeaves };
 
 /** One hour of the painted day. Everything has its place in the stylesheet, so nothing is measured and nothing jumps. */
-async function Hour({ of: name }: { of: (typeof HOURS)[number] }) {
+export async function Hour({ of: name }: { of: (typeof HOURS)[number] }) {
   const { layers, sky: [high, low], orb, sun } = sceneAt(name);
   const [night, ...pictures] = await Promise.all([getArt("/art/sky/night.webp"), ...layers.map(({ src }) => getArt(src))]);
   return (

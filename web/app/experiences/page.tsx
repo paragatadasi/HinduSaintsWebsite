@@ -8,12 +8,13 @@ import { PageOpening } from "@/components/type/page-opening";
 import { hasGuest } from "@/lib/design/landscape";
 import { vars } from "@/lib/design/vars";
 import { getExperiences } from "@/lib/library";
+import { shared } from "@/lib/share";
 import { Theatre } from "./theatre";
 import styles from "./theatre.module.css";
 
 export async function generateMetadata(): Promise<Metadata> {
   const experiences = await getExperiences();
-  return { title: "Experiences", description: `${experiences.map(({ action }) => action).join(". ")}.` };
+  return { title: "Experiences", description: `${experiences.map(({ action }) => action).join(". ")}.`, openGraph: await shared("experiences") };
 }
 
 /** The paper theatre: every door on one stage, in the order of a day, and nothing else. The two pilgrimages are alive in theirs. */

@@ -16,7 +16,7 @@ import type { Pilgrimage, Stop } from "@/lib/library";
 import type { Picture } from "@/lib/library/schema";
 import { firstWords } from "@/lib/library/text";
 import { paramsOf } from "@/lib/params";
-import { shared } from "@/lib/share";
+import { hasBanner, shared } from "@/lib/share";
 import styles from "./pilgrimage.module.css";
 import { Walk, type Page } from "./walk";
 
@@ -26,11 +26,11 @@ export const generateStaticParams = async () => paramsOf(await getPilgrimages())
 export async function generateMetadata({ params }: PageProps<"/experiences/[slug]">): Promise<Metadata> {
   const pilgrimage = await getPilgrimage((await params).slug);
   if (!pilgrimage) return {};
-  const { title, text, picture } = pilgrimage;
+  const { slug, title, text, picture } = pilgrimage;
   return {
     title: plain(title),
     description: firstWords(text.markdown),
-    openGraph: await shared(picture)
+    openGraph: await shared(hasBanner(slug) ? slug : picture)
   };
 }
 

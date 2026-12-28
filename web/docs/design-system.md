@@ -89,6 +89,17 @@ Pictures decide how fast a page opens. `sizes` says how wide one is shown, on a 
 browser then takes a file that fits (`lib/design/widths.ts`). `first` is for the few that are in sight when the page
 opens. They load before everything else, and all others when somebody comes near them.
 
+### What a chat shows for a link
+
+Every page says which picture belongs to a link that leads to it (`lib/share.ts`). A saint, a story and a place show their own.
+Home and the pages that lead on have a banner, 1200 × 630, with a headline and our name. A phone shows it no wider than 300 px,
+so nothing else stands on it. The words are those of the page, and the pictures those of the site.
+
+The banners are drawn on `/design/cards` (preview stage) and kept as pictures in `public/art/cards/`. To change one, change it
+there, open that page in a window at least 1300 px wide, take a picture of the banner ("Capture node screenshot" in the tools of
+Chrome), cut it to 1200 × 630 and save it as WebP under its old name. A chat keeps what it has fetched for days or weeks. Telegram
+looks again when somebody sends the address to its @WebpageBot.
+
 ## Movement
 
 `--quick` a colour, `--calm` something opens, `--slow` a scene turns, all with `--settle`: fast at first and never past

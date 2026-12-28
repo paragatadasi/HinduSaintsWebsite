@@ -6742,6 +6742,120 @@
     "kind": "scene",
     "note": "One picture out of the film, its upper part, so that no words stand in it."
   },
+  "/art/scenes/river-tall.webp": {
+    "width": 1536,
+    "height": 1024,
+    "alt": "Sunrise on a river. A man stands in a narrow boat below a large red sun. On the right, steps lead up to temples with red flags; above hangs a branch of a pipal tree. Print.",
+    "kind": "print",
+    "focus": { "x": 60, "y": 50 },
+    "note": "The print of Home (river.webp) in a taller shape, so that a headline has room on its paper. Painted for this site with an image model on 28 December 2026, after the first one. No real place. Stands on the card of Home (app/design/cards)."
+  },
+  "/art/scenes/varkari-wide.webp": {
+    "width": 1536,
+    "height": 1024,
+    "alt": "An endless line of pilgrims in white with orange flags walks through green hills under a dark sky, towards a distant temple. Print.",
+    "kind": "print",
+    "focus": { "x": 60, "y": 40 },
+    "note": "The print of the Varkari Sampradaya (tradition-varkari.webp) in a wider shape, so that a headline has room in its sky. Painted for this site with an image model on 28 December 2026, after the first one. Not an old print. Stands on the card of Traditions (app/design/cards)."
+  },
+  "/art/cards/home.webp": {
+    "width": 1200,
+    "height": 630,
+    "alt": "Step into the world of the saints. A man in a narrow boat below a large red sun, and temples on the bank of the river. Print.",
+    "kind": "scene",
+    "note": "What a chat shows for a link to this page (lib/share.ts). A picture of the card with this name on /design/cards. docs/design-system.md says how it is taken again when the card changes."
+  },
+  "/art/cards/saints.webp": {
+    "width": 1200,
+    "height": 630,
+    "alt": "Meet the saints. Photographs of Ramakrishna, Anandamoyi Ma, Shirdi Sai Baba, Neem Karoli Baba and Sarada Devi.",
+    "kind": "scene",
+    "note": "What a chat shows for a link to this page (lib/share.ts). A picture of the card with this name on /design/cards. docs/design-system.md says how it is taken again when the card changes."
+  },
+  "/art/cards/stories.webp": {
+    "width": 1200,
+    "height": 630,
+    "alt": "Stories from the lives of the saints. A tiger lies with its head on the ground and looks up.",
+    "kind": "scene",
+    "note": "What a chat shows for a link to this page (lib/share.ts). A picture of the card with this name on /design/cards. docs/design-system.md says how it is taken again when the card changes."
+  },
+  "/art/cards/journal.webp": {
+    "width": 1200,
+    "height": 630,
+    "alt": "Essays and reflections. A peacock with its long tail.",
+    "kind": "scene",
+    "note": "What a chat shows for a link to this page (lib/share.ts). A picture of the card with this name on /design/cards. docs/design-system.md says how it is taken again when the card changes."
+  },
+  "/art/cards/traditions.webp": {
+    "width": 1200,
+    "height": 630,
+    "alt": "Lineages and paths. An endless line of pilgrims in white with orange flags walks through green hills towards a distant temple. Print.",
+    "kind": "scene",
+    "note": "What a chat shows for a link to this page (lib/share.ts). A picture of the card with this name on /design/cards. docs/design-system.md says how it is taken again when the card changes."
+  },
+  "/art/cards/map.webp": {
+    "width": 1200,
+    "height": 630,
+    "alt": "Across India. A map of India, with small portraits at the places of the saints.",
+    "kind": "scene",
+    "note": "What a chat shows for a link to this page (lib/share.ts). A picture of the card with this name on /design/cards. docs/design-system.md says how it is taken again when the card changes."
+  },
+  "/art/cards/experiences.webp": {
+    "width": 1200,
+    "height": 630,
+    "alt": "Experiences. Four doors: Ganesha above a temple, a lotus on a pond, Krishna with his flute above a river, and a red moon above the sea.",
+    "kind": "scene",
+    "note": "What a chat shows for a link to this page (lib/share.ts). A picture of the card with this name on /design/cards. docs/design-system.md says how it is taken again when the card changes."
+  },
+  "/art/cards/lives-intertwined.webp": {
+    "width": 1200,
+    "height": 630,
+    "alt": "Lives intertwined. Twelve portraits in a night sky, with lines between those who are connected.",
+    "kind": "scene",
+    "note": "What a chat shows for a link to this page (lib/share.ts). A picture of the card with this name on /design/cards. docs/design-system.md says how it is taken again when the card changes."
+  },
+  "/art/cards/timeline.webp": {
+    "width": 1200,
+    "height": 630,
+    "alt": "Through the centuries. A wall of small portraits.",
+    "kind": "scene",
+    "note": "What a chat shows for a link to this page (lib/share.ts). A picture of the card with this name on /design/cards. docs/design-system.md says how it is taken again when the card changes."
+  },
+  "/art/cards/about.webp": {
+    "width": 1200,
+    "height": 630,
+    "alt": "Just Love. Paramahamsa Vishwananda, laughing, in front of a red sun.",
+    "kind": "scene",
+    "note": "What a chat shows for a link to this page (lib/share.ts). A picture of the card with this name on /design/cards. docs/design-system.md says how it is taken again when the card changes."
+  },
+  "/art/cards/ashtavinayak.webp": {
+    "width": 1200,
+    "height": 630,
+    "alt": "The Ashtavinayak Yatra. Ganesha in the sun above a white temple, beside a mango tree and fields of wheat. Print.",
+    "kind": "scene",
+    "note": "What a chat shows for a link to this page (lib/share.ts). A picture of the card with this name on /design/cards. docs/design-system.md says how it is taken again when the card changes."
+  },
+  "/art/cards/lotus-pond.webp": {
+    "width": 1200,
+    "height": 630,
+    "alt": "The Lotus Pond. Pink and white lotuses on green water. Print.",
+    "kind": "scene",
+    "note": "What a chat shows for a link to this page (lib/share.ts). A picture of the card with this name on /design/cards. docs/design-system.md says how it is taken again when the card changes."
+  },
+  "/art/cards/twelve-forests.webp": {
+    "width": 1200,
+    "height": 630,
+    "alt": "The Twelve Forests of Vraj. Krishna plays his flute in the evening sun, above a river and a peacock. Print.",
+    "kind": "scene",
+    "note": "What a chat shows for a link to this page (lib/share.ts). A picture of the card with this name on /design/cards. docs/design-system.md says how it is taken again when the card changes."
+  },
+  "/art/cards/constellation.webp": {
+    "width": 1200,
+    "height": 630,
+    "alt": "The Constellation of Saints. A red moon rises above dark waves. Print.",
+    "kind": "scene",
+    "note": "What a chat shows for a link to this page (lib/share.ts). A picture of the card with this name on /design/cards. docs/design-system.md says how it is taken again when the card changes."
+  },
   "/art/posts/2026-07-06-mahant-sri-mukunda-acharya-swami/01.webp": {
     "width": 1080,
     "height": 1350,

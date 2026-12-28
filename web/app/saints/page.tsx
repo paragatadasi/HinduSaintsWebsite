@@ -5,13 +5,15 @@ import { Cover } from "@/components/pictures/cover";
 import { Morph } from "@/components/pictures/morph";
 import { FindableWall } from "@/components/shelves/findable-wall";
 import { getFan, getSaints } from "@/lib/library";
+import { shared } from "@/lib/share";
 import { Portraits } from "./portraits";
 import styles from "./saints.module.css";
 
-export const metadata: Metadata = {
+export const generateMetadata = async (): Promise<Metadata> => ({
   title: "Saints",
-  description: "Everybody in the archive, face to face. Find a saint by name, by another spelling, by a place or by a tradition."
-};
+  description: "Everybody in the archive, face to face. Find a saint by name, by another spelling, by a place or by a tradition.",
+  openGraph: await shared("saints")
+});
 
 /** Everybody in a fan, and below it once more on a wall, in the order of the alphabet. */
 export default async function SaintsPage() {
