@@ -20,7 +20,8 @@ Before the day. Visitors notice nothing of this:
    its pages, and keeps its own scripts out of our way. There is no migration. One variable is new: `FEEDBACK_INBOX_KEY`.
 2. **Build and start this site** beside it (`Dockerfile`), with `FEEDBACK_URL` when it is built, and `FEEDBACK_URL` and
    `FEEDBACK_KEY` when it starts ([.env.example](../.env.example)). It needs about 1 GB of memory, 1.6 GB of disk for each version
-   that is kept, a volume for `.next/cache/images`, and no database. `/robots.txt` tells whether it is up.
+   that is kept, a volume for `.next/cache/images`, and no database. From inside it has to reach hindusaints.org, its own address:
+   the archive's pictures come from there. `/robots.txt` tells whether it is up.
 
 On the day:
 
