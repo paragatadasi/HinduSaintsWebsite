@@ -18,7 +18,7 @@ source:
 
 *Jai Guru*
 
-> “Chant His Name constantly. If you cannot do that, listen to it — and that will do.”
+> “Chant My Name constantly. If you cannot do that, listen to it — and that will do.”
 >
 > — Sitaramdas Omkarnath
 
