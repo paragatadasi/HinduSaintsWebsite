@@ -48,7 +48,7 @@ In fact, different sects within the group connect to different forms of Ganesha,
 
 ![Morya Gosavi](saint:morya-gosavi)
 
-While the roots of the Ganapatya tradition are uncertain, it was active and documented by the 6th century. The tradition flourished particularly strongly in medieval and early-modern Maharashtra.
+While the roots of the Ganapatya tradition are uncertain, it took shape between the 6th and 9th centuries. The tradition flourished particularly strongly in medieval and early-modern Maharashtra.
 
 Among its most celebrated saints is Morya Gosavi, also known as Moroba Gosavi. The rallying cry “Ganapati Bappa Morya!”, often chanted in Ganesha’s temples, honors his immense contribution to the tradition.
 

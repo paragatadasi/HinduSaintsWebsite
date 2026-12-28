@@ -22,6 +22,6 @@ sources:
 
 It is said that Shiva once taught Kriya Yoga to Parvati in the Amarnath cave, that Krishna gave it to Arjuna, and that it was closely guarded for thousands of years. In modern times, Mahavatar Babaji revived it.
 
-In 1861, Sri Lahiri Mahasaya was working for the government when he was transferred to the Himalayan region near Ranikhet. Walking alone in the mountains, he heard a voice calling his name. He followed it and found Babaji, his guru. Then he went back to Varanasi, to his family and his job, and quietly taught sincere seekers from all backgrounds. Through his disciple Sri Swami SriYukteshwar Giri, Kriya Yoga came to Sri Paramahansa Yogananda, who brought it to America in 1920.
+In 1861, Sri Lahiri Mahasaya was working for the government when he was transferred to the Himalayan region near Ranikhet. Walking alone in the mountains, he heard a voice calling his name. He followed it and found Babaji, his guru. Then he went back to his family and his job, and quietly taught sincere seekers from all backgrounds. Through his disciple Sri Swami SriYukteshwar Giri, Kriya Yoga came to Sri Paramahansa Yogananda, who brought it to America in 1920.
 
 Though the lineage of Lahiri Mahasaya is among the most well-known in the West, Babaji continues to have other modern disciples with equally incredible journeys, such as Yogi S.A.A. Ramaiah and Dharmaraj Bharati Mouni Baba.

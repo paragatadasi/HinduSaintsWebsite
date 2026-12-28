@@ -18,4 +18,4 @@ sources:
 
 *Pushti* means nourishment. For Vallabhacharya, who founded the tradition in the early 16th century, it is God’s grace that feeds the soul.
 
-At its heart is Srinathji, Krishna as a boy of seven. His image first stood on Govardhan hill, where Surdas, who was blind, sang for him every evening. Today it is in Nathdwara in Rajasthan. Surdas and Paramānanda Dāsa are two of the eight poets of the tradition, the *Ashtachap*.
+At its heart is Srinathji, Krishna as a boy of seven. His image first stood on Govardhan hill. There, the tradition says, the blind Surdas sang for him every evening. Today it is in Nathdwara in Rajasthan. Surdas and Paramānanda Dāsa are two of the eight poets of the tradition, the *Ashtachap*.

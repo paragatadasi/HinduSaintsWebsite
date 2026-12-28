@@ -28,4 +28,4 @@ The weaver was Sri Kabir Devji. His followers say that he lay down before dawn o
 
 The cobbler was Sri Ravidas, in whom the princess Mirabai is said to have found her own guru.
 
-The order also counts Goswami Tulsidas among its saints: he told the story of Rama in the language of the people. So Kabir, Ravidas, Mirabai and Tulsidas, four of India’s best-loved poet-saints, all belong to one *parampara*, one line of gurus.
+The order also counts Goswami Tulsidas among its saints: he told the story of Rama in the language of the people. By this account, Kabir, Ravidas, Mirabai and Tulsidas, four of India’s best-loved poet-saints, all belong to one *parampara*, one line of gurus.

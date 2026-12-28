@@ -20,7 +20,7 @@ sources:
     href: https://en.wikipedia.org/wiki/Ashtavinayaka
 ---
 
-Hindus of every tradition call on Ganesha before they begin something new. Just as the Shaktas relate to the One Supreme Being as their Divine Mother and the Shaivites as Shiva, the Ganapatyas recognize Him as Ganesha. He removes obstacles, and grants them too, to protect us from our own bad choices. How the tradition began is uncertain, but it was active by the 6th century.
+Hindus of every tradition call on Ganesha before they begin something new. Just as the Shaktas relate to the One Supreme Being as their Divine Mother and the Shaivites as Shiva, the Ganapatyas recognize Him as Ganesha. He removes obstacles, and grants them too, to protect us from our own bad choices. How the tradition began is uncertain, but it took shape between the 6th and 9th centuries.
 
 Sri Morya Gosavi is a foundational figure in the tradition. The temple call “Ganapati Bappa Morya” honors his immense devotion to Ganesha. He is credited with formalizing the Ashtavinayak Yatra, a pilgrimage through Maharashtra, the heartland of the Ganapatya tradition. Here, in eight temples, pilgrims visit eight *swayambhu*, or self-manifested, murtis (sacred images) of Ganesha.
 

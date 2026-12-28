@@ -16,7 +16,7 @@ sources:
     href: https://en.wikipedia.org/wiki/Naalayira_Divya_Prabandham
 ---
 
-It began with songs. The Alvars, twelve poet-saints of South India, sang of Vishnu in Tamil. One of them, Andal, secretly wore the garlands meant for Ranganatha, the reclining Vishnu of Srirangam. Her father scolded her. That night the Lord came to him in a dream: he missed Andal’s scent in the flowers.
+It began with songs. The Alvars, twelve poet-saints of South India, sang of Vishnu in Tamil. One of them, Andal, secretly wore the garlands meant for Vishnu in the temple of her home town, Srivilliputhur. Her father scolded her. That night the Lord came to him in a dream: he missed Andal’s scent in the flowers.
 
 This is one strand: Tamil *bhakti*, loving devotion in the language of the people. The other is the Vedic tradition, with its hymns, rites and philosophy in Sanskrit. Around the 10th century, Nathamuni brought the two together. He gathered the four thousand verses of the Alvars, which Nammalvar himself is said to have given him in a vision, and had them sung in the temples beside the Sanskrit verses. To this day the Sri Vaishnavas hold both as scripture. They call this *Ubhaya Vedanta*, the twofold Vedanta.
 
