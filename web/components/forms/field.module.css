@@ -50,3 +50,10 @@
   resize: none;
   line-height: var(--row);
 }
+
+/* Close to the eye, as the words around it (feedback.module.css): what is written in it is of their size. */
+@media (width >= 1080px) {
+  .field {
+    font: var(--type-small);
+  }
+}
