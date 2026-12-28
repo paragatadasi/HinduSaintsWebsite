@@ -24,7 +24,7 @@ Before the day. Visitors notice nothing of this:
    `FEEDBACK_KEY` when it starts ([.env.example](../.env.example)). It needs about 1 GB of memory, 1.6 GB of disk for each version
    that is kept, a volume for `.next/cache/images`, and no database. From inside it has to reach hindusaints.org, its own address:
    the archive's pictures come from there. `/robots.txt` tells whether it is up. Building took 7 minutes with four processors and
-   at most 1.9 GB of memory, so a release needs more time than one of the other app alone.
+   at most 1.9 GB of memory, so a release needs more time than one of the other app alone. It takes half of the processors.
 
 On the day:
 
