@@ -62,6 +62,9 @@ async function pull() {
   const cache = openCache(options.cache);
   const feed = options.feed ? JSON.parse(await readFile(options.feed, "utf8")) as Feed : await fetchFeed();
 
+  const twice = feed.saints.map(({ id }) => slugOf("saints", id)).filter((slug, index, all) => all.indexOf(slug) !== index);
+  if (twice.length) throw new Error(`Two records are published for ${twice.join(", ")}, and both have the same address here (content/moved.json). Keep one of them in the CMS`);
+
   await cache.wake(["/map", ...feed.saints.map(({ id }) => `/saints/${id}`)]);
 
   // The map links to every place that has a page. The saints alone would not do, because some name only their main places.
