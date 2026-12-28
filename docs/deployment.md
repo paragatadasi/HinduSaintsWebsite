@@ -103,7 +103,8 @@ website:
 | --- | --- |
 | `/admin`, `/museumadmin`, `/vrindavanadmin`, and all below them | The CMS |
 | `/auth/*`, and `/api/*` except `/api/feedback` | Sign-in, the kiosk's data, counts, the daily refresh |
-| `/media/*`, `/images/*`, `/icon.png` | Files |
+| `/media/*`, `/images/*`, `/icon.png`, `/about-hero.png` | Files |
+| `/social-image/*` | The preview pictures of pages that people have already shared |
 | `/cms-static/*` | The scripts, styles and resized pictures of this app (`next.config.ts`). Both apps are made with Next.js, and only one of them can answer at `/_next/` |
 | `/archive`, `/archive/*` | The public pages of this app, as they were. The new website reads its texts from them (`npm run content:pull` in `web/`), and editors can compare. They ask search engines to stay away. Their links lead to the new website |
 
