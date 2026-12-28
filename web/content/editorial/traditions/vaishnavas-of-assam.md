@@ -18,4 +18,4 @@ sources:
 
 The path is also called *Ekasarana*, refuge in the One. Its people meet in the *namghar*, the prayer hall of the village, and in monasteries called *sattras*. The hall has no image of God. What they bow to is the holy book.
 
-Madhavdev once came to defend the old sacrifices, and the two argued for [four and a half hours](/stories/four-and-a-half-hours). In the end he had found his guru, and later he led the community after him.
+Madhavdev once came to Sankardev to defend the old sacrifices, and the two argued for [four and a half hours](/stories/four-and-a-half-hours). In the end he had found his guru, and later he led the community after him.

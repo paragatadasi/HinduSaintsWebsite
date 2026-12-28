@@ -13,4 +13,4 @@ sources:
 
 They wrote down what they knew in verses on palm leaves, and Siddha medicine goes back to them. What a *siddhi* is, and why the Siddhas wanted more than that, is the subject of [The 18 Siddhars](/journal/the-18-siddhars).
 
-It is said that Kanniah Yogi was taken to Agastya’s ashram in the Nilgiri Hills as a child, and was trained there for eighteen years. Annai Siddha Rajakumar gathered herbs in the forests and gave his medicines away.
+It is said that [Kanniah Yogi](/saints/dr-pandit-g-kanniah-yogi) was taken to Agastya’s ashram in the Nilgiri Hills as a child, and was trained there for eighteen years. [Annai Siddha Rajakumar](/saints/sri-annai-siddha-rajakumar-guruji) gathered herbs in the forests and gave his medicines away.

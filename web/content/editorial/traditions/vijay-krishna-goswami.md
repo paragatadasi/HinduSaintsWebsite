@@ -18,4 +18,4 @@ sources:
 
 He came from the family of Advaita Acharya, a companion of Chaitanya Mahaprabhu. For years he preached against images of God, until [Shyam Sundar](/stories/where-is-the-harm), the deity of his family, won him back.
 
-His guru, Brahmananda Paramahamsa, initiated him on a hill near Gaya called Akash Ganga, the Ganges of the sky. His wife, Yogmaya Devi, and their son Yogijeevan became his disciples. Kuladananda Brahmachari and Kiranchand Darveshji passed the practice on.
+His guru, Brahmananda Paramahamsa, initiated him on a hill near Gaya called Akash Ganga, the Ganges of the sky. His wife, Yogmaya Devi, and their son [Yogijeevan](/saints/sri-sri-yogiraj-yogijeevan-goswami) became his disciples. Kuladananda Brahmachari and Kiranchand Darveshji passed the practice on.
