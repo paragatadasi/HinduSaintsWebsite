@@ -299,7 +299,7 @@ const PLACES: Record<string, Place> = {
         x: 60.5, y: 51.4,
         title: "Temples in the hills",
         text: "In the early 1950s Baba had his first temple in the hills, which he named Hanumangarh, constructed on the Manora hillside. Over the next two decades Maharajji had temples, and in some places ashrams, constructed in Bhumiadhar, Kainchi, and other places.",
-        link: { href: "/saints/sri-neem-karoli-baba#maharajji-s-early-life", words: "Read about his life" }
+        link: { href: "/saints/sri-neem-karoli-baba#his-temples", words: "Read about his life" }
       },
       {
         x: 63.8, y: 78.5,
