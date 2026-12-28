@@ -12,7 +12,7 @@ import { buildLibrary } from "../lib/library/build";
 import { readShelves } from "../lib/library/files";
 import { isLarge, LEAST } from "../lib/library/sitting";
 import { portraitsIn } from "../lib/library/text";
-import { fits } from "../lib/library/wording";
+import { fits, fitsBelow } from "../lib/library/wording";
 import { toName } from "../lib/sources";
 
 type Status = "draft" | "published";
@@ -128,6 +128,12 @@ for (const [folder, notes] of [["stories", editorial.stories], ["collections", e
 linked("namesakes.json", Object.keys(namesakes));
 for (const [address, others] of Object.entries(namesakes)) known(`namesakes.json ${address}`, Object.keys(others), saints, "saint");
 for (const change of wording) {
+  if ("post" in change) {
+    const file = `editorial/wording ${change.post}`, post = archive.posts.find(({ id }) => id === change.post);
+    contacts(file, change.to);
+    if (!post || !fitsBelow(post, change)) problems.push(`${file}: is out of date. No post of the archive says “${change.from.trim().slice(0, 60)}” exactly once in its caption. Take the entry out, or write it anew`);
+    continue;
+  }
   const file = `editorial/wording ${change.saint}`, saint = archive.saints.find(({ slug }) => slug === change.saint);
   known(file, [change.saint], published, "published saint"); contacts(file, change.to);
   if (saint && !fits(saint, change)) problems.push(`${file}: is out of date. The ${change.in === "everywhere" ? "name" : change.in} on hindusaints.org no longer says “${change.from.trim().slice(0, 60)}”, or says it twice, so the site shows it as it is. Take the entry out, or write it anew`);

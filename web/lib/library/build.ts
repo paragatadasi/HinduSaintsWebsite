@@ -18,12 +18,13 @@ import type { Around, Circle, Collection, Essay, Gathering, Line, Pilgrimage, Pl
 import type { DateOf, Ground, Picture, RelationKind, Source } from "./schema";
 import { sittingOf, type Sitting } from "./sitting";
 import { clock, everyOne, firstWords, inAlphabet, minutesFor, plainText, portraitsIn, sentences, withNotes } from "./text";
-import { reworded } from "./wording";
+import { reworded, rewordedBelow } from "./wording";
 
 export type Library = ReturnType<typeof buildLibrary>;
 type Shelves = ReturnType<typeof readShelves>;
 
-export function buildLibrary(drafts = isPreview, { archive, editorial, art: described, namesakes = {}, wording = [] }: Omit<Shelves, "namesakes" | "wording"> & Partial<Shelves> = readShelves()) {
+export function buildLibrary(drafts = isPreview, { archive: pulled, editorial, art: described, namesakes = {}, wording = [] }: Omit<Shelves, "namesakes" | "wording"> & Partial<Shelves> = readShelves()) {
+  const archive = { ...pulled, posts: rewordedBelow(pulled.posts, wording) };
   const shown = <T extends { status: "draft" | "published" }>(records: T[]) => records.filter(({ status }) => drafts || status === "published");
   const art = (src: string): Picture => {
     if (!described[src]) {

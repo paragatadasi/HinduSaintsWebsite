@@ -38,6 +38,7 @@ where a text stands alone. It also mends quotations of which only the name, or t
 | Field | What |
 | --- | --- |
 | `saint`, `in` | Whose text, and which one: `summary` or `life`. `everywhere` is for a name we spell differently, such as Venabai: it changes in the name itself and in both texts |
+| `post`, `in` | Instead of a saint: the ID of a post, and `caption`. For what the life of the saint leaves out on purpose, so that the words below the post do too |
 | `from` | The words as they are. They stand in that text exactly once, or with `everywhere` as often as they like |
 | `to` | The words that take their place. Empty if they only go |
 | `why` | The reason, in a sentence |

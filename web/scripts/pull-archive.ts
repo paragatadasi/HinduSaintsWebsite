@@ -94,8 +94,11 @@ async function pull() {
   }
 }
 
-/** Pages of posts that stay out. The last page of four speaks of our own house and not of the saint. How Radha Ma died, her life tells in words the team has chosen. */
-const PAGES_LEFT_OUT = ["/doflzf3js7c-6-", "/dpvkvxoihhl-10-", "/dreruyddkgf-12-", "/dokvu72dofj-10-", "/dxozpiujdtg-14-"];
+/** Pages of posts that stay out. The last page of four speaks of our own house and not of the saint. The others tell what the lives leave out on purpose, or say in other words. */
+const PAGES_LEFT_OUT = [
+  "/doflzf3js7c-6-", "/dpvkvxoihhl-10-", "/dreruyddkgf-12-", "/dokvu72dofj-10-",
+  "/dxozpiujdtg-14-", "/dwvjpnvjhv5-14-", "/dwvjpnvjhv5-15-", "/dsy9n-pjdlz-3-", "/docw4nhjwfo-10-", "/dwbwugtdk0n-6-", "/dyopyjefueq-11-", "/dwsn2bydbmb-8-"
+];
 
 /* ------------------------------------------------------------------ a saint */
 
