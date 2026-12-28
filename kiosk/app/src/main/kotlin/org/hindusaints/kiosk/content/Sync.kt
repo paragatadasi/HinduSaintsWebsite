@@ -59,6 +59,10 @@ class Sync(context: Context, private val library: Library, private val settings:
     @Volatile var state = State(Step.IDLE)
         private set
 
+    /** The website did not say who stands in which vitrine, because the key is missing or wrong. */
+    @Volatile var refused = false
+        private set
+
     /** Main thread. */
     var onState: (State) -> Unit = {}
 
@@ -171,13 +175,18 @@ class Sync(context: Context, private val library: Library, private val settings:
         main.post { onImport() }
     }
 
-    /** Who stands in which vitrine. The website answers 404 until its team makes this public; the tablet then keeps what it has. */
+    /** Who stands in which vitrine. The website answers 404 to anybody without the key; the tablet then keeps what it has. */
     private fun positions() {
         if (!library.hasPlan()) return
         val before = library.positions()
         val connection = connect("${settings.server}/api/kiosk/museum")
+        // The key must not travel on to another address.
+        connection.instanceFollowRedirects = false
+        settings.museumKey.takeIf { it.isNotEmpty() }?.let { connection.setRequestProperty("Authorization", "Bearer $it") }
         before?.let { Json.parse(it).asMap()["version"].asText() }?.let { connection.setRequestProperty("If-None-Match", "\"$it\"") }
-        if (connection.responseCode != HttpURLConnection.HTTP_OK) return
+        val code = connection.responseCode
+        refused = code == HttpURLConnection.HTTP_NOT_FOUND
+        if (code != HttpURLConnection.HTTP_OK) return
         val text = connection.inputStream.use { it.readBytes().decodeToString() }
         val answer = runCatching { Json.parse(text).asMap() }.getOrNull() ?: return
         if (answer["format"].asNumber()?.toInt() != 1 || answer["vitrines"].asList().isEmpty() || text == before) return

@@ -3,10 +3,10 @@ package org.hindusaints.kiosk.staff
 import android.app.Activity
 import android.app.ActivityManager
 import android.content.Intent
+import android.content.res.ColorStateList
 import android.graphics.Typeface
 import android.graphics.drawable.GradientDrawable
 import android.graphics.drawable.RippleDrawable
-import android.content.res.ColorStateList
 import android.os.Build
 import android.os.Bundle
 import android.os.Handler
@@ -27,6 +27,7 @@ import android.widget.TextView
 import org.hindusaints.kiosk.BuildConfig
 import org.hindusaints.kiosk.KioskApp
 import org.hindusaints.kiosk.content.Sync
+import org.hindusaints.kiosk.core.Language
 import org.hindusaints.kiosk.core.Palette
 import org.hindusaints.kiosk.core.Type
 import org.hindusaints.kiosk.core.withAlpha
@@ -131,18 +132,20 @@ class StaffActivity : Activity() {
         list.addView(button("Import new data now", strong = true) { app.sync.now() })
         list.addView(switch("Import new data automatically", settings.automatic) { settings.automatic = it })
         list.addView(address())
+        list.addView(museumKey())
 
         list.section("Screen")
         list.addView(stepper("Start over after", { "${settings.patience} seconds" }) { settings.patience = (settings.patience + it * 15).coerceIn(30, 600) })
+        list.addView(stepper("Language at the start", { settings.language.title }) { settings.language = Language.offered[(Language.offered.indexOf(settings.language) + it).mod(Language.offered.size)] })
         list.addView(stepper("Height of the lower panel", { "${(settings.lift / LIFT_STEP)}" }) { settings.lift = (settings.lift + it * LIFT_STEP).coerceIn(LIFT_STEP, 480) })
         list.addView(switch("Sound of reels", settings.sound) { settings.sound = it })
-        list.addView(switch("Dark at night", settings.night) {
+        list.addView(switch("Off at night", settings.night) {
             settings.night = it
             showSettings()
         })
         if (settings.night) {
-            list.addView(stepper("Dark from", { hour(settings.nightFrom) }) { settings.nightFrom = (settings.nightFrom + it + 24) % 24 })
-            list.addView(stepper("Light again at", { hour(settings.nightTo) }) { settings.nightTo = (settings.nightTo + it + 24) % 24 })
+            list.addView(stepper("Off from", { clock(settings.darkFrom) }) { settings.darkFrom = (settings.darkFrom + it * 30).mod(DAY) })
+            list.addView(stepper("On again at", { clock(settings.darkTo) }) { settings.darkTo = (settings.darkTo + it * 30).mod(DAY) })
         }
 
         list.section("Tablet")
@@ -197,6 +200,10 @@ class StaffActivity : Activity() {
             } + skipped(state)
             Sync.Step.CURRENT -> "Up to date, checked ${moment(settings.checkedAt)}." + skipped(state)
             Sync.Step.IDLE -> if (settings.checkedAt == 0L) "Not checked yet." else "Last checked ${moment(settings.checkedAt)}."
+        } + when {
+            !app.library.hasPlan() -> "\nThis app was built without the museum plan, so it shows no vitrines."
+            app.sync.refused -> "\nThe website does not say who moved to another vitrine: the museum key is ${if (settings.museumKey.isEmpty()) "missing" else "wrong"}."
+            else -> ""
         }
     }
 
@@ -211,7 +218,8 @@ class StaffActivity : Activity() {
         return if (DateUtils.isToday(time)) "at $clock" else "on ${DateFormat.format("d MMMM", Date(time))} at $clock"
     }
 
-    private fun hour(hour: Int) = "%02d:00".format(hour)
+    /** German time, whatever the tablet is set to. */
+    private fun clock(minute: Int) = "%02d:%02d".format(minute / 60, minute % 60)
 
     private fun address(): View {
         val field = EditText(this).apply {
@@ -237,6 +245,35 @@ class StaffActivity : Activity() {
                     app.sync.now()
                 } else {
                     content?.text = "The address has to start with https://"
+                }
+                window.fillScreen()
+            }, LinearLayout.LayoutParams(190.units, WRAP_CONTENT).apply { leftMargin = 18.units })
+        }
+    }
+
+    private fun museumKey(): View {
+        val field = EditText(this).apply {
+            hint = if (settings.museumKey.isEmpty()) "Not set" else "Set. Type a new one to replace it"
+            typeface = plain
+            setTextSize(android.util.TypedValue.COMPLEX_UNIT_PX, 32f.units)
+            setTextColor(Palette.INK)
+            setHintTextColor(Palette.SOFT)
+            background = shape(Palette.SHADE, Palette.LINE)
+            setPadding(30.units, 24.units, 30.units, 24.units)
+            inputType = InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_PASSWORD
+            isSingleLine = true
+        }
+        return LinearLayout(this).apply {
+            gravity = Gravity.CENTER_VERTICAL
+            setPadding(0, 8.units, 0, 8.units)
+            addView(text("Museum key", 34f, Palette.INK), LinearLayout.LayoutParams(190.units, WRAP_CONTENT))
+            addView(field, LinearLayout.LayoutParams(0, WRAP_CONTENT, 1f))
+            addView(button("Save") {
+                if (field.text.isNotBlank()) {
+                    settings.museumKey = field.text.toString()
+                    field.text.clear()
+                    field.hint = "Set. Type a new one to replace it"
+                    app.sync.now()
                 }
                 window.fillScreen()
             }, LinearLayout.LayoutParams(190.units, WRAP_CONTENT).apply { leftMargin = 18.units })
@@ -359,6 +396,7 @@ class StaffActivity : Activity() {
         const val MEASURE = 7
         private const val IDLE = 180_000L
         private const val LIFT_STEP = 40
+        private const val DAY = 24 * 60
 
         /** Digits of one height, which are easier to read in settings than the old-style ones of the posts. */
         private const val EVEN_DIGITS = "lnum"

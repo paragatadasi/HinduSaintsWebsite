@@ -1,0 +1,16 @@
+.medallion {
+  container-type: inline-size;
+  flex: none;
+  display: grid;
+  width: var(--size);
+  aspect-ratio: 1;
+  border-radius: var(--round);
+  /* A thin edge in the light of the place around it, given by whoever wants one: --ring. */
+  box-shadow: 0 0 0 var(--ring-width, 0) var(--ring, currentColor);
+}
+
+.letter {
+  place-self: center;
+  font-size: 46cqw;
+  line-height: 1;
+}

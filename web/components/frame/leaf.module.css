@@ -1,0 +1,51 @@
+/* Its own shadow lies over the page around it: older browsers do not know our colours in a ::backdrop. */
+.leaf {
+  width: min(100% - 2 * var(--space-4), var(--width-lead));
+  max-width: none;
+  max-height: calc(86 * var(--svh));
+  margin: auto;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  color: var(--text);
+  box-shadow: 0 0 0 100vmax rgb(from var(--shade) r g b / 0.62);
+}
+
+/* Browsers from before 2024 cannot thin a colour out. There it stands off from the page by a softer shadow. */
+@supports not (color: rgb(from black r g b)) {
+  .leaf {
+    box-shadow: var(--shadow-float);
+  }
+}
+
+.leaf::backdrop {
+  background: none;
+}
+
+.leaf[open] {
+  animation: arrive var(--calm) var(--settle);
+}
+
+.page {
+  padding: 0 var(--space-6) var(--space-6);
+}
+
+/* The title and the way back stay while a long list moves on below them. */
+.head {
+  position: sticky;
+  top: 0;
+  z-index: var(--layer-raised);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  margin-inline-end: calc(-1 * var(--space-3));
+  padding-block: var(--space-4) var(--space-3);
+  background-color: var(--surface);
+}
+
+@keyframes arrive {
+  from {
+    translate: 0 1.5em;
+    opacity: 0;
+  }
+}

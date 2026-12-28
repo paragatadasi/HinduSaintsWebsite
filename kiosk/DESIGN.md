@@ -1,5 +1,10 @@
 # Why the entrance screen works as it does
 
+The design is locked since the test in the museum (25 December 2026). Until the team asks for
+more, only problems are fixed. After that test it asked for what is new here since 26 December:
+the opening in one movement, reels on the whole screen, the constellation, names without a page
+in the search, the drawing of Babaji, and a screen that is off at night.
+
 The screen stands at the entrance of the museum. It is taller than most people,
 its processor is slow, and visitors come alone or in groups, with a minute to
 spare. Some know many of these saints, others meet them here. Nobody has read
@@ -38,9 +43,22 @@ larger than the 20 mm that museums recommend. How high the screen is mounted
 differs, so staff can raise the lower panel.
 
 **It belongs to the next visitor.** After 90 seconds without a touch it asks
-"Still looking?" while a sun goes down, and twelve seconds later it rests: one
-saint after another fills the whole screen and invites the next person. Any touch
-keeps the place.
+"Still looking?" while a sun goes down, and any touch keeps the place. A pale trace of the page
+behind it says so, and leaves with the last of the sun. Twelve seconds later the sun rises again, grows,
+and opens into a saint who fills the whole screen. So the way there looks the same wherever the last
+visitor left, and the old page is never seen again. The sun waits above the line until the picture is
+there, and new content from the website is put in place meanwhile. Then one saint after another
+invites the next person.
+
+**One of many.** On the resting screen a saint's cover turns into ink, and the view draws back
+in one movement (the portrait never jumps or changes its size on the way: it is the same one in the
+picture) until that saint is one small portrait among all of them. Together they are a picture of
+Paramahamsa Vishwananda or of a deity, in two inks on paper, and "Saints of India *Museum*" appears
+above it. A touch at any moment leads to the card of the saint it began with. There are nine
+pictures, shown in turn, in `app/src/main/assets/mosaic`; `places.json` says where each saint
+stands in them. They are photographs, set on paper and coloured but never distorted. Vitthal is
+always shown with Rukmini. A saint added to the website later has no place in them until they
+are made again; their cover is then simply followed by the next one.
 
 **Nobody gets lost outside.** Links to Instagram and the website are QR codes,
 so people take what they read with them on their own phone. No sign-in, no address
@@ -53,8 +71,10 @@ Missing dates or texts are left out instead of being filled in.
 
 A reel plays by itself when it has opened, because whoever touched it asked for it.
 It plays once: at the end the page turns to the saint and to more posts, so the
-screen never loops in an empty hall. It plays from the tablet, inside its page, and
-while it runs the screen does not ask whether anybody is there.
+screen never loops in an empty hall. It plays from the tablet and fills the whole screen,
+the lower panel included. A touch pauses it and shows its title, the way out and a line to
+jump along; pulling it down makes it part of its page again. While it runs the screen does not ask
+whether anybody is there.
 
 ## How it looks
 
@@ -68,12 +88,73 @@ explains the rule and what each side takes from the other.
 
 Android has no Georgia. Gelasio is free and made to the same widths.
 
-**The museum is a plan, not a list.** The rooms are seen from above, with the names of
-the regions on the free floor beside them. A finger on a vitrine or a region brings its
-saints out as covers, in the same row as on the map of India. Everybody in a vitrine is
-named, but only those with a page are covers: a cover opens, a grey name does not.
-The rooms come from a private file, `museum.json`. Without it the page and its entry do
-not exist. Who stands where can also come from the website, once its team allows it.
+**Eighteen languages, one touch away.** The globe in the dock opens a sheet with every
+language in its own letters. Choosing one changes the words and nothing else: the
+visitor stays on the same page, at the same place. The next visitor starts in the
+language staff have set. While nobody is there, every other cover invites in another
+language. Titles shrink before they are cut, and digits are the same everywhere, because
+the vitrines carry them too. Names, the texts about the saints, traditions, places and
+the regions of the museum come from the archive and are still in English: they need a
+translation somebody has read, not one the app makes up. Punjabi and Odia are translated
+too, but not offered until somebody who speaks them has read them (`ready` in `Words.kt`).
+
+**The pilgrimage route is one line.** It leaves from the tablet and follows the aisles from
+the south to the Himalaya, past every vitrine and through none. The ends of the rows, where
+the main displays stand, are its stops before others. Every step draws the same leg on the plan
+and on the map of India. The visitor walks it with two arrows at hand height, never by
+itself. Touching another stop continues from there, touching any other vitrine is a look
+aside, and touching a region ends the walk. It has about fifteen stops, each with saints
+whose pages can be opened: nobody at an entrance taps through every vitrine.
+The order of the stops is in the private `museum.json`.
+
+**Every vitrine has a way to it.** Whoever touches one sees the shortest way from the tablet,
+worked out from the plan itself (`content/Aisles.kt`), so it stays right when the plan changes.
+On the page of a saint a square panel comes in from the right side of the screen, over the edge
+between cover and paper. It is glass tinted with the colour of the cover, and holds the rooms as
+a faint plan, the way, and the number of the vitrine. It belongs to the side of the screen: a
+floating box with round corners made the page worse than no plan.
+This panel is final (25 December 2026, version 14 of 18): its place, shape, colours and sizes
+change only when the team asks for it.
+Touching it opens the museum with the same way and, where a shelf is recorded, the vitrine from
+the front, its shelves lettered from the top down.
+
+**The constellation is the website's sky on paper.** It shows who met, taught or is revered as one
+with whom. First all lives are there at once, gathered around the circles they belong to. A touched
+face comes into the middle as a cover before the sun, the others move to their places around it with
+the threads still in their hands, and below stands what connects the two, in the website's words. So a
+visitor walks from life to life, and Back walks the same way home. Each kind of bond has its own line,
+and the line is shown beside its name, so nobody needs a legend.
+
+A circle is a focus, not a filter, as on the website. Its own people stand in the light, each with a name.
+Whoever they are connected with waits at the edge, small and pale, on threads as pale as they are, and comes
+forward with a name while a finger rests on either end. Whoever is chosen inside the circle comes into the
+middle and the circle stays; whoever is chosen at the edge leads out of it. Where nothing connects two lives
+directly, the panel shows the shortest way from one to the other: a stamp for everybody on it, and a few words
+for every step (`brief` in `relations.json`). A stamp on the way leads there.
+
+Who stands where is worked out by
+the website's own code (`content/build-constellation.mts`), so somebody who is on the left there is on
+the left here. Only relations and circles the website has published are in it.
+
+**The museum is a plan, not a list.** The rooms are seen from above, as small squares
+with narrow aisles, and the free paper goes around them. Beside the plan stand the map of
+India and the names of the regions. A finger on a vitrine or a region brings its saints
+out as covers, in the same row as on the page of places. Everybody in a vitrine is named,
+but only those with a page are covers: a cover opens, a grey name does not.
+
+**The map shows why, not where from.** A vitrine lights up the towns that decided what
+stands in it. That can be the home of a teacher or a family, where a saint never lived.
+Birthplaces and other connections stay out, and where nothing is decided nothing lights
+up. The rule is the curators' own (`docs/museum-placement-learning-2026-11-01.md`).
+
+**Whoever stands in the museum can be found.** The search also names those who have no page yet, and
+a touch leads to their vitrine. These names come from the private plan and are only shown here.
+
+Mahavatar Babaji sits in his cave at the top of the plan, a line drawing after his portrait on the
+website (`content/cave.svg`). A touch leads to his page. The team asked for it, and it is the only
+figure that is drawn: portraits of the saints are always existing pictures. Plan, towns and regions come from a private file,
+`museum.json`. Without it the page and its entry do not exist. Who stands where can also
+come from the website.
 
 Inside a cover the border is nine hundredths of its width on every side.
 
@@ -89,7 +170,11 @@ is getting. Names of files and fields made earlier may still say it.
   one picture.
 - Pictures load on other threads, starting when a finger touches down, before it
   lifts. Until one is there, its small version stands in.
-- When nothing moves, the screen draws less often, and black hours draw nothing.
+- What is dragged stays exactly under the finger. A picture that lagged behind for
+  depth made the whole page feel slow, at a full 60 pictures a second.
+- A thrown page glides as far on every screen. Android reckons with the pixels of a
+  phone, and on a tall panel the same hand passes far fewer of them.
+- When nothing moves, the screen draws less often, and at night it is off.
 - Nothing is fetched while somebody waits. The network is only for the import.
 
 On emulators with Android 7.1 and 11 the app typically needs about 0.6 ms of its

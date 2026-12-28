@@ -24,6 +24,18 @@ enum class Icon(build: Path.() -> Unit) {
         moveTo(24f, 35f); cubicTo(34f, 34f, 40f, 27f, 39.5f, 17.5f); cubicTo(35.5f, 18f, 32.5f, 19.5f, 30.2f, 22f)
         moveTo(13f, 40f); lineTo(35f, 40f)
     }),
+    /** Stars and the threads between them. */
+    CONSTELLATION({
+        addCircle(11f, 14f, 3.6f, Path.Direction.CW)
+        addCircle(26f, 24f, 5.4f, Path.Direction.CW)
+        addCircle(39f, 11f, 3.6f, Path.Direction.CW)
+        addCircle(36f, 39f, 3.6f, Path.Direction.CW)
+        addCircle(11f, 35f, 3.6f, Path.Direction.CW)
+        moveTo(14.2f, 16f); lineTo(21.4f, 21f)
+        moveTo(30f, 20.2f); lineTo(36.4f, 13.6f)
+        moveTo(29f, 28.6f); lineTo(34f, 36f)
+        moveTo(21.4f, 27f); lineTo(14.2f, 33f)
+    }),
     /** A front with columns. */
     MUSEUM({
         moveTo(7f, 18f); lineTo(24f, 8f); lineTo(41f, 18f); close()
@@ -35,6 +47,13 @@ enum class Icon(build: Path.() -> Unit) {
     FIND({
         addCircle(21f, 21f, 13f, Path.Direction.CW)
         moveTo(30.6f, 30.6f); lineTo(41f, 41f)
+    }),
+    /** A globe. */
+    LANGUAGE({
+        addCircle(24f, 24f, 17f, Path.Direction.CW)
+        addOval(16.5f, 7f, 31.5f, 41f, Path.Direction.CW)
+        moveTo(8.5f, 18f); lineTo(39.5f, 18f)
+        moveTo(8.5f, 30f); lineTo(39.5f, 30f)
     }),
     BACK({ moveTo(28.5f, 11f); lineTo(15.5f, 24f); lineTo(28.5f, 37f) }),
     NEXT({ moveTo(19.5f, 11f); lineTo(32.5f, 24f); lineTo(19.5f, 37f) }),

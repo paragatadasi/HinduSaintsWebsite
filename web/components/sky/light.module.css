@@ -1,0 +1,107 @@
+/* A worn block of red, a faint glow around it, and the dial. It is 1.49 times as wide as the face before it. arrange.ts knows that. */
+.sun {
+  position: absolute;
+  inset: -32%;
+  border-radius: var(--round);
+  background:
+    url("/art/sky/sun.webp") center / 91% 91% no-repeat,
+    radial-gradient(closest-side, rgb(from var(--sun-light) r g b / 0.4) 84%, transparent);
+  opacity: 0;
+  visibility: hidden;
+  scale: 0.7;
+  rotate: -40deg;
+  transition: opacity var(--calm), visibility var(--calm), scale var(--slow) var(--settle), rotate var(--slow) var(--settle);
+}
+
+/* Browsers from before 2024 cannot thin a colour out. There the sun has no glow. */
+@supports not (color: rgb(from black r g b)) {
+  .sun {
+    background: url("/art/sky/sun.webp") center / 91% 91% no-repeat;
+  }
+}
+
+[data-sun] > * > * > .sun {
+  opacity: 1;
+  visibility: visible;
+  scale: 1;
+  rotate: 0deg;
+}
+
+.sun > svg {
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: var(--thread);
+}
+
+/* It lies on the waves at the foot of the whole night (walk.module.css), and goes along with the sun. */
+.wake {
+  /* As wide as the stage of its sky (sky.module.css). */
+  --stage: min(var(--wide), max(var(--need), var(--left) * 100 / var(--high)));
+  position: absolute;
+  inset: auto auto 0 0;
+  width: clamp(5.5em, 10cqw, 11em);
+  /* As far as the water reaches where no wave stands. */
+  height: calc(var(--sea) - 0.095 * var(--waves));
+  translate: calc(var(--from, 0em) + var(--wide) / 2 + (var(--at) - 50) * var(--stage) / 100 - 50%) 0;
+  transition: translate var(--slow) var(--settle), opacity var(--calm), visibility var(--calm);
+  pointer-events: none;
+}
+
+.wake[data-small] {
+  width: clamp(3em, 5.2cqw, 6em);
+  opacity: 0.6;
+}
+
+.wake[data-gone] {
+  opacity: 0;
+  visibility: hidden;
+}
+
+/* Two skies are sent, one for a phone and one for everything wider, each with its own light. Only one of them is seen. */
+.wake[data-wide="true"] {
+  display: none;
+}
+
+@media (width >= 720px) {
+  .wake[data-wide="true"] {
+    display: block;
+  }
+
+  .wake[data-wide="false"] {
+    display: none;
+  }
+}
+
+.wake > svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  fill: var(--sun-light);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .wake:not([data-gone]) > svg {
+    animation: glimmer 3.9s ease-in-out infinite;
+  }
+
+  .wake:not([data-gone]) > svg:nth-child(2) {
+    animation-delay: -1.3s;
+  }
+
+  .wake:not([data-gone]) > svg:nth-child(3) {
+    animation-delay: -2.6s;
+  }
+}
+
+@keyframes glimmer {
+  0%,
+  100% {
+    opacity: 0.95;
+  }
+
+  50% {
+    opacity: 0.3;
+  }
+}

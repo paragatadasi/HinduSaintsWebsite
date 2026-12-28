@@ -1,0 +1,52 @@
+.line {
+  display: flex;
+  align-items: center;
+}
+
+.rail {
+  --fade: 2.5em;
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  mask-image: linear-gradient(to right, transparent, black var(--fade) calc(100% - var(--fade)), transparent);
+}
+
+/* Nothing fades where nothing follows. */
+.rail[data-start] {
+  mask-image: linear-gradient(to right, black calc(100% - var(--fade)), transparent);
+}
+
+.rail[data-end] {
+  mask-image: linear-gradient(to right, transparent, black var(--fade));
+}
+
+.rail[data-start][data-end] {
+  mask-image: none;
+}
+
+.rail > * {
+  flex-wrap: nowrap;
+  width: max-content;
+  margin-inline: auto;
+  white-space: nowrap;
+}
+
+/* A finger moves the line itself. */
+.arrow {
+  display: none;
+}
+
+@media (hover: hover) {
+  .line:not([data-fits]) > .arrow {
+    display: block;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .rail {
+    scroll-behavior: smooth;
+  }
+}

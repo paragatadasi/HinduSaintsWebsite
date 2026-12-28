@@ -1,0 +1,111 @@
+/* The thread with a coin for each place. It hangs above whatever a phone shows at the foot of its window. */
+.thread {
+  position: absolute;
+  bottom: calc(var(--hidden) + max(var(--space-5), env(safe-area-inset-bottom)));
+  left: var(--gutter);
+  z-index: 6;
+  display: flex;
+  align-items: center;
+  height: var(--thread);
+  padding-inline: var(--space-2);
+  border-radius: var(--round);
+  box-shadow: var(--shadow-float);
+  cursor: default;
+}
+
+.thread svg:is([data-name="chevron-left"], [data-name="chevron-right"]) {
+  height: 0.9em;
+}
+
+.row {
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: 100%;
+  /* The ring around the first and the last coin is seen whole. */
+  padding-inline: 0.4em;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  touch-action: pan-x;
+}
+
+.row::before {
+  content: "";
+  position: absolute;
+  inset: 50% 1.6em auto;
+  border-top: var(--stroke) solid var(--star);
+  translate: 0 -50%;
+}
+
+.row li {
+  position: relative;
+  flex: none;
+}
+
+/* As wide as a coin and its share of the thread, and as high as a finger needs. */
+.bead {
+  display: grid;
+  place-items: center;
+  width: 2.1em;
+  height: var(--size-touch);
+}
+
+.bead:focus-visible {
+  outline-offset: -0.2em;
+}
+
+.coin {
+  display: grid;
+  place-items: center;
+  width: 1.65em;
+  aspect-ratio: 1;
+  border-radius: var(--round);
+  background-color: var(--surface);
+  color: var(--accent);
+  outline: var(--stroke) solid var(--surface);
+  box-shadow: 0 0 0 calc(var(--stroke) + var(--hairline)) var(--star);
+  transition: scale var(--calm) var(--settle), box-shadow var(--quick);
+}
+
+.coin svg {
+  height: 0.7em;
+}
+
+.bead[aria-current] .coin {
+  scale: 1.3;
+  box-shadow: 0 0 0 calc(var(--stroke) + var(--hairline)) var(--accent);
+}
+
+.bead[data-pointed]:not([aria-current]) .coin {
+  scale: 1.14;
+}
+
+.count {
+  min-width: 4em;
+  text-align: center;
+  white-space: nowrap;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+/* On a phone the coins need the room. The words say the number, too. */
+@media (width < 1080px) {
+  .count {
+    display: none;
+  }
+}
+
+@media (max-aspect-ratio: 9/10) {
+  .thread {
+    bottom: calc(var(--hidden) + max(var(--space-3), env(safe-area-inset-bottom)));
+    left: calc(var(--gutter) / 2);
+    max-width: calc(100% - 4 * var(--gutter));
+  }
+}
+
+/* A phone held sideways. */
+@media (width < 1080px) and (min-aspect-ratio: 8/5) {
+  .thread {
+    bottom: calc(var(--hidden) + max(var(--space-2), env(safe-area-inset-bottom)));
+  }
+}

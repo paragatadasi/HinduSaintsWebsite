@@ -1,0 +1,73 @@
+/*
+ * Moving from page to page. A cover grows into the page it opens (components/pictures/morph.tsx). Everything else
+ * crosses over quickly, so nobody waits for the site. Without support for view transitions pages simply change.
+ */
+
+/* The header stays where it is while a page changes below it, and so does the cookie notice above it. */
+.site-header {
+  view-transition-name: site-header;
+}
+
+.cookie-notice {
+  view-transition-name: cookie-notice;
+}
+
+::view-transition-group(site-header) {
+  z-index: 10;
+  animation: none;
+}
+
+::view-transition-group(cookie-notice) {
+  z-index: 11;
+  animation: none;
+}
+
+::view-transition-old(site-header),
+::view-transition-old(cookie-notice) {
+  display: none;
+}
+
+::view-transition-new(site-header),
+::view-transition-new(cookie-notice) {
+  animation: none;
+}
+
+/* A click during the movement reaches the new page. */
+::view-transition {
+  pointer-events: none;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: var(--quick);
+}
+
+::view-transition-group(.morph) {
+  animation-duration: var(--calm);
+  animation-timing-function: var(--settle);
+}
+
+::view-transition-image-pair(.morph) {
+  overflow: clip;
+}
+
+::view-transition-old(.morph),
+::view-transition-new(.morph) {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* The words of a page that lie on the growing picture come in above it, once those of the card are gone. */
+::view-transition-new(.morph):only-child {
+  animation-duration: var(--quick);
+  animation-delay: var(--quick);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}

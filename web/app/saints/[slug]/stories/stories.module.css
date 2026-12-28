@@ -1,0 +1,5 @@
+.posts {
+  display: grid;
+  gap: var(--space-8);
+  width: min(100%, calc(2.6 * var(--width-poster)));
+}

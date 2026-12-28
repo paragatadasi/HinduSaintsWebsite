@@ -17,6 +17,7 @@ import org.hindusaints.kiosk.content.Library
 import org.hindusaints.kiosk.content.Post
 import org.hindusaints.kiosk.core.Frame
 import org.hindusaints.kiosk.core.Palette
+import org.hindusaints.kiosk.core.Screen
 import org.hindusaints.kiosk.core.withAlpha
 import kotlin.concurrent.thread
 import kotlin.math.min
@@ -32,6 +33,9 @@ class Cinema(context: Context, private val library: Library) : FrameLayout(conte
         private set
 
     var sound = true
+
+    /** What its page writes on the film. It is measured like everything on the stage. */
+    var words: ((Canvas) -> Unit)? = null
 
     /** False while paused, by the visitor or because the page has been turned. */
     var running = false
@@ -145,6 +149,7 @@ class Cinema(context: Context, private val library: Library) : FrameLayout(conte
         val old = player ?: return
         player = null
         owner = null
+        words = null
         ready = false
         running = false
         seeking = false
@@ -208,7 +213,15 @@ class Cinema(context: Context, private val library: Library) : FrameLayout(conte
 
     override fun dispatchDraw(canvas: Canvas) {
         super.dispatchDraw(canvas)
-        if (player != null && !running) mark(canvas, area.centerX(), area.centerY(), area.width() * 0.1f, 1f)
+        if (player == null) return
+        words?.let {
+            canvas.save()
+            canvas.translate(Screen.margin, 0f)
+            canvas.scale(Screen.scale, Screen.scale)
+            it(canvas)
+            canvas.restore()
+        }
+        if (!running) mark(canvas, area.centerX(), area.centerY(), area.width() * 0.1f, 1f)
     }
 
     companion object {

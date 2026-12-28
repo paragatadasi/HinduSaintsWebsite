@@ -1,0 +1,277 @@
+/* A painting is twice as wide as it is high. It covers a wide screen, and on an upright one it lies above the words. */
+.scene {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: clip;
+  container-type: size;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity var(--slow) ease-in-out, visibility 0s var(--slow);
+}
+
+.scene[data-inside] {
+  opacity: 1;
+  visibility: visible;
+  touch-action: pan-y;
+  transition: opacity var(--slow) ease-in-out;
+}
+
+.sheet {
+  /* As high as the room leaves for a picture, and a little further, where it goes over into the ground. */
+  --high: calc(var(--picture) + 4.5 * var(--svh));
+  --wide: max(100cqw, 2 * var(--high));
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: var(--wide);
+  aspect-ratio: 2;
+  transform-origin: 0 0;
+  translate: clamp(100cqw - var(--wide), 50cqw - var(--middle) * var(--wide), 0cqw);
+  transition: translate var(--slow) var(--turn), scale calc(1.2 * var(--slow)) var(--turn);
+}
+
+.scene[data-held] .sheet {
+  transition: none;
+}
+
+/* In silence it fills an upright screen, with whoever sits there in the middle. */
+.scene[data-silent] .sheet {
+  scale: var(--larger, 1);
+  translate: clamp(100cqw - 200 * var(--svh), 50cqw - var(--middle) * 200 * var(--svh), 0cqw);
+  transition-duration: calc(1.2 * var(--slow));
+}
+
+/* ---------------------------------------------------------------- the light */
+
+.time,
+.shade,
+.marks {
+  position: absolute;
+  inset: 0;
+}
+
+.time {
+  opacity: var(--shown);
+  transition: opacity calc(1.3 * var(--slow)) ease-in-out;
+}
+
+.time img {
+  pointer-events: none;
+  user-select: none;
+}
+
+.lamp {
+  position: absolute;
+  top: calc(1% * var(--y));
+  left: calc(1% * var(--x));
+  width: 6%;
+  aspect-ratio: 1;
+  margin: -3%;
+  background: radial-gradient(closest-side, rgb(from var(--on-sun) r g b / 0.9), rgb(from var(--star) r g b / 0.5) 26%, transparent);
+  opacity: clamp(0, (var(--hour) - 1.05) * 0.9, 0.85);
+  transition: opacity calc(1.3 * var(--slow)) ease-in-out;
+  pointer-events: none;
+}
+
+/* The colour of the ground lies over the edges, so whatever is written there can be read. */
+.shade {
+  background: linear-gradient(rgb(from var(--surface) r g b / 0.92), transparent 30%, transparent 58%, var(--surface) 96%);
+  pointer-events: none;
+  transition: opacity var(--slow);
+}
+
+.scene[data-silent] .shade {
+  opacity: 0;
+}
+
+/* ---------------------------------------------------------------- what can be touched */
+
+.marks {
+  pointer-events: none;
+  transition: opacity var(--calm);
+}
+
+.scene[data-silent] .marks {
+  opacity: 0;
+}
+
+.mark {
+  position: absolute;
+  top: calc(1% * var(--y));
+  left: calc(1% * var(--x));
+  display: grid;
+  place-items: center;
+  width: calc(1.2 * var(--size-touch));
+  aspect-ratio: 1;
+  margin: calc(-0.6 * var(--size-touch));
+  background: radial-gradient(closest-side, rgb(from var(--surface) r g b / 0.66) 30%, rgb(from var(--surface) r g b / 0.36) 62%, transparent);
+  pointer-events: auto;
+}
+
+.scene:not([data-inside]) .mark {
+  pointer-events: none;
+}
+
+.mark:focus-visible {
+  outline: none;
+}
+
+.mark > i {
+  width: 24%;
+  aspect-ratio: 1;
+  border-radius: var(--round);
+  background-color: var(--on-sun);
+  box-shadow: 0 0 0.4em var(--star), 0 0 1em var(--star), 0 0 2em var(--star);
+  scale: calc(1 + 0.35 * var(--up));
+  transition: scale var(--calm) var(--settle);
+}
+
+.mark::before {
+  content: "";
+  position: absolute;
+  inset: 19%;
+  border: var(--hairline) solid var(--star);
+  border-radius: var(--round);
+  box-shadow: 0 0 0.8em rgb(from var(--star) r g b / 0.5), inset 0 0 0.6em rgb(from var(--star) r g b / 0.4);
+  transition: inset var(--quick), background-color var(--quick);
+}
+
+.mark:is(:focus-visible, [aria-pressed="true"])::before {
+  inset: 12%;
+  border-width: var(--stroke);
+}
+
+.mark[aria-pressed="true"]::before {
+  background-color: rgb(from var(--star) r g b / 0.26);
+}
+
+/*
+ * What it is about, until it is open: then the words say it. The painting has little room at its right edge, so there the
+ * name goes to the left, and below a light that is high up.
+ */
+.mark > span {
+  position: absolute;
+  bottom: 96%;
+  left: 50%;
+  padding: 0.35em 0.9em;
+  translate: -50% 0;
+  border-radius: var(--round);
+  background-color: rgb(from var(--surface) r g b / 0.92);
+  white-space: nowrap;
+  opacity: 0;
+  transition: opacity var(--quick);
+  pointer-events: none;
+}
+
+.left > span {
+  right: 0;
+  left: auto;
+  translate: none;
+}
+
+.below > span {
+  top: 96%;
+  bottom: auto;
+}
+
+.mark[aria-pressed="false"]:focus-visible > span {
+  opacity: 1;
+}
+
+@media (hover: hover) {
+  .mark[aria-pressed="false"]:hover > span {
+    opacity: 1;
+  }
+}
+
+/* ---------------------------------------------------------------- a wide screen */
+
+@media (orientation: landscape) {
+  .sheet,
+  .scene[data-silent] .sheet {
+    --wide: max(100cqw, 200cqh);
+    top: calc((100cqh - var(--wide) / 2) * 0.55);
+    translate: calc((100cqw - var(--wide)) * 0.67);
+    scale: 1;
+    transform-origin: 67% 55%;
+  }
+
+  /* Here it is as large as the screen, because the painting is cut and the words are not. It is dark as far as they reach (room.module.css), and clears quickly. */
+  .shade {
+    inset: calc((var(--wide) / 2 - 100cqh) * 0.55) auto auto calc((var(--wide) - 100cqw) * 0.67);
+    width: 100cqw;
+    height: 100cqh;
+    background:
+      linear-gradient(rgb(from var(--surface) r g b / 0.7), transparent calc(4 * var(--size-touch))),
+      linear-gradient(to top, rgb(from var(--surface) r g b / 0.92), rgb(from var(--surface) r g b / 0.8) calc(1.7 * var(--size-touch)), transparent calc(4.4 * var(--size-touch))),
+      linear-gradient(
+        90deg,
+        rgb(from var(--surface) r g b / 0.92), rgb(from var(--surface) r g b / 0.82) calc(0.5 * var(--read)), rgb(from var(--surface) r g b / 0.74) calc(0.94 * var(--read)),
+        rgb(from var(--surface) r g b / 0.5) calc(var(--read) + 4cqw), rgb(from var(--surface) r g b / 0.24) calc(var(--read) + 11cqw), rgb(from var(--surface) r g b / 0.07) calc(var(--read) + 18cqw), transparent calc(var(--read) + 25cqw)
+      );
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Whoever steps in comes a little closer. */
+  @media (orientation: landscape) {
+    .scene:not([data-inside]) .sheet {
+      scale: 1.07;
+    }
+  }
+
+  .mark::before {
+    animation: breathe calc(3.8 * var(--slow)) ease-in-out infinite;
+  }
+
+  .lamp {
+    animation: flicker calc(2.3 * var(--slow)) ease-in-out infinite;
+  }
+}
+
+@keyframes breathe {
+  50% {
+    transform: scale(1.2);
+    opacity: 0.68;
+  }
+}
+
+@keyframes flicker {
+  17% {
+    scale: 0.94;
+  }
+
+  31% {
+    scale: 1.04;
+  }
+
+  58% {
+    scale: 0.97;
+  }
+
+  76% {
+    scale: 1.06;
+  }
+}
+
+/* ---------------------------------------------------------------- browsers from before 2024 */
+
+/* They cannot thin a colour out, and go from the whole of it to nothing. */
+@supports not (color: rgb(from black r g b)) {
+  .shade {
+    background: linear-gradient(var(--surface), transparent 30%, transparent 58%, var(--surface) 96%);
+  }
+
+  .mark > span {
+    background-color: var(--surface);
+  }
+
+  @media (orientation: landscape) {
+    .shade {
+      background:
+        linear-gradient(to top, var(--surface), transparent calc(4.4 * var(--size-touch))),
+        linear-gradient(90deg, var(--surface) calc(0.5 * var(--read)), transparent calc(var(--read) + 25cqw));
+    }
+  }
+}

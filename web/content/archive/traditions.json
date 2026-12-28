@@ -1,0 +1,354 @@
+[
+ {
+  "slug": "advaita-vedanta",
+  "name": "Advaita Vedanta",
+  "saints": [
+   "sri-sri-sri-avatar-digambar-bhagavan-ramakrishnananda",
+   "swami-brahmananda-saraswati",
+   "sri-swami-chinmayananda",
+   "sri-hanumath-kali-vara-prasada-babuji-maharaj",
+   "sri-avadoota-swami-pranavananda",
+   "sri-swami-rama",
+   "sri-ramana-maharishi",
+   "sri-ishwar-tota-puri-baba",
+   "sri-upasani-maharaj",
+   "sri-swami-vivekananda"
+  ]
+ },
+ {
+  "slug": "avadhoot-sampradaya",
+  "name": "Avadhoot Sampradaya",
+  "saints": [
+   "sri-avadhoota-sri-agni-baba-garu",
+   "dattatreya-girnar",
+   "sri-mayamma",
+   "sri-pant-maharaj",
+   "sri-thakkalai-swami"
+  ]
+ },
+ {
+  "slug": "bharati-lineage-himalayan-sages",
+  "name": "Bharati lineage (Himalayan Sages)",
+  "saints": [
+   "sri-swami-rama"
+  ]
+ },
+ {
+  "slug": "buddhism",
+  "name": "Buddhism",
+  "saints": [
+   "sri-gauthama-buddha",
+   "sri-nichidatsu-fujii-fujii-guruji"
+  ]
+ },
+ {
+  "slug": "dashanami-sampradaya",
+  "name": "Dashanami Sampradaya",
+  "saints": [
+   "swami-brahmananda-saraswati",
+   "sri-swami-chidananda-saraswati",
+   "sri-swami-chinmayananda",
+   "shri-mahant-ganesh-giriji-maharaj",
+   "sri-swami-ghanananda-saraswati",
+   "sant-sri-kashmiri-bapu",
+   "sri-mahayogi-mouna-baba-2",
+   "sadguru-sri-gnanananda-giri",
+   "sri-sahajanand-saraswati",
+   "sri-sahajananda-saraswati-2",
+   "sri-swami-satyamitranand-giri-ji",
+   "sri-swami-shivananda-saraswati",
+   "sri-shivpuri-baba",
+   "paramahansa-shrimad-swami-nigamananda-saraswati-deva",
+   "sri-ishwar-tota-puri-baba",
+   "sri-tailanga-swami"
+  ]
+ },
+ {
+  "slug": "datta-sampradaya",
+  "name": "Datta Sampradaya",
+  "saints": [
+   "swami-samarth-maharaj",
+   "sri-sri-sri-swami-awadhootananda-saraswathi-maharaj",
+   "sri-ballapa-maharaj",
+   "sri-sri-sri-dattaguru-sadananda-maharaj",
+   "dattatreya-girnar",
+   "sri-eknath-maharaj",
+   "sri-gajanan-maharaj",
+   "sri-jnaneshwar-hari-katkar-maharaj",
+   "sri-krishna-saraswati-datt-maharaj",
+   "sri-mahadaba-patil-maharaj",
+   "sri-narasimha-saraswati",
+   "sri-narayan-maharaj-2",
+   "sri-pant-maharaj",
+   "sri-rang-avadhoot",
+   "sri-sadguru-dattatreya-shit-sagar-maharaj-yewati",
+   "sri-shankar-maharaj",
+   "sripada-srivallabha",
+   "sri-vidhyanand-maharaj",
+   "sri-vitthalananda-saraswati"
+  ]
+ },
+ {
+  "slug": "gaudiya-vaishnava",
+  "name": "Gaudiya Vaishnava",
+  "saints": [
+   "a-c-bhaktivedanta-swami-prabhupada",
+   "shri-ballabh-lal-dev",
+   "sri-baya-baba-sri-srimad-108-sachinandan-das-baba",
+   "sri-srimad-bhakti-kumud-santa-goswami-maharaj",
+   "sri-srimad-bhakti-vaibhav-puri-goswami-maharaj",
+   "bhaktisiddhanta-sarasvati-thakura-goswami",
+   "sri-srimad-bhaktyaloka-paramahamsa-goswami",
+   "sri-swami-bon-maharaj-2",
+   "sri-chaitanya-mahaprabhu",
+   "sri-108-ganga-mataji",
+   "sri-gaura-kishor-das-babaji",
+   "sri-gopala-bhatta-goswami",
+   "sri-haridas-thakur",
+   "sri-hemalata-thakurani",
+   "sri-jagad-bandhu-sundar",
+   "sri-jagadananda-pandit",
+   "sri-jagannath-das-babaji",
+   "sri-jiva-goswami",
+   "sri-srila-krishnadas-babaji",
+   "sri-kuladananda-brahmachari",
+   "sri-lalita-sakhi-dasi",
+   "sri-madhu-pandit-goswami",
+   "sri-mahanambrata-brahmachari",
+   "sri-murari-das-babaji",
+   "sri-nityananda-prabhu",
+   "sri-radha-raman-charan-das",
+   "rajarshi-banamali-roy",
+   "sri-ramdas-babaji-maharaj",
+   "rupa-goswami",
+   "sri-srinivasa-acharya",
+   "swarupa-damodara-goswami",
+   "sri-vijay-krishna-goswami",
+   "sri-vishnupriya-devi",
+   "sri-sri-yogiraj-yogijeevan-goswami",
+   "sri-yogmaya-devi"
+  ]
+ },
+ {
+  "slug": "gayatri-siddhar-3",
+  "name": "Gayatri Siddhar",
+  "saints": [
+   "sri-swami-raman-kalimuthu-murugesu"
+  ]
+ },
+ {
+  "slug": "giri-sampradaya",
+  "name": "Giri Sampradaya",
+  "saints": [
+   "sadguru-sri-gnanananda-giri"
+  ]
+ },
+ {
+  "slug": "iskcon",
+  "name": "ISKCON",
+  "saints": [
+   "a-c-bhaktivedanta-swami-prabhupada"
+  ]
+ },
+ {
+  "slug": "jaiguru-sampradaya",
+  "name": "Jaiguru Sampradaya",
+  "saints": [
+   "sri-srimad-swami-parang-kush-ramanuj",
+   "sri-sitaramdas-omkarnath"
+  ]
+ },
+ {
+  "slug": "kaulaachaara",
+  "name": "Kaulaachaara",
+  "saints": [
+   "sri-amritananda-natha-saraswati-2"
+  ]
+ },
+ {
+  "slug": "kriya-yoga",
+  "name": "Kriya Yoga",
+  "saints": [
+   "sri-swami-dharmaraj-bharati-mouni-baba",
+   "sri-durga-mata",
+   "shri-mahant-ganesh-giriji-maharaj",
+   "sri-hariharananda-giri",
+   "sri-swami-keshavanandji",
+   "sri-swami-kriyananda",
+   "sri-lahiri-mahasaya",
+   "mahavatar-kriya-babaji",
+   "sri-motilal-mukhabadhyay-mukarji",
+   "sri-swami-sriyukteshwar-giri",
+   "sri-paramahamsa-yogananda",
+   "sri-yogi-s-a-a-ramaiah"
+  ]
+ },
+ {
+  "slug": "nath-sampradaya",
+  "name": "Nath Sampradaya",
+  "saints": [
+   "sri-sri-1008-sri-chanchalnathji",
+   "sri-gyaneshwar",
+   "sri-gagangiri-maharaj",
+   "sri-ganga-giri-maharaj-2",
+   "sri-madhavnath-sangwadekar-maharaj",
+   "sri-param-pujya-sri-mangal-nath-bapu",
+   "sri-shankar-maharaj",
+   "sri-velnath-bapu",
+   "sri-yogiraj-dr-ramnath-aghori-baba"
+  ]
+ },
+ {
+  "slug": "nityananda-sampradaya",
+  "name": "Nityananda Sampradaya",
+  "saints": [
+   "sri-nityananda-prabhu"
+  ]
+ },
+ {
+  "slug": "rama-bhakta",
+  "name": "Rama Bhakta",
+  "saints": [
+   "sri-bhakta-ramadasu",
+   "sri-jalaram-babaji",
+   "sri-ragam-rama-pitchaiah-garu"
+  ]
+ },
+ {
+  "slug": "ramana-maharshi",
+  "name": "Ramana Maharshi",
+  "saints": [
+   "sri-sri-sri-avatar-digambar-bhagavan-ramakrishnananda",
+   "sri-bhagawan-sri-satyananda-maharshula-vaaru",
+   "sri-avadoota-swami-pranavananda",
+   "sri-ramana-maharishi"
+  ]
+ },
+ {
+  "slug": "ramanandi-sampradaya",
+  "name": "Ramanandi Sampradaya",
+  "saints": [
+   "sri-kabir-devji",
+   "sri-pritam-das-swami",
+   "sri-ram-harshan-dasji-maharaj",
+   "sri-sri-1008-sri-ramdev-das-tyagi",
+   "sri-ravidas",
+   "sri-sudama-das-ji"
+  ]
+ },
+ {
+  "slug": "ramdasi-sampradaya",
+  "name": "Ramdasi Sampradaya",
+  "saints": [
+   "sri-ramdasi-maharaj-2",
+   "sri-samarth-ramdas",
+   "sri-vena-bai-swami"
+  ]
+ },
+ {
+  "slug": "sai-tradition-2",
+  "name": "Sai Tradition",
+  "saints": [
+   "sri-doondhi-ram-baba",
+   "sri-godavari-mata",
+   "sri-swami-kaleshwar",
+   "sri-sai-leela-amma",
+   "sri-sathya-sai-baba",
+   "sri-shirdi-sai-baba",
+   "sri-upasani-maharaj"
+  ]
+ },
+ {
+  "slug": "shakta",
+  "name": "Shakta",
+  "saints": [
+   "sri-amritananda-natha-saraswati-2",
+   "sri-annada-thakur",
+   "sri-bamakhepa-baba",
+   "sri-paramahansa-ramakrishna-2"
+  ]
+ },
+ {
+  "slug": "sikhi",
+  "name": "Sikhi",
+  "saints": [
+   "sri-guru-amar-das-ji-amritsar",
+   "sri-guru-arjan-dev-ji",
+   "sri-baba-harbhajan-singh",
+   "bhagat-puran-singh-rajewal",
+   "sri-guru-gobind-singh-ji-patna-bihar",
+   "sri-guru-hargobind-ji-amritsar",
+   "mai-desan-mata-sahib-devan-punjab",
+   "mata-sahib-kaur-ji",
+   "guru-nanak-dev-ji"
+  ]
+ },
+ {
+  "slug": "sri-vaishnava",
+  "name": "Sri Vaishnava",
+  "saints": [
+   "sri-anandi-bai",
+   "sri-annamacharua-of-tirumala",
+   "sri-devraha-baba",
+   "sri-srimad-swami-lakshman-ramanuj",
+   "sri-padmanabhacharya-ji-phalhari",
+   "sri-srimad-swami-parang-kush-ramanuj",
+   "sri-ramanujacharya",
+   "sri-sri-1008-ramgulam-das-maharaj",
+   "sri-srinivasa-ramanujan-iyengar"
+  ]
+ },
+ {
+  "slug": "swaminarayan",
+  "name": "Swaminarayan",
+  "saints": [
+   "sri-pramukh-swami-maharaj-baps-5th-guru-after-swaminarayan",
+   "sri-bhagavan-sri-swaminarayan",
+   "sri-yogiji-maharaj-baps-4th-guru-after-swaminarayn"
+  ]
+ },
+ {
+  "slug": "udasin-sampradaya",
+  "name": "Udasin Sampradaya",
+  "saints": [
+   "baba-sri-chand"
+  ]
+ },
+ {
+  "slug": "vaishnava",
+  "name": "Vaishnava",
+  "saints": [
+   "a-c-bhaktivedanta-swami-prabhupada",
+   "sri-anandi-bai",
+   "sri-jagannatha-das",
+   "sri-karmabai-of-kalwa",
+   "sri-mahapurusha-madhavdev",
+   "sri-mahapurusha-sankardev",
+   "matrusri-tarigonda-vengamamba",
+   "sri-milk-baba",
+   "mahant-sri-mukunda-acharya-swami",
+   "sri-narsinh-mehta",
+   "sri-raghavendra-swamy",
+   "sri-surdasji"
+  ]
+ },
+ {
+  "slug": "varkari",
+  "name": "Varkari",
+  "saints": [
+   "sri-bahina-bai",
+   "chokhamela",
+   "sri-gyaneshwar",
+   "sri-eknath-maharaj",
+   "sri-ganga-giri-maharaj-2",
+   "sant-sri-gora-kumbhar",
+   "sri-gulabrao-baba",
+   "sri-jaganade-maharaj",
+   "sri-janabai",
+   "sri-kanhopatra-of-pandharpur",
+   "sri-namdev-maharaj",
+   "sri-narahari-sonar-maharaj",
+   "sri-tukaram"
+  ]
+ }
+]

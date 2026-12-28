@@ -2,10 +2,12 @@ package org.hindusaints.kiosk.gallery
 
 import android.graphics.Canvas
 import org.hindusaints.kiosk.content.Archive
+import org.hindusaints.kiosk.content.Guest
 import org.hindusaints.kiosk.content.Saint
 import org.hindusaints.kiosk.core.Anim
 import org.hindusaints.kiosk.core.Grip
 import org.hindusaints.kiosk.stage.Origin
+import org.hindusaints.kiosk.stage.Stop
 import kotlin.math.floor
 import kotlin.math.sin
 
@@ -50,6 +52,19 @@ abstract class Arrangement(protected val gallery: Gallery) {
     /** About to appear. */
     open fun begin() {}
     open fun step() {}
+
+    /** Shows the part of it the visitor went to, or came back to. */
+    open fun show(stop: Stop.Gallery) {}
+
+    /** The finger that slid over the crowd lifted from this saint. False when that should open the page. */
+    open fun choose(saint: Saint) = false
+
+    /** Somebody wants to know where this saint is. */
+    open fun point(saint: Saint) {}
+    open fun point(guest: Guest) {}
+
+    /** The language has changed. Whatever is `spoken` changes by itself. */
+    open fun speak() {}
 
     /** Below the stamps, and above them. */
     open fun under(canvas: Canvas) {}

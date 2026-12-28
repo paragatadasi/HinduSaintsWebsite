@@ -1,0 +1,19 @@
+.link {
+  text-decoration: underline;
+  text-decoration-color: var(--accent);
+  text-decoration-thickness: var(--hairline);
+  text-underline-offset: 0.2em;
+  transition: color var(--quick);
+}
+
+@media (hover: hover) {
+  .link:hover {
+    color: var(--accent);
+  }
+}
+
+/* After a title, or whatever else is not a plain word (out-link.tsx). */
+.link > svg {
+  display: inline;
+  margin-left: 0.3em;
+}

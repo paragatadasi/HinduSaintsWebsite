@@ -1,0 +1,70 @@
+/* Four fill the page on a laptop, and the next one shows that there are more. */
+.poster {
+  display: grid;
+  width: 72cqw;
+}
+
+.around {
+  display: grid;
+  gap: var(--space-7);
+}
+
+.column,
+.lines {
+  display: grid;
+  align-content: start;
+  gap: var(--space-5);
+}
+
+.lines {
+  text-wrap: balance;
+}
+
+@media (width >= 720px) {
+  .poster {
+    width: calc((100cqw - 2 * var(--gap-cards)) / 3);
+  }
+
+  .around {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-8) var(--gap-cards);
+  }
+}
+
+/* A column is a third of the page, also where there are fewer: all of them begin at the left, below the row of posters. */
+@media (width >= 1080px) {
+  .poster {
+    width: calc((100cqw - 3 * var(--gap-cards)) / 4);
+  }
+
+  .around {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* Beside a film there is less room, for all of it. */
+@media (width >= 720px) {
+  .poster.beside {
+    width: 62cqw;
+  }
+
+  .around.beside {
+    --size-thumb: var(--size-medallion);
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 14em), 1fr));
+  }
+
+  /* Who is in it stands on the left, and the two others below each other on the right. */
+  .around.beside:has(> :nth-child(3)) {
+    grid-template-rows: auto 1fr;
+  }
+
+  .around.beside > :first-child:nth-last-child(3) {
+    grid-row: span 2;
+  }
+}
+
+@media (width >= 1080px) {
+  .poster.beside {
+    width: calc((100cqw + var(--gutter) - 2 * var(--gap-cards)) / 2.3);
+  }
+}

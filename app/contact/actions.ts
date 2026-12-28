@@ -2,9 +2,9 @@
 
 import { headers } from "next/headers";
 import { z } from "zod";
-import { db } from "@/lib/db";
 import { resolveFeedbackContext } from "@/lib/feedback-context";
 import { isFeedbackRateLimited } from "@/lib/feedback-rate-limit";
+import { feedbackNoteSchema, findFeedbackReference, saveFeedback } from "@/lib/feedback-submission";
 
 export type FeedbackFormState = {
   message: string;
@@ -12,27 +12,7 @@ export type FeedbackFormState = {
   status: "idle" | "success" | "error";
 };
 
-const feedbackSchema = z.object({
-  submissionKey: z.string().uuid(),
-  category: z.enum([
-    "comment_testimony",
-    "correction",
-    "source_citation",
-    "name_spelling",
-    "missing_information",
-    "technical_issue",
-    "other"
-  ]),
-  name: z.string().trim().max(120).optional(),
-  replyTo: z.string().trim().email().max(254).optional(),
-  message: z.string().trim().min(1, "Share a note before sending.").max(5000),
-  supportingSourceUrl: z.string().trim().url().max(1000).optional().refine(
-    (value) => !value || value.startsWith("https://") || value.startsWith("http://"),
-    "Supporting source must use http or https."
-  ),
-  pagePath: z.string().trim().max(500).optional(),
-  entityType: z.enum(["saint", "tradition", "place"]).optional(),
-  entitySlug: z.string().trim().max(200).optional(),
+const feedbackSchema = feedbackNoteSchema.extend({
   company: z.string().max(0).optional(),
   privacyPolicyAcknowledged: z.literal("accepted", {
     errorMap: () => ({ message: "Please acknowledge the Privacy Policy before sending." })
@@ -64,15 +44,12 @@ export async function sendFeedback(
     };
   }
 
-  const existingSubmission = await db.feedbackSubmission.findUnique({
-    where: { submissionKey: parsed.data.submissionKey },
-    select: { id: true }
-  });
-  if (existingSubmission) {
+  const existingReference = await findFeedbackReference(parsed.data.submissionKey);
+  if (existingReference) {
     return {
       status: "success",
       message: "Thank you. Your feedback was received by the editorial team.",
-      reference: existingSubmission.id.slice(-8).toUpperCase()
+      reference: existingReference
     };
   }
 
@@ -92,29 +69,10 @@ export async function sendFeedback(
   });
 
   try {
-    const submission = await db.feedbackSubmission.upsert({
-      where: { submissionKey: feedback.submissionKey },
-      update: {},
-      create: {
-        submissionKey: feedback.submissionKey,
-        category: feedback.category,
-        message: feedback.message,
-        supportingSourceUrl: feedback.supportingSourceUrl,
-        submitterName: feedback.name,
-        submitterEmail: feedback.replyTo,
-        pagePath: context?.pagePath,
-        pageTitle: context?.pageTitle,
-        entityType: context?.entityType,
-        entityId: context?.entityId,
-        entitySlug: context?.entitySlug
-      },
-      select: { id: true }
-    });
-
     return {
       status: "success",
       message: "Thank you. Your feedback was received by the editorial team.",
-      reference: submission.id.slice(-8).toUpperCase()
+      reference: await saveFeedback(feedback, context)
     };
   } catch (error) {
     console.error("Feedback submission failed", error);

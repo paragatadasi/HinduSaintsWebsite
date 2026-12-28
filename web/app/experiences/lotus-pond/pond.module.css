@@ -1,0 +1,282 @@
+/* The water fills the page below the header. Everything lies in one cell of a grid, one on top of the other. */
+.pond {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  min-height: max(14 * var(--size-touch), 100 * var(--svh) - var(--height-header));
+  overflow: clip;
+  container-type: inline-size;
+  text-align: center;
+  /* By day the lights of the evening are faint. */
+  --strength: 0.8;
+}
+
+.pond > * {
+  grid-area: 1 / 1;
+}
+
+.water,
+.water > span {
+  position: absolute;
+  inset: 0;
+}
+
+.water {
+  z-index: -1;
+}
+
+.wide {
+  display: none;
+}
+
+/* The painting is there twice, once from each of its edges, so its corners are there on every screen. In the open water one goes over into the other. */
+.tall + .tall {
+  mask-image: linear-gradient(transparent 42%, black 58%);
+}
+
+.wide + .wide {
+  mask-image: linear-gradient(90deg, transparent 42%, black 58%);
+}
+
+/* ---------------------------------------------------------------- the words */
+
+.name,
+.call {
+  z-index: 2;
+  display: grid;
+  justify-items: center;
+  pointer-events: none;
+  /* The colour of the water around the letters keeps them clear of its lines. */
+  text-shadow: 0 0 0.6em var(--surface), 0 0 0.25em var(--surface);
+}
+
+.name {
+  align-self: start;
+  gap: var(--space-1);
+  margin-top: calc(11 * var(--svh));
+}
+
+.call {
+  align-self: end;
+  padding-bottom: var(--space-4);
+}
+
+.call button {
+  pointer-events: auto;
+}
+
+/* On a phone two ways reach as far as the painted leaves. They fade where the words are. */
+.ways {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0 var(--space-4);
+}
+
+.ways::before {
+  content: "";
+  position: absolute;
+  inset: -10% -14%;
+  z-index: -1;
+  background: radial-gradient(closest-side, var(--surface) 62%, transparent);
+}
+
+/* ---------------------------------------------------------------- the lilies */
+
+.lilies {
+  position: absolute;
+  inset: 27% 5% 19%;
+  z-index: 1;
+}
+
+.leaf,
+.flower {
+  position: absolute;
+  top: calc(1% * var(--tall-y));
+  left: calc(1% * var(--tall-x));
+}
+
+.leaf {
+  width: calc(15cqw * var(--near));
+  translate: -50% -50%;
+  opacity: 0.82;
+}
+
+.flower {
+  --size: calc(20cqw * var(--near));
+  z-index: var(--layer);
+}
+
+/* A finger needs less than the whole flower, and its neighbour is close. */
+.flower > a {
+  position: absolute;
+  display: block;
+  width: calc(0.6 * var(--size));
+  min-width: var(--size-touch);
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  border-radius: var(--round);
+}
+
+.flower > a:active {
+  opacity: 1;
+}
+
+.flower > a > span {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: var(--size);
+  translate: -50% -66%;
+}
+
+@media (hover: hover) {
+  .flower:hover {
+    z-index: 200;
+  }
+}
+
+.flower:focus-within {
+  z-index: 200;
+}
+
+@media (width >= 720px) and (orientation: landscape) {
+  .wide {
+    display: block;
+  }
+
+  .tall {
+    display: none;
+  }
+
+  .name {
+    margin-top: var(--space-7);
+  }
+
+  .ways {
+    gap: 0 var(--space-5);
+  }
+
+  .ways::before {
+    content: none;
+  }
+
+  .lilies {
+    inset: 23% 12% 19%;
+  }
+
+  .leaf,
+  .flower {
+    top: calc(1% * var(--wide-y));
+    left: calc(1% * var(--wide-x));
+  }
+
+  .leaf {
+    width: calc(8.4cqw * var(--near));
+  }
+
+  .flower {
+    --size: calc(clamp(1.9 * var(--size-touch), 10.2cqw, 1.7 * var(--size-sun)) * var(--near));
+  }
+}
+
+/* The leaves drift, and the flowers come one after the other. */
+@media (prefers-reduced-motion: no-preference) {
+  .leaf {
+    animation: drift calc(10.5 * var(--slow)) ease-in-out calc(-1 * var(--late) * var(--slow)) infinite alternate;
+  }
+
+  /* On the way into the pond they come with their petals (arrival.ts). */
+  .lilies > :not([data-sown]) > .flower {
+    animation: arrive calc(1.45 * var(--slow)) var(--settle) calc(var(--after) * 1ms) backwards;
+  }
+}
+
+@keyframes drift {
+  from {
+    transform: translate(-2%, 1%);
+  }
+
+  to {
+    transform: translate(4%, -2%);
+  }
+}
+
+@keyframes arrive {
+  from {
+    opacity: 0;
+    scale: 0.5;
+  }
+}
+
+/* ---------------------------------------------------------------- finding a name */
+
+.name,
+.lilies,
+.call {
+  transition: opacity var(--calm);
+}
+
+.pond[data-finding] > :is(.name, .lilies, .call) {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.names {
+  z-index: 3;
+  display: grid;
+  align-content: start;
+  justify-items: center;
+  gap: var(--space-3);
+  padding-block: var(--space-6) var(--space-8);
+  animation: appear var(--calm) ease-out;
+}
+
+/* A veil of light over the water, so names can be read on it. */
+.names::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(rgb(from var(--raised) r g b / 0.68), rgb(from var(--raised) r g b / 0.84));
+}
+
+/* Browsers from before 2024 cannot thin a colour out. */
+@supports not (color: rgb(from black r g b)) {
+  .names::before {
+    background: var(--raised);
+  }
+}
+
+.field {
+  width: min(100%, var(--width-cover) + var(--size-sun));
+  margin-block: var(--space-2) var(--space-3);
+}
+
+.names > ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--width-cover) - var(--size-touch)), 1fr));
+  gap: 0 var(--space-6);
+  width: 100%;
+}
+
+.names > ul a {
+  display: grid;
+  place-content: center;
+  min-height: calc(1.15 * var(--size-touch));
+  border-top: var(--hairline) solid var(--line);
+  transition: color var(--quick);
+}
+
+@media (hover: hover) {
+  .names > ul a:hover {
+    color: var(--accent);
+  }
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+}

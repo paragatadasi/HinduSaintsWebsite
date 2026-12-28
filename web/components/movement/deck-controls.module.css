@@ -1,0 +1,14 @@
+.controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  /* On the narrowest phones "271 / 271" stands beside it. */
+  gap: min(var(--space-5), 8.7vw - 1.55em);
+}
+
+.counter {
+  min-width: 4.4em;
+  text-align: center;
+  white-space: nowrap;
+  color: var(--quiet);
+}

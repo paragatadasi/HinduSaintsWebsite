@@ -1,0 +1,61 @@
+/*
+ * One answer for everything printed that opens something. The sheet comes forward from the wall, its picture comes closer
+ * inside of it, and a sun rises at its foot. Under a finger the sheet gives way again, and there is a light where it is
+ * touched. --up, --press, --forward and --closer come from the link around it (styles/base.css).
+ */
+
+/* It grows from its middle, so its edge never leaves the pointer, and lies over its neighbours. */
+.forward {
+  position: relative;
+  z-index: calc(2 * var(--up));
+  scale: var(--forward);
+  box-shadow: 0 calc(0.95em * var(--up)) calc(1.8em * var(--up)) -0.35em rgb(from var(--shade) r g b / calc(0.52 * var(--up)));
+  transition: scale var(--quick) var(--settle), box-shadow var(--quick);
+}
+
+.forward:active {
+  opacity: 1;
+}
+
+.answer {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+/* --x and --y are where somebody touches it (components/frame/answers-hand.tsx). */
+.answer::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at var(--x, 50%) var(--y, 40%), rgb(from var(--on-sun) r g b / 0.32), transparent 62%);
+  opacity: var(--press);
+  transition: opacity var(--quick);
+}
+
+.answer::after {
+  content: "";
+  position: absolute;
+  right: 8%;
+  bottom: 0;
+  width: 23%;
+  aspect-ratio: 1;
+  border-radius: var(--round);
+  background: radial-gradient(circle at 34% 30%, color-mix(in srgb, var(--sunrise) 86%, var(--on-sun)), var(--sunrise) 74%);
+  translate: 0 calc(106% - 58% * var(--up));
+  transition: translate var(--calm) var(--settle);
+}
+
+/* Without movement the sun is there at once, and everything else stays where it is. */
+@media (prefers-reduced-motion: reduce) {
+  .forward {
+    scale: none;
+  }
+
+  .answer::after {
+    translate: 0 48%;
+    opacity: var(--up);
+  }
+}

@@ -1,0 +1,36 @@
+/* The sheet on which a picture grows until it is the page (way-in.ts). It lies below the header, and whatever is touched is touched on the page. */
+.sheet {
+  position: fixed;
+  inset: var(--height-header) 0 0;
+  z-index: var(--layer-ribbon);
+  overflow: clip;
+  contain: strict;
+  pointer-events: none;
+}
+
+.mat,
+.frame,
+.over {
+  position: absolute;
+  inset: 0;
+}
+
+/* Paper around the picture, until that fills the room. */
+.mat {
+  background-color: var(--surface);
+}
+
+.frame {
+  isolation: isolate;
+}
+
+.piece {
+  position: absolute;
+  will-change: transform;
+}
+
+/* The window of the panorama brings its own ground, which would lie over everything else. */
+.piece > [data-ground],
+.over > * > [data-ground] {
+  background: none;
+}

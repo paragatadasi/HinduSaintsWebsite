@@ -1,0 +1,140 @@
+.name,
+.caption {
+  display: grid;
+  gap: var(--space-5);
+}
+
+.words {
+  display: grid;
+  gap: var(--space-5);
+}
+
+/* Beside the film it needs no second one. */
+.sign {
+  display: none;
+}
+
+/* On a phone the film has the whole screen (components/pictures/film.module.css), and the text comes up over it. */
+@media (width < 720px) {
+  /* The film stays where it is until the text about it ends. Then both go on together. */
+  .side {
+    position: sticky;
+    top: var(--height-header);
+    margin-bottom: var(--hairline);
+  }
+
+  /* It covers the film by a hair and ends a hair below it, so nothing of the film shines through between the text and what follows. */
+  .words {
+    position: relative;
+    z-index: var(--layer-raised);
+    margin-top: calc(-1 * var(--hairline));
+    padding: var(--space-7) var(--gutter) 0;
+  }
+
+  /* While it plays, the film covers the header, and the mark of a draft as well, which would lie on its controls. */
+  .watch:has([data-begun]) .side {
+    top: 0;
+    z-index: calc(var(--layer-notice) + 1);
+  }
+
+  .watch:has([data-begun]) .words {
+    z-index: calc(var(--layer-notice) + 2);
+  }
+
+  /* Until then its title lies on the still. It brings the shade it is read on, and goes up with the text. */
+  .watch:not(:has([data-begun])) .name {
+    --quiet: var(--on-sun);
+    position: absolute;
+    inset: auto 0 100%;
+    align-content: end;
+    gap: var(--space-3);
+    min-height: calc(0.58 * (100 * var(--svh) - var(--height-header)));
+    padding: 0 var(--gutter) var(--space-6);
+    background: linear-gradient(transparent, rgb(from var(--shade) r g b / 0.42) 34%, rgb(from var(--shade) r g b / 0.86));
+    color: var(--on-sun);
+    pointer-events: none;
+  }
+
+  .watch:not(:has([data-begun])) .sign {
+    display: block;
+    margin-bottom: var(--space-2);
+  }
+}
+
+/* On everything wider the page has two sides, and the film stays in sight for as long as there is something beside it. */
+@media (width >= 720px) {
+  .watch {
+    display: grid;
+    grid-template: auto 1fr / minmax(0, 43fr) minmax(0, 57fr);
+  }
+
+  .first {
+    display: contents;
+  }
+
+  /* Its colour goes down to where both sides end. */
+  .side {
+    grid-row: 1 / -1;
+    background-color: var(--pale);
+  }
+
+  .stay {
+    --tall: calc(100 * var(--svh) - var(--height-header));
+    --air: clamp(var(--space-4), min(5 * var(--svh), 3.2vw), var(--space-8));
+    /* The film is as large as it can be in the proportions it was made in. --air is the least there is around it. */
+    --wide: min(100cqw - 2 * var(--air), (var(--tall) - 2 * var(--air)) * var(--ratio));
+    /* What the keyboard finds has its ring on the pale side. */
+    --around: var(--shade);
+    position: sticky;
+    top: var(--height-header);
+    container-type: inline-size;
+    isolation: isolate;
+    display: grid;
+    place-items: center;
+    height: var(--tall);
+    overflow: clip;
+  }
+
+  .film {
+    width: var(--wide);
+  }
+
+  /* A large plain sun in the colour of the poster comes up behind the film, from the foot of its side, as at the end of About. */
+  .stay::before {
+    content: "";
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    z-index: -1;
+    width: min(100cqw, 1.3 * var(--tall));
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background-color: var(--surface);
+    translate: -50% -42%;
+  }
+
+  .words {
+    align-content: start;
+    padding: clamp(var(--space-7), 13 * var(--svh), 1.2 * var(--space-10)) var(--gutter) 0;
+  }
+
+  .words > * {
+    max-width: var(--width-reading);
+  }
+
+  .around {
+    --to-edge: var(--gutter);
+    --type-chapter: var(--type-heading);
+    grid-column: 2;
+    min-width: 0;
+  }
+}
+
+/* Browsers from before 2024 cannot thin a colour out. */
+@supports not (color: rgb(from black r g b)) {
+  @media (width < 720px) {
+    .watch:not(:has([data-begun])) .name {
+      background: linear-gradient(transparent, var(--shade));
+    }
+  }
+}

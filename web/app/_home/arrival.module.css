@@ -1,0 +1,87 @@
+/* In front of everything, and nothing waits for it. */
+.arrival {
+  position: fixed;
+  inset: 0;
+  z-index: var(--layer-notice);
+  background-color: var(--surface);
+  animation: clear var(--calm) var(--turn) calc(1.25 * var(--slow)) both;
+}
+
+.arrival:not([hidden]) {
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: var(--space-5);
+}
+
+/* It comes up from behind the name, and its light goes out in two rings. */
+.sun {
+  position: relative;
+  width: calc(0.3 * var(--size-sun));
+  aspect-ratio: 1;
+  border-radius: var(--round);
+  background-color: var(--sun);
+  animation: rise var(--slow) var(--settle) both;
+}
+
+.sun::before,
+.sun::after {
+  content: "";
+  position: absolute;
+  inset: -25%;
+  border: var(--hairline) solid var(--sun);
+  border-radius: inherit;
+  animation: shine calc(1.5 * var(--slow)) ease-out both;
+}
+
+.sun::after {
+  animation-delay: calc(0.4 * var(--calm));
+}
+
+.name {
+  animation: appear calc(0.6 * var(--slow)) ease-in-out both;
+}
+
+.skip {
+  position: absolute;
+  right: var(--gutter);
+  bottom: var(--space-6);
+}
+
+@keyframes clear {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes rise {
+  from {
+    translate: 0 160%;
+    scale: 0.12;
+  }
+}
+
+@keyframes shine {
+  from {
+    opacity: 0.5;
+    scale: 0.63;
+  }
+
+  to {
+    opacity: 0;
+    scale: 3.4;
+  }
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    translate: 0 0.1em;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .arrival:not([hidden]) {
+    display: none;
+  }
+}

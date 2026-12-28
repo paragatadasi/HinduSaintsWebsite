@@ -3,17 +3,19 @@ package org.hindusaints.kiosk.scene
 import android.graphics.Canvas
 import android.graphics.Paint
 import android.graphics.RectF
+import org.hindusaints.kiosk.R
 import org.hindusaints.kiosk.content.Post
 import org.hindusaints.kiosk.core.Frame
 import org.hindusaints.kiosk.core.Grip
-import org.hindusaints.kiosk.core.Heading
 import org.hindusaints.kiosk.core.Palette
 import org.hindusaints.kiosk.core.Screen
 import org.hindusaints.kiosk.core.Scroll
 import org.hindusaints.kiosk.core.Spring
 import org.hindusaints.kiosk.core.TextBlock
 import org.hindusaints.kiosk.core.Type
+import org.hindusaints.kiosk.core.Words
 import org.hindusaints.kiosk.core.drawTextRight
+import org.hindusaints.kiosk.core.fit
 import org.hindusaints.kiosk.core.withAlpha
 import org.hindusaints.kiosk.image.Look
 import org.hindusaints.kiosk.stage.Cinema
@@ -33,7 +35,7 @@ class ShelfScene(stage: Stage, private val shelf: Stop.Shelf, from: Origin?) : S
     private val picture = Picture()
     private val area = RectF()
     private val paint = Paint(Paint.ANTI_ALIAS_FLAG)
-    private val title = Heading("Posts")
+    private val title = Words.heading(R.string.posts)
     private val hint = Type.serif(29f, Palette.SOFT)
     private val date = Type.italic(27f, Palette.SOFT)
     private val month = Type.italic(58f)
@@ -83,7 +85,8 @@ class ShelfScene(stage: Stage, private val shelf: Stop.Shelf, from: Origin?) : S
         canvas.translate(0f, -up)
         if (up < TOP) {
             title.draw(canvas, Screen.EDGE, 142f, 1f)
-            canvas.drawText("${posts.size} posts from @hindu_saints, newest first", Screen.EDGE + 2f, 190f, hint)
+            val said = Words.count(R.plurals.posts_line, posts.size)
+            canvas.drawText(said, Screen.EDGE + 2f, 190f, hint.fit(said, Screen.WIDTH - 2 * Screen.EDGE, 29f))
         }
         val first = (((up - TOP) / PITCH_Y).toInt() * ACROSS).coerceAtLeast(0)
         val last = ((((up + high - TOP) / PITCH_Y).toInt() + 1) * ACROSS).coerceAtMost(posts.size)

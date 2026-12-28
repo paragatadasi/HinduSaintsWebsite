@@ -1,0 +1,23 @@
+.entry {
+  display: grid;
+  grid-template-columns: var(--size-thumb) minmax(0, 1fr);
+  align-items: center;
+  gap: var(--space-5);
+  padding-top: var(--space-5);
+  border-top: var(--hairline) solid var(--line);
+}
+
+.words {
+  display: grid;
+  gap: var(--space-1);
+}
+
+.entry strong {
+  transition: color var(--quick);
+}
+
+@media (hover: hover) {
+  .entry:hover strong {
+    color: var(--accent);
+  }
+}

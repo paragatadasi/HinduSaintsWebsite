@@ -1,0 +1,22 @@
+.crop {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: var(--ratio);
+  overflow: hidden;
+  filter: var(--print, none);
+}
+
+.round {
+  border-radius: var(--round);
+}
+
+/* The window (--x --y --w --h, fractions of the picture) fills the crop. */
+.picture {
+  position: absolute;
+  top: calc(-100% * var(--y) / var(--h));
+  left: calc(-100% * var(--x) / var(--w));
+  width: calc(100% / var(--w));
+  max-width: none;
+  height: calc(100% / var(--h));
+}

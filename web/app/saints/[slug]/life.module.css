@@ -1,0 +1,14 @@
+.parts {
+  display: grid;
+  gap: var(--space-7);
+}
+
+.short > div {
+  font: var(--type-lead);
+}
+
+/* A saying at the end leaves the line below it to the sources. */
+.parts > figure:last-child {
+  padding-bottom: 0;
+  border-bottom: 0;
+}

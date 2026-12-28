@@ -1,0 +1,20 @@
+{
+  "about": "What the website's feed does not say about traditions yet. `traditions` adds members, each with a reason. `same` names a tradition that belongs to another one, so its members stand there. Once an entry is made in the CMS, it can go from here.",
+  "same": {
+    "sri-sampradaya": "sri-vaishnava"
+  },
+  "traditions": [
+    {
+      "id": "ramakrishna-order",
+      "name": "Ramakrishna Order",
+      "saints": {
+        "sri-paramahansa-ramakrishna-2": "on the new website’s page of this tradition",
+        "sri-sarada-devi": "on the new website’s page of this tradition",
+        "sri-swami-vivekananda": "on the new website’s page of this tradition",
+        "swami-brahmananda": "on the new website’s page of this tradition",
+        "sri-mahendranath-gupta": "on the new website’s page of this tradition",
+        "sri-lakshmi-mani-devi": "on the new website’s page of this tradition"
+      }
+    }
+  ]
+}

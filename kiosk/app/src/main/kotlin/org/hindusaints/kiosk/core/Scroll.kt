@@ -5,6 +5,7 @@ import android.content.Context
 import android.graphics.Canvas
 import android.graphics.RenderNode
 import android.os.Build
+import android.view.ViewConfiguration
 import android.widget.EdgeEffect
 import android.widget.OverScroller
 import kotlin.math.abs
@@ -16,6 +17,7 @@ import kotlin.math.roundToInt
  */
 class Scroll(context: Context, private val sideways: Boolean = false) {
     private val scroller = OverScroller(context)
+    private val density = context.resources.displayMetrics.density
     private val before = EdgeEffect(context)
     private val after = EdgeEffect(context)
     private var held = false
@@ -58,6 +60,9 @@ class Scroll(context: Context, private val sideways: Boolean = false) {
 
     fun release(velocity: Float) {
         letGo()
+        // Android takes the screen for a phone. On a tall one the same hand passes far fewer pixels, so a
+        // page would hardly glide. This makes it glide as far on every screen, whatever density it reports.
+        scroller.setFriction(ViewConfiguration.getScrollFriction() * GLIDES * Screen.scale / density)
         scroller.fling(pixels(position), 0, (velocity * Screen.scale).roundToInt(), 0, 0, pixels(max), 0, 0)
     }
 
@@ -165,5 +170,8 @@ class Scroll(context: Context, private val sideways: Boolean = false) {
     private companion object {
         val STRETCHES = Build.VERSION.SDK_INT >= 31
         const val GLIDE = 420
+
+        /** How much of the usual friction a page has. */
+        const val GLIDES = 0.6f
     }
 }

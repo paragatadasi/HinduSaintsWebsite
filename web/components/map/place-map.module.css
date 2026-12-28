@@ -1,0 +1,32 @@
+.map {
+  position: relative;
+  display: block;
+  aspect-ratio: 9 / 10;
+}
+
+.map > svg {
+  position: absolute;
+  inset: 0;
+  overflow: visible;
+}
+
+.other {
+  fill: var(--quiet);
+  opacity: 0.6;
+}
+
+.spot {
+  fill: var(--accent);
+}
+
+.sun {
+  fill: color-mix(in srgb, var(--accent) 22%, transparent);
+  stroke: var(--accent);
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: scale var(--calm) var(--settle);
+}
+
+.map[data-pointed] .sun {
+  scale: 1.18;
+}

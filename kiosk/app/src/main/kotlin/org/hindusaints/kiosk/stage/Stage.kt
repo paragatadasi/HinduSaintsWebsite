@@ -16,11 +16,13 @@ import org.hindusaints.kiosk.core.Align
 import org.hindusaints.kiosk.core.Anim
 import org.hindusaints.kiosk.core.Frame
 import org.hindusaints.kiosk.core.Grip
+import org.hindusaints.kiosk.core.Language
 import org.hindusaints.kiosk.core.Palette
 import org.hindusaints.kiosk.core.Screen
 import org.hindusaints.kiosk.core.TextBlock
 import org.hindusaints.kiosk.core.Touches
 import org.hindusaints.kiosk.core.Type
+import org.hindusaints.kiosk.core.Words
 import org.hindusaints.kiosk.gallery.Gallery
 import org.hindusaints.kiosk.image.Art
 import org.hindusaints.kiosk.image.Atlas
@@ -28,9 +30,9 @@ import org.hindusaints.kiosk.image.Cover
 import org.hindusaints.kiosk.image.Covers
 import org.hindusaints.kiosk.image.Images
 import org.hindusaints.kiosk.image.Look
+import org.hindusaints.kiosk.scene.PostScene
 import org.hindusaints.kiosk.scene.SaintScene
 import org.hindusaints.kiosk.scene.ShelfScene
-import org.hindusaints.kiosk.scene.PostScene
 
 /**
  * The one view of the app. It holds the gallery, the pages in front of it and the dock, and paints
@@ -50,6 +52,7 @@ class Stage(context: Context, val images: Images, val art: Art, val cinema: Cine
     private val touches = Touches(::pick)
     private val pause = Pause(this)
     private val pull = Pull(this)
+    val languages = Languages(this)
 
     /** Nobody is here; one cover after the other fills the screen. */
     var resting = true
@@ -58,10 +61,21 @@ class Stage(context: Context, val images: Images, val art: Art, val cinema: Cine
     /** Seconds without a touch before the screen asks, and then rests. */
     var patience = 90
 
+    /** The language every visit begins in. */
+    var native = Language.ENGLISH
+        set(value) {
+            field = value
+            if (resting) speak(value)
+        }
+
     private var touchedAt = SystemClock.elapsedRealtime()
 
     /** Somebody has begun, or the screen has come to rest. Rest is the moment to swap in new content. */
     var onVisitor: (Boolean) -> Unit = {}
+
+    /** The question whether somebody is still here has come, or has been answered. */
+    var onQuestion: (Boolean) -> Unit = {}
+    val asking get() = pause.asking
 
     /** Staff have held the lower left corner. */
     var onStaff: () -> Unit = {}
@@ -73,6 +87,9 @@ class Stage(context: Context, val images: Images, val art: Art, val cinema: Cine
             field = value
             if (resting && archive != null) shade()
         }
+
+    /** The screen is black for the night, and nobody is here. */
+    val dark get() = night && resting && curtain.target == 1f && !curtain.running && swap == null
 
     /** The website a phone is sent to. */
     var site = ""
@@ -113,13 +130,13 @@ class Stage(context: Context, val images: Images, val art: Art, val cinema: Cine
             dock.show(archive)
             shade()
         }
-        if (this.archive == null) put() else {
+        if (this.archive == null || pause.covers) put() else {
             swap = put
             curtain.to(1f, 700f)
         }
     }
 
-    private fun shade() = if (night && resting) curtain.to(1f, 4000f) else curtain.to(0f, 900f)
+    private fun shade() = if (night && resting) curtain.to(1f, DUSK) else curtain.to(0f, 900f)
 
     // ---- Going places ----
 
@@ -134,6 +151,7 @@ class Stage(context: Context, val images: Images, val art: Art, val cinema: Cine
         dock.follow()
         if (stop is Stop.Gallery) {
             gallery.arrange(stop.view)
+            gallery.point(stop)
             clear()
             return
         }
@@ -142,17 +160,25 @@ class Stage(context: Context, val images: Images, val art: Art, val cinema: Cine
     }
 
     fun back() {
+        if (languages.hide()) return
         val stop = trail.back() ?: return
         ripples.clear(Screen.dockTop)
         dock.follow()
         val leaving = front
         if (stop is Stop.Gallery) {
-            gallery.arrange(stop.view)
+            lookAgain(stop)
             clear()
             return
         }
         val behind = behind(stop)
         leaving?.leave(behind.place(leaving.stop))
+    }
+
+    /** Back in the same arrangement, everything is as the visitor left it. */
+    private fun lookAgain(stop: Stop.Gallery, instantly: Boolean = false) {
+        val left = gallery.view != stop.view
+        gallery.arrange(stop.view, instantly)
+        if (left) gallery.point(stop) else gallery.show(stop)
     }
 
     /** What the visitor returns to is already there when the page in front of it leaves. */
@@ -168,7 +194,7 @@ class Stage(context: Context, val images: Images, val art: Art, val cinema: Cine
     fun peek() {
         when (val stop = trail.previous) {
             null -> Unit
-            is Stop.Gallery -> gallery.arrange(stop.view, instantly = true)
+            is Stop.Gallery -> lookAgain(stop, instantly = true)
             else -> behind(stop)
         }
     }
@@ -194,6 +220,24 @@ class Stage(context: Context, val images: Images, val art: Art, val cinema: Cine
         }
     }
 
+    /** Everything says the same in another language. The visitor stays exactly where they are. */
+    fun speak(language: Language) {
+        if (language == Words.language) return
+        Words.use(language)
+        val archive = archive ?: return
+        images.reprint(archive.saints.filter { Words.translates(it.dates) }.map { it.id })
+        gallery.speak()
+        ripples.clear(Screen.height)
+        val stop = front?.stop
+        if (stop != null) {
+            pull.letGo()
+            cinema.stop()
+            scenes.clear()
+            scenes.add(scene(stop, null).also { it.appearAtOnce() })
+        }
+        Frame.wake()
+    }
+
     private fun scene(stop: Stop, from: Origin?): Scene = when (stop) {
         is Stop.Person -> SaintScene(this, stop, from)
         is Stop.Reading -> PostScene(this, stop, from)
@@ -206,6 +250,7 @@ class Stage(context: Context, val images: Images, val art: Art, val cinema: Cine
     fun begin() {
         touchedAt = SystemClock.elapsedRealtime()
         resting = false
+        pause.hurry()
         if (night) shade()
         gallery.rest.to(0f)
         onVisitor(true)
@@ -214,15 +259,20 @@ class Stage(context: Context, val images: Images, val art: Art, val cinema: Cine
     fun rest() {
         if (resting) return
         resting = true
-        pause.hide()
+        languages.hide()
         touches.cancel()
         trail.forget()
         dock.follow()
-        gallery.arrange(View.HOME)
-        clear()
-        gallery.rest.to(1f)
+        // Behind the paper of the question everything is put away at once, and nobody sees the last page again.
+        ripples.clear(Screen.height)
+        scenes.clear()
+        gallery.sleep()
+        speak(native)
         images.trim()
-        if (night) shade()
+        if (night) {
+            shade()
+            pause.fade(DUSK)
+        } else pause.open()
         onVisitor(false)
     }
 
@@ -236,7 +286,12 @@ class Stage(context: Context, val images: Images, val art: Art, val cinema: Cine
             quiet > patience + Pause.SECONDS -> rest()
             quiet > patience -> {
                 cinema.stop()
-                pause.show(quiet - patience)
+                gallery.expect()
+                if (pause.show(quiet - patience)) {
+                    onQuestion(true)
+                    // The next look is up to a second late, and the sun must not be gone that long.
+                    postDelayed(::watch, ((patience + Pause.SECONDS - quiet) * 1000).toLong() + 20)
+                }
             }
         }
     }
@@ -259,13 +314,21 @@ class Stage(context: Context, val images: Images, val art: Art, val cinema: Cine
             return null
         }
         if (archive == null || swap != null) return null
-        if (pause.hide()) return null
+        if (pause.hide()) {
+            onQuestion(false)
+            return null
+        }
         if (resting) {
             begin()
             return gallery.awaken(x, y)
         }
         if (gallery.rest.value > 0.4f) return null
-        if (y >= Screen.dockTop - 4f) return dock.grip(x, y)
+        front?.takeIf { it.full > 0.5f }?.let { return it.grip(x, y) }
+        if (y >= Screen.dockTop - 4f) {
+            if (languages.hide()) return null
+            return dock.grip(x, y)
+        }
+        if (languages.open) return languages.grip(x, y)
         val front = front ?: return gallery.grip(x, y)
         if (front.open.value < 0.6f) return null
         return pull.edge(x, y, front) ?: front.grip(x, y)
@@ -277,7 +340,7 @@ class Stage(context: Context, val images: Images, val art: Art, val cinema: Cine
     /** Android's own Back gesture, from the start to the end of the swipe. */
     fun backStarted(left: Boolean) {
         val front = front
-        if (front != null && !resting) pull.start(front, if (left) 1f else -1f)
+        if (front != null && !resting && !languages.open) pull.start(front, if (left) 1f else -1f)
     }
 
     fun backMoved(progress: Float) = pull.follow(progress)
@@ -306,7 +369,7 @@ class Stage(context: Context, val images: Images, val art: Art, val cinema: Cine
             swap = null
             it()
         }
-        if (night && resting && curtain.target == 1f && !curtain.running && swap == null) {
+        if (dark) {
             // Black, and nothing to do until morning or the next touch.
             canvas.drawColor(BLACK)
             if (Frame.end() == Frame.Next.SOON) postInvalidateOnAnimation() else Frame.rest()
@@ -334,7 +397,8 @@ class Stage(context: Context, val images: Images, val art: Art, val cinema: Cine
         }
         // A film ends with its page, however the visitor leaves it.
         if (cinema.owner != null && cinema.owner !== front) post { if (cinema.owner !== this.front) cinema.stop() }
-        dock.draw(canvas, 1f - gallery.rest.value)
+        languages.draw(canvas)
+        dock.draw(canvas, (1f - gallery.rest.value) * (1f - (scenes.lastOrNull()?.full ?: 0f)))
         ripples.draw(canvas)
         pause.draw(canvas)
 
@@ -373,6 +437,9 @@ class Stage(context: Context, val images: Images, val art: Art, val cinema: Cine
         /** The corner for staff, below the dock where visitors have no reason to rest a finger. */
         const val CORNER = 110f
         const val HOLD = 3000L
+
+        /** How long the resting screen takes to turn black for the night. */
+        const val DUSK = 4000f
         const val BLACK = 0xFF000000.toInt()
     }
 }

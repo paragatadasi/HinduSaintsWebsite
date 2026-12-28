@@ -28,6 +28,9 @@ class Touches(private val pick: (x: Float, y: Float) -> Grip?) {
         var x = startX
         var y = startY
         var dragging = false
+
+        /** When it last moved. */
+        var movedAt = 0L
         val tracker: VelocityTracker = VelocityTracker.obtain()
     }
 
@@ -79,8 +82,9 @@ class Touches(private val pick: (x: Float, y: Float) -> Grip?) {
 
     private fun up(event: MotionEvent, index: Int) {
         val finger = fingers.remove(event.getPointerId(index)) ?: return
-        finger.track(event, index)
         if (finger.dragging) {
+            // The lift itself is no movement. Counted as one, it would take up to a third of the speed away.
+            if (event.eventTime - finger.movedAt > STOOD_STILL) finger.tracker.clear()
             finger.tracker.computeCurrentVelocity(1000, FASTEST)
             finger.grip.release(finger.tracker.xVelocity, finger.tracker.yVelocity)
         } else {
@@ -92,14 +96,24 @@ class Touches(private val pick: (x: Float, y: Float) -> Grip?) {
 
     /** The tracker follows a single finger, so each one gets its own events. */
     private fun Finger.track(event: MotionEvent, index: Int) {
-        val own = MotionEvent.obtain(event.downTime, event.eventTime, MotionEvent.ACTION_MOVE, (event.getX(index) - Screen.margin) / Screen.scale, event.getY(index) / Screen.scale, 0)
+        // A slow tablet reports several positions at once, and the earlier ones say how fast the finger is.
+        for (past in 0 until event.historySize) track(event.getHistoricalEventTime(past), event.getHistoricalX(index, past), event.getHistoricalY(index, past))
+        track(event.eventTime, event.getX(index), event.getY(index))
+    }
+
+    private fun Finger.track(time: Long, x: Float, y: Float) {
+        val own = MotionEvent.obtain(time, time, MotionEvent.ACTION_MOVE, (x - Screen.margin) / Screen.scale, y / Screen.scale, 0)
         tracker.addMovement(own)
         own.recycle()
+        movedAt = time
     }
 
     private companion object {
         /** Infrared frames report a fingertip a few millimetres off as it lands and lifts. */
         const val SLOP = 22f
         const val FASTEST = 9000f
+
+        /** Whoever holds still this long before lifting did not mean to throw. Android's lists wait as long. */
+        const val STOOD_STILL = 40L
     }
 }

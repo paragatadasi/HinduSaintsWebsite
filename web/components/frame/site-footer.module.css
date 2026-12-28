@@ -1,0 +1,76 @@
+/* It ends above the cookie notice, so its last line can be reached while that is there. */
+.footer {
+  padding: var(--space-8) var(--page-edge) max(var(--space-6), env(safe-area-inset-bottom));
+  border-top: var(--hairline) solid var(--line);
+  border-bottom: var(--notice, 0) solid transparent;
+}
+
+.top,
+.ways {
+  display: grid;
+  gap: var(--space-7) var(--space-6);
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.36em;
+  min-height: var(--size-touch);
+  white-space: nowrap;
+  font: var(--type-heading);
+  letter-spacing: -0.045em;
+}
+
+.mark {
+  width: 1.36em;
+  color: var(--accent);
+}
+
+.name p {
+  max-width: 34ch;
+  margin-top: var(--space-3);
+}
+
+.ways {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.ways h2 {
+  margin-bottom: var(--space-1);
+}
+
+.legal {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 var(--space-6);
+  margin-top: var(--space-7);
+  padding-top: var(--space-3);
+  border-top: var(--hairline) solid var(--line);
+}
+
+/* On a phone the company has a line of its own, and its two links stand below it. */
+.legal p {
+  flex-basis: 100%;
+}
+
+@media (width >= 720px) {
+  .ways {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .legal p {
+    flex-basis: auto;
+  }
+}
+
+@media (width >= 1080px) {
+  .top {
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 2fr);
+    gap: var(--space-9);
+  }
+
+  .name p {
+    max-width: 25ch;
+  }
+}

@@ -76,6 +76,7 @@ class Gallery(val stage: Stage) {
             View.TIME to Time(this),
             View.PLACES to Places(this),
             View.TRADITIONS to Traditions(this),
+            archive.sky?.let { View.CONSTELLATION to Constellation(this, it) },
             archive.museum?.let { View.MUSEUM to Rooms(this, it) },
             View.FIND to Find(this)
         ).toMap()
@@ -96,6 +97,36 @@ class Gallery(val stage: Stage) {
         for (saint in spots.indices) if (instantly) snap(saint) else move(saint, TRAVEL, next.delay(saint))
         lens = 0f
         under = -1
+    }
+
+    /** Fetches the first cover of the resting screen before it is needed. True when it is there. */
+    fun expect() = home.expect()
+
+    /** The resting screen, at once. */
+    fun sleep() {
+        arrange(View.HOME, instantly = true)
+        previous = null
+        home.sleep()
+        rest.set(1f)
+    }
+
+    private val home get() = arrangements.getValue(View.HOME) as Wheel
+
+    /** Shows whom somebody was looking for there. */
+    fun point(stop: Stop.Gallery) {
+        show(stop)
+        stop.saint?.let { current?.point(it) }
+        stop.guest?.let { current?.point(it) }
+    }
+
+    fun show(stop: Stop.Gallery) {
+        current?.show(stop)
+    }
+
+    /** Everything stays where it is and says the same in another language. */
+    fun speak() {
+        arrangements.values.forEach { it.speak() }
+        Frame.wake()
     }
 
     /** Throws the cards at home as a visitor would. */
@@ -281,7 +312,7 @@ class Gallery(val stage: Stage) {
 
         private fun choose() {
             val saint = archive.saints.getOrNull(under) ?: return
-            open(saint, callout.origin() ?: origin(saint))
+            if (current?.choose(saint) != true) open(saint, callout.origin() ?: origin(saint))
             callout.vanish()
             fingerDown = false
             under = -1

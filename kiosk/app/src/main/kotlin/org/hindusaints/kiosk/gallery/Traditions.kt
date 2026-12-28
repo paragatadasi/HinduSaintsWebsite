@@ -3,21 +3,23 @@ package org.hindusaints.kiosk.gallery
 import android.graphics.Canvas
 import android.graphics.Paint
 import android.graphics.RectF
+import org.hindusaints.kiosk.R
 import org.hindusaints.kiosk.content.Saint
 import org.hindusaints.kiosk.core.Align
 import org.hindusaints.kiosk.core.Frame
 import org.hindusaints.kiosk.core.Grip
-import org.hindusaints.kiosk.core.Heading
 import org.hindusaints.kiosk.core.Palette
 import org.hindusaints.kiosk.core.Screen
 import org.hindusaints.kiosk.core.Scroll
 import org.hindusaints.kiosk.core.Spring
 import org.hindusaints.kiosk.core.TextBlock
 import org.hindusaints.kiosk.core.Type
+import org.hindusaints.kiosk.core.Words
+import org.hindusaints.kiosk.core.fittingText
+import org.hindusaints.kiosk.core.spoken
 import org.hindusaints.kiosk.core.withAlpha
 import org.hindusaints.kiosk.image.Atlas
 import org.hindusaints.kiosk.image.Cover
-import kotlin.math.abs
 import kotlin.math.max
 
 /** A numbered list of traditions beside a hand of covers: the saints of the one that is chosen. */
@@ -26,7 +28,9 @@ class Traditions(gallery: Gallery) : Arrangement(gallery) {
         val leaning = TextBlock(name, Type.italic(36.5f, Palette.CLAY), NAME, 3, lineSpacing = 1.02f)
         val upright = TextBlock(leaning.broken, Type.serif(36.5f), NAME + 60f, 3, lineSpacing = 1.02f)
         val height = max(94f, upright.height + 46f)
-        val era = era(saints)?.let { TextBlock(it, Type.italic(36f, Palette.CLAY), ERA, 2, Align.CENTRE, 1.12f) }
+        private val span = span(saints)
+        private val lived by spoken { fittingText(span?.let { Words.centuries.era(it.first, it.second) }.orEmpty(), ERA, 36f, 26f, 2, Align.CENTRE, 1.12f) { Type.italic(it, Palette.CLAY) } }
+        val era get() = if (span == null) null else lived
     }
 
     private val rows = ArrayList<Row>()
@@ -37,7 +41,7 @@ class Traditions(gallery: Gallery) : Arrangement(gallery) {
     /** The covers arrive with a small step to the side when another tradition is chosen. */
     private val arrive = Spring(0f, 15f, 0.002f)
 
-    private val title = Heading("Traditions")
+    private val title by spoken { Words.heading(R.string.traditions) }
     private val number = Type.italic(29f)
     private val pager = Type.serif(40f)
     private val line = Paint()
@@ -168,17 +172,10 @@ class Traditions(gallery: Gallery) : Arrangement(gallery) {
         private const val NAME = 318f
         private const val ERA = 420f
 
-        /** When the saints of a tradition lived, as far as the archive knows. */
-        fun era(saints: List<Saint>): String? {
-            val centuries = saints.mapNotNull { it.century }.sorted()
-            if (centuries.size < 2) return null
-            fun named(century: Int) = "${abs(century)}${Time.ordinal(abs(century))}"
-            val (first, last) = centuries.first() to centuries.last()
-            return when {
-                first == last -> "All in the\n${named(first)} century" + if (first < 0) " BCE" else ""
-                first < 0 -> "From the ${named(first)} century BCE\nto the ${named(last)} century" + if (last < 0) " BCE" else ""
-                else -> "From the ${named(first)}\nto the ${named(last)} century"
-            }
+        /** The first and the last century of the saints of a tradition, as far as the archive knows. */
+        fun span(saints: List<Saint>): Pair<Int, Int>? {
+            val centuries = saints.mapNotNull { it.century }
+            return if (centuries.size < 2) null else centuries.min() to centuries.max()
         }
     }
 }

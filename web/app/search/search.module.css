@@ -1,0 +1,74 @@
+.waiting {
+  min-height: calc(60 * var(--svh));
+}
+
+.beginning {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-7);
+}
+
+/* Six people in one glance, also on a phone. */
+.faces {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--gap-wall);
+}
+
+.part {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.ways {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--space-6);
+}
+
+.centred {
+  justify-content: center;
+}
+
+.line {
+  display: grid;
+  align-content: center;
+  gap: 0 var(--space-6);
+  padding-block: var(--space-3);
+  border-top: var(--hairline) solid var(--line);
+}
+
+.line strong {
+  transition: color var(--quick);
+}
+
+@media (hover: hover) {
+  .line:hover strong {
+    color: var(--accent);
+  }
+}
+
+.excerpt {
+  max-width: var(--width-reading);
+}
+
+.more {
+  padding-top: var(--space-5);
+  border-top: var(--hairline) solid var(--line);
+}
+
+@media (width >= 720px) {
+  .faces {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+
+  .line {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: baseline;
+    padding-block: var(--space-4);
+  }
+
+  .excerpt {
+    grid-column: 1;
+  }
+}

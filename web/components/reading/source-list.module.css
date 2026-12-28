@@ -1,0 +1,30 @@
+.frame {
+  border-block: var(--hairline) solid var(--line);
+}
+
+.box {
+  position: relative;
+  max-height: min(56 * var(--svh), 0.72 * var(--width-reading));
+  overflow-y: auto;
+  scroll-behavior: smooth;
+  scrollbar-width: thin;
+  scrollbar-color: var(--line) transparent;
+}
+
+/* The last line in sight fades, so everybody sees that the list goes on. */
+.box[data-more] {
+  mask-image: linear-gradient(black calc(100% - 3em), transparent);
+}
+
+.foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-top: var(--hairline) solid var(--line);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .box {
+    scroll-behavior: auto;
+  }
+}

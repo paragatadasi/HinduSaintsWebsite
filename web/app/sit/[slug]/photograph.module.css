@@ -1,0 +1,5 @@
+.print {
+  position: absolute;
+  inset: 0;
+  filter: var(--ink);
+}

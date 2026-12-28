@@ -1,0 +1,130 @@
+/*
+ * A pitch is the way from one face to the next, and all measures of the crowd follow from it. On a phone seven stand beside
+ * each other and the page scrolls. On a laptop they are as small as the museum's, so that all centuries are seen at once.
+ * Behind each face is some air, 0.08 of a pitch. Behind the last one of a line it lies outside, so a full line ends exactly
+ * where the page ends.
+ */
+.centuries {
+  --pitch: clamp(var(--size-touch), 99.99cqw / 6.92, 1.25 * var(--size-touch));
+  /* How many columns the name of a century needs, also where only one face stands below it. */
+  --words: 1;
+
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4) var(--pitch);
+  margin-right: calc(-0.08 * var(--pitch));
+}
+
+.century {
+  flex: none;
+  padding-top: var(--space-1);
+}
+
+.century[data-early] {
+  --words: 2;
+}
+
+/*
+ * One line above each row, as wide as the crowd. Every century draws it, so in one row several lie on each other: a line
+ * that lets something through would get darker there.
+ */
+.century::before {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  height: var(--hairline);
+  margin-top: calc(-1 * var(--space-1));
+  background-color: color-mix(in srgb, var(--text) 15%, var(--surface));
+}
+
+/* In a century with many people its name stays in sight. */
+.name {
+  position: sticky;
+  top: var(--height-header);
+  z-index: 1;
+  padding-block: var(--space-1);
+  background-color: var(--surface);
+  white-space: nowrap;
+}
+
+/* 15th: the ending is small and stands high, and the line stays as close as it was. */
+.ending {
+  position: relative;
+  top: -0.5em;
+  margin-left: 0.06em;
+  font-size: max(0.56em, var(--least));
+  line-height: 0;
+}
+
+.name em,
+.era {
+  color: var(--quiet);
+}
+
+.faces {
+  display: flex;
+  flex-wrap: wrap;
+  width: min(100cqw + 0.08 * var(--pitch), max(var(--count), var(--words)) * var(--pitch));
+}
+
+/* The faces stand so close that every point between them belongs to one. The air is inside the links. */
+.face {
+  --print: grayscale(1) sepia(0.14);
+
+  position: relative;
+  display: block;
+  width: var(--pitch);
+  padding: 0 calc(0.08 * var(--pitch)) calc(0.08 * var(--pitch)) 0;
+}
+
+.face:active {
+  opacity: 1;
+}
+
+/* Whoever is in the lens lies over the names of the centuries, and the one who is meant over everybody. */
+.face[data-near] {
+  z-index: 2;
+}
+
+[data-moving] .face[data-near] {
+  will-change: transform;
+}
+
+.face[data-held] {
+  z-index: 3;
+}
+
+.face[data-held],
+.face[data-met] {
+  --print: var(--ink);
+}
+
+.face:focus-visible {
+  outline-offset: calc(-1 * var(--stroke));
+}
+
+@media (width >= 720px) {
+  .centuries {
+    --pitch: max(var(--size-touch), 99.99cqw / 15.92);
+  }
+}
+
+@media (width >= 1080px) {
+  .centuries {
+    --pitch: max(0.7 * var(--size-touch), 99.99cqw / 35.92);
+    --words: 2;
+
+    row-gap: var(--space-3);
+  }
+
+  .century[data-early] {
+    --words: 3;
+  }
+}
+
+/* A laptop that can be touched has faces for a finger. */
+@media (width >= 1080px) and (any-pointer: coarse) {
+  .centuries {
+    --pitch: max(var(--size-touch), 99.99cqw / 35.92);
+  }
+}

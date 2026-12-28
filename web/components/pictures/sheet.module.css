@@ -1,0 +1,182 @@
+/*
+ * The sheet covers and posters are printed on: a picture that sinks into the ground, and words on the calm part below.
+ * Every length is a part of the sheet's own width (cqw), so one sheet works as a thumbnail and as a whole screen. The
+ * proportions are those of the museum's covers, five wide and six high. A poster is higher (poster.module.css).
+ */
+
+/* What a kind of sheet may set for itself. ":where" weighs nothing, so its own values win in every order. */
+:where(.sheet) {
+  --shape: 5 / 6;
+  --border: 8.8cqw;
+  /* Where the picture begins, where it starts to sink into the ground, and over which length. */
+  --from: 0cqw;
+  --fade-from: 63.6cqw;
+  --fade-over: 30cqw;
+  /* How much of the ground lies above the picture, behind the small line, and how far down it reaches. */
+  --veil: 0.8;
+  --veil-over: 21cqw;
+}
+
+:where(.sheet[data-ground="parchment"]) {
+  --veil: 0.9;
+}
+
+/* A name of three lines begins higher, so the picture sinks sooner. */
+:where(.sheet:has(.line:nth-child(3))) {
+  --fade-from: 57cqw;
+}
+
+.sheet {
+  container-type: inline-size;
+  /* Picture, fades and words lie on each other in this order: 0, 1, 2. */
+  isolation: isolate;
+  position: relative;
+  display: block;
+  aspect-ratio: var(--shape);
+  overflow: hidden;
+  /* The outline of a focused sheet stands off a little, so it shows on every picture. */
+  outline-offset: 0.25em;
+}
+
+.picture {
+  position: absolute;
+  /* A very close portrait moves up, so the name never lies on a mouth. */
+  inset: calc(var(--from) - var(--lift, 0) * 100cqw) 0 auto;
+  scale: var(--closer, 1);
+  transform-origin: 50% 32%;
+  transition: scale var(--calm) var(--settle);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .picture {
+    scale: none;
+  }
+}
+
+/* The picture sinks into the ground below, and a little above, where the small line needs a calm place. */
+.sheet::before,
+.sheet::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  --clear: transparent;
+  --thin: color-mix(in srgb, var(--surface) 15.6%, transparent);
+  --half: color-mix(in srgb, var(--surface) 50%, transparent);
+  --full: color-mix(in srgb, var(--surface) 84.4%, transparent);
+}
+
+/* Browsers from before 2023 cannot mix colours. There the ground comes in fewer steps, and a name is as easy to read. */
+@supports not (color: color-mix(in srgb, black, black)) {
+  .sheet::before,
+  .sheet::after {
+    --thin: transparent;
+    --half: var(--surface);
+    --full: var(--surface);
+  }
+}
+
+.sheet::before {
+  top: var(--from);
+  bottom: auto;
+  height: var(--veil-over);
+  opacity: var(--veil);
+  background: linear-gradient(to top, var(--clear), var(--thin), var(--half), var(--full), var(--surface));
+}
+
+.sheet::after {
+  top: var(--fade-from);
+  background: linear-gradient(
+    var(--clear) 0,
+    var(--thin) calc(0.25 * var(--fade-over)),
+    var(--half) calc(0.5 * var(--fade-over)),
+    var(--full) calc(0.75 * var(--fade-over)),
+    var(--surface) var(--fade-over)
+  );
+}
+
+.words {
+  position: absolute;
+  inset-inline: var(--border);
+  z-index: 2;
+  bottom: 7.4cqw;
+  display: grid;
+  gap: 3.6cqw;
+}
+
+.title {
+  /* --size is the largest type in which the longest line still fits, as a part of the width. */
+  font-size: max(calc(var(--size) * 100cqw), var(--least));
+  line-height: 1;
+  letter-spacing: -0.035em;
+}
+
+.line {
+  display: block;
+  white-space: nowrap;
+}
+
+.foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5em;
+  font-size: max(5.4cqw, var(--least));
+  line-height: 1.2;
+}
+
+.foot svg[data-name="play"] {
+  margin-right: 0.2em;
+}
+
+.arrow {
+  display: grid;
+  font-size: 9cqw;
+}
+
+/* In front of a deck a cover stays where it is, and its arrow goes ahead. */
+.arrow svg {
+  translate: calc(0.35em * var(--up, 0));
+  transition: translate var(--quick) var(--settle);
+}
+
+/* What a touch leads to is underlined: the years of a life, the promise of a poster. */
+.foot > :first-child,
+.promise {
+  text-decoration: underline transparent;
+  text-decoration-thickness: var(--hairline);
+  text-underline-offset: 0.26em;
+  transition: text-decoration-color var(--quick);
+}
+
+.sheet:is([data-pointed], [data-pressed], :focus-visible) :is(.foot > :first-child, .promise) {
+  text-decoration-color: currentColor;
+}
+
+/* What only the cover in front of a deck shows. */
+.ahead {
+  opacity: 0;
+  transition: opacity var(--calm);
+}
+
+[data-front="true"] .ahead {
+  opacity: 1;
+}
+
+/* The covers on the right of a fan lie half under the one before them. Their words move out from there. */
+[data-front] .words {
+  transform-origin: 0 100%;
+  translate: calc(var(--aside, 0) * 8cqw);
+  scale: calc(1 - 0.1 * var(--aside, 0));
+}
+
+/* Somebody without a portrait gets a cover, too. */
+.blank {
+  position: absolute;
+  inset: 24cqw 0 auto;
+  display: grid;
+  justify-content: center;
+  font-size: 24cqw;
+  color: var(--accent);
+  opacity: 0.55;
+}

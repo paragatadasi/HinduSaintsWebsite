@@ -19,6 +19,12 @@ test("links published saints and only names the others", () => {
   ]);
 });
 
+test("says the shelf of a published saint", () => {
+  assert.deepEqual(project([at("a", "1", { current: { kind: "vitrine", code: "1", shelf: "b " } }), at("b", "1", { current: { kind: "vitrine", code: "1", shelf: "C" } })])[0].saints, [
+    { id: "saint-a", name: "Saint A", shelf: "B" }, { name: "Saint B" }
+  ]);
+});
+
 test("leaves out whatever nobody confirmed on the spot", () => {
   assert.deepEqual(project([
     at("a", "1", { currentBasis: "source" }), at("a", "1", { current: { kind: "table", code: "staging-area" } }), at("a", "1", { current: null }),

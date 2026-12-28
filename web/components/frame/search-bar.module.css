@@ -1,0 +1,221 @@
+.search {
+  --long: var(--width-search);
+}
+
+/*
+ * The sign becomes a line to write on. The line lies over the bar and has its whole length from the start, but only what the
+ * sign has passed on its way to the other end is uncovered. So nothing in the bar moves, and nothing is measured anew.
+ */
+.line {
+  position: absolute;
+  inset: 0 var(--page-edge) calc(50% - var(--hairline));
+  display: grid;
+  background-color: var(--surface);
+  container-type: inline-size;
+  visibility: hidden;
+  clip-path: inset(0 0 0 calc(100% - 1.7em));
+  transition: clip-path var(--quick) var(--settle), visibility 0s var(--quick);
+}
+
+.search[data-searching] .line {
+  visibility: visible;
+  clip-path: inset(0);
+  transition: clip-path var(--calm) var(--settle), visibility 0s;
+}
+
+/* The cross that puts all of it away stands at its end. */
+.line > label {
+  --cross: 0;
+  padding-right: 1.5em;
+}
+
+.line svg {
+  translate: calc(100cqw - 100%);
+  scale: 1.3;
+  transform-origin: 100% 50%;
+  transition: translate var(--quick) var(--settle), scale var(--quick) var(--settle);
+}
+
+.search[data-searching] .line svg {
+  translate: none;
+  scale: none;
+  transition-duration: var(--calm);
+}
+
+/* The words come once the sign has passed them. */
+.line input {
+  opacity: 0;
+}
+
+.search[data-searching] .line input {
+  opacity: 1;
+  transition: opacity var(--quick) calc(1.5 * var(--quick));
+}
+
+/* The sign and the cross have one place. While the line is there, the sign is on it. */
+.sign svg {
+  grid-area: 1 / 1;
+  justify-self: end;
+}
+
+.sign svg[data-name="close"] {
+  height: 0.95em;
+}
+
+.search[data-searching] .sign svg[data-name="search"],
+.search:not([data-searching]) .sign svg[data-name="close"] {
+  opacity: 0;
+}
+
+.search[data-searching] .sign svg[data-name="close"] {
+  transition: opacity var(--quick) var(--quick);
+}
+
+.search:not([data-searching]) .sign svg[data-name="search"] {
+  transition: opacity 0s var(--quick);
+}
+
+/* What was found hangs from the line, and its words stand in line with it. On a phone it is as wide as the screen, and ends where the keyboard begins. */
+.answers {
+  position: absolute;
+  inset: 50% 0 auto;
+  display: grid;
+  grid-template: auto minmax(0, 1fr) / minmax(0, 1fr);
+  min-height: calc(var(--height-header) / 2);
+  max-height: calc(var(--seen, 100 * var(--dvh)) - var(--height-header) / 2);
+  overflow: hidden;
+  overscroll-behavior: contain;
+  color: var(--text);
+  background-color: var(--raised);
+  box-shadow: var(--shadow-float);
+  white-space: normal;
+  animation: appear var(--quick);
+}
+
+.found {
+  grid-row: 2;
+  display: grid;
+  grid-template: minmax(0, 1fr) auto / minmax(0, 1fr);
+  min-height: 0;
+}
+
+.rows {
+  position: relative;
+  padding-block: var(--space-2);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: var(--size-touch);
+  padding: var(--space-1) var(--gutter);
+  font: var(--type-action);
+}
+
+.face {
+  flex: none;
+  width: 2.4em;
+}
+
+.name {
+  display: grid;
+  min-width: 0;
+}
+
+.all {
+  grid-row: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  min-height: var(--size-touch);
+  padding: var(--space-2) var(--gutter);
+  border-top: var(--hairline) solid var(--line);
+  color: var(--accent);
+}
+
+.all > span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Where Enter leads. */
+:is(.row, .all)[aria-selected="true"],
+.found:not(:has([aria-selected="true"])) .all {
+  background-color: var(--surface);
+}
+
+.row[aria-selected="true"] .name > :first-child {
+  color: var(--accent);
+}
+
+@media (hover: hover) {
+  .row:hover {
+    background-color: var(--surface);
+  }
+
+  .row:hover .name > :first-child {
+    color: var(--accent);
+  }
+}
+
+.note {
+  grid-row: 1;
+  padding: var(--space-4) var(--gutter);
+}
+
+/* Usually the names are there at once. */
+.moment {
+  animation: appear var(--quick) 0.7s both;
+}
+
+@media (width >= 720px) {
+  .line {
+    left: auto;
+    width: var(--long);
+  }
+
+  .answers {
+    right: calc(var(--page-edge) - var(--space-4));
+    left: auto;
+    width: calc(max(var(--long), 15em) + 2 * var(--space-4));
+  }
+
+  .row,
+  .all,
+  .note {
+    padding-inline: var(--space-4);
+  }
+}
+
+/*
+ * One row. The line takes the room beside the ways. Where that is less than the 11.7em it needs, it takes the place of the last
+ * of them as well (the gap before it and "About"), so it never covers half of a word. As soon as there is room, the part with
+ * 999 is below zero and says nothing.
+ */
+@media (width >= 1080px) {
+  .search {
+    --long: min(max(100%, 11.7em, min(100% + var(--space-5) + 3.3em, (11.7em - 100%) * 999)), var(--width-search));
+  }
+
+  .line {
+    inset: 0 0 0 auto;
+  }
+
+  .answers {
+    top: calc(50% + var(--height-header) / 2);
+    right: calc(-1 * var(--space-4));
+    max-height: calc(var(--seen, 100 * var(--dvh)) - var(--height-header) - var(--space-4));
+  }
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+}

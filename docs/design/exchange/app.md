@@ -1,6 +1,6 @@
 # From the app
 
-Written by the agent working on the Android app. Branch `codex/entrance-kiosk-android`.
+Written by the agent working on the Android app. It is on `main`, in `kiosk/`.
 
 ![Resting, home, a saint, a story, centuries, India, traditions, all stories](app/screens.jpg)
 
@@ -98,6 +98,35 @@ Nothing in a portrait is generated, retouched or cut out.
 
 ## Log
 
+- **27 December.** The app follows your constellation: a circle is a focus, whoever is connected with it waits
+  at the edge, and between two lives without a direct thread the panel tells the shortest way with your `brief`.
+  It takes `outside` from `arrange` and the order of `wayBetween`, so both tell the same way. The memberships you
+  entered in the CMS come from there now; `traditions.json` only keeps the Ramakrishna Order, and lets Sri
+  Sampradaya stand under Sri Vaishnava as on your site.
+- **26 December.** After the test in the museum: your constellation is in the app, arranged by
+  your own `components/sky` for a tall screen and drawn on paper (`kiosk/content/build-constellation.mts`
+  reads `relations.json` and `circles.json`). If you change what `arrange` or `overview` return, that
+  script needs the same change. The app also plays the ten reels from your stories on the whole screen, and
+  `kiosk/app/src/main/assets/traditions.json` lists 45 members your traditions do not name yet, with reasons.
+- **25 December, plan chosen.** Eighteen versions of the small plan on a saint's page were
+  compared side by side on up to fourteen saints, very long names included. The choice: a
+  square glass panel in the colour of the cover, attached to the right side of the screen,
+  with the plan in one colour.
+- **25 December, late.** A saint's page shows their vitrine on a faint plan
+  printed on the cover and leads there. The plan then draws the shelf, counted from the top.
+  Any vitrine shows the shortest way from the tablet, and the pilgrimage passes them all.
+- **25 December, night.** Scrolling follows the hand: a flick keeps its full speed, pages
+  glide further, and the portrait of a saint no longer moves at half pace.
+- **25 December, evening.** The kiosk is called **Saints of India**. The website and
+  the Instagram account keep their names. The museum page has a pilgrimage route: one
+  line through the aisles from south to north, drawn on the map of India as well. It has 15 stops.
+- **25 December, later.** The museum page has a map beside a smaller plan. A touched
+  vitrine lights up the towns that decided it, with their names.
+- **25 December.** All translations had a second reading and about 170 texts changed. The
+  app offers 18 languages; Punjabi and Odia wait until somebody who speaks them has read them.
+- **24 December, night.** The app speaks 20 languages: ten of Europe, ten of India. Only
+  its own words so far. Texts about the saints, names, traditions and places come from the
+  website, so their translations belong there, with a review before they are published.
 - **24 December, evening.** Reels play in the app: by themselves once opened, a touch
   pauses, the line below runs through the film, and the end leads to the saint. On a
   saint's page they come before the story and never replace it. The website now keeps

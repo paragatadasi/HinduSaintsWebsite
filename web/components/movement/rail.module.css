@@ -1,0 +1,45 @@
+.shelf {
+  container-type: inline-size;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-5);
+}
+
+/* A finger needs none. */
+.arrows {
+  display: none;
+}
+
+/* It begins below its title and goes on to both edges of the screen. --edge is how far they are from the text. A column says how far its own are: --to-edge. */
+.rail {
+  --edge: var(--to-edge, calc((100vw - 100cqw) / 2));
+  display: flex;
+  gap: var(--gap-cards);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x proximity;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+  /* It cuts off whatever leaves it. This keeps the shadow of a sheet that comes forward. */
+  padding: var(--space-4) var(--edge) var(--space-6);
+  margin: calc(-1 * var(--space-4)) calc(-1 * var(--edge)) calc(-1 * var(--space-6));
+  scroll-padding-inline: var(--edge);
+}
+
+.rail > li {
+  flex: none;
+  scroll-snap-align: start;
+}
+
+@media (width >= 720px) {
+  .arrows:not([hidden]) {
+    display: flex;
+    gap: var(--space-2);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rail {
+    scroll-behavior: auto;
+  }
+}

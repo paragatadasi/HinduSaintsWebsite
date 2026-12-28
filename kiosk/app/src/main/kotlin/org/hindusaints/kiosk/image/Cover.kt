@@ -14,6 +14,7 @@ import android.graphics.Shader
 import org.hindusaints.kiosk.content.Saint
 import org.hindusaints.kiosk.core.Palette
 import org.hindusaints.kiosk.core.Type
+import org.hindusaints.kiosk.core.Words
 import org.hindusaints.kiosk.core.mix
 import org.hindusaints.kiosk.core.withAlpha
 import kotlin.math.abs
@@ -167,7 +168,9 @@ class Cover(val saint: Saint, val print: Print, face: FloatArray?) {
     }
 
     private val over = (saint.places.firstOrNull()?.name ?: saint.traditions.firstOrNull()?.name).orEmpty().substringBefore(',').uppercase()
-    val dates = saint.dates.orEmpty()
+    /** Where the dates end on the sheet. */
+    val datesEnd get() = SIDE + Tools.mine.small.measureText(dates)
+    val dates get() = Words.dates(saint.dates.orEmpty())
     private val lines: List<String>
     private val size: Float
 
@@ -175,6 +178,12 @@ class Cover(val saint: Saint, val print: Print, face: FloatArray?) {
         val (split, type) = arrange(saint.name)
         lines = split
         size = type
+    }
+
+    /** Below this, no line of the name reaches further to the right than [x]. */
+    fun nameFoot(x: Float): Float {
+        val last = lines.indices.lastOrNull { index -> NAME + Tools.mine.type(size, index == lines.size - 1 && index > 0).measureText(lines[index]) > x } ?: return 0f
+        return TITLE - (lines.size - 1 - last) * size + 0.27f * size
     }
 
     /** The upper edge of the name on the sheet. */
@@ -234,15 +243,32 @@ class Cover(val saint: Saint, val print: Print, face: FloatArray?) {
         paint.colorFilter = print.filter
         canvas.drawBitmap(portrait, null, area, paint)
         paint.colorFilter = null
-        if (close >= 1f) return
+        if (close < 1f) drawVeils(canvas, area.bottom, rest, alpha * (1f - close))
+    }
+
+    /** What lets the picture sink into the colour of the cover, below and at the top. [bottom] is where the picture ends. */
+    private fun drawVeils(canvas: Canvas, bottom: Float, rest: Float, alpha: Float) {
+        val tools = Tools.mine
         val from = mix(0.606f, 0.84f, rest) * WIDE
         val until = mix(0.906f, 1.18f, rest) * WIDE
         // A little further than the picture. Where both ended together, a line would shine through.
-        tools.fade(canvas, ground, from, until, max(area.bottom + 3f, until), alpha * (1f - close))
+        tools.fade(canvas, ground, from, until, max(bottom + 3f, until), alpha)
         // The line in capitals needs a calm ground. Without one the picture may reach the top.
         val veil = if (over.isEmpty()) 0.4f else if (ground.dark) 0.8f else 0.9f
-        tools.fade(canvas, ground, 0.235f * WIDE, 0f, 0f, alpha * (1f - close) * veil)
+        tools.fade(canvas, ground, 0.235f * WIDE, 0f, 0f, alpha * veil)
     }
+
+    /** The same on the resting screen, down to its lower edge, when something else was drawn over the picture. */
+    fun drawRestingVeils(canvas: Canvas, high: Float, alpha: Float) {
+        canvas.save()
+        // The picture reaches past the cover on both sides, which shows as soon as it draws back.
+        canvas.scale(1.15f, 1f, WIDE / 2, 0f)
+        drawVeils(canvas, high, 1f, alpha)
+        canvas.restore()
+    }
+
+    /** Where the picture lies on the resting screen, once it has come as close as it does. */
+    fun placeResting(area: RectF) = place(area, 0f, 1f, 1f)
 
     private fun place(area: RectF, close: Float, rest: Float, breath: Float) {
         val more = (0.08f + 0.05f * breath) * rest

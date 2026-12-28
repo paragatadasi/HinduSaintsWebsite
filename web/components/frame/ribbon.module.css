@@ -1,0 +1,146 @@
+/* Leaves the window in the moment the ribbon reaches the header. */
+.start {
+  translate: 0 calc(-1 * var(--height-header));
+}
+
+.ribbon {
+  position: sticky;
+  top: var(--height-header);
+  z-index: var(--layer-ribbon);
+  height: var(--height-ribbon);
+  border-bottom: var(--hairline) solid var(--line);
+  background-color: var(--surface);
+}
+
+/*
+ * Whose parts these are, while the opening is out of sight. On a phone the parts need the whole width, so the name takes the
+ * place of their drawings. The words stay where they are, and the ribbon as high as it is.
+ */
+.name {
+  position: absolute;
+  inset: 0 var(--page-edge) 38%;
+  display: grid;
+  align-items: center;
+  container-type: inline-size;
+  opacity: 0;
+  visibility: hidden;
+  translate: 0 0.35em;
+  transition: opacity var(--quick), translate var(--calm) var(--settle), visibility var(--quick);
+}
+
+/* A long name becomes a little smaller before it is cut, or goes on in a second line. */
+.name > span {
+  overflow: hidden;
+  font-size: clamp(0.78em, 100cqw / var(--whole), 1em);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.ribbon[data-pinned] .name {
+  opacity: 1;
+  visibility: visible;
+  translate: none;
+}
+
+/* Each part is as wide as its word, and what is left lies evenly between them. */
+.parts {
+  display: grid;
+  grid-template-columns: repeat(var(--parts), auto);
+  justify-content: space-around;
+  height: 100%;
+  padding-inline: var(--gap-wall);
+}
+
+/* All five fit on the narrowest phone. */
+@media (width < 720px) {
+  .parts {
+    font-size: min(1em, 3.9vw);
+  }
+}
+
+.part {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25em;
+  height: 100%;
+  min-width: var(--size-touch);
+  /* It stands above the line that a focused link is scrolled to. The page would move up to show what is in sight. */
+  scroll-margin-top: calc(-1 * var(--clear));
+  transition: color var(--quick);
+}
+
+.part svg {
+  height: 1.7em;
+  transition: opacity var(--quick);
+}
+
+@media (width < 1080px) {
+  .ribbon[data-pinned] .part svg {
+    opacity: 0;
+  }
+}
+
+.part[aria-current] {
+  color: var(--accent);
+}
+
+@media (hover: hover) {
+  .part:hover {
+    color: var(--accent);
+  }
+}
+
+.part[aria-current]::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 calc(-1 * var(--hairline));
+  width: min(100%, 8em);
+  margin-inline: auto;
+  border-bottom: var(--stroke) solid var(--accent);
+}
+
+/* The end of every part but the first, so nobody has to go up to the ribbon again. */
+.back {
+  display: grid;
+  place-items: center;
+  padding: var(--space-5) var(--gutter);
+  border-top: var(--hairline) solid var(--line);
+}
+
+/* From here on there is room for the name beside the parts, which stay in the middle of the page. */
+@media (width >= 1080px) {
+  .ribbon {
+    display: grid;
+    grid-template-columns: minmax(13.5%, 1fr) minmax(auto, calc(0.46 * var(--width-page))) minmax(13.5%, 1fr);
+    padding-inline: var(--page-edge);
+  }
+
+  .name {
+    position: static;
+    padding-right: var(--space-3);
+  }
+
+  .name > span {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    /* Never larger than its longest word allows. That is measured for a title, which stands closer. */
+    font-size: min(clamp(0.78em, 100cqw / var(--whole), 1em), 100cqw / (1.08 * var(--widest)));
+    line-height: 1.14;
+    white-space: normal;
+    text-wrap: balance;
+  }
+
+  .parts {
+    grid-column: 2;
+    padding-inline: 0;
+  }
+
+  .part {
+    flex-direction: row;
+    gap: 0.75em;
+  }
+}

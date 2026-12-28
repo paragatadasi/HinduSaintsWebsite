@@ -1,0 +1,65 @@
+/* One below the other on a phone, with a line between them. On a tablet two stand beside each other. On a laptop each is as wide as its words, and all of them begin on the left. */
+.others {
+  display: grid;
+  padding-block: var(--space-4) var(--space-6);
+}
+
+.others > li + li {
+  border-top: var(--hairline) solid var(--line);
+}
+
+.door {
+  display: grid;
+  gap: var(--space-1);
+  padding-block: var(--space-4);
+  transition: color var(--quick);
+}
+
+.title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  font-size: 1.25em;
+}
+
+.title svg {
+  flex: none;
+  color: var(--accent);
+  transition: translate var(--calm) var(--settle);
+}
+
+@media (hover: hover) {
+  .door:hover {
+    color: var(--accent);
+  }
+}
+
+.door[data-pointed] svg {
+  translate: 0.25em 0;
+}
+
+@media (width >= 720px) {
+  .others {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: var(--space-6);
+    padding-block: var(--space-6) var(--space-7);
+  }
+
+  .others > li + li {
+    border-top: 0;
+  }
+
+  .title {
+    justify-content: flex-start;
+    gap: 0.8em;
+  }
+}
+
+@media (width >= 1080px) {
+  .others {
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: var(--space-7);
+  }
+}

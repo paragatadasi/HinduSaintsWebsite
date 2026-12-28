@@ -1,0 +1,453 @@
+/*
+ * A room without a menu. On an upright screen the picture is above and the words are below it, on a wide one they stand
+ * side by side, like the two pages of an open book. The words stay where they are when a painting comes behind them.
+ */
+.room {
+  /* Where the picture ends and the words begin. A photograph is never much wider than it is high, or a face would lose its head. */
+  --bar: calc(var(--size-touch) + 2 * var(--space-2));
+  --picture: max(55 * var(--svh), 87cqw + var(--bar));
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template: auto auto auto minmax(0, 1fr) auto auto / minmax(0, 1fr);
+  min-height: calc(100 * var(--svh));
+  overflow: clip;
+  container-type: inline-size;
+  transition: background-color var(--calm);
+}
+
+.room[data-place] {
+  --picture: max(48.5 * var(--svh), 87cqw + var(--bar));
+}
+
+/* ---------------------------------------------------------------- the photograph */
+
+.photograph {
+  position: relative;
+  grid-area: 2 / 1;
+  height: calc(var(--picture) - var(--bar));
+  transition: opacity var(--slow) ease-in-out, visibility 0s, translate calc(1.2 * var(--slow)) var(--turn);
+}
+
+.room[data-inside] > .photograph {
+  opacity: 0;
+  visibility: hidden;
+  transition-delay: 0s, var(--slow), 0s;
+}
+
+/* ---------------------------------------------------------------- above */
+
+.bar {
+  grid-area: 1 / 1;
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: var(--space-2) var(--gutter);
+}
+
+.bar > * {
+  display: flex;
+  align-items: center;
+  min-height: var(--size-touch);
+  transition: color var(--quick);
+}
+
+.close {
+  flex: none;
+  justify-content: center;
+  width: var(--size-touch);
+  margin-left: calc(-0.5 * (var(--size-touch) - 1em));
+}
+
+.name {
+  min-width: 0;
+  line-height: 1.15;
+  text-wrap: balance;
+}
+
+.hush {
+  flex: none;
+  gap: 0.55em;
+  margin-left: auto;
+  white-space: nowrap;
+}
+
+.bar svg,
+.foot svg,
+.return svg,
+.follow svg {
+  color: var(--accent);
+}
+
+@media (hover: hover) {
+  :is(.bar, .foot) > :hover,
+  .follow > button:hover,
+  .said h1 > a:hover {
+    color: var(--accent);
+  }
+}
+
+/* The two ways to sit lie across the edge of the picture, so they have a ground of their own. */
+.ways {
+  grid-area: 3 / 1;
+  z-index: 2;
+  justify-self: center;
+  display: flex;
+  margin-block: calc(-0.6 * var(--size-touch)) var(--space-3);
+  padding: calc(3 * var(--hairline));
+  border: var(--hairline) solid rgb(from var(--text) r g b / 0.34);
+  border-radius: var(--round);
+  background-color: rgb(from var(--surface) r g b / 0.9);
+  transition: background-color var(--calm), border-color var(--calm);
+}
+
+.ways > button {
+  position: relative;
+  min-height: calc(var(--size-touch) - 8 * var(--hairline));
+  padding-inline: 1.1em;
+  border-radius: var(--round);
+  white-space: nowrap;
+  transition: background-color var(--quick), color var(--quick);
+}
+
+/* The finger may miss it by a little. */
+.ways > button::after {
+  content: "";
+  position: absolute;
+  inset: calc(-4 * var(--hairline)) 0;
+}
+
+.ways > button[aria-pressed="true"] {
+  background-color: var(--accent);
+  color: var(--surface);
+}
+
+@media (hover: hover) {
+  .ways > button[aria-pressed="false"]:hover {
+    color: var(--accent);
+  }
+}
+
+/* ---------------------------------------------------------------- the words */
+
+.words {
+  grid-area: 4 / 1;
+  display: grid;
+  align-content: center;
+  width: min(100%, var(--width-reading));
+  justify-self: center;
+  padding: var(--space-3) var(--gutter) var(--space-2);
+  text-align: center;
+}
+
+.words > * {
+  display: grid;
+  justify-items: center;
+}
+
+.said blockquote > p {
+  font-style: italic;
+  text-wrap: balance;
+}
+
+/* On a low screen the words leave room for what is below them. */
+@media (orientation: portrait) {
+  .said blockquote {
+    margin-bottom: var(--space-1);
+  }
+
+  .said blockquote > p {
+    font-size: calc(0.55em + 1.5 * var(--svh));
+  }
+}
+
+/* One large mark opens the words. */
+.said blockquote::before {
+  content: "“" / "";
+  display: block;
+  height: 0.62em;
+  font-size: 1.7em;
+  font-style: normal;
+  line-height: 0.95;
+  color: var(--accent);
+}
+
+.said blockquote + h1 {
+  margin-top: var(--space-3);
+}
+
+/* The name is a low word. A finger finds it a little above and below, too. */
+.said h1 > a {
+  padding-block: 0.55em;
+}
+
+.passage {
+  gap: var(--space-2);
+}
+
+.follow {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0 var(--space-5);
+}
+
+.follow > button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6em;
+  min-height: var(--size-touch);
+  transition: color var(--quick);
+}
+
+/* ---------------------------------------------------------------- below */
+
+.foot {
+  grid-area: 5 / 1;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0 var(--space-4);
+  padding: 0 var(--space-1) max(var(--space-4), env(safe-area-inset-bottom, 0));
+}
+
+@media (orientation: portrait) {
+  .room[data-inside] > .foot {
+    padding-bottom: 0;
+  }
+}
+
+.foot > * {
+  display: flex;
+  align-items: center;
+  gap: 0.55em;
+  min-height: var(--size-touch);
+  transition: color var(--quick);
+}
+
+.dots {
+  display: flex;
+  gap: 0.4em;
+}
+
+.dots > i {
+  width: 0.4em;
+  aspect-ratio: 1;
+  border-radius: var(--round);
+  background-color: var(--on-sun);
+  box-shadow: 0 0 0.3em var(--star), 0 0 0.6em var(--star);
+  transition: background-color var(--calm), box-shadow var(--calm);
+}
+
+.dots > i[data-found] {
+  background-color: transparent;
+  box-shadow: inset 0 0 0 var(--hairline) var(--quiet);
+}
+
+/* ---------------------------------------------------------------- silence */
+
+/* They lie over the painting. Whatever they leave free of it can be touched, also beside a short line. */
+.bar,
+.words,
+.foot {
+  z-index: 1;
+  pointer-events: none;
+  transition: opacity var(--calm);
+}
+
+:is(.bar, .foot, .said, .passage, .follow) > :not(.follow) {
+  pointer-events: auto;
+}
+
+.room[data-silent] {
+  height: calc(100 * var(--svh));
+}
+
+.room[data-silent] > :is(.bar, .ways, .words, .foot) {
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity var(--calm), visibility 0s var(--calm);
+}
+
+/* The photograph comes to the middle. */
+.room[data-silent]:not([data-inside]) > .photograph {
+  translate: 0 calc(0.42 * (100 * var(--svh) - var(--picture)));
+}
+
+/* A touch anywhere is enough. Whoever looks for the way finds it below. */
+.return {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  display: grid;
+  place-items: end center;
+  padding-bottom: calc(var(--space-6) + env(safe-area-inset-bottom, 0));
+  cursor: default;
+}
+
+.return > span {
+  display: flex;
+  align-items: center;
+  gap: 0.6em;
+  min-height: var(--size-touch);
+  padding-inline: 1.4em;
+  border-radius: var(--round);
+  background-color: rgb(from var(--surface) r g b / 0.8);
+  cursor: pointer;
+  transition: color var(--quick);
+}
+
+.return:focus-visible {
+  outline: none;
+}
+
+.return:focus-visible > span {
+  outline: var(--stroke) solid var(--accent);
+  outline-offset: 0.2em;
+}
+
+/* ---------------------------------------------------------------- side by side */
+
+@media (orientation: landscape) {
+  .room {
+    /* The page with the photograph, four wide and five high, and how far the words reach where a painting comes behind them. */
+    --half: min(50cqw, 80 * var(--svh));
+    --read: clamp(8.6 * var(--size-touch), 36cqw + var(--space-6), 0.43 * var(--width-page));
+    grid-template: auto minmax(0, 1fr) auto / minmax(0, 1fr) auto;
+  }
+
+  /* A painting is as high as its room. On a low phone it would change its size with the length of every passage. */
+  .room[data-place]:not([data-silent]) {
+    min-height: max(100 * var(--svh), 10.6 * var(--size-touch));
+  }
+
+  .photograph {
+    position: absolute;
+    grid-area: auto;
+    inset: 0 0 0 auto;
+    width: var(--half);
+    height: auto;
+  }
+
+  .bar {
+    grid-area: 1 / 1 / auto / -1;
+    padding-top: var(--space-5);
+  }
+
+  /* This one stands on the picture. */
+  .hush {
+    margin-right: calc(-1 * var(--space-4));
+    padding-inline: var(--space-4);
+    border-radius: var(--round);
+    background-color: rgb(from var(--surface) r g b / 0.92);
+  }
+
+  .ways {
+    grid-area: 1 / 1 / auto / -1;
+    align-self: end;
+    margin-block: 0 var(--space-2);
+  }
+
+  /* They reach down behind the foot, so they do not move when the hours of the day come beside it. */
+  .words {
+    grid-area: 2 / 1 / 4;
+    justify-self: start;
+    /* The mark hangs beside the words. */
+    width: calc(100cqw - var(--half) - 1.3 * var(--gutter));
+    max-width: calc(0.43 * var(--width-page));
+    padding-block: var(--space-4) calc(var(--size-touch) + var(--space-5) + var(--space-4));
+    padding-right: 0;
+    text-align: left;
+  }
+
+  .room[data-place] > .words {
+    max-width: var(--read);
+  }
+
+  .words > * {
+    justify-items: start;
+  }
+
+  /* On a phone that lies on its side. */
+  .said blockquote > p {
+    font-size: min(1em, 7.4 * var(--svh));
+  }
+
+  .said blockquote::before {
+    position: absolute;
+    translate: -108% -0.04em;
+    height: auto;
+    line-height: 1;
+  }
+
+  .said blockquote + h1 {
+    margin-top: var(--space-6);
+  }
+
+  .passage {
+    gap: var(--space-4);
+  }
+
+  .follow {
+    justify-content: start;
+  }
+
+  .foot {
+    grid-area: 3 / 1;
+    justify-content: start;
+    align-self: end;
+    gap: 0 var(--space-6);
+    padding: 0 var(--gutter) var(--space-5);
+  }
+
+  .room[data-silent]:not([data-inside]) > .photograph {
+    translate: none;
+  }
+
+  /* On the empty page the way back needs no ground. */
+  .room[data-silent]:not([data-inside]) > .return {
+    padding-right: var(--half);
+  }
+
+  .room[data-silent]:not([data-inside]) > .return > span {
+    background-color: transparent;
+  }
+}
+
+/* The words come a moment after the picture. */
+@media (prefers-reduced-motion: no-preference) {
+  .words > * {
+    animation: come calc(0.75 * var(--slow)) ease-out calc(0.12 * var(--slow)) backwards;
+  }
+
+  .return > span {
+    animation: come var(--slow) ease-out var(--calm) backwards;
+  }
+}
+
+@keyframes come {
+  from {
+    opacity: 0;
+    translate: 0 0.4em;
+  }
+}
+
+/* ---------------------------------------------------------------- browsers from before 2024 */
+
+/* They cannot thin a colour out. Whatever stands on the picture has the whole of it below its words. */
+@supports not (color: rgb(from black r g b)) {
+  .ways,
+  .return > span {
+    background-color: var(--surface);
+  }
+
+  .ways {
+    border-color: var(--line);
+  }
+
+  @media (orientation: landscape) {
+    .hush {
+      background-color: var(--surface);
+    }
+  }
+}

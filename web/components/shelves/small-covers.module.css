@@ -1,0 +1,14 @@
+.covers {
+  display: flex;
+  gap: var(--gap-wall);
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  scrollbar-width: thin;
+  scrollbar-color: var(--line) transparent;
+}
+
+.covers > li {
+  flex: none;
+  width: var(--width-tile);
+  scroll-snap-align: start;
+}

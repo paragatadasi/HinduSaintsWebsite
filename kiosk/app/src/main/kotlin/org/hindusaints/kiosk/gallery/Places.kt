@@ -3,16 +3,19 @@ package org.hindusaints.kiosk.gallery
 import android.graphics.Canvas
 import android.graphics.Paint
 import android.graphics.RectF
+import org.hindusaints.kiosk.R
 import org.hindusaints.kiosk.content.Place
 import org.hindusaints.kiosk.core.Frame
 import org.hindusaints.kiosk.core.Grip
-import org.hindusaints.kiosk.core.Heading
 import org.hindusaints.kiosk.core.Palette
 import org.hindusaints.kiosk.core.Screen
 import org.hindusaints.kiosk.core.Spring
 import org.hindusaints.kiosk.core.TextBlock
 import org.hindusaints.kiosk.core.Type
+import org.hindusaints.kiosk.core.Words
+import org.hindusaints.kiosk.core.fit
 import org.hindusaints.kiosk.core.fittingText
+import org.hindusaints.kiosk.core.spoken
 import org.hindusaints.kiosk.core.withAlpha
 import kotlin.math.cos
 import kotlin.math.hypot
@@ -44,13 +47,12 @@ class Places(gallery: Gallery) : Arrangement(gallery) {
 
     private var chosen: Pin? = null
     private var name: TextBlock? = null
-    private var count = ""
 
     /** The mark that jumps from place to place. */
     private val markX = Spring(0f, 24f, 0.1f)
     private val markY = Spring(0f, 24f, 0.1f)
 
-    private val title = Heading("Across", "India")
+    private val title by spoken { Words.heading(R.string.places_title) }
     private val hint = Type.serif(29f)
     private val number = Type.italic(33f)
     private val picture = Paint(Paint.FILTER_BITMAP_FLAG)
@@ -81,7 +83,6 @@ class Places(gallery: Gallery) : Arrangement(gallery) {
         chosen = pin
         tray.show(pin.place.saints.map { it.index }, animate)
         name = fittingText(pin.place.name, 760f, 66f, 44f, 1) { Type.serif(it) }
-        count = if (pin.place.saints.size == 1) "1 saint" else "${pin.place.saints.size} saints"
         if (animate) {
             markX.to(pin.x)
             markY.to(pin.y)
@@ -105,7 +106,8 @@ class Places(gallery: Gallery) : Arrangement(gallery) {
         val alpha = shown.value
         if (alpha <= 0.004f) return
         title.draw(canvas, Screen.EDGE, 142f, alpha)
-        canvas.drawText("Slide a finger over the map", Screen.EDGE + 2f, 190f, hint.apply { color = Palette.SOFT.withAlpha(alpha) })
+        val how = Words[R.string.places_hint]
+        canvas.drawText(how, Screen.EDGE + 2f, 190f, hint.fit(how, Screen.WIDTH - 2 * Screen.EDGE, 29f).apply { color = Palette.SOFT.withAlpha(alpha) })
         gallery.stage.art.india?.let {
             picture.alpha = (255 * alpha).toInt()
             area.set(MIDDLE - MIDDLE * size, TOP, MIDDLE + (map.width - MIDDLE) * size, TOP + map.height * size)
@@ -121,6 +123,7 @@ class Places(gallery: Gallery) : Arrangement(gallery) {
         canvas.drawCircle(markX.value, markY.value, 46f, ring)
         name?.let {
             it.draw(canvas, Screen.EDGE, shelf - 26f - it.height, alpha)
+            val count = Words.count(R.plurals.saints, chosen?.place?.saints?.size ?: 0)
             canvas.drawText(count, Screen.WIDTH - Screen.EDGE - number.measureText(count), shelf - 40f, number.apply { color = Palette.CLAY.withAlpha(alpha) })
         }
     }

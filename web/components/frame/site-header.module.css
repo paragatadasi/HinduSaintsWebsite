@@ -1,0 +1,138 @@
+.header {
+  position: sticky;
+  top: 0;
+  z-index: var(--layer-header);
+  height: var(--height-header);
+  border-bottom: var(--hairline) solid var(--line);
+}
+
+/* While somebody searches, what they find lies above everything, the cookie notice as well. */
+:root[data-searching] .header {
+  z-index: var(--layer-notice);
+}
+
+/* Two rows until there is room for one: who we are and the tools, then the six ways in. */
+.inside {
+  display: grid;
+  grid-template: 1fr 1fr / 1fr auto;
+  align-items: center;
+  height: 100%;
+  padding-inline: var(--page-edge);
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.36em;
+  width: fit-content;
+  min-width: max-content;
+  min-height: var(--size-touch);
+  white-space: nowrap;
+  font: var(--type-heading);
+  letter-spacing: -0.045em;
+}
+
+.mark {
+  flex: none;
+  width: 1.36em;
+  color: var(--accent);
+}
+
+.nav {
+  grid-row: 2;
+  grid-column: 1 / -1;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 100%;
+  border-top: var(--hairline) solid var(--line);
+}
+
+/* All six ways, and the tools beside our name, fit on the narrowest phone. */
+.nav,
+.tools {
+  white-space: nowrap;
+}
+
+.nav {
+  font-size: min(1em, 3.62vw);
+  letter-spacing: -0.012em;
+}
+
+.tools {
+  font-size: min(1em, 3.95vw);
+}
+
+.way,
+.tool {
+  display: inline-grid;
+  align-content: center;
+  min-height: var(--size-touch);
+  transition: color var(--quick);
+}
+
+/* Leaning words have another width. This invisible copy keeps the others where they are. */
+.way::after {
+  content: attr(data-words) / "";
+  height: 0;
+  overflow: hidden;
+  visibility: hidden;
+  font-style: italic;
+}
+
+.way[aria-current] {
+  color: var(--accent);
+  font-style: italic;
+}
+
+@media (hover: hover) {
+  .way:hover,
+  .tool:hover {
+    color: var(--accent);
+  }
+}
+
+.tools {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--space-1);
+}
+
+.tool {
+  position: relative;
+  grid-auto-flow: column;
+  justify-content: end;
+  align-items: center;
+  gap: 0.45em;
+  min-width: var(--size-touch);
+}
+
+.tool svg {
+  height: 1.3em;
+}
+
+@media (width >= 720px) {
+  .nav,
+  .tools {
+    font-size: inherit;
+    letter-spacing: inherit;
+  }
+}
+
+@media (width >= 1080px) {
+  .inside {
+    grid-template: 1fr / 1fr auto 1fr;
+    gap: var(--space-5);
+  }
+
+  /* The search opens over this end of the bar (search-bar.module.css). */
+  .tools {
+    position: relative;
+  }
+
+  .nav {
+    grid-area: auto;
+    gap: var(--space-6);
+    border-top: 0;
+  }
+}

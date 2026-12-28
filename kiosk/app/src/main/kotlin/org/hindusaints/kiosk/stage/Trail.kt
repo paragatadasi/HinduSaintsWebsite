@@ -1,5 +1,6 @@
 package org.hindusaints.kiosk.stage
 
+import org.hindusaints.kiosk.content.Guest
 import org.hindusaints.kiosk.content.Saint
 import org.hindusaints.kiosk.content.Post
 
@@ -8,8 +9,12 @@ sealed class Stop {
     /** Two stops with the same key are the same place. */
     abstract val key: String
 
-    class Gallery(val view: View) : Stop() {
-        override val key = "gallery:$view"
+    /**
+     * [saint] is somebody to point out there, and so is [guest], who has no page. In the constellation it can be a
+     * [circle], and [from] is whoever the visitor came from.
+     */
+    class Gallery(val view: View, val saint: Saint? = null, val guest: Guest? = null, val circle: String? = null, val from: Saint? = null) : Stop() {
+        override val key = listOfNotNull("gallery", view, saint?.id, guest?.key, circle, from?.id?.let { "from $it" }).joinToString(":")
     }
 
     class Person(val saint: Saint) : Stop() {
@@ -32,7 +37,7 @@ sealed class Stop {
 }
 
 /** The ways all saints are laid out. */
-enum class View { HOME, TIME, PLACES, TRADITIONS, MUSEUM, FIND }
+enum class View { HOME, TIME, PLACES, TRADITIONS, CONSTELLATION, MUSEUM, FIND }
 
 /**
  * Where the visitor has been. [path] is what the dock shows: each saint and post once, in the order

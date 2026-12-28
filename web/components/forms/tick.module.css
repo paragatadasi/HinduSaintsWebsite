@@ -1,0 +1,21 @@
+.tick {
+  display: flex;
+  align-items: center;
+  gap: 0.7em;
+}
+
+.tick input {
+  flex: none;
+  width: 1.2em;
+  height: 1.2em;
+  margin: 0;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
+/* It can be touched above and below the line, and takes no room for that. */
+.tick label {
+  margin-block: calc((1.5em - var(--size-touch)) / 2);
+  padding-block: calc((var(--size-touch) - 1.5em) / 2);
+  cursor: pointer;
+}

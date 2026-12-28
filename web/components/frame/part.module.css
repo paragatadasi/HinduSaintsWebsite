@@ -1,0 +1,10 @@
+.part {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+  gap: var(--space-7);
+}
+
+.part > :first-child {
+  text-align: center;
+}

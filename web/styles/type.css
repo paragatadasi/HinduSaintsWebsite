@@ -1,0 +1,78 @@
+/*
+ * Twelve voices. Each has one job, and a text that has this job uses this voice.
+ *
+ *   display  the name of a page                          lead     the sentence below a title
+ *   hero     words on or beside a large picture          reading  anything longer than a paragraph
+ *   title    the name of a section                       body     descriptions and captions
+ *   chapter  a chapter in a text, a place beside a map   action   links, navigation, buttons
+ *   heading  the name of a print, a pull quote           small    dates, credits, notes
+ *   name     a name in a list                            caps     what kind of thing this is, in two or three words
+ *
+ * Titles stand close and upright, and one phrase of them may lean (components/type/lean.tsx).
+ */
+@layer type {
+  .type-display {
+    font: var(--type-display);
+    letter-spacing: -0.053em;
+  }
+
+  .type-hero {
+    font: var(--type-hero);
+    letter-spacing: -0.056em;
+  }
+
+  .type-title {
+    font: var(--type-title);
+    letter-spacing: -0.045em;
+  }
+
+  .type-chapter {
+    font: var(--type-chapter);
+    letter-spacing: -0.037em;
+  }
+
+  .type-heading {
+    font: var(--type-heading);
+    letter-spacing: -0.032em;
+  }
+
+  .type-name {
+    font: var(--type-name);
+    letter-spacing: -0.022em;
+  }
+
+  .type-lead {
+    font: var(--type-lead);
+    letter-spacing: -0.012em;
+  }
+
+  .type-reading {
+    font: var(--type-reading);
+  }
+
+  .type-body {
+    font: var(--type-body);
+  }
+
+  .type-action {
+    font: var(--type-action);
+  }
+
+  .type-small {
+    font: var(--type-small);
+  }
+
+  .type-caps {
+    font: var(--type-caps);
+    letter-spacing: 0.115em;
+    text-transform: uppercase;
+  }
+
+  .quiet {
+    color: var(--quiet);
+  }
+
+  .accent {
+    color: var(--accent);
+  }
+}

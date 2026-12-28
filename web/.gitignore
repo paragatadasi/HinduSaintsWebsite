@@ -1,0 +1,10 @@
+node_modules
+.next
+next-env.d.ts
+*.tsbuildinfo
+.env*
+!.env.example
+.cache
+public/media
+# Lives that nobody has approved yet. The repository is public (content/README.md).
+content/editorial/saints/*.draft.md

@@ -11,10 +11,8 @@ import android.util.DisplayMetrics
 import android.util.Log
 import android.view.WindowManager
 import android.widget.FrameLayout
-import java.util.Calendar
-import kotlin.math.max
-import kotlin.math.min
 import org.hindusaints.kiosk.content.Sync
+import org.hindusaints.kiosk.core.Language
 import org.hindusaints.kiosk.core.Screen
 import org.hindusaints.kiosk.staff.StaffActivity
 import org.hindusaints.kiosk.stage.Cinema
@@ -22,10 +20,13 @@ import org.hindusaints.kiosk.stage.Stage
 import org.hindusaints.kiosk.stage.Stop
 import org.hindusaints.kiosk.system.BackGesture
 import org.hindusaints.kiosk.system.Kiosk
+import org.hindusaints.kiosk.system.Night
 import org.hindusaints.kiosk.system.Settings
 import org.hindusaints.kiosk.system.Speed
 import org.hindusaints.kiosk.system.clearBars
 import org.hindusaints.kiosk.system.fillScreen
+import kotlin.math.max
+import kotlin.math.min
 
 class MainActivity : Activity() {
     private val app get() = application as KioskApp
@@ -33,6 +34,9 @@ class MainActivity : Activity() {
 
     /** New content is on the tablet and waits for the screen to rest. */
     private var fresh = false
+
+    /** Read already, for the moment when the screen comes to rest. */
+    private var waiting: KioskApp.Loaded? = null
     private val clock = Handler(Looper.getMainLooper())
 
     private val tick = object : Runnable {
@@ -61,7 +65,16 @@ class MainActivity : Activity() {
         BackGesture.listen(this, stage)
         stage.onVisitor = { here ->
             app.sync.visitor = here
-            if (!here && fresh) refresh()
+            val loaded = waiting
+            if (!here) if (loaded != null) put(loaded) else if (fresh) refresh()
+        }
+        // New data is read while the question stands, so it is there when the screen comes to rest.
+        stage.onQuestion = { asked ->
+            if (asked && fresh) refresh()
+            if (!asked && waiting != null) {
+                waiting = null
+                fresh = true
+            }
         }
         stage.onStaff = { startActivityForResult(Intent(this, StaffActivity::class.java), STAFF) }
         app.sync.onImport = {
@@ -90,18 +103,21 @@ class MainActivity : Activity() {
         app.load { loaded ->
             when {
                 loaded == null -> explain(app.sync.state)
-                stage.archive != null && !stage.resting -> fresh = true
-                else -> {
-                    app.shown = loaded.archive
-                    val first = stage.archive == null
-                    stage.show(loaded.archive, loaded.atlas, loaded.covers, loaded.site)
-                    app.sync.tidy(loaded.archive)
-                    // kiosk/dev.mjs waits for this line.
-                    if (BuildConfig.DEBUG) Log.i("Kiosk", "showing ${loaded.archive.saints.size} saints")
-                    if (BuildConfig.DEBUG && first) visit(intent)
-                }
+                stage.archive != null && !stage.resting -> if (stage.asking) waiting = loaded else fresh = true
+                else -> put(loaded)
             }
         }
+    }
+
+    private fun put(loaded: KioskApp.Loaded) {
+        waiting = null
+        app.shown = loaded.archive
+        val first = stage.archive == null
+        stage.show(loaded.archive, loaded.atlas, loaded.covers, loaded.site)
+        app.sync.tidy(loaded.archive)
+        // kiosk/dev.mjs waits for this line.
+        if (BuildConfig.DEBUG) Log.i("Kiosk", "showing ${loaded.archive.saints.size} saints")
+        if (BuildConfig.DEBUG && first) visit(intent)
     }
 
     /** Only a tablet without any content has something to explain. */
@@ -117,6 +133,7 @@ class MainActivity : Activity() {
     override fun onResume() {
         super.onResume()
         stage.patience = app.settings.patience
+        stage.native = app.settings.language
         stage.cinema.sound = app.settings.sound
         Screen.lift = app.settings.lift.toFloat()
         stage.invalidate()
@@ -142,8 +159,8 @@ class MainActivity : Activity() {
 
     private fun keepNight() {
         val settings = app.settings
-        val hour = Calendar.getInstance().get(Calendar.HOUR_OF_DAY)
-        stage.night = settings.night && Settings.isNight(hour, settings.nightFrom, settings.nightTo)
+        stage.night = settings.night && Settings.isNight(Night.minute(), settings.darkFrom, settings.darkTo)
+        if (stage.dark) Night.begin(this, settings.darkTo) else if (!stage.night || !stage.resting) Night.end(this)
         val brightness = if (stage.night && stage.resting) WindowManager.LayoutParams.BRIGHTNESS_OVERRIDE_OFF else WindowManager.LayoutParams.BRIGHTNESS_OVERRIDE_NONE
         if (window.attributes.screenBrightness != brightness) window.attributes = window.attributes.apply { screenBrightness = brightness }
     }
@@ -170,8 +187,8 @@ class MainActivity : Activity() {
     override fun onBackPressed() = stage.back()
 
     /**
-     * Debug builds can be sent straight to a saint or post, and to another website:
-     * am start -n … --es saint sri-kabir-devji, or --es server http://10.0.2.2:3000
+     * Debug builds can be sent straight to a saint or post, in any language, and to another website:
+     * am start -n … --es saint sri-kabir-devji --es language hi, or --es server http://10.0.2.2:3000
      */
     private fun drive(intent: Intent?) {
         if (!BuildConfig.DEBUG || intent == null) return
@@ -184,7 +201,8 @@ class MainActivity : Activity() {
 
     private fun visit(intent: Intent) {
         val archive = stage.archive ?: return
-        if (stage.resting && (intent.hasExtra("saint") || intent.hasExtra("post"))) stage.begin()
+        if (stage.resting && (intent.hasExtra("language") || intent.hasExtra("saint") || intent.hasExtra("post"))) stage.begin()
+        intent.getStringExtra("language")?.let { stage.speak(Language.of(it)) }
         intent.getStringExtra("saint")?.let(archive::saint)?.let { stage.open(Stop.Person(it)) }
         intent.getStringExtra("post")?.let(archive::post)?.let { stage.open(Stop.Reading(it)) }
         if (intent.hasExtra("rest")) stage.rest()

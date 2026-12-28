@@ -56,8 +56,14 @@ class Saint(
 
 class Named(val id: String, val name: String)
 
-/** Someone to meet next, and the reason: "Guru", "Also in Puri", "Same tradition". */
-class Kin(val saint: Saint, val reason: String?)
+/** What ties two saints: a relationship the website knows, or something they share. */
+enum class Tie { KNOWN, TRADITION, PLACE, ERA }
+
+/** [detail] is the relationship as the website calls it ("Guru"), or the name of the place. */
+data class Reason(val tie: Tie, val detail: String? = null)
+
+/** Someone to meet next, and why. */
+class Kin(val saint: Saint, val reason: Reason?)
 
 class Tradition(val index: Int, val id: String, val name: String, val saints: List<Saint>)
 
@@ -72,10 +78,11 @@ class Post(
     val slides: List<String>,
     val saints: List<Saint>,
     /** Public path of a reel's film on the website. */
-    val film: String? = null
+    val film: String? = null,
+    name: String? = null
 ) {
-    /** The saint's name, or the first line of the caption for posts about a theme. */
-    val title: String = saints.firstOrNull()?.name ?: caption?.lineSequence()?.firstOrNull { it.length > 3 }?.trim() ?: "Post"
+    /** Its own title, the saint's name, or the first line of the caption for posts about a theme. */
+    val title: String = name ?: saints.firstOrNull()?.name ?: caption?.lineSequence()?.firstOrNull { it.length > 3 }?.trim() ?: "Post"
 }
 
 /** Everything the screen can show, read from content.json. */
@@ -90,6 +97,10 @@ class Archive(
 ) {
     /** The rooms around the tablet, when it knows them. */
     var museum: Museum? = null
+        internal set
+
+    /** Who is connected with whom. */
+    var sky: Sky? = null
         internal set
 
     private val saintsById = saints.associateBy { it.id }
@@ -119,8 +130,12 @@ class Archive(
         const val FORMAT = 1
         private const val KIN = 8
 
-        /** Pictures in [without] could not be fetched. They are left out, so nobody turns to an empty page. */
-        fun read(text: String, without: Set<String> = emptySet()): Archive {
+        /**
+         * Pictures in [without] could not be fetched. They are left out, so nobody turns to an empty page.
+         * [reels] and [members] are what the app knows beyond the website: films, and who else belongs to a tradition.
+         * They only add. As soon as the website says the same, its word counts.
+         */
+        fun read(text: String, without: Set<String> = emptySet(), reels: String? = null, members: String? = null): Archive {
             val root = Json.parse(text).asMap()
             if (root["format"].asNumber()?.toInt() != FORMAT) throw UnknownFormat()
 
@@ -149,6 +164,7 @@ class Archive(
 
             val traditions = root["traditions"].asList().map { it.asMap() }
                 .mapNotNull { row -> Triple(row["id"].asText() ?: return@mapNotNull null, row["name"].asText() ?: return@mapNotNull null, members(row["saints"])) }
+                .let { known -> joined(known, members, byId) }
                 .filter { it.third.isNotEmpty() }
                 .mapIndexed { index, (id, name, members) -> Tradition(index, id, name, members) }
             saints.forEach { saint -> saint.traditions = traditions.filter { saint in it.saints } }
@@ -160,11 +176,15 @@ class Archive(
                 }
 
             // Archives made before the website had stories of its own call the posts that.
-            val posts = (root["posts"] ?: root["stories"]).asList().map { it.asMap() }
+            val told = (root["posts"] ?: root["stories"]).asList().map { it.asMap() }
+            val more = extra(reels)["stories"].asList().map { it.asMap() }.filter { reel -> told.none { it["id"] == reel["id"] && it["video"].asText() != null } }
+            val fresh = more.mapTo(HashSet()) { it["id"] }
+            // Both are sorted already, and a post without a date stays where the website has it.
+            val posts = (if (more.isEmpty()) told else (told.filter { it["id"] !in fresh } + more).sortedByDescending { it["postedAt"].asText().orEmpty() })
                 .map { row -> row to row["slides"].asList().mapNotNull { it.asText() }.filter { it !in without } }
                 .filter { (row, slides) -> row["id"].asText() != null && slides.isNotEmpty() }
                 .mapIndexed { index, (row, slides) ->
-                    Post(index, row["id"].asText()!!, row["url"].asText().orEmpty(), row["postedAt"].asText(), row["caption"].asText(), slides, members(row["saints"]), row["video"].asText())
+                    Post(index, row["id"].asText()!!, row["url"].asText().orEmpty(), row["postedAt"].asText(), row["caption"].asText(), slides, members(row["saints"]), row["video"].asText(), row["title"].asText())
                 }
             posts.filter { it.film == null }.forEach { post -> post.saints.forEach { if (it.post == null) it.post = post } }
             saints.forEach { saint -> saint.reels = posts.filter { it.film != null && saint in it.saints } }
@@ -173,11 +193,27 @@ class Archive(
                 val saint = saints[index]
                 val known = row["related"].asList().mapNotNull { entry ->
                     val fields = entry.asMap()
-                    byId[fields["id"].asText()]?.let { Kin(it, fields["as"].asText()) }
+                    byId[fields["id"].asText()]?.let { Kin(it, fields["as"].asText()?.let { role -> Reason(Tie.KNOWN, role) }) }
                 }
                 saint.kin = connect(saint, known, saints)
             }
             return Archive(root["version"].asText().orEmpty(), root["site"].asText().orEmpty(), saints, traditions, places, posts)
+        }
+
+        /** A file that came with the app. If it cannot be read, the website's content is still there. */
+        private fun extra(text: String?): Map<String, Any?> = text?.let { runCatching { Json.parse(it).asMap() }.getOrNull() }.orEmpty()
+
+        /**
+         * Adds the members the app knows of to the website's traditions, and those that are missing altogether. A tradition that
+         * is the same as another one joins it.
+         */
+        private fun joined(known: List<Triple<String, String, List<Saint>>>, members: String?, byId: Map<String, Saint>): List<Triple<String, String, List<Saint>>> {
+            val added = extra(members)
+            val same = added["same"].asMap().mapValues { it.value.asText() }.filterValues { to -> known.any { it.first == to } }
+            val more = added["traditions"].asList().map { it.asMap() }.associateBy { it["id"].asText().orEmpty() }
+            fun of(row: Map<String, Any?>?) = row?.get("saints").asMap().keys.mapNotNull { byId[it] }
+            return known.filter { it.first !in same }.map { (id, name, saints) -> Triple(id, name, (saints + known.filter { same[it.first] == id }.flatMap { it.third } + of(more[id])).distinct().sortedBy { it.index }) } +
+                more.filterKeys { id -> known.none { it.first == id } }.map { (id, row) -> Triple(id, row["name"].asText().orEmpty(), of(row)) }.filter { it.second.isNotEmpty() }
         }
 
         /**
@@ -199,10 +235,10 @@ class Archive(
             return found.values.take(KIN)
         }
 
-        private fun sharedReason(saint: Saint, other: Saint): String? = when {
-            other.traditions.any { it in saint.traditions } -> "Same tradition"
-            sharedPlace(saint, other) != null -> "Also in ${sharedPlace(saint, other)}"
-            livedTogether(saint, other) -> "Same era"
+        private fun sharedReason(saint: Saint, other: Saint): Reason? = when {
+            other.traditions.any { it in saint.traditions } -> Reason(Tie.TRADITION)
+            sharedPlace(saint, other) != null -> Reason(Tie.PLACE, sharedPlace(saint, other))
+            livedTogether(saint, other) -> Reason(Tie.ERA)
             else -> null
         }
 
@@ -251,6 +287,13 @@ fun Archive.find(typed: String): List<Saint> {
     return named + saints.filter { !it.named(parts) && it.livedIn(whole) }
 }
 
+/** The same among those who are in the museum without a page. Nobody typed anything: nobody is listed. */
+fun Archive.guests(typed: String): List<Guest> {
+    val parts = searchable(typed).split(' ').filter { it.isNotEmpty() }
+    if (parts.isEmpty()) return emptyList()
+    return museum?.guests.orEmpty().filter { it.words.match(parts) }.sortedBy { if (it.words.first().startsWith(parts.first())) 0 else 1 }
+}
+
 /** The letters after which somebody is still found, so a keyboard can show the ways that lead on. */
 fun Archive.nextLetters(typed: String): Set<Char> {
     val start = searchable(typed)
@@ -259,9 +302,10 @@ fun Archive.nextLetters(typed: String): Set<Char> {
     val whole = parts.joinToString(" ") + if (fresh && parts.isNotEmpty()) " " else ""
     return ('a'..'z').filterTo(HashSet()) { letter ->
         val longer = if (fresh) parts + letter.toString() else parts.dropLast(1) + (parts.last() + letter)
-        saints.any { it.named(longer) || it.livedIn(whole + letter) }
+        saints.any { it.named(longer) || it.livedIn(whole + letter) } || museum?.guests.orEmpty().any { it.words.match(longer) }
     }
 }
 
-private fun Saint.named(parts: List<String>) = parts.all { part -> words.any { it.startsWith(part) } }
+private fun Saint.named(parts: List<String>) = words.match(parts)
+private fun List<String>.match(parts: List<String>) = parts.all { part -> any { it.startsWith(part) } }
 private fun Saint.livedIn(text: String) = placeWords.any { it.startsWith(text) }

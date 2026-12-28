@@ -1,0 +1,255 @@
+@layer base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  /* Margins belong to whoever places something, never to the thing itself. */
+  * {
+    margin: 0;
+  }
+
+  html {
+    font-family: var(--serif);
+    /* Keeps a heading that was jumped to clear of the header, and of the ribbon where there is one. */
+    --clear: calc(var(--height-header) + var(--space-6));
+    scroll-padding-top: var(--clear);
+    /* And whatever the keyboard finds clear of the cookie notice (components/frame/cookies.tsx). */
+    scroll-padding-bottom: var(--notice, 0%);
+    /* The page ends at its header and its footer. Pulling further shows nothing behind them. */
+    overscroll-behavior-y: none;
+    text-size-adjust: 100%;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  /* With a mouse, Safari would not scroll the page any more over whatever also feels a trackpad (WebKit bug 281300). Only Safari has this font. */
+  @supports (font: -apple-system-body) {
+    @media (hover: hover) and (pointer: fine) {
+      html {
+        overscroll-behavior-y: auto;
+      }
+    }
+  }
+
+  /* Under a carousel a push on a trackpad turns the cards, and does not go back a page (components/movement/sideways.ts). */
+  html[data-sideways] {
+    overscroll-behavior-x: none;
+  }
+
+  /* Whoever is on the page says so (lib/design/mark-page.ts): a ribbon keeps its own height clear, too. */
+  html[data-ribbon] {
+    --clear: calc(var(--height-header) + var(--height-ribbon) + var(--space-6));
+  }
+
+  /*
+   * Somebody writes in the header, which is always in sight, and the page below it keeps its place. With room kept clear for the
+   * header every letter would push the page up, and the newest Safari holds on to what moves in the header.
+   */
+  html[data-searching] {
+    scroll-padding-top: 0;
+    overflow-anchor: none;
+  }
+
+  /* A sheet covers a phone, and nothing scrolls behind it. */
+  @media (width < 720px) {
+    html[data-covered] {
+      overflow: hidden;
+    }
+  }
+
+  body {
+    display: flex;
+    flex-direction: column;
+    min-height: calc(100 * var(--svh));
+    font: var(--type-body);
+    overflow-wrap: break-word;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  main {
+    flex: 1;
+    /* Turned covers reach past the edge of a phone. They must not make the page scroll sideways. */
+    overflow-x: clip;
+  }
+
+  main:focus {
+    outline: none;
+  }
+
+  /* A ground paints itself, and everything written on it follows. */
+  body,
+  [data-ground] {
+    background-color: var(--surface);
+    color: var(--text);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  small,
+  strong,
+  b {
+    font: inherit;
+    letter-spacing: inherit;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  em,
+  i,
+  cite {
+    font-style: italic;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  /* Whatever is touched answers at once, even if the page it opens takes a moment. */
+  :is(a, button):active {
+    opacity: 0.7;
+  }
+
+  button,
+  input,
+  select,
+  textarea {
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    letter-spacing: inherit;
+    text-align: inherit;
+  }
+
+  button,
+  summary,
+  [role="button"] {
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+
+  button:disabled {
+    cursor: default;
+  }
+
+  /*
+   * What is pointed at or chosen says so to everything inside of it. --up is 1 for a mouse that has gone there and with the
+   * keyboard, --press while a button is down or when a finger has chosen it. Printed things answer with it:
+   * components/pictures/answer.module.css. Both come from components/frame/answers-hand.tsx, because :hover and :active are
+   * also there while the page slides below a mouse, or below a finger that begins to scroll.
+   */
+  :is(a, button) {
+    --up: 0;
+    --press: 0;
+    --forward: calc(1 + var(--by, 0.034) * var(--up) - 0.036 * var(--press));
+    --closer: calc(1 + 0.075 * var(--up));
+  }
+
+  :is(a, button):is([data-pointed], :focus-visible) {
+    --up: 1;
+  }
+
+  :is(a, button)[data-pressed] {
+    --up: 1;
+    --press: 1;
+  }
+
+  ul,
+  ol {
+    padding: 0;
+    list-style: none;
+  }
+
+  img,
+  svg,
+  video {
+    display: block;
+    max-width: 100%;
+  }
+
+  fieldset {
+    min-width: 0;
+    padding: 0;
+    border: 0;
+  }
+
+  legend {
+    padding: 0;
+  }
+
+  hr {
+    border: 0;
+    border-top: var(--hairline) solid var(--line);
+  }
+
+  summary {
+    list-style: none;
+  }
+
+  summary::-webkit-details-marker {
+    display: none;
+  }
+
+  dialog {
+    padding: 0;
+    border: 0;
+    color: inherit;
+  }
+
+  /*
+   * Everybody who moves with the keyboard always sees where they are. The line lies around a cover and not on it, so it
+   * has the accent of the ground outside.
+   */
+  :root > *,
+  [data-ground] > * {
+    --around: var(--accent);
+  }
+
+  :focus-visible {
+    outline: var(--stroke) solid var(--around);
+    outline-offset: 0.2em;
+  }
+
+  ::selection {
+    background-color: var(--marked);
+  }
+
+  /* For screen readers only. */
+  .unseen {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  /* The first thing the Tab key finds. */
+  .skip {
+    position: fixed;
+    top: var(--space-2);
+    left: var(--space-2);
+    z-index: var(--layer-notice);
+    padding: var(--space-3) var(--space-4);
+    background-color: var(--text);
+    color: var(--surface);
+  }
+
+  .skip:not(:focus) {
+    transform: translateY(-200%);
+  }
+}

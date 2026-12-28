@@ -2,7 +2,8 @@
 
 An Android app for the tall touch screen at the entrance of the Hindu Saints
 Museum. It shows the public archive of this website: saints, traditions, places
-and the `@hindu_saints` posts. It holds no museum or relic data.
+and the `@hindu_saints` posts. Who stands in which
+vitrine is shown on this screen only, never on the website.
 
 Everything is stored on the tablet, so nothing waits for the network. The app
 asks the website for changes every ten minutes and fetches only what is new.
@@ -10,8 +11,7 @@ asks the website for changes every ten minutes and fetches only what is new.
 ## Try it
 
 Install Node and [Android Studio](https://developer.android.com/studio), and open
-Android Studio once so that it finishes its setup. Then, in this repository on the
-branch `codex/entrance-kiosk-android`:
+Android Studio once so that it finishes its setup. Then, in this repository on `main`:
 
 ```sh
 npm run kiosk
@@ -19,7 +19,7 @@ npm run kiosk
 
 This builds the app from source and opens it on a virtual tablet as tall as the
 one in the museum. The mouse is your finger. The first time it also collects the
-saints and pictures from the public website, about 415 MB, which takes several
+saints and pictures from the public website, about 600 MB, which takes several
 minutes.
 
 Leave it running: a saved file is on the screen moments later, and so is
@@ -37,7 +37,7 @@ On a phone everything looks small: the app is drawn for a 55-inch screen.
 
 ## Put it on the tablet
 
-The tablet needs Android 7 or newer, 1 GB of free space, **no Google or other
+The tablet needs Android 7 or newer, 2 GB of free space, **no Google or other
 account** and no other kiosk app that controls it. Otherwise Android refuses to
 lock the tablet to this app.
 
@@ -56,7 +56,7 @@ crash, and Home and Back do not leave it. Run the script again to update the
 app; settings and content stay.
 
 If the tablet cannot be locked, the app still runs full screen. Turn on "Open by
-itself after a restart" in the staff panel, press Home, and choose Hindu Saints.
+itself after a restart" in the staff panel, press Home, and choose Saints of India.
 
 ## Staff panel
 
@@ -67,13 +67,18 @@ Hold the lower left corner for three seconds and enter the PIN.
 | Import new data now | Fetches what changed on the website right away, also while the screen is in use. |
 | Import new data automatically | Asks every ten minutes. When it is off, the screen shows what it has. |
 | Website | Where the content comes from. |
+| Museum key | Lets the screen ask the website who stands in which vitrine. The same as `KIOSK_MUSEUM_KEY` there. |
 | Start over after | How long nobody touches the screen before it asks "Still looking?" and then rests. |
 | Height of the lower panel | Raise it when the screen stands low, so nobody has to bend down. |
 | Sound of reels | Off plays them silently. How loud they are is set in Android's settings. |
-| Dark at night | The resting screen is black during these hours. A touch lights it. |
+| Off at night | The screen turns off at 23:00 and on again at 5:30, German time. Both can be changed in half hours. |
 | Measure speed | Walks through the busiest scenes and says how smooth they were. |
 | Android settings | Leaves the app until somebody presses Home. |
 | Unlock this tablet for other uses | Gives the tablet back. The app can then be removed. Locking it again needs the script. |
+
+For the night, set a screen timeout in Android's own settings (Display, 30 minutes or less). The app
+keeps the screen on by day whatever that says. With "Never", the screen turns black at night but its
+light may stay on.
 
 If the PIN is forgotten, connect the tablet to the computer again and run the
 line below. The panel then asks for a new PIN.
@@ -97,6 +102,17 @@ connect the new one while Android's settings are open.
 - The films of reels come last, newest first, and need about 10 to 40 MB each. Until
   a film is there, and when the tablet is full, the reel shows its still.
 - New content appears when the screen rests, never in front of a visitor.
+- The plan of the rooms, `museum.json`, is private and not in this repository. Get it from
+  the team and put it into `kiosk/app/src/pack/assets/pack`. Without it the app has no
+  museum page and no vitrines.
+- `GET /api/kiosk/museum` says who has moved since. It answers only with the museum key.
+- Two files in `app/src/main/assets` complete what the website says. `traditions.json` names members it
+  does not tag yet, with a reason for each, and traditions that belong to another one (`same`). A line can go
+  once the website says the same. `constellation.json` holds who is connected with whom. After a change of
+  `relations.json` or `circles.json` in `web/content/editorial`, or of the saints, make it again:
+  `npx tsx --tsconfig web/tsconfig.json kiosk/content/build-constellation.mts`.
+- Reels the website already shows but does not hand out yet are read from its stories by
+  `content/reels.ts` and come with the pack.
 - A build made with `-Ppack` carries the whole archive, so the first start needs
   no network either.
 
@@ -110,15 +126,18 @@ This is the version for the museum. To try or change the app, `npm run kiosk` is
 Needs JDK 21 and the Android SDK (`ANDROID_HOME`), and Node for the pack.
 
 ```sh
-npx tsx kiosk/content/build-pack.mts   # the archive, about 415 MB, into app/src/pack
+npx tsx kiosk/content/build-pack.mts   # the archive, about 600 MB, into app/src/pack
 cd kiosk
 ./gradlew :app:testDebugUnitTest       # no device needed
 ./gradlew :app:assembleRelease -Ppack  # app/build/outputs/apk/release/app-release.apk
 ```
 
+The last line stops when the archive, the museum plan or the project's key is missing.
+`-Ptrial` allows the key of this computer, for a test that never reaches the museum.
+
 The pack builder finds faces with macOS. On another system it uses the focal
-points set on the website, and `face-corrections.json` for eight portraits where
-the wrong person was found.
+points set on the website, and `face-corrections.json` for the portraits where
+nobody or the wrong person was found.
 
 **Sign it with the project's own key before it goes into the museum.** Android
 only installs an update that is signed with the same key as the version on the
@@ -167,6 +186,7 @@ adb shell wm size 1080x1920   # "wm size reset" undoes it
 | `app/…/image` | Loading and cutting pictures, printing covers |
 | `app/…/system` | Settings, the lock, starting after a restart or a crash |
 | `app/…/staff` | The staff panel |
+| `app/src/main/res/values-*/words.xml` | What visitors read, one file for each language. A new language needs a file and a line in `core/Words.kt` |
 | `content` | Scripts that build the pack and the artwork |
 
 [DESIGN.md](DESIGN.md) explains why it looks and works as it does.

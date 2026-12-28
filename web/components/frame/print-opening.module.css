@@ -1,0 +1,79 @@
+/* On a phone everything stands in the middle, the print above the words. */
+.opening {
+  padding-block: var(--space-8);
+  text-align: center;
+}
+
+.inside {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+  gap: var(--space-6);
+}
+
+.picture {
+  width: 72%;
+}
+
+.print {
+  position: relative;
+  aspect-ratio: 1;
+}
+
+.blank {
+  color: var(--accent);
+  font-size: var(--size-sun);
+  opacity: 0.55;
+}
+
+.words {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-3);
+  max-width: var(--width-lead);
+}
+
+/* A point stands between where it is among and what it belongs to. */
+.over {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  column-gap: 0.7em;
+}
+
+.over > * + *::before {
+  content: "·";
+  margin-right: 0.7em;
+}
+
+.tools {
+  --along: center;
+  justify-self: stretch;
+}
+
+@media (width >= 720px) {
+  .inside:has(> .picture) {
+    grid-template-columns: min(33%, 1.36 * var(--width-cover)) minmax(0, var(--width-lead));
+    align-items: center;
+    justify-items: start;
+    gap: var(--space-7);
+    text-align: start;
+  }
+
+  .picture {
+    width: 100%;
+  }
+
+  .picture + .words {
+    justify-items: start;
+  }
+
+  .picture + .words > .over {
+    justify-content: start;
+  }
+
+  .picture + .words > .tools {
+    --along: start;
+  }
+}

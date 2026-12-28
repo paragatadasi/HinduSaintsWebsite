@@ -1,0 +1,35 @@
+/* The drawing has no colours of its own. Line widths stay the same however close the map comes. */
+.land {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.ground {
+  fill: color-mix(in srgb, var(--text) 5%, color-mix(in srgb, var(--star) 26%, var(--surface)));
+}
+
+/* Browsers from before 2023 cannot mix colours, and what has none is black. */
+@supports not (color: color-mix(in srgb, black, black)) {
+  .ground {
+    fill: var(--line);
+  }
+}
+
+.state {
+  fill: color-mix(in srgb, var(--accent) 24%, transparent);
+  animation: appear var(--calm) var(--settle);
+}
+
+.borders {
+  stroke: color-mix(in srgb, var(--surface) 86%, transparent);
+  stroke-width: 1.3;
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+}

@@ -1,0 +1,68 @@
+.purpose {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-6);
+  text-align: center;
+}
+
+.purpose h2 {
+  max-width: 13em;
+}
+
+.purpose p {
+  max-width: 54ch;
+  text-wrap: balance;
+}
+
+.purpose em,
+.invitation em {
+  color: var(--accent);
+}
+
+/* On a phone one line opens the story, on a wider screen each of its three steps has its own. */
+.story {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.story > :first-child {
+  padding-top: var(--space-5);
+  border-top: var(--stroke) solid var(--sun-high);
+}
+
+.invitation {
+  display: grid;
+  gap: var(--space-5) var(--space-9);
+}
+
+/* On a phone the sun is wider than the screen, so that the words lie inside of it. */
+.end {
+  --wide: 144cqw;
+  height: max(34vw, 38 * var(--svh));
+}
+
+.end p {
+  max-width: 11em;
+  padding: 0 var(--gutter) 1.15em;
+}
+
+@media (width >= 720px) {
+  .end {
+    --wide: 74cqw;
+  }
+
+  .story {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr) minmax(0, 1fr);
+    gap: var(--space-8);
+  }
+
+  .story > * {
+    padding-top: var(--space-5);
+    border-top: var(--stroke) solid var(--sun-high);
+  }
+
+  .invitation {
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+    align-items: end;
+  }
+}

@@ -1,0 +1,76 @@
+/* Close together, so that most of it is in sight on a laptop. */
+.letter {
+  display: grid;
+  gap: var(--space-4) 0;
+  padding: min(var(--space-6), 3 * var(--svh)) clamp(var(--space-5), 2.6vw, var(--space-7)) max(var(--space-5), env(safe-area-inset-bottom));
+}
+
+/* The cross stands at the other end of the line. */
+.letter h2 {
+  padding-right: var(--size-touch);
+}
+
+.letter h2:focus,
+.thanks h1:focus {
+  outline: none;
+}
+
+.about {
+  display: grid;
+  grid-template-columns: var(--size-medallion) minmax(0, 1fr);
+  align-items: center;
+  gap: var(--space-4);
+  padding-block: var(--space-3);
+  border-block: var(--hairline) solid var(--line);
+}
+
+/* A square, and of a high picture its upper part, where the face is. */
+.picture {
+  aspect-ratio: 1;
+  overflow: hidden;
+}
+
+.form,
+.who {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.sent {
+  --high: 24%;
+  --wide: max(150cqw, 92 * var(--svh));
+  height: calc(100 * var(--dvh));
+}
+
+.thanks {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-3);
+  padding: 0 var(--space-6) max(var(--space-9), 16 * var(--svh));
+}
+
+.thanks p {
+  max-width: 24em;
+}
+
+.reference {
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+.thanks button {
+  margin-top: var(--space-5);
+}
+
+@media (width >= 720px) {
+  .who {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+  }
+}
+
+/* Beside a page it is read closely. */
+@media (width >= 1080px) {
+  .welcome {
+    font: var(--type-small);
+  }
+}

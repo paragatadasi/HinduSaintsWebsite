@@ -1,0 +1,441 @@
+/*
+ * The stage is as large as the room around it allows, and always has the shape arrange.ts reckons with. Its width is
+ * 100 units, so every measure that comes from there is multiplied by 1cqw. A face is drawn as large as it can become and
+ * made smaller everywhere else, so it is sharp in the middle.
+ * The page says how much room there is (walk.module.css), so it is known at once how large everything is after a step.
+ * The sky itself must not be measured for that. It grows and shrinks slowly, and everybody would be laid out anew in every
+ * frame.
+ */
+.sky {
+  --stage: min(var(--wide), max(var(--need), var(--left) * 100 / var(--high)));
+  --tall: max(var(--left), min(var(--wide), var(--need)) * var(--high) / 100);
+  position: relative;
+  height: var(--tall);
+  overflow: clip;
+  transition: height var(--slow) var(--settle);
+}
+
+/* It is in the middle of the sky. Where a step changes that place, it glides there together with everybody on it. */
+.stage {
+  container-type: inline-size;
+  position: relative;
+  width: var(--stage);
+  aspect-ratio: 100 / var(--high);
+  translate: calc((var(--wide) - var(--stage)) / 2) calc((var(--tall) - var(--stage) * var(--high) / 100) / 2);
+  transition: translate var(--slow) var(--settle);
+}
+
+/* ------------------------------------------------------------ faces */
+
+.place {
+  position: absolute;
+  inset: 0 auto auto 0;
+  z-index: 1;
+  translate: calc(var(--x) * 1cqw) calc(var(--y) * 1cqw);
+  transition: translate var(--slow) var(--settle), opacity var(--calm), visibility var(--calm);
+}
+
+.place[data-step="0"] {
+  z-index: 0;
+}
+
+.place:has(:focus-visible) {
+  z-index: 2;
+}
+
+@media (hover: hover) {
+  .place:has(:hover) {
+    z-index: 2;
+  }
+}
+
+.place[inert] {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.face {
+  position: absolute;
+  width: max(var(--size) * 1cqw, var(--size-touch));
+  aspect-ratio: 1;
+  border-radius: var(--round);
+  translate: -50% -50%;
+}
+
+/* Around the light and the second ring, too. */
+.face:focus-visible {
+  outline-offset: calc((var(--reach) - var(--size) / 2) * 1cqw + 0.2em);
+}
+
+.disc {
+  --ring: var(--thread);
+  --ring-width: calc(1.4 * var(--hairline) * var(--largest) / var(--size));
+  position: absolute;
+  inset: 50% auto auto 50%;
+  width: calc(var(--largest) * 1cqw);
+  translate: -50% -50%;
+  scale: calc((1 - 0.06 * var(--press)) * var(--size) / var(--largest));
+  transition: scale var(--slow) var(--settle);
+}
+
+.disc > :last-child {
+  position: relative;
+}
+
+/* Between a face and the sun behind it lies a line of the night. */
+[data-sun] .disc {
+  --ring: var(--deep);
+}
+
+/* Further away it is darker. The veil hides the threads behind a face, which a transparent face would not. */
+.disc::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: var(--round);
+  background-color: var(--deep);
+  opacity: 0;
+  transition: opacity var(--calm);
+}
+
+[data-step="2"]:not([data-named="true"]) .disc::after {
+  opacity: 0.24;
+}
+
+[data-step="3"]:not([data-named="true"]) .disc::after {
+  opacity: 0.44;
+}
+
+/* Whoever waits at the edge of a circle belongs to the dark around it. Those who are connected with the middle come out of it a little. */
+[data-outside] .disc {
+  --ring: color-mix(in srgb, var(--thread) 45%, var(--deep));
+}
+
+[data-outside="far"] .disc::after {
+  opacity: 0.6;
+}
+
+[data-outside="near"] .disc::after {
+  opacity: 0.34;
+}
+
+[data-outside][data-lit] .disc {
+  --ring: var(--thread);
+}
+
+[data-outside][data-lit] .disc::after,
+.face:focus-visible .disc::after {
+  opacity: 0;
+}
+
+@media (hover: hover) {
+  .face:hover .disc::after {
+    opacity: 0;
+  }
+}
+
+/* It gives way under a finger. If it became transparent like other buttons, the threads behind it would flash through. */
+.face:active {
+  opacity: 1;
+}
+
+/* A second ring: devotees revere this life and the one in the middle as one. */
+.disc[data-ring]::before {
+  content: "";
+  position: absolute;
+  inset: -7%;
+  border: calc(1.4 * var(--hairline) * var(--largest) / var(--size)) solid var(--ring);
+  border-radius: var(--round);
+}
+
+/* ------------------------------------------------------------ names */
+
+/* It stands above or below the middle of the face, and never reaches over the edge of the stage. */
+.name {
+  position: absolute;
+  inset: 50% auto auto 50%;
+  width: max-content;
+  max-width: 14em;
+  translate: clamp((1 - var(--x)) * 1cqw, -50%, (99 - var(--x)) * 1cqw - 100%) calc((1 - 2 * var(--above)) * (var(--reach) * 1cqw + var(--to-name) * 1em) - var(--above) * 100%);
+  font-size: max(var(--least), var(--type) * 1cqw);
+  line-height: var(--line-height);
+  text-align: center;
+  text-shadow: 0 0 0.15em var(--deep), 0 0 0.35em var(--deep), 0 0 0.7em var(--deep);
+  transition: opacity var(--quick), translate var(--slow) var(--settle);
+}
+
+/* A name that changes its size, its lines or its place is a new one. It fades in once its face has nearly arrived. */
+.stage[data-moved] .name {
+  animation: appear var(--slow);
+}
+
+.line {
+  display: block;
+}
+
+[data-step="0"] .name {
+  font-size: calc(var(--larger) * var(--type) * 1cqw);
+  font-style: italic;
+  letter-spacing: -0.02em;
+}
+
+/* Only those beside the middle carry a name, and everybody in a circle. The others are only read aloud, and named on a slip of paper. */
+[data-named="false"] .name {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/*
+ * Whoever somebody points at, on a slip of paper: the name, and what connects them with the middle. Nobody can point with
+ * a finger. There a face is touched, comes into the middle, and the words beside the sky say it.
+ */
+.slip {
+  --away: calc(var(--reach) * 1cqw + 0.7em);
+  position: absolute;
+  inset: 0 auto auto 0;
+  display: none;
+  width: max-content;
+  max-width: 17em;
+  padding: 0.55em 1.1em 0.65em;
+  translate: clamp((1 - var(--x)) * 1cqw, -50%, (99 - var(--x)) * 1cqw - 100%) calc(-100% - var(--away));
+  text-align: center;
+  box-shadow: var(--shadow-float);
+  pointer-events: none;
+  animation: slip var(--quick);
+}
+
+.slip[data-below] {
+  translate: clamp((1 - var(--x)) * 1cqw, -50%, (99 - var(--x)) * 1cqw - 100%) var(--away);
+}
+
+.face:focus-visible + .slip {
+  display: grid;
+}
+
+/* Where another click on whoever is in focus leads. It stands in the place of their name, so nobody around is hidden. */
+.onwards {
+  --away: calc(var(--reach) * 1cqw + var(--to-name) * 1em);
+  padding: 0.4em 0.95em 0.5em;
+}
+
+.face:focus-visible:has(+ .onwards) > .name {
+  opacity: 0;
+}
+
+@media (hover: hover) {
+  .face:hover + .slip {
+    display: grid;
+  }
+
+  .face:hover:has(+ .onwards) > .name {
+    opacity: 0;
+  }
+}
+
+@keyframes slip {
+  from {
+    opacity: 0;
+  }
+}
+
+/* The way to whoever is pointed at stays, and everything else steps back. */
+.stage[data-looking] .place:not([data-lit], [inert]) {
+  opacity: 0.42;
+}
+
+/* Whose face it is, below the title of the circle. A phone has only room for the title. */
+.whose {
+  display: none;
+}
+
+@media (width >= 720px) {
+  .whose {
+    display: block;
+    font-size: max(var(--least), var(--whose) * 1em);
+    font-style: italic;
+    opacity: 0.8;
+  }
+}
+
+@keyframes appear {
+  0%,
+  35% {
+    opacity: 0;
+  }
+}
+
+/* ------------------------------------------------------------ threads */
+
+@property --from-x {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 0;
+}
+
+@property --from-y {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 0;
+}
+
+@property --to-x {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 0;
+}
+
+@property --to-y {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 0;
+}
+
+.threads {
+  position: absolute;
+  inset: 0 auto auto 0;
+  width: 100cqw;
+  aspect-ratio: 1;
+  overflow: visible;
+  pointer-events: none;
+  transition: width var(--slow) var(--settle);
+}
+
+/*
+ * Every thread is the same short curve. It is laid between its two faces and follows both of them: the four numbers turn
+ * it and stretch it at once. It fades by --light and never by opacity: for that a browser draws every single thread on a
+ * sheet of its own, larger than the screen of a phone. Phones had no memory left for the rest, and night and faces were
+ * missing for whole frames.
+ */
+.thread {
+  --light: 0.38;
+  transform: translate(calc(var(--from-x) * 1%), calc(var(--from-y) * 1%)) matrix(calc(var(--to-x) - var(--from-x)), calc(var(--to-y) - var(--from-y)), calc(var(--from-y) - var(--to-y)), calc(var(--to-x) - var(--from-x)), 0, 0);
+  transform-box: view-box;
+  transform-origin: 0 0;
+  transition: --from-x var(--slow) var(--settle), --from-y var(--slow) var(--settle), --to-x var(--slow) var(--settle), --to-y var(--slow) var(--settle), --light var(--calm);
+}
+
+.thread[data-reach="0"] {
+  --light: 0.9;
+}
+
+.thread[data-reach="1"] {
+  --light: 0.6;
+}
+
+.stage[data-looking] .thread {
+  --light: 0.18;
+}
+
+.stage .thread[data-lit] {
+  --light: 1;
+}
+
+.stage .thread[data-gone] {
+  --light: 0;
+}
+
+/* The thread of somebody new waits until their face has nearly arrived. */
+.thread[data-new],
+.stage[data-moved] .leading > * {
+  animation: kindle var(--slow);
+}
+
+/* They lead out of a circle, to whoever waits at the edge. */
+.leading > * {
+  --light: 0.2;
+  transition: --light var(--calm);
+}
+
+.leading > [data-own] {
+  --light: 0.5;
+}
+
+.stage[data-looking] .leading > :not([data-lit]) {
+  --light: 0.1;
+}
+
+.leading > [data-lit] {
+  --light: 1;
+}
+
+@keyframes kindle {
+  0%,
+  35% {
+    --light: 0;
+  }
+}
+
+/* ------------------------------------------------------------ all lives at once */
+
+.everybody {
+  transition: opacity var(--calm), visibility var(--calm);
+}
+
+.everybody[data-gone] {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.lines,
+.dots {
+  fill: none;
+  stroke: var(--thread);
+  vector-effect: non-scaling-stroke;
+}
+
+.lines {
+  opacity: 0.3;
+  transition: opacity var(--calm);
+}
+
+.stage[data-looking] .lines {
+  opacity: 0.16;
+}
+
+.dots {
+  --wide: 2.4;
+  stroke-width: calc(var(--wide) + var(--more, 0));
+  stroke-linecap: round;
+}
+
+.dots[data-size="1"] {
+  --wide: 3.4;
+}
+
+.dots[data-size="2"] {
+  --wide: 4.6;
+}
+
+.stage .bright > .lines {
+  stroke-width: 1.6;
+  opacity: 1;
+}
+
+.bright > .dots {
+  --more: 3;
+}
+
+/* ------------------------------------------------------------ whoever comes and goes */
+
+/* Out there everybody is a star again. The ring keeps its width meanwhile, because the size of the face stays the same. */
+.place[data-star][inert] .disc {
+  scale: 0.06;
+}
+
+/* The portrait of a new face may still have to be fetched. The face appears together with it, never as an empty disc. */
+.place[data-new]:has(img:not([data-come])) {
+  opacity: 0;
+}
+
+/* A new face comes along with all others. */
+@starting-style {
+  .stage[data-moved] .place {
+    translate: calc((var(--x) - var(--shift-x)) * 1cqw) calc((var(--y) - var(--shift-y)) * 1cqw);
+    opacity: 0;
+  }
+
+  /* Whoever was a star grows out of it. */
+  .stage[data-moved] .place[data-star] .disc {
+    scale: 0.06;
+  }
+}

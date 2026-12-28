@@ -1,0 +1,168 @@
+/*
+ * On a phone the words stand below the picture, on everything wider beside it. All of the picture is measured by one length:
+ * how wide a phone is, or how high the opening is.
+ */
+.opening {
+  --disc: 94vw;
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  padding-top: 107vw;
+}
+
+/* The file leaves room for the rays, 14 % of the disc on each side (public/art/about/sun.svg). */
+.sun {
+  position: absolute;
+  top: calc(7vw - 0.14 * var(--disc));
+  left: calc(var(--sun-left, 3vw) - 0.14 * var(--disc));
+  z-index: -1;
+  width: calc(1.28 * var(--disc));
+  aspect-ratio: 1;
+}
+
+.rays,
+.disc {
+  position: absolute;
+  inset: 0;
+}
+
+.guruji {
+  position: absolute;
+  top: 8vw;
+  left: -7vw;
+  z-index: -1;
+  width: 100vw;
+}
+
+/* They lie on the ground, and it covers the edge of the picture. */
+.words {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-4);
+  padding: var(--space-5) var(--gutter) var(--space-7);
+  background-color: var(--surface);
+}
+
+.love {
+  margin-left: -0.05em;
+  font-size: 21.5vw;
+  line-height: 0.95;
+  letter-spacing: -0.065em;
+  white-space: nowrap;
+}
+
+.love em {
+  color: var(--sun-high);
+}
+
+.message {
+  max-width: 29ch;
+  text-wrap: balance;
+}
+
+@media (width >= 720px) {
+  .opening {
+    /* All that is left of the window, unless the window is very low or very narrow. */
+    --tall: max(min(100 * var(--svh) - var(--height-header), 64vw), 37.5vw);
+    --beside: max(54vw, 1.04 * var(--tall));
+    --disc: calc(0.86 * var(--tall));
+    --sun-left: calc(0.075 * var(--tall));
+    display: grid;
+    align-items: center;
+    min-height: var(--tall);
+    padding: var(--space-5) var(--page-edge) var(--space-5) var(--beside);
+  }
+
+  /* Both stand on the ground. Where the words need more height, there is more sky. */
+  .sun {
+    top: auto;
+    bottom: calc(0.11 * var(--tall) - 0.14 * var(--disc));
+  }
+
+  .guruji {
+    top: auto;
+    bottom: calc(-0.03 * var(--tall));
+    left: calc(-1 * var(--hairline));
+    width: calc(0.88 * var(--tall));
+  }
+
+  .words {
+    padding: 0;
+    background: none;
+  }
+
+  /* As large as the room beside the picture, and never higher than half of the window. */
+  .love {
+    font-size: min(14.6vw, 24 * var(--svh), 0.42 * (100vw - var(--beside) - var(--gutter)));
+    line-height: 0.84;
+  }
+
+  .love em {
+    display: block;
+  }
+}
+
+/* While the page scrolls, the sun sinks a little. A browser that cannot do that leaves it where it is. */
+@media (prefers-reduced-motion: no-preference) {
+  .disc {
+    animation: rise calc(1.4 * var(--slow)) var(--settle) backwards;
+  }
+
+  .rays {
+    animation: open calc(1.4 * var(--slow)) var(--calm) var(--settle) backwards;
+  }
+
+  .guruji {
+    animation: step var(--slow) var(--quick) var(--settle) backwards;
+  }
+
+  .words > * {
+    animation: step calc(1.6 * var(--calm)) calc(var(--calm) + var(--turn-of, 0) * var(--quick) / 2) var(--settle) backwards;
+  }
+
+  .words > :nth-child(2) {
+    --turn-of: 1;
+  }
+
+  .words > :nth-child(3) {
+    --turn-of: 2;
+  }
+
+  .words > :nth-child(4) {
+    --turn-of: 3;
+  }
+
+  @supports (animation-timeline: scroll()) {
+    .sun {
+      animation: sink linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0 100vh;
+    }
+  }
+}
+
+@keyframes rise {
+  from {
+    transform: translateY(5.4%);
+  }
+}
+
+@keyframes open {
+  from {
+    opacity: 0;
+    transform: scale(0.86);
+  }
+}
+
+@keyframes step {
+  from {
+    opacity: 0;
+    transform: translateY(var(--space-5));
+  }
+}
+
+@keyframes sink {
+  to {
+    translate: 0 12.5%;
+  }
+}

@@ -1,0 +1,59 @@
+.field {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.line {
+  display: block;
+  width: 100%;
+  min-height: var(--size-touch);
+  padding: 0 0.8em;
+  border: var(--hairline) solid color-mix(in srgb, var(--quiet) 70%, var(--surface));
+  background-color: var(--raised);
+  color: var(--text);
+  font-size: max(1em, var(--least-field));
+  transition: border-color var(--quick);
+}
+
+/* Browsers from before 2023 cannot mix colours. */
+@supports not (color: color-mix(in srgb, black, black)) {
+  .line {
+    border: var(--hairline) solid var(--quiet);
+  }
+}
+
+/* An example, lighter than what somebody has written. */
+.line::placeholder {
+  color: color-mix(in srgb, var(--quiet) 84%, var(--surface));
+  opacity: 1;
+}
+
+.line:focus {
+  border-color: var(--text);
+  outline: var(--hairline) solid var(--text);
+  outline-offset: 0;
+}
+
+.line[aria-invalid] {
+  border-color: var(--wrong);
+  outline: var(--hairline) solid var(--wrong);
+  outline-offset: 0;
+}
+
+.long {
+  --row: 1.5em;
+  --above: 0.6em;
+  min-height: calc(var(--lines) * var(--row) + 2 * (var(--above) + var(--hairline)));
+  max-height: calc((var(--lines) + 7) * var(--row) + 2 * (var(--above) + var(--hairline)));
+  padding-block: var(--above);
+  field-sizing: content;
+  resize: none;
+  line-height: var(--row);
+}
+
+/* Close to the eye, as the words around it (feedback.module.css): what is written in it is of their size. */
+@media (width >= 1080px) {
+  .field {
+    font: var(--type-small);
+  }
+}

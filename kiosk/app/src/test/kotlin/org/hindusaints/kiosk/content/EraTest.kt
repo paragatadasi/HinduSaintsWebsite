@@ -12,13 +12,13 @@ class EraTest {
     ).saints
 
     @Test fun `a tradition says from when until when its saints lived`() {
-        assertEquals("From the 16th\nto the 20th century", Traditions.era(saints(1931, 1534, null, 1640)))
-        assertEquals("From the 6th century BCE\nto the 21st century", Traditions.era(saints(-530, 2004)))
-        assertEquals("All in the\n19th century", Traditions.era(saints(1836, 1851)))
+        assertEquals(16 to 20, Traditions.span(saints(1931, 1534, null, 1640)))
+        assertEquals(-6 to 21, Traditions.span(saints(-530, 2004)))
+        assertEquals(19 to 19, Traditions.span(saints(1836, 1851)))
     }
 
     @Test fun `it says nothing when too little is known`() {
-        assertNull(Traditions.era(saints(1836, null)))
-        assertNull(Traditions.era(saints(null, null)))
+        assertNull(Traditions.span(saints(1836, null)))
+        assertNull(Traditions.span(saints(null, null)))
     }
 }

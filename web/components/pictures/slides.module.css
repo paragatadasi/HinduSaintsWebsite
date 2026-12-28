@@ -1,0 +1,33 @@
+.slides {
+  container-type: inline-size;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-4);
+}
+
+/* Like a rail (movement/rail.module.css), it goes on to both edges of the screen. Its pages lie closer together, as in a booklet. */
+.row {
+  --edge: calc((100vw - 100cqw) / 2);
+  position: relative;
+  display: flex;
+  gap: var(--gap-wall);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  /* It cuts off whatever leaves it. This keeps the shadow of a page that comes forward. */
+  padding: var(--space-4) var(--edge) var(--space-6);
+  margin: calc(-1 * var(--space-4)) calc(-1 * var(--edge)) calc(-1 * var(--space-6));
+  /* Whatever the keyboard finds is whole, too. */
+  scroll-padding-inline: var(--edge);
+}
+
+.row > li {
+  flex: none;
+}
+
+.page {
+  display: block;
+  width: min(28vw, 1.2 * var(--width-tile));
+  aspect-ratio: 4 / 5;
+  background-color: var(--raised);
+}

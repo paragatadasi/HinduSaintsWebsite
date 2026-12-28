@@ -45,6 +45,27 @@ class ArchiveTest {
         assertNull(archive.saint("kabir")!!.post)
     }
 
+    @Test fun `the app adds films and members, and the website has the last word`() {
+        val reels = """{"stories": [{"id": "reel", "postedAt": "2999-01-01", "title": "A film", "slides": ["/art/films/a.webp"], "video": "/media/a.mp4", "saints": ["mira", "gone"]}]}"""
+        val members = """{"traditions": [{"id": "bhakti", "name": "Bhakti", "saints": {"kabir": "why", "gone": "why"}}, {"id": "newer", "name": "Newer", "saints": {"mira": "why"}}, {"id": "empty", "name": "Empty", "saints": {"gone": "why"}}]}"""
+        val more = Archive.read(SAMPLE, reels = reels, members = members)
+        assertEquals(listOf("reel", "new", "old"), more.posts.map { it.id })
+        assertEquals("A film", more.posts[0].title)
+        assertEquals(listOf("reel"), more.saint("mira")!!.reels.map { it.id })
+        assertEquals("new", more.saint("mira")!!.post!!.id)
+        assertEquals(listOf("bhakti", "newer"), more.traditions.map { it.id })
+        assertEquals(setOf("mira", "kabir"), more.traditions[0].saints.map { it.id }.toSet())
+        assertEquals(archive.traditions[0].saints.map { it.id }, Archive.read(SAMPLE, reels = "broken", members = "[]").traditions[0].saints.map { it.id })
+        // Two names for one tradition: everybody stands under the one that stays. Without that one, nothing changes.
+        val two = SAMPLE.replace("\"traditions\": [", "\"traditions\": [{\"id\": \"other\", \"name\": \"Other\", \"saints\": [\"kabir\"]}, ")
+        val one = Archive.read(two, members = """{"same": {"other": "bhakti"}}""")
+        assertEquals(listOf("bhakti"), one.traditions.map { it.id })
+        assertEquals(setOf("mira", "kabir"), one.traditions[0].saints.map { it.id }.toSet())
+        assertEquals(2, Archive.read(two, members = """{"same": {"other": "gone"}}""").traditions.size)
+        val told = Archive.read(SAMPLE, reels = reels.replace("\"reel\"", "\"old\""))
+        assertEquals(1, told.posts.count { it.id == "old" })
+    }
+
     @Test fun `a picture that cannot be fetched leaves no empty page`() {
         val less = sample(setOf("/media/m2.jpg", "/media/g1.jpg", "/media/mira.jpg"))
         assertEquals(listOf("/media/m1.jpg"), less.post("new")!!.slides)
@@ -79,11 +100,11 @@ class ArchiveTest {
 
     @Test fun `relationships come first and say what they are`() {
         val kin = archive.saint("mira")!!.kin
-        assertEquals("Guru", kin.first { it.saint.id == "ravidas" }.reason)
+        assertEquals(Reason(Tie.KNOWN, "Guru"), kin.first { it.saint.id == "ravidas" }.reason)
         assertEquals("ravidas", kin.first().saint.id)
         // Listed as related without a role: the reason is what they share, never a guess.
-        assertEquals("Same tradition", kin.first { it.saint.id == "kabir" }.reason)
-        assertEquals("Also in Varanasi", archive.saint("kabir")!!.kin.first { it.saint.id == "ravidas" }.reason)
+        assertEquals(Reason(Tie.TRADITION), kin.first { it.saint.id == "kabir" }.reason)
+        assertEquals(Reason(Tie.PLACE, "Varanasi"), archive.saint("kabir")!!.kin.first { it.saint.id == "ravidas" }.reason)
     }
 
     @Test fun `nobody is a dead end and nobody meets themselves`() {

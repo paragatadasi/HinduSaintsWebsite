@@ -57,13 +57,18 @@ class Library(private val context: Context) {
     fun archive(): Archive? {
         val import = File(imported, CONTENT)
         val updated = context.packageManager.getPackageInfo(context.packageName, 0).lastUpdateTime
+        val reels = readPack(REELS)
+        val members = runCatching { context.assets.open(MEMBERS).use { it.readBytes().decodeToString() } }.getOrNull()
         // What came onto the tablet last is shown: an import, or the pack inside a newer version of the app.
-        val pack = { readPack(CONTENT)?.let { Archive.read(it) } }
-        val latest = { readImport(CONTENT)?.let { Archive.read(it, readImport(UNUSABLE).orEmpty().lines().toSet()) } }
+        val pack = { readPack(CONTENT)?.let { Archive.read(it, reels = reels, members = members) } }
+        val latest = { readImport(CONTENT)?.let { Archive.read(it, readImport(UNUSABLE).orEmpty().lines().toSet(), reels, members) } }
         // Something unreadable must not blank the screen, so the next one gets its turn.
         return (if (import.lastModified() >= updated) listOf(latest, pack) else listOf(pack, latest)).firstNotNullOfOrNull { read ->
             runCatching(read).getOrNull()?.takeIf { it.saints.isNotEmpty() }
-        }?.also { archive -> archive.museum = runCatching { readPack(MUSEUM)?.let { Museum.read(it, archive.saints, readImport(POSITIONS)) } }.getOrNull() }
+        }?.also { archive ->
+            archive.sky = runCatching { Sky.read(context.assets.open(SKY).use { it.readBytes().decodeToString() }, archive) }.getOrNull()
+            archive.museum = runCatching { readPack(MUSEUM)?.let { Museum.read(it, archive.saints, readImport(POSITIONS)) } }.getOrNull()
+        }
     }
 
     /** Without the plan there is nothing to put positions on. */
@@ -96,6 +101,15 @@ class Library(private val context: Context) {
     companion object {
         const val CONTENT = "content.json"
         const val FACES = "faces.json"
+
+        /** Films the website has but does not name in its content yet. */
+        const val REELS = "reels.json"
+
+        /** Members of traditions the website does not name yet, with the reason for each. */
+        const val MEMBERS = "traditions.json"
+
+        /** Who is connected with whom, and where they stand. */
+        const val SKY = "constellation.json"
 
         /** The rooms around the tablet. Private: copied by hand, never published. */
         const val MUSEUM = "museum.json"
