@@ -1,7 +1,7 @@
 import type { NextConfig } from "next";
 import { stage } from "./lib/stage";
 
-/** Set MEDIA_ORIGIN before this site takes over the address, or it would ask itself for the pictures. */
+/** Where the pictures and films of the archive lie: with the app that holds the CMS, whichever address it has (docs/going-live.md). */
 const mediaOrigin = process.env.MEDIA_ORIGIN ?? "https://hindusaints.org";
 
 const config: NextConfig = {
@@ -25,6 +25,8 @@ const config: NextConfig = {
     { source: "/traditions/akhil-bharat-jaiguri-sampradaya/:part*", destination: "/traditions/jaiguru-sampradaya", permanent: true },
     { source: "/traditions/:name(nath-tradition|sarla-bet-nath-tradition)/:part*", destination: "/traditions/nath-sampradaya", permanent: true },
     { source: "/saints/random", destination: "/encounter", permanent: true },
+    // Its search was the list of saints with a question. The CMS still asks that way, in its header.
+    { source: "/saints", has: [{ type: "query", key: "q" }], destination: "/search", permanent: true },
     // Places had a part of their own in a profile. Now they stand in its opening.
     { source: "/saints/:slug/places", destination: "/saints/:slug", permanent: true }
   ],
