@@ -6,7 +6,7 @@ form: watch
 ground: petrol
 picture: /art/posters/stories/brindas-blessing-2.webp
 film:
-  src: /media/instagram-video/2026-12-24/dgsrasytf3d-a8068ce9-17b8-47f4-9fca-c5100c92d514.mp4
+  src: /films/brindas-blessing.mp4
   still: /art/films/brindas-blessing.webp
   seconds: 97.1
 posted: 2026-12-08
