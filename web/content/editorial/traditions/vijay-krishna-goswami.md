@@ -3,7 +3,7 @@ status: published
 name: Lineage of Gosaiji
 picture: /art/prints/tradition-vijay-krishna-goswami.webp
 ground: night
-summary: Vijay Krishna Goswami taught *ajapa*, the Name of God carried by every breath. Thousands of people from different communities received it from him, and his disciples have handed it down to our own time.
+summary: Vijay Krishna Goswami, whom his disciples call Gosaiji, taught *ajapa*, the Name of God carried by every breath. Thousands of people from different communities received it from him, and his disciples have handed it down to our own time.
 saints: [sri-vijay-krishna-goswami, sri-yogmaya-devi, sri-sri-yogiraj-yogijeevan-goswami, sri-kuladananda-brahmachari, shree-shree-varadakanta-bandhopadhyay, sri-sri-jagabandhu-moitra, mayur-mukut-baba, sri-sri-kiranchand-darveshji, swami-asimananda-saraswati-thakur, shree-shree-sailabala-devi, shree-shree-pathak-baba-brajeswarananda, swami-alokananda-saraswati]
 places: [dhaka, puri]
 sources:
