@@ -22,7 +22,7 @@ As one devotee described, “There can be no biography of him. Facts are few, st
 
 Many believed him to be an incarnation of Hanuman himself.
 
-![Sri Anandamayi Ma](saint:sri-anandamoyi-ma)
+![Sri Anandamayi Ma](saint:sri-anandamoyi-ma "/art/portraits/sri-anandamoyi-ma-smiling.webp")
 
 Baba had a sweet relationship with Anandamayi Ma, whose gentle radiance drew saints, seekers, and even world leaders. Once, he turned to everyone in his ashram and declared, “You people can’t feed me or take care of me. I’m going to Ma. She’ll feed me.” He promptly set out for Ma’s ashram.
 

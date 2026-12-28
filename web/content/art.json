@@ -6580,5 +6580,42 @@
     "kind": "photograph",
     "face": [0.6187, 0.28, 0.2, 0.257],
     "note": "From the records of hindusaints.org, where he is not published yet. Turned upright, cut and printed in one ink on 28 December 2026. Nothing about the person was changed. The same photograph is in our post DcQ7ue5jTlN, 20 August 2026."
+  },
+  "/art/portraits/sri-anandamoyi-ma-laughing.webp": {
+    "width": 820,
+    "height": 870,
+    "alt": "Anandamayi Ma with her hair tied up, laughing and looking to the side. Old photograph.",
+    "kind": "photograph",
+    "face": [0.494, 0.494, 0.47, 0.443],
+    "note": "From our post Dcd_gx6jUY4, 25 August 2026, slide 13, where she is cut out. On a plain ground since 28 December 2026. Nothing about the person was changed."
+  },
+  "/art/portraits/sri-anandamoyi-ma-smiling.webp": {
+    "width": 410,
+    "height": 440,
+    "alt": "Anandamayi Ma in her later years, with open hair and a white shawl, smiles at us. Photograph.",
+    "kind": "photograph",
+    "face": [0.552, 0.5, 0.6, 0.56],
+    "note": "From our post DcjJskVlvg5, 27 August 2026, slide 6, where she is cut out. On a plain ground since 28 December 2026. Nothing about the person was changed."
+  },
+  "/art/portraits/sri-anandamoyi-ma-in-white.webp": {
+    "width": 700,
+    "height": 875,
+    "alt": "Anandamayi Ma sits outside, wrapped in a white shawl, and laughs. Old photograph.",
+    "kind": "photograph",
+    "note": "From our post DPF9pkhEkRr, 27 September 2025, slide 2. Cut to 4 by 5."
+  },
+  "/art/portraits/sri-anandamoyi-ma-with-folded-hands.webp": {
+    "width": 532,
+    "height": 665,
+    "alt": "Anandamayi Ma in her last years, with glasses and a garland, bows her head over her folded hands. Photograph.",
+    "kind": "photograph",
+    "note": "From our post DPF9pkhEkRr, 27 September 2025, slide 9. Cut to 4 by 5."
+  },
+  "/art/portraits/sri-anandamoyi-ma-young.webp": {
+    "width": 424,
+    "height": 530,
+    "alt": "Anandamayi Ma as a young woman, in a white sari with a red border, with a large red mark on her forehead. Old photograph, colored by hand.",
+    "kind": "photograph",
+    "note": "From our post DPF9pkhEkRr, 27 September 2025, slide 4. Cut to 4 by 5."
   }
 }

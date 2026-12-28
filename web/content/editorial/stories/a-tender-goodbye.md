@@ -22,7 +22,7 @@ When the time came, Lord Jagannath himself gave the command: “Go, go, go and g
 
 He went on to found the [Akhil Bharat Jaiguru Sampradaya](/traditions/jaiguru-sampradaya), centered on the power of the Divine Name (and in particular the divine sound “Jai Guru” — Victory to the Guru).
 
-![Sri Anandamayi Ma](saint:sri-anandamoyi-ma)
+![Sri Anandamayi Ma](saint:sri-anandamoyi-ma "/art/portraits/sri-anandamoyi-ma-with-folded-hands.webp")
 
 Baba had a beautiful relationship with Anandamayi Ma, whose simple message of universal love drew saints and seekers. The two visited each other repeatedly throughout their lives, and Baba wrote her sweet letters addressing her as the Supreme Mother of the Universe.
 
