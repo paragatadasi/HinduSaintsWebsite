@@ -1,5 +1,5 @@
 ---
-status: draft
+status: published
 title: "The Ashtavinayak *Yatra*"
 over: Pilgrimage · Maharashtra
 invitation: Walk to the first temple

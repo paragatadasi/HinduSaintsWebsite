@@ -1,5 +1,5 @@
 ---
-status: draft
+status: published
 name: Nareshwar
 region: Gujarat
 at: { latitude: 21.872, longitude: 73.235 }

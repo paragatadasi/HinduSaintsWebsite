@@ -1,5 +1,5 @@
 ---
-status: draft
+status: published
 name: Ramanandi Sampradaya
 picture: /art/prints/tradition-ramanandi-sampradaya.webp
 ground: oxblood
@@ -22,6 +22,10 @@ According to tradition, their line begins with Rama himself. He gave a mantra of
 
 To this day a guru speaks the mantra into the disciple’s ear. Many ascetics wander from holy place to holy place for about eight months a year. The *Tyagis*, or renouncers, cover themselves with ash and sit by a sacred fire. Sri Ramdev Das Tyagi, who carried their name, lived in Chitrakoot, where Rama began his exile.
 
-Among the early teachers, it is said, were a king, a barber, a cobbler, a woman and a weaver. The weaver was Sri Kabir Devji. His followers say that he lay down before dawn on the river steps where Ramanandacharya came to bathe. The guru stepped on him by accident and called out the name of Rama, and Kabir took it as his mantra.
+Among the early teachers, it is said, were a king, a barber, a cobbler, a woman and a weaver.
 
-The cobbler was Sri Ravidas, in whom the princess Mirabai is said to have found her own guru. The order also counts Goswami Tulsidas among its saints: he told the story of Rama in the language of the people. So Kabir, Ravidas, Mirabai and Tulsidas, four of India’s best-loved poet-saints, all belong to one *parampara*, one line of gurus.
+The weaver was Sri Kabir Devji. His followers say that he lay down before dawn on the river steps where Ramanandacharya came to bathe. The guru stepped on him by accident and called out the name of Rama, and Kabir took it as his mantra.
+
+The cobbler was Sri Ravidas, in whom the princess Mirabai is said to have found her own guru.
+
+The order also counts Goswami Tulsidas among its saints: he told the story of Rama in the language of the people. So Kabir, Ravidas, Mirabai and Tulsidas, four of India’s best-loved poet-saints, all belong to one *parampara*, one line of gurus.

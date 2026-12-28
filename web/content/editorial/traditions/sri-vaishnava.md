@@ -1,5 +1,5 @@
 ---
-status: draft
+status: published
 name: Sri Vaishnava
 picture: /art/prints/tradition-sri-vaishnava.webp
 ground: teal
@@ -20,6 +20,4 @@ It began with songs. The Alvars, twelve poet-saints of South India, sang of Vish
 
 This is one strand: Tamil *bhakti*, loving devotion in the language of the people. The other is the Vedic tradition, with its hymns, rites and philosophy in Sanskrit. Around the 10th century, Nathamuni brought the two together. He gathered the four thousand verses of the Alvars, which Nammalvar himself is said to have given him in a vision, and had them sung in the temples beside the Sanskrit verses. To this day the Sri Vaishnavas hold both as scripture. They call this *Ubhaya Vedanta*, the twofold Vedanta.
 
-Later Sri Ramanujacharya gave the tradition its philosophy: God is all that exists, and all living beings are like parts of his body. A guru taught him the mantra “Om Namo Narayanaya” and made him promise not to share it. Ramanuja climbed the temple steps and shouted it, so that everyone could be saved, whatever their caste. The guru rebuked him, and then embraced him.
-
-Sri Srimad Swami Lakshman Ramanuj, who was born near Indore, became a monk of this tradition in Srirangam. Sri Anandi Bai received her initiation from a teacher of the same line. In Vrindavan she served Radha and Krishna as her daughter-in-law and her son.
+Later Sri Ramanujacharya gave the tradition its philosophy: God is all that exists, and all living beings are like parts of his body. A guru taught him the mantra “Om Namo Narayanaya” and made him promise not to share it at the risk of hell. Ramanuja climbed the temple steps and shouted it, so that everyone could be saved, whatever their caste. The guru rebuked him for his carelessness, until he realized that Ramanuja was sincerely ready to face hell to save everyone else.
