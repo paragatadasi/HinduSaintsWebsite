@@ -103,9 +103,9 @@ website:
 | --- | --- |
 | `/admin`, `/museumadmin`, `/vrindavanadmin`, and all below them | The CMS |
 | `/auth/*`, and `/api/*` except `/api/feedback` | Sign-in, the kiosk's data, counts, the daily refresh |
-| `/media/*`, `/images/*` | Files |
+| `/media/*`, `/images/*`, `/icon.png` | Files |
 | `/cms-static/*` | The scripts, styles and resized pictures of this app (`next.config.ts`). Both apps are made with Next.js, and only one of them can answer at `/_next/` |
-| `/archive/*` | The public pages of this app, which the new website reads its texts from (`npm run content:pull` in `web/`). They ask search engines to stay away |
+| `/archive`, `/archive/*` | The public pages of this app, as they were. The new website reads its texts from them (`npm run content:pull` in `web/`), and editors can compare. They ask search engines to stay away. Their links lead to the new website |
 
 Nothing else changes: not `AUTH_URL` or `PUBLIC_SITE_URL`, not the sign-in with
 Google, not the server address of the kiosk, and not

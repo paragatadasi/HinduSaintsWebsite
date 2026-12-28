@@ -59,8 +59,10 @@ const nextConfig: NextConfig = {
   async rewrites() {
     return [
       { source: "/cms-static/_next/image", destination: "/_next/image" },
-      // The public pages, for the script that brings their texts to the new website (web/scripts/pull-archive.ts).
-      { source: "/archive/:kind(map|saints|places|traditions)/:path*", destination: "/:kind/:path*" }
+      // The public pages, to compare them with the new website, and for the script that brings their texts there
+      // (web/scripts/pull-archive.ts).
+      { source: "/archive", destination: "/" },
+      { source: "/archive/:kind(about|map|saints|places|traditions)/:path*", destination: "/:kind/:path*" }
     ];
   },
   async redirects() {
