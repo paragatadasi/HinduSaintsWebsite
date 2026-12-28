@@ -11,7 +11,7 @@ samadhi:
 summary: Sri Sarada Devi, lovingly known as the Holy Mother, was the spiritual consort of Sri Ramakrishna. After joining Sri Ramakrishna at Dakshineswar in 1872, she lived a life of deep spiritual practice and selfless service.
 portrait: /art/portraits/sri-sarada-devi.webp
 photograph: /art/portraits/sri-sarada-devi-photograph.webp
-places: [dakshineswar-in]
+places: [dakshineswar-in, calcutta, belur-math, jayrambati]
 traditions: [ramakrishna-order]
 words:
   - text: I am the mother of the wicked, as I am the mother of the virtuous. Never fear. Whenever you are in distress, just say to yourself, ‘I have a mother.’

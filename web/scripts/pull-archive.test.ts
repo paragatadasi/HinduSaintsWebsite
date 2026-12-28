@@ -27,7 +27,15 @@ test("a saint's page has full dates, sources and more pictures", () => {
 
 test("a place's page names its saints, and links outside of it do not count", () => {
   const page = `<nav><a href="/saints/of-the-day">Today</a></nav><main><h1 class="page-title">Bodh  Gaya</h1><article><a href="/saints/buddha">Buddha</a></article></main>`;
-  assert.deepEqual(readPlacePage(page), { name: "Bodh Gaya", saints: ["buddha"] });
+  assert.deepEqual(readPlacePage(page), { name: "Bodh Gaya", region: undefined, saints: ["buddha"] });
+});
+
+test("a place says in which state it lies, or in which other country", () => {
+  const regionOf = (where: string) => readPlacePage(`<main><h1>Atla</h1><p class="lede">Atla is a reviewed place in ${where} associated with 1 published saint.</p></main>`).region;
+  assert.equal(regionOf("West Bengal, India"), "West Bengal");
+  assert.equal(regionOf("Firozabad, Uttar Pradesh, India"), "Uttar Pradesh");
+  assert.equal(regionOf("Kumamoto Prefecture, Japan"), "Japan");
+  assert.equal(regionOf("India"), undefined);
 });
 
 test("a biography becomes Markdown whose largest headings are chapters", () => {

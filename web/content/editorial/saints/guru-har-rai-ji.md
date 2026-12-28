@@ -10,18 +10,12 @@ samadhi:
   year: 1661
 summary: Guru Har Rai was the seventh Guru of the Sikhs, remembered for his tenderness toward every living being. He kept a garden of healing herbs in Kiratpur, and he gave up his own elder son rather than let a single word of Guru Nanak be changed.
 portrait: /art/portraits/guru-har-rai-ji.webp
-places: [punjab, delhi, dehradun]
+places: [kiratpur-sahib]
 traditions: [sikhi]
 moments:
-  - place: punjab
-    text: "In Kiratpur, where he was born, he laid out a garden of medicinal herbs and opened a dispensary for the sick."
+  - place: kiratpur-sahib
+    text: "He was born here. Later he laid out a garden of medicinal herbs and opened a dispensary for the sick."
     chapters: ["The Healing Garden"]
-  - place: delhi
-    text: "The Emperor summoned him here. He sent his elder son, Ram Rai, who changed a word of Guru Nanak’s."
-    chapters: ["One Changed Word"]
-  - place: dehradun
-    text: "Ram Rai was given land in these foothills, and Dehradun grew up around his center."
-    chapters: ["One Changed Word"]
 lifeTitle: "His *life*"
 source:
   title: Har Rai, Guru, The Sikh Encyclopedia

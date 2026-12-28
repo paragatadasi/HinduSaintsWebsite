@@ -1,9 +1,6 @@
 ---
 status: published
 shortName: Sai Leela Amma
-samadhi:
-  text: 25 August 2014
-  year: 2014
 photograph: portrait
 words:
   - text: Believe in Baba, He will take care.

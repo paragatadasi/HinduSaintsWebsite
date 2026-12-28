@@ -11,7 +11,7 @@ samadhi:
 summary: Ramakrishna Paramahamsa’s disciple Rakhal went on to become Swami Brahmananda.
 portrait: /art/portraits/swami-brahmananda-2.webp
 photograph: portrait
-places: [belur-math]
+places: [belur-math, dakshineswar-in, sikra-kulingram]
 traditions: [ramakrishna-order]
 words:
   - text: The most important aim in spiritual life is the attainment of God’s grace.

@@ -5,7 +5,7 @@ region: Uttarakhand
 picture: /art/prints/haridwar-2.webp
 ground: night
 summary: In Haridwar the Ganga leaves the mountains and enters the plains. People come to bathe in the river, and every evening small lamps drift away on the water.
-saints: [sri-anandamoyi-ma, sri-ramani-mohan-chakrabarti-later-bholanath]
+saints: [sri-anandamoyi-ma]
 sources:
   - title: Bholanath (Pitaji), Anandamayi Ma’s site
     href: https://www.anandamayi.org/bholanath-pitaji/

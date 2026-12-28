@@ -11,7 +11,7 @@ samadhi:
   year: 1558
   uncertain: true
 summary: One of the six Goswamis of Vrindavan, and the elder brother of Rupa Goswami. Conversations with his brothers, his spiritual master, and even Krishna Himself reveal his humility and unwavering faith.
-places: [vrindavan, vraj, puri, varanasi]
+places: [vrindavan, vraj, puri, varanasi, govardhan-2, ramkeli]
 traditions: [gaudiya-vaishnava]
 moments:
   - place: varanasi

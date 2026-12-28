@@ -112,6 +112,8 @@ export const ArchiveTradition = z.object({ slug: Slug, name: z.string().min(1), 
 export const ArchivePlace = z.object({
   slug: Slug,
   name: z.string().min(1),
+  /** The state it lies in, or the country if that is not India. */
+  region: z.string().optional(),
   /** Whole states are listed, but never drawn as a point on the map. */
   scope: z.enum(["place", "state"]).optional(),
   at: z.object({ latitude: z.number(), longitude: z.number() }).optional(),

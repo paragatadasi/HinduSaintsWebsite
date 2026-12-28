@@ -10,7 +10,7 @@ samadhi:
   year: 1963
 summary: Swami Ramdas, known as “Papa”, left worldly life in his thirties to immerse himself in the mantra of Ram given to him by his father.
 portrait: /art/portraits/swami-ramdas-2.webp
-places: [arunachala, thiruvananthapuram]
+places: [kanhangad, arunachala]
 sources:
   - title: Swami Ramdas, anandashram.org
     href: https://www.anandashram.org/wp-content/uploads/2016/10/Fruition_Of_Life_French.pdf#page=5

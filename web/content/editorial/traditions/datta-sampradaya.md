@@ -4,7 +4,7 @@ name: Dattatreya tradition
 picture: /art/prints/tradition-datta-sampradaya.webp
 ground: night
 summary: "In Dattatreya, devotees worship Brahma, Vishnu and Shiva as one. He is the first Guru of this tradition: he learned from everyone and everything, and many saints are believed to be his incarnations."
-saints: [dattatreya-girnar, sripada-srivallabha, sri-narasimha-saraswati, sri-rang-avadhoot, vasudevananda-saraswati, sri-ballapa-maharaj, sri-shankar-maharaj, sri-pant-maharaj, sri-gajanan-maharaj, sri-jnaneshwar-hari-katkar-maharaj, sri-mahadaba-patil-maharaj, sri-vidhyanand-maharaj, sri-sri-sri-dattaguru-sadananda-maharaj, sri-sri-sri-swami-awadhootananda-saraswathi-maharaj, sri-vitthalananda-saraswati, janardan-swami, sri-eknath-maharaj, sri-shirdi-sai-baba, sri-gagangiri-maharaj, sri-sorakaya-swami, sri-sevagiri-maharaj, sri-mekan-dada]
+saints: [dattatreya-girnar, sripada-srivallabha, sri-narasimha-saraswati, sri-rang-avadhoot, vasudevananda-saraswati, sri-ballapa-maharaj, sri-shankar-maharaj, sri-pant-maharaj, sri-gajanan-maharaj, sri-jnaneshwar-hari-katkar-maharaj, sri-mahadaba-patil-maharaj, sri-vidhyanand-maharaj, sri-sri-sri-dattaguru-sadananda-maharaj, sri-sri-sri-swami-awadhootananda-saraswathi-maharaj, sri-vitthalananda-saraswati, janardan-swami, sri-eknath-maharaj, sri-shirdi-sai-baba, sri-mekan-dada]
 sources:
   - title: Hindu Saints, 23 December 2026
     href: https://www.instagram.com/p/DhSvn3Smv1M/

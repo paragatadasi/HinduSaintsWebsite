@@ -16,7 +16,7 @@ source:
 
 ![Sri Sarada Devi](saint:sri-sarada-devi)
 
-Lovingly known as the Holy Mother, Sri Sarada Ma was the spiritual consort of Sri [Paramahamsa Ramakrishna](/saints/sri-paramahansa-ramakrishna-2) and is revered as a manifestation of the Divine Mother. Born in a humble village in [Bengal](/places/bengal), she lived a life of simplicity, devotion, and selfless service. Her boundless love embraced everyone, regardless of their background or struggles, welcoming all as her own children. Through her, the infinite love and compassion of the Divine Mother became a living reality.
+Lovingly known as the Holy Mother, Sri Sarada Ma was the spiritual consort of Sri [Paramahamsa Ramakrishna](/saints/sri-paramahansa-ramakrishna-2) and is revered as a manifestation of the Divine Mother. Born in a humble village in [Bengal](/places/west-bengal), she lived a life of simplicity, devotion, and selfless service. Her boundless love embraced everyone, regardless of their background or struggles, welcoming all as her own children. Through her, the infinite love and compassion of the Divine Mother became a living reality.
 
 ![Sri Ramakrishna](saint:sri-paramahansa-ramakrishna-2)
 

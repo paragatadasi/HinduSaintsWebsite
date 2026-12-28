@@ -2,22 +2,18 @@
 import type { Place } from "@/lib/library/records";
 import { spotOf, type Spot } from "./projection";
 
-/**
- * Where a place is drawn. A whole state is no point. "Puri/Navadwip" is recorded halfway between the two towns, where
- * neither of them is, so it stays off the map until an editor has decided.
- */
-export const spotOfPlace = ({ slug, scope, at }: Pick<Place, "slug" | "scope" | "at">): Spot | undefined =>
-  (at && scope === "place" && slug !== "puri-navadwip" ? spotOf(at) : undefined);
+/** Where a place is drawn. A whole state is no point. */
+export const spotOfPlace = ({ scope, at }: Pick<Place, "scope" | "at">): Spot | undefined => (at && scope === "place" ? spotOf(at) : undefined);
 
-/** "Shegaon, Buldhana District" is Shegaon, and the rest says where that is. */
-export function nameOfPlace({ name, region }: Pick<Place, "name" | "region">) {
-  const [title, ...rest] = name.split(", ");
-  return { title, region: region ?? (rest.join(", ") || undefined) };
+/** "Golconda, Hyderabad" is Golconda, and the rest says where that is. Its state comes last, unless the name has it already. That it is in India goes without saying. */
+export function nameOfPlace({ name, region = "" }: Pick<Place, "name" | "region">) {
+  const [title, ...rest] = name.replace(/, India$/, "").split(", ");
+  const beside = rest.join(", ");
+  return { title, region: (beside.includes(region) ? region || beside : [beside, region].filter(Boolean).join(", ")) || undefined };
 }
 
-/** The shapes of whole states in india.svg. The archive has one of them under two spellings, and Bengal is no state today. */
-const SHAPES: Record<string, string> = { uttarkhand: "uttarakhand", bengal: "" };
-export const shapeOfPlace = ({ slug, scope }: Pick<Place, "slug" | "scope">) => (scope === "state" && (SHAPES[slug] ?? slug)) || undefined;
+/** The shapes of whole states in india.svg have the names of their places. */
+export const shapeOfPlace = ({ slug, scope }: Pick<Place, "slug" | "scope">) => (scope === "state" ? slug : undefined);
 
 /** Most places have no position yet. */
 export const isDrawn = (place: Place) => Boolean(spotOfPlace(place) ?? shapeOfPlace(place));

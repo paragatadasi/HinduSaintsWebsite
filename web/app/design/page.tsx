@@ -92,7 +92,7 @@ const ICONS: IconName[] = ["arrow-left", "arrow-right", "arrow-down", "arrow-out
 const HARD = ["sri-shirdi-sai-baba", "sri-yogiji-maharajbaps-4th-guru-after-swaminarayn", "sri-sri-108-parampujya-mahant-sri-lakshman-dasji-maharaj", "sri-bhakta-ramadasu", "sri-anandamoyi-ma", "sri-ramana-maharishi"];
 
 /** Places that are hard to draw: four that lie close together, a long name at the edge, and one where nobody is known. */
-const MAPPED = ["shirdi", "morgaon", "kedgaon-bet-in", "pune-india", "thiruvananthapuram", "amarnath"];
+const MAPPED = ["shirdi", "morgaon", "kedgaon-bet-in", "pune", "thiruvananthapuram", "amarnath"];
 
 /** Every component in its states, with real records. Only on the preview stage. */
 export default async function DesignPage() {
@@ -257,8 +257,8 @@ export default async function DesignPage() {
       </Band>
 
       {/* With its print, with a map instead, and with neither */}
-      {places.filter(({ slug }) => ["arunachala", "akkalkot", "adamapur-in"].includes(slug)).map(({ slug, name, region, ground, picture, summary, ...place }) => (
-        <PrintOpening key={slug} slug={slug} href={`/places/${slug}`} title={name} ground={ground} picture={picture} instead={spotOfPlace({ slug, ...place }) && <PlaceMap slug={slug} spot={spotOfPlace({ slug, ...place })} others={[]} />} among={{ href: "/map", words: "Map" }} over={region} lead={summary} />
+      {places.filter(({ slug }) => ["arunachala", "akkalkot", "admapur"].includes(slug)).map(({ slug, name, region, ground, picture, summary, ...place }) => (
+        <PrintOpening key={slug} slug={slug} href={`/places/${slug}`} title={name} ground={ground} picture={picture} instead={spotOfPlace(place) && <PlaceMap slug={slug} spot={spotOfPlace(place)} others={[]} />} among={{ href: "/map", words: "Map" }} over={region} lead={summary} />
       ))}
 
       {[baba, hard[2], blank].map((saint) => (

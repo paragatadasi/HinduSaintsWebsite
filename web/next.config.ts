@@ -1,4 +1,5 @@
 import type { NextConfig } from "next";
+import moved from "./content/moved.json";
 import { stage } from "./lib/stage";
 
 /** Where the pictures and films of the archive lie: with the app that holds the CMS, whichever address it has (docs/going-live.md). */
@@ -20,10 +21,10 @@ const config: NextConfig = {
     // Addresses of the first website that people have saved.
     { source: "/places", destination: "/map", permanent: true },
     { source: "/sampradayas/:slug*", destination: "/traditions/:slug*", permanent: true },
-    // Several names of one tradition, whose saints now stand together.
-    { source: "/traditions/sri-sampradaya/:part*", destination: "/traditions/sri-vaishnava", permanent: true },
-    { source: "/traditions/akhil-bharat-jaiguri-sampradaya/:part*", destination: "/traditions/jaiguru-sampradaya", permanent: true },
-    { source: "/traditions/:name(nath-tradition|sarla-bet-nath-tradition)/:part*", destination: "/traditions/nath-sampradaya", permanent: true },
+    // What stood there twice now has one page. What nobody belongs to any more leads to the list, until somebody does again.
+    ...Object.entries(moved).flatMap(([kind, addresses]) => Object.entries(addresses).map(([old, now]) => (
+      { source: `/${kind}/${old}/:part*`, destination: now ? `/${kind}/${now}` : kind === "places" ? "/map" : `/${kind}`, permanent: Boolean(now) }
+    ))),
     { source: "/saints/random", destination: "/encounter", permanent: true },
     // Its search was the list of saints with a question. The CMS still asks that way, in its header.
     { source: "/saints", has: [{ type: "query", key: "q" }], destination: "/search", permanent: true },

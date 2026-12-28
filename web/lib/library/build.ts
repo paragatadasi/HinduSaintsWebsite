@@ -123,7 +123,7 @@ export function buildLibrary(drafts = isPreview, { archive: pulled, editorial, a
       slug,
       name,
       href: `/places/${slug}` as Route,
-      region: note?.region,
+      region: note?.region ?? record?.region,
       scope: record?.scope ?? "place",
       at: record?.at ?? note?.at,
       picture: note?.picture ? art(note.picture) : undefined,

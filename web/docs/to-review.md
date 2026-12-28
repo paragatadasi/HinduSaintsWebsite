@@ -49,8 +49,8 @@ on the review page. This concerns more than one text:
   Gospel has in other words). They stand on the profiles without a source, and nowhere in *Sit with me*.
 - **Incomplete:** the verse in `what-love-needs-in-the-moment` lacks its last quarter.
 - **Names in more than one spelling.** Titles come from the archive, and its own texts often spell them differently: Haridas
-  and Haridasa, Vijay and Bijoy Krishna, Maharishi and Maharshi, SriYukteshwar and Yukteswar, "Annamacharua" and
-  Annamacharya, Dharmaraj and Dharamraj, Chakrabarti and Chakravorty. The short names here follow the texts.
+  and Haridasa, Vijay and Bijoy Krishna, Maharishi and Maharshi, SriYukteshwar and Yukteswar, Dharmaraj
+  and Dharamraj, Chakrabarti and Chakravorty. The short names here follow the texts.
 - **44 saints can be sat with,** eleven of them women. Sixteen were approved on 27 December 2026. Each has a real photograph and
   words with a source. Yogmaya Devi's sentence was translated from Hindi for this site. A list of everybody, with what is missing
   for the others, is on the review page.
@@ -128,10 +128,9 @@ gives ourselves as a source, they stand without one. This is left for a curator:
 
 ### The archive
 
-These need a change in the database of the live site, not here.
+These need a change in the database of the live site, not here. On 28 December 2026 the team went through all its places and
+traditions, and corrected the dates that contradicted a text.
 
-- **The same person twice:** `sri-ragam-rama-picchaya-garu` and `sri-ragam-rama-pitchaiah-garu`,
-  `sri-ramdas-babaji-maharaj` and `sri-ramdas-babaji-maharaj-of-bengal`.
 - **Sri Thakkalai Swami** is an unpublished draft there. Here he has a page, as the team wished, under the name our posts give
   him: Sri Thakkala Swami. His photograph and the month of his samadhi come from that draft.
 - **Links between saints that look wrong:**
@@ -141,23 +140,13 @@ These need a change in the database of the live site, not here.
     they are of one lineage.
   - `sri-ishwar-tota-puri-baba` as the guru of Ramakrishna, which a note in his own life calls disputed. Here it is a
     connection that tells both views.
-- **Dates that contradict the text:** `sri-swami-narayan-tirth-maharaj` (1915–2001, in the text 1870–1935),
-  `sri-jagannath-das-babaji` (1897 and 1895), Bholanath (his "1909" is the year of his marriage), Sombari Baba (1916, on
-  his card 1919), `sri-shiva-prabhakar` (1263–1986), `sri-annada-thakur` (1928 and January 1929), `sri-anandi-bai` (c. 1930
-  and 1936), `sri-bahina-bai` (1629 and 1628).
-- **Dates that only the text gives:** `sri-ramalinga-swami` (passed away on 30 January 1874), `sri-dadaji-dilip-kumar-roy`
-  (6 January 1980). `sri-bhagavan-sri-swaminarayan` has none at all. Elsewhere: 1781–1830.
-- **A place that looks wrong:** `sri-neem-karoli-baba` is listed in Shirdi, which his life does not mention.
-- **Sentences to look at:** `sri-mahendranath-gupta` counts Yogananda among the pupils of his school, while Yogananda tells
-  only of visits. `sri-devraha-baba` is called the eleventh teacher after Ramanuja, who lived some 900 years before him.
-- **Notes inside names:** "Sri Yogiji Maharaj(BAPS-4th Guru after Swaminarayn)", and as places "Punjap/ or Puri/ -
-  wandering monk", "Calcutta or Master Mahasaya", "Addya Peth/ Chittagong OR Calcutta?".
-- **Places listed more than once,** which divides their saints: Puri five times, Pune, Navadwip, Bangalore and Bengaluru,
-  Burdwan and Bardwan. "Puri/Navadwip" and "Rajkot / Virpur" are two towns each.
-- **212 of 273 places have no position,** so the map cannot show them. 228 have no region, and 219 no picture. 13 of the
-  40 traditions have no picture either. Most of them have one saint.
-- **Lives:** 234 of the 251 saints have a full biography and 16 only a short account. `sri-surendra-prashad-pandey` has
-  neither. 15 of these 17 have a post on their page.
+- **A life of more than 700 years:** `sri-shiva-prabhakar` (1263–1986), as his devotees tell it.
+- **A sentence to look at:** `sri-devraha-baba` is called the eleventh teacher after Ramanuja, who lived some 900 years before him.
+- **A note inside a name:** "Sri Yogiji Maharaj(BAPS-4th Guru after Swaminarayn)".
+- **303 of 373 places have no position,** so the map cannot show them. For 139 nobody says in which state or country they are, and
+  321 have no picture. 11 of the 38 traditions have no picture either. Most of them have one saint.
+- **Lives:** 234 of the 249 saints have a full biography and 14 only a short account. `sri-surendra-prashad-pandey` has
+  neither. 13 of these 15 have a post on their page.
 - **Links:** 9 of 46 sources answer "not found", and four more could not be reached.
 
 ### Portraits and galleries

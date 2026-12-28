@@ -6,7 +6,6 @@ at: { latitude: 8.483, longitude: 76.944 }
 picture: /art/prints/thiruvananthapuram-2.webp
 ground: teal
 summary: Thiruvananthapuram means the city of Ananta, the serpent on which Vishnu rests. Devotees come to see them together in the old Padmanabhaswamy Temple.
-saints: [sri-anandamoyi-ma, swami-ramdas]
 sources:
   - title: Hindu Saints, 25 August 2026
     href: https://www.instagram.com/p/Dcd_gx6jUY4/

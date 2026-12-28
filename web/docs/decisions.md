@@ -131,8 +131,8 @@ Decided by the team on 26 December 2026.
 - **Whoever is in focus opens their page when somebody chooses them once more** (27 December 2026). On their own page that is
   their life. The second of two quick clicks on somebody further away only belongs to the first, so nobody lands on a page by
   accident.
-- **Dattatreya has two circles:** those whom devotees revere as him, and everybody who belongs to the Datta tradition. The poets
-  of bhakti come from all over India, the Alvars, Nayanmars and Varkaris among them.
+- **Dattatreya has two circles:** those whom devotees revere as him, and around them everybody who was devoted to him, which is more
+  than belong to his tradition. The poets of bhakti come from all over India, the Alvars, Nayanmars and Varkaris among them.
 - **Where a painting made for this site needs a saint, they are seen from behind.** Dhruv and Lokanath Goswami in the twelve
   forests stay as they are.
 - **The long quotations that close the two pilgrimages stay,** with author and book below them.
@@ -143,12 +143,16 @@ Decided by the team on 26 December 2026.
   Krishna Goswami, the Radha Vallabh Sampradaya, the Vaishnavas of Assam, the Lingayats, the Sufis and the Tamil Siddhas. Its
   saints leave the wider tradition they stood in (`insteadOf`), once the new entry is published. A tradition within another keeps
   its own page for now. An order among them, and a way to walk through it, is planned for later.
+- **Every place is listed once** (28 December 2026). The team went through all places and traditions of the archive: wrong links
+  left, missing ones came, and what stood there twice or under a note became one place. The old addresses lead to the new ones
+  (`content/moved.json`). A place says in which state it lies, or in which other country.
 - **Avadhoots are everybody who lived as one** (28 December 2026). They have no order in common, so the entry is called just that.
   It says so itself, in the words of our own theme week. The address is still `/traditions/avadhoot-sampradaya`.
-- **Shirdi Sai Baba stands in two traditions,** that of his devotees and that of Dattatreya, whose incarnation some see in him. By
-  the same measure Gagangiri Maharaj, Sorakaya Swami, Sevagiri Maharaj and Mekan Dada belong to the second one, too.
+- **Shirdi Sai Baba stands in two traditions,** that of his devotees and that of Dattatreya, whose incarnation some see in him.
+  Mekan Dada belongs to the second one too, because Dattatreya is named as one of his gurus. To worship Dattatreya, or to be
+  compared with him, is not enough.
 - **Left as they are** (28 December 2026): Meher Baba is not in the Sai tradition, and Baba Sri Chand is not in Sikhi. Ramgulam Das
-  and Baba Balia stay among the Sri Vaishnavas.
+  stays among the Sri Vaishnavas.
 - **The cards of the traditions show nothing but the name** (27 December 2026). The place below it, like *Belur Math* or *Shirdi*,
   stands in the opening of the tradition's own page.
 - **A place and a tradition never share a print.** The Sai tradition has the fire of Dwarkamai, the Ramakrishna Order a swan on
@@ -249,7 +253,7 @@ A decision that is made moves up in this file. Rejected answers are not kept in 
   that turns asks for a little more: the card leaves the mouse, and whoever wants to open it follows it to the middle.
 - **With a mouse in Safari the page bounces at its ends.** To keep them still, as everywhere else, would stop the wheel over
   every deck and landscape there (WebKit bug 281300). See `styles/base.css`.
-- **Nothing filters the wall of saints.** For 66 of 273 no tradition is recorded, so a filter would hide every fourth.
+- **Nothing filters the wall of saints.** For 62 of 271 no tradition is recorded, so a filter would hide every fourth.
   Search finds everybody, also by their other names.
 
 ## Technology
@@ -268,8 +272,8 @@ A decision that is made moves up in this file. Rejected answers are not kept in 
 3. **What the law asks for.** The footer has the live site's imprint and privacy policy, and the cookie notice with *Cookie
    settings*. One of its sentences is open, see above. The feedback form asks for a yes to the privacy policy.
 4. IT follows [going-live.md](going-live.md).
-5. Old addresses: `/saints/…`, `/places/…`, `/traditions/…`, `/map` and `/about` are the same here, and `next.config.ts`
-   redirects the ones that changed. A search somebody has saved leads to the new search.
+5. Old addresses: `/saints/…`, `/places/…`, `/traditions/…`, `/map` and `/about` are the same here, and `content/moved.json`
+   and `next.config.ts` lead on from the ones that changed. A search somebody has saved leads to the new search.
 6. The server makes every size of a picture when somebody first asks for it, and then keeps it in `.next/cache/images`. That
    takes a moment, so keep this folder from one release to the next, and open the main pages once on a phone and a laptop
    before visitors do.

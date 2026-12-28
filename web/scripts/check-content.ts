@@ -5,6 +5,7 @@
 import { existsSync } from "node:fs";
 import path from "node:path";
 import sharp from "sharp";
+import moved from "../content/moved.json";
 import { chaptersOf } from "../lib/design/anchors";
 import { choices } from "../lib/design/choices";
 import { fillsPoster } from "../lib/design/framing";
@@ -52,6 +53,13 @@ function addressesOn(stage: "preview" | "live") {
   ]);
 }
 const addresses = { draft: addressesOn("preview"), published: addressesOn("live") };
+
+for (const [kind, list] of Object.entries(moved)) {
+  for (const [old, now] of Object.entries(list)) {
+    if (now && !addresses.published.has(`/${kind}/${now}`)) problems.push(`moved.json: /${kind}/${old} leads to /${kind}/${now}, and nothing lives there`);
+    if (addresses.draft.has(`/${kind}/${old}`)) problems.push(`moved.json: /${kind}/${old} has a page again, and nobody can open it`);
+  }
+}
 
 const known = (file: string, list: string[] | undefined, shelf: Set<string>, what: string) => {
   for (const slug of list ?? []) if (!shelf.has(slug)) problems.push(`${file}: no ${what} "${slug}"`);

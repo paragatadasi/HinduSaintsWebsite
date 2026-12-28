@@ -4,7 +4,7 @@ name: Tamil Siddhas
 picture: /art/prints/tradition-tamil-siddhas.webp
 ground: forest
 summary: The Siddhas of Tamil Nadu were healers, alchemists and poets. Tradition counts eighteen of them, and the sage Agastya is often called the first.
-saints: [dr-pandit-g-kanniah-yogi, sri-swami-raman-kalimuthu-murugesu, sri-annai-siddha-rajakumar-guruji]
+saints: [dr-pandit-g-kanniah-yogi, sri-swami-raman-kalimuthu-murugesu, sri-annai-siddha-rajakumar-guruji, sri-ramalinga-swami]
 places: [tamil-nadu]
 sources:
   - title: Siddhar, Wikipedia

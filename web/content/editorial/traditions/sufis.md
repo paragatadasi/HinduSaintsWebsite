@@ -5,7 +5,7 @@ picture: /art/prints/tradition-sufis.webp
 ground: night
 summary: Sufis are the mystics of Islam. They seek God through love and by remembering his names, and in India Muslims and Hindus alike have come to them.
 saints: [sri-hazrat-babajan, sri-tajuddin-baba-auliya, sri-ramachandra-ji-maharaj]
-places: [pune-india]
+places: [pune]
 sources:
   - title: Sufism in India, Wikipedia
     href: https://en.wikipedia.org/wiki/Sufism_in_India

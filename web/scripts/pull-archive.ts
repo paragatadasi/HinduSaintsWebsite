@@ -71,7 +71,7 @@ async function pull() {
   const places = await fourAtOnce([...slugs], async (slug) => {
     const page = readPlacePage(await cache.page(`/places/${slug}`));
     const point = feed.places.find(({ id }) => id === slug);
-    return { slug, name: page.name, scope: point?.scope, at: point && { latitude: point.latitude, longitude: point.longitude }, saints: inOrder(page.saints) };
+    return { slug, name: page.name, region: page.region, scope: point?.scope, at: point && { latitude: point.latitude, longitude: point.longitude }, saints: inOrder(page.saints) };
   });
 
   // Everything is checked before the first file is written, so a pull changes all four or none.
@@ -89,8 +89,12 @@ async function pull() {
       .toSorted((left, right) => right.postedAt.localeCompare(left.postedAt) || compare(left.id, right.id)))
   };
   for (const [name, records] of Object.entries(archive)) {
-    await writeFile(`content/archive/${name}.json`, `${JSON.stringify(records, null, 1)}\n`);
+    const file = `content/archive/${name}.json`;
+    const now = new Set(records.map((record) => "slug" in record ? record.slug : record.id));
+    const gone = Object.values<{ slug?: string }>(readJson(file)).flatMap(({ slug }) => (slug && !now.has(slug) ? [slug] : []));
+    await writeFile(file, `${JSON.stringify(records, null, 1)}\n`);
     console.log(`${name}.json: ${countFields(records)}`);
+    if (gone.length) console.log(`  Gone: ${gone.join(", ")}. Say in content/moved.json where their addresses lead now.`);
   }
 }
 
@@ -222,8 +226,11 @@ function readImages(page: string): PageImage[] {
 
 export function readPlacePage(page: string) {
   const [main = ""] = /<main[\s\S]*<\/main>/.exec(markupOf(page)) ?? [];
+  // "West Bengal, India", "Firozabad, Uttar Pradesh, India", "Kumamoto Prefecture, Japan" or only "India".
+  const [country, state] = (/ is a reviewed place in (.+) associated with /.exec(textOf(main))?.[1] ?? "").split(", ").toReversed();
   return {
     name: textOf(/<h1[^>]*>([\s\S]*?)<\/h1>/.exec(main)?.[1]),
+    region: (country === "India" ? state : country) || undefined,
     saints: [...main.matchAll(/href="\/saints\/([a-z0-9-]+)"/g)].map((match) => match[1])
   };
 }

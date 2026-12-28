@@ -3,6 +3,7 @@ status: published
 name: Gritsamada
 summary: In one version of the story of the sage Gritsamada, he discovered that he was born of infidelity and cursed his mother, only for her to curse him back. A cruel rakshasa would be born to him.
 portrait: /art/portraits/gritsamada.webp
+places: [mahad]
 lifeTitle: "His *life*"
 source:
   title: Hindu Saints, 17 September 2026

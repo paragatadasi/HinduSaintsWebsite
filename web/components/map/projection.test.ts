@@ -39,8 +39,10 @@ test("a state that is tinted has a shape in the drawing", async () => {
 });
 
 test("a name ends where its region begins", () => {
-  assert.deepEqual(nameOfPlace({ name: "Kutabpur, West Bengal, India" }), { title: "Kutabpur", region: "West Bengal, India" });
+  assert.deepEqual(nameOfPlace({ name: "Kutabpur, West Bengal, India" }), { title: "Kutabpur", region: "West Bengal" });
   assert.deepEqual(nameOfPlace({ name: "Shirdi", region: "Maharashtra" }), { title: "Shirdi", region: "Maharashtra" });
+  assert.deepEqual(nameOfPlace({ name: "Golconda, Hyderabad", region: "Telangana" }), { title: "Golconda", region: "Hyderabad, Telangana" });
+  assert.deepEqual(nameOfPlace({ name: "Bhadrachalam, Telangana, India", region: "Telangana" }), { title: "Bhadrachalam", region: "Telangana" });
   assert.deepEqual(nameOfPlace({ name: "Alandi" }), { title: "Alandi", region: undefined });
 });
 
