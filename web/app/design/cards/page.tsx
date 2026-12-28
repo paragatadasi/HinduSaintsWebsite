@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import type { ReactNode } from "react";
 import { Cuts, Orb } from "@/components/landscape/marks";
 import { Doorway } from "@/components/landscape/doorway";
+import { Hour } from "@/components/landscape/entrance";
 import { nameOfPlace, spotOfPlace } from "@/components/map/drawn";
 import { placePictures } from "@/components/map/placing";
 import { BUNDLE } from "@/components/map/reach";
@@ -56,7 +57,7 @@ export default async function CardsPage() {
         <Shown src="/art/land/dusk-river.webp" left={-10} top={18} wide={120} />
         <Shown src="/art/land/dusk-tall.webp" left={65} top={-2} wide={38} />
       </Card>
-      <Card name="constellation" title={["The", "Constellation", "*of Saints*"]} ground="night" size={8.2}><Web /></Card>
+      <Card name="constellation" title={["The Constellation", "*of Saints*"]} ground="night" size={7.4}><Hour of="constellation" /><Web /></Card>
     </div>
   );
 }
@@ -131,17 +132,16 @@ const Pond = () => (
 );
 const Water = async () => <Picture of={await getArt("/art/pond/water-wide.webp")} fill sizes="75rem" first decorative />;
 
-/** Twelve lives that hang together, with every connection the archive knows between them. Where they stand is only a composition. */
+/** Lives that hang together, spread over the sky, the tree, the moon and the sea, with every connection the archive knows between them. Where they stand is only a composition. */
 const WEB: Record<string, [x: number, y: number, size: number]> = {
-  "sri-sarada-devi": [51, 9, 8.5], "sri-swami-vivekananda": [65.5, 6, 6.5], "sri-ramakrishna-paramahamsa": [61, 19.5, 11], "sri-tailanga-swami": [53.5, 34, 6.5], "sri-lahiri-mahasaya": [60, 45, 7.5],
-  "mahavatar-kriya-babaji": [73, 47, 7], "sri-paramahansa-yogananda": [74, 32, 10.5], "sri-ramana-maharishi": [88, 43.5, 8.5], "sri-anandamoyi-ma": [89, 25, 12], "sri-sitaramdas-omkarnath": [77.5, 16, 6.5],
-  "sri-neem-karoli-baba": [94, 9, 8], "sri-bhagavan-nityananda": [82.5, 5, 6]
+  "sri-sarada-devi": [56.8, 5.8, 6.8], "sri-swami-vivekananda": [73.2, 5.2, 5.4], "sri-ramakrishna-paramahamsa": [64.8, 13.8, 9.2], "sri-tailanga-swami": [53.4, 27.4, 5], "sri-lahiri-mahasaya": [45.4, 37.4, 6.6],
+  "sri-swami-sriyukteshwar-giri": [32.6, 43.2, 5], "mahavatar-kriya-babaji": [56.4, 45.2, 5.8], "sri-paramahansa-yogananda": [60.4, 33.2, 8.4], "sri-anandamoyi-ma": [80.2, 23.4, 10.8], "sri-ramana-maharishi": [92.6, 31.4, 6.6],
+  "sri-sitaramdas-omkarnath": [74.2, 42, 5.2], "sri-neem-karoli-baba": [92.2, 13.2, 7.4], "sri-bhagavan-nityananda": [85.4, 5, 4.6]
 };
 async function Web() {
   const { saints, relations } = await getNetwork();
   return (
-    <>
-      <Placed left={0} top={0} wide={100} high={52.5}><Night /></Placed>
+    <div className={styles.web}>
       <svg className={styles.threads} viewBox="0 0 100 52.5" aria-hidden="true">
         {relations.filter(({ between }) => between.every((slug) => slug in WEB)).map(({ between: [one, other], kind }) => {
           const [from, to] = [WEB[one], WEB[other]].toSorted(([left], [right]) => left - right), middle = [(from[0] + to[0]) / 2, (from[1] + to[1]) / 2 + Math.abs(to[0] - from[0]) * 0.12];
@@ -152,10 +152,9 @@ async function Web() {
         const saint = saints.find((one) => one.slug === slug);
         return saint && <Placed key={slug} left={x - size / 2} top={y - size / 2} wide={size}><Medallion portrait={saint.portrait} name={saint.name} ground="night" size="100%" seen="12rem" /></Placed>;
       })}
-    </>
+    </div>
   );
 }
-const Night = async () => <Picture of={await getArt("/art/sky/night.webp")} fill sizes="75rem" first decorative />;
 
 /** Faces from the oldest to the newest. */
 async function Centuries() {

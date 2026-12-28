@@ -51,6 +51,12 @@
   inset: 0;
 }
 
+/* Cut out of the night, so that a face also stands clear of leaves and waves. */
+.web {
+  --ring: var(--surface);
+  --ring-width: 0.32cqw;
+}
+
 .faces {
   position: absolute;
   inset: -1cqw 0 auto 49cqw;

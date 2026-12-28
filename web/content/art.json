@@ -6845,7 +6845,7 @@
   "/art/cards/constellation.webp": {
     "width": 1200,
     "height": 630,
-    "alt": "The Constellation of Saints. Twelve portraits in a night sky, with lines between those who are connected.",
+    "alt": "The Constellation of Saints. A red moon rises from the sea at night, below the leaves of a tree. Across them stand thirteen portraits, with lines between those who are connected.",
     "kind": "scene",
     "note": "What a chat shows for a link to this page (lib/share.ts). A picture of the card with this name on /design/cards. docs/design-system.md says how it is taken again when the card changes."
   },
