@@ -53,25 +53,6 @@
   translate: 0;
 }
 
-/* All lines lie in one place. It is as high as the longest, so nothing moves when they change. */
-.taglines {
-  display: grid;
-  justify-items: center;
-  text-align: center;
-}
-
-.taglines p {
-  grid-area: 1 / 1;
-  max-width: 24em;
-  text-wrap: balance;
-  transition: opacity var(--calm);
-}
-
-.taglines [data-front="false"] {
-  visibility: hidden;
-  opacity: 0;
-}
-
 @media (width >= 1080px) {
   .collections {
     grid-template-columns: minmax(0, 0.85fr) minmax(0, 1fr);

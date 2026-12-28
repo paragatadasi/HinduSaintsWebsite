@@ -22,8 +22,8 @@ sources:
     href: https://www.gutenberg.org/files/7452/7452-h/7452-h.htm
 ---
 
-Paramahamsa Yogananda’s account of the incident continues:
+Paramahansa Yogananda’s account of the incident continues:
 
 > “The postman, who was an uneducated man, later developed his insight through *Kriya* to such an extent that scholars occasionally sought his interpretation on involved scriptural points. Innocent alike of sin and syntax, little Brinda won renown in the domain of learned pundits.”
 >
-> — Paramahamsa Yogananda, *Autobiography of a Yogi*
+> — Paramahansa Yogananda, *Autobiography of a Yogi*

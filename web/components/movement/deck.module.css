@@ -165,5 +165,6 @@
 .row .card {
   width: var(--width-poster);
   translate: calc(var(--offset) * 106%);
-  opacity: clamp(0, 3 - var(--distance), 1);
+  /* Whoever leaves on one side comes back on the other. With five posters or fewer that happens in sight, so they are gone by then. */
+  opacity: clamp(0, min(3 - var(--distance), var(--count) - 2 * var(--distance)), 1);
 }

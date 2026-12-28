@@ -5,6 +5,7 @@ import { PageLink } from "@/components/actions/page-link";
 import { Icon } from "@/components/icon";
 import { Deck } from "@/components/movement/deck";
 import { DeckControls } from "@/components/movement/deck-controls";
+import { DeckLines } from "@/components/movement/deck-lines";
 import { useDeck } from "@/components/movement/use-deck";
 import { middleOf } from "@/lib/design/assortment";
 import styles from "./collection-deck.module.css";
@@ -56,9 +57,7 @@ export function CollectionDeck({ collections }: Props) {
       <div className={styles.stage}>
         <Deck shape="turning" label="Collections" deck={deck} cards={collections} />
         <DeckControls deck={deck} one="collection" />
-        <div className={styles.taglines}>
-          {collections.map(({ key, tagline }, position) => <p key={key} className="type-body quiet" data-front={position === deck.index}><em>{tagline}</em></p>)}
-        </div>
+        <DeckLines deck={deck} lines={collections.map(({ key, tagline }) => ({ key, line: <p className="type-body quiet"><em>{tagline}</em></p> }))} />
       </div>
     </div>
   );

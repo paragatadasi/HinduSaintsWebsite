@@ -68,15 +68,16 @@ export type Profile = Saint & {
   gallery: Picture[];
   sources: Source[];
   connections: Connection[];
-  told: Told;
+  /** In the order somebody meets them (order.ts). */
+  told: Told[];
   posts: ArchivePost[];
   doors?: Doors;
   /** What waits in *Sit with me*, for whoever can be sat with. */
   sitting?: Sitting;
 };
 
-/** Everything that is told about a saint, a place or a tradition: two posters to begin with, and the rest. */
-export type Told = { first: Array<Reading & { text: Text }>; rest: Reading[] };
+/** One of the texts that tell of a saint, a place or a tradition: a collection, a story, a film or an essay. */
+export type Told = Reading & { text: Text };
 
 /** A quiet way into something that is not a text: a room to sit in, a pilgrimage or one of its stops, the map. */
 export type Door = {
@@ -193,7 +194,8 @@ export type Gathering = Pick<Place & Tradition, "slug" | "href" | "name" | "text
   others: Array<Place | Tradition>;
   /** Nobody has named a place of this tradition yet, so these are the places of its saints. */
   throughSaints?: boolean;
-  told: Told;
+  /** In the order somebody meets them (order.ts). */
+  told: Told[];
   doors?: Doors;
 };
 

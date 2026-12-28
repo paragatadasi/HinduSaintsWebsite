@@ -1,0 +1,24 @@
+/* All of them lie in one place. It is as high as the longest, so nothing moves when they change. */
+.lines {
+  display: grid;
+  justify-items: center;
+  text-align: center;
+}
+
+.line {
+  grid-area: 1 / 1;
+  display: grid;
+  align-content: start;
+  gap: var(--space-2);
+  max-width: 24em;
+  transition: opacity var(--calm);
+}
+
+.line p {
+  text-wrap: balance;
+}
+
+.line[data-front="false"] {
+  visibility: hidden;
+  opacity: 0;
+}
