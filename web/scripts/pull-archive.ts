@@ -84,7 +84,7 @@ async function pull() {
     posts: check("posts", ArchivePost, feed.stories
       .map((post) => ({
         id: post.id, href: post.url, postedAt: post.postedAt, caption: withoutOurRelics(post.caption ?? ""),
-        slides: post.slides.filter((slide) => !OUR_OWN_PAGES.some((page) => slide.includes(page))), film: post.video, saints: post.saints
+        slides: post.slides.filter((slide) => !PAGES_LEFT_OUT.some((page) => slide.includes(page))), film: post.video, saints: post.saints
       }))
       .toSorted((left, right) => right.postedAt.localeCompare(left.postedAt) || compare(left.id, right.id)))
   };
@@ -94,8 +94,8 @@ async function pull() {
   }
 }
 
-/** Pages of posts that speak of our own house and not of the saint: the last page of four of them. */
-const OUR_OWN_PAGES = ["/doflzf3js7c-6-", "/dpvkvxoihhl-10-", "/dreruyddkgf-12-", "/dokvu72dofj-10-"];
+/** Pages of posts that stay out. The last page of four speaks of our own house and not of the saint. How Radha Ma died, her life tells in words the team has chosen. */
+const PAGES_LEFT_OUT = ["/doflzf3js7c-6-", "/dpvkvxoihhl-10-", "/dreruyddkgf-12-", "/dokvu72dofj-10-", "/dxozpiujdtg-14-"];
 
 /* ------------------------------------------------------------------ a saint */
 

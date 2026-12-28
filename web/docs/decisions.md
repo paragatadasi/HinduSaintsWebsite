@@ -190,7 +190,8 @@ Taken over from version 21 of the design, which the team sent on 27 December 202
 - **Our posts open on the site** (28 December 2026). On a profile the cover of a post grows into all of its pages, and what was
   written under it can be read to the end. The way to Instagram is one small sign beside it. `lib/captions.ts` leaves out what
   makes sense only there, such as *Stay tuned for some reels!* The last page of four posts speaks of our own house and not of
-  the saint, so it stays out (`OUR_OWN_PAGES` in `scripts/pull-archive.ts`).
+  the saint, so it stays out, and so does the one on the death of Radha Ma: her life tells of it in words the team has chosen
+  (`PAGES_LEFT_OUT` in `scripts/pull-archive.ts`).
 - **On Windows the sheet for sharing stays closed.** In version 17 of the study, *Share* closed the browser of somebody who
   tested it on a laptop, and nobody knows why. So a Windows laptop copies the address, even if it says that it is a tablet.
 - **Feedback opens beside the page it is about.** *Contact us* in the footer opens the same form about nothing in particular.
