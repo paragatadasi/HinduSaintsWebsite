@@ -121,7 +121,7 @@ In the text:
 | `> The name of the Lord is your sole refuge.`, then an empty `>` line, then `> — Swami Sivananda` | Words somebody said, with who said them. The dash makes it the name. Without the empty line it runs into the words |
 | `>` with a `\` at the end of each line | A verse. The lines stay as they are |
 | `![Haridas Thakur](saint:sri-haridas-thakur)` on its own line, before the paragraph that tells of them | A large portrait that leads to that saint, with the text around it: the first at the right, the next at the left. It is the photograph of *Sit with me*, or else the portrait |
-| `![Neem Karoli Baba](saint:sri-neem-karoli-baba "/art/portraits/sri-neem-karoli-baba-resting.webp")` | The same with another picture of them, described in `art.json` with a `face`. For a text whose poster shows the usual one already |
+| `![Neem Karoli Baba](saint:sri-neem-karoli-baba "/art/portraits/sri-neem-karoli-baba-resting.webp")` | The same with another picture of them, described in `art.json` with a `face`, or cut to 4 by 5 already. For a text whose poster shows the usual one, or a saint whom many texts show |
 | `¹` or `²` behind a word, and as the last chapter `## Notes` with `1. Another source gives 1895.` | In the life of a saint: what a reader should know about a sentence. The marks lead to the notes and back |
 | `![](/art/journal/a-picture.webp)` on its own line | A picture between two paragraphs, described in `art.json` |
 
@@ -173,8 +173,9 @@ in it. Whoever they are connected with outside of it waits at the edge of the sk
 
 `editorial/echoes.json` holds pairs of stories and essays in which something alike happens, or that belong together: Karmabai
 and Namdev, who both set food before the Lord as children and waited for Him to come. `between` names the two. `echo` says what
-they share, in one or two sentences and at most 260 characters. Both pages show the same words, below the text and beside a
-small poster of the other one. So the words name both saints, and they say nothing that the two texts don't say themselves.
+they share, best in one short line that makes somebody curious: *Who is the child here?* or *The saints called in their dreams
+to Vraj.* It may be longer where the link needs it, up to 260 characters. Both pages show the same words, below the text and
+beside a small poster of the other one, so they have to fit on either. They say nothing that the two texts don't say themselves.
 
 What stands first in the file comes first on a page, and three are enough for one text. An echo with `status: draft` waits for
 an editor, and only the preview shows it. A published one is on the live site as soon as both of its texts are. A text without

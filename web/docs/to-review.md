@@ -1,18 +1,18 @@
 # To review
 
 What came up while building, for the people who can answer it. A slug leads to its page: `/saints/…`, `/stories/…`,
-`/places/…`. Whoever settles a point takes it off this list. The numbers are from 27 December 2026.
+`/places/…`. Whoever settles a point takes it off this list. The numbers are from 28 December 2026.
 
 ## For the editors
 
 ### Before a draft is published
 
-The team approved the profiles and the connections on 25 December 2026. Since the 26th it has approved 35 stories, 5 films, 21
-essays, 7 collections, one pilgrimage, 25 places, 8 traditions, 17 circles, 25 sayings, and the lives of five Sikh Gurus and of
-Sanatana Goswami.
-Still drafts: 26 stories, 5 films, 7 essays, 6 collections, 1 pilgrimage, 3 places, 5 traditions and 1 circle, and the
-pictures of 27 more places and 5 more traditions. Other drafts wait in `content/later/`. The echoes of
-`content/editorial/echoes.json` have not been read by the team either.
+The team approved the profiles and the connections on 25 December 2026. Since the 26th it has approved all 61 stories, 10 films, 28
+essays, 13 collections and 18 circles, one pilgrimage, 25 places, 8 traditions, 41 sayings, and the lives of five Sikh Gurus and
+of Sanatana Goswami.
+Still drafts: 1 pilgrimage, 3 places and 5 traditions, and the pictures of 27 more places and 5 more traditions. Other drafts
+wait in `content/later/`. Of the echoes in `content/editorial/echoes.json` the team has reworded 50 and taken out 3. The 70 that
+are left stay drafts until it approves them.
 
 The editors read, change and approve them on a review page outside this repository. What they change comes back into
 `content/editorial/`, and what they approve becomes `published`. The questions below stand on that page, too.
@@ -41,8 +41,7 @@ on the review page. This concerns more than one text:
   `in-the-shelter-of-the-name` (when the prostitute was sent to Haridasa Thakur), and the story `generations-of-grace` (how many
   books there are, and who Master E.K. is), which the team wants to leave as it is for now.
 - **Sivananda or Shivananda,** Kolkata or Calcutta: the texts follow their posts.
-- **What our own texts tell in two ways:** how often Morya Gosavi walked to Morgaon, where Chaitanya Mahaprabhu was born, on
-  which day Swami Vijnanananda passed away (25 April 1938, not the 5th).
+- **What our own texts tell in two ways:** how often Morya Gosavi walked to Morgaon, and where Chaitanya Mahaprabhu was born.
 
 **In other texts:**
 
@@ -69,8 +68,7 @@ the test version and is not in the inbox of the team.
 
 ### The circles
 
-17 of the 18 circles in *Lives intertwined* are approved. The poets of *bhakti* were widened after that, at the team's wish, and wait on
-the review page, each with everybody who belongs to it:
+All 18 circles in *Lives intertwined* are approved. The review page names everybody who belongs to each. About three of them:
 
 - **Incarnations of Dattatreya:** him and twelve others. One of our own posts or lives calls each of them so.
 - **The Datta tradition:** the same thirteen, and thirteen who belong to it as gurus, disciples, poets or wandering monks.
@@ -115,7 +113,7 @@ gives ourselves as a source, they stand without one. This is left for a curator:
 - **What kind of line?** Swami Samarth and Shirdi Sai Baba are "revered as one", while the words below tell of a dream.
   Ramakrishna and Tota Puri Baba of Puri, and Guru Nanak with Kabir and with Ravidas, are only "a connection".
 - **Taken as the same person:** the "Deohara Baba" of Swami Kriyananda's preface as Devraha Baba.
-- **Alone, or nearly.** 72 saints have no connection yet, so they do not stand in the constellation, and some 60 have only one.
+- **Alone, or nearly.** 73 saints have no connection yet, so they do not stand in the constellation, and some 60 have only one.
   For `sri-sindhu-tai-sapkal` nothing sound was found.
 - **People who might deserve a page,** because several saints meet in them: Gopinath Kaviraj (6 relations), Vasudevananda
   Saraswati, Purandara Dasa and Tyagaraja (4 each). Yogi Ramsuratkumar and Siddhi Ma are not here at all yet.
@@ -136,6 +134,8 @@ These need a change in the database of the live site, not here.
 
 - **The same person twice:** `sri-ragam-rama-picchaya-garu` and `sri-ragam-rama-pitchaiah-garu`,
   `sri-ramdas-babaji-maharaj` and `sri-ramdas-babaji-maharaj-of-bengal`.
+- **Sri Thakkalai Swami** is an unpublished draft there. Here he has a page, as the team wished, under the name our posts give
+  him: Sri Thakkala Swami. His photograph and the month of his samadhi come from that draft.
 - **Links between saints that look wrong:**
   - `sri-pant-maharaj` as a disciple of `sri-ballapa-maharaj`. His guru was Balmukund, whom his life also calls Balappa and
     who left in 1877. Balappa of Akkalkot lived until 1910. It is the only relation here without words.
@@ -183,6 +183,9 @@ picture has to be found.
   `sri-mai-swarup-mai-markand` (462), `sri-sri-jagabandhu-moitra` (467), `sri-hazrat-babajan` (480), `sri-shirdi-sai-baba`
   (535), `sri-narsinh-mehta` (619, wider than high). Our own posts show Gajanan Maharaj (a painting), Upasani Maharaj and
   Shirdi Sai Baba larger, but with words on them. Whoever made those posts has the pictures without.
+- **Out of the pages of our own posts:** five photographs of Anandamayi Ma (`sri-anandamoyi-ma-*.webp`), 410 to 820 px wide. In
+  two of them she had been cut out, so she stands on a plain ground here. Whoever made the posts has the photographs without
+  words, and probably larger.
 - **Still missing:** `sri-hit-harivansh` and `sanatana-goswami`. Among the people without a page: Bhaiji, Dali Bai, Janardan Swami (the stamp with
   this name shows another one, of the 20th century), Mule Maharaj, Ramanand Swami, Swami Tapovan Maharaj, Tukamai, Tulsi
   Amma, Uddana Shivayogi Swami, Vishnu Puri, Visoba Khechar, Vyasatirtha. The sky shows their first letter.
@@ -208,7 +211,7 @@ picture has to be found.
   pixels wide, with their text and logo taken away. Where the logo lay on the tip of a crown, the tip was completed from its own
   other half. The files without text would be better. Who drew Mataji (`women-of-kriya`) is not noted.
 - **The other new pictures** were painted with an image model on 26 and 27 December 2026, after the prints of the study: 2 essays
-  and 70 prints of places and traditions. No saint is portrayed in them. The prints of real places need the eye of
+  and 70 prints of places and traditions, and on the 28th the emblem in `a-living-tradition`. No saint is portrayed in them. The prints of real places need the eye of
   somebody who knows them, and the drum of the Gaudiya Vaishnavas that of somebody who plays the *khol*. Belur Math was corrected,
   because the study's print showed another building.
 - **The ten painted places of *Step Inside*** (`public/art/rooms/`) were made with an image model: four came with the final
@@ -249,6 +252,10 @@ picture has to be found.
 - **The rights** to all pictures of the archive, among them those of Bhagavan Nityananda and Mirra Alfassa in *Sit with me*, and to
   what the ten films use: the first clip and the music of `avadhoots-today`, the recording in `on-the-swing`, the music of the
   others.
+- **The emblem of the Ramakrishna Order** is protected in India: the Emblems and Names (Prevention of Improper Use) Act of 1950
+  lists it as item 18 and forbids imitations of it in trade, business and professions without a permission. `a-living-tradition`
+  shows its parts in a painting of our own, beside the words that explain them, and nowhere else. The Act says nothing about such
+  a use. Is it fine, or should Belur Math be asked?
 - **The photograph of Swami Kaleshwar** in *Sit with me* is on Wikimedia Commons under CC BY-SA 4.0, with the press office of his
   ashram as its source. There is no letter of the ashram with it. A short question to Penukonda would make it certain.
 - **Seven reels since 30 July 2026 are missing here,** because Instagram does not hand them out, probably because of licensed

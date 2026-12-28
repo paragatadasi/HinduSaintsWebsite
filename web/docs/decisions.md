@@ -145,6 +145,9 @@ Decided by the team on 26 December 2026.
   them, so everybody is met by their face. It is the photograph of *Sit with me* where there is one. A quotation beside a
   portrait begins at the edge, as the text does, because in the middle its lines would jump where the portrait ends. A new
   chapter waits until the portrait of the one before has ended. Who made a photograph stands in small lines below the text.
+  Whoever is met in many texts has another photograph in each, where we have them, as Anandamayi Ma does.
+- **An echo is a hook, not an explanation** (28 December 2026). A few words are enough, like *Who is the child here?* The small
+  poster beside them says whose story it is.
 - **No text begins with the line that stands above it.** Where the tagline came from the first sentence, that sentence goes.
 - **She is Venabai here,** though hindusaints.org still writes Vena Bai. The search knows both.
 - **The order in which texts are approved does not matter.** An approved one may lead to a draft. On the live site its words then
@@ -169,7 +172,7 @@ Taken over from version 21 of the design, which the team sent on 27 December 202
   *Instagram*. They are on every saint, place, tradition, story, film, essay, collection and pilgrimage. On a profile and on a
   pilgrimage they are drawings, and each says its name when somebody points at it. The header has only the search.
 - **Instagram leads to the post a page grew out of,** and from a saint to the newest post about them. One that only names
-  somebody doesn't count, and without a post there is no sign. 252 of 271 saints have one. It is a way to the post and not a
+  somebody doesn't count, and without a post there is no sign. 252 of 272 saints have one. It is a way to the post and not a
   source: our own posts are still not given as sources.
 - **On Windows the sheet for sharing stays closed.** In version 17 of the study, *Share* closed the browser of somebody who
   tested it on a laptop, and nobody knows why. So a Windows laptop copies the address, even if it says that it is a tablet.
@@ -216,7 +219,7 @@ A decision that is made moves up in this file. Rejected answers are not kept in 
   that turns asks for a little more: the card leaves the mouse, and whoever wants to open it follows it to the middle.
 - **With a mouse in Safari the page bounces at its ends.** To keep them still, as everywhere else, would stop the wheel over
   every deck and landscape there (WebKit bug 281300). See `styles/base.css`.
-- **Nothing filters the wall of saints.** For 89 of 271 no tradition is recorded, so a filter would hide every third.
+- **Nothing filters the wall of saints.** For 90 of 272 no tradition is recorded, so a filter would hide every third.
   Search finds everybody, also by their other names.
 
 ## Technology
