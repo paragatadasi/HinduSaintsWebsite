@@ -14,7 +14,7 @@ const [preview, live] = [textsOn(true), textsOn(false)];
 const echoing = (text?: Essay) => text!.echoes.map(({ reading }) => reading.slug);
 /** The same texts, with these echoes between them. */
 const withEchoes = (...echoes: typeof shelves.editorial.echoes) => ({ ...shelves, editorial: { ...shelves.editorial, echoes } });
-const [first, second] = [...live.keys()];
+const [first, second, third] = [...live.keys()];
 
 test("both of two texts that echo each other say so, in the same words", () => {
   for (const texts of [preview, live]) for (const text of texts.values()) for (const { reading, words } of text.echoes) {
@@ -23,9 +23,9 @@ test("both of two texts that echo each other say so, in the same words", () => {
 });
 
 test("an echo is only shown where both texts are", () => {
-  const draft = [...preview.values()].find((text) => text.draft)!.slug;
-  const given = withEchoes({ status: "published", between: [first, draft], echo: "One of us waits." }, { status: "published", between: [first, second], echo: "Both of us are there." });
-  assert.deepEqual(echoing(textsOn(true, given).get(first)), [draft, second]);
+  const { editorial, ...others } = withEchoes({ status: "published", between: [first, third], echo: "One of us waits." }, { status: "published", between: [first, second], echo: "Both of us are there." });
+  const given = { ...others, editorial: { ...editorial, stories: editorial.stories.map((story) => (story.slug === third ? { ...story, status: "draft" as const } : story)) } };
+  assert.deepEqual(echoing(textsOn(true, given).get(first)), [third, second]);
   assert.deepEqual(echoing(textsOn(false, given).get(first)), [second]);
 });
 
