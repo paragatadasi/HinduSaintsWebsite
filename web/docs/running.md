@@ -7,7 +7,7 @@ sometimes with a slow network. Measured on 27 December 2026 with a build of the 
 
 Five pages on a phone (Home, a saint, his connections, a story, a place): 255 requests and 2.9 MB, more than half of it
 pictures. So 1,000 visitors a day are about 255,000 requests: 3 a second on average, about 11 in the busiest hour, and 90 GB a
-month. A film adds 2 to 30 MB for whoever starts one.
+month. A film adds 2 to 17 MB for whoever starts one.
 
 One `next start` answered 3,700 to 4,200 requests a second, and 95 of 100 of them within 0.1 s while 20 people loaded
 everything at once. With 100 at once it was 0.3 s. It used three processor cores and at most 1 GB of memory. **So the server
@@ -25,7 +25,9 @@ about 0.13 s, for every question a page asks.
    when somebody asks for it the first time. The 64 pictures of the visit above took 10 seconds of processor time together,
    and the slowest a third of a second. Later all of them come at once.
 3. **Ask for the best-known pages once after a deployment**, before visitors do.
-4. **Smaller films.** They have 0.4 to 2.5 Mbit/s today. 0.6 to 0.8 are enough on a phone.
+4. **Smaller films.** Done on 28 December 2026: six of them lie in `public/films/` as lighter copies that look the same, and
+   five that needed a faster line than 1 Mbit/s now need 0.7 to 1.3. A new one: `libx264`, `-crf 27`, `-maxrate 1200k`, the
+   sound copied, `+faststart`.
 
 ## What the site does by itself
 

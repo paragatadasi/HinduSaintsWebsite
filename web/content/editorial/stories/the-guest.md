@@ -6,7 +6,7 @@ form: watch
 ground: petrol
 picture: /art/posters/stories/the-guest-2.webp
 film:
-  src: /media/instagram-video/2026-12-24/dhrcmqzho43-e2a34565-bbb9-4e1c-99f4-3810ff7cf0f7.mp4
+  src: /films/the-guest.mp4
   still: /art/films/the-guest.webp
   seconds: 178.1
 posted: 2026-12-22

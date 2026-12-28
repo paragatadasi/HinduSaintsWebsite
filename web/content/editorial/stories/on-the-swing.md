@@ -6,7 +6,7 @@ form: watch
 ground: indigo
 picture: /art/posters/stories/on-the-swing-2.webp
 film:
-  src: /media/instagram-video/2026-12-24/dc0bqn-ihk3-8c0241ca-119c-444d-9b80-a0dd10ae13c1.mp4
+  src: /films/on-the-swing.mp4
   still: /art/films/on-the-swing.webp
   seconds: 100.7
 posted: 2026-09-03

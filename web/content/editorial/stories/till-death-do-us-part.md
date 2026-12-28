@@ -6,7 +6,7 @@ form: watch
 ground: indigo
 picture: /art/posters/stories/till-death-do-us-part-2.webp
 film:
-  src: /media/instagram-video/2026-12-24/dbym-iuj2sk-6d2dee44-8918-45ec-b1af-477c6ff5b092.mp4
+  src: /films/till-death-do-us-part.mp4
   still: /art/films/till-death-do-us-part.webp
   seconds: 81.1
 posted: 2026-08-08
