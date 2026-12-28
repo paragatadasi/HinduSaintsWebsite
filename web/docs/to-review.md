@@ -7,10 +7,10 @@ What came up while building, for the people who can answer it. A slug leads to i
 
 ### Before a draft is published
 
-The team approved the profiles and the connections on 25 December 2026. Since the 26th it has approved all 61 stories, 10 films, 28
+The team approved the profiles and the connections on 25 December 2026. Since the 26th it has approved 61 stories, 10 films, 28
 essays, 13 collections, 18 circles and 68 echoes, both pilgrimages, 28 places, 14 traditions, 41 sayings, and the lives of five
 Sikh Gurus and of Sanatana Goswami.
-Still drafts: 9 new traditions, and the pictures of 27 more places and 4 more traditions. Other drafts wait in `content/later/`.
+Still drafts: 9 new traditions, two films, and the pictures of 27 more places and 4 more traditions. Other drafts wait in `content/later/`.
 
 The editors read, change and approve them on a review page outside this repository. What they change comes back into
 `content/editorial/`, and what they approve becomes `published`. The questions below stand on that page, too.
@@ -56,13 +56,6 @@ on the review page. This concerns more than one text:
   for the others, is on the review page.
 - **The well-known sentence of Bhagavan Nityananda** about the heart is a trademark of the SYDA Foundation, so he has a verse of
   the Chidakasha Gita instead.
-
-### The words of the feedback form
-
-They came with version 21 of the design and are new: *Share your feedback* and *Contact us*, the sentence below each, *Comment or
-testimony* and *Something else* among the topics, the example in the text box, *Share with us*, the thanks, and the sentences
-that say what is missing (`lib/feedback/note.ts`, `components/feedback/`). On a preview the thanks say that the note is kept with
-the test version and is not in the inbox of the team.
 
 ### The circles
 
@@ -202,7 +195,7 @@ picture has to be found.
 
 ## For the designer
 
-- **The posters** of stories, collections and essays were made on 26 and 27 December 2026. 37 of the 112 show a saint: 27
+- **The posters** of stories, collections and essays were made between 26 and 28 December 2026. 38 of the 114 show a saint: 28
   photographs, four old prints and six paintings or drawings, all of them existing pictures, cut out and printed in one or two
   inks. Who made those of Akka Mahadevi (`akka-mahadevis-road`) and Venabai (`twenty-five-questions`) is not noted, and both may
   come from an image model. Ten show God or His companions. Six of these were painted with an image model after our own posts, and
@@ -231,10 +224,9 @@ picture has to be found.
   Karthigai lamp, which burns there once a year.
 - **The pictures of both pilgrimages** (`public/art/ashtavinayak/`, `public/art/twelve-forests/`) came with the final design
   and were made with an image model. The temples are simplified, and the groves are no real places. The team has approved the twelve
-  lilas. **The eight murtis** were compared with photographs on 28 December 2026. Mayureshwar, Ballaleshwar and Mahaganapati fit.
-  Vighneshwar has a human mouth and no trunk, the trunk of Chintamani has two ends, that of Siddhivinayak hangs down although his
-  turns to the right, and Girijatmaj is a round hill instead of a flat relief in the wall of the cave. Varadvinayak has less
-  shape than the murti. The team decides what is painted anew.
+  lilas. **The eight murtis** stay as they are for the launch (28 December 2026). Beside photographs, the trunk of Chintamani has two
+  ends, that of Siddhivinayak hangs down although his turns to the right, and Girijatmaj is a round hill instead of a flat relief
+  in the wall of the cave. The team looks at them again afterwards ([decisions.md](decisions.md), "For the launch").
 - **Pages of our posts,** 380 of them, stand below the opening of 33 stories and essays. Misprints on 47 of them were corrected
   on 27 December 2026, in the letters of the page itself, and page 13 of `generations-of-grace` is a new one from the team. The
   files of the posts still have the old words, so whoever uses them again has to correct them there: the review page lists every
@@ -274,7 +266,7 @@ picture has to be found.
   music: 30 July, 3, 15 and 21 August, 5 September, 9 October and 18 November. The team would need the original files.
 - **The credit of the map** of India: Bharatlas, LGD_States, 2024, CC0 or CC BY 4.0. No exact address is recorded.
 - **What the law asks for:** see [decisions.md](decisions.md), "Before this can replace the live site".
-- **The way of a note into the inbox:** see [decisions.md](decisions.md), "Where notes go". Names and addresses of people
+- **The way of a note into the inbox:** see [going-live.md](going-live.md). Names and addresses of people
   who write to us pass through this site and are not kept here. How many notes came from one address is counted for ten minutes
   and only in memory (`lib/feedback/limit.ts`), as hindusaints.org does it.
 - **The live site runs on Next.js 15,** which receives security fixes until 31 January 2027.

@@ -44,7 +44,10 @@ the team said later, then the prototype and its notes, then the first brief.
   words of hindusaints.org and keeps the answer where that site keeps it, so nobody is asked twice. Both answers look the
   same, and until there is one it counts as no. *Cookie settings* in the footer shows it again. After a yes a random ID and
   the address of each page go to BhaktiHub, only from the real site, and never what somebody searches for. BhaktiHub is a name
-  for us alone (28 December 2026): nothing on the site says it, and the notice says "us".
+  for us alone (28 December 2026): nothing on the site says it, and the notice says "us". The team approved the notice that day.
+- **Pages and errors are counted without cookies,** as the notice says (`lib/counting.ts`): which page was opened, and what kind
+  of thing broke where in our scripts. Nothing says who it was. The app with the CMS adds them up by the day and shows them under
+  *Analytics*, as it does for hindusaints.org today.
 
 ## For the launch
 
@@ -56,7 +59,12 @@ Decided by the team on 25 December 2026.
 - **My Journey is off** until Legal has agreed to it: `choices.journey` in `lib/design/choices.ts`. Nothing is stored in the
   browser meanwhile.
 - **Imprint and privacy policy** are the live site's (`lib/site.ts`).
-- **Editors keep the live site's admin.** How the two come together is decided after the launch.
+- **Editors keep the live site's admin,** at the same address and as the inbox for feedback (28 December 2026). This site takes over
+  all other pages ([going-live.md](going-live.md)). The review page of the drafts is to move into the admin later, as the seed of a
+  new one.
+- **The eight murtis of the Ashtavinayak Yatra stay as they were first painted** (28 December 2026). Newer ones follow photographs
+  more closely, but the first have the right feeling. The team looks at them again after the launch: commit `da367a10` has the
+  newer ones.
 - **Pictures of the archive** come from the live site. Rights and credits are settled after the launch.
 - **Prints of places and traditions** keep their designs. Larger versions, and prints for those without one, are painted in
   the same manner.
@@ -194,12 +202,14 @@ Taken over from version 21 of the design, which the team sent on 27 December 202
   written under it can be read to the end. The way to Instagram is one small sign beside it. `lib/captions.ts` leaves out what
   makes sense only there, such as *Stay tuned for some reels!* The last page of four posts speaks of our own house and not of
   the saint, so it stays out, and so does the one on the death of Radha Ma: her life tells of it in words the team has chosen
-  (`PAGES_LEFT_OUT` in `scripts/pull-archive.ts`).
+  (`PAGES_LEFT_OUT` in `scripts/pull-archive.ts`). So do seven pages of six posts that tell what the lives leave out on purpose.
+  The words below two of these posts follow the lives, too (`wording.json`).
 - **On Windows the sheet for sharing stays closed.** In version 17 of the study, *Share* closed the browser of somebody who
   tested it on a laptop, and nobody knows why. So a Windows laptop copies the address, even if it says that it is a tablet.
 - **Feedback opens beside the page it is about.** *Contact us* in the footer opens the same form about nothing in particular.
-  Topics, fields and rules are those of hindusaints.org, the words are new. Nobody is thanked for a note that did not arrive,
-  and a preview keeps notes to itself, because people try things there, and says so.
+  Topics, fields and rules are those of hindusaints.org, the words are new and approved (28 December 2026). On a computer the
+  fields are written in the size of the sentence above them. Nobody is thanked for a note that did not arrive, and a preview
+  keeps notes to itself, because people try things there, and says so.
 - **We are called Hindu Saints,** with two capitals, in titles and in a sentence. Beside our sign the second word leans:
   Hindu *saints*.
 
@@ -207,9 +217,8 @@ Taken over from version 21 of the design, which the team sent on 27 December 202
 
 | Question | Today | Who |
 | --- | --- | --- |
-| Where notes go | The form is ready, and so is its way into the inbox of hindusaints.org, on the branch `codex/feedback-inbox`. IT releases it there, makes one key, gives it to both servers and sends one note as a test: four steps in `docs/deployment.md` of that branch. Until a build knows the address (`FEEDBACK_URL`), the live site offers no form, and *Contact us* leads to the one of hindusaints.org | IT, before the launch |
-| One sentence of the cookie notice | The team's new words of 26 December 2026: the random ID "is not a cookie, but like one it lets us measure repeat visits to public pages". hindusaints.org says less, and still names BhaktiHub: "so BhaktiHub can measure repeat visits to public pages" | Whoever answers for privacy, before the launch |
-| Counting visits and errors | The cookie notice says that we count them without cookies. hindusaints.org does (`/api/telemetry` there), this site doesn't yet. Connect it for the launch, or take the words out | IT |
+| Going live | Both apps ran behind one address in a trial. IT releases the app with the CMS from the branch `codex/feedback-inbox`, starts this site beside it with one key they share, and tells the web server which paths go where ([going-live.md](going-live.md)). Until a build knows the inbox (`FEEDBACK_URL`), it offers no form | IT |
+| One sentence of the cookie notice | The team's new words of 26 December 2026: the random ID "is not a cookie, but like one it lets us measure repeat visits to public pages". hindusaints.org says less, and still names BhaktiHub: "so BhaktiHub can measure repeat visits to public pages". The team has approved it | Whoever answers for privacy, before the launch |
 | My Journey | Off, see above | Legal |
 
 A decision that is made moves up in this file. Rejected answers are not kept in the code.
@@ -256,15 +265,11 @@ A decision that is made moves up in this file. Rejected answers are not kept in 
    the archive only. Texts of drafts never reach the live stage. Their pictures do: `public/art/` is part of every build, and whoever knows
    a name can open one. Take out what has not been approved.
 2. The team answers the open questions above.
-3. Until the two admins come together, what editors change on the live site reaches this one with `npm run content:pull`.
-4. **What the law asks for.** The footer has the live site's imprint and privacy policy, and the cookie notice with *Cookie
-   settings*. Two of its sentences are open, see above. The feedback form asks for a yes to the privacy policy, and needs its
-   way to the inbox, see above: when this site takes over the address, the old form is gone.
+3. **What the law asks for.** The footer has the live site's imprint and privacy policy, and the cookie notice with *Cookie
+   settings*. One of its sentences is open, see above. The feedback form asks for a yes to the privacy policy.
+4. IT follows [going-live.md](going-live.md).
 5. Old addresses: `/saints/…`, `/places/…`, `/traditions/…`, `/map` and `/about` are the same here, and `next.config.ts`
-   redirects the ones that changed.
-6. Pictures of the archive (`/media/…`) are files of the live site, which this site passes on. Before it takes over the
-   address, `MEDIA_ORIGIN` has to say where those files are then, or they have to lie in `public/media/`.
-7. Hosting: a Node server with `npm run build && npm start`, or a container.
-8. The server makes every size of a picture when somebody first asks for it, and then keeps it in `.next/cache/images`. That
+   redirects the ones that changed. A search somebody has saved leads to the new search.
+6. The server makes every size of a picture when somebody first asks for it, and then keeps it in `.next/cache/images`. That
    takes a moment, so keep this folder from one release to the next, and open the main pages once on a phone and a laptop
    before visitors do.
