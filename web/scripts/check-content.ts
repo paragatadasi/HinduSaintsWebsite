@@ -192,6 +192,8 @@ await Promise.all(Object.entries(art).map(async ([src, { width, height, alt, kin
   }
   if (!alt && (kind === "photograph" || kind === "portrait")) problems.push(`art.json: ${src} shows a person and needs alt`);
 }));
+const pulled = JSON.stringify([archive.saints, archive.posts]);
+for (const [src, { replaces }] of Object.entries(art)) if (replaces && !pulled.includes(replaces)) problems.push(`art.json: ${src} stands for ${replaces}, which the archive no longer has`);
 
 // Only the finished library knows whether a circle is complete, and it cannot be built from files with mistakes.
 if (!problems.length) {

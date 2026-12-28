@@ -360,7 +360,7 @@ export const StopNote = z.object({
 export const Art = z.record(ArtPath, Picture.omit({ src: true }).extend({
   /** Only for the people who maintain the site: where it came from, and what is still missing. */
   note: z.string().optional(),
-  /** The archive's smaller copy of the same picture. No gallery then shows it a second time. */
+  /** The picture of the archive it stands for: a smaller copy, which no gallery then shows a second time, or a page of a post with a mistake in it. */
   replaces: z.string().startsWith("/media/").optional(),
   ground: Ground.optional(),
   toned: z.boolean().optional()

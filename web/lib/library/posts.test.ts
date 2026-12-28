@@ -4,7 +4,7 @@ import { buildLibrary } from "./build";
 import { readShelves } from "./files";
 import { postAbout, postOf } from "./posts";
 
-const { archive, editorial } = readShelves();
+const { archive, editorial, art } = readShelves();
 const [preview, live] = [buildLibrary(true), buildLibrary(false)];
 const [post, reel, book] = ["https://www.instagram.com/p/One_-1/", "https://www.instagram.com/reel/Two2/", "https://example.org/a-book"].map((href) => ({ title: "A source", href }));
 
@@ -46,6 +46,17 @@ test("a post that only names a saint is not theirs", () => {
 test("whoever says that their source is their post names one, and only where the archive has none", () => {
   for (const { slug, post: own, ...note } of editorial.saints) {
     if (own) assert.ok(postOf(note) && !archive.posts.some(({ saints }) => saints.includes(slug)), slug);
+  }
+});
+
+test("a page with a mistake in it is shown as it was drawn again, in its place in the post", () => {
+  const again = Object.entries(art).filter(([src]) => src.startsWith("/art/posts/"));
+  assert.ok(again.length > 0);
+  for (const [src, { replaces }] of again) {
+    const before = archive.posts.find(({ slides }) => slides.includes(replaces!));
+    assert.ok(before, `${src} stands for a page of a post`);
+    const after = live.archive.posts.find(({ id }) => id === before.id)!;
+    assert.deepEqual([after.slides.indexOf(src), after.slides.length], [before.slides.indexOf(replaces!), before.slides.length], src);
   }
 });
 
