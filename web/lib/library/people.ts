@@ -10,7 +10,7 @@ import type { Saint } from "./records";
 type Person = Pick<Saint, "slug" | "name" | "shortName" | "alsoKnownAs" | "href">;
 
 /** What stands before and after a name without being part of it. Texts leave it out, or say another one. */
-const BEFORE = "Śrī|Sri|Shri|Shree|Srila|Srimat|Srimad|Shrimad|Swami|Sant|Saint|108|1008|Param|Pujya|Paramahamsa|Paramahansa|Mahant|Sadguru|Bhagavan|Bhagawan|Hazrat|Mahatma";
+const BEFORE = "Śrī|Sri|Shri|Shree|Srila|Srimat|Srimad|Shrimad|Swami|Sant|Saint|108|1008|Param|Pujya|Paramahamsa|Paramahansa|Paramhansa|Mahant|Sadguru|Bhagavan|Bhagawan|Hazrat|Mahatma";
 const AFTER = "Ji|ji|Devji|Dev|Garu";
 /** What a text may add to a name. It then belongs to the link: “Sri Ramakrishna Paramahamsa”. */
 const ADDED = "Maharaj|Baba Maharaj|Paramahamsa|Paramahansa|Acharya|Thakur|Swami";

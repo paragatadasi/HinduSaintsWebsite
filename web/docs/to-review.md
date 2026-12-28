@@ -151,7 +151,8 @@ These need a change in the database of the live site, not here.
   (6 January 1980). `sri-bhagavan-sri-swaminarayan` has none at all. Elsewhere: 1781–1830.
 - **A place that looks wrong:** `sri-neem-karoli-baba` is listed in Shirdi, which his life does not mention.
 - **A post about somebody else:** `sri-siddheshwar-maharaj` of Kolhapur (1733–1801) has the post on Siddharama of Solapur,
-  who lived in the 12th century (instagram.com/p/DX53tjJjLmk).
+  who lived in the 12th century (instagram.com/p/DX53tjJjLmk). It is filed there on hindusaints.org. Here it is left out
+  (`OF_SOMEBODY_ELSE` in `scripts/pull-archive.ts`), and the saint has his own post.
 - **Sentences to look at:** `sri-mahendranath-gupta` counts Yogananda among the pupils of his school, while Yogananda tells
   only of visits. `sri-devraha-baba` is called the eleventh teacher after Ramanuja, who lived some 900 years before him.
 - **Notes inside names:** "Sri Yogiji Maharaj(BAPS-4th Guru after Swaminarayn)", and as places "Punjap/ or Puri/ -
@@ -160,8 +161,8 @@ These need a change in the database of the live site, not here.
   Burdwan and Bardwan. "Puri/Navadwip" and "Rajkot / Virpur" are two towns each.
 - **211 of 272 places have no position,** so the map cannot show them. 227 have no region, and 218 no picture. 13 of the
   31 traditions have no picture either. Most of them have one saint.
-- **Lives:** 219 of the 250 saints have a full biography and 30 only a short account. `sri-surendra-prashad-pandey` has
-  neither.
+- **Lives:** 231 of the 250 saints have a full biography and 18 only a short account. `sri-surendra-prashad-pandey` has
+  neither. 17 of these 19 have a post on their page.
 - **Links:** 9 of 46 sources answer "not found", and four more could not be reached.
 
 ### Portraits and galleries

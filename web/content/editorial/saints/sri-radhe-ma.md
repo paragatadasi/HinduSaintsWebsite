@@ -1,6 +1,6 @@
 ---
 status: published
-shortName: Radhe Ma
+shortName: Radha Ma
 photograph: portrait
 words:
   - text: You see, the whole awakening is a mystery, and the moment you make a blueprint, the beauty is gone.
