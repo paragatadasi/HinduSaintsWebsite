@@ -23,8 +23,10 @@ type Props = {
   start: number;
   /** It was opened with the keyboard. As long as somebody goes on with it, a line shows where they are. Safari would draw it after a touch, too. */
   byKey: boolean;
-  /** The same page in the row. It is brought into sight if it has to be. */
+  /** Where this page lies on the page below. It is brought into sight if it has to be. */
   inRow: (index: number) => HTMLElement;
+  /** Only the first page lies there, as a cover of this width (as in the `sizes` of an <img>). Every page goes back into it. */
+  cover?: string;
   onClosed: (at: number) => void;
 };
 
@@ -45,7 +47,7 @@ const isCalm = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
  * The pages of a post over the whole screen. The one that was touched grows out of its place in the row, and the one that
  * was read last goes back into its own. A finger pulls them like everything else on the device.
  */
-export function SlidesView({ name, label, slides, start, byKey, inRow, onClosed }: Props) {
+export function SlidesView({ name, label, slides, start, byKey, inRow, cover, onClosed }: Props) {
   const view = useRef<HTMLDialogElement>(null);
   const strip = useRef<HTMLUListElement>(null);
   /** The page in the middle, and the one where the pages came to rest: only what somebody stays with is loaded. */
@@ -82,7 +84,9 @@ export function SlidesView({ name, label, slides, start, byKey, inRow, onClosed 
     dialog.setAttribute("data-small", "");
     giveBack();
     away.current = small;
-    small.setAttribute("data-away", "");
+    const isTheirs = !cover || index === 0;
+    small.toggleAttribute("data-away", isTheirs);
+    dialog.toggleAttribute("data-fades", !isTheirs);
   };
 
   const turnTo = (index: number) => {
@@ -120,8 +124,9 @@ export function SlidesView({ name, label, slides, start, byKey, inRow, onClosed 
   };
 
   const arrive = useEffectEvent(() => {
-    const dialog = view.current!;
+    const dialog = view.current!, { naturalWidth, naturalHeight } = inRow(start).querySelector("img")!;
     leaves.current = false;
+    dialog.toggleAttribute("data-high", naturalWidth / naturalHeight < 0.78);
     dialog.showModal();
     layDown(start);
     // It has been nowhere else yet, so it is that small at once. From there it grows.
@@ -223,7 +228,7 @@ export function SlidesView({ name, label, slides, start, byKey, inRow, onClosed 
           if (index >= 0) turnTo(index);
         }}
       >
-        {slides.map((slide, index) => <Page key={slide.src} slide={slide} index={index} open={index === at} near={Math.abs(index - rest) <= FAR} large={isLarge(index, rest, come)} onCome={setCome} />)}
+        {slides.map((slide, index) => <Page key={slide.src} slide={slide} index={index} open={index === at} near={Math.abs(index - rest) <= FAR} large={isLarge(index, rest, come)} below={index === 0 && cover ? cover : SMALL} onCome={setCome} />)}
       </ul>
       <div className={styles.tools}>
         <p className={`type-action ${styles.count}`} aria-hidden="true">{two(at + 1)} <span className="accent">/</span> {two(slides.length)}</p>
@@ -237,15 +242,15 @@ export function SlidesView({ name, label, slides, start, byKey, inRow, onClosed 
   );
 }
 
-type PageProps = { slide: PictureRecord; index: number; open: boolean; near: boolean; large: boolean; onCome: Dispatch<SetStateAction<ReadonlySet<number>>> };
+type PageProps = { slide: PictureRecord; index: number; open: boolean; near: boolean; large: boolean; /** How wide it is on the page below. */ below: string; onCome: Dispatch<SetStateAction<ReadonlySet<number>>> };
 
 /** One page. Below the large picture lies the small one, which is there already. */
-const Page = memo(function Page({ slide: { src, alt }, index, open, near, large, onCome }: PageProps) {
+const Page = memo(function Page({ slide: { src, alt }, index, open, near, large, below, onCome }: PageProps) {
   const [come, setCome] = useState(false);
   return (
     <li className={styles.place} data-open={open || undefined}>
       <div className={styles.page}>
-        <Image src={src} alt={alt} fill sizes={widthsOf(SMALL)} loading={near ? "eager" : "lazy"} decoding="sync" />
+        <Image src={src} alt={alt} fill sizes={widthsOf(below)} loading={near ? "eager" : "lazy"} decoding="sync" />
         {large && (
           <Image
             src={src}

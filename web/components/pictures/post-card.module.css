@@ -6,21 +6,20 @@
 }
 
 .post {
-  position: relative;
-  gap: var(--space-6);
+  gap: var(--space-5);
 }
 
 /* Every post begins with a card that is four wide and five high. */
-.picture {
-  position: relative;
+.cover {
   display: block;
+  width: 100%;
   aspect-ratio: 4 / 5;
-  overflow: hidden;
-  box-shadow: var(--shadow-print);
+  background-color: var(--raised);
 }
 
 .words {
   gap: var(--space-3);
+  justify-items: start;
 }
 
 .lines {
@@ -28,17 +27,17 @@
   white-space: pre-line;
 }
 
-/* The picture and the words lead to Instagram as well, not only the last line. */
-.words a::after {
-  content: "";
-  position: absolute;
-  inset: 0;
+.ways {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 var(--space-6);
 }
 
 @media (width >= 720px) {
   .post {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
-    align-items: center;
+    align-items: start;
     gap: var(--space-8);
   }
 }

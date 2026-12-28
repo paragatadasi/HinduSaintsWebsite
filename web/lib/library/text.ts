@@ -41,11 +41,13 @@ export const firstWords = (markdown: string) => sentences(plainText(markdown), 1
 export const leadOf = ({ opening, text }: { opening?: string; text: { markdown: string } }) =>
   opening && !plainText(text.markdown).startsWith(plainText(opening)) ? opening : undefined;
 
-/** The first sentence or two, never cut in the middle of one. "A. C. Bhaktivedanta" and "c. 1838" are not the end of any. */
+/** Every sentence with the space after it. "A. C. Bhaktivedanta" and "c. 1838" are not the end of any. */
+export const sentencesOf = (text: string): string[] => text.match(/(?:[^.!?]|(?<=(?:^|[^\p{L}])(?:\p{L}|ca|St|Dr|Mrs?|No|vol|pp))\.|\.(?=\d))+(?:[.!?]+["”’)]*\s*|$)/gu) ?? [text];
+
+/** The first sentence or two, never cut in the middle of one. */
 export function sentences(text: string, most: number) {
-  const all = text.match(/(?:[^.!?]|(?<=(?:^|[^\p{L}])(?:\p{L}|ca|St|Dr|Mrs?|No|vol|pp))\.|\.(?=\d))+(?:[.!?]+["”’)]*\s*|$)/gu) ?? [text];
   let taken = "";
-  for (const sentence of all) {
+  for (const sentence of sentencesOf(text)) {
     if (taken && taken.length + sentence.length > most) break;
     taken += sentence;
   }

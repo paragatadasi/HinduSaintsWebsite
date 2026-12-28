@@ -184,7 +184,7 @@ people scroll, on a phone it ends at a whole line, and *Read more* shows it at o
 | a saint to sit with, as a flower on the water | `Lotus`, with one set of pictures for all of them (`getLilies()`). `flowersFor(people)` in `lib/design/pond.ts` says which flower is whose, where it lies, and who comes in the next turn |
 | water, and small lights above it | `Ripples` and `Lights`. They fill the box they stand in |
 | one story, film, essay or collection | `Poster`. Any picture can stand on a poster, one that was made for it fills it. `inLink` where it is small and part of a link that says more |
-| a post from Instagram with its first lines | `Post` |
+| a post of ours, with its cover and what was written under it | `Post`. The cover opens all of its pages over the whole screen, as `Slides` does, and whichever page was read last goes back into it |
 | one place or tradition, as a link or as a choice | `Print` |
 | the door to an experience | `Arch`, only on Experiences. In it stands a print, or `Doorway`: the first scene of a pilgrimage |
 | all saints in one fan, and the sun that leads to one of them | `Encounter`, with `getFan()` from the library and `useFan()` for the order of this visit |

@@ -17,7 +17,7 @@ export default async function StoriesPage({ params }: PageProps<"/saints/[slug]/
   return (
     <>
       {told.first.length > 0 && <Part title={headOf(told)}><Told of={told} /></Part>}
-      {posts.length > 0 && <Part title="On *Instagram*"><ul className={styles.posts}>{posts.map((post) => <li key={post.id}><Post post={post} /></li>)}</ul></Part>}
+      {posts.length > 0 && <Part title="From *Instagram*"><ul className={styles.posts}>{posts.map((post) => <li key={post.id}><Post post={post} /></li>)}</ul></Part>}
     </>
   );
 }

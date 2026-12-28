@@ -31,17 +31,3 @@
   aspect-ratio: 4 / 5;
   background-color: var(--raised);
 }
-
-/* It has come back after a touch. Safari would lift it and draw the line of the keyboard around it. */
-.page[data-quiet] {
-  outline: none;
-}
-
-.page[data-quiet]:not([data-pointed], [data-pressed]) {
-  --up: 0;
-}
-
-/* It is open and has left its place. */
-.page[data-away] {
-  visibility: hidden;
-}

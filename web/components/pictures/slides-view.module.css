@@ -1,10 +1,26 @@
+/* Where a page lies before it grows, in a row or as a cover. While it is open, its place there is empty. */
+.source[data-away] {
+  visibility: hidden;
+}
+
+/* It has come back after a touch. Safari would lift it and draw the line of the keyboard around it. */
+.source[data-quiet] {
+  outline: none;
+}
+
+.source[data-quiet]:not([data-pointed], [data-pressed]) {
+  --up: 0;
+}
+
 /*
  * The strip of pages is as large as the screen, so nothing but the screen cuts off a page that is still growing. --page is
- * how wide a page is: as wide as a phone, or as high as the bars above and below leave it.
+ * how wide a page is: as wide as a phone, or as high as the bars above and below leave it. --shape is its width in parts of
+ * its height. Our posts are four wide and five high, but for a few that are three wide and four high.
  */
 .view {
   --bar: calc(var(--size-touch) + var(--space-3));
-  --page: min(100cqw, (100cqh - 2 * var(--bar)) * 0.8);
+  --shape: 0.8;
+  --page: min(100cqw, (100cqh - 2 * var(--bar)) * var(--shape));
   container-type: size;
   width: 100%;
   max-width: none;
@@ -13,6 +29,10 @@
   overflow: hidden;
   background: none;
   color: var(--text);
+}
+
+.view[data-high] {
+  --shape: 0.75;
 }
 
 .view::backdrop {
@@ -65,7 +85,7 @@
 .place {
   flex: none;
   width: var(--page);
-  aspect-ratio: 4 / 5;
+  aspect-ratio: var(--shape);
   scroll-snap-align: center;
   scroll-snap-stop: always;
 }
@@ -226,6 +246,12 @@
 .view[data-small] .place[data-open] .page {
   translate: var(--x, 0) var(--y, 0);
   scale: var(--small, 1);
+}
+
+/* Any other page than the cover goes back into the cover. */
+.view[data-small][data-fades] .place[data-open] .page {
+  opacity: 0;
+  transition: translate var(--calm) var(--settle), scale var(--calm) var(--settle), opacity var(--quick) var(--quick);
 }
 
 /* Whatever somebody has made larger with two fingers is moved with one. */

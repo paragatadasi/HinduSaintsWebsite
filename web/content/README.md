@@ -47,7 +47,8 @@ says something else in that place, the site shows it as it is, and `npm run cont
 wrong everywhere is corrected on hindusaints.org, not here.
 
 On a profile only the first sentences of a `summary` are seen, about 220 letters. They have to say who it is about, and make sense
-without what follows. In the caption of a post, `lib/captions.ts` leaves out what points to another post.
+without what follows. In the caption of a post, `lib/captions.ts` leaves out what makes sense only on Instagram: hashtags, small
+pictures, and whatever leads to another post or to somebody there.
 
 ## A Markdown file
 
