@@ -281,7 +281,7 @@ export default async function DesignPage() {
         <Passages page={{ href: "/design", title: "Design system", kind: "Page" }}>
           <Prose initial text={{ markdown: SAMPLE, saints: Object.fromEntries(hard.map((saint) => [saint.slug, saint])) }} />
         </Passages>
-        <PullQuote words={{ text: "What is new in the world? *Nothing.*\nWhat is old in the world? *Nothing.*", source: { title: "A source is always named" } }} by="Shirdi Sai Baba" />
+        <PullQuote words={{ text: "What is new in the world? *Nothing.*\nWhat is old in the world? *Nothing.*", source: { title: "A source is always named" } }} by="Attributed to Shirdi Sai Baba" />
         <Notes notes={["Another source gives 1854.", "One account says that it was *evening*."]} />
         <Sources sources={(stories.find(({ sources }) => sources.length)?.sources ?? []).slice(0, 1)} />
       </Band>

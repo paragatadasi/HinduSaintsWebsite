@@ -126,8 +126,7 @@ const PAGES_LEFT_OUT = [
 
 /** Pictures in the galleries that show something or somebody other than the saint. They stay out until the team has looked at them. */
 const LEFT_OUT = [
-  "2020-04-01-14-21-53-749dc63d", "2020-04-04-12-26-52-73bf8586", "2022-01-19-11-51-46-8ad5bd75", "2026-03-24-15-39-30-89cf4427",
-  "2024-04-26-12-43-20-de496214", "sweet-baba-bakreswar-temple-ca9bfe04"
+  "2020-04-01-14-21-53-749dc63d", "2020-04-04-12-26-52-73bf8586", "2022-01-19-11-51-46-8ad5bd75", "2026-03-24-15-39-30-89cf4427"
 ];
 
 /**

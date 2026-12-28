@@ -101,7 +101,7 @@ It is said that Chaitanya Mahaprabhu lifted up his body and danced with it, cryi
 
 *Jai Guru*
 
-> “Chant His Name constantly. If you cannot do that, listen to it — and that will do.”
+> “Chant My Name constantly. If you cannot do that, listen to it — and that will do.”
 >
 > — Sitaramdas Omkarnath
 

@@ -30,6 +30,11 @@ The repository is public, so such a life stays out of it. `editorial/saints/guru
 of the repository keep to the note. Once the life is approved, it becomes `guru-angad-dev-ji.md` with `status: published`,
 and the `.draft.md` goes.
 
+### A life that the CMS has too
+
+A text in the note takes the place of the one from the CMS, and what the team changes there later then does not show here. So a
+note has a life of its own only where it says something else. Once both say the same, take it out of the note.
+
 ## Words that leaned on Instagram
 
 Many texts of the archive were written for Instagram, and some lean on what stood around them there: “check back tomorrow to learn
@@ -103,6 +108,7 @@ A place shows its `summary` at once, and the text below it only when its `status
 Words a saint really said stand in the note of the saint, as `words`: a `text`, and the `source` it was found in. The profile
 and *Sit with me* show them. A quotation with `status: draft` waits for an editor although the note itself is published, and
 only the preview shows it. `told: true` says that the life quotes it too, a little differently, so the profile leaves it out.
+`attributed: true` says that everybody gives these words as theirs but no book does. The profile then writes “Attributed to …”.
 
 Somebody can be sat with when their note has a `photograph`, and at least one quotation whose source has a link that does not
 lead to one of our posts. `photograph` is the path of a picture in `art.json`, or the word `portrait` where the portrait is a
