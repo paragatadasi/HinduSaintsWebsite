@@ -7,7 +7,7 @@ ground: rose
 picture: /art/posters/essays/women-of-kriya-3.webp
 slides: /art/slides/women-of-kriya
 posted: 2026-12-03
-saints: [sri-paramahamsa-yogananda, sri-lahiri-mahasaya, mahavatar-kriya-babaji]
+saints: [sri-paramahansa-yogananda, sri-lahiri-mahasaya, mahavatar-kriya-babaji]
 traditions: [kriya-yoga]
 source:
   title: Hindu Saints, 3 December 2026
@@ -25,7 +25,7 @@ Among the most mysterious women associated with the Kriya Yoga tradition is Mata
 
 ### The deathless yogini
 
-In *Autobiography of a Yogi*, [Paramahansa Yogananda](/saints/sri-paramahamsa-yogananda) explains that she, too, has lived through the centuries and is almost as spiritually advanced as her brother. She is believed to be one of the only disciples of Babaji to have achieved the deathless state. With her “quaint wit,” she famously extracted his promise to stay physically incarnated until the last soul achieves liberation.
+In *Autobiography of a Yogi*, [Paramahansa Yogananda](/saints/sri-paramahansa-yogananda) explains that she, too, has lived through the centuries and is almost as spiritually advanced as her brother. She is believed to be one of the only disciples of Babaji to have achieved the deathless state. With her “quaint wit,” she famously extracted his promise to stay physically incarnated until the last soul achieves liberation.
 
 ## Abhoya
 
@@ -87,7 +87,7 @@ In time, Gyanamata fell in love with Reverend Clark Bissett, a theology student 
 
 ### The meeting
 
-![Paramahansa Yogananda](saint:sri-paramahamsa-yogananda)
+![Paramahansa Yogananda](saint:sri-paramahansa-yogananda)
 
 Then one day came the most esteemed guest of them all: her guru, Paramahansa Yogananda. Yogananda immediately began calling her Sister. After dinner, the two of them went upstairs to meditate, and she began to hear the cosmic OM. Her being was flooded with bliss. From this moment, her life changed. As powerful as the encounter was, it was five years before she saw him in person again. In the meantime, she kept a vase of orange flowers on the floor in the spot where he had once stood.
 

@@ -6,7 +6,7 @@ at: { latitude: 22.655, longitude: 88.358 }
 picture: /art/prints/dakshineswar-in-2.webp
 ground: night
 summary: Dakshineswar is a temple garden of the goddess Kali on the eastern bank of the Ganga, a little north of Calcutta. People come for her, and for Sri Ramakrishna, who was her priest here.
-saints: [sri-paramahansa-ramakrishna-2, sri-sarada-devi]
+saints: [sri-ramakrishna-paramahamsa, sri-sarada-devi]
 traditions: [ramakrishna-order]
 sources:
   - title: Hindu Saints, 13 August 2026

@@ -7,7 +7,7 @@ order: 2
 picture: /art/collections/around-sri-ramakrishna.webp
 banner: /art/collections/around-sri-ramakrishna-banner.webp
 stories: [the-parable-of-the-homa-bird]
-saints: [sri-paramahansa-ramakrishna-2, sri-sarada-devi, sri-swami-vivekananda, swami-brahmananda]
+saints: [sri-ramakrishna-paramahamsa, sri-sarada-devi, sri-swami-vivekananda, swami-brahmananda]
 places: [dakshineswar-in, belur-math]
 traditions: [ramakrishna-order]
 source:
@@ -168,7 +168,7 @@ Different backgrounds. Different temperaments. Different paths. Yet they all sha
 >
 > — Swami Vivekananda on his guru Paramahamsa Ramakrishna
 
-![Sri Ramakrishna](saint:sri-paramahansa-ramakrishna-2)
+![Sri Ramakrishna](saint:sri-ramakrishna-paramahamsa)
 
 > “I can see from the signs of your eyes, brow and face that you are a Yogi. Do all your work then, but keep your mind on God. Wife, children, father and mother, live with all and serve them as if they are your own. The tortoise swims about in the waters of the lake, but her mind is fixed to where her eggs are laid on the banks. So, do all the work of the world but keep the mind in God.”
 >

@@ -6,7 +6,7 @@ opening: Through the harmony of the different paths, the Supreme Self is realize
 ground: vermilion
 picture: /art/posters/essays/a-living-tradition.webp
 posted: 2026-08-10
-saints: [sri-paramahansa-ramakrishna-2, sri-swami-vivekananda, swami-brahmananda]
+saints: [sri-ramakrishna-paramahamsa, sri-swami-vivekananda, swami-brahmananda]
 places: [belur-math, dakshineswar-in]
 traditions: [ramakrishna-order]
 source:
@@ -19,11 +19,11 @@ sources:
     part: The emblem
 ---
 
-From the spiritual life of [Sri Ramakrishna](/saints/sri-paramahansa-ramakrishna-2) grew a brotherhood of monks, devotees and teachers who carried his vision across India and the world.
+From the spiritual life of [Sri Ramakrishna](/saints/sri-ramakrishna-paramahamsa) grew a brotherhood of monks, devotees and teachers who carried his vision across India and the world.
 
 ## Avatar of the Modern Age
 
-![Sri Ramakrishna](saint:sri-paramahansa-ramakrishna-2)
+![Sri Ramakrishna](saint:sri-ramakrishna-paramahamsa)
 
 Sri Ramakrishna is revered in the Ramakrishna tradition as the Avatar of the Modern Age: scholars who encountered him during his lifetime declared him an Avatar, a Divine manifestation who had come to guide humanity toward spiritual realization.
 

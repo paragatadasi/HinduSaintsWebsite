@@ -8,7 +8,7 @@ Two shelves, a drawer, and three lists.
 | `editorial/` | New writing for this site: stories, collections, essays, pilgrimages, notes on saints, relationships | People, one Markdown file each |
 | `later/` | Drafts that wait: 16 stories, 9 collections, 4 essays and a tradition, most of them from the design study. The collection on Dattatreya waits until the rest of its week has been posted, and the one on the six Goswamis, with two of its essays, until the sources of their quotations are found. The Lingayats wait until the team knows whether they and the Virashaivas are one. The site does not read them. Whoever brings one back moves it to `editorial/` and gives it a new picture | Nobody, for now |
 | `art.json` | Every picture in `public/art`: size, what it shows, what kind of picture it is, credit | Whoever adds a picture |
-| `moved.json` | Saints, places and traditions that had a page of their own once, and which page their address leads to now. `null` stands for the list of all | Whoever sees that `npm run content:pull` names one that is gone |
+| `moved.json` | Saints, places and traditions that had another address or a page of their own once, and which page it leads to now. `null` stands for the list of all. Where the CMS still uses the old name, `npm run content:pull` writes the new one | Whoever gives a page another address, or sees that `npm run content:pull` names one that is gone |
 | `namesakes.json` | The few places where a name belongs to somebody else ([the links to saints](#the-links-to-saints)) | Whoever finds such a link |
 
 `lib/library/schema.ts` says exactly which fields each record has, and `npm run content:check` checks every file,

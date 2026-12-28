@@ -472,7 +472,7 @@
     "as": "Contemporary"
    },
    {
-    "slug": "sri-paramahamsa-yogananda",
+    "slug": "sri-paramahansa-yogananda",
     "as": "Associated"
    }
   ],
@@ -3946,7 +3946,7 @@
   ],
   "related": [
    {
-    "slug": "sri-paramahamsa-yogananda",
+    "slug": "sri-paramahansa-yogananda",
     "as": "Guru"
    }
   ],
@@ -7435,7 +7435,7 @@
   "traditions": [],
   "related": [
    {
-    "slug": "sri-paramahansa-ramakrishna-2",
+    "slug": "sri-ramakrishna-paramahamsa",
     "as": "Family"
    }
   ],
@@ -8064,11 +8064,11 @@
   "traditions": [],
   "related": [
    {
-    "slug": "sri-paramahansa-ramakrishna-2",
+    "slug": "sri-ramakrishna-paramahamsa",
     "as": "Guru"
    },
    {
-    "slug": "sri-paramahamsa-yogananda",
+    "slug": "sri-paramahansa-yogananda",
     "as": "Influence"
    }
   ],
@@ -11275,7 +11275,7 @@
   "sources": []
  },
  {
-  "slug": "sri-paramahansa-ramakrishna-2",
+  "slug": "sri-ramakrishna-paramahamsa",
   "name": "Sri Paramahansa Ramakrishna",
   "sortName": "Ramakrishna",
   "alsoKnownAs": [],
@@ -14087,7 +14087,7 @@
     "as": "Guru"
    },
    {
-    "slug": "sri-paramahamsa-yogananda",
+    "slug": "sri-paramahansa-yogananda",
     "as": "Disciple"
    }
   ],
@@ -14524,7 +14524,7 @@
   ],
   "related": [
    {
-    "slug": "sri-paramahansa-ramakrishna-2",
+    "slug": "sri-ramakrishna-paramahamsa",
     "as": "Disciple"
    }
   ],
@@ -14615,7 +14615,7 @@
     "as": "Related"
    },
    {
-    "slug": "sri-paramahansa-ramakrishna-2",
+    "slug": "sri-ramakrishna-paramahamsa",
     "as": "Associated"
    }
   ],
@@ -15224,7 +15224,7 @@
   ],
   "related": [
    {
-    "slug": "sri-paramahansa-ramakrishna-2",
+    "slug": "sri-ramakrishna-paramahamsa",
     "as": "Guru"
    }
   ],
@@ -15282,7 +15282,7 @@
   ]
  },
  {
-  "slug": "sri-paramahamsa-yogananda",
+  "slug": "sri-paramahansa-yogananda",
   "name": "Sri Paramahansa Yogananda",
   "sortName": "Yogananda",
   "alsoKnownAs": [],

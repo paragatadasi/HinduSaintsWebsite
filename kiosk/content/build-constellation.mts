@@ -15,6 +15,7 @@ import { among, tiesOf, wayBetween } from "../../web/components/sky/network";
 import { overview } from "../../web/components/sky/overview";
 import { labelOf, lineWidth } from "../../web/lib/design/names";
 import type { Circle, Relation } from "../../web/lib/library/records";
+import { namesInCms } from "./names";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const editorial = path.join(here, "../../web/content/editorial");
@@ -33,18 +34,22 @@ const MARGIN = 5;
 
 const { saints } = (await read(path.join(here, "../app/src/pack/assets/pack/content.json"))) as { saints: Array<{ id: string; name: string }> };
 const names = new Map(saints.map(({ id, name }) => [id, name]));
+const inCms = await namesInCms(path.join(here, "../../web"), [...names.keys()]);
 for (const file of await readdir(path.join(editorial, "saints"))) {
   const short = /^shortName: *"?(.*?)"?$/m.exec(await readFile(path.join(editorial, "saints", file), "utf8"))?.[1];
-  if (short && names.has(file.slice(0, -3))) names.set(file.slice(0, -3), short);
+  const id = inCms(file.slice(0, -3));
+  if (short && names.has(id)) names.set(id, short);
 }
 const nameOf = (slug: string) => labelOf(names.get(slug)!);
 
-const relations = ((await read(path.join(editorial, "relations.json"))) as Array<Relation & { status: string }>).filter(({ status, between }) => status === "published" && between.every((slug) => names.has(slug)));
+const relations = ((await read(path.join(editorial, "relations.json"))) as Array<Relation & { status: string }>)
+  .map((relation) => ({ ...relation, between: relation.between.map(inCms) as Relation["between"] }))
+  .filter(({ status, between }) => status === "published" && between.every((slug) => names.has(slug)));
 const ties = tiesOf(relations);
 const chart = chartOf(ties);
 const circles = ((await read(path.join(editorial, "circles.json"))) as Array<Circle & { status: string }>)
   .filter(({ status }) => status === "published")
-  .map((circle) => ({ ...circle, saints: circle.saints.filter((slug) => ties.has(slug)) }))
+  .map((circle) => ({ ...circle, heart: circle.heart && inCms(circle.heart), saints: circle.saints.map(inCms).filter((slug) => ties.has(slug)) }))
   .filter((circle) => circle.saints.length >= FEW)
   // As on the website, only a circle with a face of its own stands among all lives.
   .filter((circle): circle is typeof circle & { heart: string } => Boolean(circle.heart && circle.saints.includes(circle.heart)));

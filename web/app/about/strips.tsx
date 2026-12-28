@@ -5,7 +5,7 @@ import styles from "./strips.module.css";
 
 /** Old photographs, all printed in one warm black and white. Two neighbours are never equally near. */
 const TEN = [
-  "sri-anandamoyi-ma", "sri-lahiri-mahasaya", "sri-sarada-devi", "sri-vijay-krishna-goswami", "sri-paramahansa-ramakrishna-2",
+  "sri-anandamoyi-ma", "sri-lahiri-mahasaya", "sri-sarada-devi", "sri-vijay-krishna-goswami", "sri-ramakrishna-paramahamsa",
   "sri-shirdi-sai-baba", "sri-ramani-mohan-chakrabarti-later-bholanath", "sri-swami-vivekananda", "sri-gondavalekar-maharaj", "sri-sitaramdas-omkarnath"
 ];
 

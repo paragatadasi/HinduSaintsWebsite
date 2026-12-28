@@ -11,7 +11,7 @@ film:
   seconds: 170.2
   captions: /films/babajis-promise.vtt
 posted: 2026-11-30
-saints: [mahavatar-kriya-babaji, sri-lahiri-mahasaya, sri-paramahamsa-yogananda]
+saints: [mahavatar-kriya-babaji, sri-lahiri-mahasaya, sri-paramahansa-yogananda]
 places: [varanasi]
 traditions: [kriya-yoga]
 source:
