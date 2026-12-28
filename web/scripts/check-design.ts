@@ -71,9 +71,6 @@ for (const [, ground, block] of tokens.matchAll(/\[data-ground="(\w+)"\] \{([^}]
     const contrast = contrastOf(colour(words), colour(paper));
     if (contrast < 4.5) problems.push(`styles/tokens.css  ${words} on ${paper} of ${ground} has a contrast of ${contrast.toFixed(2)}, and needs 4.5`);
   }
-  // Nothing is written on a sun, but the ring around a film lies on it.
-  const ring = block.includes("--glow") ? contrastOf(colour("accent"), colour("glow")) : 3;
-  if (ring < 3) problems.push(`styles/tokens.css  a ring on glow of ${ground} has a contrast of ${ring.toFixed(2)}, and needs 3`);
 }
 
 function contrastOf(one: string, other: string) {

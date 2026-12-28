@@ -153,7 +153,6 @@
    *   surface  the colour itself          text    what people read
    *   raised   something lying on it      quiet   what can wait: dates, notes, kinds
    *   line     hairlines                  accent  what can be touched, and what is chosen
-   *   glow     a large plain sun on the ground of a poster, one step lighter than it (app/stories/[slug]/to-watch.module.css)
    *
    * Dark grounds and parchment are shared with the museum app. lib/design/grounds.ts repeats their colours for the
    * inks portraits are printed in, and a test keeps both equal.
@@ -173,7 +172,6 @@
   [data-ground="parchment"] {
     --surface: #efdcbc;
     --raised: #f7ead2;
-    --glow: #f9e6c5;
     --text: #2a1d14;
     --quiet: #6b4230;
     --accent: #9a3522;
@@ -278,7 +276,6 @@
   [data-ground="forest"] {
     --surface: #0f392f;
     --raised: #1a493d;
-    --glow: #275045;
     --text: #f8ecd6;
     --quiet: #cfdfcb;
     --accent: #f3cb85;
@@ -306,7 +303,6 @@
   [data-ground="marigold"] {
     --surface: #e9ab50;
     --raised: #f5d08f;
-    --glow: #f4b457;
     --text: #2a1d14;
     --quiet: #5a3216;
     --accent: #7c2414;
@@ -318,7 +314,6 @@
   [data-ground="blush"] {
     --surface: #e7b69f;
     --raised: #f4d6c6;
-    --glow: #f2bfa8;
     --text: #2a1d14;
     --quiet: #5f3224;
     --accent: #862819;
@@ -330,7 +325,6 @@
   [data-ground="clay"] {
     --surface: #d08859;
     --raised: #e8b591;
-    --glow: #de9363;
     --text: #2a1d14;
     --quiet: #46230f;
     --accent: #561607;
@@ -342,7 +336,6 @@
   [data-ground="sky"] {
     --surface: #90baca;
     --raised: #d5e6ea;
-    --glow: #99c4d4;
     --text: #1f2a30;
     --quiet: #2b4550;
     --accent: #741e10;
@@ -354,7 +347,6 @@
   [data-ground="vermilion"] {
     --surface: #b94a32;
     --raised: #a53f29;
-    --glow: #cd5a41;
     --text: #fff5e0;
     --quiet: #fff0d6;
     --accent: #fff2c2;
@@ -366,7 +358,6 @@
   [data-ground="rose"] {
     --surface: #a22e4e;
     --raised: #8d2241;
-    --glow: #b9415f;
     --text: #fbeedb;
     --quiet: #f8dccf;
     --accent: #f8d68c;
@@ -378,7 +369,6 @@
   [data-ground="plum"] {
     --surface: #481a38;
     --raised: #5b2748;
-    --glow: #623050;
     --text: #f8ecd6;
     --quiet: #e8cfd8;
     --accent: #f3cb85;
@@ -390,7 +380,6 @@
   [data-ground="indigo"] {
     --surface: #162b54;
     --raised: #223a68;
-    --glow: #2b426e;
     --text: #f8ecd6;
     --quiet: #cbd7e4;
     --accent: #f3be75;
@@ -402,7 +391,6 @@
   [data-ground="petrol"] {
     --surface: #18585e;
     --raised: #114a4f;
-    --glow: #2e6d73;
     --text: #f8ecd6;
     --quiet: #d3e4dc;
     --accent: #f5d08f;
@@ -440,7 +428,6 @@
   [data-ground="celadon"] {
     --surface: #becea0;
     --raised: #f4f1dc;
-    --glow: #c7d8a9;
     --text: #153d34;
     --quiet: #2f4d38;
     --accent: #842415;
