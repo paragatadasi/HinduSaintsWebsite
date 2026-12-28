@@ -25,6 +25,7 @@ import { pathToFileURL } from "node:url";
 import { parseArgs } from "node:util";
 import sharp from "sharp";
 import { z } from "zod";
+import moved from "../content/moved.json";
 import { coverGround } from "../lib/design/cover-ground";
 import { ArchivePlace, ArchivePost, ArchiveSaint, ArchiveTradition, type DateOf, type Picture, type Portrait, type Source } from "../lib/library/schema";
 
@@ -75,7 +76,7 @@ async function pull() {
   const saints = (await fourAtOnce(feed.saints, (saint) => describeSaint(saint, cache, faces)))
     .toSorted((left, right) => compare(left.sortName, right.sortName) || compare(left.slug, right.slug));
   /** Every list of saints stands in the order of saints.json, and names nobody who is not in it. */
-  const inOrder = (slugs: string[]) => saints.map(({ slug }) => slug).filter((slug) => slugs.includes(slug));
+  const inOrder = (ids: string[]) => saints.map(({ slug }) => slug).filter((slug) => ids.some((id) => slugOf("saints", id) === slug));
 
   const known = new Set(feed.saints.map(({ id }) => id)), unknown = new Set<string>();
   const places = await fourAtOnce(allPlaces, async (slug) => {
@@ -84,7 +85,7 @@ async function pull() {
     const point = feed.places.find(({ id }) => id === slug);
     return { slug, name: page.name, region: page.region, scope: point?.scope, at: point && { latitude: point.latitude, longitude: point.longitude }, saints: inOrder(page.saints) };
   });
-  const old = places.filter(({ slug, saints: here }) => feed.saints.some((saint) => saint.places.some(({ id }) => id === slug) && !here.includes(saint.id)));
+  const old = places.filter(({ slug, saints: here }) => feed.saints.some((saint) => saint.places.some(({ id }) => id === slug) && !here.includes(slugOf("saints", saint.id))));
   if (unknown.size) throw new Error(`Places name ${[...unknown].join(", ")}, whom the feed does not know. It is an old copy: pull again in a minute`);
   if (old.length) throw new Error(`Saints say they belong to ${old.map(({ slug }) => slug).join(", ")}, and the pages of these places do not know it. They are old copies: delete .cache/pages, and pull again in a minute`);
 
@@ -98,7 +99,7 @@ async function pull() {
     posts: check("posts", ArchivePost, feed.stories
       .map((post) => ({
         id: post.id, href: post.url, postedAt: post.postedAt, caption: withoutOurRelics(post.caption ?? ""),
-        slides: post.slides.filter((slide) => !PAGES_LEFT_OUT.some((page) => slide.includes(page))), film: post.video, saints: post.saints
+        slides: post.slides.filter((slide) => !PAGES_LEFT_OUT.some((page) => slide.includes(page))), film: post.video, saints: post.saints.map((id) => slugOf("saints", id))
       }))
       .toSorted((left, right) => right.postedAt.localeCompare(left.postedAt) || compare(left.id, right.id)))
   };
@@ -126,14 +127,17 @@ const LEFT_OUT = [
   "2024-04-26-12-43-20-de496214", "sweet-baba-bakreswar-temple-ca9bfe04"
 ];
 
-/** Traditions that hindusaints.org keeps under two names, and the one they have here. next.config.ts leads from the old address to the new. */
-const OTHER_NAMES: Record<string, string> = { "sri-sampradaya": "sri-vaishnava" };
+/**
+ * The CMS calls some saints and traditions by another name than this site does in its addresses. content/moved.json says where such an
+ * address leads, and that is the name they have here.
+ */
+export const slugOf = (kind: keyof typeof moved, id: string) => (moved[kind] as Record<string, string | null>)[id] ?? id;
 
-/** Each tradition once, with everybody who belongs to it under either name. */
+/** Each tradition once, with everybody who belongs to it under either of two names. */
 export const asOne = <Tradition extends { id: string; saints: string[] }>(traditions: Tradition[]) =>
-  traditions.filter(({ id }) => !(id in OTHER_NAMES)).map((tradition) => ({
+  traditions.filter(({ id }) => slugOf("traditions", id) === id).map((tradition) => ({
     ...tradition,
-    saints: [...new Set([tradition, ...traditions.filter(({ id }) => OTHER_NAMES[id] === tradition.id)].flatMap(({ saints }) => saints))]
+    saints: [...new Set([tradition, ...traditions.filter(({ id }) => slugOf("traditions", id) === tradition.id)].flatMap(({ saints }) => saints))]
   }));
 
 /** Only what nobody meant: spaces at the end of a line, and a second full stop. Three of them are meant. */
@@ -151,7 +155,7 @@ async function describeSaint(saint: FeedSaint, cache: Cache, faces: FaceReport):
     gallery.push({ src: image.url, ...size, alt: altInGallery(image), kind: "portrait", credit: image.credit, focus: image.focalPoint });
   }
   return {
-    slug: saint.id,
+    slug: slugOf("saints", saint.id),
     name: saint.name,
     sortName: saint.sortName,
     dates: page.era === "Dates in review" ? undefined : saint.dates,
@@ -162,8 +166,8 @@ async function describeSaint(saint: FeedSaint, cache: Cache, faces: FaceReport):
     portrait: saint.portrait && await describePortrait(saint.portrait, altOfPortrait(onPage?.alt, saint.name), cache, faces),
     gallery,
     places: saint.places.map(({ id, name }) => ({ slug: id, name })),
-    traditions: [...new Set(saint.traditions.map((slug) => OTHER_NAMES[slug] ?? slug))],
-    related: saint.related.map(({ id, as = "" }) => ({ slug: id, as })),
+    traditions: [...new Set(saint.traditions.map((id) => slugOf("traditions", id)))],
+    related: saint.related.map(({ id, as = "" }) => ({ slug: slugOf("saints", id), as })),
     sources: page.sources
   };
 }

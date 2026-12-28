@@ -7,7 +7,7 @@ ground: plum
 picture: /art/posters/essays/masters-of-kriya.webp
 slides: /art/slides/masters-of-kriya
 posted: 2026-11-26
-saints: [sri-lahiri-mahasaya, sri-swami-sriyukteshwar-giri, sri-paramahamsa-yogananda, sri-swami-keshavanandji, sri-hariharananda-giri, mahavatar-kriya-babaji]
+saints: [sri-lahiri-mahasaya, sri-swami-sriyukteshwar-giri, sri-paramahansa-yogananda, sri-swami-keshavanandji, sri-hariharananda-giri, mahavatar-kriya-babaji]
 traditions: [kriya-yoga]
 source:
   title: Hindu Saints, 26 November 2026
@@ -29,7 +29,7 @@ Swami Pranabananda, remembered as the miraculous “Saint with Two Bodies,” wa
 
 ## Swami Kebalananda
 
-Swami Kebalananda was a renowned Sanskrit scholar and disciple of Lahiri Mahasaya, who regarded him as a great rishi. For ten years, he would visit Lahiri Mahasaya’s home every night to soak in his quiet presence. He eventually became the Sanskrit tutor of the young Mukunda Lal Ghosh, the future [Paramahansa Yogananda](/saints/sri-paramahamsa-yogananda). Mukunda’s father wanted to direct his spiritual curiosity into something more scholarly, but the boy was drawn to his tutor’s spiritual life. Their lessons frequently turned from Sanskrit grammar to discussions of spirituality, yoga, and the stories of Lahiri Mahasaya.
+Swami Kebalananda was a renowned Sanskrit scholar and disciple of Lahiri Mahasaya, who regarded him as a great rishi. For ten years, he would visit Lahiri Mahasaya’s home every night to soak in his quiet presence. He eventually became the Sanskrit tutor of the young Mukunda Lal Ghosh, the future [Paramahansa Yogananda](/saints/sri-paramahansa-yogananda). Mukunda’s father wanted to direct his spiritual curiosity into something more scholarly, but the boy was drawn to his tutor’s spiritual life. Their lessons frequently turned from Sanskrit grammar to discussions of spirituality, yoga, and the stories of Lahiri Mahasaya.
 
 ## Sri Yukteswar
 
@@ -39,7 +39,7 @@ Sri Yukteswar was once Priya Nath Karar: a businessman, a householder, a man wit
 
 ## Paramahansa Yogananda
 
-![Paramahansa Yogananda](saint:sri-paramahamsa-yogananda)
+![Paramahansa Yogananda](saint:sri-paramahansa-yogananda)
 
 Born Mukunda Lal Ghosh, Paramahansa Yogananda was drawn to spirituality from a young age. He met countless great saints in his search for his master until he met Sri Yukteswar. Though he was overcome with a feeling of recognition, he initially resisted Sri Yukteswar’s strict conditions for discipleship and left. His guru predicted he would return in 30 days — and he did. The rest is history. Fulfilling Mahavatar Babaji’s instruction, he took Kriya Yoga to the West and introduced millions to Kriya Yoga through his seminal work, *Autobiography of a Yogi*.
 

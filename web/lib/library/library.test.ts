@@ -179,7 +179,7 @@ test("dates noted for a machine are written out, and a doubt between two years s
   assert.equal(textOf("sri-swami-keshavanandji", "samadhi"), "October 1942");
   assert.equal(textOf("sri-pant-maharaj", "born"), "3 September 1855 (Gokulashtami)");
   assert.equal(textOf("sri-surendra-prashad-pandey", "samadhi"), "30 November 2014");
-  assert.equal(textOf("sri-paramahansa-ramakrishna-2", "born"), "18 February 1836, Kamarpukur, Bengal, India");
+  assert.equal(textOf("sri-ramakrishna-paramahamsa", "born"), "18 February 1836, Kamarpukur, Bengal, India");
   assert.equal(textOf("sri-jiva-goswami", "born"), "1511/13");
 });
 

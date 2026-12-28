@@ -10,7 +10,7 @@ film:
   still: /art/films/till-death-do-us-part.webp
   seconds: 81.1
 posted: 2026-08-08
-saints: [sri-sarada-devi, sri-paramahansa-ramakrishna-2, sri-yogmaya-devi, sri-vijay-krishna-goswami, sri-kuladananda-brahmachari]
+saints: [sri-sarada-devi, sri-ramakrishna-paramahamsa, sri-yogmaya-devi, sri-vijay-krishna-goswami, sri-kuladananda-brahmachari]
 traditions: [ramakrishna-order]
 source:
   title: Hindu Saints, 8 August 2026

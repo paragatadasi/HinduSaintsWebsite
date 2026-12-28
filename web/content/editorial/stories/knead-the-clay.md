@@ -6,7 +6,7 @@ form: read
 ground: sky
 picture: /art/posters/stories/knead-the-clay-2.webp
 posted: 2026-10-19
-saints: [gauri-ma, sri-paramahansa-ramakrishna-2]
+saints: [gauri-ma, sri-ramakrishna-paramahamsa]
 places: [calcutta]
 traditions: [ramakrishna-order]
 source:
@@ -15,7 +15,7 @@ source:
   note: From the carousel, lightly edited
 ---
 
-Gauri Ma, the pioneering woman renunciate and devoted disciple of [Sri Ramakrishna](/saints/sri-paramahansa-ramakrishna-2) and Sri Sarada Devi, is an inspiring example of the true inner perfection offered by Ma Siddhidatri, the Devi of [the ninth night of Navaratri](/journal/the-nine-nights-of-the-mother#siddhidatri).
+Gauri Ma, the pioneering woman renunciate and devoted disciple of [Sri Ramakrishna](/saints/sri-ramakrishna-paramahamsa) and Sri Sarada Devi, is an inspiring example of the true inner perfection offered by Ma Siddhidatri, the Devi of [the ninth night of Navaratri](/journal/the-nine-nights-of-the-mother#siddhidatri).
 
 Drawn to spiritual life from an early age, she dedicated herself to *sadhana*, renunciation, and service to God and humanity. At just thirteen, she told her mother she would not settle for an ordinary marriage, saying, “I shall marry only that bridegroom who is immortal.”
 
@@ -25,7 +25,7 @@ But rather than remaining absorbed in solitary spiritual practice, she transform
 
 One day, Gauri Ma, upon seeing a woman drowning in the Ganges, plunged in to save her, crying “Jai Ma Kali!” despite being unable to swim. She successfully rescued the woman, showing the depth of her faith and fearless service.
 
-![Sri Ramakrishna](saint:sri-paramahansa-ramakrishna-2)
+![Sri Ramakrishna](saint:sri-ramakrishna-paramahamsa)
 
 At a time when women had limited access to education and spiritual life, Sri Ramakrishna encouraged Gauri Ma to uplift women, asking her not just to embody the perfections offered by Ma Siddhidatri but to embody her very role as the uplifter and empowerer of all beings.
 
