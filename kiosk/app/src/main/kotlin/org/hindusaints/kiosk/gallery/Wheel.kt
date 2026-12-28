@@ -105,9 +105,16 @@ class Wheel(gallery: Gallery) : Arrangement(gallery) {
 
     fun expect(): Boolean = fan.members.getOrNull(fan.front)?.let(poster::prepare) != false
 
-    /** The resting screen begins with the card in front, whatever was going on. */
+    /**
+     * The resting screen begins with the card in front, whatever was going on, or with the next one that can turn into
+     * a picture. So whoever comes out of the sun is also the one who becomes one of many.
+     */
     fun sleep() {
         fan.arrive()
+        (0 until fan.members.size).firstOrNull { step -> fan.ahead(step)?.let(mosaic::has) == true }?.takeIf { it > 0 }?.let {
+            fan.step(it)
+            fan.arrive()
+        }
         since = 0f
         bound = false
         mosaic.end()

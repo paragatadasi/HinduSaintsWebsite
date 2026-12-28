@@ -55,17 +55,28 @@ class Mosaic(private val stage: Stage, private val poster: Poster) {
         if (asked === saint) return
         asked = saint
         sheet = null
-        val start = RectF().also(stage.printer.cover(saint)::placeResting)
-        // The part of the portrait the picture shows, where the cover has it on the screen.
-        val wide = min(start.width(), start.height() / SHAPE)
-        val left = start.centerX() - wide / 2
-        fun flight(spot: FloatArray) = Flight(SHEET_WIDE, SHEET_HIGH, spot[0], spot[1], spot[2], left, start.top, wide, Screen.WIDTH, Screen.height)
-        val name = turns.firstOrNull { name -> stage.art.mosaics[name]?.get(saint.id)?.let { flight(it).inside } == true } ?: return
-        val flight = flight(stage.art.mosaics.getValue(name).getValue(saint.id))
+        val (name, flight) = find(saint) ?: return
         thread(name = "mosaic", priority = Thread.MIN_PRIORITY) {
             val picture = stage.art.mosaic(name) ?: return@thread
             stage.post { if (asked === saint) sheet = Sheet(name, saint, picture, flight) }
         }
+    }
+
+    /** There is a picture this saint can turn into. */
+    fun has(saint: Saint) = find(saint) != null
+
+    /** The picture whose turn it is among those that show this saint, and the way back from the cover to it. */
+    private fun find(saint: Saint): Pair<String, Flight>? {
+        val start = RectF().also(stage.printer.cover(saint)::placeResting)
+        // The part of the portrait the picture shows, where the cover has it on the screen.
+        val wide = min(start.width(), start.height() / SHAPE)
+        val left = start.centerX() - wide / 2
+        for (name in turns) {
+            val spot = stage.art.mosaics[name]?.get(saint.id) ?: continue
+            val flight = Flight(SHEET_WIDE, SHEET_HIGH, spot[0], spot[1], spot[2], left, start.top, wide, Screen.WIDTH, Screen.height)
+            if (flight.inside) return name to flight
+        }
+        return null
     }
 
     /** Gives false when there is no picture for this saint, or it is not there yet. */

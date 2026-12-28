@@ -79,7 +79,8 @@ class MainActivity : Activity() {
         stage.onStaff = { startActivityForResult(Intent(this, StaffActivity::class.java), STAFF) }
         app.sync.onImport = {
             fresh = true
-            if (stage.resting) refresh()
+            // Whoever has just come out of the sun is not taken away again: the first picture may unfold.
+            if (stage.archive == null) refresh() else if (stage.resting) stage.postDelayed({ if (fresh && stage.resting) refresh() }, UNFOLDED)
         }
         app.sync.onFilm = {
             cinema.look()
@@ -210,5 +211,8 @@ class MainActivity : Activity() {
 
     private companion object {
         const val STAFF = 1
+
+        /** Milliseconds from the sunrise until the first picture has come and gone. */
+        const val UNFOLDED = 36_000L
     }
 }

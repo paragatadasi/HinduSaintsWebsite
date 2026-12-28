@@ -434,7 +434,7 @@ class Constellation(gallery: Gallery, private val sky: Sky) : Arrangement(galler
         private val fit = Screen.fit
         private val high = (if (trace.size > 3) 88f else 108f) * fit
         private val half = high / Atlas.SHAPE / 2
-        private val first = Screen.EDGE + 76f
+        private val first = Screen.EDGE + if (trace.size > 3) 76f else 104f
         private val pitch = (Screen.WIDTH - 2 * first) / trace.size
         private val names = named(23f)
 

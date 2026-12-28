@@ -58,7 +58,8 @@ above it. A touch at any moment leads to the card of the saint it began with. Th
 pictures, shown in turn, in `app/src/main/assets/mosaic`; `places.json` says where each saint
 stands in them. They are photographs, set on paper and coloured but never distorted. Vitthal is
 always shown with Rukmini. A saint added to the website later has no place in them until they
-are made again; their cover is then simply followed by the next one.
+are made again; their cover is then simply followed by the next one. Whoever comes out of the rising
+sun always has a place in a picture, so the first saint seen is also the first to become one of many.
 
 **Nobody gets lost outside.** Links to Instagram and the website are QR codes,
 so people take what they read with them on their own phone. No sign-in, no address
