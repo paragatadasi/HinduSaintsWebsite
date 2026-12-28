@@ -4,7 +4,7 @@ title: "The garlands *Andal wore*"
 subtitle: "Every garland was meant for the Lord, but the priest’s daughter tried it on first."
 form: read
 ground: vermilion
-picture: /art/posters/stories/the-garlands-andal-wore.webp
+picture: /art/posters/stories/the-garlands-andal-wore-2.webp
 slides: /art/slides/the-garlands-andal-wore
 posted: 2026-10-16
 saints: [andal]
@@ -15,6 +15,8 @@ source:
   href: "https://www.instagram.com/p/DejawkrINvT/"
   note: From the carousel, lightly edited
 ---
+
+![Andal](saint:andal)
 
 In the time of Krishna, the *gopis* of [Vrindavan](/places/vrindavan) took a month-long vow (*vrat*) in honor of [Katyayani Devi](/journal/the-nine-nights-of-the-mother#katyayani), eating only unseasoned *khichdi* and waking before sunrise to bathe in the river and worship her. They wanted to win Krishna as their husband.
 

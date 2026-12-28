@@ -53,6 +53,8 @@ export const Picture = z.object({
   focus: Point.optional(),
   /** The face, as fractions of the picture: centre x, centre y, width, height. Lets every portrait meet the eye alike. */
   face: z.tuple([z.number(), z.number(), z.number(), z.number()]).optional(),
+  /** What a cut may show of it, as fractions of the picture: left, top, width, height. Handwriting at an edge then never stands there by halves. */
+  within: z.tuple([z.number(), z.number(), z.number(), z.number()]).optional(),
   /** Where the title stands on the picture of a poster, if not at its foot: its lower left corner, its width in percent, and at most how many lines. */
   title: Point.extend({ width: z.number().positive().max(100), lines: z.number().int().positive() }).optional(),
   /** Something on a poster runs off its left edge. Beside words it then needs a long soft edge, and any other poster a short one. */
@@ -110,6 +112,8 @@ export const ArchiveTradition = z.object({ slug: Slug, name: z.string().min(1), 
 export const ArchivePlace = z.object({
   slug: Slug,
   name: z.string().min(1),
+  /** The state it lies in, or the country if that is not India. */
+  region: z.string().optional(),
   /** Whole states are listed, but never drawn as a point on the map. */
   scope: z.enum(["place", "state"]).optional(),
   at: z.object({ latitude: z.number(), longitude: z.number() }).optional(),
@@ -142,10 +146,12 @@ const Slides = z.string().regex(/^\/art\/slides\/[a-z0-9-]+$/).optional();
 export const Namesakes = z.record(z.string().regex(/^\/[a-z]+\/[a-z0-9-]+$/), z.record(z.string(), z.string()));
 
 /**
- * How some words of a published saint read here, where they leaned on an Instagram post (wording.ts). An empty `to` takes them out.
- * "everywhere" is for a name the team spells differently: it changes in the name itself, the summary and the life, wherever it stands.
+ * How some words of a published saint read here, where they leaned on an Instagram post (wording.ts), and some below a post, where
+ * they tell what the life leaves out on purpose. An empty `to` takes them out. "everywhere" is for a name the team spells
+ * differently: it changes in the name itself, the summary and the life, wherever it stands.
  */
-export const Wording = z.object({ saint: Slug, in: z.enum(["summary", "life", "everywhere"]), from: z.string().min(1), to: z.string(), why: z.string().min(1) });
+const Change = z.object({ from: z.string().min(1), to: z.string(), why: z.string().min(1) });
+export const Wording = z.union([Change.extend({ saint: Slug, in: z.enum(["summary", "life", "everywhere"]) }), Change.extend({ post: z.string().min(1), in: z.literal("caption") })]);
 
 /** Adds to a published saint, or introduces one who has no published record yet. Everything here is optional. */
 export const SaintNote = Origin.extend({
@@ -171,7 +177,9 @@ export const SaintNote = Origin.extend({
   traditions: z.array(Slug).optional(),
   words: z.array(Words).optional(),
   /** What the profile calls its first chapter: "His *life*", "Her *life*". Without it, "The *life*": nobody guesses. */
-  lifeTitle: Title.optional()
+  lifeTitle: Title.optional(),
+  /** Says that `source` is a post of ours about this saint, and not one that only names them. For whoever has no post in the archive (posts.ts). */
+  post: z.literal("source").optional()
 });
 
 export const Film = z.object({
@@ -265,6 +273,8 @@ export const TraditionNote = Origin.extend({
   ground: Ground.optional(),
   summary: z.string().optional(),
   saints: z.array(Slug).default([]),
+  /** The wider traditions where its saints stood while it had no entry of its own. They leave those, whoever lists them there. */
+  insteadOf: z.array(Slug).default([]),
   places: z.array(Slug).default([])
 });
 
@@ -307,8 +317,10 @@ export const CircleNote = z.object({
 export const EchoNote = z.object({
   status: Status,
   between: z.tuple([Slug, Slug]),
-  /** What the two share, in one or two sentences that name both saints. */
-  echo: z.string().min(1).max(260)
+  /** What the two share, in a few words. */
+  echo: z.string().min(1).max(260),
+  /** The whole of it: what happens in the one and in the other. No page shows it. It is kept for what is made of the echoes later. */
+  inFull: z.string().min(1).optional()
 });
 
 /** A pilgrimage keeps its order, and ends with a Return that is a stop of its own. */

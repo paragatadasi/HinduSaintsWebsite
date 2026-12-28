@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { chaptersOf } from "@/lib/design/anchors";
-import { clock, firstWords, leadOf, minutesFor, plainText, sentences, withNotes } from "./text";
+import { clock, firstWords, leadOf, minutesFor, plainText, portraitsIn, sentences, withNotes } from "./text";
 
 test("sentences are never cut in the middle, and an initial does not end one", () => {
   assert.equal(sentences("He came in 1858. He stayed for sixty years.", 20), "He came in 1858.");
@@ -16,6 +16,12 @@ test("a text without its marks", () => {
   assert.equal(firstWords("*Baba* came. He sat."), "Baba came. He sat.");
   assert.equal(leadOf({ opening: "Baba came. He sat.", text: { markdown: "*Baba* came. He sat. Nobody spoke." } }), undefined);
   assert.equal(leadOf({ opening: "Nobody spoke.", text: { markdown: "*Baba* came." } }), "Nobody spoke.");
+});
+
+test("a text says whose portraits stand in it, and may choose the picture", () => {
+  const text = "![Baba](saint:sri-baba)\n\nHe met [Shama](/saints/shama).\n\n![Shama at rest](saint:shama \"/art/portraits/shama-resting.webp\")\n\n![](/art/a.webp)";
+  assert.deepEqual(portraitsIn(text), [{ slug: "sri-baba", picture: undefined }, { slug: "shama", picture: "/art/portraits/shama-resting.webp" }]);
+  assert.equal(plainText(text), "He met Shama.");
 });
 
 test("reading takes at least a minute, and a film has a clock", () => {

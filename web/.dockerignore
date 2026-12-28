@@ -1,0 +1,8 @@
+.cache
+.env*
+.next
+Dockerfile
+node_modules
+**/*.test.ts
+content/editorial/saints/*.draft.md
+public/media

@@ -6,12 +6,15 @@ form: read
 ground: petrol
 picture: /art/posters/stories/the-anklet-in-the-well.webp
 saints: [sri-surdasji]
+traditions: [pushtimarg]
 posted: 2026-02-20
 source:
   title: Hindu Saints, 20 February 2026
   href: "https://www.instagram.com/p/DU-WsE9lf_A/"
   note: From the carousel, slides 10–11, lightly edited
 ---
+
+![Surdas](saint:sri-surdasji)
 
 Once, the blind poet Surdas fell into a well and cried out to Krishna for help. The Lord immediately appeared and pulled him out.
 

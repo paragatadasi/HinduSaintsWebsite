@@ -4,7 +4,7 @@ title: "The potter’s *test*"
 subtitle: "Gora Kumbhar tapped the saints on the head like clay pots, and told Namdev he was still raw."
 form: read
 ground: clay
-picture: /art/posters/stories/the-potters-test.webp
+picture: /art/posters/stories/the-potters-test-2.webp
 saints: [sant-sri-gora-kumbhar, sri-namdev-maharaj]
 traditions: [varkari]
 posted: 2026-02-24
@@ -13,6 +13,8 @@ source:
   href: "https://www.instagram.com/p/DVITvXzDZbA/"
   note: From the carousel, slides 8–10, lightly edited
 ---
+
+![Sant Namdev](saint:sri-namdev-maharaj)
 
 Namdev was once in the company of great saints — among them Sant Dnyaneshwar and his saintly sister Muktabai. Though Namdev’s devotion was pure and intense, Muktabai perceived something subtle within him: a trace of spiritual pride. He loved Vitthala deeply, but he believed his closeness to the Lord made him complete. To reveal this, the saints turned to Gora Kumbhar — the potter.
 

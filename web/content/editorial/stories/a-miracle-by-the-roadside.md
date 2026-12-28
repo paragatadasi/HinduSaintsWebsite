@@ -1,10 +1,10 @@
 ---
-status: draft
+status: published
 title: "A miracle *by the roadside*"
 subtitle: "The town took her for a beggar who ate with the dogs. Then a dog lay dying on the road."
 form: read
 ground: petrol
-picture: /art/posters/stories/a-miracle-by-the-roadside.webp
+picture: /art/posters/stories/a-miracle-by-the-roadside-2.webp
 posted: 2026-08-22
 saints: [sri-mayamma]
 places: [kanyakumari]
@@ -14,6 +14,8 @@ source:
   href: "https://www.instagram.com/p/DcWpqsrDYu1/"
   note: From the carousel, lightly edited
 ---
+
+![Mayamma](saint:sri-mayamma)
 
 [Mayamma](/saints/sri-mayamma) lived for most of her known life on the shores of Kanyakumari. She appeared there one day, and no one knew her age or where she had come from. At first, people thought she was a beggar and often treated her unkindly.
 

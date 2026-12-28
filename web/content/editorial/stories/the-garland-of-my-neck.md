@@ -4,7 +4,7 @@ title: "The garland *of my neck*"
 subtitle: "A disabled boy was left at the door of a gurdwara. For a whole day nobody came forward."
 form: read
 ground: blush
-picture: /art/posters/stories/the-garland-of-my-neck.webp
+picture: /art/posters/stories/the-garland-of-my-neck-2.webp
 saints: [bhagat-puran-singh-rajewal]
 traditions: [sikhi]
 posted: 2026-04-08
@@ -13,6 +13,8 @@ source:
   href: "https://www.instagram.com/p/DW3Rm13DdF7/"
   note: From the carousel, slides 8–10, lightly edited
 ---
+
+![Bhagat Puran Singh](saint:bhagat-puran-singh-rajewal)
 
 Bhagat Puran Singh served at Gurdwara Dehra Sahib in Lahore. On a moonless night in 1934, his calling arrived. Someone left a small disabled boy at the door of the Gurdwara.
 

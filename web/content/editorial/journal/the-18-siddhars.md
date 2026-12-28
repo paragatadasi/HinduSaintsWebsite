@@ -4,10 +4,10 @@ title: "The 18 *Siddhars*"
 about: Agastya and Boganath
 opening: The mysterious community behind the foundations of Tamil culture — the ones who walked on water and still strove for something higher.
 ground: forest
-picture: /art/posters/essays/the-18-siddhars-2.webp
+picture: /art/posters/essays/the-18-siddhars-3.webp
 slides: /art/slides/the-18-siddhars
 posted: 2026-12-06
-traditions: [kriya-yoga]
+traditions: [kriya-yoga, tamil-siddhas]
 source:
   title: Hindu Saints, 6 December 2026
   href: "https://www.instagram.com/p/Dgmq4SGlc6T/"

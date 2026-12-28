@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Save } from "@/components/actions/save";
-import { InvitesFeedback } from "@/components/feedback/invites-feedback";
 import { Band } from "@/components/frame/band";
 import { Part } from "@/components/frame/part";
 import { PosterOpening } from "@/components/frame/poster-opening";
@@ -27,7 +26,7 @@ export async function generateMetadata({ params }: PageProps<"/collections/[slug
   const collection = await getCollection((await params).slug);
   if (!collection) return {};
   const { title, opening, picture } = collection;
-  return { title: plain(title), description: opening, openGraph: shared(picture) };
+  return { title: plain(title), description: opening, openGraph: await shared(picture) };
 }
 
 /** A theme: a few words to enter it, the essays and stories that belong to it in the order an editor gave them, and then whom and where they lead to. */
@@ -47,7 +46,6 @@ export default async function CollectionPage({ params }: PageProps<"/collections
       {saints.length > 0 && <Part title="Saints"><People saints={saints} /></Part>}
       {places.length + traditions.length > 0 && <Part title="Places and *traditions*"><PrintWall of={[...places, ...traditions]} /></Part>}
       {sources.length > 0 && <Band width="reading"><Sources sources={sources} /></Band>}
-      <InvitesFeedback href={href} />
       <Remember reading={href} />
       {draft && <DraftMark />}
     </>

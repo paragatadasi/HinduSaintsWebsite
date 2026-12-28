@@ -1,4 +1,4 @@
-# Hindu saints, the new website
+# Hindu Saints, the new website
 
 This folder is a website of its own: its own `package.json`, no import from the rest of the repository, no database.
 The site that is live today is the app in the repository's root. `docs/decisions.md` says how the two relate, what the
@@ -35,13 +35,14 @@ Pictures of the archive come from the live website. Before you open pages again 
 1. Ask the library: `const saint = await getSaint(slug); if (!saint) notFound();`. Nothing in `app/` or `components/`
    reads a file or knows about drafts.
 2. Open with `<Hero>` (a saint), `<PrintOpening>` (a place or a tradition), `<PosterOpening>` (anything to read),
-   `<PageOpening>` (words alone) or `<Scene>` (a landscape). One `h1` for each page.
+   `<PageOpening>` (words alone) or `<Scene>` (a landscape). One `h1` for each page. The first three bring `<PageTools>`, to
+   share the page and to write to us about it. A record that opens in another way needs them, too.
 3. Stack `<Band>`s. They alone decide how much air is between the parts of a page and how wide a part is.
 4. Fill them with components. For lists of records there are shelves and walls (`components/shelves/`), and an empty one
    is not there at all.
 5. Write a stylesheet beside the page only for how *this* page arranges things.
-6. Give it `metadata`, and `openGraph: shared(picture)` if it has a picture: what a page says there replaces all that the
-   layout says. Where the address has a slug, also `generateStaticParams` with `paramsOf()` and
+6. Give it `metadata`, and `openGraph: await shared(picture)` if it has a picture of its own. Whoever is sent the link sees it.
+   Every other page shows the river of Home. Where the address has a slug, also `generateStaticParams` with `paramsOf()` and
    `ensureStatic = "navigation"`. Without them the build stops.
 7. Say `first` for the pictures that are in sight when the page opens. All others wait until somebody comes near.
 

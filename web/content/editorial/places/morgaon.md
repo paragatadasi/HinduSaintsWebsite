@@ -1,11 +1,11 @@
 ---
-status: draft
+status: published
 name: Morgaon
 region: Maharashtra
 at: { latitude: 18.28, longitude: 74.32 }
 picture: /art/prints/morgaon-2.webp
 ground: parchment
-summary: The first temple of the Ashtavinayak is in Morgaon, the village of peacocks. Pilgrims begin and end the round of the eight Ganeshas here.
+summary: The first temple of the Ashtavinayak Yatra is in Morgaon, the village of peacocks. Pilgrims begin and end the round of the eight Ganeshas here.
 saints: [morya-gosavi, sri-samarth-ramdas]
 traditions: [ganapatyas]
 sources:
@@ -23,4 +23,4 @@ The village lies on the Karha River, southeast of Pune. Its temple has a high st
 
 In one story of the origin of this Ganesha, he defeated the demon Sindhu while seated on a peacock. He then gave this peacock to his brother Kartikeya.
 
-The saint Morya Gosavi came every month, until Ganesha gave him a new *murti*, a sacred image, to take to Chinchwad. Once he found the temple closed and sat in tears under a thorny tree, and Ganesha came out and spent the night with him. Here, too, Sri Samarth Ramdas was so moved by the form of Ganesha that he wrote the famous arati *Sukhkarta Dukhharta*, a song to the giver of joy who takes sorrow away.
+The saint Morya Gosavi came every month, until Ganesha gave him a new *murti* to take to Chinchwad. Once he found the temple closed and sat in tears under a thorny tree until Ganesha came out and spent the night with him. Here, too, Sri Samarth Ramdas was so moved by the form of Ganesha that he wrote the famous arati *Sukhkarta Dukhharta*, a song to Ganesha as the giver of joy who takes sorrow away.

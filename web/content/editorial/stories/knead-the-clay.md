@@ -4,7 +4,7 @@ title: "Knead *the clay*"
 subtitle: "Sri Ramakrishna asked Gauri Ma to uplift the women of her time. She did not feel ready for it."
 form: read
 ground: sky
-picture: /art/posters/stories/knead-the-clay.webp
+picture: /art/posters/stories/knead-the-clay-2.webp
 posted: 2026-10-19
 saints: [gauri-ma, sri-paramahansa-ramakrishna-2]
 places: [calcutta]
@@ -24,6 +24,8 @@ Paramahamsa Ramakrishna likened her to the *gopis* of [Vrindavan](/places/vrinda
 But rather than remaining absorbed in solitary spiritual practice, she transformed her deep *guru-bhakti* and devotion into selfless service.
 
 One day, Gauri Ma, upon seeing a woman drowning in the Ganges, plunged in to save her, crying “Jai Ma Kali!” despite being unable to swim. She successfully rescued the woman, showing the depth of her faith and fearless service.
+
+![Sri Ramakrishna](saint:sri-paramahansa-ramakrishna-2)
 
 At a time when women had limited access to education and spiritual life, Sri Ramakrishna encouraged Gauri Ma to uplift women, asking her not just to embody the perfections offered by Ma Siddhidatri but to embody her very role as the uplifter and empowerer of all beings.
 

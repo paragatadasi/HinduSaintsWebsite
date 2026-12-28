@@ -1,10 +1,10 @@
 ---
 status: published
 title: "The servant *of the servant*"
-tagline: The path of humble service
+tagline: The path of humble service and the great saints who walked it.
 ground: marigold
 order: 2
-picture: /art/posters/collections/servant-of-the-servant.webp
+picture: /art/posters/collections/servant-of-the-servant-2.webp
 essays: [let-me-serve, the-sweetest-service, in-the-service-of-the-lord]
 stories: [the-guest, learn-to-type-and-make-tea, the-garland-of-my-neck]
 saints: [sri-tukaram, guru-ram-das-ji, sri-chaitanya-mahaprabhu, sri-guru-arjan-dev-ji, sri-eknath-maharaj, sri-samarth-ramdas, sri-sahajananda-saraswati-2, bhagat-puran-singh-rajewal]

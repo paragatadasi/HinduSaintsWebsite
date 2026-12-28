@@ -1,12 +1,12 @@
 ---
-status: draft
+status: published
 name: Vraj
 region: Yamuna valley
 at: { latitude: 27.58, longitude: 77.7 }
 picture: /art/prints/vraj-2.webp
 ground: teal
-summary: "Vraj is the land of Krishna’s childhood and youth: villages, forests, groves and ponds on both sides of the Yamuna. Pilgrims still walk through it in a great circle."
-saints: [sri-gauranga-das-babaji, sri-vijay-krishna-goswami, sri-yogmaya-devi, sri-hit-harivansh, sri-chaitanya-mahaprabhu, rupa-goswami, vallabhacharya, lokanath-goswami, dhruv-maharaj, paramananda-dasa, kapila-muni]
+summary: "Vraj is the land of Krishna’s childhood and youth: villages, forests, groves and ponds on both sides of the Yamuna."
+saints: [sri-gauranga-das-babaji, sri-hit-harivansh, sri-chaitanya-mahaprabhu, rupa-goswami, vallabhacharya, lokanath-goswami, dhruv-maharaj, paramananda-dasa, sri-jagannath-das-babaji]
 traditions: [gaudiya-vaishnava]
 sources:
   - title: Hindu Saints, 1 September 2026

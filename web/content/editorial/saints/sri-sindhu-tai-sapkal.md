@@ -1,6 +1,9 @@
 ---
 status: published
 shortName: Sindhutai Sapkal
+born:
+  text: "1948"
+  year: 1948
 photograph: portrait
 words:
   - text: People are not bad, hunger is.

@@ -16,7 +16,7 @@ type Props = {
   title: string;
   ground: Ground;
   picture?: PictureRecord;
-  /** The leaning line above the name: a region, or what a tradition is devoted to. */
+  /** The leaning line above the name of a place: its region. Traditions have none. */
   over?: string;
   /** What a touch does: "Visit", "Explore", "On the map". */
   action: string;

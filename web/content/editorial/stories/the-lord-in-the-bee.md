@@ -1,18 +1,21 @@
 ---
-status: draft
+status: published
 title: "The Lord *in the bee*"
 subtitle: "The bees had taken over the balcony, and nobody dared to go near. Then the grandmother remembered a story."
 form: read
 ground: marigold
-picture: /art/posters/stories/the-lord-in-the-bee.webp
+picture: /art/posters/stories/the-lord-in-the-bee-2.webp
 posted: 2026-08-22
 saints: [sri-gajanan-maharaj]
 places: [shegaon]
+traditions: [avadhoot-sampradaya]
 source:
   title: Hindu Saints, 22 August 2026
   href: "https://www.instagram.com/p/DcWpqsrDYu1/"
   note: From the carousel, lightly edited
 ---
+
+![Gajanan Maharaj](saint:sri-gajanan-maharaj "/art/portraits/sri-gajanan-maharaj-close.webp")
 
 [Sri Gajanan Maharaj](/saints/sri-gajanan-maharaj) of Shegaon is one of the most significant modern saints of Maharashtra. He mysteriously appeared in the town of [Shegaon](/places/shegaon) in 1878 and lived there for 32 years.
 

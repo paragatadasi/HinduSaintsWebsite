@@ -6,7 +6,7 @@ import styles from "./light.module.css";
  * and rise where somebody is chosen. 72 strokes stand around the dial: one circle, cut into that many dashes.
  */
 export const Sun = () => (
-  <span className={styles.sun} aria-hidden="true">
+  <span className={styles.sun} data-light aria-hidden="true">
     <svg viewBox="-100 -100 200 200"><circle r="65.3" strokeWidth="3" /><circle r="74.5" strokeWidth="9" strokeDasharray="0.95 5.5514" /></svg>
   </span>
 );
@@ -35,7 +35,7 @@ type WakeProps = {
 /** The light of a sun on the water. It stays below the sun, wherever that goes. */
 export function Wake({ x, high, wide, small, gone }: WakeProps) {
   return (
-    <span className={styles.wake} data-wide={wide} data-small={small} data-gone={gone || undefined} style={vars({ "--at": x, "--high": high })} aria-hidden="true">
+    <span className={styles.wake} data-water="light" data-wide={wide} data-small={small} data-gone={gone || undefined} style={vars({ "--at": x, "--high": high })} aria-hidden="true">
       {GLINTS.map((glint) => <svg key={glint} viewBox="0 0 200 200" preserveAspectRatio="none"><path d={glint} /></svg>)}
     </span>
   );

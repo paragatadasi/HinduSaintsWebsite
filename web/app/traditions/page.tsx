@@ -19,7 +19,7 @@ export default async function TraditionsPage() {
       {pictured.length > 0 && (
         <Band label="Traditions with a picture">
           <ul className="wall">
-            {pictured.map(({ slug, href, name, over, ground, picture }, index) => <li key={slug}><Print href={href} title={name} over={over} ground={ground} picture={picture} action="Explore" sizes="(width < 720px) 44vw, 15rem" first={index < 6} /></li>)}
+            {pictured.map(({ slug, href, name, ground, picture }, index) => <li key={slug}><Print href={href} title={name} ground={ground} picture={picture} action="Explore" sizes="(width < 720px) 44vw, 15rem" first={index < 6} /></li>)}
           </ul>
         </Band>
       )}

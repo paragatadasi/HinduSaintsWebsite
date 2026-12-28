@@ -13,8 +13,9 @@
     margin-inline: auto;
   }
 
-  /* One column to read in. */
+  /* One column to read in. A portrait in the text may stand out of it (components/reading/prose.module.css). */
   .page-reading {
+    --out: var(--beside-reading);
     width: min(100% - 2 * var(--gutter), var(--width-reading));
     margin-inline: auto;
   }

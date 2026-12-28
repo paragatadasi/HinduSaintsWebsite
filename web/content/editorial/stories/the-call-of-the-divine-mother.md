@@ -1,10 +1,10 @@
 ---
-status: draft
+status: published
 title: "The call of *the Divine Mother*"
 subtitle: "The Goddess came in his dreams, but the Swami did not want to leave the peaceful air of Haridwar."
 form: read
 ground: celadon
-picture: /art/posters/stories/the-call-of-the-divine-mother-3.webp
+picture: /art/posters/stories/the-call-of-the-divine-mother-4.webp
 slides: /art/slides/the-call-of-the-divine-mother
 posted: 2026-09-06
 saints: [sri-swami-keshavanandji, sri-paramahamsa-yogananda, sri-lahiri-mahasaya]
@@ -15,6 +15,8 @@ source:
   href: "https://www.instagram.com/p/Dc81L_RFhln/"
   note: From the carousel, lightly edited
 ---
+
+![Swami Keshavananda](saint:sri-swami-keshavanandji "/art/portraits/sri-swami-keshavanandji-seated.webp")
 
 Swami Keshavananda Brahmachari was a Kriya Yogi and disciple of [Lahiri Mahasaya](/saints/sri-lahiri-mahasaya). He fled his wealthy family home in the middle of the night.
 
@@ -27,6 +29,8 @@ When the heavy rain began, he knew. It was time to pack up.
 At Katyayani Peeth, the Swami lovingly cared for each detail of Devi’s worship — the baths, the clothes, the jewels, the flowers.
 
 He himself lived in peaceful poverty. Even as the temple became famous and pilgrims came in droves, he kept the ashram simple.
+
+![Paramahamsa Yogananda](saint:sri-paramahamsa-yogananda)
 
 While he would still visit his old ashram in Haridwar, the Swami spent the rest of his life in Katyayani Peeth.
 

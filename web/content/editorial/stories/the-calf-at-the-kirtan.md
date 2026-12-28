@@ -4,7 +4,7 @@ title: "The calf at *the kirtan*"
 subtitle: "The young Bahina Bai lost the calf she loved, but an unexpected blessing was waiting in the tragedy."
 form: read
 ground: blush
-picture: /art/posters/stories/the-calf-at-the-kirtan.webp
+picture: /art/posters/stories/the-calf-at-the-kirtan-2.webp
 saints: [sri-bahina-bai, sri-tukaram]
 places: [kolhapur]
 traditions: [varkari]
@@ -14,6 +14,8 @@ source:
   href: "https://www.instagram.com/p/DXvriiojPib/"
   note: From the carousel, slides 3–5, lightly edited
 ---
+
+![Bahina Bai](saint:sri-bahina-bai)
 
 As a small child, Bahina Bai was married to a learned but ill-tempered widower. A turning point in her life came after they settled in Kolhapur, when her family received a cow and her calf in alms. At just ten years old, the young Bahina Bai formed a deep, loving bond with the calf.
 

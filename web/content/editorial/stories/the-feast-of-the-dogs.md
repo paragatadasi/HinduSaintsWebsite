@@ -4,7 +4,7 @@ title: "The feast *of the dogs*"
 subtitle: "When a dog who loved kirtan died, Barha Baba held a feast in her memory and invited her relatives."
 form: read
 ground: petrol
-picture: /art/posters/stories/the-feast-of-the-dogs-2.webp
+picture: /art/posters/stories/the-feast-of-the-dogs-3.webp
 saints: [sri-radha-raman-charan-das]
 places: [navadwip]
 traditions: [gaudiya-vaishnava]
@@ -14,6 +14,8 @@ source:
   href: "https://www.instagram.com/p/DXDzGKfjKy7/"
   note: From the carousel, slides 10–11, lightly edited
 ---
+
+![Radharamana Charan Das](saint:sri-radha-raman-charan-das)
 
 The miracles of Radha Raman Charan Das, known as Barha Baba, were also teaching moments.
 

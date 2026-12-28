@@ -187,7 +187,8 @@
     animation: drift calc(10.5 * var(--slow)) ease-in-out calc(-1 * var(--late) * var(--slow)) infinite alternate;
   }
 
-  .flower {
+  /* On the way into the pond they come with their petals (arrival.ts). */
+  .lilies > :not([data-sown]) > .flower {
     animation: arrive calc(1.45 * var(--slow)) var(--settle) calc(var(--after) * 1ms) backwards;
   }
 }

@@ -1,13 +1,14 @@
 # Content
 
-Two shelves, a drawer, and two lists.
+Two shelves, a drawer, and three lists.
 
 | Where | What | Who writes it |
 | --- | --- | --- |
 | `archive/` | Everything hindusaints.org publishes today: saints, places, traditions, posts | `npm run content:pull`. Never edit it by hand |
 | `editorial/` | New writing for this site: stories, collections, essays, pilgrimages, notes on saints, relationships | People, one Markdown file each |
-| `later/` | Drafts that wait: 16 stories, 9 collections and 4 essays, most of them from the design study. The collection on Dattatreya waits until the rest of its week has been posted, and the one on the six Goswamis, with two of its essays, until the sources of their quotations are found. The site does not read them. Whoever brings one back moves it to `editorial/` and gives it a new picture | Nobody, for now |
+| `later/` | Drafts that wait: 16 stories, 9 collections, 4 essays and a tradition, most of them from the design study. The collection on Dattatreya waits until the rest of its week has been posted, and the one on the six Goswamis, with two of its essays, until the sources of their quotations are found. The Lingayats wait until the team knows whether they and the Virashaivas are one. The site does not read them. Whoever brings one back moves it to `editorial/` and gives it a new picture | Nobody, for now |
 | `art.json` | Every picture in `public/art`: size, what it shows, what kind of picture it is, credit | Whoever adds a picture |
+| `moved.json` | Saints, places and traditions that had a page of their own once, and which page their address leads to now. `null` stands for the list of all | Whoever sees that `npm run content:pull` names one that is gone |
 | `namesakes.json` | The few places where a name belongs to somebody else ([the links to saints](#the-links-to-saints)) | Whoever finds such a link |
 
 `lib/library/schema.ts` says exactly which fields each record has, and `npm run content:check` checks every file,
@@ -33,11 +34,12 @@ and the `.draft.md` goes.
 
 Many texts of the archive were written for Instagram, and some lean on what stood around them there: “check back tomorrow to learn
 more about her husband”, or an “also” after the saint of the day before. `editorial/wording.json` says how such words read here,
-where a text stands alone.
+where a text stands alone. It also mends quotations of which only the name, or the source, was set as one.
 
 | Field | What |
 | --- | --- |
 | `saint`, `in` | Whose text, and which one: `summary` or `life`. `everywhere` is for a name we spell differently, such as Venabai: it changes in the name itself and in both texts |
+| `post`, `in` | Instead of a saint: the ID of a post, and `caption`. For what the life of the saint leaves out on purpose, so that the words below the post do too |
 | `from` | The words as they are. They stand in that text exactly once, or with `everywhere` as often as they like |
 | `to` | The words that take their place. Empty if they only go |
 | `why` | The reason, in a sentence |
@@ -47,7 +49,8 @@ says something else in that place, the site shows it as it is, and `npm run cont
 wrong everywhere is corrected on hindusaints.org, not here.
 
 On a profile only the first sentences of a `summary` are seen, about 220 letters. They have to say who it is about, and make sense
-without what follows. In the caption of a post, `lib/captions.ts` leaves out what points to another post.
+without what follows. In the caption of a post, `lib/captions.ts` leaves out what makes sense only on Instagram: hashtags, small
+pictures, and whatever leads to another post or to somebody there.
 
 ## A Markdown file
 
@@ -60,7 +63,7 @@ title: "The potter’s *test*"
 subtitle: "Gora Kumbhar tapped the saints on the head like clay pots, and told Namdev he was still raw."
 form: read
 ground: clay
-picture: /art/posters/stories/the-potters-test.webp
+picture: /art/posters/stories/the-potters-test-2.webp
 saints: [sant-sri-gora-kumbhar, sri-namdev-maharaj]
 traditions: [varkari]
 source:
@@ -86,7 +89,13 @@ the name of that saint. If the essay tells of several, it says who they are toge
 Where a text rests on more than one source, `sources` is a list of them, beside or instead of `source`. `by` says who wrote
 or published it, and `part` what it is for: "Under the neem tree" for a chapter, "Picture" for the picture. One or two stand
 below the text in a quiet line each, and three or more in a list. A post or a page of our own stays in the file as well, so that
-we know where a text comes from, but no page names it (`lib/sources.ts`).
+we know where a text comes from, but no page names it as a source (`lib/sources.ts`).
+
+The sign of Instagram in the opening of a page leads to such a post (`lib/library/posts.ts`): of a story, an essay, a collection
+or a pilgrimage to its `source`, of a place or a tradition to the first post among its `sources`. So the one that tells most about it
+stands first there. A saint has the newest post that the archive files under them. Where it files none, but the `source` of the
+note is a post about this saint, and not one that only names them, the note says `post: source`. Never make up an address: open
+the post, and copy the one it has.
 
 A place shows its `summary` at once, and the text below it only when its `status` is `published`, on the preview as well.
 
@@ -112,9 +121,10 @@ In the text:
 | `## Under the neem tree` | A chapter. Long texts get an outline from these |
 | `*swayambhu*` | A word in another language, or a title |
 | `[Baba](/saints/sri-shirdi-sai-baba)` | A link inside the site. `content:check` finds the ones that lead nowhere. One that leads to a draft stands as plain words on the live site until that draft is approved. A story or an essay with a link to an experience (`/experiences/twelve-forests`) ends with its landscape |
-| `> The name of the Lord is your sole refuge.`, then an empty `>` line, then `> — Swami Sivananda` | Words somebody said, with who said them. The dash makes it the name. Without the empty line it runs into the words |
-| `>` with a `\` at the end of each line | A verse. The lines stay as they are |
-| `![Haridas Thakur](saint:sri-haridas-thakur)` on its own line | A small portrait that leads to that saint |
+| `> The name of the Lord is your sole refuge.`, then an empty `>` line, then `> — Swami Sivananda` | Words somebody said, with who said them. The dash makes it the name. Without the empty line it runs into the words. The last line alone, `> — From the Chaitanya Bhagavat`, says where the paragraph above it comes from |
+| `>` with a `\` at the end of each line, and an empty `>` between verses | A poem. The lines stay as they are |
+| `![Haridas Thakur](saint:sri-haridas-thakur)` on its own line, before the paragraph that tells of them | A large portrait that leads to that saint, with the text around it: the first at the right, the next at the left. It is the photograph of *Sit with me*, or else the portrait |
+| `![Neem Karoli Baba](saint:sri-neem-karoli-baba "/art/portraits/sri-neem-karoli-baba-resting.webp")` | The same with another picture of them, described in `art.json` with a `face`, or cut to 4 by 5 already. For a text whose poster shows the usual one, or a saint whom many texts show |
 | `¹` or `²` behind a word, and as the last chapter `## Notes` with `1. Another source gives 1895.` | In the life of a saint: what a reader should know about a sentence. The marks lead to the notes and back |
 | `![](/art/journal/a-picture.webp)` on its own line | A picture between two paragraphs, described in `art.json` |
 
@@ -143,6 +153,7 @@ write it into `namesakes.json`: the address of the text, the saint it does not m
 | a collection | `pilgrimage: twelve-forests` | Its landscape across the page, below the stories |
 | a pilgrimage | `places` and `traditions`, each a list of slugs | Their *Experiences* begin with its landscape |
 | a stop of a pilgrimage | `at: vrindavan` | The place on the map it lies at, where the two have different names. The page of that place leads to the stop |
+| a tradition | `insteadOf`, a list of slugs | The wider traditions its saints stood in before it had an entry. They leave those as soon as this one is shown, even where the archive still names them there |
 | a story to read or an essay | `slides: /art/slides/tales-from-chinchwad` | The pages of its post, in a row below the poster. A touch opens them over the whole screen. The folder holds nothing else, and `01.webp` comes first |
 | a story to watch | `film.src` | The film: `/media/…` is one of the live site, `/films/…` lies in `public/films/` |
 | a story to watch | `film.still` | One picture out of the film, seen before it plays |
@@ -166,8 +177,12 @@ in it. Whoever they are connected with outside of it waits at the edge of the sk
 
 `editorial/echoes.json` holds pairs of stories and essays in which something alike happens, or that belong together: Karmabai
 and Namdev, who both set food before the Lord as children and waited for Him to come. `between` names the two. `echo` says what
-they share, in one or two sentences and at most 260 characters. Both pages show the same words, below the text and beside a
-small poster of the other one. So the words name both saints, and they say nothing that the two texts don't say themselves.
+they share, best in one short line that makes somebody curious: *Who is the child here?* or *The saints called in their dreams
+to Vraj.* It may be longer where the link needs it, up to 260 characters. Both pages show the same words, below the text and
+beside a small poster of the other one, so they have to fit on either. They say nothing that the two texts don't say themselves.
+
+`inFull` keeps the whole of it where `echo` says less: what happens in the one and in the other, in two or three sentences. No
+page shows it. It is there for whoever makes something else of the echoes one day.
 
 What stands first in the file comes first on a page, and three are enough for one text. An echo with `status: draft` waits for
 an editor, and only the preview shows it. A published one is on the live site as soon as both of its texts are. A text without
@@ -181,6 +196,10 @@ Put it in `public/art/` as WebP, twice as large as anybody sees it: 800 px wide 
 Describe it in `art.json`: its size, `alt` for people who cannot see it, its `kind`, who made it and under which licence
 (`credit`), and the page it comes from (`origin`). Where a face or another heart of the picture has to stay in sight,
 `focus` says where it is, in percent from the left and from the top.
+
+A portrait is cut around the `face`: its middle, its width and its height, as fractions of the picture. Where something at an
+edge must not be cut through, such as a signature, `within` says which part a cut may show: left, top, width and height, as
+fractions too.
 
 ### The pages of a post
 
@@ -203,9 +222,12 @@ It belongs in `public/art/posters/`, 1200 × 1800 px, without any words. The sit
 - **One large thing**, seen from close by, cut off by an edge if it likes, never in the middle and never symmetrical.
 - **A saint is never generated.** Where a good original exists, it is cut out and printed in one ink: a photograph, or else a
   drawing, a print or a painting somebody made. A single brushstroke may stand behind it. Where there is none, the poster
-  shows a thing from the story.
+  shows a thing from the story, or the saint from behind.
 - **Room for the title** at the foot, over the lower third. If the picture leaves it elsewhere, `title` in `art.json` says
   where: `x` and `y` of its lower left corner, its `width`, all in percent, and how many `lines` fit.
+- **Room for the line above it:** the upper ninth is plain ground. Only at the right, beyond the words, something may reach over
+  it. On a phone a long name takes two lines and pushes the picture down by a sixteenth of its height, so look at the small
+  poster as well (`/design`, "Every poster"): a face, white cloth or anything bright ends above the title even there.
 - `focus` says which part a wide cut shows: `y: 0` is the upper end, `y: 100` the lower one.
 
 A story, an essay or a collection without such a poster can have any other picture. It then stands above the title and sinks into

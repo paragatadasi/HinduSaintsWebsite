@@ -1,7 +1,8 @@
 "use client";
 
 import { useLayoutEffect, useRef, type KeyboardEvent, type MouseEvent, type PointerEvent, type ReactNode } from "react";
-import { depart } from "@/components/landscape/departure";
+import { depart, printOf } from "@/components/landscape/departure";
+import { hasGuest } from "@/lib/design/landscape";
 import styles from "./theatre.module.css";
 
 /** Milliseconds until all doors stand (theatre.module.css). */
@@ -9,7 +10,7 @@ const RISEN = 1400;
 
 /**
  * The doors of the paper theatre, beside each other. They rise when the page opens, and turn to the mouse. The arrow keys go from
- * one to the next. A pilgrimage grows out of its door, so the door says where it stood.
+ * one to the next. The page of an experience grows out of its door, so the door says where it stood.
  */
 export function Theatre({ children }: { children: ReactNode }) {
   const row = useRef<HTMLUListElement>(null);
@@ -48,7 +49,8 @@ export function Theatre({ children }: { children: ReactNode }) {
     const scene = (target as Element).closest("a")?.querySelector<HTMLElement>("[data-doorway]");
     // Any other click opens the page somewhere else.
     if (!scene || button || altKey || ctrlKey || metaKey || shiftKey) return;
-    depart({ to: scene.dataset.doorway!, from: "arch", box: scene.getBoundingClientRect() });
+    const to = scene.dataset.doorway!;
+    depart({ to, from: "arch", box: scene.getBoundingClientRect(), print: hasGuest(to) ? undefined : printOf(scene) });
   };
 
   // What can be opened is a link of its own. The row only listens to all of them.

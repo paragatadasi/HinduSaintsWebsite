@@ -1,5 +1,5 @@
 ---
-status: draft
+status: published
 title: "The baby’s *bath*"
 subtitle: "A newly married woman met her husband’s guru, and he asked her for something that shocked her."
 form: read
@@ -8,6 +8,7 @@ picture: /art/posters/stories/the-babys-bath.webp
 posted: 2026-08-20
 saints: [sri-shankar-maharaj]
 places: [maharashtra]
+traditions: [avadhoot-sampradaya]
 source:
   title: Hindu Saints, 20 August 2026
   href: "https://www.instagram.com/p/DcQ7ue5jTlN/"

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import type { ReactNode } from "react";
 import { Action } from "@/components/actions/action";
-import { InvitesFeedback } from "@/components/feedback/invites-feedback";
+import { PageTools } from "@/components/actions/page-tools";
 import { Band } from "@/components/frame/band";
 import { Prose } from "@/components/reading/prose";
 import { Sources } from "@/components/reading/sources";
@@ -30,7 +30,7 @@ export async function generateMetadata({ params }: PageProps<"/experiences/[slug
   return {
     title: plain(title),
     description: firstWords(text.markdown),
-    openGraph: shared(picture)
+    openGraph: await shared(picture)
   };
 }
 
@@ -38,7 +38,7 @@ export async function generateMetadata({ params }: PageProps<"/experiences/[slug
 export default async function PilgrimagePage({ params }: PageProps<"/experiences/[slug]">) {
   const pilgrimage = await getPilgrimage((await params).slug);
   if (!pilgrimage) notFound();
-  const { slug, href, title, echoes, sources, draft } = pilgrimage;
+  const { slug, title, echoes, sources, draft } = pilgrimage;
   const { opening, chapters } = partsOf(pilgrimage), pictures = await picturesOf(slug);
   return (
     <>
@@ -56,14 +56,13 @@ export default async function PilgrimagePage({ params }: PageProps<"/experiences
       ))}
       <LineShelf title="Further *reading*" lines={echoes} />
       {sources.length > 0 && <Band><Sources sources={sources} /></Band>}
-      <InvitesFeedback href={href} />
       {draft && <DraftMark />}
     </>
   );
 }
 
 /** What is written on the way. All of it is in the page from the beginning, and is seen where it belongs. */
-function pagesOf({ slug: walk, over, title, invitation, picture, stops }: Pilgrimage, opening: string, pictures: Record<string, Picture>): Page[] {
+function pagesOf({ slug: walk, href, over, title, invitation, picture, stops }: Pilgrimage, opening: string, pictures: Record<string, Picture>): Page[] {
   const [first] = stops, elsewhere = new Set(stops.map(({ place }) => place).filter(Boolean)).size > 1;
   // On the thread each stop is what the opening painting of the study shows there.
   const coinOf = ({ spot }: Stop): Picture => (spot ? { ...picture, face: [spot.x / 100, spot.y / 100, walkOf(walk).coin, 0] } : first.picture);
@@ -71,6 +70,7 @@ function pagesOf({ slug: walk, over, title, invitation, picture, stops }: Pilgri
     {
       title: plain(title),
       words: <><Over>{over}</Over><h1 className="type-hero"><Lean>{title}</Lean></h1><Prose text={{ markdown: opening }} voice="body" /></>,
+      tools: <PageTools bare href={href} />,
       foot: <Action href={`#${first.slug}`} arrow="right" line>{invitation}</Action>
     },
     ...stops.map((stop, index): Page => {

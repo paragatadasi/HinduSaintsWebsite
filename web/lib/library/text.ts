@@ -6,6 +6,9 @@ export const clock = (seconds: number) => `${Math.floor(seconds / 60)}:${String(
 /** Everything a text names in one way, each once. */
 export const everyOne = (markdown: string, pattern: RegExp) => [...new Set([...markdown.matchAll(pattern)].map((match) => match[1]))];
 
+/** Everybody whose portrait stands in a text, and the picture somebody has chosen for it, if not theirs. */
+export const portraitsIn = (markdown: string) => [...markdown.matchAll(/!\[[^\]]*\]\(saint:([\w-]+)(?: "([^"]+)")?\)/g)].map(([, slug, picture]) => ({ slug, picture }));
+
 /** Devotional texts are read slowly: 190 words a minute. */
 export const minutesFor = (markdown: string) => Math.max(1, Math.round(plainText(markdown).split(/\s+/).length / 190));
 
@@ -38,11 +41,13 @@ export const firstWords = (markdown: string) => sentences(plainText(markdown), 1
 export const leadOf = ({ opening, text }: { opening?: string; text: { markdown: string } }) =>
   opening && !plainText(text.markdown).startsWith(plainText(opening)) ? opening : undefined;
 
-/** The first sentence or two, never cut in the middle of one. "A. C. Bhaktivedanta" and "c. 1838" are not the end of any. */
+/** Every sentence with the space after it. "A. C. Bhaktivedanta" and "c. 1838" are not the end of any. */
+export const sentencesOf = (text: string): string[] => text.match(/(?:[^.!?]|(?<=(?:^|[^\p{L}])(?:\p{L}|ca|St|Dr|Mrs?|No|vol|pp))\.|\.(?=\d))+(?:[.!?]+["”’)]*\s*|$)/gu) ?? [text];
+
+/** The first sentence or two, never cut in the middle of one. */
 export function sentences(text: string, most: number) {
-  const all = text.match(/(?:[^.!?]|(?<=(?:^|[^\p{L}])(?:\p{L}|ca|St|Dr|Mrs?|No|vol|pp))\.|\.(?=\d))+(?:[.!?]+["”’)]*\s*|$)/gu) ?? [text];
   let taken = "";
-  for (const sentence of all) {
+  for (const sentence of sentencesOf(text)) {
     if (taken && taken.length + sentence.length > most) break;
     taken += sentence;
   }

@@ -1,10 +1,10 @@
 ---
-status: draft
+status: published
 title: "Two *children*"
 subtitle: "When Swami Ramdas met Anandamayi Ma, they could not agree on which of them was the child."
 form: read
 ground: marigold
-picture: /art/posters/stories/two-children.webp
+picture: /art/posters/stories/two-children-2.webp
 posted: 2026-08-25
 saints: [sri-anandamoyi-ma, swami-ramdas]
 places: [thiruvananthapuram]
@@ -22,7 +22,7 @@ In his thirties, Swami Ramdas abandoned worldly life to dive into the mantra of 
 
 With the blessings of [Sri Ramana Maharshi](/saints/sri-ramana-maharishi), he went into a 21-day retreat of solitude in a cave in Arunachala, where he had his first experience of Ram permeating everything. As he later explained, from this moment, “All was Ram, nothing but Ram.”
 
-![Sri Anandamayi Ma](saint:sri-anandamoyi-ma)
+![Sri Anandamayi Ma](saint:sri-anandamoyi-ma "/art/portraits/sri-anandamoyi-ma-laughing.webp")
 
 Years later, he met Anandamayi Ma, the Blissful Mother, at the famous Padmanabhaswamy Temple.
 

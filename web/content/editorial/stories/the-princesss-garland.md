@@ -1,18 +1,21 @@
 ---
-status: draft
+status: published
 title: "The princess’s *garland*"
 subtitle: "A princess offered a garland to Shiva. Outside the temple, a stranger was wearing it."
 form: read
 ground: plum
-picture: /art/posters/stories/the-princesss-garland.webp
+picture: /art/posters/stories/the-princesss-garland-2.webp
 posted: 2026-08-22
 saints: [sri-tailanga-swami]
 places: [pashupatinath, kathmandu]
+traditions: [avadhoot-sampradaya]
 source:
   title: Hindu Saints, 22 August 2026
   href: "https://www.instagram.com/p/DcWpqsrDYu1/"
   note: From the carousel, lightly edited
 ---
+
+![Trailanga Swami](saint:sri-tailanga-swami)
 
 [Trailanga Swami](/saints/sri-tailanga-swami) was a legendary Hindu yogi and mystic, known as the “Walking Shiva of Varanasi.”
 

@@ -3,8 +3,16 @@
   position: relative;
   aspect-ratio: var(--ratio);
   overflow: hidden;
-  /* A link to the film shows its page from the top. */
-  scroll-margin-top: 100vh;
+}
+
+/* It would cut the ring of what is chosen in it, so it wears the ring itself, on the ground it stands on. */
+.film:has(:focus-visible) {
+  outline: var(--stroke) solid var(--around);
+  outline-offset: 0.2em;
+}
+
+.film :focus-visible {
+  outline: none;
 }
 
 .film video {
@@ -15,12 +23,14 @@
   object-fit: contain;
 }
 
+/* All of the still can be touched. The sign stands in its lower corner, because a face is often in the middle. */
 .cover {
   position: absolute;
   inset: 0;
   display: grid;
-  place-items: center;
+  place-items: end start;
   width: 100%;
+  padding: var(--space-4);
 }
 
 .play {
@@ -30,6 +40,9 @@
   width: var(--size-medallion);
   aspect-ratio: 1;
   border-radius: var(--round);
+  /* A light rim, because the ground of a film can be as red as this. */
+  outline: var(--hairline) solid;
+  outline-offset: calc(-1 * var(--hairline) - 0.2em);
   background-color: var(--sun);
   color: var(--on-sun);
   font: var(--type-lead);
@@ -56,6 +69,15 @@
     height: calc(100 * var(--svh));
   }
 
+  /* There is no room around it, so the ring lies on it. */
+  .fills:has(:focus-visible)::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border: var(--stroke) solid var(--accent);
+    pointer-events: none;
+  }
+
   /* Where a screen has other proportions than the film, its own still goes on around it, out of focus. */
   .fills::before {
     content: "";
@@ -63,6 +85,11 @@
     inset: -12%;
     background: var(--still) center / cover;
     filter: blur(1.4em) brightness(0.55);
+  }
+
+  /* The page lays its title there, and the sign with it. */
+  .fills .play {
+    display: none;
   }
 
   /* Nothing plays yet: the still may lose a little at its edges. */

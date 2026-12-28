@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { existsSync, readFileSync } from "node:fs";
 import { test } from "node:test";
-import type { PosterGround } from "@/lib/library/schema";
+import { PosterGround } from "@/lib/library/schema";
 import { assorted, centredOn, firstFew, middleOf } from "./assortment";
 import { endOfFace, FRAMINGS, framePicture, liftOf } from "./framing";
 import { GROUND_COLOURS, GROUNDS, inkMatrix, PAPER, toneMatrix } from "./grounds";
@@ -109,6 +109,15 @@ test("a window never leaves the picture and keeps its proportions", () => {
   }
 });
 
+test("a cut shows nothing beyond the part of a picture that it may show", () => {
+  const within: [number, number, number, number] = [0.2, 0.1, 0.6, 0.55], [left, top, wide, high] = within;
+  for (const framing of Object.values(FRAMINGS)) for (const face of [undefined, [0.45, 0.35, 0.25, 0.2], [0.1, 0.9, 0.2, 0.2]] as const) {
+    const view = framePicture({ width: 900, height: 1300, face: face && [...face], within }, framing);
+    assert.ok(view.x >= left - 0.0001 && view.y >= top - 0.0001 && view.x + view.w <= left + wide + 0.0001 && view.y + view.h <= top + high + 0.0001);
+    assert.ok(Math.abs((view.w * 900) / (view.h * 1300) - framing.ratio) < 0.001);
+  }
+});
+
 test("only a very close portrait moves up", () => {
   assert.equal(liftOf({ width: 1080, height: 1350, face: [0.5, 0.36, 0.29, 0.23] }), 0);
   assert.ok(liftOf({ width: 1080, height: 1350, face: [0.5, 0.5, 0.75, 0.6] }) > 0.1);
@@ -128,6 +137,15 @@ test("the inks print on the colours of the tokens", () => {
     assert.equal(block.match(/--text: (#\w+)/)![1], GROUND_COLOURS[ground].text);
   }
   assert.equal(tokens.match(/\[data-ground="paper"\] \{[^}]*--surface: (#\w+)/)![1], PAPER);
+});
+
+test("the side behind a film is far lighter than the sun on it", () => {
+  const tokens = readFileSync("styles/tokens.css", "utf8");
+  const light = (hex: string) => [1, 3, 5].reduce((sum, start) => sum + Number.parseInt(hex.slice(start, start + 2), 16), 0) / 3;
+  for (const ground of PosterGround.options) {
+    const [, surface, pale] = tokens.match(new RegExp(`\\[data-ground="${ground}"\\] \\{[^}]*--surface: (#\\w+)[^}]*--pale: (#\\w+)`)) ?? assert.fail(`${ground} has no pale one`);
+    assert.ok(light(pale) > 190 && light(pale) - light(surface) > 20, `${ground} ${light(pale) - light(surface)}`);
+  }
 });
 
 test("a portrait has the same ink on the web and in the museum", { skip: !existsSync("../docs/design/exchange/app/covers.html") }, () => {

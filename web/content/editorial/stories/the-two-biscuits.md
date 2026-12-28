@@ -1,18 +1,21 @@
 ---
-status: draft
+status: published
 title: "The two *biscuits*"
 subtitle: "A visitor doubted the man in the dust, and thought of a test that he told nobody about."
 form: read
 ground: indigo
-picture: /art/posters/stories/the-two-biscuits.webp
+picture: /art/posters/stories/the-two-biscuits-2.webp
 posted: 2026-08-20
 saints: [sri-avadhoota-sri-agni-baba-garu]
 places: [guntur]
+traditions: [avadhoot-sampradaya]
 source:
   title: Hindu Saints, 20 August 2026
   href: "https://www.instagram.com/p/DcQ7ue5jTlN/"
   note: From the carousel, lightly edited
 ---
+
+![Agni Baba](saint:sri-avadhoota-sri-agni-baba-garu)
 
 No one knows where [Sri Agni Baba](/saints/sri-avadhoota-sri-agni-baba-garu) of Guntur came from, but somehow he knew everything about everyone else.
 

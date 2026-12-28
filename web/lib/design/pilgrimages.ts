@@ -37,8 +37,6 @@ export type Walk = {
   kind: "temple" | "grove";
   /** How large what a coin on the thread shows is in the opening painting, as a part of its width. */
   coin: number;
-  /** How long the first lines may be on a laptop before the picture begins, in em. */
-  lines: number;
   /** How high the land rises below the first and the last words there, in hundredths of the scene. */
   high: number;
   /** What the first picture takes from them on a phone, at the right side and as a part of the window: a branch hangs there. */
@@ -52,8 +50,7 @@ const WALKS: Record<keyof typeof GUESTS, Walk> = {
     called: "The eight temples",
     kind: "temple",
     coin: 0.115,
-    lines: 26,
-    high: 25,
+    high: 30,
     places: {
       morgaon: { sky: ["#efb87c", "#fbe3b6"], orb: "#f39a45", ground: "marigold", land: ["dawn-hills", "dawn-ground", "dawn-field"], door: [0.5, 0.314, 0.119, 0.264], heart: [0.628, 0.505] },
       siddhatek: { sky: ["#a5ccb6", "#f1edca"], orb: "#fbe08f", ground: "marigold", land: ["hill-morning", "soil-morning", "road-green"], door: [0.503, 0.435, 0.121, 0.281] },
@@ -69,7 +66,6 @@ const WALKS: Record<keyof typeof GUESTS, Walk> = {
     called: "The twelve forests",
     kind: "grove",
     coin: 0.088,
-    lines: 29,
     high: 20,
     beside: 0.32,
     places: {
@@ -182,7 +178,7 @@ type Change = Partial<Pick<Layer, "w" | "x" | "b" | "h">>;
 const OPENED: Record<string, { wide?: Change; narrow?: Change; tall?: Change; last?: Change; lastTall?: Change }> = {
   "dawn-hills": { lastTall: { b: 2 } },
   "dawn-ground": { lastTall: { b: -24 } },
-  "dawn-tree": { wide: { w: 42, x: -37, b: 24.5 }, last: { w: 36, x: -31 }, narrow: { w: 34, x: -27.5 }, tall: { w: 42, x: -35, b: 25 }, lastTall: { w: 29, x: -26, b: 17 } },
+  "dawn-tree": { wide: { w: 42, x: -37, b: 24.5 }, last: { w: 36, x: -31 }, tall: { w: 42, x: -35, b: 25 }, lastTall: { w: 29, x: -26, b: 17 } },
   "dawn-temple": { wide: { w: 92, x: 9, b: 17 }, tall: { w: 84, x: -5, b: 19 }, lastTall: { w: 58, x: -4, b: 12 } },
   "dawn-flag": { wide: { w: 27, x: -16, b: 26, h: 62 }, tall: { w: 25, x: -27, b: 27, h: 56 }, lastTall: { w: 18, x: -19, b: 17, h: 38 } },
   "dawn-field": { lastTall: { b: -36 } },
@@ -201,6 +197,15 @@ const SUNS: Record<string, { wide: number[]; narrow: number[]; tall?: number[]; 
 function lowered(view: WalkView): WalkView {
   const by = (view.room![1] / view.unit - 19) / 46;
   return { ...view, room: undefined, unit: view.unit * by, lift: (12 + view.lift) / by - 12 };
+}
+
+/** How much of a wide window belongs to the words, with the space before them: a little more than walk.module.css gives them. */
+export const WORDS = 0.46;
+
+/** The great tree stands between the words and the temple. The less room there is, the smaller it is drawn, and the nearer to the temple. */
+function clearOfWords({ w = 0, x = 0, ...layer }: Layer, { width, unit, centre }: WalkView): Layer {
+  const temple = OPENED["dawn-temple"].wide!.x!, reach = temple - x + w / 2, by = Math.min(1, (temple - (WORDS * width - centre) / unit) / reach);
+  return { ...layer, w: w * by, x: temple + (x - temple) * by };
 }
 
 const travelOf = ({ depth, strip }: Layer, { width }: View, left: number, wide: number) => Math.max(depth * width * 1.04, strip ? 0 : Math.max(left + wide, width - left) + 20);
@@ -227,7 +232,7 @@ export function placed(layer: Layer, view: WalkView, part: Part): Pose | undefin
     const left = width - drawn + x * unit - 0.15 * (larger - drawn);
     return { left, bottom: b * unit, width: larger, travel: travelOf(layer, seen, left, larger) };
   }
-  return poseIn(lifted(stood, seen), seen);
+  return poseIn(lifted(!seen.tall && layer.src.endsWith("dawn-tree.webp") ? clearOfWords(stood, seen) : stood, seen), seen);
 }
 
 /** What was changed for a tall window is in the layer now, so nobody changes it a second time. */

@@ -212,9 +212,23 @@
   display: grid;
 }
 
+/* Where another click on whoever is in focus leads. It stands in the place of their name, so nobody around is hidden. */
+.onwards {
+  --away: calc(var(--reach) * 1cqw + var(--to-name) * 1em);
+  padding: 0.4em 0.95em 0.5em;
+}
+
+.face:focus-visible:has(+ .onwards) > .name {
+  opacity: 0;
+}
+
 @media (hover: hover) {
   .face:hover + .slip {
     display: grid;
+  }
+
+  .face:hover:has(+ .onwards) > .name {
+    opacity: 0;
   }
 }
 

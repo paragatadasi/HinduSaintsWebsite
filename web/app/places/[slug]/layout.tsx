@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Save } from "@/components/actions/save";
-import { InvitesFeedback } from "@/components/feedback/invites-feedback";
 import { PrintOpening } from "@/components/frame/print-opening";
 import { Ribbon } from "@/components/frame/ribbon";
 import { partsOf } from "@/components/gathering/parts";
@@ -11,6 +10,7 @@ import { DraftMark } from "@/components/states/draft-mark";
 import { getGathering, getPlace, getPlaces } from "@/lib/library";
 import { firstWords } from "@/lib/library/text";
 import { shared } from "@/lib/share";
+import { SITE } from "@/lib/site";
 
 export const ensureStatic = "navigation";
 
@@ -18,7 +18,7 @@ export async function generateMetadata({ params }: LayoutProps<"/places/[slug]">
   const place = await getPlace((await params).slug);
   if (!place) return {};
   const { name, summary, picture } = place;
-  return { title: { default: name, template: `%s · ${name}` }, description: summary && firstWords(summary), openGraph: shared(picture) };
+  return { title: { default: name, template: `%s · ${name}` }, description: firstWords(summary ?? SITE.description), openGraph: await shared(picture) };
 }
 
 /** The opening of a place and its ribbon, the same for all of its parts. Without a print, the map is the picture. Without either, words are enough. */
@@ -33,6 +33,7 @@ export default async function PlaceLayout({ params, children }: LayoutProps<"/pl
     <>
       <PrintOpening
         slug={slug}
+        href={href}
         title={title}
         ground={ground}
         picture={picture}
@@ -44,7 +45,6 @@ export default async function PlaceLayout({ params, children }: LayoutProps<"/pl
         <Save item={{ href, title, kind: "Place" }} />
       </PrintOpening>
       <Ribbon base={href} name={title} parts={partsOf(gathering)}>{children}</Ribbon>
-      <InvitesFeedback href={href} />
       {draft && <DraftMark />}
     </>
   );

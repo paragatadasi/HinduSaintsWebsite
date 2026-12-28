@@ -1,10 +1,10 @@
 ---
-status: draft
+status: published
 title: "The murti that was *very much alive*"
 subtitle: "Vinoda Ji demanded sweets, fine clothes, perfumes, and even hookah smoke."
 form: read
 ground: celadon
-picture: /art/posters/stories/the-murti-that-called-him.webp
+picture: /art/posters/stories/the-murti-that-called-him-2.webp
 slides: /art/slides/the-murti-that-called-him
 posted: 2026-09-06
 saints: [rajarshi-banamali-roy, sri-jagad-bandhu-sundar]
@@ -14,6 +14,8 @@ source:
   href: "https://www.instagram.com/p/Dc81L_RFhln/"
   note: From the carousel, lightly edited
 ---
+
+![Rajarshi Banamali Roy](saint:rajarshi-banamali-roy)
 
 [Sri Rajarshi Banamali Roy](/saints/rajarshi-banamali-roy) was born in Tanasa, East Bengal, to an aristocratic family. His parents soon left to pursue their spiritual calling in [Vrindavan](/places/vrindavan), and he was adopted by another devoted Krishna *bhakt* serving the family deity Radha-Vinoda.
 
@@ -32,6 +34,8 @@ Radha served Him lovingly but soon became terminally ill. Vinoda Ji revealed in 
 Radha and Vinoda were married, inaugurating Their divine union and joint worship as Radha-Vinoda.
 
 While Raja Banavari Lala ensured splendid worship of Radha-Vinoda, the service declined under young Banamali Roy.
+
+![Jagadbandhu Prabhu](saint:sri-jagad-bandhu-sundar)
 
 The turning point came when [Jagadbandhu Prabhu](/saints/sri-jagad-bandhu-sundar) arrived in Tanasa with a kirtan party. Roy, overcome by ecstasy, walked barefoot to join the devotees. This encounter ignited bhakti in his heart, and he resolved to serve Radha-Vinoda with utmost devotion.
 

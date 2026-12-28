@@ -1,6 +1,6 @@
 /*
  * One night for every web of lives. On a phone it holds the faces, with the sea at its foot, and the words follow below
- * on the plain ground. On a laptop night and sea go through behind both.
+ * on the plain ground. On a laptop night and sea go through behind both, and the great wave stands below the words.
  */
 .lives {
   container-type: inline-size;
@@ -13,8 +13,6 @@
 
 .own {
   --taken: calc(var(--height-header) + var(--height-ribbon));
-  /* The link below the sky stands over the still water already. */
-  --still: 0;
 }
 
 .bar {
@@ -41,16 +39,26 @@
   gap: var(--space-3);
 }
 
+/* On a phone they stand below the words. */
+.ways {
+  display: none;
+}
+
 /* ------------------------------------------------------------ the night, and the sea at its foot */
 
 .world {
-  --deep: color-mix(in srgb, var(--surface) 53%, black);
+  --deep: var(--midnight);
   --thread: color-mix(in srgb, var(--star) 45%, var(--on-sun));
   --row: calc(var(--size-touch) + 2 * var(--space-2));
-  /* How wide the picture of the waves is laid out, how high it is then, and how much water stays free above it. */
-  --waves: 200cqw;
-  --sea: calc(var(--waves) * 290 / 3072);
-  --shore: calc(var(--sea) + var(--still, 1) * 5cqw);
+  /*
+   * Both layers of the sea are three times as wide as they are high, and the crest of the great wave lies at 0.21 of its
+   * height. How wide they are laid out, how far they begin beside the page, how high that wave then stands, and how much of
+   * the foot the sky leaves to the water.
+   */
+  --waves: 168cqw;
+  --beyond: 64cqw;
+  --sea: min(30cqw, 12em);
+  --shore: calc(var(--sea) + var(--space-3));
   /*
    * The room of a sky: how wide it can be, how wide its stage has to be, and how much of the screen is left for its height.
    * Here the stage takes the whole width, and the sky is as high as it needs.
@@ -69,9 +77,13 @@
 /* Browsers from before 2023 cannot mix colours. */
 @supports not (color: color-mix(in srgb, black, black)) {
   .world {
-    --deep: var(--surface);
     --thread: var(--star);
   }
+}
+
+/* The link below a saint's own sky stands over the water already. */
+.own > .world {
+  --shore: calc(var(--sea) + var(--space-2));
 }
 
 .view {
@@ -80,17 +92,52 @@
   overflow: clip;
 }
 
+/* As high as a sky can be, whoever is in it. If it were as high as this one, all of it would grow and shrink with every step. */
 .night {
   position: absolute;
-  inset: 0;
+  inset: 0 0 auto;
+  height: 190cqw;
+  mask-image: linear-gradient(black 88%, transparent);
 }
 
+/* What is lower than the page is cut off. */
 .sea {
   position: absolute;
-  bottom: 0;
-  left: 50%;
+  top: calc(100% - var(--sea) - 0.07 * var(--waves));
+  left: calc(-1 * var(--beyond));
   width: var(--waves);
-  translate: -50%;
+}
+
+/* The sea ends in the night in which the words stand. */
+.view::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 2.2em;
+  background: linear-gradient(transparent, var(--deep) 85%);
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .sea > img {
+    animation: far 12s ease-in-out infinite alternate;
+  }
+
+  .sea + .sea > img {
+    animation: near 9s ease-in-out infinite alternate;
+  }
+}
+
+@keyframes far {
+  to {
+    transform: translate(0.7%, -1.4%);
+  }
+}
+
+@keyframes near {
+  to {
+    transform: translate(-0.8%, 1.2%);
+  }
 }
 
 .circles {
@@ -163,10 +210,6 @@
     width: 13em;
   }
 
-  .world {
-    --waves: 140cqw;
-  }
-
   .compact {
     display: none;
   }
@@ -177,17 +220,50 @@
 }
 
 @media (width >= 1080px) {
+  .tools {
+    flex: 1;
+    justify-content: flex-end;
+  }
+
+  .ways {
+    --type-action: var(--type-small);
+    display: flex;
+    flex: none;
+    gap: var(--space-4);
+    white-space: nowrap;
+  }
+
+  /* As wide as the title and the ways leave it. */
+  .finder {
+    flex: 0 1 13em;
+    width: auto;
+    min-width: 0;
+  }
+
   .world {
     /* A name never becomes smaller than the least size, so the stage has to be this wide for the room arrange.ts gives it. The panel and the edge leave it that. */
     --need: calc(var(--least) * 100 / var(--wide-type));
     --side: calc(var(--space-7) + clamp(13.5em, 100cqw - var(--need) - var(--space-7) - 2 * var(--gutter), min(18em, 28cqw)) + var(--gutter));
-    --waves: 100cqw;
-    --shore: calc(var(--sea) + var(--still, 1) * 3cqw);
+    --waves: 110cqw;
+    --beyond: 5cqw;
+    --sea: min(15cqw, 26 * var(--svh));
+    /* On the side of the faces the water lies much lower than the great wave. */
+    --shore: calc(0.62 * var(--sea));
     --from: clamp(var(--space-4), 100cqw - var(--need) - var(--side), var(--gutter));
     --wide: calc(100cqw - var(--from) - var(--side));
     /* What is left of the screen. A sky that needs more is higher, and a page can scroll. */
     --left: calc(100 * var(--svh) - var(--taken) - var(--rows) * var(--row) - var(--shore));
     grid-template-columns: minmax(0, 1fr) var(--side);
+  }
+
+  .own > .world {
+    --sea: min(13cqw, 21 * var(--svh));
+    --shore: calc(0.8 * var(--sea));
+  }
+
+  /* The window below the bars, or half as high as it is wide. Words that need more room go on below it. */
+  .night {
+    height: max(100 * var(--svh) - var(--taken), 50cqw);
   }
 
   /* The night and the sea reach over the whole world. The faces lie above the shade beside the words. */
@@ -196,13 +272,17 @@
     padding-left: var(--from);
   }
 
+  .view::after {
+    content: none;
+  }
+
   .wide {
     z-index: 1;
   }
 
   .hint {
     position: absolute;
-    bottom: calc(var(--sea) - 1em);
+    bottom: calc(var(--shore) - 1.6em);
     left: var(--from);
     display: block;
     width: var(--wide);
@@ -222,15 +302,20 @@
   }
 
   .panel {
+    --type-chapter: var(--type-sky-chapter);
+    --type-name: var(--type-sky-name);
+    --type-body: var(--type-sky-body);
+    --space-4: min(0.88em, 2 * var(--svh));
+    --space-5: min(1.27em, 2.6 * var(--svh));
     isolation: isolate;
-    padding: var(--space-6) var(--gutter) calc(var(--sea) + var(--space-4)) var(--space-7);
+    padding: var(--space-5) var(--gutter) calc(var(--sea) + var(--space-3)) var(--space-7);
   }
 
   /* No line of the night runs through the words. */
   .panel::before {
     content: "";
     position: absolute;
-    inset: 0 0 var(--sea) calc(-1 * var(--space-8));
+    inset: 0 0 calc(var(--sea) + var(--space-1)) calc(-1 * var(--space-8));
     z-index: -1;
     background: linear-gradient(to right, transparent, var(--deep) 30%);
     mask-image: linear-gradient(to bottom, black 70%, transparent);

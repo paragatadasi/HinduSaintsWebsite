@@ -1,10 +1,10 @@
 ---
-status: draft
+status: published
 title: "The miraculous *rotis*"
 subtitle: "However much Swami Chinmayananda ate, he was still hungry. So his guru sent him to Anandamayi Ma."
 form: read
 ground: indigo
-picture: /art/posters/stories/the-miraculous-rotis.webp
+picture: /art/posters/stories/the-miraculous-rotis-2.webp
 posted: 2026-08-27
 saints: [sri-anandamoyi-ma, sri-swami-chinmayananda]
 source:

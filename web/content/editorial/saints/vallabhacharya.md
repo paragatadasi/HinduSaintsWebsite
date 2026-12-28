@@ -11,7 +11,7 @@ samadhi:
   uncertain: true
 summary: "Vallabhacharya visited Kumudavana, one of the twelve forests of Vraj, where his *baithak*, or seat, is still honored."
 portrait: /art/portraits/vallabhacharya.webp
-places: [vraj]
+places: [vraj, varanasi, arail, champaran]
 traditions: [vaishnava]
 sources:
   - title: A Popular Dictionary of Hinduism

@@ -1,10 +1,10 @@
 ---
-status: draft
+status: published
 title: "Tales from *Chinchwad*"
 subtitle: "A snake, a tiger, a blind girl and three saints at dinner: eight tales from the lineage of Morya Gosavi."
 form: read
 ground: indigo
-picture: /art/posters/stories/tales-from-chinchwad-2.webp
+picture: /art/posters/stories/tales-from-chinchwad-3.webp
 slides: /art/slides/tales-from-chinchwad
 posted: 2026-09-19
 saints: [morya-gosavi, sri-tukaram, sri-samarth-ramdas]
@@ -22,7 +22,7 @@ In the small town of Chinchwad, Maharashtra, Ganesha incarnated eight times out 
 
 Morya Gosavi was a great [Ganapatya](/traditions/ganapatyas) believed to be himself an incarnation of Ganesha.
 
-In one of his encounters with the Lord, he received the boon that Ganesha would continue to be born in his lineage for a total of eight incarnations. Indeed, the eighth descendant, Dharmadhar II, died childless.
+In one of his encounters with the Lord, he received the boon that Ganesha would continue to be born in his lineage for a total of eight incarnations. Indeed, the eighth, Dharmadhar II, died childless.
 
 The lineage is filled with sweet stories of miracles and blessings from Ganesha, including encounters with [Tukaram](/saints/sri-tukaram) and Samarth Ramdas.
 
@@ -100,7 +100,7 @@ Amazed, the Emperor gifted the family eight villages, including Chinchwad itself
 
 ## The end of the lineage
 
-Narayan Maharaj’s great-grandson was also called Narayan — Narayan II.
+Narayan Maharaj’s great-great-grandson was also called Narayan — Narayan II.
 
 He knew that his ancestor Morya had given firm instructions that no one should open the cave of his *jivan-samadhi*, but he decided to open it anyway.
 

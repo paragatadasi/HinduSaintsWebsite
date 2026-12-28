@@ -18,8 +18,8 @@ export type Text = {
   markdown: string;
   chapters: Chapter[];
   minutes: number;
-  /** People whose portraits stand in the text, by slug. */
-  saints: Record<string, Pick<Saint, "name" | "href" | "portrait">>;
+  /** People whose portraits stand in the text, by slug. They are large there, so the photograph of *Sit with me* comes before the portrait. */
+  saints: Record<string, Pick<Saint, "slug" | "name" | "href"> & { portrait?: Picture }>;
   /** Pictures between the paragraphs, by path. */
   pictures: Record<string, Picture>;
 };

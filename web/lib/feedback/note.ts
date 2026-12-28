@@ -1,14 +1,19 @@
 /** What somebody can tell us, and what a note has to have. The form asks here before it sends, and the server asks again. */
-export const WELCOME = "Share corrections, source notes, alternate spellings, or other feedback with the editorial team.";
+
+/** What stands above the form: beside a page, and where it is about nothing in particular. */
+export const INVITATIONS = {
+  page: "We tend these pages together. Tell our editorial team what touched you, what you know, or what needs correcting.",
+  anything: "We are glad to hear from you. Share a question, a memory, a source or a thought about these pages with our editorial team."
+};
 
 export const TOPICS = [
-  { value: "comment_testimony", label: "Comment/testimony" },
+  { value: "comment_testimony", label: "Comment or testimony" },
   { value: "correction", label: "Correction" },
   { value: "source_citation", label: "Source or citation" },
   { value: "name_spelling", label: "Name or spelling" },
   { value: "missing_information", label: "Missing information" },
   { value: "technical_issue", label: "Technical issue" },
-  { value: "other", label: "Other" }
+  { value: "other", label: "Something else" }
 ] as const;
 
 /** Letters at most. */
@@ -39,9 +44,9 @@ const isAddress = (text: string) => /^(?!\.)(?!.*\.\.)[\w'+.-]*[\w+-]@(?:[a-z0-9
 /** One sentence for every field that needs another look, in the order in which they stand. */
 export function problemsOf({ message, source, email, policy }: Written) {
   const problems: Partial<Record<keyof Written, string>> = {};
-  if (!message.trim()) problems.message = "Share a note before sending.";
+  if (!message.trim()) problems.message = "Write a few words before you share.";
   if (source.trim() && !isLink(wholeLink(source))) problems.source = "Add the full link, starting with https://";
   if (email.trim() && !isAddress(email.trim())) problems.email = "This email address looks incomplete.";
-  if (!policy) problems.policy = "Please acknowledge the Privacy Policy before sending.";
+  if (!policy) problems.policy = "Please acknowledge the Privacy Policy before you share.";
   return problems;
 }

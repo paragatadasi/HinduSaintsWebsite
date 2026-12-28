@@ -6,23 +6,25 @@ import "server-only";
 import type { Route } from "next";
 import { chaptersOf } from "@/lib/design/anchors";
 import { labelOf, leaningName } from "@/lib/design/names";
-import { toName } from "@/lib/sources";
+import { madeBy, toName } from "@/lib/sources";
 import { isPreview } from "@/lib/stage";
 import { doorsOf, entranceTo, experienceIn, hostAfter, roomOf, type Host } from "./doors";
 import { EXPERIENCES } from "./experiences";
 import { readShelves } from "./files";
 import { toBeginWith } from "./order";
 import { linkerFor, type Named } from "./people";
+import { postAbout, postOf } from "./posts";
 import type { Around, Circle, Collection, Essay, Gathering, Line, Pilgrimage, Place, Profile, Reading, Ref, Relation, Saint, Story, Text, Tradition } from "./records";
 import type { DateOf, Ground, Picture, RelationKind, Source } from "./schema";
 import { sittingOf, type Sitting } from "./sitting";
-import { clock, everyOne, firstWords, inAlphabet, minutesFor, plainText, sentences, withNotes } from "./text";
-import { reworded } from "./wording";
+import { clock, everyOne, firstWords, inAlphabet, minutesFor, plainText, portraitsIn, sentences, withNotes } from "./text";
+import { reworded, rewordedBelow } from "./wording";
 
 export type Library = ReturnType<typeof buildLibrary>;
 type Shelves = ReturnType<typeof readShelves>;
 
-export function buildLibrary(drafts = isPreview, { archive, editorial, art: described, namesakes = {}, wording = [] }: Omit<Shelves, "namesakes" | "wording"> & Partial<Shelves> = readShelves()) {
+export function buildLibrary(drafts = isPreview, { archive: pulled, editorial, art: described, namesakes = {}, wording = [] }: Omit<Shelves, "namesakes" | "wording"> & Partial<Shelves> = readShelves()) {
+  const archive = { ...pulled, posts: rewordedBelow(pulled.posts, wording) };
   const shown = <T extends { status: "draft" | "published" }>(records: T[]) => records.filter(({ status }) => drafts || status === "published");
   const art = (src: string): Picture => {
     if (!described[src]) {
@@ -48,6 +50,8 @@ export function buildLibrary(drafts = isPreview, { archive, editorial, art: desc
   // A place can name a saint whose own record does not name the place. Both pages then say so.
   const namedBy = (kind: "places" | "traditions", saint: string) =>
     [...archive[kind], ...shown<{ slug: string; saints: string[]; status: "draft" | "published" }>(editorial[kind])].filter(({ saints }) => saints.includes(saint)).map(({ slug }) => slug);
+  // Whoever has a line of their own no longer stands in the wider tradition, even where the archive still says so.
+  const leftBy = (saint: string) => shown(editorial.traditions).flatMap(({ saints, insteadOf }) => (saints.includes(saint) ? insteadOf : []));
 
   // Published records say who somebody is. Notes add to them, and introduce people the archive does not have.
   const notes = new Map([...shown(editorial.saints), ...(drafts ? editorial.saintDrafts : [])].map((note) => [note.slug, { ...note, words: note.words?.filter(({ status }) => drafts || status !== "draft").map((said) => ({ ...said, source: toName(said.source) })) }]));
@@ -66,7 +70,8 @@ export function buildLibrary(drafts = isPreview, { archive, editorial, art: desc
     // An editor may choose another ground than the portrait suggests. It is then printed in that ink everywhere.
     const portrait = seen && { ...seen, ground: note?.ground ?? seen.ground };
     const places = refs("places", [...(record?.places ?? []).map((place) => place.slug), ...(note?.places ?? []), ...namedBy("places", slug)]);
-    const traditions = refs("traditions", [...(record?.traditions ?? []), ...(note?.traditions ?? []), ...namedBy("traditions", slug)]);
+    const left = leftBy(slug);
+    const traditions = refs("traditions", [...(record?.traditions ?? []), ...(note?.traditions ?? []), ...namedBy("traditions", slug)].filter((one) => !left.includes(one)));
     const [born, samadhi] = [inWords(record?.born ?? note?.born), inWords(record?.samadhi ?? note?.samadhi)];
     // Whoever is published has a profile, even if a note was written about them when they had none.
     const href = !record && note?.page === false ? undefined : (`/saints/${slug}` as Route);
@@ -102,7 +107,10 @@ export function buildLibrary(drafts = isPreview, { archive, editorial, art: desc
     markdown: link(approved(markdown), { ...named, not: [...not, ...Object.keys(namesakes[address] ?? {})] }),
     chapters: chaptersOf(markdown),
     minutes: minutesFor(markdown),
-    saints: Object.fromEntries(everyOne(markdown, /\]\(saint:([^)\s]+)\)/g).flatMap((slug) => (saints.has(slug) ? [[slug, saints.get(slug)!]] : []))),
+    saints: Object.fromEntries(portraitsIn(markdown).flatMap(({ slug, picture }) => {
+      const saint = saints.get(slug);
+      return saint ? [[slug, { slug, name: saint.name, href: saint.href, portrait: picture ? art(picture) : (sittings.get(slug)?.photograph ?? saint.portrait) }]] : [];
+    })),
     pictures: Object.fromEntries(everyOne(markdown, /!\[[^\]]*\]\((\/art\/[^)\s]+)\)/g).map((src) => [src, art(src)]))
   });
   const associated = (kind: "places" | "traditions", slug: string) => [...saints.values()].filter((saint) => saint[kind].some((ref) => ref.slug === slug));
@@ -115,7 +123,7 @@ export function buildLibrary(drafts = isPreview, { archive, editorial, art: desc
       slug,
       name,
       href: `/places/${slug}` as Route,
-      region: note?.region,
+      region: note?.region ?? record?.region,
       scope: record?.scope ?? "place",
       at: record?.at ?? note?.at,
       picture: note?.picture ? art(note.picture) : undefined,
@@ -269,6 +277,14 @@ export function buildLibrary(drafts = isPreview, { archive, editorial, art: desc
     note.stops.forEach((stop, index) => (pilgrimage.stops[index].echoes = pick(lines, stop.echoes)));
   }
 
+  // The post of ours each page grew out of, by the address of the page.
+  const cameFrom = (shelf: string, from: Iterable<{ slug: string; source?: Source; sources: Source[] }>) => [...from].map((one) => [`/${shelf}/${one.slug}`, postOf(one)] as const);
+  const posts = new Map<string, string | undefined>([
+    ...[...saints.keys()].map((slug) => [`/saints/${slug}`, postAbout(slug, archive.posts, notes.get(slug))] as const),
+    ...cameFrom("stories", shown(editorial.stories)), ...cameFrom("journal", shown(editorial.journal)), ...cameFrom("collections", shown(editorial.collections)),
+    ...cameFrom("places", placeNotes.values()), ...cameFrom("traditions", traditionNotes.values()), ...cameFrom("experiences", shown(editorial.pilgrimages))
+  ]);
+
   const relations = relationsOf(saints, archive.saints, shown(editorial.relations));
   // Nobody stands in the sky without a thread. A circle waits until everybody in it is connected with somebody else in it on this stage.
   const isWoven = (members: string[]) => { const inside = new Set(relations.filter(({ between }) => between.every((slug) => members.includes(slug))).flatMap(({ between }) => between)); return members.every((slug) => inside.has(slug)); };
@@ -276,7 +292,7 @@ export function buildLibrary(drafts = isPreview, { archive, editorial, art: desc
 
   const replaced = new Set(Object.values(described).flatMap(({ replaces }) => replaces ?? []));
 
-  return { archive, records, notes, noted: { places: placeNotes, traditions: traditionNotes }, sittings, saints, places, traditions, stories, essays, collections, pilgrimages, relations, circles, lines, art, replaced, text };
+  return { archive, records, notes, noted: { places: placeNotes, traditions: traditionNotes }, sittings, saints, places, traditions, stories, essays, collections, pilgrimages, relations, circles, lines, posts, art, replaced, text };
 }
 
 const lineOf = ({ href, title, kind, ground, picture }: Reading): Line => ({ href, title, over: kind, ground, picture });
@@ -305,7 +321,6 @@ export function profileOf(library: Library, slug: string): Profile | undefined {
   const life = written ? withNotes(written) : undefined;
   const sitting = saint.sit && library.sittings.get(slug);
   // The portrait and the photograph of *Sit with me* are often two pictures. Whoever made them is named here.
-  const credited = (part: string, picture?: Picture) => (picture?.credit ? { part, title: picture.credit, href: picture.origin } : undefined);
   return {
     ...saint,
     lead: leadFrom(note?.summary ?? record?.summary, written),
@@ -317,8 +332,8 @@ export function profileOf(library: Library, slug: string): Profile | undefined {
       ...(note?.sources ?? []),
       note?.source,
       ...(record?.sources ?? []).map((source) => ({ part: "Further reading", ...source })),
-      credited("Portrait", saint.portrait),
-      credited("Photograph in Sit with me", sitting?.photograph.src === saint.portrait?.src ? undefined : sitting?.photograph)
+      ...madeBy("Portrait", saint.portrait),
+      ...madeBy("Photograph in Sit with me", sitting?.photograph.src === saint.portrait?.src ? undefined : sitting?.photograph)
     ]),
     connections: relations.flatMap(({ between: [one, other], kind, account, source }) => {
       const them = saints.get(one === slug ? other : one);

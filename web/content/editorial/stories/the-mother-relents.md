@@ -1,5 +1,5 @@
 ---
-status: draft
+status: published
 title: "The Mother *relents*"
 subtitle: "Anandamayi Ma did not visit the homes of householders. Then a musician and his disciple invited her."
 form: read
@@ -8,7 +8,7 @@ picture: /art/posters/stories/the-mother-relents.webp
 posted: 2026-08-25
 saints: [sri-anandamoyi-ma, sri-dadaji-dilip-kumar-roy, sri-indira-devi]
 about: Dilip Kumar Roy
-places: [pune-india]
+places: [pune]
 source:
   title: Hindu Saints, 25 August 2026
   href: "https://www.instagram.com/p/Dcd_gx6jUY4/"
@@ -27,9 +27,9 @@ While Ma was visiting Sri Aurobindo’s ashram, she met Dadaji Dilip Kumar Roy, 
 
 Indira Devi was quite spiritually advanced in her own right, spontaneously experiencing deep samadhi and vivid divine visions, including ongoing visions of the 16th century saint Mirabai. (As she would always say, she would not have believed it if she weren’t experiencing it herself.) Sri Aurobindo and his close associate, [The Mother](/saints/sri-mirra-alfassa), were both happy to take her as a direct disciple, but she insisted her guru was Roy.
 
-After initially resisting, Roy finally accepted, thus beginning a beautiful partnership that revived hundreds of lost songs of Mirabai and spread the inspiration of her story across the world.
+After initially resisting, Roy finally accepted, beginning a beautiful partnership that revived hundreds of lost songs of Mirabai and spread the inspiration of her story across the world.
 
-The duo once visited Anandamayi Ma at her ashram in [Pune](/places/pune-india). They invited her to Roy’s home, but she gently declined, explaining that she did not visit the homes of *grihasthas* (householders).
+The duo once visited Anandamayi Ma at her ashram in [Pune](/places/pune). They invited her to Roy’s home, but she gently declined, explaining that she did not visit the homes of *grihasthas* (householders).
 
 Indira Devi was slightly offended on Roy’s behalf, perceiving it as an insult to the purity of her guru, but Roy humbly modeled another approach.
 

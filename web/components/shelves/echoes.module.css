@@ -1,8 +1,13 @@
-/* One below the other, and two beside each other as soon as there is room for whole sentences beside both posters. */
+/* One below the other. There are three at most, and most of their words are short, so on a laptop all of them stand in one row. */
 .echoes {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--width-lead)), 1fr));
   gap: var(--space-7) var(--gap-cards);
+}
+
+@media (width >= 1080px) {
+  .echoes {
+    grid-template-columns: repeat(auto-fit, minmax(var(--width-poster), 1fr));
+  }
 }
 
 /* The poster and the words begin at one height, whichever of them is longer. */

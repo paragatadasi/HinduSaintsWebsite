@@ -2,6 +2,10 @@
  * The rhythm of a long text. It is written once, here: a text never carries its own spacing. Where there is little room,
  * --between sets its paragraphs closer.
  */
+.prose {
+  display: flow-root;
+}
+
 .prose > * + * {
   margin-top: var(--between, 1.05em);
 }
@@ -25,8 +29,8 @@
   margin-top: 0;
 }
 
-/* The first letter of a life, also when a heading or a quotation stands before it. */
-.initial > :is(p:first-child, :is(h2, h3, blockquote):first-child + p)::first-letter {
+/* The first letter of a life, also when a heading, a quotation or a portrait stands before it. */
+.initial > p:first-of-type::first-letter {
   float: left;
   margin: 0.045em 0.09em 0 -0.04em;
   color: var(--accent);
@@ -53,16 +57,48 @@
   margin-top: 0.6em;
 }
 
+/* A poem. Its verses stand further apart than the lines of one verse, and a line too long for a phone breaks in its middle. */
+.verse > p + p:not(.who) {
+  margin-top: 1.15em;
+}
+
+.verse .line {
+  text-wrap: balance;
+}
+
+/*
+ * Beside a portrait its lines begin on one edge, as those of the text do. In the middle they would jump where it ends. A second
+ * one right after it was said by somebody else, and does not stand there.
+ */
+.quote[data-beside="always"]:not(.quote + *) {
+  padding-inline: 0;
+  text-align: start;
+}
+
+.quote + .quote {
+  clear: both;
+}
+
+/* In one piece, also where a portrait ends beside it. */
 .quote > .who {
+  display: flow-root;
   color: var(--quiet);
   font: var(--type-small);
   letter-spacing: normal;
+  text-wrap: balance;
 }
 
 /* Between the lines of a verse there is a little air. A line that is too long for a phone then still looks like one. */
 .line {
   display: block;
+}
+
+.line:empty {
   height: 0.35em;
+}
+
+.line + .line {
+  margin-top: 0.35em;
 }
 
 /* As wide as the text, but never much wider than the picture itself (--own): a small one would only show its dots. */
@@ -73,17 +109,134 @@
   margin: 2em auto;
 }
 
+/*
+ * Somebody who enters the text, large enough to be met, and the words run around them. The first stands at the right, the next
+ * at the left, and so on, each of them below the one before. A portrait may stand out of the column by --out, which whoever
+ * lays out the text gives it: on a phone it goes to the edge of the screen.
+ */
 .person {
-  display: flex;
-  align-items: center;
-  gap: var(--space-4);
-  width: fit-content;
-  margin-block: 1.6em;
+  --side: var(--space-4);
+  float: right;
+  clear: both;
+  display: grid;
+  gap: var(--space-2);
+  width: calc(41% + var(--out, 0%));
+  margin: 0 calc(-1 * var(--out, 0%)) 2.6em var(--side);
+  /* The words come closer from above and below than the next chapter does. */
+  shape-outside: inset(var(--from, var(--above)) 0 1.3em 0);
+}
+
+.person:nth-child(even of .person) {
+  float: left;
+  margin-inline: calc(-1 * var(--out, 0%)) var(--side);
+}
+
+/* Between two that follow soon there is a little less than a line: none slips through, and none is caught by both. */
+.person[data-soon="always"] {
+  --from: calc(0.96lh - 1.3em);
+}
+
+.person + :is(h2, h3, h4, h5) {
+  max-width: none;
+}
+
+/* The words after it stand where they would without it, and its upper edge is on a line with their letters. */
+.person,
+.person + * {
+  --above: var(--between, 1.05em);
+}
+
+:is(h2, h3, h4, h5) + .person,
+:is(h2, h3, h4, h5) + .person + * {
+  --above: 0.7em;
+}
+
+.person:first-child,
+.person:first-child + * {
+  --above: 0em;
+}
+
+.prose > .person {
+  margin-top: calc(var(--above) + 0.42em);
+}
+
+.prose > .person + :not(.person) {
+  margin-top: 0;
+  padding-top: var(--above);
+}
+
+/* They begin beside it, and not beside the one before, unless the two follow so soon that a hole would be left. */
+:where(.person:nth-child(odd of .person)) + * {
+  clear: left;
+}
+
+:where(.person:nth-child(even of .person)) + * {
+  clear: right;
+}
+
+.person[data-soon="always"] + * {
+  clear: none;
+}
+
+/* A chapter begins below everybody in the one before. */
+.prose > :is(h2, h3, h4, h5):not(.person + *),
+.figure {
+  clear: both;
+}
+
+.face {
+  display: block;
+  overflow: hidden;
+}
+
+.face > * {
+  scale: var(--closer, 1);
+  transition: scale var(--calm) var(--settle);
+}
+
+.name {
+  transition: color var(--quick);
+}
+
+/* The picture is at the edge of the screen there, and its name is not. */
+@media (width < 720px) {
+  .name {
+    padding-inline: 0 var(--out, 0%);
+  }
+
+  .person:nth-child(even of .person) .name {
+    padding-inline: var(--out, 0%) 0;
+  }
+}
+
+@media (width >= 720px) {
+  .person {
+    --side: var(--space-6);
+  }
+
+  .person[data-soon] {
+    --from: calc(0.96lh - 1.3em);
+  }
+
+  .person[data-soon] + * {
+    clear: none;
+  }
+
+  .quote[data-beside]:not(.quote + *) {
+    padding-inline: 0;
+    text-align: start;
+  }
 }
 
 @media (hover: hover) {
-  a.person:hover {
+  .person:hover .name {
     color: var(--accent);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .face > * {
+    scale: none;
   }
 }
 

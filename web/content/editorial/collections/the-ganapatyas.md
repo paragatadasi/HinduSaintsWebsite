@@ -4,7 +4,7 @@ title: "The *Ganapatyas*"
 tagline: Devotees of Lord Ganesha
 ground: celadon
 order: 9
-picture: /art/posters/collections/the-ganapatyas-2.webp
+picture: /art/posters/collections/the-ganapatyas-3.webp
 essays: [devotees-of-lord-ganesha]
 stories: [little-morya-and-the-missing-modaks, tales-from-chinchwad]
 saints: [morya-gosavi, sri-tukaram]

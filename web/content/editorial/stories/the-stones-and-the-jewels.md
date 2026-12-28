@@ -1,18 +1,21 @@
 ---
-status: draft
+status: published
 title: "The stones *and the jewels*"
 subtitle: "Street children threw stones at Bhagavan Nityananda to keep him out of Krishna’s temple."
 form: read
 ground: vermilion
-picture: /art/posters/stories/the-stones-and-the-jewels.webp
+picture: /art/posters/stories/the-stones-and-the-jewels-2.webp
 posted: 2026-08-22
 saints: [sri-bhagavan-nityananda]
 places: [ganeshpuri]
+traditions: [avadhoot-sampradaya]
 source:
   title: Hindu Saints, 22 August 2026
   href: "https://www.instagram.com/p/DcWpqsrDYu1/"
   note: From the carousel, lightly edited
 ---
+
+![Bhagavan Nityananda](saint:sri-bhagavan-nityananda)
 
 [Bhagavan Nityananda](/saints/sri-bhagavan-nityananda) is revered as one of the most mysterious and spiritually powerful *avadhoots* (saints beyond ordinary conventions) of modern India. His origins remain veiled in mystery. Accounts say he was found as an abandoned infant on a street, protected by a snake, in a village in [Kerala](/places/kerala).
 

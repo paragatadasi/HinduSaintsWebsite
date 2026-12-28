@@ -11,7 +11,7 @@ samadhi:
   year: 1558
   uncertain: true
 summary: One of the six Goswamis of Vrindavan, and the elder brother of Rupa Goswami. Conversations with his brothers, his spiritual master, and even Krishna Himself reveal his humility and unwavering faith.
-places: [vrindavan, vraj, puri, varanasi]
+places: [vrindavan, vraj, puri, varanasi, govardhan-2, ramkeli]
 traditions: [gaudiya-vaishnava]
 moments:
   - place: varanasi
@@ -31,6 +31,7 @@ source:
   title: Hindu Saints, 31 October 2026
   href: "https://www.instagram.com/p/DfJhLZFDftR/"
   note: The carousel, lightly edited
+post: source
 sources:
   - title: Chaitanya Charitamrita, Madhya-lila 20 (Vedabase)
     href: https://vedabase.io/en/library/cc/madhya/20/

@@ -4,15 +4,17 @@ title: "Where is *the harm?*"
 subtitle: "Vijay Krishna had stopped believing in a God with form, until that God came and asked him for gold ornaments."
 form: read
 ground: marigold
-picture: /art/posters/stories/where-is-the-harm.webp
+picture: /art/posters/stories/where-is-the-harm-2.webp
 saints: [sri-vijay-krishna-goswami]
-traditions: [gaudiya-vaishnava]
+traditions: [gaudiya-vaishnava, vijay-krishna-goswami]
 posted: 2025-08-02
 source:
   title: Hindu Saints, 2 August 2025
   href: "https://www.instagram.com/p/DM1xHJsNJGw/"
   note: From the carousel, slides 4–7, lightly edited
 ---
+
+![Vijay Krishna Goswami](saint:sri-vijay-krishna-goswami "/art/about/sri-vijay-krishna-goswami.webp")
 
 As a child, Vijay Krishna Goswami had shared a deep bond with Shyam Sundar, his family’s deity. But under the influence of the Brahmo Samaj, a reformist religious movement, and of non-dual philosophy, he rejected deity worship and the idea of a personal God.
 

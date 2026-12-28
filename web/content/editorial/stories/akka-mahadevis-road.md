@@ -4,7 +4,7 @@ title: "Akka Mahadevi’s *road*"
 subtitle: "She left the royal household, its status and possessions, to go in search of her beloved Lord."
 form: read
 ground: forest
-picture: /art/posters/stories/akka-mahadevis-road-2.webp
+picture: /art/posters/stories/akka-mahadevis-road-3.webp
 slides: /art/slides/akka-mahadevis-road
 posted: 2026-10-12
 saints: [akka-mahadevi]

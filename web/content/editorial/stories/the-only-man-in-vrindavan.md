@@ -21,6 +21,8 @@ She embodied the egolessness of Katyayani, the Devi of [the sixth night of Navar
 
 Whether she was dancing madly for Krishna or nonchalantly going to meet renunciants who shied away from meeting women, she was too rooted in her true nature to be swayed by the illusions of the world.
 
+![Jiva Goswami](saint:sri-jiva-goswami)
+
 In one traditional account, she once went to meet [Jiva Goswami](/saints/sri-jiva-goswami) in Vrindavan, but he declined to meet her as she was a woman. Mirabai serenely questioned the messenger: “But I thought Krishna was the only man in all of Vrindavan? Is the rest not *prakriti*?”
 
 Jiva Goswami, stunned by this response, humbly welcomed her in.

@@ -60,6 +60,10 @@ for (const { file, text: code } of components) {
 const defined = new Set([...styles, ...components].flatMap(({ text }) => [...text.matchAll(/(--[a-z][\w-]*)"?\s*:|@property (--[\w-]+)/g)].map((match) => match[1] ?? match[2])));
 for (const { file, text } of styles) for (const [use, name, fallback] of text.matchAll(/var\((--[\w-]+)(,)?/g)) if (!defined.has(name) && !fallback) problems.push(`${file}  ${use})  is defined nowhere`);
 
+// @property counts for the whole site, also for a file that has never heard of it: a length under such a name is ignored.
+const numbers = new Set(styles.flatMap(({ text }) => [...text.matchAll(/@property (--[\w-]+) \{[^}]*<(?:number|integer)>/g)].map(([, name]) => name)));
+for (const { file, text } of styles) for (const [use, name, value] of text.matchAll(/(--[\w-]+):\s*([^;}]+)/g)) if (numbers.has(name) && /\d(?:[a-z]+|%)/.test(value)) problems.push(`${file}  ${use}  is a plain number on the whole site (@property ${name}). Give the length another name`);
+
 const tokens = readFileSync("styles/tokens.css", "utf8");
 for (const [, ground, block] of tokens.matchAll(/\[data-ground="(\w+)"\] \{([^}]*)\}/g)) {
   const colour = (name: string) => block.match(new RegExp(`--${name}: (#\\w{6})`))![1];
@@ -67,6 +71,9 @@ for (const [, ground, block] of tokens.matchAll(/\[data-ground="(\w+)"\] \{([^}]
     const contrast = contrastOf(colour(words), colour(paper));
     if (contrast < 4.5) problems.push(`styles/tokens.css  ${words} on ${paper} of ${ground} has a contrast of ${contrast.toFixed(2)}, and needs 4.5`);
   }
+  // Nothing is written on it, but the ring around a film lies there.
+  const ring = block.includes("--pale") ? contrastOf(tokens.match(/--shade: (#\w{6})/)![1], colour("pale")) : 3;
+  if (ring < 3) problems.push(`styles/tokens.css  a ring on pale of ${ground} has a contrast of ${ring.toFixed(2)}, and needs 3`);
 }
 
 function contrastOf(one: string, other: string) {

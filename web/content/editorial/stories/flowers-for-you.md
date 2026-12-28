@@ -1,10 +1,10 @@
 ---
-status: draft
+status: published
 title: "Flowers *for you*"
 subtitle: "What two great souls did with whole baskets of flowers when it was time to say goodbye."
 form: read
 ground: forest
-picture: /art/posters/stories/flowers-for-you.webp
+picture: /art/posters/stories/flowers-for-you-2.webp
 posted: 2026-08-27
 saints: [sri-anandamoyi-ma]
 source:
@@ -18,6 +18,8 @@ Maharishi Mahesh Yogi was the creator of Transcendental Meditation (TM), a teach
 As he later described, “I had one thing in mind: that I know something which is useful to every man.”
 
 He went on to become famous as the guru of many Western celebrities, such as the Beatles and the Beach Boys.
+
+![Sri Anandamayi Ma](saint:sri-anandamoyi-ma)
 
 Maharishi met multiple times with [Sri Anandamayi Ma](/saints/sri-anandamoyi-ma), one of the great saints of 20th century India.
 

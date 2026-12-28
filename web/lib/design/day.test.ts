@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import { test } from "node:test";
 import { groundAt, held, LAYERS, lightAt, placeIn, presence, restOf, SKY, travelled, wayTo, wordsAt } from "./day";
 import { along, HOURS, MOON, near, orbIn, panoramaView, ring, SKIES, SUN } from "./landscape";
@@ -9,10 +10,10 @@ const WINDOWS = [[360, 556], [390, 656], [430, 744], [719, 832], [720, 500], [83
 
 test("the day closes on itself, and nothing in the sky jumps", () => {
   const seen = (hour: number) => {
-    const { sun, moon, sky, over, suns, moonlight, night, cuts, birds, shine, thread, drift } = lightAt(hour);
+    const { sun, moon, sky, over, suns, moonlight, night, dark, cuts, birds, shine, thread, drift } = lightAt(hour);
     // Where the sun and the moon are does not matter while they are out, or below the horizon.
     const up = Math.max(...suns), [x, y, size] = up ? sun : [0, 0, 0], risen = Math.max(0, moon[1] + moon[2] / 2);
-    return [(sky + over) / 18, x * up * 0.02, y * up * 0.02, size * up * 0.02, risen * moonlight * 0.005, night, cuts, birds, shine.day, shine.night, thread, drift * 0.2, up];
+    return [(sky + over) / 18, x * up * 0.02, y * up * 0.02, size * up * 0.02, risen * moonlight * 0.005, night, dark, cuts, birds, shine.day, shine.night, thread, drift * 0.2, up];
   };
   const steps = [...day, 0];
   for (let index = 1; index < steps.length; index += 1) {
@@ -92,6 +93,14 @@ test("the words can be read on the sky they stand on", () => {
   });
   assert.equal(groundAt(4), groundAt(0));
   assert.deepEqual([wordsAt(0), wordsAt(1)], [1, 0]);
+});
+
+test("the night of the landscape is the night of the Constellation", () => {
+  const [, midnight] = /--midnight: (#[0-9a-f]{6});/.exec(readFileSync("styles/tokens.css", "utf8"))!;
+  assert.deepEqual(SKIES.find(([when]) => when === 3)!.slice(1), [midnight, midnight]);
+  // At its own hour the engraved night is all but whole, and nothing of it is left by day.
+  assert.ok(lightAt(3).dark > 0.99);
+  assert.deepEqual([0, 1, 2].map((hour) => lightAt(hour).dark), [0, 0, 0]);
 });
 
 test("a day that was let go comes to rest at a stop", () => {

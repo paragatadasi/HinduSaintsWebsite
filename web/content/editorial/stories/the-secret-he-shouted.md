@@ -15,6 +15,8 @@ source:
   note: From the carousel, slides 7–8, lightly edited
 ---
 
+![Ramanuja](saint:sri-ramanujacharya)
+
 Ramanuja, a revered philosopher of the 11th century, sought to receive the secret eight-syllable mantra *Om Namo Narayanaya* from the guru Gosthipurna. But Gosthipurna did not feel he was ready.
 
 Again and again, Ramanuja asked, and again and again he was declined.

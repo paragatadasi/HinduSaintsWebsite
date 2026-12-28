@@ -4,7 +4,7 @@ title: "The revered mother *of Karaikkal*"
 subtitle: "Her husband asked for a second mango, and there was none left in the house."
 form: read
 ground: plum
-picture: /art/posters/stories/the-revered-mother-of-karaikkal.webp
+picture: /art/posters/stories/the-revered-mother-of-karaikkal-2.webp
 slides: /art/slides/the-revered-mother-of-karaikkal
 posted: 2026-10-11
 saints: [karaikkal-ammaiyar]
@@ -13,6 +13,8 @@ source:
   href: "https://www.instagram.com/p/DeWoHx_jTuP/"
   note: From the carousel, lightly edited
 ---
+
+![Karaikkal Ammaiyar](saint:karaikkal-ammaiyar)
 
 Karaikkal Ammaiyar — “The Revered Mother of Karaikkal” — is one of the most important poet-saints of the Tamil Shaivite tradition. She is one of the 63 Nayanmars, the Shaivite counterparts of the [Vaishnava](/traditions/vaishnava) Alvars. Together, the Nayanmars and the Alvars reignited the Bhakti movement of South India.
 

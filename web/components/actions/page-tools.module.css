@@ -1,0 +1,134 @@
+/*
+ * Where there is no room for the page's own ways in and for the tools beside each other, the tools begin a new row. The thin line
+ * between them then lies left of that row, and there everything is cut off.
+ */
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: var(--along, start);
+  gap: 0 calc(2 * var(--space-5));
+  clip-path: inset(-100vmax -100vmax -100vmax calc(-1 * var(--space-4)));
+}
+
+.own,
+.tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: inherit;
+  gap: 0 var(--space-5);
+}
+
+/* Some pages have nothing of their own here but to save them, and My Journey can be switched off. */
+.own:empty {
+  display: none;
+}
+
+.tools {
+  --in: 0em;
+  position: relative;
+}
+
+.own:not(:empty) + .tools::before {
+  content: "";
+  position: absolute;
+  inset-block: 30%;
+  left: calc(var(--in) - var(--space-5));
+  border-left: var(--hairline) solid;
+  opacity: 0.32;
+}
+
+.tool {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45em;
+  min-width: var(--size-touch);
+  min-height: var(--size-touch);
+  color: var(--text);
+  font: var(--type-action);
+  white-space: nowrap;
+  transition: color var(--quick);
+}
+
+.tool svg {
+  height: 1.3em;
+}
+
+.word {
+  text-decoration: underline transparent;
+  text-decoration-thickness: var(--hairline);
+  text-underline-offset: 0.28em;
+  transition: text-decoration-color var(--quick);
+}
+
+@media (hover: hover) {
+  .tool:hover {
+    color: var(--accent);
+  }
+
+  .tool:hover .word {
+    text-decoration-color: currentColor;
+  }
+}
+
+/* The drawings alone. The first begins where the words above it begin, and all of it can be touched. */
+.bare .tools {
+  --in: calc((var(--size-touch) - 1.1 * var(--size-icon)) / 2 + 0.15em);
+  gap: 0;
+  margin-inline: calc(-1 * var(--in));
+}
+
+.bare .tool svg {
+  height: calc(1.1 * var(--size-icon));
+  scale: calc(1 + 0.12 * var(--up));
+  transition: scale var(--quick) var(--settle);
+}
+
+/* A computer copies the address, a phone sends the page on. */
+.sends {
+  display: none;
+}
+
+@media (hover: none) and (pointer: coarse) {
+  .sends {
+    display: inline-flex;
+  }
+
+  .copies {
+    display: none;
+  }
+}
+
+/* Some computers with a touchscreen say that they have no mouse, until it has moved (components/frame/follows-hand.tsx). */
+@media (hover: hover) {
+  .sends {
+    display: none;
+  }
+
+  .copies {
+    display: inline-flex;
+  }
+}
+
+/* With words it is as wide as whatever it stands in. */
+.row:not(.bare) {
+  flex-basis: 100%;
+  container-type: inline-size;
+  font: var(--type-action);
+}
+
+/* On the narrowest phones there is no room for them. */
+@container (width < 19.3em) {
+  .row:not(.bare) .tools {
+    --in: calc((var(--size-touch) - 1.3em) / 2 + 0.15em);
+    gap: 0;
+    margin-inline: calc(-1 * var(--in));
+  }
+
+  .row:not(.bare) .word {
+    display: none;
+  }
+}

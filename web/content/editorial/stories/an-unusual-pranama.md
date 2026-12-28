@@ -1,5 +1,5 @@
 ---
-status: draft
+status: published
 title: "An unusual *pranama*"
 subtitle: "Why did Sri Ram Thakur bow to a woman who was young enough to be his daughter?"
 form: read
@@ -20,7 +20,7 @@ Sri Ram Thakur (also known as Sri Kaibalyanath and Sri Sri Satyanarayan) was bel
 
 Though he shied away from fame and discouraged publicity, his numerous miracles, including the most subtle and powerful miracle of his immense presence, drew millions of followers.
 
-![Sri Anandamayi Ma](saint:sri-anandamoyi-ma)
+![Sri Anandamayi Ma](saint:sri-anandamoyi-ma "/art/portraits/sri-anandamoyi-ma-in-white.webp")
 
 Once, he went to visit Anandamayi Ma, the Blissful Mother, with a group of devotees. He prostrated fully before her, while she stood with folded hands.
 

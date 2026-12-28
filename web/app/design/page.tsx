@@ -6,6 +6,7 @@ import { Button } from "@/components/actions/button";
 import { Choices } from "@/components/actions/choices";
 import { IconButton } from "@/components/actions/icon-button";
 import { PageLink } from "@/components/actions/page-link";
+import { PageTools } from "@/components/actions/page-tools";
 import { Save } from "@/components/actions/save";
 import { SearchField } from "@/components/actions/search-field";
 import { SunButton } from "@/components/actions/sun-button";
@@ -85,13 +86,13 @@ const VOICES = {
 };
 const GROUNDS = ["paper", "linen", "parchment", "sand", "charcoal", "dawn", "sunset", "oxblood", "ochre", "teal", "forest", "night", "terracotta", "madder", "celadon"];
 const POSTER_GROUNDS = ["marigold", "blush", "clay", "vermilion", "rose", "plum", "indigo", "sky", "petrol"];
-const ICONS: IconName[] = ["arrow-left", "arrow-right", "arrow-down", "arrow-out", "check", "speech", "search", "bookmark", "bookmark-filled", "play", "close", "again", "plus", "life", "connections", "places", "stories", "experiences", "saint", "temple", "lamp", "sun", "dawn", "dusk", "night", "lotus"];
+const ICONS: IconName[] = ["arrow-left", "arrow-right", "arrow-down", "arrow-out", "check", "share", "link", "speech", "instagram", "search", "bookmark", "bookmark-filled", "play", "close", "again", "plus", "life", "connections", "places", "stories", "experiences", "saint", "temple", "lamp", "sun", "dawn", "dusk", "night", "lotus"];
 
 /** Covers that are hard to set: the longest name, the shortest, no face found, no portrait at all. */
 const HARD = ["sri-shirdi-sai-baba", "sri-yogiji-maharajbaps-4th-guru-after-swaminarayn", "sri-sri-108-parampujya-mahant-sri-lakshman-dasji-maharaj", "sri-bhakta-ramadasu", "sri-anandamoyi-ma", "sri-ramana-maharishi"];
 
 /** Places that are hard to draw: four that lie close together, a long name at the edge, and one where nobody is known. */
-const MAPPED = ["shirdi", "morgaon", "kedgaon-bet-in", "pune-india", "thiruvananthapuram", "amarnath"];
+const MAPPED = ["shirdi", "morgaon", "kedgaon-bet-in", "pune", "thiruvananthapuram", "amarnath"];
 
 /** Every component in its states, with real records. Only on the preview stage. */
 export default async function DesignPage() {
@@ -143,8 +144,11 @@ export default async function DesignPage() {
           <Action href="/design" arrow="right">All saints</Action><Action href="/design" arrow="left">Back</Action><Action href="#covers" arrow="down">Read his life</Action><Action href="/design" icon="flower" tone="accent">Sit with me</Action><Action href="https://hindusaints.org">Another website</Action><Action disabled arrow="right">Not now</Action>
         </Row>
         <Row><Save item={{ href: "/design", title: "Design system", kind: "Page" }} /><Save bare item={{ href: "/design#bare", title: "Bare", kind: "Page" }} /><IconButton icon="arrow-left" label="Back" /><IconButton icon="arrow-right" label="On" ring /><IconButton icon="close" label="Close" ring disabled /><SunButton><span>Encounter <em>a saint</em></span></SunButton></Row>
+        {/* What every page of a saint, a text, a place, a tradition and a pilgrimage offers, with words and without */}
+        <PageTools href="/saints/sri-shirdi-sai-baba" />
+        <PageTools bare href="/saints/sri-shirdi-sai-baba"><Action href="#text" arrow="down" tone="accent">Read his life</Action><Action href="/design" icon="flower" tone="accent">Sit with me</Action></PageTools>
         <Row><Choices label="Shown" chosen="/design" options={[{ label: "All", value: "/design" }, { label: "Read", value: "/stories" }, { label: "Watch", value: "/journal" }]} /></Row>
-        <Row><Button>Decline</Button><Button>Allow</Button><Button aria-pressed>The answer that was given</Button><Button filled>Send</Button><Button filled aria-disabled>Sending…</Button></Row>
+        <Row><Button>Decline</Button><Button>Allow</Button><Button aria-pressed>The answer that was given</Button><Button filled>Share</Button><Button filled aria-disabled>Sharing…</Button></Row>
         <div className={styles.narrow}><SearchField label="Search saints" name="q" /></div>
         <SearchField label="Search everything" name="q" large />
         <Row><OnALeaf saints={wall} /></Row>
@@ -253,13 +257,14 @@ export default async function DesignPage() {
       </Band>
 
       {/* With its print, with a map instead, and with neither */}
-      {places.filter(({ slug }) => ["arunachala", "akkalkot", "adamapur-in"].includes(slug)).map(({ slug, name, region, ground, picture, summary, ...place }) => (
-        <PrintOpening key={slug} slug={slug} title={name} ground={ground} picture={picture} instead={spotOfPlace({ slug, ...place }) && <PlaceMap slug={slug} spot={spotOfPlace({ slug, ...place })} others={[]} />} among={{ href: "/map", words: "Map" }} over={region} lead={summary} />
+      {places.filter(({ slug }) => ["arunachala", "akkalkot", "admapur"].includes(slug)).map(({ slug, name, region, ground, picture, summary, ...place }) => (
+        <PrintOpening key={slug} slug={slug} href={`/places/${slug}`} title={name} ground={ground} picture={picture} instead={spotOfPlace(place) && <PlaceMap slug={slug} spot={spotOfPlace(place)} others={[]} />} among={{ href: "/map", words: "Map" }} over={region} lead={summary} />
       ))}
 
       {[baba, hard[2], blank].map((saint) => (
         <Hero
           key={saint.slug}
+          href={saint === blank ? baba.href! : saint.href!}
           title={leaningName(saint.name)}
           ground={saint.ground}
           picture={saint.portrait && <Crop of={saint.portrait} framing="opening" sizes="(width < 720px) 100vw, 50vw" print={saint.portrait} />}

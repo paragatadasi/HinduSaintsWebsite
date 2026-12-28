@@ -1,10 +1,10 @@
 ---
-status: draft
+status: published
 title: "The *footprints*"
 subtitle: "At midnight the kirtan came to a close, and something remained on the floor where the saint had stood."
 form: read
 ground: parchment
-picture: /art/posters/stories/the-footprints.webp
+picture: /art/posters/stories/the-footprints-2.webp
 posted: 2026-09-13
 saints: [sri-radha-raman-charan-das]
 traditions: [gaudiya-vaishnava]
@@ -12,7 +12,12 @@ source:
   title: Hindu Saints, 13 September 2026
   href: "https://www.instagram.com/p/DdN41cNG3pl/"
   note: The carousel, lightly edited
+sources:
+  - title: The Life of Love
+    by: O.B.L. Kapoor
 ---
+
+![Radharamana Charan Das](saint:sri-radha-raman-charan-das "/art/portraits/sri-radha-raman-charan-das-with-garlands.webp")
 
 [Radharamana Charan Das](/saints/sri-radha-raman-charan-das), affectionately known as Baba Mahashaya, was a Bengali Vaishnava saint who lived the teachings of Chaitanya Mahaprabhu.
 

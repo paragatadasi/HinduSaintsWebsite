@@ -23,6 +23,7 @@ export function wordsOf(stage: HTMLElement) {
     const { height, tall, unit } = view, first = all[0], last = all.at(-1)!;
     for (const { element, frame, text } of all) {
       element.removeAttribute("data-long");
+      element.removeAttribute("data-tight");
       frame.style.removeProperty("--cut");
       text.style.transform = "";
     }
@@ -37,6 +38,8 @@ export function wordsOf(stage: HTMLElement) {
     }
     const long = all.map(({ frame, text }) => text.offsetHeight > frame.clientHeight + 4);
     all.forEach(({ element }, place) => element.toggleAttribute("data-long", long[place]));
+    // The tools of the page only stand there where its title is whole.
+    if (tall) first.element.toggleAttribute("data-tight", first.title.getBoundingClientRect().bottom - first.text.getBoundingClientRect().top > first.frame.clientHeight);
     // Now there is a button below, and less room for the text.
     const cuts = all.map(({ frame, text, title }, place) => {
       over[place] = long[place] && !tall ? text.offsetHeight - frame.clientHeight + 12 : 0;

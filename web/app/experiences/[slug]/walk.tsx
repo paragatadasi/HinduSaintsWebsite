@@ -29,6 +29,8 @@ export type Page = {
   /** What is written there, and what stands below it. */
   words: ReactNode;
   foot?: ReactNode;
+  /** The tools of the page, on its opening. On a laptop they stand at the end of the first line, on a phone beside "Read more". */
+  tools?: ReactNode;
 };
 
 type Props = {
@@ -53,7 +55,7 @@ const watchShape = (changed: () => void) => {
  * wheel, a finger, a key and a button all lead along the same road (./walker.ts). Each stop has its own address.
  */
 export function Walk({ slug, title, pages, pictures }: Props) {
-  const scenes = useMemo(() => scenesOf(slug), [slug]), last = pages.length - 1, { called, lines, high, beside } = walkOf(slug);
+  const scenes = useMemo(() => scenesOf(slug), [slug]), last = pages.length - 1, { called, high, beside } = walkOf(slug);
   const [place, setPlace] = useState(0);
   /** The scenes that are there. Whoever walks on finds the next one painted already. */
   const [near, setNear] = useState([0]);
@@ -171,7 +173,7 @@ export function Walk({ slug, title, pages, pictures }: Props) {
       ref={road}
       className={styles.road}
       aria-label={title}
-      style={vars({ "--places": last, "--lines": lines, "--land": high, "--beside": beside })}
+      style={vars({ "--places": last, "--land": high, "--beside": beside })}
       onClickCapture={follow}
     >
       {pages.map(({ slug: name }, index) => name && <span key={name} id={name} className={styles.mark} style={vars({ "--place": index })} data-mark />)}
@@ -187,7 +189,7 @@ export function Walk({ slug, title, pages, pictures }: Props) {
             ))}
             <Grain />
           </div>
-          {pages.map(({ slug: name = "", words, foot }, index) => (
+          {pages.map(({ slug: name = "", words, foot, tools }, index) => (
             <section
               key={name}
               className={clsx(styles.words, index === 0 && styles.opening, index === last && styles.closing)}
@@ -202,6 +204,7 @@ export function Walk({ slug, title, pages, pictures }: Props) {
                 <button type="button" className={`type-body accent ${styles.more}`} aria-expanded={tall ? open === index : undefined} onClick={() => readOn(index)}>
                   <em>{open === index ? "Show less" : "Read more"}</em><Icon name="plus" />
                 </button>
+                {tools && <div className={styles.tools}>{tools}</div>}
                 {foot}
               </div>
             </section>

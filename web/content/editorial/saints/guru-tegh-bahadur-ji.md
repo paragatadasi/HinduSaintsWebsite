@@ -10,17 +10,17 @@ samadhi:
   year: 1675
 summary: Guru Tegh Bahadur was the ninth Guru of the Sikhs, a man of deep silence whose hymns speak of freedom from fear. In 1675 he gave his life in Delhi so that people of another faith could keep their own.
 portrait: /art/portraits/guru-tegh-bahadur-ji.webp
-places: [amritsar, punjab, haridwar, varanasi, patna, delhi, dhaka, assam]
+places: [anandpur-sahib, amritsar, baba-bakala, delhi, dhaka, dhubri]
 traditions: [sikhi]
 moments:
   - place: amritsar
     text: "He was born here, the youngest son of Guru Hargobind."
     chapters: ["The Boy Who Loved Silence"]
-  - place: punjab
-    text: "For twenty years his home was Bakala, the village of his mother’s family."
+  - place: baba-bakala
+    text: "For twenty years his home was here, in the village of his mother’s family."
     chapters: ["Twenty Years in Bakala"]
-  - place: patna
-    text: "Here his son was born on 22 December 1666, the future Guru Gobind Singh. He himself was already far away."
+  - place: anandpur-sahib
+    text: "He founded this town in 1665 and named it Chak Nanaki, after his mother. From 1672 on it was his home."
     chapters: ["Journeys to the East"]
   - place: dhaka
     text: "An old woman had been waiting for him here for years, with a special seat and with clothes of cotton she had spun herself."

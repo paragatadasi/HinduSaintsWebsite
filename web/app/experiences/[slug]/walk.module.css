@@ -121,6 +121,8 @@
 
 /* They lie on the sky itself, in the inks that can be read there. */
 .words {
+  /* How far below the header they begin: in a low window much closer, so that more of them has room. */
+  --top: clamp(var(--space-3), calc(8 * var(--svh) - var(--space-6)), var(--space-7));
   position: absolute;
   top: 0;
   bottom: max(calc(var(--hidden) + var(--thread) + 2 * var(--space-5)), calc(17 * var(--unit)));
@@ -161,7 +163,7 @@
   display: grid;
   justify-items: start;
   gap: var(--space-2);
-  padding-top: min(var(--space-7), 5.5 * var(--svh));
+  padding-top: var(--top);
   will-change: transform;
 }
 
@@ -172,11 +174,7 @@
 /* The second name belongs to the first, and the text stands a little apart. Its lines end before the picture begins. */
 .text > div {
   max-width: 29em;
-  margin-top: var(--space-3);
-}
-
-.opening .text > div {
-  max-width: calc(1em * var(--lines));
+  margin-top: var(--space-2);
 }
 
 /* A long text moves up while people scroll. It fades where it goes on. */
@@ -198,7 +196,7 @@
   flex-wrap: wrap;
   align-items: center;
   gap: 0 var(--space-6);
-  margin-top: var(--space-3);
+  margin-top: var(--space-2);
 }
 
 .more {
@@ -220,6 +218,18 @@
   text-decoration: underline;
   text-decoration-thickness: var(--hairline);
   text-underline-offset: 0.24em;
+}
+
+/* The tools of the page stand at the end of its first line, and go when that line goes. */
+.tools {
+  position: absolute;
+  top: calc(var(--top) + 0.75em - var(--size-touch) / 2);
+  right: 0;
+  font: var(--type-body);
+}
+
+.words[data-past] .tools {
+  visibility: hidden;
 }
 
 /* The plus loses its upright line. */
@@ -268,7 +278,7 @@
     --type-hero: var(--type-scene-hero);
     --type-lead: var(--type-scene-lead);
     --type-body: var(--type-scene-body);
-    --between: 0.8em;
+    --between: 0.7em;
   }
 }
 
@@ -276,10 +286,6 @@
 @media (min-aspect-ratio: 2/1) {
   .closing {
     width: 43%;
-  }
-
-  .text {
-    padding-top: min(var(--space-7), 5 * var(--svh));
   }
 
   .opening .text > div {
@@ -295,6 +301,7 @@
   }
 
   .words {
+    --top: clamp(var(--space-3), 3 * var(--svh), var(--space-7));
     right: var(--gutter);
     bottom: calc(100 * var(--unit));
     width: auto;
@@ -312,7 +319,6 @@
 
   .text {
     max-width: var(--width-reading);
-    padding-top: clamp(var(--space-3), 3 * var(--svh), var(--space-7));
     gap: var(--space-1);
   }
 
@@ -320,8 +326,28 @@
     margin-top: 0;
   }
 
-  .text > div,
-  .opening .text > div {
+  /* The tools stand beside "Read more", and may reach as far as the tips of the leaves. */
+  .tools {
+    position: static;
+  }
+
+  .opening .foot {
+    column-gap: var(--space-4);
+    margin-right: calc(-1 * var(--space-3));
+  }
+
+  /* Where all can be read already, they stand behind the way onward. */
+  .words:not([data-long]) .tools {
+    order: 1;
+    margin-left: calc(var(--space-6) - var(--space-4));
+  }
+
+  /* An open text needs their room, and on the smallest phones the title does (./words.ts). */
+  .words:is([data-open], [data-tight]) .tools {
+    display: none;
+  }
+
+  .text > div {
     max-width: none;
   }
 
@@ -367,11 +393,8 @@
 /* A short phone. Every voice is one smaller. */
 @media (width < 720px) and (min-aspect-ratio: 11/20) and (max-aspect-ratio: 9/10) {
   .words {
+    --top: var(--space-3);
     --type-hero: var(--type-title);
-  }
-
-  .text {
-    padding-top: var(--space-3);
   }
 }
 
@@ -382,6 +405,7 @@
   }
 
   .words {
+    --top: var(--space-3);
     --type-hero: var(--type-chapter);
     --type-lead: var(--type-action);
     --type-body: var(--type-small);
@@ -395,7 +419,6 @@
 
   .text {
     gap: var(--space-1);
-    padding-top: var(--space-3);
   }
 
   .text > div {

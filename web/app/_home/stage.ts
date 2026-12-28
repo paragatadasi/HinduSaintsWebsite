@@ -34,31 +34,32 @@ export function setStage(stage: HTMLElement) {
   const all = (name: string) => [...stage.querySelectorAll<HTMLElement>(`[data-${name}]`)];
   const skies = all("sky").map(thing), lands = all("land"), layers = lands.map(thing), birds = thing(all("birds")[0]);
   const discs = all("orb"), suns = discs.slice(0, -1).map(thing), moon = thing(discs.at(-1)!);
-  const cuts = thing(all("cuts")[0]), stars = thing(all("stars")[0]), [thread] = all("thread"), wipe = thing(thread), drawn = thing(thread.firstElementChild as SVGElement);
+  const [night] = all("dark"), dark = thing(night), cuts = thing(all("cuts")[0]), stars = thing(all("stars")[0]), [thread] = all("thread"), wipe = thing(thread), drawn = thing(thread.firstElementChild as SVGElement);
   const lights = all("shine"), [byDay, byNight] = lights.map(thing);
   const flag = LAYERS.findIndex((layer) => layer.flag), canvas = lands[flag].querySelector("canvas")!;
   const here = new Set<number>();
   let view: View, poses: Array<Pose | undefined> = [], broad = 0, cloth: ImageBitmap | undefined;
 
   /** A drawing takes part once its hour was asked for, and if it belongs to a window of this shape. The browser loads no other. */
-  const call = () => lands.flatMap((land, index) => {
-    const wanted = here.has(LAYERS[index].hour) && Boolean(poses[index]);
-    if (land.hasAttribute("data-called") === wanted) return [];
-    land.toggleAttribute("data-called", wanted);
-    return wanted ? [arrive(land, index)] : [];
-  });
+  const call = () => [
+    ...wants(night, here.has(3), () => unpack(night, view.width)),
+    ...lands.flatMap((land, index) => wants(land, here.has(LAYERS[index].hour) && Boolean(poses[index]), () => (index === flag ? hoist() : unpack(land, poses[index]!.width))))
+  ];
+  const wants = (element: HTMLElement, wanted: boolean, arrive: () => Promise<void>) => {
+    if (element.hasAttribute("data-called") === wanted) return [];
+    element.toggleAttribute("data-called", wanted);
+    return wanted ? [arrive().then(() => element.setAttribute("data-here", ""))] : [];
+  };
   /** Decoded before it is needed, so nothing comes late in the middle of a way. */
-  const arrive = async (land: HTMLElement, index: number) => {
-    if (index === flag) {
-      cloth = await clothOf(canvas.dataset.cloth!).catch(() => undefined);
-      flutter(canvas, cloth, 0);
-    } else {
-      const picture = land.querySelector("img")!;
-      spare(picture, poses[index]!.width);
-      picture.loading = "eager";
-      await picture.decode().catch(() => undefined);
-    }
-    land.setAttribute("data-here", "");
+  const unpack = async (element: HTMLElement, width: number) => {
+    const picture = element.querySelector("img")!;
+    spare(picture, width);
+    picture.loading = "eager";
+    await picture.decode().catch(() => undefined);
+  };
+  const hoist = async () => {
+    cloth = await clothOf(canvas.dataset.cloth!).catch(() => undefined);
+    flutter(canvas, cloth, 0);
   };
 
   return {
@@ -86,7 +87,7 @@ export function setStage(stage: HTMLElement) {
       return Promise.all(call());
     },
     show(hour: number, [aside, up]: Lean) {
-      const { sky, over, sun, suns: parts, moon: high, moonlight, night, cuts: marks, birds: flock, shine, thread: spun, drift } = lightAt(hour);
+      const { sky, over, sun, suns: parts, moon: high, moonlight, night: starlight, dark: engraved, cuts: marks, birds: flock, shine, thread: spun, drift } = lightAt(hour);
       const { width, height, unit } = view, largest = LARGEST * unit;
       skies.forEach((show, index) => show(index === sky ? 1 : index === sky + 1 ? over : 0));
       layers.forEach((show, index) => {
@@ -99,7 +100,8 @@ export function setStage(stage: HTMLElement) {
       const at = orbIn(sun, view), where = disc(at);
       suns.forEach((show, index) => show(parts[index], where));
       moon(moonlight, disc(orbIn(high, view)));
-      stars(night, moved((3.2 - ring(hour)) * width * 0.05));
+      dark(engraved);
+      stars(starlight, moved((3.2 - ring(hour)) * width * 0.05));
       cuts(marks, moved(drift * width * 0.016));
       birds(flock);
       // The thread is drawn from star to star: its window opens, and what is in it stays where it is.

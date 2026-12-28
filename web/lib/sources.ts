@@ -14,9 +14,21 @@ export function toName(source?: Source): Source | undefined {
   return /\bHindu Saints\b|^Our post\b/.test(title) ? undefined : { title, by, part };
 }
 
-/** What the end of a page names: where its text comes from, and who made its picture. */
-export const sourcesOf = ({ sources, picture }: { sources: Source[]; picture: Picture }): Source[] =>
-  picture.credit ? [...sources, { part: "Picture", title: picture.credit, href: picture.origin }] : sources;
+/** Who made a picture. `part` says which: a word that begins as those in MADE do. */
+export const madeBy = (part: string, picture?: Picture): Source[] => (picture?.credit ? [{ part, title: picture.credit, href: picture.origin }] : []);
+const MADE = /^(?:Picture|Portrait|Photograph)\b/;
 
-/** More than two stand in a list below a heading, and fewer when there is a lot to say about one of them. Otherwise each is a quiet line. */
-export const areListed = (sources: Source[]) => sources.length > 2 || sources.some(({ note = "" }) => note.length > 200);
+type Read = { sources: Source[]; picture: Picture; text: { saints: Record<string, { name: string; portrait?: Picture }> } };
+
+/** What the end of a page names: where its text comes from, and who made its picture and the portraits in the text. */
+export const sourcesOf = ({ sources, picture, text }: Read): Source[] =>
+  [...sources, ...madeBy("Picture", picture), ...Object.values(text.saints).flatMap(({ name, portrait }) => madeBy(`Portrait of ${name}`, portrait))];
+
+/**
+ * More than two stand in a list below a heading, and fewer when there is a lot to say about one of them. Otherwise each is a
+ * quiet line. Whoever made the pictures never makes a list of it.
+ */
+export function areListed(sources: Source[]) {
+  const works = sources.filter(({ part = "" }) => !MADE.test(part));
+  return works.length > 2 || works.some(({ note = "" }) => note.length > 200);
+}

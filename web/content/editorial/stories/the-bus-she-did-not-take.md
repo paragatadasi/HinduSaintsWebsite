@@ -4,7 +4,7 @@ title: "The bus she did *not take*"
 subtitle: "She had no money for the ticket, and a man who looked like a beggar invited her for tea."
 form: read
 ground: celadon
-picture: /art/posters/stories/the-bus-she-did-not-take.webp
+picture: /art/posters/stories/the-bus-she-did-not-take-2.webp
 posted: 2026-10-15
 saints: [sri-sindhu-tai-sapkal]
 places: [maharashtra]
@@ -13,6 +13,8 @@ source:
   href: "https://www.instagram.com/p/DegKHxpll_D/"
   note: From the carousel, lightly edited
 ---
+
+![Sindhutai Sapkal](saint:sri-sindhu-tai-sapkal)
 
 The life of Sri [Sindhutai Sapkal](/saints/sri-sindhu-tai-sapkal), lovingly known as Mai, offers a moving example of a mother’s love in action. From immense personal suffering, she arose to become a mother to more than 1,400 children.
 

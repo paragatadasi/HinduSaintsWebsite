@@ -4,7 +4,7 @@ title: "The figure *from her dreams*"
 subtitle: "As a girl, Mirra Alfassa dreamed of a luminous figure, and she was certain she would work beside him."
 form: read
 ground: marigold
-picture: /art/posters/stories/the-figure-from-her-dreams.webp
+picture: /art/posters/stories/the-figure-from-her-dreams-2.webp
 posted: 2026-10-14
 saints: [sri-mirra-alfassa, sri-aurobindo]
 places: [puducherry, auroville]
@@ -21,6 +21,8 @@ While Ma Kushmanda, the Devi of [the fourth night of Navaratri](/journal/the-nin
 In the 20th century, Sri Aurobindo recognized [Mirra Alfassa](/saints/sri-mirra-alfassa) (“The Mother”) as the physical incarnation of the Divine Mother — the dynamic, conscious creative force that organizes, sustains, and transforms life on earth.
 
 ## The innate light
+
+![The Mother, Mirra Alfassa](saint:sri-mirra-alfassa)
 
 Born in Paris in 1878, Mirra Alfassa was aware from a young age that she possessed an extraordinary consciousness.
 
@@ -43,6 +45,8 @@ Decades later, on March 29, 1914, she walked into Sri Aurobindo’s home in [Pon
 ## The Mother creates
 
 Creation is not just about bringing something into existence; it requires continuous care, organization, and love to sustain it.
+
+![Sri Aurobindo](saint:sri-aurobindo)
 
 In 1926, Sri Aurobindo retired into solitude and entrusted the full spiritual and material charge of the community to Mirra. He had long honored her as “The Mother,” and now he placed full responsibility in her hands.
 

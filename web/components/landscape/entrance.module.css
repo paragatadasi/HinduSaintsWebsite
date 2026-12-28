@@ -91,12 +91,12 @@
 }
 
 /* First there is the sky with its sun. The land comes as one, once all of it is there (./breeze.tsx). */
-.land > [data-land] > * {
+.land > :is([data-land], [data-dark]) > * {
   opacity: 0;
   transition: opacity var(--calm);
 }
 
-.land[data-here] > [data-land] > * {
+.land[data-here] > :is([data-land], [data-dark]) > * {
   opacity: 1;
 }
 

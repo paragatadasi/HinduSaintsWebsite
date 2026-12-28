@@ -1,10 +1,10 @@
 ---
-status: draft
+status: published
 title: "When love *becomes surrender*"
 subtitle: Navadwip Das fell ill, and an astrologer said that he would die soon. The devotees gathered and sang.
 form: read
 ground: rose
-picture: /art/posters/stories/when-love-becomes-surrender.webp
+picture: /art/posters/stories/when-love-becomes-surrender-2.webp
 posted: 2026-09-09
 saints: [sri-radha-raman-charan-das]
 traditions: [gaudiya-vaishnava]
@@ -12,7 +12,12 @@ source:
   title: Hindu Saints, 9 September 2026
   href: "https://www.instagram.com/p/DdDpOqIlo8P/"
   note: The carousel, lightly edited
+sources:
+  - title: The Life of Love
+    by: O.B.L. Kapoor
 ---
+
+![Radharamana Charan Das](saint:sri-radha-raman-charan-das "/art/portraits/sri-radha-raman-charan-das-with-garlands.webp")
 
 [Radharamana Charan Das](/saints/sri-radha-raman-charan-das), affectionately known as Baba Mahashaya, was a Bengali Vaishnava saint who lived the teachings of Chaitanya Mahaprabhu.
 

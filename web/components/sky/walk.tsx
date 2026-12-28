@@ -1,13 +1,16 @@
 "use client";
 
 import clsx from "clsx";
-import { useId, useMemo, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
+import { useRouter } from "next/navigation";
+import { useId, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore, type ComponentProps, type ReactNode } from "react";
 import { ChoicesLine } from "@/components/actions/choices-line";
 import { Finder } from "@/components/actions/finder";
 import { IconButton } from "@/components/actions/icon-button";
 import { PageLink } from "@/components/actions/page-link";
 import { Leaf } from "@/components/frame/leaf";
 import { Icon } from "@/components/icon";
+import { Night } from "@/components/landscape/marks";
+import { useArrival } from "@/components/landscape/use-arrival";
 import { useNamedDeck } from "@/components/movement/use-deck";
 import { Medallion } from "@/components/pictures/medallion";
 import { Picture } from "@/components/pictures/picture";
@@ -16,9 +19,11 @@ import { plain } from "@/lib/design/titles";
 import { vars } from "@/lib/design/vars";
 import type { Circle, Picture as PictureRecord, Relation } from "@/lib/library/records";
 import { COMPACT, WIDE, type Arranged, type Chart } from "./arrange";
+import { enterSky } from "./arrival";
 import { around, heartOf, stepsFrom, tiesOf } from "./network";
 import type { Overview } from "./overview";
-import { AllLives, HowToRead, OneLife, Panel, type Told } from "./panel";
+import { AllLives, HowToRead, OneLife, Panel, Ways, type Told } from "./panel";
+import { WATER } from "./scene";
 import { Sky } from "./sky";
 import { Thread } from "./thread";
 import styles from "./walk.module.css";
@@ -29,9 +34,9 @@ export type Person = Told & { names: string[] };
 type Props = {
   /** On the line above the full constellation. A saint's own part of it stands on their page and has no such line. */
   title?: string;
-  /** What the lives hang in: an engraved night, and the waves below it. */
+  /** What the lives hang in (scene.ts). */
   night: PictureRecord;
-  sea: PictureRecord;
+  sea: PictureRecord[];
   people: Person[];
   relations: Relation[];
   /** The circles that can be chosen here. */
@@ -51,13 +56,21 @@ type Stand = { name: string; circle?: string; before?: string };
 
 /** Stands in the address while nobody is in the middle, and for the choice of no circle. */
 const ALL = "all";
+/** Milliseconds until somebody has come into the middle. The second of two quick clicks still belongs to the first. */
+const ARRIVED = 600;
+/** As everything else in the sky does (styles/tokens.css). */
+const GLIDE = { duration: 1040, easing: "cubic-bezier(0.274, 0.331, 0.158, 1)" };
 
 /** Everything that can be chosen: a face, a circle, a name. Whoever is in the middle stands in the address. */
 export function Walk({ title, night, sea, people, relations, circles, chart, start, places, all, opening }: Props) {
   const hint = useId();
+  const router = useRouter();
   const top = useRef<HTMLElement>(null);
   const skies = useRef<HTMLDivElement>(null);
   const panel = useRef<HTMLDivElement>(null);
+  const world = useRef<HTMLDivElement>(null);
+  /** The last step: when it was, and how high the world was until then. */
+  const last = useRef({ at: 0, height: 0 });
   const known = useMemo(() => new Map(people.map((person) => [person.slug, person])), [people]);
   const slugs = useMemo(() => [...(all ? [ALL] : []), ...known.keys()], [all, known]);
   const [past, setPast] = useState<Stand[]>([]);
@@ -79,12 +92,13 @@ export function Walk({ title, night, sea, people, relations, circles, chart, sta
   const now: Stand = { name, before, circle: circle?.slug };
 
   const ties = useMemo(() => tiesOf(relations), [relations]);
-  const scene = useMemo(() => ({ middle, before, ties, chart, circle: circle?.saints, nameOf: (slug: string) => known.get(slug)!.label }), [middle, before, ties, chart, circle, known]);
+  const scene = useScene({ middle, before, ties, chart, circle: circle?.saints, known });
   const arranged = middle === start && !circle && !before ? places : undefined;
   const isWide = useIsWide();
 
   /** Somebody always sees who comes into the middle, and how: where that part of the sky is out of sight, the page stands there at once. */
   const stand = ({ name: to, ...rest }: Stand) => {
+    last.current = { at: performance.now(), height: world.current!.offsetHeight };
     setHere(rest);
     deck.turnTo(slugs.indexOf(to));
     const { top: edge, height } = skies.current!.getBoundingClientRect();
@@ -99,6 +113,12 @@ export function Walk({ title, night, sea, people, relations, circles, chart, sta
     if (to === middle) panel.current!.scrollIntoView({ block: "nearest", behavior: calmly() });
     // Only within a circle does it stay one.
     else go({ name: to, before: middle, circle: circle?.saints.includes(to) ? circle.slug : undefined });
+  };
+  /** Whoever is in the middle already was chosen once more, so somebody wants to know more about them: their page opens. */
+  const meet = ({ slug, href }: Person) => {
+    if (performance.now() - last.current.at < ARRIVED) return;
+    if (href) router.push(href, { transitionTypes: [slug] });
+    else walk(slug);
   };
   const back = () => {
     setPast(past.slice(0, -1));
@@ -140,27 +160,49 @@ export function Walk({ title, night, sea, people, relations, circles, chart, sta
     readAloud();
   };
 
+  // The sea lies at the foot of the world. Where the words about somebody need more room than those before, it glides there, and its light with it.
+  useLayoutEffect(() => {
+    const { height } = last.current, by = height && height - world.current!.offsetHeight;
+    last.current.height = 0;
+    if (!by || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    for (const water of world.current!.querySelectorAll("[data-water]")) water.animate([{ transform: `translateY(${by}px)` }, { transform: "none" }], GLIDE);
+  }, [scene]);
+
+  // Whoever comes from the print on Home, or through the door on Experiences, walks into this night.
+  useArrival(title && "constellation", top, enterSky);
+
   const person = middle ? known.get(middle) : undefined;
   const home = title ? undefined : known.get(start!);
   const heartIn = (one: Circle) => known.get(heartOf(one, relations))!;
-  const sky = { scene, people: known, relations, circles, hint, onChoose: (slug: string) => (middle ? walk(slug) : enter(circles.find(({ heart }) => heart === slug))) };
+  const sky = {
+    scene,
+    people: known,
+    relations,
+    circles,
+    hint,
+    home: home?.slug,
+    onwards: person?.href && (person === home ? "Read the life" : `Meet ${person.label}`),
+    onChoose: (slug: string) => (slug === middle ? meet(person!) : middle ? walk(slug) : enter(circles.find(({ heart }) => heart === slug)))
+  };
+  const ways = { onBack: past.length ? back : undefined, onKey: () => setLeaf("key"), onSurprise: surprise };
   return (
     <section ref={top} className={clsx(styles.lives, home && styles.own)}>
       {title ? (
-        <div className={styles.bar}>
+        <div className={styles.bar} data-bar>
           <h1 className="type-heading"><span className={styles.title} style={vars({ "--letters": plain(title).length })}><Lean>{title}</Lean></span></h1>
           <div className={styles.tools}>
+            <div className={styles.ways}><Ways {...ways} /></div>
             <div className={styles.finder}><Finder tucked label="Find a face" items={people.map(({ slug, label, names, portrait, ground }) => ({ key: slug, title: label, names, picture: <Medallion portrait={portrait} name={label} ground={ground} size="2.4em" /> }))} onChoose={show} /></div>
             <IconButton icon="again" label="Begin again" onClick={begin} />
           </div>
         </div>
       ) : <h2 className="unseen">The connections of {home!.label}</h2>}
-      <div className={styles.world} data-ground="indigo" style={vars({ "--rows": (circles.length ? 1 : 0) + (home ? 1 : 0), "--wide-type": WIDE.type })}>
-        <div className={styles.view}>
-          <div className={styles.night}><Picture of={night} fill sizes="(width < 1080px) 200vw, 100vw" first={!home} decorative /></div>
-          <div className={styles.sea}><Picture of={sea} sizes="(width < 720px) 200vw, 100vw" first={!home} decorative /></div>
+      <div ref={world} className={styles.world} data-ground="indigo" data-world style={vars({ "--rows": (circles.length ? 1 : 0) + (home ? 1 : 0), "--wide-type": WIDE.type })}>
+        <div className={styles.view} data-view>
+          <div className={styles.night}><Night of={night} first={!home} /></div>
+          {sea.map((layer, index) => <div key={layer.src} className={styles.sea} data-water={index ? "near" : "far"}><Picture of={layer} sizes={WATER} first={!home} decorative /></div>)}
           {circles.length > 0 && (
-            <div className={styles.circles}>
+            <div className={styles.circles} data-late>
               <ChoicesLine
                 label="Which lives to show"
                 options={[{ label: home?.label ?? "All lives", value: ALL }, ...circles.map(({ slug, title: label }) => ({ label, value: slug }))]}
@@ -176,8 +218,8 @@ export function Walk({ title, night, sea, people, relations, circles, chart, sta
           {home && <p className={`type-name ${styles.whole}`}><PageLink href="/experiences/constellation"><Icon name="sun" /><span>Explore the full constellation</span></PageLink></p>}
           <p id={hint} className={`type-small quiet ${styles.hint}`}>The arrow keys lead from face to face.</p>
         </div>
-        <div ref={panel} tabIndex={-1} className={styles.panel}>
-          <Panel onBack={past.length ? back : undefined} onKey={() => setLeaf("key")} onSurprise={surprise}>
+        <div ref={panel} tabIndex={-1} className={styles.panel} data-late>
+          <Panel bar={Boolean(title)} {...ways}>
             {person ? (
               <OneLife
                 person={person}
@@ -230,6 +272,13 @@ function Name({ of: { portrait, label, ground }, title = label, onChoose, childr
       </button>
     </li>
   );
+}
+
+type SceneProps = Pick<ComponentProps<typeof Sky>["scene"], "middle" | "before" | "ties" | "chart" | "circle"> & { known: Map<string, Person> };
+
+/** What the sky shows. It stays the same object for as long as nobody goes anywhere, because the sky moves when it changes. */
+function useScene({ middle, before, ties, chart, circle, known }: SceneProps) {
+  return useMemo(() => ({ middle, before, ties, chart, circle, nameOf: (slug: string) => known.get(slug)!.label }), [middle, before, ties, chart, circle, known]);
 }
 
 /** The server cannot know how wide the screen is, so it sends both skies. Then only the one that is seen stays. */

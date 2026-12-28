@@ -30,7 +30,7 @@ export function PrintWall({ of }: { of: Array<Place | Tradition> }) {
 
 function Prints({ of }: { of: Array<Place | Tradition> }) {
   const prints = of.map(({ href, name, ground, picture, summary, ...record }) => ({
-    print: { href, title: name, ground, picture, ...("scope" in record ? { over: record.region, action: "Visit" } : { over: record.over, action: "Explore" }) },
+    print: { href, title: name, ground, picture, ...("scope" in record ? { over: record.region, action: "Visit" } : { action: "Explore" }) },
     summary
   }));
   if (prints.length > 2) return <ul className="wall-middle" style={vars({ "--across": 3 })}>{prints.map(({ print }) => <li key={print.href}><Print {...print} sizes="(width < 720px) 44vw, 25rem" /></li>)}</ul>;

@@ -10,11 +10,11 @@ samadhi:
   year: 1552
 summary: Guru Angad was the second Guru of the Sikhs. He came to Guru Nanak as a devotee of Durga named Lehna, and served him with such devotion that Guru Nanak named him Angad, a limb of his own body, and made him his successor.
 portrait: /art/portraits/guru-angad-dev-ji.webp
-places: [punjab]
+places: [khadur-sahib, sarai-naga, punjab]
 traditions: [sikhi]
 moments:
-  - place: punjab
-    text: "In Khadur he first heard the hymns of Guru Nanak. Later, as Guru, he gave their script a settled form there."
+  - place: khadur-sahib
+    text: "Here he first heard the hymns of Guru Nanak. Later, as Guru, he gave their script a settled form here."
     chapters: ["A Hymn Before Dawn", "Letters for Everyone"]
 words:
   - text: "That is the most wonderful gift, which is received from the Lord, when He is totally pleased."

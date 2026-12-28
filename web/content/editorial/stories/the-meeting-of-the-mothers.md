@@ -1,10 +1,10 @@
 ---
-status: draft
+status: published
 title: "The meeting *of the Mothers*"
-subtitle: "Anandamayi Ma stood quietly among the visitors of an ashram and told nobody who she was."
+subtitle: Anandamayi Ma stood quietly among the crowd and told nobody who she was. Still, the Mother recognized her.
 form: read
 ground: sky
-picture: /art/posters/stories/the-meeting-of-the-mothers.webp
+picture: /art/posters/stories/the-meeting-of-the-mothers-2.webp
 posted: 2026-08-25
 saints: [sri-anandamoyi-ma, sri-mirra-alfassa]
 places: [puducherry, auroville]
@@ -20,7 +20,7 @@ The Mother, born Mirra Alfassa, was a close associate of Sri Aurobindo and the d
 
 Her vision for a utopian city transformed a desolate tract of desertified land into a lush, green, vibrant community where people from around the world learn and create new ways of living together.
 
-![Sri Anandamayi Ma](saint:sri-anandamoyi-ma)
+![Sri Anandamayi Ma](saint:sri-anandamoyi-ma "/art/portraits/sri-anandamoyi-ma-young.webp")
 
 Sri Anandamayi Ma was one of the great saints of 20th century India. Her spontaneous expression of divinity defied categorization.
 

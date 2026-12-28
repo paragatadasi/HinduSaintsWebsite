@@ -4,7 +4,7 @@ title: "One with *the Mother*"
 subtitle: "When Sri Ramakrishna was ill, Sri Sarada Devi saw Ma Kali before her, and the goddess’s neck was bent."
 form: read
 ground: petrol
-picture: /art/posters/stories/one-with-the-mother.webp
+picture: /art/posters/stories/one-with-the-mother-2.webp
 posted: 2026-10-17
 saints: [sri-sarada-devi, sri-paramahansa-ramakrishna-2]
 traditions: [ramakrishna-order]
@@ -16,7 +16,7 @@ source:
 
 ![Sri Sarada Devi](saint:sri-sarada-devi)
 
-Lovingly known as the Holy Mother, Sri Sarada Ma was the spiritual consort of Sri [Paramahamsa Ramakrishna](/saints/sri-paramahansa-ramakrishna-2) and is revered as a manifestation of the Divine Mother. Born in a humble village in [Bengal](/places/bengal), she lived a life of simplicity, devotion, and selfless service. Her boundless love embraced everyone, regardless of their background or struggles, welcoming all as her own children. Through her, the infinite love and compassion of the Divine Mother became a living reality.
+Lovingly known as the Holy Mother, Sri Sarada Ma was the spiritual consort of Sri [Paramahamsa Ramakrishna](/saints/sri-paramahansa-ramakrishna-2) and is revered as a manifestation of the Divine Mother. Born in a humble village in [Bengal](/places/west-bengal), she lived a life of simplicity, devotion, and selfless service. Her boundless love embraced everyone, regardless of their background or struggles, welcoming all as her own children. Through her, the infinite love and compassion of the Divine Mother became a living reality.
 
 ![Sri Ramakrishna](saint:sri-paramahansa-ramakrishna-2)
 

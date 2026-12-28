@@ -18,20 +18,21 @@ about 0.13 s, for every question a page asks.
 
 1. **A delivery network with places in India** in front of the server. Every page is built beforehand and says so
    (`s-maxage`), and scripts, styles and pictures may be kept anyway. Its key has to include the whole address with `_rsc`, and
-   for `/_next/image` the header `Accept` (AVIF or WebP). Empty it after every deployment. `/encounter` and `/api/` are never
+   for `/_next/image` the header `Accept` (AVIF or WebP). WhatsApp and others ask there without it for the picture of a link, and
+   have to get a JPEG (`lib/share.ts`). Empty it after every deployment. `/encounter` and `/api/` are never
    kept. The guide of this version of Next.js: `node_modules/next/dist/docs/app/guides/cdn-caching.md`.
 2. **Keep `.next/cache/images`** from one deployment to the next, on a volume of its own. The server makes a size of a picture
    when somebody asks for it the first time. The 64 pictures of the visit above took 10 seconds of processor time together,
    and the slowest a third of a second. Later all of them come at once.
 3. **Ask for the best-known pages once after a deployment**, before visitors do.
-4. **`MEDIA_ORIGIN`** must be set before this site takes over the address ([.env.example](../.env.example)).
-5. **Smaller films.** They have 0.4 to 2.5 Mbit/s today. 0.6 to 0.8 are enough on a phone.
+4. **Smaller films.** They have 0.4 to 2.5 Mbit/s today. 0.6 to 0.8 are enough on a phone.
 
 ## What the site does by itself
 
 - **Whoever has little data or a slow network gets less.** Chrome says so (`savesData()` in `lib/design/saves-data.ts`): then no
-  page is fetched ahead, and the painted landscapes come smaller. Home needs 1.1 instead of 2.0 MB to its very end, a profile
-  264 instead of 423 KB. Safari and Firefox say nothing about it, so they always get everything.
+  page is fetched ahead, and the painted landscapes come smaller. Home needs 1.2 instead of 1.9 MB to its very end, a profile
+  279 instead of 453 KB, the page of the experiences 0.6 instead of 1.2 MB (half of that are the pictures for the ways in).
+  Safari and Firefox say nothing about it, so they always get everything.
 - **The search in the header asks the server once.** One file with all names comes when somebody reaches for the sign: 18 KB for
   whoever saves data, 36 KB with the small pictures' addresses for everybody else. No letter after that costs anything.
 - **Words come first.** On a phone for little money (1.6 Mbit/s, 0.3 s of delay) they are there after 1.6 s, on one of 2017 with

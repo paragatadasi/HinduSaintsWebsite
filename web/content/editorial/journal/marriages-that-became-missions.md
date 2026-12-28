@@ -1,5 +1,5 @@
 ---
-status: draft
+status: published
 title: "Marriages that *became missions*"
 about: Three couples
 opening: "No two partnerships are the same, but all share a common theme: sincere recognition of the Divine in each other."
@@ -14,8 +14,6 @@ source:
   href: "https://www.instagram.com/p/DbqXqTQiBCz/"
   note: The carousel, lightly edited
 ---
-
-When two souls walk together in dharma, their union becomes a path for the world.
 
 ## The exemplars
 

@@ -10,11 +10,11 @@ samadhi:
   year: 1664
 summary: Guru Har Krishan, the eighth Guru of the Sikhs, became Guru at five and passed away at seven. He is loved as the child Guru who cared for the sick of Delhi during an epidemic and died of the same illness.
 portrait: /art/portraits/guru-har-krishan-ji.webp
-places: [punjab, delhi]
+places: [kiratpur-sahib, delhi, punjab]
 traditions: [sikhi]
 moments:
-  - place: punjab
-    text: "He was born in Kiratpur and became Guru there at the age of five."
+  - place: kiratpur-sahib
+    text: "He was born here, and here he became Guru at the age of five."
     chapters: ["The Child Guru"]
   - place: delhi
     text: "During an epidemic he went to the sick of the city and cared for them, until he fell ill himself."

@@ -9,6 +9,9 @@
  * pictures for good, pages for an hour, so that a pull that was interrupted goes on where it stopped.
  * A folder given with --cache is laid out in the same way and is only read. What it lacks is fetched into .cache/.
  *
+ * After a change in the CMS the site answers the next visit of a page with its old copy, and makes a new one for the visit
+ * after that. So every page is visited twice, and only the second answer counts. The feed is asked until two answers agree.
+ *
  * The site's words are copied as they are, mistakes included. Correct those on hindusaints.org, then pull again
  * (within the same hour, delete .cache/pages first).
  */
@@ -17,6 +20,7 @@ import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import { mkdir, readFile, rename, writeFile } from "node:fs/promises";
 import path from "node:path";
+import { setTimeout as pause } from "node:timers/promises";
 import { pathToFileURL } from "node:url";
 import { parseArgs } from "node:util";
 import sharp from "sharp";
@@ -45,6 +49,7 @@ type FeedSaint = {
   related: Array<{ id: string; as?: string }>;
 };
 type Feed = {
+  version: string;
   saints: FeedSaint[];
   traditions: Array<{ id: string; name: string; saints: string[] }>;
   places: Array<{ id: string; scope: "place" | "state"; latitude: number; longitude: number }>;
@@ -54,7 +59,15 @@ type Feed = {
 async function pull() {
   const { values: options } = parseArgs({ options: { feed: { type: "string" }, cache: { type: "string" } } });
   const cache = openCache(options.cache);
-  const feed = JSON.parse(String(options.feed ? await readFile(options.feed) : await fetchFile("/api/kiosk/content"))) as Feed;
+  const feed = options.feed ? JSON.parse(await readFile(options.feed, "utf8")) as Feed : await fetchFeed();
+
+  await cache.wake(["/map", ...feed.saints.map(({ id }) => `/saints/${id}`)]);
+
+  // The map links to every place that has a page. The saints alone would not do, because some name only their main places.
+  const onMap = [...(await cache.page("/map")).matchAll(/href="\/places\/([a-z0-9-]+)"/g)].map((match) => match[1]);
+  if (!onMap.length) throw new Error("/map no longer links to its places the way this script expects");
+  const allPlaces = [...new Set([...onMap, ...feed.saints.flatMap(({ places }) => places.map(({ id }) => id))])];
+  await cache.wake(allPlaces.map((slug) => `/places/${slug}`));
 
   const portraits = feed.saints.flatMap(({ portrait }) => portrait ? [portrait.src] : []);
   const files = new Map(await fourAtOnce(portraits, async (src) => [src, await cache.picture(src)] as const));
@@ -64,15 +77,16 @@ async function pull() {
   /** Every list of saints stands in the order of saints.json, and names nobody who is not in it. */
   const inOrder = (slugs: string[]) => saints.map(({ slug }) => slug).filter((slug) => slugs.includes(slug));
 
-  // The map links to every place that has a page. The saints alone would not do, because some name only their main places.
-  const onMap = [...(await cache.page("/map")).matchAll(/href="\/places\/([a-z0-9-]+)"/g)].map((match) => match[1]);
-  if (!onMap.length) throw new Error("/map no longer links to its places the way this script expects");
-  const slugs = new Set([...onMap, ...feed.saints.flatMap(({ places }) => places.map(({ id }) => id))]);
-  const places = await fourAtOnce([...slugs], async (slug) => {
+  const known = new Set(feed.saints.map(({ id }) => id)), unknown = new Set<string>();
+  const places = await fourAtOnce(allPlaces, async (slug) => {
     const page = readPlacePage(await cache.page(`/places/${slug}`));
+    for (const saint of page.saints) if (!known.has(saint)) unknown.add(saint);
     const point = feed.places.find(({ id }) => id === slug);
-    return { slug, name: page.name, scope: point?.scope, at: point && { latitude: point.latitude, longitude: point.longitude }, saints: inOrder(page.saints) };
+    return { slug, name: page.name, region: page.region, scope: point?.scope, at: point && { latitude: point.latitude, longitude: point.longitude }, saints: inOrder(page.saints) };
   });
+  const old = places.filter(({ slug, saints: here }) => feed.saints.some((saint) => saint.places.some(({ id }) => id === slug) && !here.includes(saint.id)));
+  if (unknown.size) throw new Error(`Places name ${[...unknown].join(", ")}, whom the feed does not know. It is an old copy: pull again in a minute`);
+  if (old.length) throw new Error(`Saints say they belong to ${old.map(({ slug }) => slug).join(", ")}, and the pages of these places do not know it. They are old copies: delete .cache/pages, and pull again in a minute`);
 
   // Everything is checked before the first file is written, so a pull changes all four or none.
   const archive = {
@@ -84,20 +98,33 @@ async function pull() {
     posts: check("posts", ArchivePost, feed.stories
       .map((post) => ({
         id: post.id, href: post.url, postedAt: post.postedAt, caption: withoutOurRelics(post.caption ?? ""),
-        slides: post.slides, film: post.video, saints: post.saints
+        slides: post.slides.filter((slide) => !PAGES_LEFT_OUT.some((page) => slide.includes(page))), film: post.video, saints: post.saints
       }))
       .toSorted((left, right) => right.postedAt.localeCompare(left.postedAt) || compare(left.id, right.id)))
   };
   for (const [name, records] of Object.entries(archive)) {
-    await writeFile(`content/archive/${name}.json`, `${JSON.stringify(records, null, 1)}\n`);
+    const file = `content/archive/${name}.json`;
+    const now = new Set(records.map((record) => "slug" in record ? record.slug : record.id));
+    const gone = Object.values<{ slug?: string }>(readJson(file)).flatMap(({ slug }) => (slug && !now.has(slug) ? [slug] : []));
+    await writeFile(file, `${JSON.stringify(records, null, 1)}\n`);
     console.log(`${name}.json: ${countFields(records)}`);
+    if (gone.length) console.log(`  Gone: ${gone.join(", ")}. Say in content/moved.json where their addresses lead now.`);
   }
 }
 
+/** Pages of posts that stay out. The last page of four speaks of our own house and not of the saint. The others tell what the lives leave out on purpose, or say in other words. */
+const PAGES_LEFT_OUT = [
+  "/doflzf3js7c-6-", "/dpvkvxoihhl-10-", "/dreruyddkgf-12-", "/dokvu72dofj-10-",
+  "/dxozpiujdtg-14-", "/dwvjpnvjhv5-14-", "/dwvjpnvjhv5-15-", "/dsy9n-pjdlz-3-", "/docw4nhjwfo-10-", "/dwbwugtdk0n-6-", "/dyopyjefueq-11-", "/dwsn2bydbmb-8-"
+];
+
 /* ------------------------------------------------------------------ a saint */
 
-/** Pictures in the galleries that show something other than the saint. They stay out until the team has looked at them. */
-const LEFT_OUT = ["2020-04-01-14-21-53-749dc63d", "2020-04-04-12-26-52-73bf8586", "2022-01-19-11-51-46-8ad5bd75", "2026-03-24-15-39-30-89cf4427"];
+/** Pictures in the galleries that show something or somebody other than the saint. They stay out until the team has looked at them. */
+const LEFT_OUT = [
+  "2020-04-01-14-21-53-749dc63d", "2020-04-04-12-26-52-73bf8586", "2022-01-19-11-51-46-8ad5bd75", "2026-03-24-15-39-30-89cf4427",
+  "2024-04-26-12-43-20-de496214", "sweet-baba-bakreswar-temple-ca9bfe04"
+];
 
 /** Traditions that hindusaints.org keeps under two names, and the one they have here. next.config.ts leads from the old address to the new. */
 const OTHER_NAMES: Record<string, string> = { "sri-sampradaya": "sri-vaishnava" };
@@ -216,8 +243,11 @@ function readImages(page: string): PageImage[] {
 
 export function readPlacePage(page: string) {
   const [main = ""] = /<main[\s\S]*<\/main>/.exec(markupOf(page)) ?? [];
+  // "West Bengal, India", "Firozabad, Uttar Pradesh, India", "Kumamoto Prefecture, Japan" or only "India".
+  const [country, state] = (/ is a reviewed place in (.+) associated with /.exec(textOf(main))?.[1] ?? "").split(", ").toReversed();
   return {
     name: textOf(/<h1[^>]*>([\s\S]*?)<\/h1>/.exec(main)?.[1]),
+    region: (country === "India" ? state : country) || undefined,
     saints: [...main.matchAll(/href="\/saints\/([a-z0-9-]+)"/g)].map((match) => match[1])
   };
 }
@@ -229,17 +259,22 @@ export function toMarkdown(html: string): string {
     // "1. The bull" as a paragraph of its own stays one. Without the mark it would become a list.
     if (tag === "p") return inlineMarkdown(inside).replace(/^(\d+)(?=[.)] )/, "$1\\").replace(/^(?=[-+#>] )/, "\\");
     if (tag === "blockquote") return toMarkdown(inside).replace(/^/gm, "> ");
-    if (tag.startsWith("h")) return `${"#".repeat(Number(tag[1]) - largest + 2)} ${inlineMarkdown(inside)}`;
+    if (tag.startsWith("h")) return `${"#".repeat(Number(tag[1]) - largest + 2)} ${inlineMarkdown(inside.replace(BREAK, " "))}`;
     const items = [...inside.matchAll(/<li\b[^>]*>([\s\S]*?)<\/li>/g)].map((match) => inlineMarkdown(match[1]));
     return items.map((item, index) => `${tag === "ul" ? "-" : `${index + 1}.`} ${item}`).join("\n");
   }).join("\n\n");
 }
 
+/** Where a poem goes on in the next line. The letter that stands for it meanwhile is one that no text has. */
+const BREAK = /<br\s*\/?>/g;
+
 function inlineMarkdown(html: string) {
   return textOf(html
     .replace(/<[^>]+>|[\\*_`[\]]/g, (found) => found.startsWith("<") ? found : `\\${found}`)
+    .replace(BREAK, "\uE000")
     .replace(/<(strong|em)>([\s\S]*?)<\/\1>/g, (_, tag: string, words: string) => tag === "em" ? `*${words}*` : `**${words}**`)
-    .replace(/<a href="([^"]*)"[^>]*>([\s\S]*?)<\/a>/g, "[$2]($1)"));
+    .replace(/<a href="([^"]*)"[^>]*>([\s\S]*?)<\/a>/g, "[$2]($1)"))
+    .replace(/^[ \uE000]+|[ \uE000]+$/g, "").replace(/ ?\uE000 ?/g, "\\\n");
 }
 
 /** A page as somebody without scripts sees it. */
@@ -327,28 +362,50 @@ type Cache = ReturnType<typeof openCache>;
 
 /** Finds a file of the site on this computer, or fetches it. */
 function openCache(given?: string) {
-  const find = async (address: string, file: string, hours = Infinity) => {
-    const theirs = given && path.join(given, file);
+  const here = (file: string, hours = Infinity) => {
+    const theirs = given && path.join(given, file), ours = path.join(CACHE, file);
     if (theirs && existsSync(theirs)) return theirs;
-    const ours = path.join(CACHE, file);
-    if (existsSync(ours) && Date.now() - statSync(ours).mtimeMs < hours * 3_600_000) return ours;
-    const content = await fetchFile(address);
+    return existsSync(ours) && Date.now() - statSync(ours).mtimeMs < hours * 3_600_000 ? ours : undefined;
+  };
+  const find = async (address: string, file: string, hours = Infinity, fetched = fetchFile) => {
+    const known = here(file, hours), ours = path.join(CACHE, file);
+    if (known) return known;
+    const content = await fetched(address);
     await mkdir(path.dirname(ours), { recursive: true });
     await writeFile(`${ours}.part`, content);
     await rename(`${ours}.part`, ours);
     return ours;
   };
+  const fileOf = (address: string) => `pages/${address.slice(1).replace(/[^a-z0-9]+/g, "_")}.html`;
   return {
-    page: async (address: string) => readFile(await find(address, `pages/${address.slice(1).replace(/[^a-z0-9]+/g, "_")}.html`, 1), "utf8"),
+    page: async (address: string) => readFile(await find(address, fileOf(address), 1, fetchPage), "utf8"),
+    /** The first of the two visits. */
+    wake: (addresses: string[]) => fourAtOnce(addresses.filter((address) => !here(fileOf(address), 1)), fetchPage),
     /** Never fetched twice, because a picture that changes gets a new address. */
     picture: (address: string) => find(address, `files${address}`)
   };
+}
+
+async function fetchFeed() {
+  const ask = async () => JSON.parse(String(await fetchFile("/api/kiosk/content"))) as Feed;
+  for (let feed = await ask(), next: Feed; ; feed = next) {
+    await pause(5000);
+    next = await ask();
+    if (next.version === feed.version) return next;
+  }
 }
 
 async function fetchFile(address: string) {
   const response = await fetch(new URL(address, SITE), { headers: { "User-Agent": "hindu-saints-web-builder" } });
   if (!response.ok) throw new Error(`${address} answered ${response.status}`);
   return Buffer.from(await response.arrayBuffer());
+}
+
+/** A page of the app with the CMS. Once this site answers for the same address, they lie below /archive there (docs/going-live.md). */
+let below: Promise<string> | undefined;
+async function fetchPage(address: string) {
+  below ??= fetch(new URL("/archive/map", SITE), { method: "HEAD", headers: { "User-Agent": "hindu-saints-web-builder" } }).then(({ ok }) => (ok ? "/archive" : ""));
+  return fetchFile(`${await below}${address}`);
 }
 
 /** Like Promise.all, but easy on the site. */

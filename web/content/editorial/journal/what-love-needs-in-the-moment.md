@@ -18,6 +18,8 @@ source:
 
 The sakhis are caretakers of the ever-expanding love between Radha and Krishna, ensuring that every meeting, every separation, and every reunion becomes sweeter than the last. Each serves the Divine Couple according to her own nature and disposition. Together, they create an ever-new, ever-unfolding tapestry of Divine Love.
 
+![Rupa Goswami](saint:rupa-goswami)
+
 Through the lens of Rupa Goswami’s classification of the sakhis, we explore the beautiful nuances of this tapestry. While Rupa Goswami gives us a useful vocabulary for recurring dispositions, the sakhis’ actual service is wonderfully fluid. As these stories show, in the end, true service is not about fitting neatly into a role but about meeting the needs of love in each moment.
 
 ## Behind the lila

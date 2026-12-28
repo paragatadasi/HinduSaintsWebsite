@@ -21,7 +21,8 @@ the team said later, then the prototype and its notes, then the first brief.
   content is not there, and neither is its link. Place and tradition are links in the opening, and the map shows all places.
 - **A place and a tradition have a ribbon, too.** Once the opening of a page is out of sight, its ribbon says whose parts these
   are: on a laptop at its left, on a phone in place of the small drawings. Each kind of page ends in its own way: a story, a film and an essay with
-  *More like this* and up to three quiet lists, a saint without any list.
+  *More like this* and up to three quiet lists, a saint without any list. For a film the lists come first, so whoever is in it
+  stands close to the few words about it.
 - **Sit with me is the Lotus Pond.** For ten saints there is a second way, *Step inside*: a painted place at dawn, dusk and
   night. It is one view at three hours, with a lamp that burns after dark. The saint is seen from behind and known by posture,
   dress and place. Its three lights tell what a text of this site tells, and lead to a page of this site, never to one of our
@@ -42,7 +43,11 @@ the team said later, then the prototype and its notes, then the first brief.
 - **No accounts, and nobody is followed who has not allowed it.** The cookie notice (`components/frame/cookies.tsx`) has the
   words of hindusaints.org and keeps the answer where that site keeps it, so nobody is asked twice. Both answers look the
   same, and until there is one it counts as no. *Cookie settings* in the footer shows it again. After a yes a random ID and
-  the address of each page go to BhaktiHub, only from the real site, and never what somebody searches for.
+  the address of each page go to BhaktiHub, only from the real site, and never what somebody searches for. BhaktiHub is a name
+  for us alone (28 December 2026): nothing on the site says it, and the notice says "us". The team approved the notice that day.
+- **Pages and errors are counted without cookies,** as the notice says (`lib/counting.ts`): which page was opened, and what kind
+  of thing broke where in our scripts. Nothing says who it was. The app with the CMS adds them up by the day and shows them under
+  *Analytics*, as it does for hindusaints.org today.
 
 ## For the launch
 
@@ -54,7 +59,12 @@ Decided by the team on 25 December 2026.
 - **My Journey is off** until Legal has agreed to it: `choices.journey` in `lib/design/choices.ts`. Nothing is stored in the
   browser meanwhile.
 - **Imprint and privacy policy** are the live site's (`lib/site.ts`).
-- **Editors keep the live site's admin.** How the two come together is decided after the launch.
+- **Editors keep the live site's admin,** at the same address and as the inbox for feedback (28 December 2026). This site takes over
+  all other pages ([going-live.md](going-live.md)). The review page of the drafts is to move into the admin later, as the seed of a
+  new one.
+- **The eight murtis of the Ashtavinayak Yatra stay as they were first painted** (28 December 2026). Newer ones follow photographs
+  more closely, but the first have the right feeling. The team looks at them again after the launch: commit `da367a10` has the
+  newer ones.
 - **Pictures of the archive** come from the live site. Rights and credits are settled after the launch.
 - **Prints of places and traditions** keep their designs. Larger versions, and prints for those without one, are painted in
   the same manner.
@@ -100,7 +110,11 @@ Decided by the team on 26 December 2026.
   are links only. A story, a film or an essay ends with the experience it speaks of. If it speaks of none, it ends with the room
   of the saint it tells of (`hostAfter` in `lib/library/doors.ts`), and an essay about several saints with none at all.
 - **Reels are stories to watch.** The first ones are those since 30 July 2026. On a phone a film fills the whole screen while
-  it plays. Everywhere it stays where it is while the text about it goes by, until that text ends.
+  it plays, and stays where it is until the text about it ends.
+- **The page of a film has a coloured side.** On everything wider than a phone the film stays on the left to the end of the
+  page, and everything about it goes by on the right. Its side is a pale tone of its poster, and a large plain sun in the
+  full colour comes up behind it from the foot, as at the end of *About*. The film is always whole and never has dark bars.
+  The experience it leads to closes the page across both sides, because a landscape needs the width.
 - **Home shows stories before collections.** Everywhere else collections come first, as in the study.
 - **The timeline shows every saint once,** in the century of their samadhi. Where none is recorded they stand among the undated,
   even if their birth is known. It is used like the museum's entrance screen: slide across the faces, and lift to open a page.
@@ -114,20 +128,55 @@ Decided by the team on 26 December 2026.
 - **Between two lives that nothing connects directly, the words tell the shortest way,** from saint to saint, with a few words
   at every stop (`brief` in `relations.json`). The whole account of a stop is one touch away. Two lives that are connected have
   their account, as before.
-- **Dattatreya has two circles:** those whom devotees revere as him, and everybody who belongs to the Datta tradition. The poets
-  of bhakti come from all over India, the Alvars, Nayanmars and Varkaris among them.
+- **Whoever is in focus opens their page when somebody chooses them once more** (27 December 2026). On their own page that is
+  their life. The second of two quick clicks on somebody further away only belongs to the first, so nobody lands on a page by
+  accident.
+- **Dattatreya has two circles:** those whom devotees revere as him, and around them everybody who was devoted to him, which is more
+  than belong to his tradition. The poets of bhakti come from all over India, the Alvars, Nayanmars and Varkaris among them.
 - **Where a painting made for this site needs a saint, they are seen from behind.** Dhruv and Lokanath Goswami in the twelve
   forests stay as they are.
 - **The long quotations that close the two pilgrimages stay,** with author and book below them.
 - **One tradition has one entry.** The CMS had two of the Jaiguru Sampradaya and three of the Nath Sampradaya. The team had them
   combined there on 27 December 2026, and the old addresses lead to the one that is left. Ganga Giri Maharaj, the only member of
   two of them, now stands among the Naths and the Varkaris.
+- **A line with saints here has an entry of its own** (28 December 2026): Pushtimarg, the lines of Madhva and Nimbarka, the Radha
+  Vallabh Sampradaya, the Vaishnavas of Assam (*Ekasarana*), the Sufis and the Tamil Siddhas. Its saints leave the wider tradition
+  they stood in (`insteadOf`). Only the disciples of Vijay Krishna Goswami, the *Lineage of Gosaiji*, stand in Gaudiya Vaishnavism
+  as well. A tradition within another keeps its own page for now. An order among them, and a way to walk through it, is planned
+  for later. The Lingayats wait until the team knows whether they and the Virashaivas are one.
+- **Every place is listed once** (28 December 2026). The team went through all places and traditions of the archive: wrong links
+  left, missing ones came, and what stood there twice or under a note became one place. The old addresses lead to the new ones
+  (`content/moved.json`). A place says in which state it lies, or in which other country.
+- **Avadhoots are everybody who lived as one** (28 December 2026). They have no order in common, so the entry is called just that.
+  It says so itself, in the words of our own theme week. The address is still `/traditions/avadhoot-sampradaya`.
+- **Shirdi Sai Baba stands in two traditions,** that of his devotees and that of Dattatreya, whose incarnation some see in him.
+  Mekan Dada belongs to the second one too, because Dattatreya is named as one of his gurus. To worship Dattatreya, or to be
+  compared with him, is not enough.
+- **Left as they are** (28 December 2026): Meher Baba is not in the Sai tradition, and Baba Sri Chand is not in Sikhi. Ramgulam Das
+  stays among the Sri Vaishnavas. Baba Balia has no tradition for now, because no source names one.
+- **The cards of the traditions show nothing but the name** (27 December 2026). The place below it, like *Belur Math* or *Shirdi*,
+  stands in the opening of the tradition's own page.
 - **A place and a tradition never share a print.** The Sai tradition has the fire of Dwarkamai, the Ramakrishna Order a swan on
   the water, Gaudiya Vaishnavism the *khol*, and the Dattatreya tradition the audumbar tree with the cow and the four dogs.
+- **The words of a poster need no halo** (27 December 2026). The line above the title stands on plain ground, and the pictures
+  make room for it. *Twenty-five questions* and *The Ramayana in five days* had looked like a pair. Now one shows Venabai before
+  a large question mark, and the other Molla, seen from behind, who writes below five suns.
 - **A likeness is never altered.** Of saints who lived before photography, an existing picture may be used even if nobody knows who
   made it, as on the posters of Akka Mahadevi and Venabai.
 - **The collection on Navaratri goes through the nights in their order.** Its posters say the day before the kind, and those for the
   day after the nine nights say Dussehra. Wherever one of its stories names the festival, it leads to its night in the essay.
+- **Portraits in a text are large** (28 December 2026). They take turns at its right and its left, and the words run around
+  them, so everybody is met by their face. It is the photograph of *Sit with me* where there is one. A quotation beside a
+  portrait begins at the edge, as the text does, because in the middle its lines would jump where the portrait ends. A new
+  chapter waits until the portrait of the one before has ended. Who made a photograph stands in small lines below the text.
+  Whoever is met in many texts has another photograph in each, where we have them, as Anandamayi Ma does. Every text whose
+  people we have a good picture of shows them, and it never repeats the picture of its poster. The posters stay as they are.
+- **An echo is a hook, not an explanation** (28 December 2026). A few words are enough, like *Who is the child here?* The small
+  poster beside them says whose story it is. What happens in both is kept beside it in the file (`inFull`), for what may be made
+  of the echoes later. No page shows it.
+- **A quotation is one piece** (28 December 2026): the words, what they mean in English, and small below them who said them or
+  where they stand. A name or a source is never set as if it were the quotation. Where a saint's own words join a life, they do
+  not follow right on another quotation.
 - **No text begins with the line that stands above it.** Where the tagline came from the first sentence, that sentence goes.
 - **She is Venabai here,** though hindusaints.org still writes Vena Bai. The search knows both.
 - **The order in which texts are approved does not matter.** An approved one may lead to a draft. On the live site its words then
@@ -137,18 +186,44 @@ Decided by the team on 26 December 2026.
   (`tales-from-chinchwad`, page 8), the "strange illness" of `sri-upasani-maharaj`, the call for help in the text about
   `sri-sri-108-kishor-das-maharaj`, and names spelled in several ways on the pages of our posts. The mural at the end of the text
   about `sri-ballu-mama` is left out.
-- **Feedback opens beside the page it is about.** The speech bubble in the header stands on every saint, place, tradition,
-  story, film, essay, collection and pilgrimage, and *Contact us* in the footer opens the same form about nothing in
-  particular. Topics, fields and rules are those of hindusaints.org. Nobody is thanked for a note that did not arrive, and a
-  preview keeps notes to itself, because people try things there.
+
+Taken over from version 21 of the design, which the team sent on 27 December 2026.
+
+- **The Constellation of Saints and the Lotus Pond grow out of their pictures,** on Home and on *Experiences*. The night comes
+  forward until its stars are the faces of the saints, and the lotus opens until every petal is the lotus of one saint. It takes
+  four seconds, and whoever does anything is there at once. All other links open the two pages as they are.
+- **The night on Home is engraved** like the other hours: a red sun sinks into open waves, below golden leaves and a
+  constellation. The page of the constellation has the same night and the same waves.
+- **On that page a bar holds everything that can be done:** a step back, how to read the web, a surprise, a name to find, and the
+  way back to the beginning. On a phone the finder is a sign that opens. Unlike in the study, the sky opens with all lives at once,
+  as the team decided before.
+- **What can be done with a page stands in its opening:** *Share*, which is *Copy link* on a computer, *Feedback* and
+  *Instagram*. They are on every saint, place, tradition, story, film, essay, collection and pilgrimage. On a profile and on a
+  pilgrimage they are drawings, and each says its name when somebody points at it. The header has only the search.
+- **Instagram leads to the post a page grew out of,** and from a saint to the newest post about them. One that only names
+  somebody doesn't count, and without a post there is no sign. 252 of 271 saints have one. It is a way to the post and not a
+  source: our own posts are still not given as sources.
+- **Our posts open on the site** (28 December 2026). On a profile the cover of a post grows into all of its pages, and what was
+  written under it can be read to the end. The way to Instagram is one small sign beside it. `lib/captions.ts` leaves out what
+  makes sense only there, such as *Stay tuned for some reels!* The last page of four posts speaks of our own house and not of
+  the saint, so it stays out, and so does the one on the death of Radha Ma: her life tells of it in words the team has chosen
+  (`PAGES_LEFT_OUT` in `scripts/pull-archive.ts`). So do seven pages of six posts that tell what the lives leave out on purpose.
+  The words below two of these posts follow the lives, too (`wording.json`).
+- **On Windows the sheet for sharing stays closed.** In version 17 of the study, *Share* closed the browser of somebody who
+  tested it on a laptop, and nobody knows why. So a Windows laptop copies the address, even if it says that it is a tablet.
+- **Feedback opens beside the page it is about.** *Contact us* in the footer opens the same form about nothing in particular.
+  Topics, fields and rules are those of hindusaints.org, the words are new and approved (28 December 2026). On a computer the
+  fields are written in the size of the sentence above them. Nobody is thanked for a note that did not arrive, and a preview
+  keeps notes to itself, because people try things there, and says so.
+- **We are called Hindu Saints,** with two capitals, in titles and in a sentence. Beside our sign the second word leans:
+  Hindu *saints*.
 
 ## Open
 
 | Question | Today | Who |
 | --- | --- | --- |
-| Where notes go | The form is ready, and so is its way into the inbox of hindusaints.org, on the branch `codex/feedback-inbox`. IT releases it there, makes one key, gives it to both servers and sends one note as a test: four steps in `docs/deployment.md` of that branch. Until a build knows the address (`FEEDBACK_URL`), the live site offers no form, and *Contact us* leads to the one of hindusaints.org | IT, before the launch |
-| One sentence of the cookie notice | The team's new words of 26 December 2026: the random ID "is not a cookie, but like one it lets BhaktiHub measure repeat visits to public pages". hindusaints.org says less: "so BhaktiHub can measure repeat visits to public pages" | Whoever answers for privacy, before the launch |
-| Counting visits and errors | The cookie notice says that we count them without cookies. hindusaints.org does (`/api/telemetry` there), this site doesn't yet. Connect it for the launch, or take the words out | IT |
+| Going live | Both apps ran behind one address in a trial. IT releases the app with the CMS from the branch `codex/feedback-inbox`, starts this site beside it with one key they share, and tells the web server which paths go where ([going-live.md](going-live.md)). Until a build knows the inbox (`FEEDBACK_URL`), it offers no form | IT |
+| One sentence of the cookie notice | The team's new words of 26 December 2026: the random ID "is not a cookie, but like one it lets us measure repeat visits to public pages". hindusaints.org says less, and still names BhaktiHub: "so BhaktiHub can measure repeat visits to public pages". The team has approved it | Whoever answers for privacy, before the launch |
 | My Journey | Off, see above | Legal |
 
 A decision that is made moves up in this file. Rejected answers are not kept in the code.
@@ -170,12 +245,16 @@ A decision that is made moves up in this file. Rejected answers are not kept in 
 - **The pilgrimages have no shutter any more.** It stuttered on phones. Now the land passes by, and nothing in it is painted
   anew while somebody walks. The teal evening is a little darker below than in the study, so that the words on it can be read.
 - **Quotations at the end of a pilgrimage are whole there,** and nowhere cut to a line that fits.
+- **The great tree of the Ashtavinayak is smaller in a window that is nearly square,** so it keeps clear of the words. The study
+  made the words narrower, and then fewer of them were in sight.
+- **A story and an essay keep their way to sit with the saint** in the opening. The study has only *Share*, *Feedback* and
+  *Instagram* there.
 - **The fan of saints turns to the one a mouse rests on.** The editor tried two versions on 26 December 2026. In the other one the
   card rose where it was and opened with one click, but it did not show that there are more saints than can be seen. The one
   that turns asks for a little more: the card leaves the mouse, and whoever wants to open it follows it to the middle.
 - **With a mouse in Safari the page bounces at its ends.** To keep them still, as everywhere else, would stop the wheel over
   every deck and landscape there (WebKit bug 281300). See `styles/base.css`.
-- **Nothing filters the wall of saints.** For 89 of 271 no tradition is recorded, so a filter would hide every third.
+- **Nothing filters the wall of saints.** For 63 of 271 no tradition is recorded, so a filter would hide every fourth.
   Search finds everybody, also by their other names.
 
 ## Technology
@@ -191,15 +270,11 @@ A decision that is made moves up in this file. Rejected answers are not kept in 
    the archive only. Texts of drafts never reach the live stage. Their pictures do: `public/art/` is part of every build, and whoever knows
    a name can open one. Take out what has not been approved.
 2. The team answers the open questions above.
-3. Until the two admins come together, what editors change on the live site reaches this one with `npm run content:pull`.
-4. **What the law asks for.** The footer has the live site's imprint and privacy policy, and the cookie notice with *Cookie
-   settings*. Two of its sentences are open, see above. The feedback form asks for a yes to the privacy policy, and needs its
-   way to the inbox, see above: when this site takes over the address, the old form is gone.
-5. Old addresses: `/saints/…`, `/places/…`, `/traditions/…`, `/map` and `/about` are the same here, and `next.config.ts`
-   redirects the ones that changed.
-6. Pictures of the archive (`/media/…`) are files of the live site, which this site passes on. Before it takes over the
-   address, `MEDIA_ORIGIN` has to say where those files are then, or they have to lie in `public/media/`.
-7. Hosting: a Node server with `npm run build && npm start`, or a container.
-8. The server makes every size of a picture when somebody first asks for it, and then keeps it in `.next/cache/images`. That
+3. **What the law asks for.** The footer has the live site's imprint and privacy policy, and the cookie notice with *Cookie
+   settings*. One of its sentences is open, see above. The feedback form asks for a yes to the privacy policy.
+4. IT follows [going-live.md](going-live.md).
+5. Old addresses: `/saints/…`, `/places/…`, `/traditions/…`, `/map` and `/about` are the same here, and `content/moved.json`
+   and `next.config.ts` lead on from the ones that changed. A search somebody has saved leads to the new search.
+6. The server makes every size of a picture when somebody first asks for it, and then keeps it in `.next/cache/images`. That
    takes a moment, so keep this folder from one release to the next, and open the main pages once on a phone and a laptop
    before visitors do.

@@ -4,7 +4,7 @@ title: "The feast *for two worlds*"
 subtitle: "Ramnath Baba fed hundreds of sadhus from two tiny pots. Then he asked for a hundred more plates."
 form: read
 ground: vermilion
-picture: /art/posters/stories/the-feast-for-two-worlds.webp
+picture: /art/posters/stories/the-feast-for-two-worlds-2.webp
 saints: [sri-yogiraj-dr-ramnath-aghori-baba]
 about: Ramnath Aghori Baba
 places: [varanasi]

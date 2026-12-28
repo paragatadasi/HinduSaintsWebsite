@@ -41,3 +41,30 @@
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
+
+/* Beside a film there is less room, for all of it. */
+@media (width >= 720px) {
+  .poster.beside {
+    width: 62cqw;
+  }
+
+  .around.beside {
+    --size-thumb: var(--size-medallion);
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 14em), 1fr));
+  }
+
+  /* Who is in it stands on the left, and the two others below each other on the right. */
+  .around.beside:has(> :nth-child(3)) {
+    grid-template-rows: auto 1fr;
+  }
+
+  .around.beside > :first-child:nth-last-child(3) {
+    grid-row: span 2;
+  }
+}
+
+@media (width >= 1080px) {
+  .poster.beside {
+    width: calc((100cqw + var(--gutter) - 2 * var(--gap-cards)) / 2.3);
+  }
+}

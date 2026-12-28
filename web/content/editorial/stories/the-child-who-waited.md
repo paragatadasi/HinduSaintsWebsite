@@ -4,7 +4,7 @@ title: "The child *who waited*"
 subtitle: "A child was told to feed Krishna before she ate, so she cooked for Him and waited."
 form: read
 ground: celadon
-picture: /art/posters/stories/karmabais-khichari.webp
+picture: /art/posters/stories/the-child-who-waited.webp
 saints: [sri-karmabai-of-kalwa]
 places: [rajasthan]
 posted: 2026-05-31
@@ -13,6 +13,8 @@ source:
   href: "https://www.instagram.com/p/DY_alxOjEVc/"
   note: From the carousel, slides 2–5, lightly edited
 ---
+
+![Karmabai](saint:sri-karmabai-of-kalwa)
 
 Karmabai was born in the village of Kalwa in Rajasthan, and her father was a devotee of Krishna. When she was a child, he told her that she should always first offer *bhog* (food) to Lord Krishna before eating. When he left for a trip, he entrusted her with offering the food herself.
 

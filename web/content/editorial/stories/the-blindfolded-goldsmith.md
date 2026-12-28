@@ -4,7 +4,7 @@ title: "The blindfolded *goldsmith*"
 subtitle: "Narahari agreed to make an ornament for Vitthala, as long as he never had to look at Him."
 form: read
 ground: indigo
-picture: /art/posters/stories/the-blindfolded-goldsmith.webp
+picture: /art/posters/stories/the-blindfolded-goldsmith-2.webp
 saints: [sri-narahari-sonar-maharaj]
 places: [pandharpur]
 traditions: [varkari]
@@ -14,6 +14,8 @@ source:
   href: "https://www.instagram.com/p/DTE_QRijEKO/"
   note: From the carousel, slides 3–7, lightly edited
 ---
+
+![Narahari Sonar](saint:sri-narahari-sonar-maharaj)
 
 While Pandharpur, the sacred town of Lord Vitthala, echoed with the chants of “Vitthala, Vitthala,” the goldsmith Narahari’s heart resounded only with “Namah Shivaya.”
 

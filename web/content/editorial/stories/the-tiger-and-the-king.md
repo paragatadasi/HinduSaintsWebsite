@@ -1,20 +1,23 @@
 ---
-status: draft
+status: published
 title: "The tiger *and the king*"
 subtitle: "The hunters followed a frightened tiger through the forest, all the way to a yogi’s hermitage."
 form: read
 ground: forest
-picture: /art/posters/stories/the-tiger-and-the-king.webp
+picture: /art/posters/stories/the-tiger-and-the-king-2.webp
 posted: 2026-08-20
 saints: [sri-tailanga-swami]
 places: [nepal]
+traditions: [avadhoot-sampradaya]
 source:
   title: Hindu Saints, 20 August 2026
   href: "https://www.instagram.com/p/DcQ7ue5jTlN/"
   note: From the carousel, lightly edited
 ---
 
-[Trailanga Swami](/saints/sri-tailanga-swami) (1607–1887) was a legendary Hindu yogi and mystic, known as the “Walking Shiva of Varanasi.”
+![Trailanga Swami](saint:sri-tailanga-swami)
+
+[Trailanga Swami](/saints/sri-tailanga-swami) was a legendary Hindu yogi and mystic, known as the “Walking Shiva of Varanasi.”
 
 He spent much of his extraordinarily long life in silence, often naked, wandering the ghats of [Kashi](/places/varanasi).
 

@@ -10,10 +10,16 @@
   animation: leave var(--slow) 5s forwards;
 }
 
-@media (width < 720px) {
+.high {
+  top: calc(var(--height-header) + var(--space-4));
+  bottom: auto;
+}
+
+/* Beside a film the corner on the right is always free. */
+@media (width >= 720px) {
   .high {
-    top: calc(var(--height-header) + var(--space-4));
-    bottom: auto;
+    right: var(--space-4);
+    left: auto;
   }
 }
 

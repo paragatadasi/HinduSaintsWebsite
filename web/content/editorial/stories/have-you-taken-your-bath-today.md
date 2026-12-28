@@ -1,10 +1,10 @@
 ---
-status: draft
+status: published
 title: "Have you taken *your bath today?*"
 subtitle: A devotee was seriously ill. The saint took him to the Ganges and gave him an almost impossible instruction.
 form: read
 ground: sky
-picture: /art/posters/stories/have-you-taken-your-bath-today.webp
+picture: /art/posters/stories/have-you-taken-your-bath-today-2.webp
 posted: 2026-09-13
 saints: [sri-radha-raman-charan-das]
 traditions: [gaudiya-vaishnava]
@@ -12,7 +12,12 @@ source:
   title: Hindu Saints, 13 September 2026
   href: "https://www.instagram.com/p/DdN41cNG3pl/"
   note: The carousel, lightly edited
+sources:
+  - title: The Life of Love
+    by: O.B.L. Kapoor
 ---
+
+![Radharamana Charan Das](saint:sri-radha-raman-charan-das)
 
 [Radharamana Charan Das](/saints/sri-radha-raman-charan-das), affectionately known as Baba Mahashaya, was a Bengali Vaishnava saint who lived the teachings of Chaitanya Mahaprabhu.
 

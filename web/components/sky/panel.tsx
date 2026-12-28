@@ -1,5 +1,5 @@
 import type { Route } from "next";
-import { useId, type ReactNode } from "react";
+import { useId, type ComponentProps, type ReactNode } from "react";
 import { Action } from "@/components/actions/action";
 import { Chosen } from "@/components/frame/chosen";
 import { Credit } from "@/components/pictures/credit";
@@ -22,24 +22,28 @@ export type Told = Face & {
   about?: string;
 };
 
-type PanelProps = {
-  children: ReactNode;
+type WaysProps = Pick<ComponentProps<typeof Action>, "tone"> & {
   /** Absent where somebody has not gone anywhere yet. */
   onBack?: () => void;
   onKey: () => void;
   onSurprise: () => void;
 };
 
-/** What stands beside the sky, whoever is in it: the words, and always at the same place the ways back and on. */
-export function Panel({ children, onBack, onKey, onSurprise }: PanelProps) {
+/** The ways back and on, whoever is in the sky. */
+export const Ways = ({ tone, onBack, onKey, onSurprise }: WaysProps) => (
+  <>
+    <Action arrow="left" tone={tone} disabled={!onBack} onClick={onBack}>Back</Action>
+    <Action tone={tone} onClick={onKey}>How to read the web</Action>
+    <Action tone={tone} onClick={onSurprise}>Surprise me</Action>
+  </>
+);
+
+/** What stands beside the sky: the words, and always at the same place the ways back and on. Where there is a bar above the sky, a wide screen has them there. */
+export function Panel({ children, bar, ...ways }: WaysProps & { children: ReactNode; bar: boolean }) {
   return (
     <div className={styles.panel}>
       {children}
-      <div className={styles.foot}>
-        <Action arrow="left" tone="accent" disabled={!onBack} onClick={onBack}>Back</Action>
-        <Action tone="accent" onClick={onKey}>How to read the web</Action>
-        <Action tone="accent" onClick={onSurprise}>Surprise me</Action>
-      </div>
+      <div className={styles.foot} data-bar={bar || undefined}><Ways tone="accent" {...ways} /></div>
     </div>
   );
 }

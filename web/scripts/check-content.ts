@@ -5,13 +5,15 @@
 import { existsSync } from "node:fs";
 import path from "node:path";
 import sharp from "sharp";
+import moved from "../content/moved.json";
 import { chaptersOf } from "../lib/design/anchors";
 import { choices } from "../lib/design/choices";
 import { fillsPoster } from "../lib/design/framing";
 import { buildLibrary } from "../lib/library/build";
 import { readShelves } from "../lib/library/files";
 import { isLarge, LEAST } from "../lib/library/sitting";
-import { fits } from "../lib/library/wording";
+import { portraitsIn } from "../lib/library/text";
+import { fits, fitsBelow } from "../lib/library/wording";
 import { toName } from "../lib/sources";
 
 type Status = "draft" | "published";
@@ -52,6 +54,13 @@ function addressesOn(stage: "preview" | "live") {
 }
 const addresses = { draft: addressesOn("preview"), published: addressesOn("live") };
 
+for (const [kind, list] of Object.entries(moved)) {
+  for (const [old, now] of Object.entries(list)) {
+    if (now && !addresses.published.has(`/${kind}/${now}`)) problems.push(`moved.json: /${kind}/${old} leads to /${kind}/${now}, and nothing lives there`);
+    if (addresses.draft.has(`/${kind}/${old}`)) problems.push(`moved.json: /${kind}/${old} has a page again, and nobody can open it`);
+  }
+}
+
 const known = (file: string, list: string[] | undefined, shelf: Set<string>, what: string) => {
   for (const slug of list ?? []) if (!shelf.has(slug)) problems.push(`${file}: no ${what} "${slug}"`);
 };
@@ -78,8 +87,8 @@ const contacts = (file: string, words = "") => {
 const text = (file: string, body: string, status: Status) => {
   contacts(file, body);
   linked(file, [...body.matchAll(/(?<!!)\[[^\]]*\]\((\/[^)\s]*)\)/g)].map((match) => match[1]), status);
-  known(file, [...body.matchAll(/!\[[^\]]*\]\(saint:([^)\s]+)\)/g)].map((match) => match[1]), saints, "saint");
-  picture(file, ...[...body.matchAll(/!\[[^\]]*\]\((\/art\/[^)\s]+)\)/g)].map((match) => match[1]));
+  known(file, portraitsIn(body).map(({ slug }) => slug), saints, "saint");
+  picture(file, ...portraitsIn(body).map((portrait) => portrait.picture), ...[...body.matchAll(/!\[[^\]]*\]\((\/art\/[^)\s]+)\)/g)].map((match) => match[1]));
   if (/<\/?[a-z][^>]*>/i.test(body)) problems.push(`${file}: HTML in the text. Use Markdown`);
   if (/\[[^\]]*~[^\]]*\]/.test(body) || /^[#>@%][^#>\s]/m.test(body)) problems.push(`${file}: markup of the design study is left in the text`);
 };
@@ -111,6 +120,7 @@ for (const [folder, notes] of [["stories", editorial.stories], ["collections", e
     const file = `editorial/${folder}/${note.slug}`;
     people(file, note); picture(file, note.picture); text(file, note.body, note.status);
     if ("echoes" in note) linked(file, note.echoes);
+    if ("insteadOf" in note) known(file, note.insteadOf, traditions, "tradition");
     if ("essays" in note) known(file, note.essays, slugs(editorial.journal), "essay");
     if ("pilgrimage" in note && note.pilgrimage) known(file, [note.pilgrimage], slugs(editorial.pilgrimages), "pilgrimage");
     if ("stories" in note) known(file, note.stories, slugs(editorial.stories), "story");
@@ -126,6 +136,12 @@ for (const [folder, notes] of [["stories", editorial.stories], ["collections", e
 linked("namesakes.json", Object.keys(namesakes));
 for (const [address, others] of Object.entries(namesakes)) known(`namesakes.json ${address}`, Object.keys(others), saints, "saint");
 for (const change of wording) {
+  if ("post" in change) {
+    const file = `editorial/wording ${change.post}`, post = archive.posts.find(({ id }) => id === change.post);
+    contacts(file, change.to);
+    if (!post || !fitsBelow(post, change)) problems.push(`${file}: is out of date. No post of the archive says “${change.from.trim().slice(0, 60)}” exactly once in its caption. Take the entry out, or write it anew`);
+    continue;
+  }
   const file = `editorial/wording ${change.saint}`, saint = archive.saints.find(({ slug }) => slug === change.saint);
   known(file, [change.saint], published, "published saint"); contacts(file, change.to);
   if (saint && !fits(saint, change)) problems.push(`${file}: is out of date. The ${change.in === "everywhere" ? "name" : change.in} on hindusaints.org no longer says “${change.from.trim().slice(0, 60)}”, or says it twice, so the site shows it as it is. Take the entry out, or write it anew`);

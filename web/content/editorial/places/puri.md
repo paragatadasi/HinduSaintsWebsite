@@ -5,7 +5,7 @@ region: Odisha
 picture: /art/prints/puri-2.webp
 ground: ochre
 summary: Puri is the town of Jagannath, the Lord of the Universe, on the Bay of Bengal. Of the four great places of pilgrimage in the four directions of India, it is the one in the east.
-saints: [sri-kuladananda-brahmachari, sri-vijay-krishna-goswami, sri-yogmaya-devi, sri-chaitanya-mahaprabhu, sri-haridas-thakur, sri-sitaramdas-omkarnath]
+saints: [sri-kuladananda-brahmachari, sri-vijay-krishna-goswami, sri-chaitanya-mahaprabhu, sri-haridas-thakur, sri-sitaramdas-omkarnath]
 traditions: [gaudiya-vaishnava]
 sources:
   - title: Hindu Saints, 25 July 2026

@@ -4,14 +4,17 @@ title: "Like Shiva *and Parvati*"
 subtitle: Every day the couple went into a room that no one else could enter. Out of curiosity, a woman peeped inside.
 form: read
 ground: petrol
-picture: /art/posters/stories/like-shiva-and-parvati.webp
+picture: /art/posters/stories/like-shiva-and-parvati-2.webp
 posted: 2026-08-07
 saints: [sri-yogmaya-devi, sri-vijay-krishna-goswami]
+traditions: [vijay-krishna-goswami]
 source:
   title: Hindu Saints, 7 August 2026
   href: "https://www.instagram.com/p/DbvVg8DDVXP/"
   note: The carousel, lightly edited
 ---
+
+![Vijay Krishna Goswami](saint:sri-vijay-krishna-goswami)
 
 [Yogmaya Devi](/saints/sri-yogmaya-devi) was married to the saint [Vijay Krishna Goswami](/saints/sri-vijay-krishna-goswami), known as Gosaiji. She saw her husband as Guru and Deity, and she worshipped him daily.
 

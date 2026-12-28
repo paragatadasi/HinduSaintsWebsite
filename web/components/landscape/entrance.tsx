@@ -13,7 +13,7 @@ import { Breeze } from "./breeze";
 import { Enter } from "./enter";
 import styles from "./entrance.module.css";
 import { Land } from "./land";
-import { Cuts, Orb, Stars } from "./marks";
+import { Cuts, Night, Orb, Stars } from "./marks";
 
 /**
  * The way into an experience from a page about something else: its painted land as wide as the page, with its name, a line and
@@ -41,9 +41,10 @@ const BESIDE: Record<(typeof HOURS)[number], string | undefined> = { ashtavinaya
 /** One hour of the painted day. Everything has its place in the stylesheet, so nothing is measured and nothing jumps. */
 async function Hour({ of: name }: { of: (typeof HOURS)[number] }) {
   const { layers, sky: [high, low], orb, sun } = sceneAt(name);
-  const pictures = await Promise.all(layers.map(({ src }) => getArt(src)));
+  const [night, ...pictures] = await Promise.all([getArt("/art/sky/night.webp"), ...layers.map(({ src }) => getArt(src))]);
   return (
     <Breeze className={clsx(styles.land, name === "constellation" && styles.night)} style={vars({ "--above": high, "--below": low, ...placed(sunStandsAt(sun, true), sunStandsAt(sun, false)) })}>
+      {name === "constellation" && <Night of={night} />}
       <Cuts />
       {name === "constellation" && <Stars />}
       <Orb ink={orb} />

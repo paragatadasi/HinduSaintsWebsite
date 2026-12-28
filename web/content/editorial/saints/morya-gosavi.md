@@ -4,13 +4,14 @@ name: Morya Gosavi
 alsoKnownAs: [Moraya, Moroba Gosavi]
 summary: "Morya Gosavi made a monthly pilgrimage to the temple of Mayureshwar until Ganesh manifested a new murti for him to take to Chinchwad. It was at Mayureshwar, too, that the Ram-bhakt Samarth Ramdas was so moved by the form of Ganesh that he wrote the famous *Sukhkarta Dukhharta* arati."
 portrait: /art/portraits/morya-gosavi.webp
-places: [morgaon]
+places: [morgaon, chinchwad]
 traditions: [ganapatyas]
 lifeTitle: "His *life*"
 source:
   title: Hindu Saints, 16 September 2026
   href: https://www.instagram.com/p/DdWVYCRlsa-/
   note: The life is from this carousel, lightly edited, the summary from the one of 17 September
+post: source
 ---
 
 ## A Child from Ganesha

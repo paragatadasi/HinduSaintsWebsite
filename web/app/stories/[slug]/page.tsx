@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { InvitesFeedback } from "@/components/feedback/invites-feedback";
 import { Remember } from "@/components/frame/remember";
 import { Around } from "@/components/shelves/around";
 import { DraftMark } from "@/components/states/draft-mark";
@@ -18,7 +17,7 @@ export async function generateMetadata({ params }: PageProps<"/stories/[slug]">)
   const story = await getStory((await params).slug);
   if (!story) return {};
   const { title, opening, picture } = story;
-  return { title: plain(title), description: opening, openGraph: shared(picture) };
+  return { title: plain(title), description: opening, openGraph: await shared(picture) };
 }
 
 /** A poster promises "Read" or "Watch", and this is where the promise is kept. */
@@ -27,9 +26,7 @@ export default async function StoryPage({ params }: PageProps<"/stories/[slug]">
   if (!story) notFound();
   return (
     <>
-      {story.film ? <ToWatch story={story} film={story.film} /> : <ToRead story={story} />}
-      <Around of={story} />
-      <InvitesFeedback href={story.href} />
+      {story.film ? <ToWatch story={story} film={story.film} /> : <><ToRead story={story} /><Around of={story} /></>}
       <Remember reading={story.href} />
       {story.draft && <DraftMark high={Boolean(story.film)} />}
     </>

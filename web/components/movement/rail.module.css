@@ -10,9 +10,9 @@
   display: none;
 }
 
-/* It begins below its title and goes on to both edges of the screen. --edge is how far they are from the text. */
+/* It begins below its title and goes on to both edges of the screen. --edge is how far they are from the text. A column says how far its own are: --to-edge. */
 .rail {
-  --edge: calc((100vw - 100cqw) / 2);
+  --edge: var(--to-edge, calc((100vw - 100cqw) / 2));
   display: flex;
   gap: var(--gap-cards);
   overflow-x: auto;

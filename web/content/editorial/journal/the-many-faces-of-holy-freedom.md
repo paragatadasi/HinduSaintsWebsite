@@ -1,20 +1,18 @@
 ---
-status: draft
+status: published
 title: "The many faces *of holy freedom*"
 about: Avadhoots
-opening: "Across different traditions, different flavors of liberation are honored."
+opening: At the heights of realization, religious and social boundaries dissolve. Some great souls still respect norms in service of their missions. Others…
 ground: indigo
-picture: /art/posters/essays/the-many-faces-of-holy-freedom.webp
+picture: /art/posters/essays/the-many-faces-of-holy-freedom-2.webp
 posted: 2026-08-17
 saints: [dattatreya-girnar, sri-meher-baba, sri-avadhoota-sri-agni-baba-garu, sri-mayamma]
-traditions: [datta-sampradaya, nath-sampradaya]
+traditions: [avadhoot-sampradaya, datta-sampradaya, nath-sampradaya]
 source:
   title: Hindu Saints, 17 and 18 August 2026
   href: "https://www.instagram.com/p/DcJWWvMjZod/"
   note: Two carousels, lightly edited
 ---
-
-At the heights of realization, religious and social boundaries dissolve. Some great souls still respect norms in service of their missions. Others…
 
 An avadhoot is a highly realized person who has gone “beyond” ordinary social and religious conventions.
 

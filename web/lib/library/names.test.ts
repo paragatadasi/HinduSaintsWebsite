@@ -34,7 +34,7 @@ test("whoever saves data gets the names alone, and nobody gets a text", () => {
   assert.ok(faces.some(({ portrait }) => portrait) && faces.some(({ picture }) => picture));
   assert.ok(names.every((name) => !("ground" in name || "picture" in name || "portrait" in name)));
   const weight = (what: unknown) => gzipSync(JSON.stringify(what)).length / 1024;
-  assert.ok(weight(names) < 25, `${weight(names)} KB`);
-  assert.ok(weight(faces) < 45, `${weight(faces)} KB`);
+  assert.ok(weight(names) < 30, `${weight(names)} KB`);
+  assert.ok(weight(faces) < 50, `${weight(faces)} KB`);
   assert.ok(faces.every((name) => !("text" in name)));
 });

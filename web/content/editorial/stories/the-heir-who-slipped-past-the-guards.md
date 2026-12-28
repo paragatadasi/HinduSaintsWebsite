@@ -1,10 +1,10 @@
 ---
-status: draft
+status: published
 title: "The heir who slipped *past the guards*"
 subtitle: "How Raghunatha Dasa Goswami left a life of wealth for Puri, and Puri for Vraj."
 form: read
 ground: rose
-picture: /art/posters/stories/the-heir-who-slipped-past-the-guards.webp
+picture: /art/posters/stories/the-heir-who-slipped-past-the-guards-2.webp
 slides: /art/slides/the-heir-who-slipped-past-the-guards
 posted: 2026-09-06
 saints: [raghunatha-dasa-goswami, sri-chaitanya-mahaprabhu]
@@ -17,6 +17,8 @@ source:
 ---
 
 Born into immense wealth, Raghunatha Dasa Goswami wanted none of it. His parents tried everything — comfort, marriage, responsibility — and when that failed, they hired guards to stop him from leaving. Raghunatha played along, waited, and when the watch finally relaxed, he slipped out.
+
+![Sri Chaitanya Mahaprabhu](saint:sri-chaitanya-mahaprabhu)
 
 He walked twelve days through forest, barely eating, until he reached Jagannath Puri, where he finally met [Chaitanya Mahaprabhu](/saints/sri-chaitanya-mahaprabhu). When his father sent him money, he refused.
 

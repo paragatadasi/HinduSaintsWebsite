@@ -3,6 +3,7 @@
 import clsx from "clsx";
 import { useEffect, useMemo, useState, type KeyboardEvent, type PointerEvent } from "react";
 import { Medallion } from "@/components/pictures/medallion";
+import { Morph } from "@/components/pictures/morph";
 import { vars } from "@/lib/design/vars";
 import type { Circle, Ground, Portrait, Relation, RelationKind } from "@/lib/library/records";
 import { arrange, GROWN, HANG, LARGER, LINE, nextIn, TO_NAME, WIDE, type Arranged, type Place, type Scene, type Shape } from "./arrange";
@@ -29,6 +30,10 @@ type Props = {
   circles: Circle[];
   /** The id of the words about the arrow keys. */
   hint: string;
+  /** On a saint's page: that saint. Their portrait is on the page already. Everybody else's page grows out of their face. */
+  home?: string;
+  /** Where somebody comes to who chooses the one in the middle once more: "Meet Kabir". Absent for somebody without a page. */
+  onwards?: string;
   onChoose: (slug: string) => void;
   className?: string;
 };
@@ -40,7 +45,7 @@ const ARROWS: Record<string, [number, number]> = { ArrowRight: [1, 0], ArrowLeft
  * and overview.ts. This only draws it, and moves it when somebody else comes into the middle. The red sun goes along, and
  * so does its light on the water.
  */
-export function Sky({ scene, shape, arranged, all, people, relations, circles, hint, onChoose, className }: Props) {
+export function Sky({ scene, shape, arranged, all, people, relations, circles, hint, home, onwards, onChoose, className }: Props) {
   const { middle, before, ties, nameOf } = scene;
   const { places, height } = useMemo(() => (middle ? (arranged ?? arrange({ ...scene, middle }, shape)) : all!), [arranged, all, middle, scene, shape]);
   const [pointed, setPointed] = useState<string>();
@@ -71,7 +76,7 @@ export function Sky({ scene, shape, arranged, all, people, relations, circles, h
 
   /** What is read aloud after a name, because the threads cannot be. */
   const bond = ({ slug }: Place) => {
-    if (slug === middle) return "in the middle";
+    if (slug === middle) return `in the middle${onwards ? `. ${onwards}` : ""}`;
     const from = middle && wayBetween(ties, slug, middle);
     if (!middle || !from) return "";
     if (from.length === 2) return bondWith(ties.get(slug)!.get(middle)!, slug, nameOf(middle));
@@ -99,7 +104,7 @@ export function Sky({ scene, shape, arranged, all, people, relations, circles, h
     <>
       <div className={clsx(styles.sky, className)} style={vars({ "--high": height, "--type": shape.type, "--largest": GROWN * shape.faces[0], "--larger": LARGER, "--line-height": LINE, "--to-name": TO_NAME, "--whose": WHOSE })}>
         <div className={styles.stage} data-moved={hasMoved || undefined} data-looking={Boolean(seen) || undefined} style={vars({ "--shift-x": shift[0], "--shift-y": shift[1] })}>
-          <svg className={styles.threads} viewBox="0 0 100 100" aria-hidden="true">
+          <svg className={styles.threads} viewBox="0 0 100 100" data-threads aria-hidden="true">
             {all && (
               <g className={styles.everybody} data-gone={Boolean(middle) || undefined}>
                 <Everybody all={all} relations={relations} />
@@ -130,6 +135,7 @@ export function Sky({ scene, shape, arranged, all, people, relations, circles, h
               const { label, portrait } = people.get(slug)!;
               const stands = circles.find((other) => other.slug === place.circle);
               const star = cameFrom[slug];
+              const face = <Medallion portrait={portrait} name={label} ground="night" size="100%" seen={SEEN[outside ? 2 : step ? 1 : 0]} />;
               return (
                 <li key={slug} className={styles.place} data-step={step} data-sun={sun || undefined} data-named={Boolean(name)} data-outside={outside && (middle && ties.get(slug)!.has(middle) ? "near" : "far")} data-lit={(way && way.includes(slug)) || beyond.includes(slug) || undefined} data-new={isNew(slug) || undefined} data-star={Boolean(star) || (!middle && isGone(slug)) || undefined} inert={isGone(slug)} style={vars({ "--x": x, "--y": y, "--size": size, "--reach": reach, "--above": above ? 1 : 0, ...(star && { "--shift-x": x - star[0], "--shift-y": y - star[1] }) })}>
                   <button
@@ -147,15 +153,16 @@ export function Sky({ scene, shape, arranged, all, people, relations, circles, h
                       if (currentTarget.matches(":focus-visible")) setPointed(slug);
                     }}
                     onBlur={() => setPointed(undefined)}
-                    // Only a pointer that moves means somebody. Faces also come to rest below one that does not, and a finger moves the page.
-                    onPointerMove={({ pointerType }: PointerEvent) => pointerType !== "touch" && setPointed(slug)}
+                    // Only a pointer that moves means somebody. Faces also come to rest below one that does not, and the browser says that it moved by nothing. A finger moves the page.
+                    onPointerMove={({ pointerType, movementX, movementY }: PointerEvent) => pointerType !== "touch" && (movementX || movementY) && setPointed(slug)}
                     onPointerLeave={({ pointerType }: PointerEvent) => pointerType !== "touch" && setPointed(undefined)}
                   >
-                    <span className={styles.disc} data-ring={ring || undefined}>
+                    <span className={styles.disc} data-disc data-ring={ring || undefined}>
                       <Sun />
-                      <Medallion portrait={portrait} name={label} ground="night" size="100%" seen={SEEN[outside ? 2 : step ? 1 : 0]} />
+                      {/* Two skies are sent, and a page that opens answers to both names (components/pictures/morph.tsx). */}
+                      {slug === home ? face : <Morph of={shape === WIDE ? "fan" : "saint"} slug={slug}>{face}</Morph>}
                     </span>
-                    <span key={[stands ? "circle" : step ? "around" : "middle", above, ...(name ?? [])].join()} className={styles.name}>
+                    <span key={[stands ? "circle" : step ? "around" : "middle", above, ...(name ?? [])].join()} className={styles.name} data-name>
                       {(name ?? [label]).map((line, index) => <span key={line} className={styles.line}>{index > 0 && " "}{line}</span>)}
                       {stands && stands.title !== label && <span className={styles.whose}> {label}</span>}
                       <span className="unseen">, {stands ? `${stands.saints.length} lives` : bond(place)}</span>
@@ -167,6 +174,7 @@ export function Sky({ scene, shape, arranged, all, people, relations, circles, h
                       <span className="type-small quiet">{inShort(place)}</span>
                     </span>
                   )}
+                  {slug === middle && slug === pointed && onwards && <span className={clsx("type-action", styles.slip, styles.onwards)} data-ground="paper" data-below={!above || undefined} aria-hidden="true">{onwards}</span>}
                 </li>
               );
             })}

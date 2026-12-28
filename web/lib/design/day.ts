@@ -40,6 +40,8 @@ export function lightAt(when: number) {
     // Before that it is below the horizon. On a phone the sky is taller than its way, so daylight has to put it out.
     moonlight: hour < MOON[0][0] ? 0 : ease(3.7, 3.5, hour),
     night,
+    /** The engraved night of the Constellation, once the sky is as dark as that. It lies behind the stars. */
+    dark: ease(2.5, 2.98, hour) * ease(3.42, 3.02, hour),
     cuts: 0.62 - 0.5 * night,
     birds: clamp(1 - night * 1.4),
     /** The way of the light on the water belongs to the sun by day, and to the red sun at night. */

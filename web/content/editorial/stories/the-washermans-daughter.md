@@ -4,7 +4,7 @@ title: "The washerman’s *daughter*"
 subtitle: "A king poured away the blessing he had begged for, and someone else received it."
 form: read
 ground: sky
-picture: /art/posters/stories/the-washermans-daughter.webp
+picture: /art/posters/stories/the-washermans-daughter-2.webp
 saints: [sri-ravidas]
 posted: 2026-02-11
 source:
@@ -12,6 +12,8 @@ source:
   href: "https://www.instagram.com/p/DUm18nHDJ0w/"
   note: From the carousel, slides 8–10, lightly edited
 ---
+
+![Ravidas](saint:sri-ravidas)
 
 Once, a king named Pipa snuck into Ravidas’s hut — he had heard of Ravidas’s greatness, but he was embarrassed to be seen learning from a cobbler.
 

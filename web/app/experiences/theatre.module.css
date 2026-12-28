@@ -15,6 +15,12 @@
   margin-top: calc(-1 * var(--space-5));
 }
 
+/* What is seen through an arch without a scene of its own. */
+.print {
+  position: absolute;
+  inset: 0;
+}
+
 /* Paper, folded flat until somebody comes, with the words set below it. Whoever comes back finds all of it standing. */
 .doors:not([data-standing]) > li > a > :first-child > :first-child {
   animation: rise 1.1s var(--settle) calc(var(--place) * 0.07s) backwards;

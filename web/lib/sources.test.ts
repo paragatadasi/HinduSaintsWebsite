@@ -15,9 +15,11 @@ test("our own posts are not given as a source, and a work quoted in one keeps it
 });
 
 test("whoever made the picture is named last, with a word that says so", () => {
-  const book = { title: "Sri Sai Satcharita, chapter 4" };
-  assert.deepEqual(sourcesOf({ sources: [book], picture }), [book]);
-  assert.deepEqual(sourcesOf({ sources: [book], picture: { ...picture, credit: "Pencil drawing", origin: "https://example.org/" } }).at(-1), { part: "Picture", title: "Pencil drawing", href: "https://example.org/" });
+  const book = { title: "Sri Sai Satcharita, chapter 4" }, drawn = { ...picture, credit: "Pencil drawing", origin: "https://example.org/" }, text = { saints: {} };
+  assert.deepEqual(sourcesOf({ sources: [book], picture, text }), [book]);
+  assert.deepEqual(sourcesOf({ sources: [book], picture: drawn, text }).at(-1), { part: "Picture", title: "Pencil drawing", href: "https://example.org/" });
+  const saints = { baba: { name: "Baba", portrait: drawn }, shama: { name: "Shama", portrait: picture }, chandra: { name: "Chandra" } };
+  assert.deepEqual(sourcesOf({ sources: [], picture, text: { saints } }), [{ part: "Portrait of Baba", title: "Pencil drawing", href: "https://example.org/" }]);
 });
 
 test("two sources are two lines, unless there is a lot to say about one of them", () => {
@@ -26,4 +28,5 @@ test("two sources are two lines, unless there is a lot to say about one of them"
   assert.equal(areListed([one, { ...two, note: "Slide 2" }]), false);
   assert.equal(areListed([one, { ...two, note: "What the book tells. ".repeat(20) }]), true);
   assert.equal(areListed([one, two, three]), true);
+  assert.equal(areListed([one, two, ...["Picture", "Portrait of Baba", "Photograph in Sit with me"].map((part) => ({ ...three, part }))]), false);
 });

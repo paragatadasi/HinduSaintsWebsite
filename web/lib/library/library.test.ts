@@ -5,7 +5,7 @@ import { labelOf } from "@/lib/design/names";
 import { buildLibrary, gatheringOf, profileOf, waitingIn } from "./build";
 import { readShelves } from "./files";
 import { ArchiveSaint } from "./schema";
-import { inAlphabet } from "./text";
+import { inAlphabet, portraitsIn } from "./text";
 
 const { archive, editorial, art } = readShelves();
 const live = buildLibrary(false);
@@ -72,6 +72,13 @@ test("no page gives a post or a page of our own as a source", () => {
   assert.deepEqual(named.filter(({ title, href = "" }) => href.includes("instagram.com") || title.includes("Hindu Saints")), []);
 });
 
+test("a portrait in a text is the photograph of Sit with me, or the picture the text has chosen", () => {
+  const { stories, essays, saints, sittings } = buildLibrary(true);
+  const shown = [...stories.values(), ...essays.values()].flatMap(({ text }) => portraitsIn(text.markdown).map(({ slug, picture }) => ({ slug, picture, portrait: text.saints[slug]?.portrait })));
+  assert.ok(shown.length > 60 && shown.some(({ picture }) => picture));
+  for (const { slug, picture, portrait } of shown) assert.equal(portrait?.src, picture ?? sittings.get(slug)?.photograph.src ?? saints.get(slug)?.portrait?.src, slug);
+});
+
 test("the longer text of a place waits until somebody has approved it, on the preview as well", () => {
   const { places } = buildLibrary(true);
   for (const { slug, status } of editorial.places) assert.ok(status === "published" || !places.get(slug)!.text, slug);
@@ -84,6 +91,19 @@ test("a place leads to the traditions named for it, and then to all others its s
     assert.deepEqual(others.toSorted(), [...new Set([...named, ...saints.flatMap((saint) => saint.traditions.map((one) => one.slug))])].toSorted(), slug);
     assert.deepEqual(others.slice(0, named.length).toSorted(), named.toSorted(), slug);
   }
+});
+
+test("whoever has a line of their own leaves the wider tradition, once that line is shown, and nobody else does", () => {
+  const [wide] = live.traditions.values(), [first, second] = wide.saints;
+  const line = (status: "draft" | "published") => ({ slug: "a-line", status, name: "A line", saints: [first.slug], insteadOf: [wide.slug], places: [], sources: [], body: "" });
+  const given = (status: "draft" | "published", drafts = false) => buildLibrary(drafts, { archive, art, editorial: { ...editorial, traditions: [...editorial.traditions, line(status)] } });
+  const where = (library: typeof live, { slug }: { slug: string }) => library.saints.get(slug)!.traditions.map((one) => one.slug);
+  for (const library of [given("published"), given("draft", true)]) {
+    assert.ok(where(library, first).includes("a-line") && !where(library, first).includes(wide.slug));
+    assert.ok(where(library, second).includes(wide.slug));
+    assert.ok(!library.traditions.get(wide.slug)!.saints.some(({ slug }) => slug === first.slug));
+  }
+  assert.deepEqual(where(given("draft"), first), where(live, first));
 });
 
 test("every address the library hands out leads to one of its own records", () => {

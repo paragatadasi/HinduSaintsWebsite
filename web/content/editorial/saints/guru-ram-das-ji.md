@@ -10,11 +10,11 @@ samadhi:
   year: 1581
 summary: Guru Ram Das was the fourth Guru of the Sikhs. An orphan who sold boiled chickpeas, he became the disciple, son-in-law, and successor of Guru Amar Das, founded Amritsar, and wrote the hymns sung at every Sikh wedding.
 portrait: /art/portraits/guru-ram-das-ji.webp
-places: [amritsar, pakistan]
+places: [amritsar, goindwal-sahib, lahore, pakistan]
 traditions: [sikhi]
 moments:
-  - place: pakistan
-    text: "He was born in Lahore, and by the time he was seven he had lost both his parents."
+  - place: lahore
+    text: "He was born here, and by the time he was seven he had lost both his parents."
     chapters: ["The Boy with the Chickpeas"]
   - place: amritsar
     text: "He had the pool dug that gave the city its name: Amrit Sarovar, the pool of nectar."

@@ -17,6 +17,7 @@ const link = linkerFor([
   person("bholanath", "Sri Ramani Mohan Chakrabarti (Bholanath)", { shortName: "Bholanath" }),
   person("brahmananda", "Swami Brahmananda"), person("guru-dev", "Swami Brahmananda Saraswati"),
   person("ramdas", "Sri Ramdas Babaji Maharaj"), person("ramdas-of-bengal", "Sri Ramdas Babaji Maharaj of Bengal"),
+  person("bhaktisiddhanta", "Bhaktisiddhanta Sarasvati Thakura Goswami", { shortName: "Bhaktisiddhanta Sarasvati" }),
   person("sri-chaitanya", "Sri Chaitanya Mahaprabhu"), person("mirabai", "Mirabai", { page: false })
 ], ["Akkalkot"]);
 const linked = (text: string, options?: Parameters<typeof link>[1]) => [...link(text, options).matchAll(/\[([^\]]+)\]\(\/saints\/([\w-]+)\)/g)].map(([, words, slug]) => `${words} = ${slug}`);
@@ -26,13 +27,14 @@ test("a name leads to its page once, where it comes up first, with the titles th
   assert.deepEqual(linked("Ramakrishna’s room"), ["Ramakrishna = ramakrishna"]);
   assert.deepEqual(linked("They met Sri Ramakrishna Paramahamsa, Godavari Mataji and Yogi S. A. A. Ramaiah."), ["Sri Ramakrishna Paramahamsa = ramakrishna", "Godavari Mataji = godavari", "Yogi S. A. A. Ramaiah = ramaiah"]);
   assert.deepEqual(linked("Swami Samarth of Akkalkot sat there."), ["Swami Samarth of Akkalkot = samarth"]);
+  assert.deepEqual(linked("He found Srila Bhaktisiddhanta Sarasvati Thakura."), ["Srila Bhaktisiddhanta Sarasvati Thakura = bhaktisiddhanta"]);
 });
 
 test("nobody is linked in headings, quotations, italics and links, nor without a page", () => {
   const text = "## Ramakrishna\n\n> Ramakrishna said it.\n>\n> — Ramakrishna\n\n“Go to Ramakrishna,” she said. *Life of Ramakrishna* is a book. [Ramakrishna’s town](/places/kamarpukur) is small. Mirabai sang.";
   assert.equal(link(text), text);
   assert.equal(link("[Ramakrishna](/saints/ramakrishna) wept. Ramakrishna laughed."), "[Ramakrishna](/saints/ramakrishna) wept. Ramakrishna laughed.");
-  assert.equal(link("![Ramakrishna](saint:ramakrishna)\n\nRamakrishna wept."), "![Ramakrishna](saint:ramakrishna)\n\nRamakrishna wept.");
+  for (const portrait of ["![Ramakrishna](saint:ramakrishna)", "![Ramakrishna](saint:ramakrishna \"/art/portraits/another.webp\")"]) assert.equal(link(`${portrait}\n\nRamakrishna wept.`), `${portrait}\n\nRamakrishna wept.`);
 });
 
 test("a name that belongs to something or somebody else stays as it is", () => {

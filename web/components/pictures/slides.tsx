@@ -1,7 +1,7 @@
 "use client";
 
 import clsx from "clsx";
-import { useEffect, useRef, useState, type MouseEvent } from "react";
+import { useRef, useState } from "react";
 import { Action } from "@/components/actions/action";
 import { SectionHead } from "@/components/type/section-head";
 import type { Picture as PictureRecord } from "@/lib/library/schema";
@@ -10,11 +10,12 @@ import { inSight, pageFor } from "./page-turning";
 import { Picture } from "./picture";
 import styles from "./slides.module.css";
 import { SlidesView, SMALL } from "./slides-view";
-import { stepOf, takeStep } from "./step";
+import view from "./slides-view.module.css";
+import { useOpened } from "./use-opened";
 
 type Props = {
   title: string;
-  /** The pages of one of our own posts, in their order. All of them are 4:5. */
+  /** The pages of one of our own posts, in their order. */
   slides: PictureRecord[];
 };
 
@@ -22,9 +23,7 @@ type Props = {
 export function Slides({ title, slides }: Props) {
   const name = slides[0].src, count = slides.length, label = title.replaceAll("*", "");
   const row = useRef<HTMLUListElement>(null);
-  /** The page they were opened at, as long as they are open. */
-  const [opened, setOpened] = useState<number>();
-  const [byKey, setByKey] = useState(false);
+  const { opened, byKey, open, close } = useOpened(name);
   /** The one page of the row that the Tab key finds. From there the arrows go on. */
   const [reached, setReached] = useState(0);
 
@@ -37,25 +36,6 @@ export function Slides({ title, slides }: Props) {
     return pageAt(index);
   };
 
-  const open = (index: number, { detail }: MouseEvent) => {
-    takeStep(name, index);
-    // A key makes a click, too, but one without a pointer.
-    setByKey(!detail);
-    setOpened(index);
-  };
-
-  // The way forward opens them again, and so does loading the page anew. On a page that was left, nothing stays open.
-  useEffect(() => {
-    const look = () => setOpened((now) => stepOf(name) ?? now);
-    const first = requestAnimationFrame(look);
-    addEventListener("popstate", look);
-    return () => {
-      cancelAnimationFrame(first);
-      removeEventListener("popstate", look);
-      setOpened(undefined);
-    };
-  }, [name]);
-
   return (
     <section className={styles.slides} aria-label={label}>
       <SectionHead title={title}>
@@ -66,7 +46,7 @@ export function Slides({ title, slides }: Props) {
           <li key={slide.src}>
             <button
               type="button"
-              className={clsx(styles.page, answer.forward)}
+              className={clsx(styles.page, view.source, answer.forward)}
               tabIndex={index === reached ? undefined : -1}
               onFocus={() => setReached(index)}
               onClick={(event) => open(index, event)}
@@ -93,7 +73,7 @@ export function Slides({ title, slides }: Props) {
           inRow={inRow}
           onClosed={(at) => {
             setReached(at);
-            setOpened(undefined);
+            close();
           }}
         />
       )}

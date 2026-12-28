@@ -1,5 +1,5 @@
 ---
-status: draft
+status: published
 title: "Avadhoots *today*"
 subtitle: "They appear like beggars. Who will recognize them?"
 form: watch
@@ -12,6 +12,7 @@ film:
 posted: 2026-08-24
 saints: [sri-avadhoota-sri-agni-baba-garu, sri-meher-baba]
 places: [guntur]
+traditions: [avadhoot-sampradaya]
 source:
   title: Hindu Saints, 24 August 2026
   href: "https://www.instagram.com/reel/DcbTinONU8a/"
@@ -22,4 +23,4 @@ The narration is from a satsang of Paramahamsa Vishwananda.
 
 The first clip and the main music are from a video on [Meher Baba](/saints/sri-meher-baba) and his research on *masts*. It shows the *mast* named Mohammed. The other clips show [Agni Baba of Guntur](/saints/sri-avadhoota-sri-agni-baba-garu) and Sakkadai Siddha of Palani.
 
-What avadhoots and *masts* are is told in [The many faces of holy freedom](/journal/the-many-faces-of-holy-freedom).
+Learn more about avadhoots and *masts* in [The many faces of holy freedom](/journal/the-many-faces-of-holy-freedom).

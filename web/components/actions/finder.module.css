@@ -13,8 +13,10 @@
 
 .names {
   position: absolute;
-  inset: 100% 0 auto;
+  inset: 100% 0 auto auto;
   z-index: var(--layer-notice);
+  /* A field can be narrower than a name. */
+  width: max(100%, 15em);
   max-height: calc(60 * var(--svh));
   margin-top: var(--space-1);
   padding-block: var(--space-2);

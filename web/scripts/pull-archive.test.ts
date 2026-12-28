@@ -27,13 +27,26 @@ test("a saint's page has full dates, sources and more pictures", () => {
 
 test("a place's page names its saints, and links outside of it do not count", () => {
   const page = `<nav><a href="/saints/of-the-day">Today</a></nav><main><h1 class="page-title">Bodh  Gaya</h1><article><a href="/saints/buddha">Buddha</a></article></main>`;
-  assert.deepEqual(readPlacePage(page), { name: "Bodh Gaya", saints: ["buddha"] });
+  assert.deepEqual(readPlacePage(page), { name: "Bodh Gaya", region: undefined, saints: ["buddha"] });
+});
+
+test("a place says in which state it lies, or in which other country", () => {
+  const regionOf = (where: string) => readPlacePage(`<main><h1>Atla</h1><p class="lede">Atla is a reviewed place in ${where} associated with 1 published saint.</p></main>`).region;
+  assert.equal(regionOf("West Bengal, India"), "West Bengal");
+  assert.equal(regionOf("Firozabad, Uttar Pradesh, India"), "Uttar Pradesh");
+  assert.equal(regionOf("Kumamoto Prefecture, Japan"), "Japan");
+  assert.equal(regionOf("India"), undefined);
 });
 
 test("a biography becomes Markdown whose largest headings are chapters", () => {
   assert.equal(toMarkdown(`<h1>Early  life</h1><p>Born in <strong>Pune</strong> &amp; raised <em>there</em>.</p><h2>School</h2><ul><li>One</li><li>Two</li></ul><blockquote><p>Be still.</p></blockquote>`),
     "## Early life\n\nBorn in **Pune** & raised *there*.\n\n### School\n\n- One\n- Two\n\n> Be still.");
   assert.equal(toMarkdown(`<p>See <a href="https://example.org/a" rel="noreferrer">this page</a>, <u>all of it</u>, and 2 * 3.</p>`), "See [this page](https://example.org/a), all of it, and 2 \\* 3.");
+});
+
+test("a poem keeps its lines, and a heading stays on one", () => {
+  assert.equal(toMarkdown("<blockquote>\n<p>Rise, <em>it is dawn<br/>\n<!-- -->Let me</em> see your face</p>\n<p>— A saint<br></p></blockquote>"), "> Rise, *it is dawn\\\n> Let me* see your face\n> \n> — A saint");
+  assert.equal(toMarkdown("<h2>His last<br/>song</h2>"), "## His last song");
 });
 
 test("a paragraph that begins with a number is no list", () => {

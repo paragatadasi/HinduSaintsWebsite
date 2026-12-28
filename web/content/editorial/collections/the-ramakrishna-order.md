@@ -1,10 +1,10 @@
 ---
-status: draft
+status: published
 title: "The Ramakrishna *Order*"
 tagline: A living tradition of realization and service
 ground: marigold
 order: 14
-picture: /art/posters/collections/the-ramakrishna-order.webp
+picture: /art/posters/collections/the-ramakrishna-order-2.webp
 essays: [a-living-tradition, many-lives-many-ways-one-devotion]
 stories: [amjad-her-son]
 saints: [sri-paramahansa-ramakrishna-2, sri-sarada-devi, sri-swami-vivekananda, swami-brahmananda]

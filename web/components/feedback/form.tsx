@@ -82,8 +82,8 @@ export function FeedbackForm({ page, onSent }: Props) {
     // With method="dialog" nothing happens to a note that is sent before this script is there. It would stand in the address otherwise.
     // oxlint-disable-next-line jsx-a11y/no-noninteractive-element-interactions -- Cmd or Ctrl and Enter, from any field
     <form ref={form} method="dialog" className={styles.form} noValidate onInput={onInput} onSubmit={onSubmit} onKeyDown={onKeyDown}>
-      <Picks question="What is this about?" name="category" options={[...TOPICS]} first={draft.category ?? TOPICS[0].value} />
-      <LongField label="Feedback" name="message" lines={4} maxLength={LONGEST.message} required placeholder="Share a correction, source, spelling note, or other feedback." defaultValue={draft.message} problem={problems.message} />
+      <Picks question="What would you like to share?" name="category" options={[...TOPICS]} first={draft.category ?? TOPICS[0].value} />
+      <LongField label="Your words" name="message" lines={4} maxLength={LONGEST.message} required placeholder={page ? "Something that moved you, a story or a source you know, a detail we should put right…" : "A question, a story, a saint you would love to meet here…"} defaultValue={draft.message} problem={problems.message} />
       <Field label="Supporting source" optional name="source" type="url" maxLength={LONGEST.source} autoComplete="off" placeholder="Link to a source" defaultValue={draft.source} problem={problems.source} />
       <div className={styles.who}>
         <Field label="Your name" optional name="name" maxLength={LONGEST.name} autoComplete="name" defaultValue={draft.name} problem={problems.name} />
@@ -93,7 +93,7 @@ export function FeedbackForm({ page, onSent }: Props) {
       <input className="unseen" name="company" tabIndex={-1} autoComplete="off" aria-hidden="true" />
       <Tick name="policy" value="accepted" required defaultChecked={Boolean(draft.policy)} problem={problems.policy}>I acknowledge the <TextLink href={SITE.privacy}>Privacy Policy</TextLink></Tick>
       {failure && <Problem role="alert">{failure}</Problem>}
-      <div><Button type="submit" filled aria-disabled={sending}>{sending ? "Sending…" : "Send feedback"}</Button></div>
+      <div><Button type="submit" filled aria-disabled={sending}>{sending ? "Sharing…" : "Share with us"}</Button></div>
     </form>
   );
 }

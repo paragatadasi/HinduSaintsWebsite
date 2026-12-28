@@ -1,10 +1,10 @@
 ---
-status: draft
+status: published
 title: "Karmabai’s *khichari*"
 subtitle: "In Puri, Lord Jagannath would not eat until Karmabai could bring Him her rice."
 form: read
 ground: marigold
-picture: /art/posters/stories/karmabais-khichari-2.webp
+picture: /art/posters/stories/karmabais-khichari-3.webp
 saints: [sri-karmabai-of-kalwa]
 places: [puri]
 posted: 2026-05-31
@@ -13,6 +13,8 @@ source:
   href: "https://www.instagram.com/p/DY_alxOjEVc/"
   note: From the carousel, slides 6–10 and 12, lightly edited
 ---
+
+![Karmabai](saint:sri-karmabai-of-kalwa)
 
 When Karmabai was a child in Rajasthan, Krishna Himself came to eat [the khichari she had cooked for Him](/stories/the-child-who-waited). News of it spread, and the saints of [Puri](/places/puri) asked her to offer khichari in the temple there as well. In one account, this is how she came to live in Puri. In another, she went there on pilgrimage with her guru, Indra Swami, and because of their devotion they stayed, in a small ashram.
 
