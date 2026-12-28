@@ -10,7 +10,7 @@
  * A folder given with --cache is laid out in the same way and is only read. What it lacks is fetched into .cache/.
  *
  * After a change in the CMS the site answers the next visit of a page with its old copy, and makes a new one for the visit
- * after that. So every page is visited twice, and only the second answer counts.
+ * after that. So every page is visited twice, and only the second answer counts. The feed is asked until two answers agree.
  *
  * The site's words are copied as they are, mistakes included. Correct those on hindusaints.org, then pull again
  * (within the same hour, delete .cache/pages first).
@@ -20,6 +20,7 @@ import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import { mkdir, readFile, rename, writeFile } from "node:fs/promises";
 import path from "node:path";
+import { setTimeout as pause } from "node:timers/promises";
 import { pathToFileURL } from "node:url";
 import { parseArgs } from "node:util";
 import sharp from "sharp";
@@ -48,6 +49,7 @@ type FeedSaint = {
   related: Array<{ id: string; as?: string }>;
 };
 type Feed = {
+  version: string;
   saints: FeedSaint[];
   traditions: Array<{ id: string; name: string; saints: string[] }>;
   places: Array<{ id: string; scope: "place" | "state"; latitude: number; longitude: number }>;
@@ -57,7 +59,7 @@ type Feed = {
 async function pull() {
   const { values: options } = parseArgs({ options: { feed: { type: "string" }, cache: { type: "string" } } });
   const cache = openCache(options.cache);
-  const feed = JSON.parse(String(options.feed ? await readFile(options.feed) : await fetchFile("/api/kiosk/content"))) as Feed;
+  const feed = options.feed ? JSON.parse(await readFile(options.feed, "utf8")) as Feed : await fetchFeed();
 
   await cache.wake(["/map", ...feed.saints.map(({ id }) => `/saints/${id}`)]);
 
@@ -75,12 +77,15 @@ async function pull() {
   /** Every list of saints stands in the order of saints.json, and names nobody who is not in it. */
   const inOrder = (slugs: string[]) => saints.map(({ slug }) => slug).filter((slug) => slugs.includes(slug));
 
+  const known = new Set(feed.saints.map(({ id }) => id)), unknown = new Set<string>();
   const places = await fourAtOnce(allPlaces, async (slug) => {
     const page = readPlacePage(await cache.page(`/places/${slug}`));
+    for (const saint of page.saints) if (!known.has(saint)) unknown.add(saint);
     const point = feed.places.find(({ id }) => id === slug);
     return { slug, name: page.name, region: page.region, scope: point?.scope, at: point && { latitude: point.latitude, longitude: point.longitude }, saints: inOrder(page.saints) };
   });
   const old = places.filter(({ slug, saints: here }) => feed.saints.some((saint) => saint.places.some(({ id }) => id === slug) && !here.includes(saint.id)));
+  if (unknown.size) throw new Error(`Places name ${[...unknown].join(", ")}, whom the feed does not know. It is an old copy: pull again in a minute`);
   if (old.length) throw new Error(`Saints say they belong to ${old.map(({ slug }) => slug).join(", ")}, and the pages of these places do not know it. They are old copies: delete .cache/pages, and pull again in a minute`);
 
   // Everything is checked before the first file is written, so a pull changes all four or none.
@@ -115,8 +120,11 @@ const PAGES_LEFT_OUT = [
 
 /* ------------------------------------------------------------------ a saint */
 
-/** Pictures in the galleries that show something other than the saint. They stay out until the team has looked at them. */
-const LEFT_OUT = ["2020-04-01-14-21-53-749dc63d", "2020-04-04-12-26-52-73bf8586", "2022-01-19-11-51-46-8ad5bd75", "2026-03-24-15-39-30-89cf4427"];
+/** Pictures in the galleries that show something or somebody other than the saint. They stay out until the team has looked at them. */
+const LEFT_OUT = [
+  "2020-04-01-14-21-53-749dc63d", "2020-04-04-12-26-52-73bf8586", "2022-01-19-11-51-46-8ad5bd75", "2026-03-24-15-39-30-89cf4427",
+  "2024-04-26-12-43-20-de496214", "sweet-baba-bakreswar-temple-ca9bfe04"
+];
 
 /** Traditions that hindusaints.org keeps under two names, and the one they have here. next.config.ts leads from the old address to the new. */
 const OTHER_NAMES: Record<string, string> = { "sri-sampradaya": "sri-vaishnava" };
@@ -376,6 +384,15 @@ function openCache(given?: string) {
     /** Never fetched twice, because a picture that changes gets a new address. */
     picture: (address: string) => find(address, `files${address}`)
   };
+}
+
+async function fetchFeed() {
+  const ask = async () => JSON.parse(String(await fetchFile("/api/kiosk/content"))) as Feed;
+  for (let feed = await ask(), next: Feed; ; feed = next) {
+    await pause(5000);
+    next = await ask();
+    if (next.version === feed.version) return next;
+  }
 }
 
 async function fetchFile(address: string) {
