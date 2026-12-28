@@ -150,9 +150,11 @@ up. The rule is the curators' own (`docs/museum-placement-learning-2026-11-01.md
 **Whoever stands in the museum can be found.** The search also names those who have no page yet, and
 a touch leads to their vitrine. These names come from the private plan and are only shown here.
 
-Mahavatar Babaji sits in his cave at the top of the plan, a line drawing after his portrait on the
-website (`content/cave.svg`). A touch leads to his page. The team asked for it, and it is the only
-figure that is drawn: portraits of the saints are always existing pictures. Plan, towns and regions come from a private file,
+Mahavatar Babaji sits in his cave at the top of the plan (`content/cave.png`). Figure and cave are one picture in one
+light, printed in the maroon of the covers with the red sun behind him, on the sand of the map instead of the cream of
+the page, so the two stand on the page as a pair. Nothing says that a touch opens his page: whoever touches him finds
+out. The team asked for it and chose it on 28 December 2026. It is the only figure that is painted, after his known
+portrait: all other portraits of the saints are existing pictures. Plan, towns and regions come from a private file,
 `museum.json`. Without it the page and its entry do not exist. Who stands where can also
 come from the website.
 

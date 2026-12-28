@@ -80,9 +80,9 @@ async function buildIndia() {
   await writeFile(path.join(out, "map.json"), JSON.stringify({ width, height, scale, offsetX, offsetY }));
 }
 
-/** Babaji in his cave, for the plan of the museum. Drawn in cave.svg after the photograph on his page. */
+/** Babaji in his cave, for the plan of the museum. cave.png is printed already, on the sand of the map. */
 async function buildCave() {
-  await sharp(path.join(here, "cave.svg"), { density: 288 }).webp({ quality: 92, alphaQuality: 95 }).toFile(path.join(out, "cave.webp"));
+  await sharp(path.join(here, "cave.png")).resize({ width: 900 }).webp({ quality: 90, alphaQuality: 95 }).toFile(path.join(out, "cave.webp"));
 }
 
 /** The sun on parchment. Android 8 and later cut their own shape from the two layers. */
