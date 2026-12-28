@@ -14,6 +14,8 @@ source:
   note: From the carousel, slides 6–10 and 12, lightly edited
 ---
 
+![Karmabai](saint:sri-karmabai-of-kalwa)
+
 When Karmabai was a child in Rajasthan, Krishna Himself came to eat [the khichari she had cooked for Him](/stories/the-child-who-waited). News of it spread, and the saints of [Puri](/places/puri) asked her to offer khichari in the temple there as well. In one account, this is how she came to live in Puri. In another, she went there on pilgrimage with her guru, Indra Swami, and because of their devotion they stayed, in a small ashram.
 
 It is said that Lord Jagannath accepts food only when the priest can see His reflection in a drop of water on his palm. One day, the reflection did not appear, and the food had suddenly gone bad, so the priest threw it away.

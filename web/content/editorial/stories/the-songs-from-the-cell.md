@@ -15,6 +15,8 @@ source:
   note: From the carousel, slides 7–10, lightly edited
 ---
 
+![Bhakta Ramadasu](saint:sri-bhakta-ramadasu)
+
 Gopanna, later known as Bhakta Ramadasu, served in revenue administration under the Golconda Sultanate and is remembered as a *tehsildar*.
 
 Seeing the neglected condition of the Rama temple at Bhadrachalam, he poured himself into its restoration. Tradition says donations were not enough, and that he used state revenue for the temple, an act that became both his offering and his downfall.

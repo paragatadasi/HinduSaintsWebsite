@@ -14,9 +14,13 @@ source:
   note: From the carousel, slides 4–6, lightly edited
 ---
 
+![Madhavdev](saint:sri-mahapurusha-madhavdev)
+
 Born in Assam in 1489, Madhavdev was not a gentle ascetic in his youth. He was a staunch Shakta, steeped in rituals and ready to offer sacrifice to the gods when misfortune struck. When news of his mother’s sickness reached him, he resolved to propitiate the goddess with the sacrifice of goats.
 
 But the world had another plan for him — one that began with a simple refusal. His brother-in-law, now a follower of Sankardev’s new devotional path, refused to procure the goats. Out of that clash of ritual and reason grew a meeting that would change everything.
+
+![Srimanta Sankardev](saint:sri-mahapurusha-sankardev)
 
 Brought before Srimanta Sankardev, Madhavdev engaged in debate. Four and a half hours passed in argument. Then Sankardev spoke a single sloka from the Bhagavata Purana with quiet force. Something in the words struck a deeper chord than any ritual sacrifice ever had.
 

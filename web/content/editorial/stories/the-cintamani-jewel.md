@@ -18,6 +18,8 @@ sources:
   - title: Rupa Goswami, Vidagdha-Madhava, in English translation
 ---
 
+![Rupa Goswami](saint:rupa-goswami)
+
 In this sweet scene from the *Vidagdha-Madhava*, [Rupa Goswami](/saints/rupa-goswami)’s magical play about Krishna’s lilas in Vrindavan, Krishna comes in the evening to a garden where Radha is with Her friends Lalita and Vishakha and Her grandmother, old Mukhara.
 
 **Mukhara:** O charming boy, Your coming here in the evening worries me.

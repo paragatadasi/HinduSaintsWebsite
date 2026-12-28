@@ -15,6 +15,8 @@ source:
   note: From the carousel, slides 10–11, lightly edited
 ---
 
+![Radharamana Charan Das](saint:sri-radha-raman-charan-das)
+
 The miracles of Radha Raman Charan Das, known as Barha Baba, were also teaching moments.
 
 After the passing of Bhakti Ma, a dog who had long followed his kirtan with extraordinary devotion, Baba arranged a memorial feast and declared that her canine relatives must also be invited. His disciples were skeptical but dutifully bowed before the dogs of the town and invited them as honored guests.

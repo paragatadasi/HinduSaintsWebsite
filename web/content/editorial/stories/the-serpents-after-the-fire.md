@@ -26,6 +26,8 @@ Nagaraja had a special plan for his incarnation.
 
 When the time came, he told his mother his intention: he was going to enter the cellar beneath the family’s home and stay there in deep samadhi, meditating for the welfare of devotees forevermore.
 
+![Amma of Haripad](saint:sri-amma-of-haripad "/art/portraits/sri-amma-of-haripad-smiling.webp")
+
 Meanwhile, he wanted her to be in charge of his worship. Lest she mourn the loss of her son, once a year, she could come see him — on the day after Maha Shivaratri. When she passed, the next senior woman in the family would become his mother, vested with her grace, carrying on the tradition.
 
 A new lineage of priestesses was born.

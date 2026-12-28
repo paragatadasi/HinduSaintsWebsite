@@ -146,7 +146,8 @@ Decided by the team on 26 December 2026.
   them, so everybody is met by their face. It is the photograph of *Sit with me* where there is one. A quotation beside a
   portrait begins at the edge, as the text does, because in the middle its lines would jump where the portrait ends. A new
   chapter waits until the portrait of the one before has ended. Who made a photograph stands in small lines below the text.
-  Whoever is met in many texts has another photograph in each, where we have them, as Anandamayi Ma does.
+  Whoever is met in many texts has another photograph in each, where we have them, as Anandamayi Ma does. Every text whose
+  people we have a good picture of shows them, and it never repeats the picture of its poster. The posters stay as they are.
 - **An echo is a hook, not an explanation** (28 December 2026). A few words are enough, like *Who is the child here?* The small
   poster beside them says whose story it is.
 - **No text begins with the line that stands above it.** Where the tagline came from the first sentence, that sentence goes.

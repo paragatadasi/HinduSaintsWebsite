@@ -15,6 +15,8 @@ source:
   note: From the carousel, lightly edited
 ---
 
+![Surdas](saint:sri-surdasji)
+
 [Surdas](/saints/sri-surdasji) was born into a very poor family. Because of their poverty and his blindness, his parents were unable to care for him properly.
 
 At the tender age of six, the young boy left home and joined a wandering group of religious musicians. However, the group soon abandoned him at a lakeside, unwilling to be burdened by a blind child.
@@ -22,6 +24,8 @@ At the tender age of six, the young boy left home and joined a wandering group o
 Alone and vulnerable, Surdas relied on his strong instinct for survival. Then one night, he dreamt of Lord Krishna and heard people singing bhajans in His praise. When he awoke, he felt certain that Krishna Himself was calling him.
 
 Following this inner command, he traveled to Gau Ghat near the banks of the Yamuna River in Mathura.
+
+![Sri Vallabhacharya](saint:vallabhacharya)
 
 It was here that he had his life-changing meeting with [Sri Vallabhacharya](/saints/vallabhacharya), who became his guru.
 

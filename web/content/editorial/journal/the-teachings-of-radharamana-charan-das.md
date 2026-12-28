@@ -15,6 +15,8 @@ source:
   note: The carousel, lightly edited
 ---
 
+![Radharamana Charan Das](saint:sri-radha-raman-charan-das)
+
 Sometimes, the most profound spiritual teachings are expressed in the simplest of ways. As in the lilas of [Radharamana Charan Das](/saints/sri-radha-raman-charan-das), the teachings he expressed were so deep, yet succinct.
 
 1. See God everywhere.

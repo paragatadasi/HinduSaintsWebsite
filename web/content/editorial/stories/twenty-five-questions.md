@@ -16,6 +16,8 @@ source:
 
 In seventeenth-century Maharashtra, widowhood meant a life of austerity and silence. But Venabai, widowed as a girl, turned inward, not in despair but in devotion. She immersed herself in chanting the Divine Name and studying sacred scriptures. Her sorrow became her doorway to God.
 
+![Samarth Ramdas](saint:sri-samarth-ramdas)
+
 One day, Samarth Ramdas came to her home seeking alms. He found her deeply absorbed in reading the Eknathi Bhagavata.
 
 He asked gently, “Do you understand what you are reading?”

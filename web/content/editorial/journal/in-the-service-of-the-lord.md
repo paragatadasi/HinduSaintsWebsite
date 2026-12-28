@@ -43,6 +43,8 @@ In that moment, he was filled with divine bliss. He looked up and realized who h
 
 ## The one who caught the scarf
 
+![Samarth Ramdas](saint:sri-samarth-ramdas)
+
 Among the disciples of [Samarth Ramdas](/saints/sri-samarth-ramdas), one is known as his *bahishchar prana* — his life-breath embodied. Like breath, which gives itself fully to each living being to be used and transformed, this disciple gave himself completely to his guru.
 
 In one striking example, Samarth Ramdas’s scarf once went flying off a mountain. At his guru’s instruction, his disciple leapt off the mountain to follow. He was found clutching the scarf in the valley below. His unquestioning trust was well-placed — when he was brought back to the top, Samarth Ramdas happily revived him.
@@ -54,6 +56,8 @@ In one striking example, Samarth Ramdas’s scarf once went flying off a mountai
 > — *Bhagavad Gita*, chapter 4, verse 34
 
 ## The one who served sincerely
+
+![Guru Nanak Dev Ji](saint:guru-nanak-dev-ji)
 
 One day, [Guru Nanak Dev Ji](/saints/guru-nanak-dev-ji) asked his son to clean the cowshed. Having already bathed and dressed nicely, his son refused, saying that he needed to go to the temple. So Guru Nanak asked one of his disciples to do the same. Without a second thought, though he too was dressed nicely, the disciple began to clean.
 

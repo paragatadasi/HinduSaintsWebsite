@@ -15,6 +15,8 @@ source:
   note: From the carousel, slides 3–5, lightly edited
 ---
 
+![Bahina Bai](saint:sri-bahina-bai)
+
 As a small child, Bahina Bai was married to a learned but ill-tempered widower. A turning point in her life came after they settled in Kolhapur, when her family received a cow and her calf in alms. At just ten years old, the young Bahina Bai formed a deep, loving bond with the calf.
 
 When she attended a kirtan with her calf, their distress at being parted moved Jayaram Swami to bless her. But this moment of grace turned into trouble when her husband grew angry over the attention she received. He brutally punished her, and in the aftermath the grief-stricken calf stopped eating and died, leaving Bahina Bai unconscious for days in deep sorrow.

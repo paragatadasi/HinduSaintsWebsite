@@ -14,6 +14,8 @@ source:
   note: From the carousel, lightly edited
 ---
 
+![Gajanan Maharaj](saint:sri-gajanan-maharaj "/art/portraits/sri-gajanan-maharaj-close.webp")
+
 [Sri Gajanan Maharaj](/saints/sri-gajanan-maharaj) of Shegaon is one of the most significant modern saints of Maharashtra. He mysteriously appeared in the town of [Shegaon](/places/shegaon) in 1878 and lived there for 32 years.
 
 He wore minimal clothing and showed no concern for material comfort, and his presence became his teaching. He spoke little and gave no structured discourses, though he frequently repeated the phrase *Gana Gana Ganat Bote*, which means “God exists in all, and all exist in God.”

@@ -16,6 +16,8 @@ source:
   note: From the carousel, lightly edited
 ---
 
+![Andal](saint:andal)
+
 In the time of Krishna, the *gopis* of [Vrindavan](/places/vrindavan) took a month-long vow (*vrat*) in honor of [Katyayani Devi](/journal/the-nine-nights-of-the-mother#katyayani), eating only unseasoned *khichdi* and waking before sunrise to bathe in the river and worship her. They wanted to win Krishna as their husband.
 
 Thousands of years later, the Alvar Andal wrote of undertaking this same *vrat* in the role of a *gopi*.

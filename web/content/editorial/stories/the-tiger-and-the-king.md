@@ -14,6 +14,8 @@ source:
   note: From the carousel, lightly edited
 ---
 
+![Trailanga Swami](saint:sri-tailanga-swami)
+
 [Trailanga Swami](/saints/sri-tailanga-swami) was a legendary Hindu yogi and mystic, known as the “Walking Shiva of Varanasi.”
 
 He spent much of his extraordinarily long life in silence, often naked, wandering the ghats of [Kashi](/places/varanasi).

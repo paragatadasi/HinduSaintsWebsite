@@ -19,6 +19,8 @@ As he later described, “I had one thing in mind: that I know something which i
 
 He went on to become famous as the guru of many Western celebrities, such as the Beatles and the Beach Boys.
 
+![Sri Anandamayi Ma](saint:sri-anandamoyi-ma)
+
 Maharishi met multiple times with [Sri Anandamayi Ma](/saints/sri-anandamoyi-ma), one of the great saints of 20th century India.
 
 During one such encounter, the two were performing puja together until Maharishi needed to leave. Ma followed him out like a small child.

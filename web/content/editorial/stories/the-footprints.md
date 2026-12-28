@@ -17,6 +17,8 @@ sources:
     by: O.B.L. Kapoor
 ---
 
+![Radharamana Charan Das](saint:sri-radha-raman-charan-das "/art/portraits/sri-radha-raman-charan-das-with-garlands.webp")
+
 [Radharamana Charan Das](/saints/sri-radha-raman-charan-das), affectionately known as Baba Mahashaya, was a Bengali Vaishnava saint who lived the teachings of Chaitanya Mahaprabhu.
 
 Once, a devotee named Jogesh asked Baba to take prasad from his mother. Jogesh’s sister commented, “Baba, people say you are a *mahapurusha*, but I have not yet seen anything extraordinary in you.”

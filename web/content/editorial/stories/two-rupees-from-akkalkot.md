@@ -15,9 +15,13 @@ source:
   note: From the carousel, slides 5–6, lightly edited
 ---
 
+![Akkalkot Maharaj](saint:swami-samarth-maharaj)
+
 Akkalkot Maharaj and Shirdi Sai Baba lived at the same time, each believed to be an incarnation of Dattatreya. Just before Akkalkot Maharaj left his body, he told his devotee Keshav Nayak that he would be staying in Shirdi.
 
 Indeed, after he left his body, another devotee — Bhai Krishnaji — wanted to return to Akkalkot to worship his padukas. But that night he had a dream: Akkalkot Maharaj appeared to him, saying, “Now Shirdi is my resting place, go there and offer your worship.”
+
+![Shirdi Sai Baba](saint:sri-shirdi-sai-baba "/art/portraits/sri-shirdi-sai-baba-2.webp")
 
 Later, when Bhai wanted to go visit Akkalkot after all, he asked Shirdi Sai Baba for permission. Baba replied, “Why do you go there? The incumbent Maharaj of that place is here, Myself.”
 

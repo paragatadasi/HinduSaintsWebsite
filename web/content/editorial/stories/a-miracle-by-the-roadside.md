@@ -15,6 +15,8 @@ source:
   note: From the carousel, lightly edited
 ---
 
+![Mayamma](saint:sri-mayamma)
+
 [Mayamma](/saints/sri-mayamma) lived for most of her known life on the shores of Kanyakumari. She appeared there one day, and no one knew her age or where she had come from. At first, people thought she was a beggar and often treated her unkindly.
 
 She had a deep love for dogs and would eat together with them. She just took food from the local shops. Over time, shop owners noticed that their businesses seemed to prosper whenever they gave something to her.

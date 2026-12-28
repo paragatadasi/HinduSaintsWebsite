@@ -13,6 +13,8 @@ source:
   note: From the carousel, slides 8–10, lightly edited
 ---
 
+![Ravidas](saint:sri-ravidas)
+
 Once, a king named Pipa snuck into Ravidas’s hut — he had heard of Ravidas’s greatness, but he was embarrassed to be seen learning from a cobbler.
 
 He begged Ravidas for initiation, and Ravidas, pleased with even this small step in humility, decided to bless him with enlightenment. He offered the king water from the vessel in which he had been soaking leather — this would carry his blessing.

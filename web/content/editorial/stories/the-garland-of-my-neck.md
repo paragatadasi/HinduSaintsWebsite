@@ -14,6 +14,8 @@ source:
   note: From the carousel, slides 8–10, lightly edited
 ---
 
+![Bhagat Puran Singh](saint:bhagat-puran-singh-rajewal)
+
 Bhagat Puran Singh served at Gurdwara Dehra Sahib in Lahore. On a moonless night in 1934, his calling arrived. Someone left a small disabled boy at the door of the Gurdwara.
 
 At first, no one took responsibility.

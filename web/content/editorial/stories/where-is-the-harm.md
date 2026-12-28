@@ -14,6 +14,8 @@ source:
   note: From the carousel, slides 4–7, lightly edited
 ---
 
+![Vijay Krishna Goswami](saint:sri-vijay-krishna-goswami "/art/about/sri-vijay-krishna-goswami.webp")
+
 As a child, Vijay Krishna Goswami had shared a deep bond with Shyam Sundar, his family’s deity. But under the influence of the Brahmo Samaj, a reformist religious movement, and of non-dual philosophy, he rejected deity worship and the idea of a personal God.
 
 One evening, while Vijay Krishna was meditating on the formless Brahman, Shyam Sundar suddenly appeared and asked to be adorned with gold ornaments. Vijay Krishna replied, “I do not believe in manifest form.” Shyam Sundar said, “Well, you need not believe in my manifest form — but where is the harm in making ornaments for me?”

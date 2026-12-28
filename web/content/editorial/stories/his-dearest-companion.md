@@ -15,6 +15,8 @@ source:
   note: From the carousel, slides 2–5, lightly edited
 ---
 
+![Sant Namdev](saint:sri-namdev-maharaj)
+
 Namdev grew up in [Pandharpur](/places/pandharpur), the son of Damashetti and Gonabai, humble devotees of Lord Vitthala. At the age of two, when he first began to speak, his very first word was “Vitthala!” No one had instructed or encouraged him. The Name simply flowed from his heart.
 
 One day, his mother asked young Namdev to take food to the temple and offer it to Vitthala. The boy placed the plate before the Deity and waited. Nothing happened. Believing the Lord must eat before anyone else could, Namdev began to cry bitterly.

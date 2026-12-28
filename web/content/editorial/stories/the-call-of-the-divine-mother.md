@@ -16,6 +16,8 @@ source:
   note: From the carousel, lightly edited
 ---
 
+![Swami Keshavananda](saint:sri-swami-keshavanandji "/art/portraits/sri-swami-keshavanandji-seated.webp")
+
 Swami Keshavananda Brahmachari was a Kriya Yogi and disciple of [Lahiri Mahasaya](/saints/sri-lahiri-mahasaya). He fled his wealthy family home in the middle of the night.
 
 After years of Himalayan austerities, he was commanded in dreams by the Divine Mother to go to Vrindavan and locate the ancient [Katyayani Peeth](/places/katyayani-peeth) — the same one the gopis had once worshipped to win Krishna as their husband.
@@ -27,6 +29,8 @@ When the heavy rain began, he knew. It was time to pack up.
 At Katyayani Peeth, the Swami lovingly cared for each detail of Devi’s worship — the baths, the clothes, the jewels, the flowers.
 
 He himself lived in peaceful poverty. Even as the temple became famous and pilgrims came in droves, he kept the ashram simple.
+
+![Paramahamsa Yogananda](saint:sri-paramahamsa-yogananda)
 
 While he would still visit his old ashram in Haridwar, the Swami spent the rest of his life in Katyayani Peeth.
 

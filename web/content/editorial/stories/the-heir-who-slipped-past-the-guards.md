@@ -18,6 +18,8 @@ source:
 
 Born into immense wealth, Raghunatha Dasa Goswami wanted none of it. His parents tried everything — comfort, marriage, responsibility — and when that failed, they hired guards to stop him from leaving. Raghunatha played along, waited, and when the watch finally relaxed, he slipped out.
 
+![Sri Chaitanya Mahaprabhu](saint:sri-chaitanya-mahaprabhu)
+
 He walked twelve days through forest, barely eating, until he reached Jagannath Puri, where he finally met [Chaitanya Mahaprabhu](/saints/sri-chaitanya-mahaprabhu). When his father sent him money, he refused.
 
 Eventually he renounced even alms from begging, choosing to live on whatever food had already been discarded.

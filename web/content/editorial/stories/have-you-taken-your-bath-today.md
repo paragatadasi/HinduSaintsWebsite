@@ -17,6 +17,8 @@ sources:
     by: O.B.L. Kapoor
 ---
 
+![Radharamana Charan Das](saint:sri-radha-raman-charan-das)
+
 [Radharamana Charan Das](/saints/sri-radha-raman-charan-das), affectionately known as Baba Mahashaya, was a Bengali Vaishnava saint who lived the teachings of Chaitanya Mahaprabhu.
 
 One of Baba’s close devotees, Raghunath Das Goswami, had become seriously ill. Baba asked: “Have you taken your bath today?”

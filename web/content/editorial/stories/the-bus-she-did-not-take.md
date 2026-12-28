@@ -14,6 +14,8 @@ source:
   note: From the carousel, lightly edited
 ---
 
+![Sindhutai Sapkal](saint:sri-sindhu-tai-sapkal)
+
 The life of Sri [Sindhutai Sapkal](/saints/sri-sindhu-tai-sapkal), lovingly known as Mai, offers a moving example of a mother’s love in action. From immense personal suffering, she arose to become a mother to more than 1,400 children.
 
 Her journey shows us how compassion can turn pain into a sacred mission.

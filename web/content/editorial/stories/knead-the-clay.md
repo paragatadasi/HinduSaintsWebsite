@@ -25,6 +25,8 @@ But rather than remaining absorbed in solitary spiritual practice, she transform
 
 One day, Gauri Ma, upon seeing a woman drowning in the Ganges, plunged in to save her, crying “Jai Ma Kali!” despite being unable to swim. She successfully rescued the woman, showing the depth of her faith and fearless service.
 
+![Sri Ramakrishna](saint:sri-paramahansa-ramakrishna-2)
+
 At a time when women had limited access to education and spiritual life, Sri Ramakrishna encouraged Gauri Ma to uplift women, asking her not just to embody the perfections offered by Ma Siddhidatri but to embody her very role as the uplifter and empowerer of all beings.
 
 Initially, she hesitated, saying she didn’t have the training or education for such an effort.

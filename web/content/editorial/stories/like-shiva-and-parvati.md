@@ -13,6 +13,8 @@ source:
   note: The carousel, lightly edited
 ---
 
+![Vijay Krishna Goswami](saint:sri-vijay-krishna-goswami)
+
 [Yogmaya Devi](/saints/sri-yogmaya-devi) was married to the saint [Vijay Krishna Goswami](/saints/sri-vijay-krishna-goswami), known as Gosaiji. She saw her husband as Guru and Deity, and she worshipped him daily.
 
 Srimati Yogmaya Guha, a disciple, described a revealing encounter she witnessed between them. (In this account, she calls the two of them Ma Thakurani and Goswamiji.)

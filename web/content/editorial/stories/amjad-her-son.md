@@ -14,6 +14,8 @@ source:
   note: From the carousel, slides 9 and 12, lightly edited
 ---
 
+![Sri Sarada Devi](saint:sri-sarada-devi)
+
 Sri Sarada Devi treated everyone as her own child, a living example of divine love that transcends all social and religious boundaries.
 
 Her niece once failed to serve Amjad, a Muslim laborer, with kindness. So the Holy Mother served him herself. When questioned, she declared that he was her son as much as Swami Saradananda, her beloved monastic disciple.

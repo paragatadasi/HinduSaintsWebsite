@@ -104,13 +104,14 @@ function Person({ saint: { slug, href, portrait }, words, soon }: { saint: Text[
 
 /**
  * Whether what comes now is still beside the last portrait: on every screen, only where there is more room, or on none. About
- * 130 letters go past a portrait on a phone, and 380 on a laptop. A chapter begins below everybody, so nobody is beside it.
+ * 130 letters go past a portrait on a phone, and 340 on a laptop. A chapter begins below everybody, so nobody is beside it.
  */
 function besideSomebody(markdown: string, now: ExtraProps["node"]) {
   const [, after] = /.*\]\(saint:[^)]+\)(.*)$/s.exec(markdown.slice(0, now?.position?.start.offset ?? 0)) ?? [];
   if (after === undefined || /^#/m.test(after)) return undefined;
-  const { length } = after.trim();
-  return length < 130 ? "always" : length < 380 ? "wide" : undefined;
+  // What is read, without where the links lead.
+  const { length } = after.replace(/\]\([^)]*\)/g, "").trim();
+  return length < 130 ? "always" : length < 340 ? "wide" : undefined;
 }
 
 const textOf = (node: ReactNode): string =>

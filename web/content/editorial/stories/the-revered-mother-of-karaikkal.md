@@ -14,6 +14,8 @@ source:
   note: From the carousel, lightly edited
 ---
 
+![Karaikkal Ammaiyar](saint:karaikkal-ammaiyar)
+
 Karaikkal Ammaiyar — “The Revered Mother of Karaikkal” — is one of the most important poet-saints of the Tamil Shaivite tradition. She is one of the 63 Nayanmars, the Shaivite counterparts of the [Vaishnava](/traditions/vaishnava) Alvars. Together, the Nayanmars and the Alvars reignited the Bhakti movement of South India.
 
 In her life she embodied the lessons of Shailaputri, the Devi of [the first night of Navaratri](/journal/the-nine-nights-of-the-mother#shailaputri): the single-pointed focus to persist without distraction, the fearlessness to meet any obstacle, and the strength to fly higher in the face of storms.

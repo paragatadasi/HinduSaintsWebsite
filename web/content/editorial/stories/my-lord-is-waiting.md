@@ -15,6 +15,8 @@ source:
   note: From the carousel, slides 6–10, lightly edited
 ---
 
+![Karmabai](saint:sri-karmabai-of-kalwa)
+
 Karmabai was a great devotee of Lord Jagannath in [Puri](/places/puri). She loved the Lord with a very simple and intimate love. For others, He was Jagannath, the Lord of the Universe. But Karmabai loved Him as a mother loves her child.
 
 And so, when she woke in the morning, she would think, “My Lord must be hungry.” She would go to the kitchen and prepare khichari for Him. Nothing elaborate, just simple food. But she prepared it with such love that, tradition holds, Lord Jagannath Himself would come and accept her offering.

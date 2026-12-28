@@ -22,6 +22,8 @@ In the 20th century, Sri Aurobindo recognized [Mirra Alfassa](/saints/sri-mirra-
 
 ## The innate light
 
+![The Mother, Mirra Alfassa](saint:sri-mirra-alfassa)
+
 Born in Paris in 1878, Mirra Alfassa was aware from a young age that she possessed an extraordinary consciousness.
 
 While sitting in her small armchair, she would feel a heavy, luminous light descend above her head. Driven by an innate urge to govern her own choices rather than be pulled by unseen desire, she began practicing inner observation at a tender age.
@@ -43,6 +45,8 @@ Decades later, on March 29, 1914, she walked into Sri Aurobindo’s home in [Pon
 ## The Mother creates
 
 Creation is not just about bringing something into existence; it requires continuous care, organization, and love to sustain it.
+
+![Sri Aurobindo](saint:sri-aurobindo)
 
 In 1926, Sri Aurobindo retired into solitude and entrusted the full spiritual and material charge of the community to Mirra. He had long honored her as “The Mother,” and now he placed full responsibility in her hands.
 

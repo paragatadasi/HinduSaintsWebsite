@@ -14,6 +14,8 @@ source:
   note: From the carousel, slides 8–10, lightly edited
 ---
 
+![Sant Namdev](saint:sri-namdev-maharaj)
+
 Namdev was once in the company of great saints — among them Sant Dnyaneshwar and his saintly sister Muktabai. Though Namdev’s devotion was pure and intense, Muktabai perceived something subtle within him: a trace of spiritual pride. He loved Vitthala deeply, but he believed his closeness to the Lord made him complete. To reveal this, the saints turned to Gora Kumbhar — the potter.
 
 Gora tapped each saint’s head with his clay paddle, like testing pots to see if they were baked. Some were declared “well-baked.” When he reached Namdev, he said:

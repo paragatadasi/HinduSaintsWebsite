@@ -14,6 +14,8 @@ source:
   note: From the carousel, lightly edited
 ---
 
+![Agni Baba](saint:sri-avadhoota-sri-agni-baba-garu)
+
 No one knows where [Sri Agni Baba](/saints/sri-avadhoota-sri-agni-baba-garu) of Guntur came from, but somehow he knew everything about everyone else.
 
 Whether it was a lawyer who used to sell *idli* — without any introduction, Baba began saying, “Idli, idli” — or a woman who came for the blessing of a child, each visitor was fully seen and heard without any words.

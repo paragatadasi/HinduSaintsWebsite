@@ -184,8 +184,12 @@ picture has to be found.
   (514), `sri-shirdi-sai-baba` (535), `sri-narsinh-mehta` (619, wider than high). Our own posts show Gajanan Maharaj (a painting), Upasani Maharaj and
   Shirdi Sai Baba larger, but with words on them. Whoever made those posts has the pictures without.
 - **Out of the pages of our own posts:** five photographs of Anandamayi Ma (`sri-anandamoyi-ma-*.webp`), 410 to 820 px wide. In
-  two of them she had been cut out, so she stands on a plain ground here. Whoever made the posts has the photographs without
-  words, and probably larger.
+  two of them she had been cut out, so she stands on a plain ground here. Also Amma of Haripad, Gajanan Maharaj, Swami
+  Keshavananda and Radharamana Charan Das, one each. Whoever made the posts has the photographs without words, and probably
+  larger. The first pages of the other posts are no help: their portraits are the same small files, enlarged.
+- **Texts without a portrait:** `akka-mahadevis-road` (her statue is blurred), `the-ramayana-in-five-days` (the picture of Molla
+  is 170 px wide), `the-babys-bath`, `the-feast-for-two-worlds` and `one-being-countless-faces` (their posters show the only good
+  picture), and `the-18-siddhars`.
 - **Still missing:** `sri-hit-harivansh` and `sanatana-goswami`. Among the people without a page: Bhaiji, Dali Bai, Janardan Swami (the stamp with
   this name shows another one, of the 20th century), Mule Maharaj, Ramanand Swami, Swami Tapovan Maharaj, Tukamai, Tulsi
   Amma, Uddana Shivayogi Swami, Vishnu Puri, Visoba Khechar, Vyasatirtha. The sky shows their first letter.
