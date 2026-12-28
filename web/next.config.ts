@@ -1,3 +1,4 @@
+import { availableParallelism } from "node:os";
 import type { NextConfig } from "next";
 import moved from "./content/moved.json";
 import { stage } from "./lib/stage";
@@ -9,8 +10,12 @@ const config: NextConfig = {
   // Every page is built once and served from there. Next 17 works this way without these two lines.
   cacheComponents: true,
   partialPrefetching: true,
-  // Pages wait for their record instead of showing an empty frame first, so Next must not warn about it.
-  experimental: { instantInsights: { validationLevel: "manual-warning" } },
+  experimental: {
+    // Pages wait for their record instead of showing an empty frame first, so Next must not warn about it.
+    instantInsights: { validationLevel: "manual-warning" },
+    // A build draws more than two thousand pages. Half of the processors stay free for the other websites on the server.
+    cpus: Math.ceil(availableParallelism() / 2)
+  },
   typedRoutes: true,
   poweredByHeader: false,
   // It would lie on the ribbon in every screenshot.
