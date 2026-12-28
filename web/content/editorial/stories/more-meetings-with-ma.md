@@ -17,4 +17,4 @@ source:
   note: The film and its caption, lightly edited
 ---
 
-Sri Aurobindo, Paramahamsa Yogananda, Sri Daya Mata, Neem Karoli Baba, Gopinath Kaviraj and Sitaramdas Omkarnath, each with a few words about Anandamayi Ma. The film has no sound.
+Sri Aurobindo, Paramahansa Yogananda, Sri Daya Mata, Neem Karoli Baba, Gopinath Kaviraj and Sitaramdas Omkarnath, each with a few words about Anandamayi Ma. The film has no sound.

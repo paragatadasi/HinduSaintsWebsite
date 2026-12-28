@@ -179,7 +179,10 @@ Decided by the team on 26 December 2026.
   where they stand. A name or a source is never set as if it were the quotation. Where a saint's own words join a life, they do
   not follow right on another quotation.
 - **No text begins with the line that stands above it.** Where the tagline came from the first sentence, that sentence goes.
-- **She is Venabai here,** though hindusaints.org still writes Vena Bai. The search knows both.
+- **She is Venabai here,** though the CMS still writes Vena Bai. The search knows both.
+- **A saint is called what their own order calls them** (28 December 2026): *Ramakrishna Paramahamsa* and *Paramahansa Yogananda*, in
+  every text and in the address. The CMS has other spellings (`wording.json`), and the old addresses lead here (`moved.json`). The
+  search finds them however somebody writes them.
 - **The order in which texts are approved does not matter.** An approved one may lead to a draft. On the live site its words then
   stand without the link until the draft is approved too.
 - **These words stay as they are,** though the team knows the doubts (27 December 2026): that the sultan let Sanatana Goswami go

@@ -139,7 +139,7 @@ He himself lived in peaceful poverty. Even as the temple became famous and pilgr
 
 While he would still visit his old ashram in Haridwar, Swami spent the rest of his life in Katyayani Peeth.
 
-It was here that he met Paramahamsa Yogananda and passed on the life story of Lahiri Mahasaya, and it was here that he spent his final days.
+It was here that he met Paramahansa Yogananda and passed on the life story of Lahiri Mahasaya, and it was here that he spent his final days.
 
 ## The Ban Yatra
 

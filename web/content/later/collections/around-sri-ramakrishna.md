@@ -132,7 +132,7 @@ A celebrated Bengali actor, writer and theatre personality, Girish’s early adu
 
 ### Women around the Master
 
-At the heart of Sri Ramakrishna’s spiritual family was Sri Sarada Devi, the Holy Mother, his wife and spiritual companion, whom the tradition reveres as an embodiment of the Divine Mother. Around her and Paramahamsa Ramakrishna were remarkable women, who represent a powerful and often less-known dimension of the Ramakrishna tradition.
+At the heart of Sri Ramakrishna’s spiritual family was Sri Sarada Devi, the Holy Mother, his wife and spiritual companion, whom the tradition reveres as an embodiment of the Divine Mother. Around her and Ramakrishna Paramahamsa were remarkable women, who represent a powerful and often less-known dimension of the Ramakrishna tradition.
 
 #### Sri Sarada Devi
 
@@ -166,13 +166,13 @@ Different backgrounds. Different temperaments. Different paths. Yet they all sha
 
 > In the presence of my Master I found out that man could be perfect, even in this body. Those lips never cursed anyone, never even criticised anyone. Those eyes were beyond the possibility of seeing evil, that mind had lost the power of thinking evil.
 >
-> — Swami Vivekananda on his guru Paramahamsa Ramakrishna
+> — Swami Vivekananda on his guru Ramakrishna Paramahamsa
 
 ![Sri Ramakrishna](saint:sri-ramakrishna-paramahamsa)
 
 > “I can see from the signs of your eyes, brow and face that you are a Yogi. Do all your work then, but keep your mind on God. Wife, children, father and mother, live with all and serve them as if they are your own. The tortoise swims about in the waters of the lake, but her mind is fixed to where her eggs are laid on the banks. So, do all the work of the world but keep the mind in God.”
 >
-> — Paramahamsa Ramakrishna giving advice to his dear householder disciple Mahendranath Gupta “M”
+> — Ramakrishna Paramahamsa giving advice to his dear householder disciple Mahendranath Gupta “M”
 
 > His name, my child, is the very essence. Repeating it brings strength to one’s heart. Never forget to repeat His name and pray to Him constantly. Japa is not bound by temporal considerations. You can repeat His name whenever you find time. Without His grace, my child, nothing is possible.
 >
