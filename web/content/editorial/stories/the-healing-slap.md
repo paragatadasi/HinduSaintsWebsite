@@ -6,12 +6,14 @@ form: read
 ground: parchment
 picture: /art/posters/stories/the-healing-slap-2.webp
 posted: 2026-08-20
-saints: [sri-thakkala-swami]
+saints: [sri-thakkalai-swami]
 source:
   title: Hindu Saints, 20 August 2026
   href: "https://www.instagram.com/p/DcQ7ue5jTlN/"
   note: From the carousel, lightly edited
 ---
+
+![Sri Thakkala Swami](saint:sri-thakkalai-swami)
 
 For over 25 years, Sri Thakkala Swami from Poonthura lived without eating solid food, accepting only tea with milk, usually offered by local fishermen.
 

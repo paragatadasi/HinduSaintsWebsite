@@ -6572,5 +6572,13 @@
     "alt": "A white swan glides on dark waves before a golden sun, with two lotus flowers beside it. A golden cobra lies around them like a ring.",
     "kind": "scene",
     "note": "The emblem of the Ramakrishna Order in the manner of our posters, for the essay on the Order: the pages of our post Db2NodWDdTh, 10 August 2026, explain its parts one by one. Painted for this site with an image model on 28 December 2026. The emblem itself is not copied."
+  },
+  "/art/portraits/sri-thakkalai-swami.webp": {
+    "width": 514,
+    "height": 400,
+    "alt": "Thakkala Swami, with white hair and a long white beard, sits with his arms crossed over his knees and looks at us. Old photograph.",
+    "kind": "photograph",
+    "face": [0.6187, 0.28, 0.2, 0.257],
+    "note": "From the records of hindusaints.org, where he is not published yet. Turned upright, cut and printed in one ink on 28 December 2026. Nothing about the person was changed. The same photograph is in our post DcQ7ue5jTlN, 20 August 2026."
   }
 }
