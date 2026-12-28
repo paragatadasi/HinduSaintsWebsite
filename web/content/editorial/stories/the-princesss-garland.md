@@ -1,5 +1,5 @@
 ---
-status: draft
+status: published
 title: "The princess’s *garland*"
 subtitle: "A princess offered a garland to Shiva. Outside the temple, a stranger was wearing it."
 form: read

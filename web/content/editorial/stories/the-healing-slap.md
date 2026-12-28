@@ -1,5 +1,5 @@
 ---
-status: draft
+status: published
 title: "The healing *slap*"
 subtitle: "A man with very bad asthma followed Swamiji along the beach, hoping for a blessing."
 form: read

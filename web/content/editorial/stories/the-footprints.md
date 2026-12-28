@@ -1,5 +1,5 @@
 ---
-status: draft
+status: published
 title: "The *footprints*"
 subtitle: "At midnight the kirtan came to a close, and something remained on the floor where the saint had stood."
 form: read

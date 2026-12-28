@@ -1,7 +1,7 @@
 ---
 status: published
 title: "The *guest*"
-subtitle: "A stranger would drink nothing but water from the river, and the river was two hours down the mountain."
+subtitle: The stranger who would drink nothing but water from the river, and the disciple who walked hours to bring it.
 form: watch
 ground: petrol
 picture: /art/posters/stories/the-guest-2.webp

@@ -1,5 +1,5 @@
 ---
-status: draft
+status: published
 title: "The Ramakrishna *Order*"
 tagline: A living tradition of realization and service
 ground: marigold

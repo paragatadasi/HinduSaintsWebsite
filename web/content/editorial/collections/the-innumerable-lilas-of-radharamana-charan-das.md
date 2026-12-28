@@ -1,5 +1,5 @@
 ---
-status: draft
+status: published
 title: "The innumerable lilas of *Radharamana Charan Das*"
 tagline: His lilas and their lessons
 ground: clay
@@ -16,6 +16,4 @@ source:
   note: The first words of this theme week. Its carousels are the essays and stories on this page
 ---
 
-[Radharamana Charan Das](/saints/sri-radha-raman-charan-das), affectionately known as Baba Mahashaya, was a Bengali Vaishnava saint who lived the teachings of Chaitanya Mahaprabhu. The stories about him are filled with extraordinary events. The lilas told here are recounted in the biography *The Life of Love* by Dr. O.B.L. Kapoor.
-
-As extraordinary as they were, the miracles were never the heart of his teaching. Whenever people attributed extraordinary powers to him, he redirected attention toward Nitai, Gaura and the Name. The Name carries the presence and power of the Lord Himself.
+[Radharamana Charan Das](/saints/sri-radha-raman-charan-das), affectionately known as Baba Mahashaya, was a Bengali Vaishnava saint who lived the teachings of Chaitanya Mahaprabhu. The stories about him are filled with extraordinary events. But as extraordinary as they were, the miracles were never the heart of his teaching. Whenever people attributed extraordinary powers to him, he redirected attention toward Nitai, Gaura and the Name. The Name carries the presence and power of the Lord Himself.

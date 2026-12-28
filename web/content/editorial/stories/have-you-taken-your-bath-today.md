@@ -1,5 +1,5 @@
 ---
-status: draft
+status: published
 title: "Have you taken *your bath today?*"
 subtitle: A devotee was seriously ill. The saint took him to the Ganges and gave him an almost impossible instruction.
 form: read

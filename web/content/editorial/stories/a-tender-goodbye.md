@@ -1,5 +1,5 @@
 ---
-status: draft
+status: published
 title: "A tender *goodbye*"
 subtitle: "Sitaramdas Omkarnath could no longer walk, but he had himself carried to Anandamayi Ma with a small pot in his hands."
 form: read

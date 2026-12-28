@@ -1,5 +1,5 @@
 ---
-status: draft
+status: published
 title: "The teachings of *Radharamana Charan Das*"
 about: Radharamana Charan Das
 opening: Meditate upon them, or simply carry them with you throughout each moment.

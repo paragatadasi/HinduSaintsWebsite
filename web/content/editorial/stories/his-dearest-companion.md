@@ -1,5 +1,5 @@
 ---
-status: draft
+status: published
 title: "His dearest *companion*"
 subtitle: "A boy took food to the temple, and wept when Vitthala did not eat it."
 form: read

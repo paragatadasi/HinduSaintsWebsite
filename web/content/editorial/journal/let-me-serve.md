@@ -2,7 +2,7 @@
 status: published
 title: "Let me *serve*"
 about: Pundalik and Eknath
-opening: "Great saints make the same remarkable plea: to serve the servants of the servants of the Lord."
+opening: For the ones who truly see the Divine in all beings, each act of service is an offering of love.
 ground: sky
 picture: /art/posters/essays/let-me-serve-2.webp
 posted: 2026-12-16
@@ -14,8 +14,6 @@ source:
   href: "https://www.instagram.com/p/DhAGdmxjZX7/"
   note: The carousel, lightly edited
 ---
-
-For the ones who truly see the Divine in all beings, each act of service is an offering of love.
 
 > “Make me the servant of your saints, the servant of the servants of their servants. Then, O Hari, I will gladly endure the womb and birth again, age after age.”
 >

@@ -1,5 +1,5 @@
 ---
-status: draft
+status: published
 title: "A miracle *by the roadside*"
 subtitle: "The town took her for a beggar who ate with the dogs. Then a dog lay dying on the road."
 form: read

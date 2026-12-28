@@ -1,8 +1,8 @@
 ---
-status: draft
+status: published
 title: "The land where *He walked*"
 about: The saints of Vraj
-opening: A journey through the land where Krishna walked and the saints who kept his presence alive.
+opening: A brief history of Vraj and the saints who made it what it is today.
 ground: marigold
 picture: /art/posters/essays/the-land-where-he-walked-3.webp
 slides: /art/slides/the-land-where-he-walked

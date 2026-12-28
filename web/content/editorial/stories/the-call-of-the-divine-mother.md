@@ -1,5 +1,5 @@
 ---
-status: draft
+status: published
 title: "The call of *the Divine Mother*"
 subtitle: "The Goddess came in his dreams, but the Swami did not want to leave the peaceful air of Haridwar."
 form: read

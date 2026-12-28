@@ -1,5 +1,5 @@
 ---
-status: draft
+status: published
 title: "The murti that was *very much alive*"
 subtitle: "Vinoda Ji demanded sweets, fine clothes, perfumes, and even hookah smoke."
 form: read

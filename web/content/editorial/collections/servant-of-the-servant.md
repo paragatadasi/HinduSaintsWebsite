@@ -1,7 +1,7 @@
 ---
 status: published
 title: "The servant *of the servant*"
-tagline: The path of humble service
+tagline: The path of humble service and the great saints who walked it.
 ground: marigold
 order: 2
 picture: /art/posters/collections/servant-of-the-servant-2.webp

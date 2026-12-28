@@ -1,5 +1,5 @@
 ---
-status: draft
+status: published
 title: "Meetings *with Ma*"
 subtitle: "What great souls said about Anandamayi Ma."
 form: watch
@@ -18,5 +18,3 @@ source:
 ---
 
 Sri Aurobindo, Paramahamsa Yogananda, Sri Daya Mata, Neem Karoli Baba, Gopinath Kaviraj and Sitaramdas Omkarnath, each with a few words about Anandamayi Ma. The film has no sound.
-
-You can read many of these stories on [anandamayi.org](https://www.anandamayi.org/).

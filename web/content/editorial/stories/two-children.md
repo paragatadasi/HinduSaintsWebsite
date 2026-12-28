@@ -1,5 +1,5 @@
 ---
-status: draft
+status: published
 title: "Two *children*"
 subtitle: "When Swami Ramdas met Anandamayi Ma, they could not agree on which of them was the child."
 form: read

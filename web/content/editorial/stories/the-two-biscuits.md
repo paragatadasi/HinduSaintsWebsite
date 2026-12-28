@@ -1,5 +1,5 @@
 ---
-status: draft
+status: published
 title: "The two *biscuits*"
 subtitle: "A visitor doubted the man in the dust, and thought of a test that he told nobody about."
 form: read

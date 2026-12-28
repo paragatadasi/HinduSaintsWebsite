@@ -1,7 +1,7 @@
 ---
-status: draft
+status: published
 title: "The meeting *of the Mothers*"
-subtitle: "Anandamayi Ma stood quietly among the visitors of an ashram and told nobody who she was."
+subtitle: Anandamayi Ma stood quietly among the crowd and told nobody who she was. Still, the Mother recognized her.
 form: read
 ground: sky
 picture: /art/posters/stories/the-meeting-of-the-mothers-2.webp

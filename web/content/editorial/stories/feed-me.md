@@ -1,5 +1,5 @@
 ---
-status: draft
+status: published
 title: "Feed *me!*"
 subtitle: "Neem Karoli Baba declared that nobody in his ashram could feed him, and set out for someone who could."
 form: read

@@ -1,5 +1,5 @@
 ---
-status: draft
+status: published
 title: "The heir who slipped *past the guards*"
 subtitle: "How Raghunatha Dasa Goswami left a life of wealth for Puri, and Puri for Vraj."
 form: read

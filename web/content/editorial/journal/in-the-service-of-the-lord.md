@@ -16,11 +16,9 @@ source:
   note: The carousel, lightly edited
 ---
 
-Among all the servants of the Lord, some go to extreme lengths to serve at all costs. Do you recognize their stories?
+From the *Guru Gita* to the *Bhagavad Gita* to the *Guru Granth Sahib*, countless sacred texts describe the special importance of service. The same idea echoes across each path: in the act of service lies a blessing unlike any other. Many saints have taken this special blessing to heart, rising beyond all rational limits in service to the Lord.
 
-From the *Guru Gita* to the *Bhagavad Gita* to the *Guru Granth Sahib*, countless sacred texts describe the special importance of service. The same idea echoes across each path: in the act of service lies a blessing unlike any other. Throughout the ages, saints from all traditions have taken this special blessing to heart, rising beyond all rational limits in service to the Lord.
-
-Can you guess these saints from the stories of their exceptional service?
+Do you recognize their stories?
 
 ## The one who bit the foot of the Lord
 

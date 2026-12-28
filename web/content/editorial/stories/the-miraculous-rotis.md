@@ -1,5 +1,5 @@
 ---
-status: draft
+status: published
 title: "The miraculous *rotis*"
 subtitle: "However much Swami Chinmayananda ate, he was still hungry. So his guru sent him to Anandamayi Ma."
 form: read

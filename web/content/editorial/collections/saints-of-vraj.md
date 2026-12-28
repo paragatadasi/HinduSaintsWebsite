@@ -1,7 +1,7 @@
 ---
-status: draft
+status: published
 title: "The saints of *Vraj*"
-tagline: The torchbearers
+tagline: A journey through the land where Krishna walked and the saints who kept his presence alive.
 ground: rose
 order: 11
 picture: /art/posters/collections/saints-of-vraj-3.webp
@@ -16,7 +16,5 @@ source:
   href: "https://www.instagram.com/p/DcvrSbnjQyb/"
   note: The first words of this theme week. Its carousels are the essays and stories on this page
 ---
-
-A journey through the land where Krishna walked and the saints who kept his presence alive.
 
 Vraj was never a fixed piece of geography, neatly preserved through the centuries. It is a place that has been found again and again, mapped, and rebuilt by generations of saints who came searching for the land where Krishna once walked. It is said that no one can enter Vraj without the permission of Srimati Radharani Herself. Some saints had more than just permission: they had divine invitations to become a part of the history of Vraj itself.

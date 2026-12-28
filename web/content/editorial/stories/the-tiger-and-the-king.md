@@ -1,5 +1,5 @@
 ---
-status: draft
+status: published
 title: "The tiger *and the king*"
 subtitle: "The hunters followed a frightened tiger through the forest, all the way to a yogi’s hermitage."
 form: read
@@ -14,7 +14,7 @@ source:
   note: From the carousel, lightly edited
 ---
 
-[Trailanga Swami](/saints/sri-tailanga-swami) (1607–1887) was a legendary Hindu yogi and mystic, known as the “Walking Shiva of Varanasi.”
+[Trailanga Swami](/saints/sri-tailanga-swami) was a legendary Hindu yogi and mystic, known as the “Walking Shiva of Varanasi.”
 
 He spent much of his extraordinarily long life in silence, often naked, wandering the ghats of [Kashi](/places/varanasi).
 

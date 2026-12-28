@@ -1,7 +1,7 @@
 ---
 status: published
 title: "The tradition of *Kriya Yoga*"
-tagline: The path of action with awareness and the tradition that grew up around it
+tagline: The path of action with awareness and the tradition that grew up around it.
 ground: indigo
 order: 3
 picture: /art/posters/collections/the-kriya-yoga-tradition-3.webp

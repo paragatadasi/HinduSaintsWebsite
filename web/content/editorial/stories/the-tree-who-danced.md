@@ -1,5 +1,5 @@
 ---
-status: draft
+status: published
 title: "The tree who *danced*"
 subtitle: When branches were cut from a sacred tree, a saint took his singers to a man connected to the cutting.
 form: read
@@ -15,7 +15,7 @@ source:
   note: The carousel, lightly edited
 ---
 
-[Radharamana Charan Das](/saints/sri-radha-raman-charan-das), affectionately known as Baba Mahashaya, was a Bengali Vaishnava saint who lived the teachings of Chaitanya Mahaprabhu.
+[Radharamana Charan Das](/saints/sri-radha-raman-charan-das), affectionately known as Baba Mahashaya, was a Bengali Vaishnava saint who lived the teachings of Chaitanya Mahaprabhu. The lilas told here are recounted in the biography *The Life of Love* by Dr. O.B.L. Kapoor.
 
 In Diknagara, there stood an old banyan tree regarded as sacred by local Hindus. Some people had cut branches from it, creating distress.
 

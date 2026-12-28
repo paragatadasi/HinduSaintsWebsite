@@ -1,5 +1,5 @@
 ---
-status: draft
+status: published
 title: "The baby’s *bath*"
 subtitle: "A newly married woman met her husband’s guru, and he asked her for something that shocked her."
 form: read

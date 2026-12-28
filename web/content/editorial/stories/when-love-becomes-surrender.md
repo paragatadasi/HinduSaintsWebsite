@@ -1,5 +1,5 @@
 ---
-status: draft
+status: published
 title: "When love *becomes surrender*"
 subtitle: Navadwip Das fell ill, and an astrologer said that he would die soon. The devotees gathered and sang.
 form: read

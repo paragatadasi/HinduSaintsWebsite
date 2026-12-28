@@ -1,5 +1,5 @@
 ---
-status: draft
+status: published
 title: "Oh! Kind Mother, *Beloved Mother*"
 subtitle: "A letter from Sitaramdas Omkarnath, written to Anandamayi Ma."
 form: watch

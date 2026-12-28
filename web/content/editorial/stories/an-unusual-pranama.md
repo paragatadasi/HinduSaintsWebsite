@@ -1,5 +1,5 @@
 ---
-status: draft
+status: published
 title: "An unusual *pranama*"
 subtitle: "Why did Sri Ram Thakur bow to a woman who was young enough to be his daughter?"
 form: read

@@ -1,5 +1,5 @@
 ---
-status: draft
+status: published
 title: "The *avadhoots*"
 tagline: Expressions of radical liberation
 ground: sky
@@ -14,7 +14,5 @@ source:
   href: "https://www.instagram.com/p/DcJWWvMjZod/"
   note: The first words of this theme week. Its carousels are the essays and stories on this page
 ---
-
-At the heights of realization, religious and social boundaries dissolve. Some great souls still respect norms in service of their missions. Others…
 
 An avadhoot is a highly realized person who has gone “beyond” ordinary social and religious conventions. From [Sri Agni Baba](/saints/sri-avadhoota-sri-agni-baba-garu), who burned the karma of others as he lit matches and cigarettes, to Sri Mayamma, who wandered freely between the ocean and the land, each avadhoot is a unique expression of divine reality, unbound by tradition or label.

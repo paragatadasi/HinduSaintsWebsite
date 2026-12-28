@@ -1,5 +1,5 @@
 ---
-status: draft
+status: published
 title: "A living tradition of *realization and service*"
 about: Swami Vivekananda
 opening: Through the harmony of the different paths, the Supreme Self is realized.

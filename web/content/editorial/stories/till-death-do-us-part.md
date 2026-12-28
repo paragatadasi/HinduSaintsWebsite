@@ -1,5 +1,5 @@
 ---
-status: draft
+status: published
 title: "Till death *do us part?*"
 subtitle: "When Sri Ramakrishna passed away, the time had come for Sarada Devi to break her bangle."
 form: watch
@@ -18,7 +18,7 @@ source:
   note: The film and its caption, lightly edited
 ---
 
-Told by Paramahamsa Vishwananda.
+A story of Ramakrishna Paramahamsa and Sarada Devi, as told by Paramahamsa Vishwananda.
 
 There was a similar incident in the marriage of Vijay Krishna Goswami, known as Gosaiji, and [Yogmaya Devi](/saints/sri-yogmaya-devi). After her passing, her family continued to see her clearly in her form as a *sakhi*, and they felt no grief. [Kuladananda Brahmachari](/saints/sri-kuladananda-brahmachari) documented the strange state of affairs in his diary:
 

@@ -1,5 +1,5 @@
 ---
-status: draft
+status: published
 title: "Flowers *for you*"
 subtitle: "What two great souls did with whole baskets of flowers when it was time to say goodbye."
 form: read

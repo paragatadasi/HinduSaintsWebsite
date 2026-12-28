@@ -1,8 +1,8 @@
 ---
-status: draft
+status: published
 title: "The companions of *divine love*"
 about: Lalita and Vishakha
-opening: A journey into the world of Srimati Radharani and the beloved sakhis who serve, protect and nourish Her eternal love for Krishna.
+opening: Srimati Radharani and the beloved sakhis who serve, protect, and nourish Her eternal love for Krishna.
 ground: vermilion
 picture: /art/posters/essays/the-companions-of-divine-love-3.webp
 slides: /art/slides/the-companions-of-divine-love

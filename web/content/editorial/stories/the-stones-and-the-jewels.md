@@ -1,5 +1,5 @@
 ---
-status: draft
+status: published
 title: "The stones *and the jewels*"
 subtitle: "Street children threw stones at Bhagavan Nityananda to keep him out of Krishna’s temple."
 form: read
