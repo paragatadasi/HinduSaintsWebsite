@@ -6,10 +6,11 @@ import { BUNDLE } from "@/components/map/reach";
 import { lifeOf } from "@/components/map/years";
 import { groupBy } from "@/lib/group-by";
 import { getCollections, getEssays, getNetwork, getPlaces, getStories, type Place, type Saint } from "@/lib/library";
+import { shared } from "@/lib/share";
 import { Atlas } from "./atlas";
 import type { AtlasPlace, AtlasSaint } from "./living";
 
-export const metadata: Metadata = { title: "Across India", description: "The places the saints belong to, on one map." };
+export const generateMetadata = async (): Promise<Metadata> => ({ title: "Across India", description: "The places the saints belong to, on one map.", openGraph: await shared("map") });
 
 export default async function MapPage() {
   const [places, stories, essays, collections, { relations }] = await Promise.all([getPlaces(), getStories(), getEssays(), getCollections(), getNetwork()]);

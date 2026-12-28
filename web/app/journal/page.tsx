@@ -6,8 +6,9 @@ import { Poster } from "@/components/pictures/poster";
 import { Empty } from "@/components/states/empty";
 import { PageOpening } from "@/components/type/page-opening";
 import { getEssays } from "@/lib/library";
+import { shared } from "@/lib/share";
 
-export const metadata: Metadata = { title: "The Journal", description: "Essays and reflections on the saints, the newest first." };
+export const generateMetadata = async (): Promise<Metadata> => ({ title: "The Journal", description: "Essays and reflections on the saints, the newest first.", openGraph: await shared("journal") });
 
 export default async function JournalPage() {
   const essays = await getEssays();
