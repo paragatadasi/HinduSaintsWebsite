@@ -153,6 +153,9 @@ class Gallery(val stage: Stage) {
     fun origin(saint: Saint): Origin? {
         current?.origin(saint)?.let { return it }
         val spot = spots.getOrNull(saint.index) ?: return null
+        // On the way to a view that does not show them, there is nothing to go back to.
+        current?.place(saint.index, goal)
+        if (goal.alpha < 0.5f) return null
         if (spot.alpha < 0.5f || spot.wide < 14f || spot.y < 0f || spot.y > Screen.dockTop || spot.x < -20f || spot.x > Screen.WIDTH + 20f) return null
         return stamp(spot.x, spot.y, spot.wide)
     }
