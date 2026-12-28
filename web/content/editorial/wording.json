@@ -273,6 +273,13 @@
     "why": "The day his profile gives. The post had another one, and its first page is drawn again, too (art.json)."
   },
   {
+    "post": "DXOGQrdjVII",
+    "in": "caption",
+    "from": "Born in Andhra around 1890, he attained mahasamadhi on 15 May 1969.",
+    "to": "Born in the early 1880s, he attained mahasamadhi on 15 May 1969.",
+    "why": "What his profile says. The post had another year, and two of its pages are drawn again, too (art.json)."
+  },
+  {
     "name": "Venabai",
     "not": [
       "Vena Bai"
