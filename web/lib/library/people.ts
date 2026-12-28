@@ -13,7 +13,7 @@ type Person = Pick<Saint, "slug" | "name" | "shortName" | "alsoKnownAs" | "href"
 const BEFORE = "Śrī|Sri|Shri|Shree|Srila|Srimat|Srimad|Shrimad|Swami|Sant|Saint|108|1008|Param|Pujya|Paramahamsa|Paramahansa|Paramhansa|Mahant|Sadguru|Bhagavan|Bhagawan|Hazrat|Mahatma";
 const AFTER = "Ji|ji|Devji|Dev|Garu";
 /** What a text may add to a name. It then belongs to the link: “Sri Ramakrishna Paramahamsa”. */
-const ADDED = "Maharaj|Baba Maharaj|Paramahamsa|Paramahansa|Acharya|Thakur|Swami";
+const ADDED = "Maharaj|Baba Maharaj|Paramahamsa|Paramahansa|Acharya|Thakura?|Swami";
 /** What may stand beside a name in a sentence. Any other word with a capital makes it somebody or something else: “the Ramakrishna Mission”. */
 const BESIDE = new Set([...`${BEFORE}|${AFTER}|Maharaj`.split("|"), ..."Lord King Queen Emperor Mother Father Brother Sister Sage Rishi Acharya Pandit Avatar Avadhuta Avadhoota Avadhoot Yogi Yogiraj Siddha Bhakta Bhagat Guru Satguru Mata Ma Baba Babaji Thakur Prabhu Poet Dr Mr Mrs".split(" ")]);
 /** Words that begin a sentence, and so have a capital without being a name. */
