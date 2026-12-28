@@ -147,11 +147,15 @@ export const Namesakes = z.record(z.string().regex(/^\/[a-z]+\/[a-z0-9-]+$/), z.
 
 /**
  * How some words of a published saint read here, where they leaned on an Instagram post (wording.ts), and some below a post, where
- * they tell what the life leaves out on purpose. An empty `to` takes them out. "everywhere" is for a name the team spells
- * differently: it changes in the name itself, the summary and the life, wherever it stands.
+ * they tell what the life leaves out on purpose. An empty `to` takes them out. A `name` reads one way wherever the archive has it,
+ * and `not` lists how else it is written there.
  */
 const Change = z.object({ from: z.string().min(1), to: z.string(), why: z.string().min(1) });
-export const Wording = z.union([Change.extend({ saint: Slug, in: z.enum(["summary", "life", "everywhere"]) }), Change.extend({ post: z.string().min(1), in: z.literal("caption") })]);
+export const Wording = z.union([
+  Change.extend({ saint: Slug, in: z.enum(["summary", "life"]) }),
+  Change.extend({ post: z.string().min(1), in: z.literal("caption") }),
+  z.object({ name: z.string().min(1), not: z.array(z.string().min(1)).min(1), why: z.string().min(1) })
+]);
 
 /** Adds to a published saint, or introduces one who has no published record yet. Everything here is optional. */
 export const SaintNote = Origin.extend({

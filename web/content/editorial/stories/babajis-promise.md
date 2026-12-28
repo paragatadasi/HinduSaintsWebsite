@@ -25,8 +25,8 @@ sources:
 
 A promise that embodies [Babaji](/saints/mahavatar-kriya-babaji)’s boundless compassion: that he will remain in the world, in physical form, until every soul has attained liberation.
 
-As Paramahamsa Yogananda explains in his account of the promise and its revelation:
+As Paramahansa Yogananda explains in his account of the promise and its revelation:
 
 > “The great ones speak their words and participate in the seemingly natural course of events, solely for the good of man.”
 >
-> — Paramahamsa Yogananda, *Autobiography of a Yogi*
+> — Paramahansa Yogananda, *Autobiography of a Yogi*

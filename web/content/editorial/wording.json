@@ -175,13 +175,6 @@
     "why": "Leaves out the mural of him at the Ashram temple, as the site team decided on 27 December 2026. The part ends with his place in the hearts of the people."
   },
   {
-    "saint": "sri-vena-bai-swami",
-    "in": "everywhere",
-    "from": "Vena Bai",
-    "to": "Venabai",
-    "why": "The team writes the name as one word, as on the slides of our posts."
-  },
-  {
     "saint": "sri-sitaramdas-omkarnath",
     "in": "life",
     "from": "Live with His Nama and you live with Him.\n\n> Sitaramdas Omkarnath",
@@ -264,5 +257,37 @@
     "from": "\n\nAs a spiritual teacher, he befriended other prominent teachers of his time, including Swami Satchidananda and Yogi Bhajan. When Ramaiah first met Yogi Bhajan, the two sat in silence for nearly half an hour and exchanged only a few pleasantries. When Yogi Bhajan spoke of the meeting, he said he had met a great saint — a testament to the power of their silent communication.",
     "to": "",
     "why": "His approved life leaves these two teachers out."
+  },
+  {
+    "name": "Venabai",
+    "not": [
+      "Vena Bai"
+    ],
+    "why": "The team writes the name as one word, as on the slides of our posts."
+  },
+  {
+    "name": "Ramakrishna Paramahamsa",
+    "not": [
+      "Paramahansa Ramakrishna",
+      "Paramahamsa Ramakrishna",
+      "Ramakrishna Paramahansa",
+      "Ramakrishna Paramhansa"
+    ],
+    "why": "The team follows the way his order writes his name. The archive has it in four other ways."
+  },
+  {
+    "name": "Paramahansa Yogananda",
+    "not": [
+      "Paramahamsa Yogananda",
+      "Paramhansa Yogananda"
+    ],
+    "why": "The team follows the way his own organization, Self-Realization Fellowship, writes his name."
+  },
+  {
+    "saint": "sri-paramahansa-yogananda",
+    "in": "life",
+    "from": "bestowed upon him the title Paramahamsa, literally",
+    "to": "bestowed upon him the title Paramahansa, literally",
+    "why": "The title he received is the one in his name, and his order spells both Paramahansa."
   }
 ]

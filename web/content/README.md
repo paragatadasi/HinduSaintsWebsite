@@ -38,10 +38,11 @@ where a text stands alone. It also mends quotations of which only the name, or t
 
 | Field | What |
 | --- | --- |
-| `saint`, `in` | Whose text, and which one: `summary` or `life`. `everywhere` is for a name we spell differently, such as Venabai: it changes in the name itself and in both texts |
+| `saint`, `in` | Whose text, and which one: `summary` or `life` |
 | `post`, `in` | Instead of a saint: the ID of a post, and `caption`. For what the life of the saint leaves out on purpose, so that the words below the post do too |
-| `from` | The words as they are. They stand in that text exactly once, or with `everywhere` as often as they like |
+| `from` | The words as they are. They stand in that text exactly once |
 | `to` | The words that take their place. Empty if they only go |
+| `name`, `not` | Instead of all these: a name as it is spelled here, and the other spellings of it. It changes in every text of the archive, and in the name of the saint. In our own texts we write it like this ourselves |
 | `why` | The reason, in a sentence |
 
 Change as little as possible, and add nothing that our own texts do not say. `archive/` stays as it was pulled. Once hindusaints.org

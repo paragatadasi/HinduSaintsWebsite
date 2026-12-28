@@ -18,7 +18,7 @@ When great souls come together, the story of their meeting is its own teaching.
 
 Sri Anandamayi Ma was one of the great saints of 20th century India. Her spontaneous expression of divinity defied categorization. Saints, seekers, and even world leaders were drawn to her gentle radiance and her simple message of universal love.
 
-Beyond her famous encounter with Paramahamsa Yogananda, she had beautiful meetings with many of the spiritual leaders of her time.
+Beyond her famous encounter with Paramahansa Yogananda, she had beautiful meetings with many of the spiritual leaders of her time.
 
 These encounters open a window into the deeply connected spiritual networks of India.
 

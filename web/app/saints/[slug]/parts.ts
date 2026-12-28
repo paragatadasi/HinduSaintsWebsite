@@ -6,7 +6,7 @@ export function partsOf({ connections, told, posts, doors }: Profile): RibbonPar
   return [
     { segment: null, label: "Life", icon: "life" },
     ...(connections.length ? [{ segment: "connections", label: "Connections", icon: "connections" } as const] : []),
-    ...(told.first.length || posts.length ? [{ segment: "stories", label: "Stories", icon: "stories" } as const] : []),
+    ...(told.length || posts.length ? [{ segment: "stories", label: "Stories", icon: "stories" } as const] : []),
     ...(doors ? [{ segment: "experiences", label: "Experiences", icon: "experiences" } as const] : [])
   ];
 }

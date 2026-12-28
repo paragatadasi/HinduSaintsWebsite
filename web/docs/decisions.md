@@ -110,6 +110,9 @@ Decided by the team on 26 December 2026.
   rooms. The twelve forests belong to Vraj, Vrindavan, Gokul and Govardhan. Everything else is a quiet link below it. The constellation and the pond belong to nobody in particular, so there they
   are links only. A story, a film or an essay ends with the experience it speaks of. If it speaks of none, it ends with the room
   of the saint it tells of (`hostAfter` in `lib/library/doors.ts`), and an essay about several saints with none at all.
+- **Whatever tells of a saint stands in one row** (28 December 2026): collections, stories, films and essays, as posters like the
+  stories on Home, and below them a few words about the one in front. The nearest collection is in front first, a story comes
+  after it, and an essay before it. One poster or two stand in the middle, without a row. A place and a tradition do the same.
 - **Reels are stories to watch.** The first ones are those since 30 July 2026. On a phone a film fills the whole screen while
   it plays, and stays where it is until the text about it ends.
 - **The page of a film has a coloured side.** On everything wider than a phone the film stays on the left to the end of the
@@ -179,7 +182,12 @@ Decided by the team on 26 December 2026.
   where they stand. A name or a source is never set as if it were the quotation. Where a saint's own words join a life, they do
   not follow right on another quotation.
 - **No text begins with the line that stands above it.** Where the tagline came from the first sentence, that sentence goes.
-- **She is Venabai here,** though hindusaints.org still writes Vena Bai. The search knows both.
+- **The search in the header does not say that nothing was found** (28 December 2026), because it looks at names only. Its last
+  line leads to the page that looks into all texts. This is until the search is better: "Sant Ravidas" should find Sri Ravidas.
+- **She is Venabai here,** though the CMS still writes Vena Bai. The search knows both.
+- **A saint is called what their own order calls them** (28 December 2026): *Ramakrishna Paramahamsa* and *Paramahansa Yogananda*, in
+  every text and in the address. The CMS has other spellings (`wording.json`), and the old addresses lead here (`moved.json`). The
+  search finds them however somebody writes them.
 - **The order in which texts are approved does not matter.** An approved one may lead to a draft. On the live site its words then
   stand without the link until the draft is approved too.
 - **These words stay as they are,** though the team knows the doubts (27 December 2026): that the sultan let Sanatana Goswami go

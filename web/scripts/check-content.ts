@@ -136,6 +136,10 @@ for (const [folder, notes] of [["stories", editorial.stories], ["collections", e
 linked("namesakes.json", Object.keys(namesakes));
 for (const [address, others] of Object.entries(namesakes)) known(`namesakes.json ${address}`, Object.keys(others), saints, "saint");
 for (const change of wording) {
+  if ("name" in change) {
+    for (const other of change.not) if (![archive.saints, archive.posts].some((records) => JSON.stringify(records).includes(other))) problems.push(`editorial/wording ${change.name}: is out of date. No text of the archive says “${other}” any more. Take it out`);
+    continue;
+  }
   if ("post" in change) {
     const file = `editorial/wording ${change.post}`, post = archive.posts.find(({ id }) => id === change.post);
     contacts(file, change.to);
@@ -144,7 +148,7 @@ for (const change of wording) {
   }
   const file = `editorial/wording ${change.saint}`, saint = archive.saints.find(({ slug }) => slug === change.saint);
   known(file, [change.saint], published, "published saint"); contacts(file, change.to);
-  if (saint && !fits(saint, change)) problems.push(`${file}: is out of date. The ${change.in === "everywhere" ? "name" : change.in} on hindusaints.org no longer says “${change.from.trim().slice(0, 60)}”, or says it twice, so the site shows it as it is. Take the entry out, or write it anew`);
+  if (saint && !fits(saint, change)) problems.push(`${file}: is out of date. The ${change.in} on hindusaints.org no longer says “${change.from.trim().slice(0, 60)}”, or says it twice, so the site shows it as it is. Take the entry out, or write it anew`);
 }
 for (const relation of editorial.relations) known(`editorial/relations ${relation.between.join(" – ")}`, relation.between, saints, "saint");
 for (const { slug, heart, major, saints: members } of editorial.circles) {

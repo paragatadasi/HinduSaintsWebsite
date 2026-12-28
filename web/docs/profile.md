@@ -23,7 +23,7 @@ So a profile gets better by adding content, never by changing the page. If Baba'
 | Sources | archive and note together. `part` says which chapter one belongs to, `by` whose book it is | left out |
 | Pictures | the archive's gallery | left out |
 | **Connections** | `content/editorial/relations.json`, and the archive's related saints. The saint stands in the middle, with a way to the whole constellation. Only circles this saint belongs to can be chosen | no such part, and no way to it |
-| **Stories** | stories, films, essays and collections that name the saint, two of them with their first words, and posts | no such part |
+| **Stories** | collections, stories, films and essays that name the saint, in one row of posters, and posts | no such part |
 | **Experiences** | `photograph` and `words` in the note, which together open *Sit with me* ([content/README.md](../content/README.md)), or a pilgrimage that names the saint | no such part, and no *Sit with me* in the opening |
 
 `partsOf()` in `app/saints/[slug]/parts.ts` decides which parts exist. The address of a missing part answers "not found", and

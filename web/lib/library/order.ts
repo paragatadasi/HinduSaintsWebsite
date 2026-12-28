@@ -9,15 +9,17 @@ import type { Around, Echo, Reading, Text, Told } from "./records";
 export type Naming = Reading & Around & { text: Text };
 
 /**
- * Two readings to begin with, and the rest. A collection leads, a story or a film follows. An essay leads only where there
- * is neither. Whoever is named first in a text is the one it is about, so those texts come before the others.
+ * What is told about somebody, in the order one meets it: a collection leads, stories and films follow, then other collections
+ * and the essays. Whoever is named first in a text is the one it is about, so those texts come before others of their kind.
+ * Only the essays end with the nearest: their row has no end (told.tsx), so the last one stands beside the first, and every
+ * kind is in sight from the beginning.
  */
-export function toBeginWith(readings: Naming[], what: keyof Around, slug: string): Told {
+export function inTurn(readings: Naming[], what: keyof Around, slug: string): Told[] {
   const place = (reading: Naming) => reading[what].findIndex((named) => named.slug === slug);
   const nearest = (...kinds: Array<Reading["kind"]>) => readings.filter(({ kind }) => kinds.includes(kind)).toSorted((one, other) => place(one) - place(other));
-  const [collections, told] = [nearest("Collection"), [...nearest("Story", "Film"), ...nearest("Journal")]];
-  const first = [...collections.slice(0, 1), ...told, ...collections.slice(1)].slice(0, 2);
-  return { first, rest: [...collections, ...told].filter((reading) => !first.includes(reading)) };
+  const [collections, essays] = [nearest("Collection"), nearest("Journal")];
+  const before = [...collections.slice(0, 1), ...nearest("Story", "Film"), ...collections.slice(1)];
+  return before.length ? [...before, ...essays.toReversed()] : essays;
 }
 
 type Related = Naming & { collections: Reading[]; echoes: Echo[] };

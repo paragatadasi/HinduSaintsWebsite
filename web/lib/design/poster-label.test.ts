@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { buildLibrary } from "@/lib/library/build";
-import { inOrder, labelled } from "./poster-label";
+import { inOrder, kindsOf, labelled } from "./poster-label";
 
 const poster = (kind: "Story" | "Film" | "Journal" | "Collection", over: string) => ({ kind, over });
 const labels = (...posters: Array<ReturnType<typeof poster>>) => labelled(posters).map(({ over }) => over);
@@ -10,6 +10,13 @@ test("among its own kind a poster says whom it is about, and among others what i
   assert.deepEqual(labels(poster("Journal", "Dattatreya"), poster("Journal", "Venabai")), ["Dattatreya", "Venabai"]);
   assert.deepEqual(labels(poster("Story", "Karmabai"), poster("Film", "Akka Mahadevi")), ["Story", "Watch"]);
   assert.deepEqual(labels(poster("Collection", "Collection"), poster("Story", "Karmabai"), poster("Film", "Akka Mahadevi"), poster("Journal", "Venabai")), ["Collection", "Story", "Watch", "Essay"]);
+});
+
+test("a row of posters is called what stands in it", () => {
+  const called = (...kinds: Array<ReturnType<typeof poster>["kind"]>) => kindsOf(kinds.map((kind) => ({ kind })));
+  assert.deepEqual([called("Journal", "Journal"), called("Film"), called("Film", "Story")], ["Essays", "Stories", "Stories"]);
+  assert.deepEqual([called("Journal", "Collection"), called("Story", "Journal")], ["Collections & essays", "Stories & essays"]);
+  assert.equal(called("Journal", "Film", "Collection", "Story"), "Collections, stories & essays");
 });
 
 test("a collection that goes step by step stands in that order, and every poster names its step", () => {

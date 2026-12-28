@@ -11,7 +11,7 @@ import { isPreview } from "@/lib/stage";
 import { doorsOf, entranceTo, experienceIn, hostAfter, roomOf, type Host } from "./doors";
 import { EXPERIENCES } from "./experiences";
 import { readShelves } from "./files";
-import { toBeginWith } from "./order";
+import { inTurn } from "./order";
 import { linkerFor, type Named } from "./people";
 import { postAbout, postOf } from "./posts";
 import type { Around, Circle, Collection, Essay, Gathering, Line, Pilgrimage, Place, Profile, Reading, Ref, Relation, Saint, Story, Text, Tradition } from "./records";
@@ -340,7 +340,7 @@ export function profileOf(library: Library, slug: string): Profile | undefined {
       if ((one !== slug && other !== slug) || !them) return [];
       return { saint: them, kind, account, source, as: record?.related.find((related) => related.slug === them.slug)?.as };
     }),
-    told: toBeginWith(readingsAbout(library, "saints", slug), "saints", slug),
+    told: inTurn(readingsAbout(library, "saints", slug), "saints", slug),
     posts: archive.posts.filter((post) => post.saints.includes(slug)),
     doors: doorsOf({ of: { kind: "saints", slug }, hosts: [hostOf(library, saint)], walks: walksTo(library, "saints", slug), art: library.art }),
     sitting
@@ -369,7 +369,7 @@ export function gatheringOf(library: Library, kind: "places" | "traditions", slu
     })),
     others: [...new Set([...own, ...(isPlace || !own.length ? ofSaints : [])])],
     throughSaints: !isPlace && !own.length,
-    told: toBeginWith(readingsAbout(library, kind, slug), kind, slug),
+    told: inTurn(readingsAbout(library, kind, slug), kind, slug),
     doors: doorsOf({ of: { kind, slug, name, saints: noted[kind].get(slug)?.saints }, hosts: saints.filter((saint) => saint.href).map((saint) => hostOf(library, saint)), walks: walksTo(library, kind, slug), art })
   };
 }

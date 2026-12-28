@@ -254,7 +254,8 @@ export function Deck({ deck, label, shape, cards, onOpen, opening, leafing }: Pr
           const beside = !front && offset <= REACH;
           return (
             <li key={key} className={styles.card} style={vars({ "--i": position })} data-front={front} data-opening={position === opening || undefined}>
-              <div inert={shape === "row" ? offset > REACH : !front}>{card}</div>
+              {/* In a row of four, the one on the far side is on its way from one end to the other. */}
+              <div inert={shape === "row" ? offset > REACH || 2 * offset >= count : !front}>{card}</div>
               {shape === "fan" && beside && href && (
                 <PageLink
                   href={href}

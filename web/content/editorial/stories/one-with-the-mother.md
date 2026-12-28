@@ -16,11 +16,11 @@ source:
 
 ![Sri Sarada Devi](saint:sri-sarada-devi)
 
-Lovingly known as the Holy Mother, Sri Sarada Ma was the spiritual consort of Sri [Paramahamsa Ramakrishna](/saints/sri-ramakrishna-paramahamsa) and is revered as a manifestation of the Divine Mother. Born in a humble village in [Bengal](/places/west-bengal), she lived a life of simplicity, devotion, and selfless service. Her boundless love embraced everyone, regardless of their background or struggles, welcoming all as her own children. Through her, the infinite love and compassion of the Divine Mother became a living reality.
+Lovingly known as the Holy Mother, Sri Sarada Ma was the spiritual consort of Sri [Ramakrishna Paramahamsa](/saints/sri-ramakrishna-paramahamsa) and is revered as a manifestation of the Divine Mother. Born in a humble village in [Bengal](/places/west-bengal), she lived a life of simplicity, devotion, and selfless service. Her boundless love embraced everyone, regardless of their background or struggles, welcoming all as her own children. Through her, the infinite love and compassion of the Divine Mother became a living reality.
 
 ![Sri Ramakrishna](saint:sri-ramakrishna-paramahamsa)
 
-In 1872, during a Kali Puja, Paramahamsa Sri Ramakrishna, who was a great devotee of Maha Kali, worshipped Sri Sarada Devi as *Shodashi*, a form of the Divine Mother.
+In 1872, during a Kali Puja, Sri Ramakrishna Paramahamsa, who was a great devotee of Maha Kali, worshipped Sri Sarada Devi as *Shodashi*, a form of the Divine Mother.
 
 In that sacred moment, she was worshipped not merely as his wife, but as the Mother of the Universe.
 
@@ -28,7 +28,7 @@ When Sri Ramakrishna was suffering from an illness in his throat, Sri Sarada Dev
 
 Ma Sarada Devi asked her, “Mother, why is your neck like that?”
 
-Ma Kali replied that she, too, had the same affliction as the one troubling Paramahamsa Ramakrishna.
+Ma Kali replied that she, too, had the same affliction as the one troubling Ramakrishna Paramahamsa.
 
 Sri Ramakrishna and Ma Sarada Devi were truly one with their beloved Mother.
 

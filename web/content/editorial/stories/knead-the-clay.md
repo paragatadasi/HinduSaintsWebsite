@@ -19,7 +19,7 @@ Gauri Ma, the pioneering woman renunciate and devoted disciple of [Sri Ramakrish
 
 Drawn to spiritual life from an early age, she dedicated herself to *sadhana*, renunciation, and service to God and humanity. At just thirteen, she told her mother she would not settle for an ordinary marriage, saying, “I shall marry only that bridegroom who is immortal.”
 
-Paramahamsa Ramakrishna likened her to the *gopis* of [Vrindavan](/places/vrindavan), whose love for Krishna represents the highest ideal of devotion.
+Ramakrishna Paramahamsa likened her to the *gopis* of [Vrindavan](/places/vrindavan), whose love for Krishna represents the highest ideal of devotion.
 
 But rather than remaining absorbed in solitary spiritual practice, she transformed her deep *guru-bhakti* and devotion into selfless service.
 

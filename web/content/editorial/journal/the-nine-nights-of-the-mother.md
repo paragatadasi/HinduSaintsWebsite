@@ -122,7 +122,7 @@ Her darkness is not the absence of light, but a mystery beyond human understandi
 
 On the seventh night of Navaratri, Ma Kalaratri reminds us that grace can come through endings, letting go, and inner transformation.
 
-One saint who embodied the qualities of Kali Ma was Sri Sarada Devi. Lovingly known as the Holy Mother, Sri Sarada Ma was the spiritual consort of Sri Paramahamsa Ramakrishna and is revered as a manifestation of the Divine Mother. Born in a humble village in Bengal, she lived a life of simplicity, devotion, and selfless service. Her boundless love embraced everyone, regardless of their background or struggles, welcoming all as her own children. Through her, the infinite love and compassion of the Divine Mother became a living reality.
+One saint who embodied the qualities of Kali Ma was Sri Sarada Devi. Lovingly known as the Holy Mother, Sri Sarada Ma was the spiritual consort of Sri Ramakrishna Paramahamsa and is revered as a manifestation of the Divine Mother. Born in a humble village in Bengal, she lived a life of simplicity, devotion, and selfless service. Her boundless love embraced everyone, regardless of their background or struggles, welcoming all as her own children. Through her, the infinite love and compassion of the Divine Mother became a living reality.
 
 Her stories: [One with the Mother](/stories/one-with-the-mother) and [The love of a mother](/stories/amjad-her-son)
 

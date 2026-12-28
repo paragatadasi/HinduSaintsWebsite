@@ -164,13 +164,10 @@
   }
 }
 
-.note {
-  grid-row: 1;
-  padding: var(--space-4) var(--gutter);
-}
-
 /* Usually the names are there at once. */
 .moment {
+  grid-row: 1;
+  padding: var(--space-4) var(--gutter);
   animation: appear var(--quick) 0.7s both;
 }
 
@@ -188,7 +185,7 @@
 
   .row,
   .all,
-  .note {
+  .moment {
     padding-inline: var(--space-4);
   }
 }

@@ -5,6 +5,7 @@ import { neededIn } from "@/components/landscape/needs";
 import { Morph } from "@/components/pictures/morph";
 import { Picture } from "@/components/pictures/picture";
 import { Poster } from "@/components/pictures/poster";
+import { PosterDeck } from "@/components/shelves/poster-deck";
 import { Lean } from "@/components/type/lean";
 import { SectionHead } from "@/components/type/section-head";
 import { assorted, centredOn, firstFew, middleOf } from "@/lib/design/assortment";
@@ -16,7 +17,6 @@ import { CollectionDeck } from "./_home/collection-deck";
 import { Day } from "./_home/day";
 import { Greeting } from "./_home/greeting";
 import { Panorama, type Stop } from "./_home/panorama";
-import { StoryDeck } from "./_home/story-deck";
 import styles from "./_home/home.module.css";
 
 /** Where most people begin. Every part is there only while the library has something for it. */
@@ -56,7 +56,7 @@ export default async function HomePage() {
       {stories.length > 0 && (
         <Band>
           <SectionHead title="Stories"><Action href="/stories" tone="accent">All stories</Action></SectionHead>
-          <StoryDeck stories={assorted(stories.toSorted(newestFirst).slice(0, MOST)).map(cardOf)} />
+          <PosterDeck label="Stories" one="story" posters={assorted(stories.toSorted(newestFirst).slice(0, MOST)).map(cardOf)} />
         </Band>
       )}
 
