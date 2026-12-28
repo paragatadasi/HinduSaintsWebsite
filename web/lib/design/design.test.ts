@@ -139,13 +139,12 @@ test("the inks print on the colours of the tokens", () => {
   assert.equal(tokens.match(/\[data-ground="paper"\] \{[^}]*--surface: (#\w+)/)![1], PAPER);
 });
 
-test("the sun behind a film is a step lighter than the ground of its poster", () => {
+test("the side behind a film is far lighter than the sun on it", () => {
   const tokens = readFileSync("styles/tokens.css", "utf8");
   const light = (hex: string) => [1, 3, 5].reduce((sum, start) => sum + Number.parseInt(hex.slice(start, start + 2), 16), 0) / 3;
   for (const ground of PosterGround.options) {
-    const [, surface, glow] = tokens.match(new RegExp(`\\[data-ground="${ground}"\\] \\{[^}]*--surface: (#\\w+)[^}]*--glow: (#\\w+)`)) ?? assert.fail(`${ground} has no sun`);
-    const step = light(glow) - light(surface);
-    assert.ok(step > 5 && step < 35, `${ground} ${step}`);
+    const [, surface, pale] = tokens.match(new RegExp(`\\[data-ground="${ground}"\\] \\{[^}]*--surface: (#\\w+)[^}]*--pale: (#\\w+)`)) ?? assert.fail(`${ground} has no pale one`);
+    assert.ok(light(pale) > 190 && light(pale) - light(surface) > 20, `${ground} ${light(pale) - light(surface)}`);
   }
 });
 

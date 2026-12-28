@@ -16,9 +16,9 @@ import { sourcesOf } from "@/lib/sources";
 import styles from "./to-watch.module.css";
 
 /**
- * The page of a film has two sides. The film stays on the left, on the ground of its poster, where a large plain sun comes up
- * behind it, while everything there is to know about it goes by on the right. On a phone the film fills the screen, with its
- * title on it, and the text comes up over it.
+ * The page of a film has two sides. The film stays on the left, on a pale tone of its poster, where a large plain sun in the
+ * full colour comes up behind it, while everything there is to know about it goes by on the right. On a phone the film fills
+ * the screen, with its title on it, and the text comes up over it.
  */
 export function ToWatch({ story, film }: { story: Story; film: FilmRecord }) {
   const { slug, href, title, kind, promise, ground, text, doors } = story;

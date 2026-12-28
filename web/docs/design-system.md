@@ -36,8 +36,8 @@ A ground is a colour with everything that is written on it. They are in `styles/
 Each defines `--surface`, `--raised`, `--text`, `--quiet`, `--accent`, `--line` and `--marked`. The check measures that all
 words on all grounds have a contrast of 4.5 or more. The red sun has the same colour everywhere.
 
-The grounds of posters define `--glow` as well, one step lighter than themselves: a large plain sun, as behind a film. Nothing
-is written on it. The check measures that the ring around a film shows on it.
+The grounds of posters define `--pale` as well: the same colour, far lighter. It is the side a film stands on, and there the
+ground itself is the large plain sun. Nothing is written on it. The check measures that the ring around a film shows on it.
 
 A saint's ground follows from the portrait (`lib/design/cover-ground.ts`), by the same rule as in the museum's app. A
 portrait without colour is printed in one ink of its ground, a portrait in colour keeps its colours.
@@ -158,7 +158,7 @@ people scroll, on a phone it ends at a whole line, and *Read more* shows it at o
 | to open the page of a saint | `Hero` |
 | to open a place or a tradition, with its print | `PrintOpening` |
 | to open a story, an essay or a collection | `PosterOpening` |
-| the page of a film | `ToWatch` (`app/stories/[slug]/`). It has two sides: the film stays on the left, before a sun that comes up from the foot of its side, and everything else goes by on the right. On a phone the film fills the screen, and the text comes up over it |
+| the page of a film | `ToWatch` (`app/stories/[slug]/`). It has two sides: the film stays on the left, on a pale tone of its poster, where the full colour comes up from the foot as a large sun, and everything else goes by on the right. On a phone the film fills the screen, and the text comes up over it |
 | to open a page with words alone | `PageOpening` |
 | words in a landscape from edge to edge | `Scene` |
 | a landscape that moves | `Land` for each layer, `Orb` for the sun and the moon, `Stars`, `Cuts` and `Grain`, all from `components/landscape/` |
