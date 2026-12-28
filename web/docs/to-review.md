@@ -163,8 +163,8 @@ These need a change in the database of the live site, not here.
   Burdwan and Bardwan. "Puri/Navadwip" and "Rajkot / Virpur" are two towns each.
 - **212 of 273 places have no position,** so the map cannot show them. 228 have no region, and 219 no picture. 13 of the
   40 traditions have no picture either. Most of them have one saint.
-- **Lives:** 233 of the 251 saints have a full biography and 17 only a short account. `sri-surendra-prashad-pandey` has
-  neither. 16 of these 18 have a post on their page.
+- **Lives:** 234 of the 251 saints have a full biography and 16 only a short account. `sri-surendra-prashad-pandey` has
+  neither. 15 of these 17 have a post on their page.
 - **Links:** 9 of 46 sources answer "not found", and four more could not be reached.
 
 ### Portraits and galleries
