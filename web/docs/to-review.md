@@ -131,6 +131,12 @@ traditions, and corrected the dates that contradicted a text.
 
 - **Sri Thakkala Swami:** two pictures of his gallery do not belong there. One is a booklet on a table, the other is named after
   a Baba at the temple of Bakreswar. Here they stay out.
+- **25 posts give another date than the profile they open on,** because the profiles were corrected later: `DZ9oc_JDcrS`,
+  `DZ3KSr8GlhZ`, `DacF3ePDU59`, `DY_alxOjEVc`, `DYgfqQ7jClq`, `DYbWGKpDX8m`, `DYW27YsDeBt`, `DXvriiojPib`, `DXOGQrdjVII`,
+  `DWatMVwjK4h`, `DVK4gEojFXj`, `DU2olRtDasv`, `DUm18nHDJ0w`, `DT7NBrQDNVw`, `DTZlnzqja2D`, `DS6sD0ZDSvB`, `DRL9zR_jGFJ`,
+  `DRB4i7bDP7B`, `DQ8hIk3jMh4`, `DOsNr9ojXgA`, `DOnEJkzjTDE`, `DNOaiTNMbBK`, `DN2JCjBM9m5`, `DMwnfFeovv8` and `DMCRLw9IXSG`. The
+  date stands on the first page of the post, so somebody would have to draw that page again. With Shivaji (`DOnEJkzjTDE`) the
+  post may be right: 19 February 1630, and not 1627 as in his profile.
 - **Links between saints that look wrong:**
   - `sri-pant-maharaj` as a disciple of `sri-ballapa-maharaj`. His guru was Balmukund, whom his life also calls Balappa and
     who left in 1877. Balappa of Akkalkot lived until 1910. It is the only relation here without words.
@@ -143,7 +149,7 @@ traditions, and corrected the dates that contradicted a text.
 - **A note inside a name:** "Sri Yogiji Maharaj(BAPS-4th Guru after Swaminarayn)".
 - **303 of 373 places have no position,** so the map cannot show them. For 139 nobody says in which state or country they are, and
   321 have no picture. 11 of the 38 traditions have no picture either. Most of them have one saint.
-- **Lives:** 234 of the 249 saints have a full biography and 14 only a short account. `sri-surendra-prashad-pandey` has
+- **Lives:** 235 of the 250 saints have a full biography and 14 only a short account. `sri-surendra-prashad-pandey` has
   neither. 13 of these 15 have a post on their page.
 - **Links:** 9 of 46 sources answer "not found", and four more could not be reached.
 

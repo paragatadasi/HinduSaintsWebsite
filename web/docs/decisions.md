@@ -201,7 +201,7 @@ Taken over from version 21 of the design, which the team sent on 27 December 202
   *Instagram*. They are on every saint, place, tradition, story, film, essay, collection and pilgrimage. On a profile and on a
   pilgrimage they are drawings, and each says its name when somebody points at it. The header has only the search.
 - **Instagram leads to the post a page grew out of,** and from a saint to the newest post about them. One that only names
-  somebody doesn't count, and without a post there is no sign. 252 of 272 saints have one. It is a way to the post and not a
+  somebody doesn't count, and without a post there is no sign. 252 of 271 saints have one. It is a way to the post and not a
   source: our own posts are still not given as sources.
 - **Our posts open on the site** (28 December 2026). On a profile the cover of a post grows into all of its pages, and what was
   written under it can be read to the end. The way to Instagram is one small sign beside it. `lib/captions.ts` leaves out what
@@ -254,7 +254,7 @@ A decision that is made moves up in this file. Rejected answers are not kept in 
   that turns asks for a little more: the card leaves the mouse, and whoever wants to open it follows it to the middle.
 - **With a mouse in Safari the page bounces at its ends.** To keep them still, as everywhere else, would stop the wheel over
   every deck and landscape there (WebKit bug 281300). See `styles/base.css`.
-- **Nothing filters the wall of saints.** For 62 of 271 no tradition is recorded, so a filter would hide every fourth.
+- **Nothing filters the wall of saints.** For 63 of 271 no tradition is recorded, so a filter would hide every fourth.
   Search finds everybody, also by their other names.
 
 ## Technology
