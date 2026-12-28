@@ -92,8 +92,9 @@ const Name = memo(function Name({ place: { title, region, href, pin, saints }, c
     <PageLink href={href} className={clsx(styles.name, chosen && styles.chosen)}>
       {pin && <i className={styles.dot} />}
       <span>
-        {title}{region && <span className={styles.region}>, {region}</span>}
-        {saints.length > 1 && <span className={styles.saints}>{saints.length}<span className="unseen"> saints</span></span>}
+        {title}{region && <span className={styles.beside}>, {region}</span>}
+        {/* How many saints it has, in brackets. A small raised number would look like the sign of a footnote. */}
+        {saints.length > 1 && <span className={styles.beside}>&nbsp;({saints.length}<span className="unseen"> saints</span>)</span>}
       </span>
     </PageLink>
   );
