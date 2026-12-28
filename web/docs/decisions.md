@@ -152,7 +152,7 @@ Decided by the team on 26 December 2026.
   Mekan Dada belongs to the second one too, because Dattatreya is named as one of his gurus. To worship Dattatreya, or to be
   compared with him, is not enough.
 - **Left as they are** (28 December 2026): Meher Baba is not in the Sai tradition, and Baba Sri Chand is not in Sikhi. Ramgulam Das
-  stays among the Sri Vaishnavas.
+  stays among the Sri Vaishnavas. Baba Balia has no tradition for now, because no source names one.
 - **The cards of the traditions show nothing but the name** (27 December 2026). The place below it, like *Belur Math* or *Shirdi*,
   stands in the opening of the tradition's own page.
 - **A place and a tradition never share a print.** The Sai tradition has the fire of Dwarkamai, the Ramakrishna Order a swan on
