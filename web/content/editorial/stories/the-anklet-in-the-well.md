@@ -6,6 +6,7 @@ form: read
 ground: petrol
 picture: /art/posters/stories/the-anklet-in-the-well.webp
 saints: [sri-surdasji]
+traditions: [pushtimarg]
 posted: 2026-02-20
 source:
   title: Hindu Saints, 20 February 2026

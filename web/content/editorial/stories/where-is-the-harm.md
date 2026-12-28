@@ -6,7 +6,7 @@ form: read
 ground: marigold
 picture: /art/posters/stories/where-is-the-harm-2.webp
 saints: [sri-vijay-krishna-goswami]
-traditions: [gaudiya-vaishnava]
+traditions: [gaudiya-vaishnava, vijay-krishna-goswami]
 posted: 2025-08-02
 source:
   title: Hindu Saints, 2 August 2025

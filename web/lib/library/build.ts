@@ -49,6 +49,8 @@ export function buildLibrary(drafts = isPreview, { archive, editorial, art: desc
   // A place can name a saint whose own record does not name the place. Both pages then say so.
   const namedBy = (kind: "places" | "traditions", saint: string) =>
     [...archive[kind], ...shown<{ slug: string; saints: string[]; status: "draft" | "published" }>(editorial[kind])].filter(({ saints }) => saints.includes(saint)).map(({ slug }) => slug);
+  // Whoever has a line of their own no longer stands in the wider tradition, even where the archive still says so.
+  const leftBy = (saint: string) => shown(editorial.traditions).flatMap(({ saints, insteadOf }) => (saints.includes(saint) ? insteadOf : []));
 
   // Published records say who somebody is. Notes add to them, and introduce people the archive does not have.
   const notes = new Map([...shown(editorial.saints), ...(drafts ? editorial.saintDrafts : [])].map((note) => [note.slug, { ...note, words: note.words?.filter(({ status }) => drafts || status !== "draft").map((said) => ({ ...said, source: toName(said.source) })) }]));
@@ -67,7 +69,8 @@ export function buildLibrary(drafts = isPreview, { archive, editorial, art: desc
     // An editor may choose another ground than the portrait suggests. It is then printed in that ink everywhere.
     const portrait = seen && { ...seen, ground: note?.ground ?? seen.ground };
     const places = refs("places", [...(record?.places ?? []).map((place) => place.slug), ...(note?.places ?? []), ...namedBy("places", slug)]);
-    const traditions = refs("traditions", [...(record?.traditions ?? []), ...(note?.traditions ?? []), ...namedBy("traditions", slug)]);
+    const left = leftBy(slug);
+    const traditions = refs("traditions", [...(record?.traditions ?? []), ...(note?.traditions ?? []), ...namedBy("traditions", slug)].filter((one) => !left.includes(one)));
     const [born, samadhi] = [inWords(record?.born ?? note?.born), inWords(record?.samadhi ?? note?.samadhi)];
     // Whoever is published has a profile, even if a note was written about them when they had none.
     const href = !record && note?.page === false ? undefined : (`/saints/${slug}` as Route);

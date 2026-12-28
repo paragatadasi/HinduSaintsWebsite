@@ -8,6 +8,7 @@ picture: /art/posters/stories/the-lord-in-the-bee-2.webp
 posted: 2026-08-22
 saints: [sri-gajanan-maharaj]
 places: [shegaon]
+traditions: [avadhoot-sampradaya]
 source:
   title: Hindu Saints, 22 August 2026
   href: "https://www.instagram.com/p/DcWpqsrDYu1/"

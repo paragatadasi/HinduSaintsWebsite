@@ -12,6 +12,7 @@ film:
 posted: 2026-08-24
 saints: [sri-avadhoota-sri-agni-baba-garu, sri-meher-baba]
 places: [guntur]
+traditions: [avadhoot-sampradaya]
 source:
   title: Hindu Saints, 24 August 2026
   href: "https://www.instagram.com/reel/DcbTinONU8a/"

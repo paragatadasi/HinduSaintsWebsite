@@ -7,6 +7,7 @@ ground: petrol
 picture: /art/posters/stories/like-shiva-and-parvati-2.webp
 posted: 2026-08-07
 saints: [sri-yogmaya-devi, sri-vijay-krishna-goswami]
+traditions: [vijay-krishna-goswami]
 source:
   title: Hindu Saints, 7 August 2026
   href: "https://www.instagram.com/p/DbvVg8DDVXP/"

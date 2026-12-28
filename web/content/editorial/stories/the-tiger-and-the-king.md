@@ -8,6 +8,7 @@ picture: /art/posters/stories/the-tiger-and-the-king-2.webp
 posted: 2026-08-20
 saints: [sri-tailanga-swami]
 places: [nepal]
+traditions: [avadhoot-sampradaya]
 source:
   title: Hindu Saints, 20 August 2026
   href: "https://www.instagram.com/p/DcQ7ue5jTlN/"

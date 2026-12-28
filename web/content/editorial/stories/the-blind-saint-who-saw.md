@@ -9,6 +9,7 @@ slides: /art/slides/the-blind-saint-who-saw
 posted: 2026-09-06
 saints: [sri-surdasji, vallabhacharya]
 places: [vraj]
+traditions: [pushtimarg]
 source:
   title: Hindu Saints, 6 September 2026
   href: "https://www.instagram.com/p/Dc81L_RFhln/"

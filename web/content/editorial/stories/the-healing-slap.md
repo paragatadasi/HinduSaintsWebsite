@@ -7,6 +7,7 @@ ground: parchment
 picture: /art/posters/stories/the-healing-slap-2.webp
 posted: 2026-08-20
 saints: [sri-thakkalai-swami]
+traditions: [avadhoot-sampradaya]
 source:
   title: Hindu Saints, 20 August 2026
   href: "https://www.instagram.com/p/DcQ7ue5jTlN/"

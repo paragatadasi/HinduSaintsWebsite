@@ -8,6 +8,7 @@ picture: /art/posters/stories/the-princesss-garland-2.webp
 posted: 2026-08-22
 saints: [sri-tailanga-swami]
 places: [pashupatinath, kathmandu]
+traditions: [avadhoot-sampradaya]
 source:
   title: Hindu Saints, 22 August 2026
   href: "https://www.instagram.com/p/DcWpqsrDYu1/"

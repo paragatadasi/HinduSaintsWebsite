@@ -7,6 +7,7 @@ ground: rose
 picture: /art/posters/stories/four-and-a-half-hours.webp
 saints: [sri-mahapurusha-madhavdev, sri-mahapurusha-sankardev]
 places: [assam]
+traditions: [vaishnavas-of-assam]
 posted: 2026-01-06
 source:
   title: Hindu Saints, 6 January 2026

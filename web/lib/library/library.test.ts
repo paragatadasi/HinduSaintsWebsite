@@ -93,6 +93,19 @@ test("a place leads to the traditions named for it, and then to all others its s
   }
 });
 
+test("whoever has a line of their own leaves the wider tradition, once that line is shown, and nobody else does", () => {
+  const [wide] = live.traditions.values(), [first, second] = wide.saints;
+  const line = (status: "draft" | "published") => ({ slug: "a-line", status, name: "A line", saints: [first.slug], insteadOf: [wide.slug], places: [], sources: [], body: "" });
+  const given = (status: "draft" | "published", drafts = false) => buildLibrary(drafts, { archive, art, editorial: { ...editorial, traditions: [...editorial.traditions, line(status)] } });
+  const where = (library: typeof live, { slug }: { slug: string }) => library.saints.get(slug)!.traditions.map((one) => one.slug);
+  for (const library of [given("published"), given("draft", true)]) {
+    assert.ok(where(library, first).includes("a-line") && !where(library, first).includes(wide.slug));
+    assert.ok(where(library, second).includes(wide.slug));
+    assert.ok(!library.traditions.get(wide.slug)!.saints.some(({ slug }) => slug === first.slug));
+  }
+  assert.deepEqual(where(given("draft"), first), where(live, first));
+});
+
 test("every address the library hands out leads to one of its own records", () => {
   for (const [address, line] of live.lines) assert.equal(address, line.href);
   for (const saint of live.saints.values()) for (const { href } of [...saint.places, ...saint.traditions]) assert.ok(live.lines.has(href), `${saint.slug} names ${href}`);

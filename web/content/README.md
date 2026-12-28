@@ -151,6 +151,7 @@ write it into `namesakes.json`: the address of the text, the saint it does not m
 | a collection | `pilgrimage: twelve-forests` | Its landscape across the page, below the stories |
 | a pilgrimage | `places` and `traditions`, each a list of slugs | Their *Experiences* begin with its landscape |
 | a stop of a pilgrimage | `at: vrindavan` | The place on the map it lies at, where the two have different names. The page of that place leads to the stop |
+| a tradition | `insteadOf`, a list of slugs | The wider traditions its saints stood in before it had an entry. They leave those as soon as this one is shown, even where the archive still names them there |
 | a story to read or an essay | `slides: /art/slides/tales-from-chinchwad` | The pages of its post, in a row below the poster. A touch opens them over the whole screen. The folder holds nothing else, and `01.webp` comes first |
 | a story to watch | `film.src` | The film: `/media/…` is one of the live site, `/films/…` lies in `public/films/` |
 | a story to watch | `film.still` | One picture out of the film, seen before it plays |

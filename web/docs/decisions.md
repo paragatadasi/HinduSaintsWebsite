@@ -131,6 +131,16 @@ Decided by the team on 26 December 2026.
 - **One tradition has one entry.** The CMS had two of the Jaiguru Sampradaya and three of the Nath Sampradaya. The team had them
   combined there on 27 December 2026, and the old addresses lead to the one that is left. Ganga Giri Maharaj, the only member of
   two of them, now stands among the Naths and the Varkaris.
+- **A line with saints here has an entry of its own** (28 December 2026): Pushtimarg, the lines of Madhva, Nimbarka and Vijay
+  Krishna Goswami, the Radha Vallabh Sampradaya, the Vaishnavas of Assam, the Lingayats, the Sufis and the Tamil Siddhas. Its
+  saints leave the wider tradition they stood in (`insteadOf`), once the new entry is published. A tradition within another keeps
+  its own page for now. An order among them, and a way to walk through it, is planned for later.
+- **Avadhoots are everybody who lived as one** (28 December 2026). They have no order in common, so the entry is called just that.
+  It says so itself, in the words of our own theme week. The address is still `/traditions/avadhoot-sampradaya`.
+- **Shirdi Sai Baba stands in two traditions,** that of his devotees and that of Dattatreya, whose incarnation some see in him. By
+  the same measure Gagangiri Maharaj, Sorakaya Swami, Sevagiri Maharaj and Mekan Dada belong to the second one, too.
+- **Left as they are** (28 December 2026): Meher Baba is not in the Sai tradition, and Baba Sri Chand is not in Sikhi. Ramgulam Das
+  and Baba Balia stay among the Sri Vaishnavas.
 - **The cards of the traditions show nothing but the name** (27 December 2026). The place below it, like *Belur Math* or *Shirdi*,
   stands in the opening of the tradition's own page.
 - **A place and a tradition never share a print.** The Sai tradition has the fire of Dwarkamai, the Ramakrishna Order a swan on
@@ -226,7 +236,7 @@ A decision that is made moves up in this file. Rejected answers are not kept in 
   that turns asks for a little more: the card leaves the mouse, and whoever wants to open it follows it to the middle.
 - **With a mouse in Safari the page bounces at its ends.** To keep them still, as everywhere else, would stop the wheel over
   every deck and landscape there (WebKit bug 281300). See `styles/base.css`.
-- **Nothing filters the wall of saints.** For 90 of 272 no tradition is recorded, so a filter would hide every third.
+- **Nothing filters the wall of saints.** For 66 of 273 no tradition is recorded, so a filter would hide every fourth.
   Search finds everybody, also by their other names.
 
 ## Technology

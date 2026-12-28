@@ -269,6 +269,8 @@ export const TraditionNote = Origin.extend({
   ground: Ground.optional(),
   summary: z.string().optional(),
   saints: z.array(Slug).default([]),
+  /** The wider traditions where its saints stood while it had no entry of its own. They leave those, whoever lists them there. */
+  insteadOf: z.array(Slug).default([]),
   places: z.array(Slug).default([])
 });
 

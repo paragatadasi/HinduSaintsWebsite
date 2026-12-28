@@ -12,6 +12,7 @@ film:
 posted: 2026-09-03
 saints: [sri-hit-harivansh]
 places: [vraj]
+traditions: [radha-vallabh-sampradaya]
 source:
   title: Hindu Saints, 3 September 2026
   href: "https://www.instagram.com/reel/Dc0BQN-IHK3/"

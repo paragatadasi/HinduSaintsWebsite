@@ -1297,22 +1297,6 @@
     "focus": { "x": 60, "y": 45 },
     "note": "Painted for this site with an image model on 26 December 2026, in the manner of the study's prints. Not an old print. Building and landscape need a check against real pictures before publication."
   },
-  "/art/prints/govardhan.webp": {
-    "width": 1254,
-    "height": 1254,
-    "alt": "Cows and a calf drink from a stepped pond below a long red hill. A peacock looks on. Print.",
-    "kind": "print",
-    "focus": { "x": 48, "y": 60 },
-    "note": "Painted for this site with an image model on 26 December 2026, in the manner of the study's prints. Not an old print. Building and landscape need a check against real pictures before publication."
-  },
-  "/art/prints/gokul.webp": {
-    "width": 1254,
-    "height": 1254,
-    "alt": "Cows and a calf wade through the river beside red stone steps with domed pavilions. Print.",
-    "kind": "print",
-    "focus": { "x": 45, "y": 55 },
-    "note": "Painted for this site with an image model on 26 December 2026, in the manner of the study's prints. Not an old print. Building and landscape need a check against real pictures before publication."
-  },
   "/art/prints/auroville.webp": {
     "width": 1254,
     "height": 1254,
@@ -6645,5 +6629,93 @@
     "alt": "Radharamana Charan Das with a shaven head and garlands of flowers looks down to one side. Black and white picture.",
     "kind": "photograph",
     "note": "From our post DXDzGKfjKy7, 13 April 2026, slide 13. Cut to 4 by 5. Many stories tell of him, so two of them show this picture instead of his portrait."
+  },
+  "/art/prints/tradition-pushtimarg.webp": {
+    "width": 1254,
+    "height": 1254,
+    "alt": "An empty child’s swing with a yellow cushion hangs in the courtyard of a white house. A peacock feather and a flute lie on it, and a toy cow, a spinning top and a tray of sweets stand beside it. Print.",
+    "kind": "print",
+    "focus": { "x": 58, "y": 62 },
+    "note": "Painted for this site with an image model on 28 December 2026, in the manner of the study's prints. Not an old print. The things of a small child, because the followers of Vallabhacharya care for Krishna as for a child. He himself is not portrayed."
+  },
+  "/art/prints/tradition-madhva-sampradaya.webp": {
+    "width": 1254,
+    "height": 1254,
+    "alt": "A temple chariot with a huge round canopy of red and white flags stands in the evening before houses with tiled roofs. Two thick ropes lie on the ground. Print.",
+    "kind": "print",
+    "focus": { "x": 34, "y": 48 },
+    "note": "Painted for this site with an image model on 28 December 2026, in the manner of the study's prints. Not an old print. The chariot of the Krishna temple in Udupi, which Madhvacharya founded. Somebody who knows Udupi should check its shape."
+  },
+  "/art/prints/tradition-radha-vallabh-sampradaya.webp": {
+    "width": 1254,
+    "height": 1254,
+    "alt": "An empty seat with a red cushion stands under flowering creepers by the river. A garland and a lotus lie on it, and the full moon stands in a pink sky. Print.",
+    "kind": "print",
+    "focus": { "x": 36, "y": 60 },
+    "note": "Painted for this site with an image model on 28 December 2026, in the manner of the study's prints. Not an old print. The bower of the two in the poems of Hit Harivansh, after they have gone. Neither of them is portrayed."
+  },
+  "/art/prints/tradition-vaishnavas-of-assam.webp": {
+    "width": 1254,
+    "height": 1254,
+    "alt": "In an open prayer hall by a wide river, a large old book lies on a carved red stand under a white cloth with red borders. A brass vessel with betel leaves, a lamp and two cymbals stand before it. Print.",
+    "kind": "print",
+    "focus": { "x": 40, "y": 62 },
+    "note": "Painted for this site with an image model on 28 December 2026, in the manner of the study's prints, and retouched where strokes looked like letters. Not an old print. A namghar has the holy book on its altar and no image. Somebody from Assam should check the stand, the gamosa and the xorai."
+  },
+  "/art/prints/tradition-lingayats.webp": {
+    "width": 1254,
+    "height": 1254,
+    "alt": "A teal river and an ochre one meet below a small old temple of stone and flow on together. On a rock in front lies a bundle of palm leaves. Print.",
+    "kind": "print",
+    "focus": { "x": 62, "y": 48 },
+    "note": "Painted for this site with an image model on 28 December 2026, in the manner of the study's prints. Not an old print. Kudalasangama, where two rivers meet and Basava studied. The palm leaves stand for the vachanas. The temple needs a check against real pictures."
+  },
+  "/art/prints/tradition-sufis.webp": {
+    "width": 1254,
+    "height": 1254,
+    "alt": "Red and yellow threads are tied to a lattice of white marble. Before it stand a basket of rose petals, a lamp, a harmonium and a pair of tablas, and behind them a neem tree and a white dome. Print.",
+    "kind": "print",
+    "focus": { "x": 42, "y": 58 },
+    "note": "Painted for this site with an image model on 28 December 2026, in the manner of the study's prints. Not an old print. The courtyard of a dargah after the singing, no particular one. The neem tree remembers that of Hazrat Babajan in Pune."
+  },
+  "/art/prints/tradition-tamil-siddhas.webp": {
+    "width": 1254,
+    "height": 1254,
+    "alt": "On a rock high above misty blue hills stands a stone mortar with fresh herbs and roots. Beside it lie palm leaves with a cord, and a copper pot hangs over a small fire. Print.",
+    "kind": "print",
+    "focus": { "x": 60, "y": 62 },
+    "note": "Painted for this site with an image model on 28 December 2026, in the manner of the study's prints. Not an old print. The work of the Siddhas, medicine and verses on palm leaves, in the Nilgiri Hills."
+  },
+  "/art/prints/tradition-nimbarka-sampradaya.webp": {
+    "width": 1254,
+    "height": 1254,
+    "alt": "It is night, but the red sun still shines among the branches of a neem tree. In its light a meal on a leaf plate waits on a mat before a hut. Print.",
+    "kind": "print",
+    "focus": { "x": 62, "y": 42 },
+    "note": "Painted for this site with an image model on 28 December 2026, in the manner of the study's prints. Not an old print. The story of Nimbarka's name: the sun in the neem tree, until his guest had eaten."
+  },
+  "/art/prints/tradition-vijay-krishna-goswami.webp": {
+    "width": 1254,
+    "height": 1254,
+    "alt": "The Milky Way runs across the night sky above a rocky hill with steps, a small white shrine and a spring. A water pot, a string of beads and a folded blanket lie in front. Print.",
+    "kind": "print",
+    "focus": { "x": 45, "y": 52 },
+    "note": "Painted for this site with an image model on 28 December 2026, in the manner of the study's prints. Not an old print. Akash Ganga hill near Gaya, where Vijay Krishna Goswami was initiated. Its name is also that of the Milky Way. The hill needs a check against real pictures."
+  },
+  "/art/prints/gokul-2.webp": {
+    "width": 1254,
+    "height": 1254,
+    "alt": "Cows and a calf walk along a sandy bank below red stone steps with domed pavilions. One of them drinks from the river. Print.",
+    "kind": "print",
+    "focus": { "x": 45, "y": 55 },
+    "note": "Painted for this site with an image model on 28 December 2026, after the first version of 26 December, in which the cows seemed to walk on the water. Not an old print. Building and landscape need a check against real pictures before publication."
+  },
+  "/art/prints/govardhan-2.webp": {
+    "width": 1254,
+    "height": 1254,
+    "alt": "The long hill of red rocks rises above a path on which pilgrims walk barefoot. Two cows graze at its foot, and a peacock looks on. Print.",
+    "kind": "print",
+    "focus": { "x": 40, "y": 52 },
+    "note": "Painted for this site with an image model on 28 December 2026, in the manner of the study's prints. Not an old print. The hill itself fills the picture, as the team asked, and the cows stand on the grass and not in the pond."
   }
 }

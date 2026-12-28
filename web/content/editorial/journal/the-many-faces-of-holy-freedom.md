@@ -7,7 +7,7 @@ ground: indigo
 picture: /art/posters/essays/the-many-faces-of-holy-freedom-2.webp
 posted: 2026-08-17
 saints: [dattatreya-girnar, sri-meher-baba, sri-avadhoota-sri-agni-baba-garu, sri-mayamma]
-traditions: [datta-sampradaya, nath-sampradaya]
+traditions: [avadhoot-sampradaya, datta-sampradaya, nath-sampradaya]
 source:
   title: Hindu Saints, 17 and 18 August 2026
   href: "https://www.instagram.com/p/DcJWWvMjZod/"

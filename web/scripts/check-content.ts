@@ -112,6 +112,7 @@ for (const [folder, notes] of [["stories", editorial.stories], ["collections", e
     const file = `editorial/${folder}/${note.slug}`;
     people(file, note); picture(file, note.picture); text(file, note.body, note.status);
     if ("echoes" in note) linked(file, note.echoes);
+    if ("insteadOf" in note) known(file, note.insteadOf, traditions, "tradition");
     if ("essays" in note) known(file, note.essays, slugs(editorial.journal), "essay");
     if ("pilgrimage" in note && note.pilgrimage) known(file, [note.pilgrimage], slugs(editorial.pilgrimages), "pilgrimage");
     if ("stories" in note) known(file, note.stories, slugs(editorial.stories), "story");

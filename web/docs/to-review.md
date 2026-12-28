@@ -8,11 +8,9 @@ What came up while building, for the people who can answer it. A slug leads to i
 ### Before a draft is published
 
 The team approved the profiles and the connections on 25 December 2026. Since the 26th it has approved all 61 stories, 10 films, 28
-essays, 13 collections and 18 circles, one pilgrimage, 25 places, 8 traditions, 41 sayings, and the lives of five Sikh Gurus and
-of Sanatana Goswami.
-Still drafts: 1 pilgrimage, 3 places and 5 traditions, and the pictures of 27 more places and 5 more traditions. Other drafts
-wait in `content/later/`. Of the echoes in `content/editorial/echoes.json` the team has reworded 50 and taken out 3. The 70 that
-are left stay drafts until it approves them.
+essays, 13 collections, 18 circles and 68 echoes, both pilgrimages, 28 places, 14 traditions, 41 sayings, and the lives of five
+Sikh Gurus and of Sanatana Goswami.
+Still drafts: 9 new traditions, and the pictures of 27 more places and 4 more traditions. Other drafts wait in `content/later/`.
 
 The editors read, change and approve them on a review page outside this repository. What they change comes back into
 `content/editorial/`, and what they approve becomes `published`. The questions below stand on that page, too.
@@ -83,19 +81,26 @@ because our own text, an approved connection or circle, or a source says so (`sa
 the note of a saint). *Sri Sampradaya* went into *Sri Vaishnava*, on this site only: the CMS still has both. Everybody who is new
 stands on the team's review page with the reason, under "Who belongs where". With the team's yes, 87 of them went into the CMS on
 the same day, none as the saint's main tradition. The CMS lacks the others: it has no *Ramakrishna Order*, and no entry for people
-who are only known by name here. The team still has to decide:
+who are only known by name here. On the 28th the team settled the open questions ([decisions.md](decisions.md), "For the
+launch"). None of that is in the CMS. What is left:
 
-- **Dattatreya tradition:** do Shirdi Sai Baba, Gagangiri Maharaj, Sorakaya Swami, Sevagiri Maharaj and Mekan Dada belong to it?
-  They are in the circle, and no text names a teacher of this line.
-- **Avadhoot Sampradaya:** is it a line, or everybody whom our texts call an avadhoot?
-- **The disciples of Vijay Krishna Goswami:** four are among the Gaudiya Vaishnavas, eight are in no tradition.
-- **Ramgulam Das** came along from the Sri Sampradaya. The Ramanandis use that name, too. **Meher Baba** is not in the Sai
-  tradition, although our text says that he stood in its line.
-- **Members that our own texts do not support** (they come from the CMS): Hariharananda Giri and Ganga Mataji among the Gaudiya
-  Vaishnavas, Baba Balia among the Sri Vaishnavas, Sombari Baba among the Naths, Hanuman Das Babaji among the Ramanandis.
-- **No entry yet:** Pushtimarg, Radha Vallabh Sampradaya, the lines of Madhva and Nimbarka, the Vaishnavas of Assam, the
-  Virashaivas, the Sufis, the Tamil Siddhas and the Dadu Panth.
-- **Founders without a page:** Adi Shankaracharya, Ramananda, Mirabai, Tulsidas, Andal and Nammalvar are only known by name.
+- **Nine new entries wait for the team:** Pushtimarg, the lines of Madhva, Nimbarka and Vijay Krishna Goswami, the Radha Vallabh
+  Sampradaya, the Vaishnavas of Assam, the Lingayats, the Sufis and the Tamil Siddhas. Until they are published, their saints
+  stay in the wider tradition on the live site.
+- **Vijay Krishna Goswami himself** leaves Gaudiya Vaishnavism with his wife, his son and Kuladananda Brahmachari. He could stand
+  in both.
+- **Sorakaya Swami** is in the Dattatreya tradition because our own text says that some count him among the avadhoots of Datta. No
+  other source was found. For Gagangiri Maharaj, Sevagiri Maharaj and Mekan Dada there are some.
+- **Members that our own texts do not support** (they come from the CMS): Hariharananda Giri among the Gaudiya Vaishnavas, Sombari
+  Baba among the Naths, Hanuman Das Babaji among the Ramanandis.
+- **No entry yet:** the Dadu Panth, for which there is one saint.
+- **A hierarchy:** some traditions are part of others. For now each has its own page.
+
+### Whose life could come next
+
+The team keeps these as candidates for a biography, because their traditions begin with them or lean on them. Only known by name
+here: Adi Shankaracharya, Ramananda, Mirabai, Tulsidas, Andal, Nammalvar. Not here at all: Madhvacharya, Nimbarkacharya,
+Matsyendranath, Gorakhnath, Krishnadasa Kaviraja.
 
 ### The relations
 
@@ -150,18 +155,15 @@ These need a change in the database of the live site, not here.
 - **Dates that only the text gives:** `sri-ramalinga-swami` (passed away on 30 January 1874), `sri-dadaji-dilip-kumar-roy`
   (6 January 1980). `sri-bhagavan-sri-swaminarayan` has none at all. Elsewhere: 1781–1830.
 - **A place that looks wrong:** `sri-neem-karoli-baba` is listed in Shirdi, which his life does not mention.
-- **A post about somebody else:** `sri-siddheshwar-maharaj` of Kolhapur (1733–1801) has the post on Siddharama of Solapur,
-  who lived in the 12th century (instagram.com/p/DX53tjJjLmk). It is filed there on hindusaints.org. Here it is left out
-  (`OF_SOMEBODY_ELSE` in `scripts/pull-archive.ts`), and the saint has his own post.
 - **Sentences to look at:** `sri-mahendranath-gupta` counts Yogananda among the pupils of his school, while Yogananda tells
   only of visits. `sri-devraha-baba` is called the eleventh teacher after Ramanuja, who lived some 900 years before him.
 - **Notes inside names:** "Sri Yogiji Maharaj(BAPS-4th Guru after Swaminarayn)", and as places "Punjap/ or Puri/ -
   wandering monk", "Calcutta or Master Mahasaya", "Addya Peth/ Chittagong OR Calcutta?".
 - **Places listed more than once,** which divides their saints: Puri five times, Pune, Navadwip, Bangalore and Bengaluru,
   Burdwan and Bardwan. "Puri/Navadwip" and "Rajkot / Virpur" are two towns each.
-- **211 of 272 places have no position,** so the map cannot show them. 227 have no region, and 218 no picture. 13 of the
-  31 traditions have no picture either. Most of them have one saint.
-- **Lives:** 231 of the 250 saints have a full biography and 18 only a short account. `sri-surendra-prashad-pandey` has
+- **212 of 273 places have no position,** so the map cannot show them. 228 have no region, and 219 no picture. 13 of the
+  40 traditions have no picture either. Most of them have one saint.
+- **Lives:** 232 of the 251 saints have a full biography and 18 only a short account. `sri-surendra-prashad-pandey` has
   neither. 17 of these 19 have a post on their page.
 - **Links:** 9 of 46 sources answer "not found", and four more could not be reached.
 
@@ -216,9 +218,11 @@ picture has to be found.
   pixels wide, with their text and logo taken away. Where the logo lay on the tip of a crown, the tip was completed from its own
   other half. The files without text would be better. Who drew Mataji (`women-of-kriya`) is not noted.
 - **The other new pictures** were painted with an image model on 26 and 27 December 2026, after the prints of the study: 2 essays
-  and 70 prints of places and traditions, and on the 28th the emblem in `a-living-tradition`. No saint is portrayed in them. The prints of real places need the eye of
-  somebody who knows them, and the drum of the Gaudiya Vaishnavas that of somebody who plays the *khol*. Belur Math was corrected,
-  because the study's print showed another building.
+  and 69 prints of places and traditions, and on the 28th the emblem in `a-living-tradition`, the prints of the nine new traditions,
+  and new ones of Gokul and Govardhan. No saint is portrayed in them. The prints of real places need the eye of somebody who
+  knows them, the drum of the Gaudiya Vaishnavas that of somebody who plays the *khol*, the chariot of the Madhvas that of
+  somebody from Udupi, and the prayer hall that of somebody from Assam. Belur Math was corrected, because the study's print
+  showed another building.
 - **The ten painted places of *Step Inside*** (`public/art/rooms/`) were made with an image model: four came with the final
   design, and six were painted on 26 December 2026, after photographs of the real places. The saints are seen from behind, and
   no face was painted. The calm water before each of them belongs to the composition, not to its geography: Kainchi lies on a
@@ -226,8 +230,11 @@ picture has to be found.
   still look at the temple of Kanyakumari, painted as it may have looked in 1892, and at the colours of Kainchi around 1970. The flame on Arunachala is the
   Karthigai lamp, which burns there once a year.
 - **The pictures of both pilgrimages** (`public/art/ashtavinayak/`, `public/art/twelve-forests/`) came with the final design
-  and were made with an image model. The eight murtis and the twelve lilas are on the review page, for somebody who knows their
-  faces, hands and ornaments. The temples are simplified, and the groves are no real places.
+  and were made with an image model. The temples are simplified, and the groves are no real places. The team has approved the twelve
+  lilas. **The eight murtis** were compared with photographs on 28 December 2026. Mayureshwar, Ballaleshwar and Mahaganapati fit.
+  Vighneshwar has a human mouth and no trunk, the trunk of Chintamani has two ends, that of Siddhivinayak hangs down although his
+  turns to the right, and Girijatmaj is a round hill instead of a flat relief in the wall of the cave. Varadvinayak has less
+  shape than the murti. The team decides what is painted anew.
 - **Pages of our posts,** 380 of them, stand below the opening of 33 stories and essays. Misprints on 47 of them were corrected
   on 27 December 2026, in the letters of the page itself, and page 13 of `generations-of-grace` is a new one from the team. The
   files of the posts still have the old words, so whoever uses them again has to correct them there: the review page lists every

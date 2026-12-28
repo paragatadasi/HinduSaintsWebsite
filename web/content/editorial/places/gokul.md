@@ -2,6 +2,6 @@
 status: draft
 name: Gokul
 region: Uttar Pradesh
-picture: /art/prints/gokul.webp
+picture: /art/prints/gokul-2.webp
 ground: teal
 ---
