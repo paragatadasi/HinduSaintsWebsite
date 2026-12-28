@@ -170,7 +170,8 @@ people scroll, on a phone it ends at a whole line, and *Read more* shows it at o
 | parts of a record at their own addresses | `Ribbon`, and `Part` around what one of them holds. A part with nothing in it is not offered, and a single one needs no ribbon. Once the opening is out of sight the ribbon says whose parts these are, so it needs the `name` |
 | the people of a place or a tradition | `People`. One or two are introduced, more stand as a wall |
 | the large red sun, with a few words on it | `LargeSun`. It sets at the end of About, and `rises` where something has been given |
-| what is told about a saint, a place or a tradition | `Told`: two posters with their first words, and the rest as links |
+| what is told about a saint, a place or a tradition | `Told`: collections, stories, films and essays, all as posters. One or two stand in the middle with their first words. From three on they are a `PosterDeck` |
+| posters in a row without an end | `PosterDeck`, as on Home. With a `line` for each, it says something about the one in front |
 | ways into what is not a text: a room to sit in, a pilgrimage, the pond | `Doors`: one landscape across the page (`Entrance`), and up to four quiet links below it. `lib/library/doors.ts` decides which experience belongs most closely to the page. There is never a second landscape |
 | all stories and essays, or all places and traditions, of a collection | `PosterWall`, `PrintWall`. A poster on the wall says Story, Essay or Watch, not whose story it is |
 | any other wall below a title in the middle of the page | the class `wall-middle`. Its last row stands in the middle, too |

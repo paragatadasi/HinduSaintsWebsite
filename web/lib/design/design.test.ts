@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { existsSync, readFileSync } from "node:fs";
 import { test } from "node:test";
 import { PosterGround } from "@/lib/library/schema";
-import { assorted, centredOn, firstFew, middleOf } from "./assortment";
+import { assorted, centredOn, firstFew, middleOf, mixedFrom } from "./assortment";
 import { endOfFace, FRAMINGS, framePicture, liftOf } from "./framing";
 import { GROUND_COLOURS, GROUNDS, inkMatrix, PAPER, toneMatrix } from "./grounds";
 import { arrangeName, leaningName } from "./names";
@@ -70,6 +70,14 @@ test("in an endless row of posters no two neighbours have the same colour", () =
   assert.deepEqual([mixed("clay clay"), mixed("indigo")], [["clay", "clay"], ["indigo"]]);
   // Vermilion and clay are both orange from afar, so something else hangs between them.
   assert.equal(mixed("vermilion clay sky plum").join(" ").match(/vermilion clay|clay vermilion/), null);
+});
+
+test("a mixed row can begin with the one that came first, and nobody gets other neighbours", () => {
+  const posters = "clay clay petrol petrol indigo clay forest".split(" ").map((ground, name) => ({ name, ground: ground as PosterGround }));
+  const [row, mixed] = [mixedFrom(posters), assorted(posters)];
+  assert.equal(row[0], posters[0]);
+  row.forEach((one, place) => assert.equal(row[(place + 1) % row.length], mixed[(mixed.indexOf(one) + 1) % mixed.length]));
+  assert.deepEqual([mixedFrom([]), mixedFrom(posters.slice(0, 1))], [[], posters.slice(0, 1)]);
 });
 
 test("a row turns until one of them stands in the middle, and nobody gets other neighbours", () => {

@@ -52,6 +52,12 @@ export function assorted<T extends { ground: PosterGround }>(posters: T[]): T[] 
   return row.map((came) => posters[came]);
 }
 
+/** The same, but it still begins with the first one. The row is endless, so everybody keeps the neighbours they have. */
+export function mixedFrom<T extends { ground: PosterGround }>(posters: T[]): T[] {
+  const row = assorted(posters), first = row.indexOf(posters[0]);
+  return [...row.slice(first), ...row.slice(0, first)];
+}
+
 /** Where a row begins that lies open to both sides: at the card in the middle, so there is as much before it as after it. */
 export const middleOf = (count: number) => Math.floor((count - 1) / 2);
 

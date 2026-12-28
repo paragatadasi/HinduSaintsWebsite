@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { moreLike, toBeginWith } from "./order";
+import { inTurn, moreLike } from "./order";
 
 const named = (...slugs: string[]) => slugs.map((slug) => ({ slug }));
 type Text = Parameters<typeof moreLike>[0];
@@ -19,15 +19,14 @@ test("a collection leads and a story follows, each of them the one that is most 
     text("a guest", { saints: ["shama", "baba"] }), text("his own", { saints: ["baba"] }), text("an essay", { kind: "Journal", saints: ["baba"] }),
     text("everybody", { kind: "Collection", saints: ["kabir", "nanak", "baba"] }), text("his tradition", { kind: "Collection", saints: ["baba", "shama"] })
   ];
-  const { first, rest } = toBeginWith(readings, "saints", "baba");
-  assert.deepEqual(slugs(first), ["his tradition", "his own"]);
-  assert.deepEqual(slugs(rest), ["everybody", "a guest", "an essay"]);
+  assert.deepEqual(slugs(inTurn(readings, "saints", "baba")), ["his tradition", "his own", "a guest", "everybody", "an essay"]);
 });
 
-test("two lead even where one kind is missing, and one alone stays alone", () => {
-  assert.deepEqual(slugs(toBeginWith([text("essay", { kind: "Journal", saints: ["baba"] }), text("film", { kind: "Film", saints: ["baba"] })], "saints", "baba").first), ["film", "essay"]);
-  assert.deepEqual(slugs(toBeginWith([text("one", { kind: "Collection" }), text("two", { kind: "Collection" }), text("three", { kind: "Collection" })], "places", "shirdi").first), ["one", "two"]);
-  assert.deepEqual(toBeginWith([text("alone")], "saints", "baba").rest, []);
+test("the essay that is most about the saint comes last, beside the first poster of an endless row, unless there are only essays", () => {
+  const essays = [text("about others", { kind: "Journal", saints: ["kabir", "baba"] }), text("about him", { kind: "Journal", saints: ["baba"] })];
+  assert.deepEqual(slugs(inTurn([...essays, text("film", { kind: "Film", saints: ["baba"] })], "saints", "baba")), ["film", "about others", "about him"]);
+  assert.deepEqual(slugs(inTurn(essays, "saints", "baba")), ["about him", "about others"]);
+  assert.deepEqual(slugs(inTurn([text("one", { kind: "Collection" }), text("two", { kind: "Collection" })], "places", "shirdi")), ["one", "two"]);
 });
 
 test("more like this begins with what has most in common, and shows neither the text itself nor its echoes nor anything twice", () => {

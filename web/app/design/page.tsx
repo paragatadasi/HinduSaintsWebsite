@@ -55,7 +55,7 @@ import { Doors } from "@/components/shelves/doors";
 import { Names } from "@/components/shelves/names";
 import { People } from "@/components/shelves/people";
 import { LineShelf } from "@/components/shelves/shelf";
-import { headOf, Told } from "@/components/shelves/told";
+import { Told } from "@/components/shelves/told";
 import { PosterWall, PrintWall } from "@/components/shelves/walls";
 import { Empty } from "@/components/states/empty";
 import { Lean } from "@/components/type/lean";
@@ -70,6 +70,7 @@ import { Ripples } from "@/components/water/ripples";
 import { HOURS } from "@/lib/design/landscape";
 import { leaningName } from "@/lib/design/names";
 import { flowersFor } from "@/lib/design/pond";
+import { kindsOf } from "@/lib/design/poster-label";
 import { entranceTo } from "@/lib/library/doors";
 import { firstWords } from "@/lib/library/text";
 import { getArt, getCollections, getEssay, getEssays, getFan, getLines, getPlaces, getSaint, getSaints, getStories, getTraditions, pickSaints, type Place, type Saint } from "@/lib/library";
@@ -221,7 +222,7 @@ export default async function DesignPage() {
       <Part title="One or two are *introduced*"><People saints={hard.slice(4, 6)} /></Part>
       <Part title="Places and *traditions*"><PrintWall of={[...printed.slice(5, 8), unprinted[0]]} /></Part>
       <Part title="Stories and *essays*"><PosterWall of={[...stories.slice(0, 1), ...essays.slice(0, 2), ...collections.slice(0, 1)]} /></Part>
-      {life && <Part title={headOf(life.told)}><Told of={life.told} /></Part>}
+      {life && <Part title={kindsOf(life.told)}><Told of={life.told} /></Part>}
       <LineShelf title="A shelf of *lines*" lines={await getLines([baba, stories[0], essays[0], printed[0], traditions[0], collections[0]])} />
       <Around of={stories.find(({ echoes, collections: weeks }) => echoes.length && weeks.length) ?? stories[0]} />
       <LineShelf title="An empty shelf is not there" lines={[]} />

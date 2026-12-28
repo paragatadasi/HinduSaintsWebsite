@@ -5,9 +5,10 @@ import { Prose } from "@/components/reading/prose";
 import { Sources } from "@/components/reading/sources";
 import { Doors } from "@/components/shelves/doors";
 import { People } from "@/components/shelves/people";
-import { headOf, Told } from "@/components/shelves/told";
+import { Told } from "@/components/shelves/told";
 import { PrintWall } from "@/components/shelves/walls";
 import { SectionHead } from "@/components/type/section-head";
+import { kindsOf } from "@/lib/design/poster-label";
 import type { Door, Gathering } from "@/lib/library/records";
 import { partsOf } from "./parts";
 
@@ -37,7 +38,7 @@ export function Gathered({ of, segment, door }: Props) {
       {/* Alone on its page, a saint needs no heading. */}
       {part?.what === "saints" && (parts.length > 1 ? <Part title="Saints"><People saints={saints} moments={moments} /></Part> : <Band label="Saints"><People saints={saints} moments={moments} /></Band>)}
       {part?.what === "others" && <Part title={kind === "Place" ? `Related *${part.label.toLowerCase()}*` : throughSaints ? "Places of its *saints*" : part.label}><PrintWall of={others} /></Part>}
-      {part?.what === "stories" && <Part title={headOf(told)}><Told of={told} /></Part>}
+      {part?.what === "stories" && <Part title={kindsOf(told)}><Told of={told} /></Part>}
       {part?.what === "experiences" && <Doors of={doors!} more={door} />}
     </>
   );

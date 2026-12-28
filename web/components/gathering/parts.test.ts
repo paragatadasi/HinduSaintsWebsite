@@ -3,11 +3,11 @@ import { test } from "node:test";
 import type { Gathering } from "@/lib/library/records";
 import { partParamsOf, partsOf } from "./parts";
 
-const empty: Gathering = { kind: "Place", slug: "pathri", href: "/map", name: "Pathri", saints: [], sources: [], moments: {}, others: [], told: { first: [], rest: [] } };
+const empty: Gathering = { kind: "Place", slug: "pathri", href: "/map", name: "Pathri", saints: [], sources: [], moments: {}, others: [], told: [] };
 const some = [{}] as never[];
 
 test("a part without content is not offered, and the first one is the page itself", () => {
-  const parts = partsOf({ ...empty, saints: some, told: { first: some, rest: [] } });
+  const parts = partsOf({ ...empty, saints: some, told: some });
   assert.deepEqual(parts.map(({ label, segment }) => [label, segment]), [["Saints", null], ["Stories", "stories"]]);
 });
 
