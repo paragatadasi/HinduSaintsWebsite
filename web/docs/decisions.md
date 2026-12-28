@@ -139,10 +139,11 @@ Decided by the team on 26 December 2026.
 - **One tradition has one entry.** The CMS had two of the Jaiguru Sampradaya and three of the Nath Sampradaya. The team had them
   combined there on 27 December 2026, and the old addresses lead to the one that is left. Ganga Giri Maharaj, the only member of
   two of them, now stands among the Naths and the Varkaris.
-- **A line with saints here has an entry of its own** (28 December 2026): Pushtimarg, the lines of Madhva, Nimbarka and Vijay
-  Krishna Goswami, the Radha Vallabh Sampradaya, the Vaishnavas of Assam, the Lingayats, the Sufis and the Tamil Siddhas. Its
-  saints leave the wider tradition they stood in (`insteadOf`), once the new entry is published. A tradition within another keeps
-  its own page for now. An order among them, and a way to walk through it, is planned for later.
+- **A line with saints here has an entry of its own** (28 December 2026): Pushtimarg, the lines of Madhva and Nimbarka, the Radha
+  Vallabh Sampradaya, the Vaishnavas of Assam (*Ekasarana*), the Sufis and the Tamil Siddhas. Its saints leave the wider tradition
+  they stood in (`insteadOf`). Only the disciples of Vijay Krishna Goswami, the *Lineage of Gosaiji*, stand in Gaudiya Vaishnavism
+  as well. A tradition within another keeps its own page for now. An order among them, and a way to walk through it, is planned
+  for later. The Lingayats wait until the team knows whether they and the Virashaivas are one.
 - **Every place is listed once** (28 December 2026). The team went through all places and traditions of the archive: wrong links
   left, missing ones came, and what stood there twice or under a note became one place. The old addresses lead to the new ones
   (`content/moved.json`). A place says in which state it lies, or in which other country.

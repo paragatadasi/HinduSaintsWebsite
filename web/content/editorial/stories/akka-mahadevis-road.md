@@ -9,7 +9,6 @@ slides: /art/slides/akka-mahadevis-road
 posted: 2026-10-12
 saints: [akka-mahadevi]
 places: [karnataka]
-traditions: [lingayats]
 source:
   title: Hindu Saints, 12 October 2026
   href: "https://www.instagram.com/p/DeYbunDjXl2/"

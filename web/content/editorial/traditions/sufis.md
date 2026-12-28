@@ -1,9 +1,9 @@
 ---
-status: draft
+status: published
 name: Sufis
 picture: /art/prints/tradition-sufis.webp
 ground: night
-summary: Sufis are the mystics of Islam. They seek God through love and by remembering his names, and in India Muslims and Hindus alike have come to them.
+summary: Sufis are the mystics of Islam. They seek God through love and by remembering his names. In India, Muslims and Hindus alike have come to them.
 saints: [sri-hazrat-babajan, sri-tajuddin-baba-auliya, sri-ramachandra-ji-maharaj]
 places: [pune]
 sources:

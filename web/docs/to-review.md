@@ -8,9 +8,8 @@ What came up while building, for the people who can answer it. A slug leads to i
 ### Before a draft is published
 
 The team approved the profiles and the connections on 25 December 2026. Since the 26th it has approved 61 stories, 10 films, 28
-essays, 13 collections, 18 circles and 68 echoes, both pilgrimages, 28 places, 14 traditions, 41 sayings, and the lives of five
-Sikh Gurus and of Sanatana Goswami.
-Still drafts: 9 new traditions, two films, and the pictures of 27 more places and 4 more traditions. Other drafts wait in `content/later/`.
+essays, 13 collections, 18 circles and 69 echoes, both pilgrimages, 55 places, 26 traditions, 41 sayings, and the lives of five
+Sikh Gurus and of Sanatana Goswami. Still drafts: two films. Other drafts wait in `content/later/`.
 
 The editors read, change and approve them on a review page outside this repository. What they change comes back into
 `content/editorial/`, and what they approve becomes `published`. The questions below stand on that page, too.
@@ -77,17 +76,16 @@ the same day, none as the saint's main tradition. The CMS lacks the others: it h
 who are only known by name here. On the 28th the team settled the open questions ([decisions.md](decisions.md), "For the
 launch"). None of that is in the CMS. What is left:
 
-- **Nine new entries wait for the team:** Pushtimarg, the lines of Madhva, Nimbarka and Vijay Krishna Goswami, the Radha Vallabh
-  Sampradaya, the Vaishnavas of Assam, the Lingayats, the Sufis and the Tamil Siddhas. Until they are published, their saints
-  stay in the wider tradition on the live site.
-- **Vijay Krishna Goswami himself** leaves Gaudiya Vaishnavism with his wife, his son and Kuladananda Brahmachari. He could stand
-  in both.
+- **The Lingayats wait** (`content/later/traditions/`), because the team wants to know first whether they and the Virashaivas are
+  one. Akka Mahadevi, Siddheshwar of Solapur, Shiva Kumar Swami and Uddana Shivayogi Swami have no tradition until then. When the
+  entry comes back, the story `akka-mahadevis-road` belongs to it again (`traditions: [lingayats]`).
 - **Sorakaya Swami** is in the Dattatreya tradition because our own text says that some count him among the avadhoots of Datta. No
   other source was found. For Gagangiri Maharaj, Sevagiri Maharaj and Mekan Dada there are some.
 - **Members that our own texts do not support** (they come from the CMS): Hariharananda Giri among the Gaudiya Vaishnavas, Sombari
   Baba among the Naths, Hanuman Das Babaji among the Ramanandis.
 - **No entry yet:** the Dadu Panth, for which there is one saint.
-- **A hierarchy:** some traditions are part of others. For now each has its own page.
+- **A hierarchy:** some traditions are part of others. For now each has its own page, and the twelve of the *Lineage of Gosaiji*
+  stand in Gaudiya Vaishnavism, too.
 
 ### Whose life could come next
 

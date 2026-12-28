@@ -1,5 +1,5 @@
 ---
-status: draft
+status: published
 name: Madhva Sampradaya
 picture: /art/prints/tradition-madhva-sampradaya.webp
 ground: night

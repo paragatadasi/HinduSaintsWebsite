@@ -1,5 +1,5 @@
 ---
-status: draft
+status: published
 name: Nimbarka Sampradaya
 picture: /art/prints/tradition-nimbarka-sampradaya.webp
 ground: night

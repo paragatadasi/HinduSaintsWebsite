@@ -1,9 +1,9 @@
 ---
-status: draft
+status: published
 name: Radha Vallabh Sampradaya
 picture: /art/prints/tradition-radha-vallabh-sampradaya.webp
 ground: forest
-summary: Here Radha is the highest, and Krishna is worshipped as Radha Vallabh, the beloved of Radha. Hit Harivansh founded the tradition in Vrindavan in 1535.
+summary: Here Radha becomes the center of worship, and Krishna is worshipped as Radha Vallabh, the beloved of Radha. Hit Harivansh founded the tradition in Vrindavan in 1535.
 saints: [sri-hit-harivansh, sri-hit-kinkar-sewak-sharanji-maharaj]
 insteadOf: [vaishnava]
 places: [vrindavan]
