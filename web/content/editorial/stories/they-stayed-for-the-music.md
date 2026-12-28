@@ -1,7 +1,7 @@
 ---
-status: draft
+status: published
 title: "They stayed for *the music*"
-subtitle: People came to see a man who had lived on nothing but milk for decades.
+subtitle: People came to see a man who had lived on nothing but milk for decades, but they stayed for something much more magical.
 form: watch
 ground: marigold
 picture: /art/posters/stories/they-stayed-for-the-music.webp

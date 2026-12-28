@@ -7,9 +7,9 @@ What came up while building, for the people who can answer it. A slug leads to i
 
 ### Before a draft is published
 
-The team approved the profiles and the connections on 25 December 2026. Since the 26th it has approved 61 stories, 10 films, 28
+The team approved the profiles and the connections on 25 December 2026. Since the 26th it has approved 61 stories, 12 films, 28
 essays, 13 collections, 18 circles and 69 echoes, both pilgrimages, 55 places, 26 traditions, 41 sayings, and the lives of five
-Sikh Gurus and of Sanatana Goswami. Still drafts: two films. Other drafts wait in `content/later/`.
+Sikh Gurus, of Sanatana Goswami and of Neem Karoli Baba. No draft is left. Others wait in `content/later/`.
 
 The editors read, change and approve them on a review page outside this repository. What they change comes back into
 `content/editorial/`, and what they approve becomes `published`. The questions below stand on that page, too.
@@ -198,11 +198,10 @@ picture has to be found.
   pixels wide, with their text and logo taken away. Where the logo lay on the tip of a crown, the tip was completed from its own
   other half. The files without text would be better. Who drew Mataji (`women-of-kriya`) is not noted.
 - **The other new pictures** were painted with an image model on 26 and 27 December 2026, after the prints of the study: 2 essays
-  and 69 prints of places and traditions, and on the 28th the emblem in `a-living-tradition`, the prints of the nine new traditions,
-  and new ones of Gokul and Govardhan. No saint is portrayed in them. The prints of real places need the eye of somebody who
-  knows them, the drum of the Gaudiya Vaishnavas that of somebody who plays the *khol*, the chariot of the Madhvas that of
-  somebody from Udupi, and the prayer hall that of somebody from Assam. Belur Math was corrected, because the study's print
-  showed another building.
+  and 69 prints of places and traditions, and on the 28th the prints of the nine new traditions and new ones of Gokul and
+  Govardhan. No saint is portrayed in them. The prints of real places need the eye of somebody who knows them, the drum of the
+  Gaudiya Vaishnavas that of somebody who plays the *khol*, the chariot of the Madhvas that of somebody from Udupi, and the
+  prayer hall that of somebody from Assam. Belur Math was corrected, because the study's print showed another building.
 - **The ten painted places of *Step Inside*** (`public/art/rooms/`) were made with an image model: four came with the final
   design, and six were painted on 26 December 2026, after photographs of the real places. The saints are seen from behind, and
   no face was painted. The calm water before each of them belongs to the composition, not to its geography: Kainchi lies on a
@@ -243,10 +242,11 @@ picture has to be found.
 - **The rights** to all pictures of the archive, among them those of Bhagavan Nityananda and Mirra Alfassa in *Sit with me*, and to
   what the ten films use: the first clip and the music of `avadhoots-today`, the recording in `on-the-swing`, the music of the
   others.
-- **The emblem of the Ramakrishna Order** is protected in India: the Emblems and Names (Prevention of Improper Use) Act of 1950
-  lists it as item 18 and forbids imitations of it in trade, business and professions without a permission. `a-living-tradition`
-  shows its parts in a painting of our own, beside the words that explain them, and nowhere else. The Act says nothing about such
-  a use. Is it fine, or should Belur Math be asked?
+- **The emblem of the Ramakrishna Order** stands nowhere on this site. `a-living-tradition` describes it and leads to it on the
+  site of Belur Math. The [terms there](https://belurmath.org/terms-and-conditions/) forbid showing it on another website without
+  permission, and name the Emblems and Names (Prevention of Improper Use) Act of 1950, whose list has it as item 18. The team
+  would like to show it beside the text, with its source. So somebody has to ask Belur Math. Our post of 10 August 2026 on
+  Instagram shows it.
 - **The photograph of Swami Kaleshwar** in *Sit with me* is on Wikimedia Commons under CC BY-SA 4.0, with the press office of his
   ashram as its source. There is no letter of the ashram with it. A short question to Penukonda would make it certain.
 - **Seven reels since 30 July 2026 are missing here,** because Instagram does not hand them out, probably because of licensed

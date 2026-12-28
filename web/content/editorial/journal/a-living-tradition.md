@@ -38,11 +38,9 @@ Thus grew the twin organizations:
 - Ramakrishna Math: focusing on spiritual life
 - Ramakrishna Mission: rendering service to society
 
-Designed by Swami Vivekananda, the emblem of the [Ramakrishna Order](/traditions/ramakrishna-order) expresses the synthesis of the four great Yogas.
+Designed by Swami Vivekananda, the emblem of the [Ramakrishna Order](/traditions/ramakrishna-order) expresses the synthesis of the four great Yogas. A swan glides on wavy waters, with a lotus before it and the rising sun behind it, and a serpent encircles them all. It can be seen [on the site of Belur Math](https://belurmath.org/?p=5342).
 
-![](/art/journal/emblem-of-the-ramakrishna-order.webp)
-
-The wavy waters stand for Karma Yoga, the lotus for Bhakti Yoga, the rising sun for Jnana Yoga, and the serpent around them for Raja Yoga. The swan is the Paramatman, the Supreme Self.
+The waters stand for Karma Yoga, the lotus for Bhakti Yoga, the rising sun for Jnana Yoga, and the serpent for Raja Yoga. The swan is the Paramatman, the Supreme Self.
 
 Together they express a central idea: Through the harmony of the different paths, the Supreme Self is realized.
 

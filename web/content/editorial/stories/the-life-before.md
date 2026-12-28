@@ -1,5 +1,5 @@
 ---
-status: draft
+status: published
 title: "The life *before*"
 subtitle: The meal a disciple accepted in the rain, and why it brought him back for one more life.
 form: watch
