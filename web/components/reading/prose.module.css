@@ -76,6 +76,7 @@
   color: var(--quiet);
   font: var(--type-small);
   letter-spacing: normal;
+  text-wrap: balance;
 }
 
 /* Between the lines of a verse there is a little air. A line that is too long for a phone then still looks like one. */

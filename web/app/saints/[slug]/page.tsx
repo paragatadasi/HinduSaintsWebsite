@@ -13,7 +13,8 @@ import { Empty } from "@/components/states/empty";
 import { SectionHead } from "@/components/type/section-head";
 import type { Chapter } from "@/lib/design/anchors";
 import { plain } from "@/lib/design/titles";
-import { getSaint, type Profile, type Words } from "@/lib/library";
+import { getSaint, type Profile } from "@/lib/library";
+import { spread } from "@/lib/sayings";
 import { areListed } from "@/lib/sources";
 import styles from "./life.module.css";
 
@@ -71,17 +72,3 @@ const Untold = ({ saint: { href, name, shortName, posts } }: { saint: Profile })
       : <Action href="/saints" arrow="right" tone="accent">Meet other saints</Action>}
   </Empty>
 );
-
-/** Words of the saint stand where the text takes a breath: before its first chapter, and evenly between the others. */
-function spread(markdown: string, words: Words[]): Array<string | Words> {
-  const chapters = markdown.split(/^(?=## )/m).filter((chapter) => chapter.trim());
-  const after = (index: number) => Math.round((index * (chapters.length - 1)) / Math.max(1, words.length - 1));
-  const parts: Array<string | Words> = [];
-  for (const [place, chapter] of chapters.entries()) {
-    const before = parts.at(-1);
-    if (typeof before === "string") parts[parts.length - 1] = before + chapter;
-    else parts.push(chapter);
-    parts.push(...words.filter((_, index) => after(index) === place));
-  }
-  return parts;
-}

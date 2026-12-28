@@ -161,6 +161,9 @@ Decided by the team on 26 December 2026.
 - **An echo is a hook, not an explanation** (28 December 2026). A few words are enough, like *Who is the child here?* The small
   poster beside them says whose story it is. What happens in both is kept beside it in the file (`inFull`), for what may be made
   of the echoes later. No page shows it.
+- **A quotation is one piece** (28 December 2026): the words, what they mean in English, and small below them who said them or
+  where they stand. A name or a source is never set as if it were the quotation. Where a saint's own words join a life, they do
+  not follow right on another quotation.
 - **No text begins with the line that stands above it.** Where the tagline came from the first sentence, that sentence goes.
 - **She is Venabai here,** though hindusaints.org still writes Vena Bai. The search knows both.
 - **The order in which texts are approved does not matter.** An approved one may lead to a draft. On the live site its words then

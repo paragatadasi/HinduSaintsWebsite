@@ -219,7 +219,7 @@ people scroll, on a phone it ends at a whole line, and *Read more* shows it at o
 | to keep something for later | `Save`, and `Passages` around a text for single sentences |
 | to remember that somebody was here | `Remember`, once on every page of a saint and of a text |
 | a long text | `Prose` in `Passages`, both in `Outlined`, which puts the chapters beside them when there are two or more |
-| words a saint really said | `PullQuote` |
+| words a saint really said | `PullQuote`. In a life, `spread()` in `lib/sayings.ts` says where: never right after another quotation |
 | another date or another telling, for one sentence of a life | `Notes`, above the sources |
 | where a text comes from | `Sources`. One or two are quiet lines, more are a list that scrolls in its place |
 | something few people need | `Disclosure` |
