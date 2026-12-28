@@ -90,9 +90,8 @@ export function CookieNotice() {
       <h2 ref={title} id="cookies" className={`type-heading ${styles.title}`} tabIndex={-1}>Cookies and <em>privacy</em></h2>
       <div className={styles.words}>
         <p>
-          We use essential storage and count visits and errors without cookies. With your permission, we also store a random ID in this browser. It is not a
-          cookie, but like one it lets us measure repeat visits to public pages. Your page history may reveal religious interests. You can change your
-          choice in Cookie settings.
+          We use essential storage and count visits and errors without cookies. With your permission, we also store a random ID in this browser so we can
+          measure repeat visits to public pages. Your page history may reveal religious interests. You can change your choice in Cookie settings.
         </p>
         <p><TextLink href={SITE.privacy}>Read the privacy policy</TextLink></p>
         {failed && <Problem role="alert">We couldn’t save your choice. Optional analytics are off for this visit.</Problem>}

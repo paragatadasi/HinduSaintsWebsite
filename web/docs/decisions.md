@@ -44,7 +44,8 @@ the team said later, then the prototype and its notes, then the first brief.
   words of hindusaints.org and keeps the answer where that site keeps it, so nobody is asked twice. Both answers look the
   same, and until there is one it counts as no. *Cookie settings* in the footer shows it again. After a yes a random ID and
   the address of each page go to BhaktiHub, only from the real site, and never what somebody searches for. BhaktiHub is a name
-  for us alone (28 December 2026): nothing on the site says it, and the notice says "us". The team approved the notice that day.
+  for us alone (28 December 2026): nothing on the site says it. The notice has the sentence of hindusaints.org with "we" in its
+  place, which needed no new approval before the launch.
 - **Pages and errors are counted without cookies,** as the notice says (`lib/counting.ts`): which page was opened, and what kind
   of thing broke where in our scripts. Nothing says who it was. The app with the CMS adds them up by the day and shows them under
   *Analytics*, as it does for hindusaints.org today.
@@ -223,7 +224,6 @@ Taken over from version 21 of the design, which the team sent on 27 December 202
 | Question | Today | Who |
 | --- | --- | --- |
 | Going live | Both apps ran behind one address in a trial. IT releases the app with the CMS from the branch `codex/feedback-inbox`, starts this site beside it with one key they share, and tells the web server which paths go where ([going-live.md](going-live.md)). Until a build knows the inbox (`FEEDBACK_URL`), it offers no form | IT |
-| One sentence of the cookie notice | The team's new words of 26 December 2026: the random ID "is not a cookie, but like one it lets us measure repeat visits to public pages". hindusaints.org says less, and still names BhaktiHub: "so BhaktiHub can measure repeat visits to public pages". The team has approved it | Whoever answers for privacy, before the launch |
 | My Journey | Off, see above | Legal |
 
 A decision that is made moves up in this file. Rejected answers are not kept in the code.
@@ -271,7 +271,7 @@ A decision that is made moves up in this file. Rejected answers are not kept in 
    a name can open one. Take out what has not been approved.
 2. The team answers the open questions above.
 3. **What the law asks for.** The footer has the live site's imprint and privacy policy, and the cookie notice with *Cookie
-   settings*. One of its sentences is open, see above. The feedback form asks for a yes to the privacy policy.
+   settings*. The feedback form asks for a yes to the privacy policy.
 4. IT follows [going-live.md](going-live.md).
 5. Old addresses: `/saints/…`, `/places/…`, `/traditions/…`, `/map` and `/about` are the same here, and `content/moved.json`
    and `next.config.ts` lead on from the ones that changed. A search somebody has saved leads to the new search.
