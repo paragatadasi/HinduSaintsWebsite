@@ -15,6 +15,7 @@ import org.hindusaints.kiosk.content.Star
 import org.hindusaints.kiosk.content.Strand
 import org.hindusaints.kiosk.core.Align
 import org.hindusaints.kiosk.core.Anim
+import org.hindusaints.kiosk.core.Ease
 import org.hindusaints.kiosk.core.Grip
 import org.hindusaints.kiosk.core.Palette
 import org.hindusaints.kiosk.core.Screen
@@ -112,8 +113,11 @@ class Constellation(gallery: Gallery, private val sky: Sky) : Arrangement(galler
     private var words: TextBlock? = null
     private var passage: Passage? = null
 
-    /** Units on the screen for a place in the sky. When the dock is raised, everything moves closer together. */
-    private val unit = Screen.WIDTH / 100f * Screen.fit
+    /**
+     * Units on the screen for a place in the sky. When the dock is raised, everything moves closer together, and a
+     * little also above a way over several lives, which needs more room.
+     */
+    private val unit get() = Screen.WIDTH / 100f * Screen.fit * if (trace.size > 1) GIVE else 1f
     private fun across(x: Float) = Screen.WIDTH / 2 + (x - 50f) * unit
     private fun down(y: Float) = TOP + y * unit
 
@@ -313,7 +317,7 @@ class Constellation(gallery: Gallery, private val sky: Sky) : Arrangement(galler
         name?.draw(canvas, Screen.EDGE, top + 20f, alpha)
         if (!entered) Cover.drawArrow(canvas, Screen.WIDTH - Screen.EDGE, top + 52f, 52f, Palette.CLAY.withAlpha(alpha), 2.8f)
         var y = top + 26f + (name?.height ?: 0f)
-        passage?.let { return it.draw(canvas, y + 8f, alpha) }
+        passage?.let { return it.draw(canvas, y, alpha) }
         val thread = trace.singleOrNull()
         if (thread != null) {
             val bond = Words[KINDS.getValue(thread.bond)]
@@ -358,7 +362,8 @@ class Constellation(gallery: Gallery, private val sky: Sky) : Arrangement(galler
             passage?.stopAt(x, y)?.let { index ->
                 return touch(x, y) { gallery.stage.open(Stop.Gallery(View.CONSTELLATION, way[index], circle = circleWith(way[index]), from = way.getOrNull(index - 1))) }
             }
-            area.set(0f, panel, Screen.WIDTH, Screen.waysTop)
+            passage?.stepAt(x, y)?.let { step -> return touch(x, y) { passage?.hold(step) } }
+            area.set(0f, panel, Screen.WIDTH, passage?.head ?: Screen.waysTop)
             return touch(x, y) { read(who) }
         }
         val star = nearest(x, y) ?: return Grip()
@@ -421,40 +426,110 @@ class Constellation(gallery: Gallery, private val sky: Sky) : Arrangement(galler
         return true
     }
 
-    /** The way between two lives that nothing connects directly: a stamp for everybody on it, and a few words for every step. */
+    /**
+     * The way between two lives that nothing connects directly: a stamp for everybody on it, and one step at a time in
+     * words. The light goes along the way by itself, until a finger chooses a step.
+     */
     private inner class Passage(private val way: List<Saint>, private val trace: List<Strand>) {
         private val fit = Screen.fit
-
-        /** Everything becomes smaller where many stand on the way, so it ends above the row of ways to explore. */
-        private val many = trace.size > 3
-        private val high = (if (many) 66f else 116f - 10f * trace.size) * fit
-        private val first = Screen.EDGE + 84f
+        private val high = (if (trace.size > 3) 88f else 108f) * fit
+        private val half = high / Atlas.SHAPE / 2
+        private val first = Screen.EDGE + 76f
         private val pitch = (Screen.WIDTH - 2 * first) / trace.size
-        private val names = way.map { fittingText(sky.nameOf(it), min(pitch - 12f, 200f), (if (many) 21f else 25f) * fit, 18f * fit, 2, Align.CENTRE) { size -> Type.serif(size) } }
-        private val steps = trace.map { one ->
-            fittingText(one.brief ?: Words[KINDS.getValue(one.bond)], pitch - 22f, (if (many) 20f else 26f) * fit, (if (many) 17f else 22f) * fit, if (many) 5 else 3, Align.CENTRE, 1.1f) { size -> Type.italic(size, Palette.CLAY) }
+        private val names = named(23f)
+
+        /** All in one size, the largest that breaks no word and leaves nobody more than two lines. */
+        private fun named(size: Float): List<TextBlock> {
+            val type = Type.serif(size * fit)
+            val room = min(pitch - 10f, 220f)
+            val all = way.map { TextBlock(sky.nameOf(it), type, room, 3, Align.CENTRE) }
+            val broken = way.any { one -> sky.nameOf(one).split(' ').any { type.measureText(it) > room - 2f } }
+            return if (size > 15f && (broken || all.any { it.lines > 2 })) named(size - 1f) else all
         }
+        private val steps = trace.map { one ->
+            fittingText(one.brief ?: Words[KINDS.getValue(one.bond)], COLUMN, 36f * fit, 28f * fit, 2, Align.CENTRE, 1.2f) { size -> Type.italic(size, Palette.CLAY) }
+        }
+        private val below = names.maxOf { it.height }
         private var top = 0f
 
-        private fun x(index: Int) = first + index * pitch
+        /** The step in the light, the one before it, and how far the light has gone over. */
+        private var now = 0
+        private var before = 0
+        private val gone = Anim(1f)
+        private var begun = false
+        private var held = false
 
-        fun draw(canvas: Canvas, top: Float, alpha: Float) {
-            this.top = top
-            val middle = top + high / 2
-            val half = high / Atlas.SHAPE / 2
-            trace.forEachIndexed { index, one -> sample(canvas, x(index) + half + 12f, x(index + 1) - half - 12f, middle, inks.getValue(one.bond).apply { color = Palette.SUN.withAlpha(alpha) }) }
-            way.forEachIndexed { index, saint -> gallery.stage.printer.stamp(canvas, saint, x(index) - half, top, 2 * half, alpha, gallery.stage.trail.met(saint)) }
-            names.forEachIndexed { index, name -> name.draw(canvas, x(index) - name.width / 2, top + high + 8f, alpha) }
-            val low = top + high + 8f + names.maxOf { it.height } + 10f
-            steps.forEachIndexed { index, words -> words.draw(canvas, x(index) + pitch / 2 - words.width / 2, low, alpha) }
+        /** Where the way begins, below the name. */
+        val head get() = top - AIR * fit / 2
+        private val said get() = top + high + 10f + below + AIR * fit
+
+        private fun x(index: Int) = first + index * pitch
+        private fun lit(step: Int) = if (step == now) (if (now == before) 1f else gone.value) else if (step == before) 1f - gone.value else 0f
+
+        fun draw(canvas: Canvas, under: Float, alpha: Float) {
+            top = under + AIR * fit
+            if (!begun) {
+                begun = true
+                gallery.stage.postDelayed(::next, READING)
+            }
+            trace.forEachIndexed { index, one ->
+                val lit = lit(index)
+                val ink = inks.getValue(one.bond)
+                val weight = ink.strokeWidth
+                ink.color = Palette.SUN.withAlpha(alpha * mix(0.34f, 1f, lit))
+                ink.strokeWidth = weight * mix(1f, 1.7f, lit)
+                sample(canvas, x(index) + half + 16f, x(index + 1) - half - 16f, top + high / 2, ink)
+                ink.strokeWidth = weight
+            }
+            way.forEachIndexed { index, saint ->
+                val clear = alpha * mix(0.5f, 1f, max(lit(index - 1), lit(index)))
+                gallery.stage.printer.stamp(canvas, saint, x(index) - half, top, 2 * half, clear, gallery.stage.trail.met(saint))
+                names[index].draw(canvas, x(index) - names[index].width / 2, top + high + 10f, clear)
+            }
+            // The words before are gone when the next ones come.
+            val spoken = lit(now)
+            val (step, clear) = if (spoken < 0.4f) before to 1f - spoken / 0.4f else now to (spoken - 0.4f) / 0.6f
+            steps[step].draw(canvas, Screen.WIDTH / 2 - steps[step].width / 2, said, alpha * clear)
+        }
+
+        private fun next() {
+            if (held || passage !== this || gallery.view != View.CONSTELLATION) return
+            go((now + 1) % trace.size)
+            gallery.stage.postDelayed(::next, READING)
+        }
+
+        private fun go(step: Int) {
+            if (step == now) return
+            before = now
+            now = step
+            gone.set(0f)
+            gone.to(1f, 900f, ease = Ease.inOut)
+        }
+
+        /** Stays with this step. */
+        fun hold(step: Int) {
+            held = true
+            go(step)
+        }
+
+        /** The thread under the finger, or the next step for whoever touches the words. */
+        fun stepAt(x: Float, y: Float): Int? {
+            if (y < head) return null
+            if (y > said - AIR * fit / 2) {
+                area.set(0f, said - AIR * fit / 2, Screen.WIDTH, Screen.waysTop)
+                return (now + 1) % trace.size
+            }
+            val step = ((x - first) / pitch).toInt().coerceIn(trace.indices)
+            area.set(x(step) + half, head, x(step + 1) - half, said - AIR * fit / 2)
+            return step
         }
 
         /** Whoever on the way is touched. The last one stands in the middle already. */
         fun stopAt(x: Float, y: Float): Int? {
-            if (y < top - 8f) return null
+            if (y < head || y > said - AIR * fit / 2) return null
             val index = ((x - first) / pitch).roundToInt().coerceIn(way.indices)
-            if (index == way.lastIndex) return null
-            area.set(x(index) - min(pitch / 2, 130f), top - 8f, x(index) + min(pitch / 2, 130f), top + high + 66f)
+            if (index == way.lastIndex || abs(x - x(index)) > half + 14f) return null
+            area.set(x(index) - half - 14f, head, x(index) + half + 14f, said - AIR * fit / 2)
             return index
         }
     }
@@ -472,6 +547,13 @@ class Constellation(gallery: Gallery, private val sky: Sky) : Arrangement(galler
         const val SMALL = 4.4f
         const val HANG = 0.07f
         const val REACH = 46f
+
+        /** How much smaller the sky is above a way, and the room around each part of the way. */
+        const val GIVE = 0.9f
+        const val AIR = 42f
+
+        /** Milliseconds for the words of one step. */
+        const val READING = 4200L
         const val COLUMN = Screen.WIDTH - 2 * Screen.EDGE
         const val BLACK = 0xFF000000.toInt()
         val KINDS = mapOf(

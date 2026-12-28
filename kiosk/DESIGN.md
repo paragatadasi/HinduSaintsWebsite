@@ -129,8 +129,10 @@ A circle is a focus, not a filter, as on the website. Its own people stand in th
 Whoever they are connected with waits at the edge, small and pale, on threads as pale as they are, and comes
 forward with a name while a finger rests on either end. Whoever is chosen inside the circle comes into the
 middle and the circle stays; whoever is chosen at the edge leads out of it. Where nothing connects two lives
-directly, the panel shows the shortest way from one to the other: a stamp for everybody on it, and a few words
-for every step (`brief` in `relations.json`). A stamp on the way leads there.
+directly, the panel shows the shortest way from one to the other: a stamp for everybody on it, and one step at a
+time in large words (`brief` in `relations.json`). The light goes from step to step by itself; a touched thread keeps
+it, the words lead to the next step, and a stamp on the way leads to that person. The sky above becomes a little
+smaller, so the way has room.
 
 Who stands where is worked out by
 the website's own code (`content/build-constellation.mts`), so somebody who is on the left there is on
