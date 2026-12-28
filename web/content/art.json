@@ -6717,5 +6717,36 @@
     "kind": "print",
     "focus": { "x": 40, "y": 52 },
     "note": "Painted for this site with an image model on 28 December 2026, in the manner of the study's prints. Not an old print. The hill itself fills the picture, as the team asked, and the cows stand on the grass and not in the pond."
+  },
+  "/art/posters/stories/the-life-before.webp": {
+    "width": 1200,
+    "height": 1800,
+    "alt": "Rain falls on a wooden bowl. In it lie rice, an eggplant and two pods of okra.",
+    "kind": "scene",
+    "focus": { "x": 58, "y": 18 },
+    "bleeds": true,
+    "note": "Painted for this site with an image model on 28 December 2026. No saint is portrayed."
+  },
+  "/art/posters/stories/they-stayed-for-the-music.webp": {
+    "width": 1200,
+    "height": 1800,
+    "alt": "Milk Baba, with his hair wound high and a ribbon around it, bends over his harmonium and plays. Photograph.",
+    "kind": "photograph",
+    "focus": { "x": 45, "y": 14 },
+    "note": "From the post of 19 March 2026 on Instagram, page 10. Cut out of its background and printed in one ink on 28 December 2026. Nothing about the person was changed. The white stroke was painted for this site with an image model."
+  },
+  "/art/films/the-life-before.webp": {
+    "width": 720,
+    "height": 1280,
+    "alt": "Paramahamsa Vishwananda sits among devotees and tells the story with a smile.",
+    "kind": "scene",
+    "note": "One picture out of the film."
+  },
+  "/art/films/they-stayed-for-the-music.webp": {
+    "width": 720,
+    "height": 928,
+    "alt": "Milk Baba looks into the camera. The words read: living on only milk for decades.",
+    "kind": "scene",
+    "note": "One picture out of the film."
   }
 }
