@@ -84,7 +84,7 @@ async function pull() {
     posts: check("posts", ArchivePost, feed.stories
       .map((post) => ({
         id: post.id, href: post.url, postedAt: post.postedAt, caption: withoutOurRelics(post.caption ?? ""),
-        slides: post.slides.filter((slide) => !OUR_OWN_PAGES.some((page) => slide.includes(page))), film: post.video, saints: OF_SOMEBODY_ELSE.includes(post.id) ? [] : post.saints
+        slides: post.slides.filter((slide) => !OUR_OWN_PAGES.some((page) => slide.includes(page))), film: post.video, saints: post.saints
       }))
       .toSorted((left, right) => right.postedAt.localeCompare(left.postedAt) || compare(left.id, right.id)))
   };
@@ -96,8 +96,6 @@ async function pull() {
 
 /** Pages of posts that speak of our own house and not of the saint: the last page of four of them. */
 const OUR_OWN_PAGES = ["/doflzf3js7c-6-", "/dpvkvxoihhl-10-", "/dreruyddkgf-12-", "/dokvu72dofj-10-"];
-/** A post about Siddheshwar of Solapur, who died in 1167 and has no profile. hindusaints.org has it with Siddheshwar of Kolhapur (1733–1801). */
-const OF_SOMEBODY_ELSE = ["DX53tjJjLmk"];
 
 /* ------------------------------------------------------------------ a saint */
 
