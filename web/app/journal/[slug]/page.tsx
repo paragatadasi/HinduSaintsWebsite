@@ -17,6 +17,7 @@ import { getEssay, getEssays } from "@/lib/library";
 import { leadOf } from "@/lib/library/text";
 import { paramsOf } from "@/lib/params";
 import { shared } from "@/lib/share";
+import { sourcesOf } from "@/lib/sources";
 
 export const ensureStatic = "navigation";
 export const generateStaticParams = async () => paramsOf(await getEssays());
@@ -32,7 +33,7 @@ export async function generateMetadata({ params }: PageProps<"/journal/[slug]">)
 export default async function EssayPage({ params }: PageProps<"/journal/[slug]">) {
   const essay = await getEssay((await params).slug);
   if (!essay) notFound();
-  const { href, title, kind, text, slides, host, sources, draft } = essay;
+  const { href, title, kind, text, slides, host, draft } = essay;
   const item = { href, title, kind };
   return (
     <>
@@ -44,7 +45,7 @@ export default async function EssayPage({ params }: PageProps<"/journal/[slug]">
         <Outlined chapters={text.chapters} title="In this essay">
           <Passages page={item}><Prose text={text} initial /></Passages>
           <Save item={item} />
-          <Sources sources={sources} />
+          <Sources sources={sourcesOf(essay)} />
         </Outlined>
       </Band>
       <Around of={essay} />

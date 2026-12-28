@@ -6,6 +6,9 @@ export const clock = (seconds: number) => `${Math.floor(seconds / 60)}:${String(
 /** Everything a text names in one way, each once. */
 export const everyOne = (markdown: string, pattern: RegExp) => [...new Set([...markdown.matchAll(pattern)].map((match) => match[1]))];
 
+/** Everybody whose portrait stands in a text, and the picture somebody has chosen for it, if not theirs. */
+export const portraitsIn = (markdown: string) => [...markdown.matchAll(/!\[[^\]]*\]\(saint:([\w-]+)(?: "([^"]+)")?\)/g)].map(([, slug, picture]) => ({ slug, picture }));
+
 /** Devotional texts are read slowly: 190 words a minute. */
 export const minutesFor = (markdown: string) => Math.max(1, Math.round(plainText(markdown).split(/\s+/).length / 190));
 

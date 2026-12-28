@@ -120,7 +120,8 @@ In the text:
 | `[Baba](/saints/sri-shirdi-sai-baba)` | A link inside the site. `content:check` finds the ones that lead nowhere. One that leads to a draft stands as plain words on the live site until that draft is approved. A story or an essay with a link to an experience (`/experiences/twelve-forests`) ends with its landscape |
 | `> The name of the Lord is your sole refuge.`, then an empty `>` line, then `> — Swami Sivananda` | Words somebody said, with who said them. The dash makes it the name. Without the empty line it runs into the words |
 | `>` with a `\` at the end of each line | A verse. The lines stay as they are |
-| `![Haridas Thakur](saint:sri-haridas-thakur)` on its own line | A small portrait that leads to that saint |
+| `![Haridas Thakur](saint:sri-haridas-thakur)` on its own line, before the paragraph that tells of them | A large portrait that leads to that saint, with the text around it: the first at the right, the next at the left. It is the photograph of *Sit with me*, or else the portrait |
+| `![Neem Karoli Baba](saint:sri-neem-karoli-baba "/art/portraits/sri-neem-karoli-baba-resting.webp")` | The same with another picture of them, described in `art.json` with a `face`. For a text whose poster shows the usual one already |
 | `¹` or `²` behind a word, and as the last chapter `## Notes` with `1. Another source gives 1895.` | In the life of a saint: what a reader should know about a sentence. The marks lead to the notes and back |
 | `![](/art/journal/a-picture.webp)` on its own line | A picture between two paragraphs, described in `art.json` |
 
@@ -187,6 +188,10 @@ Put it in `public/art/` as WebP, twice as large as anybody sees it: 800 px wide 
 Describe it in `art.json`: its size, `alt` for people who cannot see it, its `kind`, who made it and under which licence
 (`credit`), and the page it comes from (`origin`). Where a face or another heart of the picture has to stay in sight,
 `focus` says where it is, in percent from the left and from the top.
+
+A portrait is cut around the `face`: its middle, its width and its height, as fractions of the picture. Where something at an
+edge must not be cut through, such as a signature, `within` says which part a cut may show: left, top, width and height, as
+fractions too.
 
 ### The pages of a post
 

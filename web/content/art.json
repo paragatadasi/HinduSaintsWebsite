@@ -2145,6 +2145,7 @@
     "credit": "Taken in Chicago in September 1893",
     "origin": "https://commons.wikimedia.org/wiki/File:Swami_Vivekananda-1893-09-signed.jpg",
     "face": [0.476, 0.3656, 0.2305, 0.2203],
+    "within": [0.21, 0.1, 0.62, 0.57],
     "note": "For Sit with me. Public domain. He wrote on it: “One infinite pure and holy – beyond thought beyond qualities I bow down to thee.” It replaces the photograph of the design package, which was small and without a known origin."
   },
   "/art/ashtavinayak/figure-01.webp": {
@@ -6556,5 +6557,13 @@
     "alt": "",
     "kind": "scene",
     "note": "Only the blossom of the large lotus (day-lotus.webp). It lies in that drawing 260 from its top. For the way into the Lotus Pond (app/experiences/lotus-pond/arrival.ts). Design package of 27 December 2026: art/lotus-blossom.webp."
+  },
+  "/art/portraits/sri-neem-karoli-baba-resting.webp": {
+    "width": 715,
+    "height": 431,
+    "alt": "Neem Karoli Baba rests his head on his hand and smiles, a tilak on his forehead and a checked blanket over his shoulder.",
+    "kind": "photograph",
+    "face": [0.521, 0.52, 0.42, 0.74],
+    "note": "For *Feed me!*, whose poster shows his portrait already. From the pictures of his published profile in the archive (indiatv70151f-karolibaba), 715 px wide, unchanged."
   }
 }

@@ -141,6 +141,10 @@ Decided by the team on 26 December 2026.
   made it, as on the posters of Akka Mahadevi and Venabai.
 - **The collection on Navaratri goes through the nights in their order.** Its posters say the day before the kind, and those for the
   day after the nine nights say Dussehra. Wherever one of its stories names the festival, it leads to its night in the essay.
+- **Portraits in a text are large** (28 December 2026). They take turns at its right and its left, and the words run around
+  them, so everybody is met by their face. It is the photograph of *Sit with me* where there is one. A quotation beside a
+  portrait begins at the edge, as the text does, because in the middle its lines would jump where the portrait ends. A new
+  chapter waits until the portrait of the one before has ended. Who made a photograph stands in small lines below the text.
 - **No text begins with the line that stands above it.** Where the tagline came from the first sentence, that sentence goes.
 - **She is Venabai here,** though hindusaints.org still writes Vena Bai. The search knows both.
 - **The order in which texts are approved does not matter.** An approved one may lead to a draft. On the live site its words then

@@ -73,7 +73,7 @@ export function linkerFor(people: Person[], places: string[] = []) {
   const pattern = new RegExp(`(?<!${LETTER}|[-’'])((?:(?:${BEFORE})\\s+)*?)(${all.map(escaped).join("|")})(?:\\s+(?:${ADDED})|\\s?[Jj]i)?(?!${LETTER}|-)`, "gu");
 
   return (markdown: string, { not = [], about = [], met = new Set<string>() }: Named = {}) => {
-    const hidden = covered(markdown), linked = [...markdown.matchAll(/\]\((?:\/saints\/|saint:)([\w-]+)\)/g)].map((match) => ({ slug: match[1], at: match.index }));
+    const hidden = covered(markdown), linked = [...markdown.matchAll(/\]\((?:\/saints\/|saint:)([\w-]+)(?: "[^"]*")?\)/g)].map((match) => ({ slug: match[1], at: match.index }));
     const found = [...hidden.matchAll(pattern)].map((match) => ({ at: match.index, whole: match[0], titles: match[1], way: match[2], who: said.get(tight(match[2]))! }));
     // “Brahmananda”, in a text that tells of Brahmananda Saraswati, is still the same man.
     const isShortFor = (way: string, slug: string) => found.some((other) => other.way.length > way.length && ` ${other.way} `.includes(` ${way} `) && !other.who.some(({ person }) => person.slug === slug));

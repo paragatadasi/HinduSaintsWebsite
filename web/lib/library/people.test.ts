@@ -32,7 +32,7 @@ test("nobody is linked in headings, quotations, italics and links, nor without a
   const text = "## Ramakrishna\n\n> Ramakrishna said it.\n>\n> — Ramakrishna\n\n“Go to Ramakrishna,” she said. *Life of Ramakrishna* is a book. [Ramakrishna’s town](/places/kamarpukur) is small. Mirabai sang.";
   assert.equal(link(text), text);
   assert.equal(link("[Ramakrishna](/saints/ramakrishna) wept. Ramakrishna laughed."), "[Ramakrishna](/saints/ramakrishna) wept. Ramakrishna laughed.");
-  assert.equal(link("![Ramakrishna](saint:ramakrishna)\n\nRamakrishna wept."), "![Ramakrishna](saint:ramakrishna)\n\nRamakrishna wept.");
+  for (const portrait of ["![Ramakrishna](saint:ramakrishna)", "![Ramakrishna](saint:ramakrishna \"/art/portraits/another.webp\")"]) assert.equal(link(`${portrait}\n\nRamakrishna wept.`), `${portrait}\n\nRamakrishna wept.`);
 });
 
 test("a name that belongs to something or somebody else stays as it is", () => {

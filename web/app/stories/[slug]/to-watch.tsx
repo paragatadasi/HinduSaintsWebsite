@@ -12,6 +12,7 @@ import { Lean } from "@/components/type/lean";
 import { plain } from "@/lib/design/titles";
 import { vars } from "@/lib/design/vars";
 import type { Film as FilmRecord, Story } from "@/lib/library";
+import { sourcesOf } from "@/lib/sources";
 import styles from "./to-watch.module.css";
 
 /**
@@ -20,7 +21,7 @@ import styles from "./to-watch.module.css";
  * over it.
  */
 export function ToWatch({ story, film }: { story: Story; film: FilmRecord }) {
-  const { slug, href, title, kind, promise, ground, text, sources, doors } = story;
+  const { slug, href, title, kind, promise, ground, text, doors } = story;
   return (
     <>
       {/* A link to the film shows its page from the top. The film itself moves with the page, and is nothing to aim at. */}
@@ -43,7 +44,7 @@ export function ToWatch({ story, film }: { story: Story; film: FilmRecord }) {
                 <Action href="/stories#watch" line>More to watch</Action>
                 <Save item={{ href, title, kind }} />
               </PageTools>
-              <Sources sources={sources} />
+              <Sources sources={sourcesOf(story)} />
             </div>
           </div>
         </div>

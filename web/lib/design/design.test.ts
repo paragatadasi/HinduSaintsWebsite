@@ -109,6 +109,15 @@ test("a window never leaves the picture and keeps its proportions", () => {
   }
 });
 
+test("a cut shows nothing beyond the part of a picture that it may show", () => {
+  const within: [number, number, number, number] = [0.2, 0.1, 0.6, 0.55], [left, top, wide, high] = within;
+  for (const framing of Object.values(FRAMINGS)) for (const face of [undefined, [0.45, 0.35, 0.25, 0.2], [0.1, 0.9, 0.2, 0.2]] as const) {
+    const view = framePicture({ width: 900, height: 1300, face: face && [...face], within }, framing);
+    assert.ok(view.x >= left - 0.0001 && view.y >= top - 0.0001 && view.x + view.w <= left + wide + 0.0001 && view.y + view.h <= top + high + 0.0001);
+    assert.ok(Math.abs((view.w * 900) / (view.h * 1300) - framing.ratio) < 0.001);
+  }
+});
+
 test("only a very close portrait moves up", () => {
   assert.equal(liftOf({ width: 1080, height: 1350, face: [0.5, 0.36, 0.29, 0.23] }), 0);
   assert.ok(liftOf({ width: 1080, height: 1350, face: [0.5, 0.5, 0.75, 0.6] }) > 0.1);

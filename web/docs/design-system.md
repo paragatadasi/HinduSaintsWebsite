@@ -177,6 +177,7 @@ people scroll, on a phone it ends at a whole line, and *Read more* shows it at o
 | what two stories share | `Echoes`: a small poster of the other one, and the words beside it, as one link. Each poster stands alone with its words, so it keeps the name of its saint, whatever kinds there are |
 | the small picture of anything in the library | `Thumb` |
 | one saint | `Cover`, with `inDeck` where one card lies in front: only that one shows an arrow. Small and in a sentence: `Medallion`, among hundreds: `Face`. With `glimpse` a cover shows that small file until its own has come |
+| somebody who enters a text | A line in the text itself ([content/README.md](../content/README.md)). `Prose` makes a large portrait of it, the first at the right and the next at the left, and the words run around them. Whoever lays out the text says with `--out` how far a portrait may stand out of the column. `--beside-reading` goes to the edge of a phone |
 | a saint to sit with, as a flower on the water | `Lotus`, with one set of pictures for all of them (`getLilies()`). `flowersFor(people)` in `lib/design/pond.ts` says which flower is whose, where it lies, and who comes in the next turn |
 | water, and small lights above it | `Ripples` and `Lights`. They fill the box they stand in |
 | one story, film, essay or collection | `Poster`. Any picture can stand on a poster, one that was made for it fills it. `inLink` where it is small and part of a link that says more |

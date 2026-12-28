@@ -6,7 +6,7 @@ import "server-only";
 import type { Route } from "next";
 import { chaptersOf } from "@/lib/design/anchors";
 import { labelOf, leaningName } from "@/lib/design/names";
-import { toName } from "@/lib/sources";
+import { madeBy, toName } from "@/lib/sources";
 import { isPreview } from "@/lib/stage";
 import { doorsOf, entranceTo, experienceIn, hostAfter, roomOf, type Host } from "./doors";
 import { EXPERIENCES } from "./experiences";
@@ -17,7 +17,7 @@ import { postAbout, postOf } from "./posts";
 import type { Around, Circle, Collection, Essay, Gathering, Line, Pilgrimage, Place, Profile, Reading, Ref, Relation, Saint, Story, Text, Tradition } from "./records";
 import type { DateOf, Ground, Picture, RelationKind, Source } from "./schema";
 import { sittingOf, type Sitting } from "./sitting";
-import { clock, everyOne, firstWords, inAlphabet, minutesFor, plainText, sentences, withNotes } from "./text";
+import { clock, everyOne, firstWords, inAlphabet, minutesFor, plainText, portraitsIn, sentences, withNotes } from "./text";
 import { reworded } from "./wording";
 
 export type Library = ReturnType<typeof buildLibrary>;
@@ -103,7 +103,10 @@ export function buildLibrary(drafts = isPreview, { archive, editorial, art: desc
     markdown: link(approved(markdown), { ...named, not: [...not, ...Object.keys(namesakes[address] ?? {})] }),
     chapters: chaptersOf(markdown),
     minutes: minutesFor(markdown),
-    saints: Object.fromEntries(everyOne(markdown, /\]\(saint:([^)\s]+)\)/g).flatMap((slug) => (saints.has(slug) ? [[slug, saints.get(slug)!]] : []))),
+    saints: Object.fromEntries(portraitsIn(markdown).flatMap(({ slug, picture }) => {
+      const saint = saints.get(slug);
+      return saint ? [[slug, { slug, name: saint.name, href: saint.href, portrait: picture ? art(picture) : (sittings.get(slug)?.photograph ?? saint.portrait) }]] : [];
+    })),
     pictures: Object.fromEntries(everyOne(markdown, /!\[[^\]]*\]\((\/art\/[^)\s]+)\)/g).map((src) => [src, art(src)]))
   });
   const associated = (kind: "places" | "traditions", slug: string) => [...saints.values()].filter((saint) => saint[kind].some((ref) => ref.slug === slug));
@@ -314,7 +317,6 @@ export function profileOf(library: Library, slug: string): Profile | undefined {
   const life = written ? withNotes(written) : undefined;
   const sitting = saint.sit && library.sittings.get(slug);
   // The portrait and the photograph of *Sit with me* are often two pictures. Whoever made them is named here.
-  const credited = (part: string, picture?: Picture) => (picture?.credit ? { part, title: picture.credit, href: picture.origin } : undefined);
   return {
     ...saint,
     lead: leadFrom(note?.summary ?? record?.summary, written),
@@ -326,8 +328,8 @@ export function profileOf(library: Library, slug: string): Profile | undefined {
       ...(note?.sources ?? []),
       note?.source,
       ...(record?.sources ?? []).map((source) => ({ part: "Further reading", ...source })),
-      credited("Portrait", saint.portrait),
-      credited("Photograph in Sit with me", sitting?.photograph.src === saint.portrait?.src ? undefined : sitting?.photograph)
+      ...madeBy("Portrait", saint.portrait),
+      ...madeBy("Photograph in Sit with me", sitting?.photograph.src === saint.portrait?.src ? undefined : sitting?.photograph)
     ]),
     connections: relations.flatMap(({ between: [one, other], kind, account, source }) => {
       const them = saints.get(one === slug ? other : one);

@@ -11,6 +11,7 @@ import { fillsPoster } from "../lib/design/framing";
 import { buildLibrary } from "../lib/library/build";
 import { readShelves } from "../lib/library/files";
 import { isLarge, LEAST } from "../lib/library/sitting";
+import { portraitsIn } from "../lib/library/text";
 import { fits } from "../lib/library/wording";
 import { toName } from "../lib/sources";
 
@@ -78,8 +79,8 @@ const contacts = (file: string, words = "") => {
 const text = (file: string, body: string, status: Status) => {
   contacts(file, body);
   linked(file, [...body.matchAll(/(?<!!)\[[^\]]*\]\((\/[^)\s]*)\)/g)].map((match) => match[1]), status);
-  known(file, [...body.matchAll(/!\[[^\]]*\]\(saint:([^)\s]+)\)/g)].map((match) => match[1]), saints, "saint");
-  picture(file, ...[...body.matchAll(/!\[[^\]]*\]\((\/art\/[^)\s]+)\)/g)].map((match) => match[1]));
+  known(file, portraitsIn(body).map(({ slug }) => slug), saints, "saint");
+  picture(file, ...portraitsIn(body).map((portrait) => portrait.picture), ...[...body.matchAll(/!\[[^\]]*\]\((\/art\/[^)\s]+)\)/g)].map((match) => match[1]));
   if (/<\/?[a-z][^>]*>/i.test(body)) problems.push(`${file}: HTML in the text. Use Markdown`);
   if (/\[[^\]]*~[^\]]*\]/.test(body) || /^[#>@%][^#>\s]/m.test(body)) problems.push(`${file}: markup of the design study is left in the text`);
 };

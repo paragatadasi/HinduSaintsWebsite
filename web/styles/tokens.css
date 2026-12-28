@@ -64,6 +64,7 @@
     --page-edge: max(var(--gutter), (100% - var(--width-page)) / 2); /*  where a page begins, inside something as wide as the screen */
     --width-wall: 92rem; /*     1840 there, no wall of large covers is wider. It stands in the middle */
     --width-reading: 41rem; /*    656, about 70 letters */
+    --beside-reading: var(--gutter); /*  how far a portrait stands out of that column: on a phone to the edge of the screen */
     --width-lead: 34rem; /*       544, a sentence under a title */
     --width-sheet: 35rem; /*      560, a sheet beside the page */
     --width-search: 25rem; /*     400, what the search in the header finds */
@@ -127,6 +128,7 @@
     :root {
       --height-panorama: clamp(31.25rem, 60vw, 38rem); /*  500 → 608 */
       --height-entrance: clamp(31.25rem, 40vw, 45rem); /*  500 → 720, and 576 at 1440 */
+      --beside-reading: clamp(0rem, (100vw - var(--width-reading)) / 2 - var(--gutter), var(--space-10)); /*  0 → 128 */
     }
   }
 

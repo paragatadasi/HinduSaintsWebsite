@@ -5,7 +5,7 @@ import { labelOf } from "@/lib/design/names";
 import { buildLibrary, gatheringOf, profileOf, waitingIn } from "./build";
 import { readShelves } from "./files";
 import { ArchiveSaint } from "./schema";
-import { inAlphabet } from "./text";
+import { inAlphabet, portraitsIn } from "./text";
 
 const { archive, editorial, art } = readShelves();
 const live = buildLibrary(false);
@@ -70,6 +70,13 @@ test("no page gives a post or a page of our own as a source", () => {
   named.push(...[...library.relations, ...profiles.flatMap(({ words }) => words)].flatMap(({ source }) => source ?? []));
   assert.ok(named.length > 100);
   assert.deepEqual(named.filter(({ title, href = "" }) => href.includes("instagram.com") || title.includes("Hindu Saints")), []);
+});
+
+test("a portrait in a text is the photograph of Sit with me, or the picture the text has chosen", () => {
+  const { stories, essays, saints, sittings } = buildLibrary(true);
+  const shown = [...stories.values(), ...essays.values()].flatMap(({ text }) => portraitsIn(text.markdown).map(({ slug, picture }) => ({ slug, picture, portrait: text.saints[slug]?.portrait })));
+  assert.ok(shown.length > 60 && shown.some(({ picture }) => picture));
+  for (const { slug, picture, portrait } of shown) assert.equal(portrait?.src, picture ?? sittings.get(slug)?.photograph.src ?? saints.get(slug)?.portrait?.src, slug);
 });
 
 test("the longer text of a place waits until somebody has approved it, on the preview as well", () => {

@@ -14,7 +14,7 @@ source:
   note: From the carousel, lightly edited
 ---
 
-![Neem Karoli Baba](saint:sri-neem-karoli-baba)
+![Neem Karoli Baba](saint:sri-neem-karoli-baba "/art/portraits/sri-neem-karoli-baba-resting.webp")
 
 Neem Karoli Baba was one of the most influential saints of the 20th century.
 
