@@ -6724,7 +6724,6 @@
     "alt": "Rain falls on a wooden bowl. In it lie rice, an eggplant and two pods of okra.",
     "kind": "scene",
     "focus": { "x": 58, "y": 18 },
-    "bleeds": true,
     "note": "Painted for this site with an image model on 28 December 2026. No saint is portrayed."
   },
   "/art/posters/stories/they-stayed-for-the-music.webp": {
@@ -6745,8 +6744,8 @@
   "/art/films/they-stayed-for-the-music.webp": {
     "width": 720,
     "height": 928,
-    "alt": "Milk Baba looks into the camera. The words read: living on only milk for decades.",
+    "alt": "Milk Baba looks into the camera, his matted hair wound high around his head. Posters hang on the wall behind him.",
     "kind": "scene",
-    "note": "One picture out of the film."
+    "note": "One picture out of the film, its upper part, so that no words stand in it."
   }
 }
