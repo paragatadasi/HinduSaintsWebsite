@@ -13,6 +13,10 @@ source:
   title: Hindu Saints, 11 and 13 August 2026
   href: "https://www.instagram.com/p/Db98BOZjRSu/"
   note: Two carousels, lightly edited
+sources:
+  - title: Swami Vijnanananda, Belur Math
+    href: https://belurmath.org/swami-vijnanananda/
+    part: Swami Vijnanananda
 ---
 
 Different in life and temperament, [Sri Ramakrishna](/saints/sri-paramahansa-ramakrishna-2)’s disciples were united by a profound longing for God and a life of devotion, realization and service.
@@ -27,7 +31,7 @@ Alongside prominent monastic disciples such as [Swami Vivekananda](/saints/sri-s
 
 ### Swami Vijnanananda
 
-Hari Prasanna Chattopadhyaya, the later Swami Vijnanananda, was trained as an engineer before renouncing worldly life. His technical knowledge became an important contribution to the young Ramakrishna movement. At [Belur Math](/places/belur-math), he supervised construction work and later helped with the Sri Ramakrishna Temple, based on ideas given by Swami Vivekananda. He became President of the Ramakrishna Math and Mission in 1937. He entered Mahasamadhi on 5 April 1938.
+Hari Prasanna Chattopadhyaya, the later Swami Vijnanananda, was trained as an engineer before renouncing worldly life. His technical knowledge became an important contribution to the young Ramakrishna movement. At [Belur Math](/places/belur-math), he supervised construction work and later helped with the Sri Ramakrishna Temple, based on ideas given by Swami Vivekananda. He became President of the Ramakrishna Math and Mission in 1937. He entered Mahasamadhi on 25 April 1938.
 
 ### Swami Adbhutananda
 

@@ -22,7 +22,7 @@ In the small town of Chinchwad, Maharashtra, Ganesha incarnated eight times out 
 
 Morya Gosavi was a great [Ganapatya](/traditions/ganapatyas) believed to be himself an incarnation of Ganesha.
 
-In one of his encounters with the Lord, he received the boon that Ganesha would continue to be born in his lineage for a total of eight incarnations. Indeed, the eighth descendant, Dharmadhar II, died childless.
+In one of his encounters with the Lord, he received the boon that Ganesha would continue to be born in his lineage for a total of eight incarnations. Indeed, the eighth, Dharmadhar II, died childless.
 
 The lineage is filled with sweet stories of miracles and blessings from Ganesha, including encounters with [Tukaram](/saints/sri-tukaram) and Samarth Ramdas.
 

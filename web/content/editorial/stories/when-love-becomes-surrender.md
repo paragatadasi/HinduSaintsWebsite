@@ -12,6 +12,9 @@ source:
   title: Hindu Saints, 9 September 2026
   href: "https://www.instagram.com/p/DdDpOqIlo8P/"
   note: The carousel, lightly edited
+sources:
+  - title: The Life of Love
+    by: O.B.L. Kapoor
 ---
 
 [Radharamana Charan Das](/saints/sri-radha-raman-charan-das), affectionately known as Baba Mahashaya, was a Bengali Vaishnava saint who lived the teachings of Chaitanya Mahaprabhu.
