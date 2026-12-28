@@ -349,6 +349,8 @@ class Constellation(gallery: Gallery, private val sky: Sky) : Arrangement(galler
         if (y > Screen.waysTop || y < TOP - 10f) return null
         val scenery = scenery
         if (scenery == null) {
+            // A name takes more room than its letters. Whoever stands beside it is still touched as themselves.
+            if (sky.stars.any { abs(x - across(it.x)) < SMALL * unit / Atlas.SHAPE / 2 && abs(y - down(it.y)) < SMALL * unit / 2 }) return null
             val door = sky.doors.firstOrNull { door ->
                 val half = max(door.high / 2, door.lines.maxOf { it.length } * sky.type * 0.27f) * unit
                 area.set(across(door.x) - half - 8f, down(door.y - door.high / 2) - 6f, across(door.x) + half + 8f, down(door.y + door.high / 2 + sky.type * (0.5f + 1.13f * door.lines.size)) + 4f)

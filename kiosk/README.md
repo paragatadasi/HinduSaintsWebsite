@@ -105,6 +105,8 @@ connect the new one while Android's settings are open.
 - The plan of the rooms, `museum.json`, is private and not in this repository. Get it from
   the team and put it into `kiosk/app/src/pack/assets/pack`. Without it the app has no
   museum page and no vitrines.
+- Posts that only the museum shows stand in `museum-only.json` beside it, written like the posts of
+  `reels.json`. It is private too, and so are its pictures. Neither may reach the website or this repository.
 - `GET /api/kiosk/museum` says who has moved since. It answers only with the museum key.
 - Two files in `app/src/main/assets` complete what the website says. `traditions.json` names members it
   does not tag yet, with a reason for each, and traditions that belong to another one (`same`). A line can go

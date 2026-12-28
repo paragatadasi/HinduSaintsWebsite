@@ -77,15 +77,19 @@ class Museum(val columns: Float, val rows: Float, val regions: List<Region>, val
             val sites = root["sites"].asList().map { it.asMap() }
                 .mapNotNull { Triple(it["name"].asText() ?: return@mapNotNull null, it["longitude"].asNumber() ?: return@mapNotNull null, it["latitude"].asNumber() ?: return@mapNotNull null) }
                 .mapIndexed { index, (name, longitude, latitude) -> Site(index, name, longitude, latitude) }
+            // The website may not know yet that somebody has a page. The file says so by their name.
+            val pages = root["vitrines"].asList().flatMap { it.asMap()["saints"].asList() }.map { it.asMap() }
+                .mapNotNull { (it["name"].asText() ?: return@mapNotNull null) to (byId[it["id"].asText()] ?: return@mapNotNull null) }.toMap()
+            fun page(person: Map<String, Any?>) = byId[person["id"].asText()] ?: pages[person["name"].asText()]
             val vitrines = root["vitrines"].asList().map { it.asMap() }
                 .mapNotNull { row -> Triple(row, row["number"].asText() ?: return@mapNotNull null, area(row["area"]) ?: return@mapNotNull null) }
                 .mapIndexed { index, (row, number, area) ->
                     val people = (if (moved != null) moved[number] else row["saints"]).asList().map { it.asMap() }
-                    val known = people.mapNotNull { byId[it["id"].asText()] }.distinct()
-                    val others = people.filter { byId[it["id"].asText()] == null }.mapNotNull { it["name"].asText() }
+                    val known = people.mapNotNull(::page).distinct()
+                    val others = people.filter { page(it) == null }.mapNotNull { it["name"].asText() }
                     // The website may not say yet which shelf it is. The file does, as long as the saint has not moved.
                     val filed = row["saints"].asList().map { it.asMap() }.associate { it["id"].asText() to it["shelf"].asText() }
-                    val shelves = people.mapNotNull { person -> (byId[person["id"].asText()] ?: return@mapNotNull null) to (person["shelf"].asText() ?: filed[person["id"].asText()] ?: return@mapNotNull null) }.toMap()
+                    val shelves = people.mapNotNull { person -> (page(person) ?: return@mapNotNull null) to (person["shelf"].asText() ?: filed[person["id"].asText()] ?: return@mapNotNull null) }.toMap()
                     Vitrine(index, number, row["title"].asText(), regions.firstOrNull { it.id == row["region"].asText() }, area, known, others, row["sites"].asList().mapNotNull { name -> sites.firstOrNull { it.name == name.asText() } }.distinct(), shelves)
                 }
             regions.forEach { region -> region.vitrines = vitrines.filter { it.region === region } }

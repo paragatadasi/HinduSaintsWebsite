@@ -38,6 +38,10 @@ class MuseumTest {
         val museum = Museum.read(ROOMS, saints, """{"vitrines": [{"number": "B", "saints": [{"id": "mira", "name": "Mira"}]}]}""")!!
         assertEquals(listOf(0, 1), museum.vitrines.map { it.everybody })
         assertEquals(1, Museum.read(ROOMS, saints, "broken")!!.vitrines[0].saints.size)
+        // Without a page on the website yet, the name in the file is enough.
+        val named = ROOMS.substringAfter("\"id\": \"mira\"").substringAfter("\"name\": \"").substringBefore("\"")
+        val byName = Museum.read(ROOMS, saints, """{"vitrines": [{"number": "B", "saints": [{"name": "$named"}]}]}""")!!
+        assertEquals(listOf("mira"), byName.vitrines[1].saints.map { it.id })
     }
 
     @Test

@@ -52,7 +52,10 @@ const content = options.from
   ? await fetchContent(options.from)
   : await collectFromPages(options.site, options.cache);
 const inCms = await namesInCms(web, content.saints.map(({ id }) => id));
-const reels = (await readReels(web)).filter((reel) => !content.stories.some((story) => story.id === reel.id && story.video)).map((reel) => ({ ...reel, saints: reel.saints.map(inCms) }));
+const films = (await readReels(web)).filter((reel) => !content.stories.some((story) => story.id === reel.id && story.video)).map((reel) => ({ ...reel, saints: reel.saints.map(inCms) }));
+// Posts for the museum alone. The file and its pictures are private, like the plan: they are never on the website or in the repository.
+const museumOnly = JSON.parse(await readFile(path.join(options.out, "museum-only.json"), "utf8").catch(() => "{\"stories\":[]}")) as { stories: typeof films };
+const reels = [...films, ...museumOnly.stories];
 const slideStories = options.stories ? content.stories.slice(0, Number(options.stories)) : content.stories;
 
 const jobs = new Map<string, { role: Role; src: string; focus?: KioskImage["focus"] }>();
@@ -76,8 +79,8 @@ for (const { portrait } of content.saints) {
 }
 
 // Films of reels go in as they are.
-const films = [...content.stories, ...reels].flatMap((story) => story.video ? [story.video] : []);
-await inParallel(films, 2, async (src) => {
+const filmFiles = [...content.stories, ...reels].flatMap((story) => story.video ? [story.video] : []);
+await inParallel(filmFiles, 2, async (src) => {
   const target = path.join(options.out, "film", `${keyOf(src)}.mp4`);
   if (await exists(target)) return;
   await mkdir(path.dirname(target), { recursive: true });
@@ -98,8 +101,8 @@ await inParallel([...jobs], os.availableParallelism(), async ([name, job]) => {
 await writeFile(path.join(options.out, "content.json"), JSON.stringify(content));
 await writeFile(path.join(options.out, "reels.json"), JSON.stringify({ stories: reels }));
 await writeFile(path.join(options.out, "faces.json"), JSON.stringify(faceInHero));
-await removeStale(new Set([...jobs.keys(), ...films.map((src) => `film/${keyOf(src)}.mp4`)]));
-console.log(`Pack ${content.version}: ${content.saints.length} saints, ${content.stories.length} stories, ${jobs.size} images (${made} new), ${films.length} films in ${((Date.now() - started) / 1000).toFixed(1)} s`);
+await removeStale(new Set([...jobs.keys(), ...filmFiles.map((src) => `film/${keyOf(src)}.mp4`)]));
+console.log(`Pack ${content.version}: ${content.saints.length} saints, ${content.stories.length} stories, ${jobs.size} images (${made} new), ${filmFiles.length} films in ${((Date.now() - started) / 1000).toFixed(1)} s`);
 
 /** Images are named after their public path, so the app finds a file without a lookup table. */
 function keyOf(src: string) {
