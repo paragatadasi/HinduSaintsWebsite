@@ -1,0 +1,63 @@
+.card {
+  container-type: inline-size;
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  aspect-ratio: 40 / 21;
+  overflow: hidden;
+}
+
+.name,
+.title {
+  position: absolute;
+  z-index: var(--layer-raised);
+  left: calc(1cqw * var(--inset));
+}
+
+.name {
+  top: 4.7cqw;
+  display: flex;
+  align-items: center;
+  gap: 0.26em;
+  font-size: 3.3cqw;
+  line-height: 1;
+  letter-spacing: -0.045em;
+}
+
+.mark {
+  width: 1.36em;
+  margin-right: 0.1em;
+  color: var(--accent);
+}
+
+.title {
+  font-size: calc(1cqw * var(--size));
+  line-height: 0.98;
+  letter-spacing: -0.056em;
+  white-space: nowrap;
+}
+
+.title > span {
+  display: block;
+}
+
+.high .title {
+  top: 14cqw;
+}
+
+.low .title {
+  bottom: 4.6cqw;
+}
+
+.beside :is(.name, .title) {
+  left: 58.5cqw;
+}
+
+.beside .title {
+  bottom: 7cqw;
+  line-height: 0.84;
+}
+
+.beside .title em {
+  color: var(--sun-high);
+}

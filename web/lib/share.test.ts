@@ -1,10 +1,10 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import type { Picture } from "@/lib/library/schema";
-import { shared } from "./share";
+import { BANNERS, shared, type Banner } from "./share";
 
-const pictureOf = async (picture?: Partial<Picture>) => {
-  const [{ url, ...rest }] = (await shared(picture as Picture | undefined))!.images as Array<{ url: string; width: number; height: number; alt: string }>;
+const pictureOf = async (of?: Banner | Partial<Picture>) => {
+  const [{ url, ...rest }] = (await shared(of as Banner | Picture | undefined))!.images as Array<{ url: string; width: number; height: number; alt: string }>;
   const asked = new URL(url, "https://example.org").searchParams;
   return { from: asked.get("url"), wide: Number(asked.get("w")), ...rest };
 };
@@ -18,8 +18,14 @@ test("a small picture says how small it is", async () => {
   assert.deepEqual([wide, width, height], [1080, 600, 900]);
 });
 
-test("a page without a picture shows the river", async () => {
-  const { from, width, height, alt } = await pictureOf();
-  assert.equal(from, "/art/scenes/river.webp");
-  assert.ok(width === 1080 && height > 300 && alt);
+test("the pages that lead on have a banner in the shape every chat takes, as sharp as it was drawn", async () => {
+  for (const name of BANNERS) {
+    const { from, wide, width, height, alt } = await pictureOf(name);
+    assert.deepEqual([from, wide, width, height], [`/art/cards/${name}.webp`, 1200, 1200, 630]);
+    assert.ok(alt, name);
+  }
+});
+
+test("a page without a picture shows the banner of Home", async () => {
+  assert.deepEqual(await pictureOf(), await pictureOf("home"));
 });

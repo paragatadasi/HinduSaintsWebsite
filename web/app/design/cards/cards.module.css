@@ -1,0 +1,62 @@
+.cards {
+  display: grid;
+  gap: var(--space-5);
+  width: var(--width-card);
+  margin: var(--space-5);
+}
+
+/* ---------------------------------------------------------------- what stands on a card, in hundredths of its width */
+
+.placed {
+  position: absolute;
+  top: calc(1cqw * var(--top));
+  left: calc(1cqw * var(--left));
+  width: calc(1cqw * var(--wide));
+  height: var(--high, auto);
+  rotate: calc(1deg * var(--turned, 0));
+}
+
+.placed > [data-orb] {
+  width: 100%;
+  height: 100%;
+}
+
+.sky {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(var(--above), var(--below) 74%);
+}
+
+.guest {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+/* ---------------------------------------------------------------- faces */
+
+.portrait {
+  display: block;
+  overflow: hidden;
+  box-shadow: var(--shadow-print);
+}
+
+/* Old photographs have a dark line at their edge. */
+.portrait > * {
+  scale: 1.03;
+}
+
+.threads {
+  position: absolute;
+  inset: 0;
+}
+
+.faces {
+  position: absolute;
+  inset: -1cqw 0 auto 49cqw;
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 0.5cqw;
+  filter: grayscale(1) var(--print);
+  mask-image: linear-gradient(to right, transparent, black 22%);
+}

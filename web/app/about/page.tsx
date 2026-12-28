@@ -4,12 +4,13 @@ import { Band } from "@/components/frame/band";
 import { LargeSun } from "@/components/frame/large-sun";
 import { Prose } from "@/components/reading/prose";
 import { Lean } from "@/components/type/lean";
+import { shared } from "@/lib/share";
 import { SITE } from "@/lib/site";
 import styles from "./about.module.css";
 import { Opening } from "./opening";
 import { Strips } from "./strips";
 
-export const metadata: Metadata = { title: "About", description: SITE.description };
+export const generateMetadata = async (): Promise<Metadata> => ({ title: "About", description: SITE.description, openGraph: await shared("about") });
 
 const STORY = [
   "In 2025, our community at [Shree Peetha Nilaya ashram](https://www.shreepeethanilaya.org/) wanted to give our beloved Guruji something special for his birthday.",

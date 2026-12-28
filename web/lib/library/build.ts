@@ -24,7 +24,9 @@ export type Library = ReturnType<typeof buildLibrary>;
 type Shelves = ReturnType<typeof readShelves>;
 
 export function buildLibrary(drafts = isPreview, { archive: pulled, editorial, art: described, namesakes = {}, wording = [] }: Omit<Shelves, "namesakes" | "wording"> & Partial<Shelves> = readShelves()) {
-  const archive = { ...pulled, posts: rewordedBelow(pulled.posts, wording) };
+  // Pictures of ours that stand for one of the archive. A page of a post with a wrong date is drawn again, and shown in its place.
+  const drawnAgain = new Map(Object.entries(described).flatMap(([src, { replaces }]) => (replaces ? [[replaces, src] as const] : [])));
+  const archive = { ...pulled, posts: rewordedBelow(pulled.posts, wording).map((post) => ({ ...post, slides: post.slides.map((src) => drawnAgain.get(src) ?? src) })) };
   const shown = <T extends { status: "draft" | "published" }>(records: T[]) => records.filter(({ status }) => drafts || status === "published");
   const art = (src: string): Picture => {
     if (!described[src]) {
@@ -290,9 +292,7 @@ export function buildLibrary(drafts = isPreview, { archive: pulled, editorial, a
   const isWoven = (members: string[]) => { const inside = new Set(relations.filter(({ between }) => between.every((slug) => members.includes(slug))).flatMap(({ between }) => between)); return members.every((slug) => inside.has(slug)); };
   const circles: Circle[] = shown(editorial.circles).filter((circle) => isWoven(circle.saints)).map(({ slug, title, note, heart, major, saints: members }) => ({ slug, title, note, heart, major, saints: members })).toSorted((left, right) => inAlphabet(left.title, right.title));
 
-  const replaced = new Set(Object.values(described).flatMap(({ replaces }) => replaces ?? []));
-
-  return { archive, records, notes, noted: { places: placeNotes, traditions: traditionNotes }, sittings, saints, places, traditions, stories, essays, collections, pilgrimages, relations, circles, lines, posts, art, replaced, text };
+  return { archive, records, notes, noted: { places: placeNotes, traditions: traditionNotes }, sittings, saints, places, traditions, stories, essays, collections, pilgrimages, relations, circles, lines, posts, art, replaced: drawnAgain, text };
 }
 
 const lineOf = ({ href, title, kind, ground, picture }: Reading): Line => ({ href, title, over: kind, ground, picture });

@@ -246,6 +246,11 @@ export default async function DesignPage() {
         {life?.posts.slice(0, 1).map((post) => <Post key={post.id} post={post} />)}
       </Band>
 
+      <Band>
+        <SectionHead title="What a *link* shows"><Action href="/design/cards" arrow="right">All banners</Action></SectionHead>
+        <Picture of={await getArt("/art/cards/home.webp")} sizes="(width < 1080px) 100vw, 60rem" decorative />
+      </Band>
+
       {/* The way into an experience: a room with its painting and quiet links below it, then the four hours of the day */}
       {life?.doors && <Band width="full" label="A room to enter"><Doors of={life.doors} /></Band>}
       {HOURS.map((hour) => <Band key={hour} width="full" label="A landscape to enter"><Entrance of={entranceTo(hour)!} /></Band>)}

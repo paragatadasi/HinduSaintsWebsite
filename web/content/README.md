@@ -175,10 +175,10 @@ at least one of the two, and it keeps “it is said” where the account does.
 
 ## Circles
 
-`editorial/circles.json` holds the groups that can be chosen in *Lives intertwined*. A profile offers only those the saint
-belongs to. Seen from all lives, each circle with a `heart` is there from the start: the face of that saint, with the title
-of the circle below. `major` makes it one of the few large ones. Everybody in a circle needs a connection with somebody else
-in it. Whoever they are connected with outside of it waits at the edge of the sky, and needs no entry here.
+`editorial/circles.json` holds the groups that can be chosen in *The Constellation of Saints*. A profile offers only those
+the saint belongs to. Seen from all lives, each circle with a `heart` is there from the start: the face of that saint, with
+the title of the circle below. `major` makes it one of the few large ones. Everybody in a circle needs a connection with
+somebody else in it. Whoever they are connected with outside of it waits at the edge of the sky, and needs no entry here.
 
 ## Echoes
 
@@ -213,6 +213,10 @@ fractions too.
 Only a post that is illustrated in the look of the site has them here: no photo collages, no pages of plain text. A story that
 was one part of a post has only the pages of that part. They are 4:5, saved as WebP 1080 px wide at quality 68. That is about
 90 KB for each.
+
+A saint's posts come from the archive, as they stand on Instagram. Where a page of one gives a wrong date, it is drawn again. The
+new page lies in `art/posts/<day>-<saint>/<page>.webp`, `replaces` in `art.json` names the archive's page it stands for, and its
+`note` what stood there. A wrong sentence in the words of a post is corrected in `editorial/wording.json`.
 
 They keep the titles, the counts and the order they were posted with. Only plain mistakes are corrected in the picture: a
 misprint, a wrong name, a fact. `note` says what changed, and the better page has a new name, `13-2.webp`, because browsers keep

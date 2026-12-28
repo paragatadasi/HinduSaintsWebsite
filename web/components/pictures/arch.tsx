@@ -19,7 +19,7 @@ type Props = {
 export function Arch({ title, href, action, children }: Props) {
   return (
     <PageLink href={href} className={styles.door}>
-      <span className={styles.frame}><span className={styles.arch}>{children}</span></span>
+      <ArchShape>{children}</ArchShape>
       <span className={styles.words}>
         <strong className="type-heading"><Lean>{title}</Lean></strong>{" "}
         <span className={`type-action ${styles.action}`}>{action}</span>
@@ -27,3 +27,6 @@ export function Arch({ title, href, action, children }: Props) {
     </PageLink>
   );
 }
+
+/** The opening itself, standing on its floor, without words and without a way through. */
+export const ArchShape = ({ children }: { children: ReactNode }) => <span className={styles.frame}><span className={styles.arch}>{children}</span></span>;

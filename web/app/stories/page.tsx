@@ -8,11 +8,12 @@ import { Empty } from "@/components/states/empty";
 import { PageOpening } from "@/components/type/page-opening";
 import { plain } from "@/lib/design/titles";
 import { getCollections, getEssays, getStories, type Story } from "@/lib/library";
+import { shared } from "@/lib/share";
 import { JournalLine } from "./journal-line";
 import { StoryWall } from "./story-wall";
 import styles from "./stories.module.css";
 
-export const metadata: Metadata = { title: "Stories", description: "Stories from the lives of the saints." };
+export const generateMetadata = async (): Promise<Metadata> => ({ title: "Stories", description: "Stories from the lives of the saints.", openGraph: await shared("stories") });
 
 export default async function StoriesPage() {
   const [stories, collections, essays] = await Promise.all([getStories(), getCollections(), getEssays()]);
