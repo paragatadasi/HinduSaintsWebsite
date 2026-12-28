@@ -180,8 +180,8 @@ picture has to be found.
   `paramananda-dasa` (250), `sri-gajanan-maharaj` (260), `sri-rang-avadhoot` (324), `sri-godavari-mata` (348),
   `sri-mekan-dada` (366), `swarupa-damodara-goswami` (371), `sri-upasani-maharaj` (375), `sri-dadu-dayal-ji` (400),
   `sri-ram-maruti-maharaj-2` (423), `mai-desan-mata-sahib-devan-punjab` (454), `sri-baba-harbhajan-singh` (457),
-  `sri-mai-swarup-mai-markand` (462), `sri-sri-jagabandhu-moitra` (467), `sri-hazrat-babajan` (480), `sri-shirdi-sai-baba`
-  (535), `sri-narsinh-mehta` (619, wider than high). Our own posts show Gajanan Maharaj (a painting), Upasani Maharaj and
+  `sri-mai-swarup-mai-markand` (462), `sri-sri-jagabandhu-moitra` (467), `sri-hazrat-babajan` (480), `sri-thakkalai-swami`
+  (514), `sri-shirdi-sai-baba` (535), `sri-narsinh-mehta` (619, wider than high). Our own posts show Gajanan Maharaj (a painting), Upasani Maharaj and
   Shirdi Sai Baba larger, but with words on them. Whoever made those posts has the pictures without.
 - **Out of the pages of our own posts:** five photographs of Anandamayi Ma (`sri-anandamoyi-ma-*.webp`), 410 to 820 px wide. In
   two of them she had been cut out, so she stands on a plain ground here. Whoever made the posts has the photographs without
