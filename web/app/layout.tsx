@@ -3,6 +3,7 @@ import { PageLink } from "@/components/actions/page-link";
 import { FeedbackSheet } from "@/components/feedback/feedback-sheet";
 import { AnswersHand } from "@/components/frame/answers-hand";
 import { CookieNotice } from "@/components/frame/cookies";
+import { CountsPages } from "@/components/frame/counts-pages";
 import { FollowsHand } from "@/components/frame/follows-hand";
 import { KeepsFocus } from "@/components/frame/keeps-focus";
 import { OutsideRooms } from "@/components/frame/outside-rooms";
@@ -44,6 +45,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <KeepsFocus />
         <AnswersHand />
         <FollowsHand />
+        <CountsPages />
       </body>
     </html>
   );

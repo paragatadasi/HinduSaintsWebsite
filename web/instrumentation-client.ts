@@ -1,3 +1,5 @@
+import { countError, handIn } from "./lib/counting";
+
 /**
  * Next runs this before anything else on a page. A computer with Windows 7 gets no newer browser than Chrome 109, and some
  * old phones are in the same place. They lack four small functions the scripts use, and without them a page would only say
@@ -28,5 +30,7 @@ for (const [name, value] of Object.entries(missing)) {
   if (!(name in Array.prototype)) Object.defineProperty(Array.prototype, name, { value, writable: true, configurable: true });
 }
 
-// oxlint-disable-next-line unicorn/require-module-specifiers -- without an import or an export this file is not a module, and cannot be tested
-export {};
+// What breaks is counted from the very beginning, even before a page has come alive. Whoever leaves hands in what is left.
+globalThis.addEventListener?.("error", ({ error, filename }) => countError(error, filename));
+globalThis.addEventListener?.("unhandledrejection", ({ reason }) => countError(reason));
+globalThis.addEventListener?.("visibilitychange", handIn);
