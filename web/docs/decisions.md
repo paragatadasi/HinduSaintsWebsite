@@ -43,7 +43,8 @@ the team said later, then the prototype and its notes, then the first brief.
 - **No accounts, and nobody is followed who has not allowed it.** The cookie notice (`components/frame/cookies.tsx`) has the
   words of hindusaints.org and keeps the answer where that site keeps it, so nobody is asked twice. Both answers look the
   same, and until there is one it counts as no. *Cookie settings* in the footer shows it again. After a yes a random ID and
-  the address of each page go to BhaktiHub, only from the real site, and never what somebody searches for.
+  the address of each page go to BhaktiHub, only from the real site, and never what somebody searches for. BhaktiHub is a name
+  for us alone (28 December 2026): nothing on the site says it, and the notice says "us".
 
 ## For the launch
 
@@ -179,7 +180,7 @@ Taken over from version 21 of the design, which the team sent on 27 December 202
 | Question | Today | Who |
 | --- | --- | --- |
 | Where notes go | The form is ready, and so is its way into the inbox of hindusaints.org, on the branch `codex/feedback-inbox`. IT releases it there, makes one key, gives it to both servers and sends one note as a test: four steps in `docs/deployment.md` of that branch. Until a build knows the address (`FEEDBACK_URL`), the live site offers no form, and *Contact us* leads to the one of hindusaints.org | IT, before the launch |
-| One sentence of the cookie notice | The team's new words of 26 December 2026: the random ID "is not a cookie, but like one it lets BhaktiHub measure repeat visits to public pages". hindusaints.org says less: "so BhaktiHub can measure repeat visits to public pages" | Whoever answers for privacy, before the launch |
+| One sentence of the cookie notice | The team's new words of 26 December 2026: the random ID "is not a cookie, but like one it lets us measure repeat visits to public pages". hindusaints.org says less, and still names BhaktiHub: "so BhaktiHub can measure repeat visits to public pages" | Whoever answers for privacy, before the launch |
 | Counting visits and errors | The cookie notice says that we count them without cookies. hindusaints.org does (`/api/telemetry` there), this site doesn't yet. Connect it for the launch, or take the words out | IT |
 | My Journey | Off, see above | Legal |
 
