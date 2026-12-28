@@ -106,27 +106,30 @@ export function projectKioskContent(rows: KioskRows, site: string, wording: Rela
 }
 
 function toSaint(saint: KioskSaintRow, traditionSlugs: Set<string>, related: KioskSaint["related"]): KioskSaint {
-  const born = yearOf(formatSaintDate({
+  const birthDate = formatSaintDate({
     raw: saint.birthDateRaw,
     year: saint.birthYear,
     month: saint.birthMonth,
     day: saint.birthDay,
     precision: saint.birthDatePrecision
-  }), saint.birthYear);
-  const samadhi = yearOf(formatSaintDate({
+  });
+  const samadhiDate = formatSaintDate({
     raw: saint.samadhiDateRaw,
     year: saint.samadhiYear,
     month: saint.samadhiMonth,
     day: saint.samadhiDay,
     precision: saint.samadhiDatePrecision
-  }), saint.samadhiYear);
+  });
+  const born = yearOf(birthDate, saint.birthYear);
+  const samadhi = yearOf(samadhiDate, saint.samadhiYear);
+  const uncertain = { born: isApproximate(birthDate), samadhi: isApproximate(samadhiDate) };
   const places = new Map(mainLocalities(saint.places).map(({ place }) => [place.slug, place.name]));
 
   return {
     id: saint.slug,
     name: saint.displayName,
     sortName: getSaintAlphabetizationKey(saint.displayName),
-    ...present("dates", kioskDates(saint.eraLabel ? formatSaintEraLabel(saint.eraLabel) : undefined, born, samadhi)),
+    ...present("dates", kioskDates(saint.eraLabel ? formatSaintEraLabel(saint.eraLabel) : undefined, born, samadhi, uncertain)),
     ...present("born", born),
     ...present("samadhi", samadhi),
     ...present("about", clean(saint.shortDescription ?? saint.biographySummary)),
@@ -237,6 +240,10 @@ function yearOf(date: string | undefined, stored: number | null) {
   const year = written ? Number(written) : stored ?? undefined;
   if (!year) return undefined;
   return year > 0 && /\bB\.?\s?C/i.test(date ?? "") ? -year : year;
+}
+
+function isApproximate(date: string | undefined) {
+  return /^c\.\s/.test(date ?? "");
 }
 
 function clean(value: string | null | undefined) {

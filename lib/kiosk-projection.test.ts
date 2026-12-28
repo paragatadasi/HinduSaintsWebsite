@@ -84,6 +84,19 @@ test("detailed dates win over an era label that contradicts them, and dates in r
   assert.equal(byId.get("before-common-era")?.samadhi, -483);
 });
 
+test("a year that is only roughly known says so, each for itself", () => {
+  const { saints } = project({
+    saints: [
+      saint("both", { birthDateRaw: "c. 1498", samadhiDateRaw: "c. 1547" }),
+      saint("one", { birthDateRaw: "c. 1498", samadhiDateRaw: "9 March 1547" })
+    ]
+  });
+  const dates = new Map(saints.map((item) => [item.id, item.dates]));
+
+  assert.equal(dates.get("both"), "c. 1498–c. 1547");
+  assert.equal(dates.get("one"), "c. 1498–1547");
+});
+
 test("traditions follow the public rules: archived ones never appear, unreviewed ones show only their name", () => {
   const member = (slug: string) => ({ tradition: { slug } });
   const { saints, traditions } = project({

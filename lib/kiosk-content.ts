@@ -66,10 +66,12 @@ export type KioskStory = {
 
 /**
  * The years a visitor reads. The detailed birth and samadhi years win over the free-text era label,
- * because the label is typed separately and sometimes contradicts them.
+ * because the label is typed separately and sometimes contradicts them. A year nobody knows for certain says so.
  */
-export function kioskDates(era: string | null | undefined, born: number | undefined, samadhi: number | undefined) {
-  if (born !== undefined && samadhi !== undefined && born > 0 && samadhi > born) return `${born}–${samadhi}`;
+export function kioskDates(era: string | null | undefined, born: number | undefined, samadhi: number | undefined, uncertain: { born?: boolean; samadhi?: boolean } = {}) {
+  if (born !== undefined && samadhi !== undefined && born > 0 && samadhi > born) {
+    return `${uncertain.born ? "c. " : ""}${born}–${uncertain.samadhi ? "c. " : ""}${samadhi}`;
+  }
   const label = era?.trim();
   if (!label || /review|unknown/i.test(label)) return undefined;
   return label.replace(/^samadhi\b/i, "Samadhi").replace(/^b\.\s*/i, "Born ");
