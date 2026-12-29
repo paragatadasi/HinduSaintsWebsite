@@ -27,6 +27,7 @@ import org.hindusaints.kiosk.core.drawTextRight
 import org.hindusaints.kiosk.core.fit
 import org.hindusaints.kiosk.core.fittingText
 import org.hindusaints.kiosk.core.follow
+import org.hindusaints.kiosk.core.ramp
 import org.hindusaints.kiosk.core.spoken
 import org.hindusaints.kiosk.core.withAlpha
 import org.hindusaints.kiosk.image.Cover
@@ -83,6 +84,11 @@ class Rooms(gallery: Gallery, private val museum: Museum) : Arrangement(gallery)
     private var walking = false
     private var stop = -1
     private var walked = -1f
+
+    /** From the last stop the way goes on into the cave, one step further than the stops. [entering] runs from 0 to 1 meanwhile. */
+    private var inside = false
+    private var entering = -1f
+    private var entered = 0f
     private val aisles by lazy { Trail(museum.route.map { it.way }, 0f, museum.routeEnd) }
     private val journey by lazy { Trail(museum.route.map { listOf(x(it.site), y(it.site)) }, 0.13f) }
     private val part = Path()
@@ -124,6 +130,8 @@ class Rooms(gallery: Gallery, private val museum: Museum) : Arrangement(gallery)
 
         private fun length(at: Float): Float {
             if (at <= 0f) return marks[0] * (at + 1f).coerceAtLeast(0f)
+            val last = marks.size - 1
+            if (at > last) return marks[last] + (measure.length - marks[last]) * (at - last).coerceAtMost(1f)
             val before = at.toInt().coerceAtMost(marks.size - 1)
             return marks[before] + (marks[min(before + 1, marks.size - 1)] - marks[before]) * (at - before)
         }
@@ -220,17 +228,45 @@ class Rooms(gallery: Gallery, private val museum: Museum) : Arrangement(gallery)
         walking = false
         stop = -1
         walked = -1f
+        stay()
+    }
+
+    /** Whoever turns to something else on the way into the cave stays outside. */
+    private fun stay() {
+        inside = false
+        entering = -1f
+    }
+
+    /** At the last stop, the arrow forward and a touch on the cave walk the rest of the way. Its end opens the page. */
+    private val gate get() = walking && !aside && stop == museum.route.size - 1 && museum.routeEnd.isNotEmpty() && hermit != null && cave != null && gallery.stage.art.cave != null
+
+    private fun enter() {
+        if (entering >= 0f) return
+        if (inside) return meet()
+        inside = true
+        entering = 0f
+        entered = walked
+        Frame.wake()
+    }
+
+    /** He grows out of the cave, unless the visitor has opened something else meanwhile. */
+    private fun meet() {
+        val drawing = gallery.stage.art.cave ?: return
+        if (gallery.stage.trail.current !is Stop.Gallery) return
+        layCave(cave ?: return, drawing.width / drawing.height.toFloat())
+        gallery.stage.open(Stop.Person(hermit ?: return), Gallery.stamp(area.centerX(), area.centerY(), CAVE_STAMP))
     }
 
     /** Somebody looks into a vitrine beside the way. The first step back leads to the stop they left. */
     private val aside get() = walking && vitrine !== museum.route[stop].vitrine
-    private val back get() = if (aside) stop else stop - 1
+    private val back get() = if (aside || inside) stop else stop - 1
 
     /** Walks on to a stop, or back to one. Whoever touches a vitrine on the way continues from there. */
     private fun walk(to: Int) {
         val next = museum.route.getOrNull(to) ?: return
         walking = true
         stop = to
+        stay()
         choose(next.vitrine.region, next.vitrine)
         Frame.wake()
     }
@@ -238,6 +274,7 @@ class Rooms(gallery: Gallery, private val museum: Museum) : Arrangement(gallery)
     private fun touch(vitrine: Vitrine) {
         val on = if (walking) museum.route.indexOfFirst { it.vitrine === vitrine } else -1
         if (on >= 0) return walk(on)
+        stay()
         choose(vitrine.region, vitrine)
     }
 
@@ -266,10 +303,23 @@ class Rooms(gallery: Gallery, private val museum: Museum) : Arrangement(gallery)
             busy = near(glow, each.index, if (each === vitrine) 1f else 0f) or busy
         }
         for (site in museum.sites) busy = near(light, site.index, wanted(site)) or busy
-        if (walking && walked != stop.toFloat()) {
-            val left = stop - walked
-            walked = if (abs(left) < 0.004f) stop.toFloat() else walked + left * follow(5f)
+        if (entering >= 0f) {
+            entering += Frame.step / ENTER
+            walked = entered + (stop + 1 - entered) * ramp(entering, 0f, 1f)
             busy = true
+            // He appears just before the line comes to rest, so the two are one movement.
+            if (entering >= 0.93f) {
+                entering = -1f
+                walked = stop + 1f
+                meet()
+            }
+        } else if (walking) {
+            val goal = if (inside) stop + 1f else stop.toFloat()
+            val left = goal - walked
+            if (left != 0f) {
+                walked = if (abs(left) < 0.004f) goal else walked + left * follow(5f)
+                busy = true
+            }
         }
         if (named < 1f) {
             named = min(1f, named + (1.02f - named) * follow(11f))
@@ -409,7 +459,7 @@ class Rooms(gallery: Gallery, private val museum: Museum) : Arrangement(gallery)
             return
         }
         Cover.drawArrow(canvas, right - STEPS + 34f, y, -40f, Palette.CLAY.withAlpha(alpha * if (back >= 0) 1f else 0.25f), 2.8f)
-        Cover.drawArrow(canvas, right - 10f, y, 40f, Palette.CLAY.withAlpha(alpha * if (stop < museum.route.size - 1) 1f else 0.25f), 2.8f)
+        Cover.drawArrow(canvas, right - 10f, y, 40f, Palette.CLAY.withAlpha(alpha * if (stop < museum.route.size - 1 || gate) 1f else 0.25f), 2.8f)
         val middle = right - STEPS / 2 + 12f
         canvas.drawTextCentred("${stop + 1} / ${museum.route.size}", middle, y - 1f, invitation.apply { textSize = 31f; color = Palette.INK.withAlpha(alpha) })
         val stops = Words[R.string.pilgrimage_stops]
@@ -455,6 +505,8 @@ class Rooms(gallery: Gallery, private val museum: Museum) : Arrangement(gallery)
             canvas.drawCircle(x(site), y(site), 5.4f * on, paint)
         }
         if (walking) {
+            // The map ends at the last stop: the cave belongs to the rooms.
+            val walked = min(walked, museum.route.size - 1f)
             // What lies far behind fades, or the many legs would cover the map.
             for ((back, strong) in TRACES) {
                 journey.cut(max(0f, walked - back), walked, part)
@@ -502,6 +554,7 @@ class Rooms(gallery: Gallery, private val museum: Museum) : Arrangement(gallery)
 
     /** Who lives in the cave. Nothing says that a touch opens his page: whoever touches him finds out. */
     private val hermit = saints.firstOrNull { it.id == HERMIT }
+    private val cave = museum.landmarks.firstOrNull { it.cave }
 
     private fun tint(region: Region?) = if (region == null) Palette.SOFT else Palette.REGIONS[region.index % Palette.REGIONS.size]
 
@@ -515,7 +568,7 @@ class Rooms(gallery: Gallery, private val museum: Museum) : Arrangement(gallery)
             else if (forward) area.set(steps + STEPS - 100f, stepsY - 42f, Screen.WIDTH - 20f, stepsY + 42f)
             else area.set(steps - 20f, stepsY - 42f, steps + 90f, stepsY + 42f)
             return gallery.stage.ripples.on(area, x, y, grip = object : Grip() {
-                override fun tap(x: Float, y: Float) = walk(if (!walking) 0 else if (forward) stop + 1 else back)
+                override fun tap(x: Float, y: Float) = if (forward && gate) enter() else walk(if (!walking) 0 else if (forward) stop + 1 else back)
             })
         }
         if (x > MAP_LEFT - 20f) {
@@ -530,13 +583,12 @@ class Rooms(gallery: Gallery, private val museum: Museum) : Arrangement(gallery)
                 }
             })
         }
-        val cave = museum.landmarks.firstOrNull { it.cave }
         val drawing = gallery.stage.art.cave
         if (cave != null && hermit != null && drawing != null) {
             layCave(cave, drawing.width / drawing.height.toFloat())
             if (y > area.top - 10f && y < area.bottom - 4f && x > area.left && x < area.right) {
                 return gallery.stage.ripples.on(area, x, y, grip = object : Grip() {
-                    override fun tap(x: Float, y: Float) = gallery.stage.open(Stop.Person(hermit))
+                    override fun tap(x: Float, y: Float) = if (gate) enter() else gallery.stage.open(Stop.Person(hermit))
                 })
             }
         }
@@ -571,6 +623,10 @@ class Rooms(gallery: Gallery, private val museum: Museum) : Arrangement(gallery)
         /** The plan begins lower than the map, so there is room for the cave. */
         const val PLAN_TOP = 246f
         const val CAVE_TOP = 166f
+
+        /** Seconds from the last stop into the cave, and how wide the page is that grows out of it. */
+        const val ENTER = 1.6f
+        const val CAVE_STAMP = 74f
         const val HERMIT = "mahavatar-kriya-babaji"
 
         /** The plan takes the left half, the map and the names of the regions the right one. */

@@ -106,6 +106,8 @@ and on the map of India. The visitor walks it with two arrows at hand height, ne
 itself. Touching another stop continues from there, touching any other vitrine is a look
 aside, and touching a region ends the walk. It has about fifteen stops, each with saints
 whose pages can be opened: nobody at an entrance taps through every vitrine.
+The arrow after the last stop walks on into the cave, and Babaji's page grows out of it. A touch
+on him there does the same. Before the last stop, a touch on him opens his page at once.
 The order of the stops is in the private `museum.json`.
 
 **Every vitrine has a way to it.** Whoever touches one sees the shortest way from the tablet,
